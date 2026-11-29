@@ -1,0 +1,503 @@
+ms98_flood_98_category = {
+	ms98_flood_wave_1_wuhan = {
+		icon = GFX_decision_generic_prepare_civil_war
+		allowed = { original_tag = PRC }
+		activation = { always = no }
+		available = { always = no }
+		is_good = no
+		days_mission_timeout = 35
+		timeout_effect = {
+			if = {
+				limit = { check_variable = { var = ms98_flood_levee value = 60 compare = greater_than_or_equals } }
+				add_to_variable = { var = ms98_flood_waves_cleared value = 1 }
+				add_stability = 0.02
+				add_war_support = 0.02
+				custom_effect_tooltip = ms98_flood_wave_1_hold_tt
+			}
+			else = {
+				add_to_variable = { var = ms98_flood_levee value = -10 }
+				add_stability = -0.04
+				1036 = {
+					damage_building = { type = infrastructure damage = 2 }
+				}
+				620 = {
+					damage_building = { type = industrial_complex damage = 1 }
+				}
+				custom_effect_tooltip = ms98_flood_wave_1_breach_tt
+			}
+			activate_mission = ms98_flood_wave_2_jiujiang
+		}
+	}
+
+	ms98_flood_wave_2_jiujiang = {
+		icon = GFX_decision_generic_prepare_civil_war
+		allowed = { original_tag = PRC }
+		activation = { always = no }
+		available = { always = no }
+		is_good = no
+		days_mission_timeout = 35
+		timeout_effect = {
+			if = {
+				limit = { check_variable = { var = ms98_flood_levee value = 70 compare = greater_than_or_equals } }
+				add_to_variable = { var = ms98_flood_waves_cleared value = 1 }
+				add_stability = 0.02
+				add_political_power = 25
+				custom_effect_tooltip = ms98_flood_wave_2_hold_tt
+			}
+			else = {
+				add_to_variable = { var = ms98_flood_levee value = -12 }
+				add_stability = -0.05
+				600 = {
+					damage_building = { type = infrastructure damage = 2 }
+				}
+				606 = {
+					damage_building = { type = industrial_complex damage = 1 }
+				}
+				custom_effect_tooltip = ms98_flood_wave_2_breach_tt
+			}
+			activate_mission = ms98_flood_wave_3_harbin
+		}
+	}
+
+	ms98_flood_wave_3_harbin = {
+		icon = GFX_decision_generic_prepare_civil_war
+		allowed = { original_tag = PRC }
+		activation = { always = no }
+		available = { always = no }
+		is_good = no
+		days_mission_timeout = 35
+		timeout_effect = {
+			if = {
+				limit = { check_variable = { var = ms98_flood_levee value = 75 compare = greater_than_or_equals } }
+				add_to_variable = { var = ms98_flood_waves_cleared value = 1 }
+				set_country_flag = ms98_flood_98_triumph
+				custom_effect_tooltip = ms98_flood_wave_3_hold_tt
+			}
+			else = {
+				set_country_flag = ms98_flood_98_scarred
+				717 = {
+					damage_building = { type = infrastructure damage = 2 }
+				}
+				714 = {
+					damage_building = { type = infrastructure damage = 1 }
+				}
+				custom_effect_tooltip = ms98_flood_wave_3_breach_tt
+			}
+			clr_country_flag = ms98_flood_98_active
+			country_event = { id = ms98_story.7 }
+		}
+	}
+
+	ms98_flood_deploy_pla_vanguard = {
+		icon = GFX_decision_generic_military_parade
+		visible = { has_country_flag = ms98_flood_98_active }
+		cost = 15
+		days_remove = 10
+		ai_will_do = { factor = 90 }
+		remove_effect = {
+			add_to_variable = { var = ms98_flood_levee value = 12 }
+			if = {
+				limit = { check_variable = { var = ms98_flood_levee value = 100 compare = greater_than } }
+				set_variable = { var = ms98_flood_levee value = 100 }
+			}
+			add_war_support = 0.02
+			custom_effect_tooltip = ms98_flood_levee_up_12_tt
+		}
+	}
+
+	ms98_flood_strict_jingjiang_guard = {
+		icon = GFX_decision_generic_construction
+		visible = { has_country_flag = ms98_flood_98_active }
+		cost = 20
+		days_remove = 14
+		ai_will_do = { factor = 85 }
+		remove_effect = {
+			add_to_variable = { var = ms98_flood_levee value = 15 }
+			if = {
+				limit = { check_variable = { var = ms98_flood_levee value = 100 compare = greater_than } }
+				set_variable = { var = ms98_flood_levee value = 100 }
+			}
+			add_stability = 0.01
+			custom_effect_tooltip = ms98_flood_levee_up_15_tt
+		}
+	}
+
+	ms98_flood_airdrop_sandbags = {
+		icon = GFX_decision_generic_air
+		visible = { has_country_flag = ms98_flood_98_active }
+		custom_cost_trigger = { command_power > 14 }
+		custom_cost_text = ms98_cost_CP_15
+		days_remove = 10
+		ai_will_do = { factor = 80 }
+		complete_effect = {
+			add_command_power = -15
+		}
+		remove_effect = {
+			add_to_variable = { var = ms98_flood_levee value = 12 }
+			if = {
+				limit = { check_variable = { var = ms98_flood_levee value = 100 compare = greater_than } }
+				set_variable = { var = ms98_flood_levee value = 100 }
+			}
+			add_stability = 0.02
+			custom_effect_tooltip = ms98_flood_levee_up_12_tt
+		}
+	}
+
+	ms98_flood_nenjiang_reinforce = {
+		icon = GFX_decision_generic_fortification
+		visible = { has_country_flag = ms98_flood_98_active }
+		cost = 20
+		days_remove = 12
+		fire_only_once = yes
+		ai_will_do = { factor = 80 }
+		remove_effect = {
+			add_to_variable = { var = ms98_flood_levee value = 14 }
+			if = {
+				limit = { check_variable = { var = ms98_flood_levee value = 100 compare = greater_than } }
+				set_variable = { var = ms98_flood_levee value = 100 }
+			}
+			717 = {
+				add_building_construction = { type = infrastructure level = 1 instant_build = yes }
+			}
+			custom_effect_tooltip = ms98_flood_levee_up_14_tt
+		}
+	}
+
+	ms98_flood_emergency_relief_fund = {
+		icon = GFX_decision_generic_welfare
+		visible = { has_country_flag = ms98_flood_98_active }
+		cost = 25
+		days_remove = 14
+		ai_will_do = { factor = 75 }
+		remove_effect = {
+			add_to_variable = { var = ms98_flood_levee value = 8 }
+			if = {
+				limit = { check_variable = { var = ms98_flood_levee value = 100 compare = greater_than } }
+				set_variable = { var = ms98_flood_levee value = 100 }
+			}
+			add_stability = 0.03
+			custom_effect_tooltip = ms98_flood_levee_up_8_tt
+		}
+	}
+}
+
+ms98_three_gorges_category = {
+	ms98_tgd_stage_2_dam_wall = {
+		icon = GFX_decision_generic_construction
+		visible = {
+			check_variable = { var = ms98_tgd_stage value = 1 compare = equals }
+		}
+		available = {
+			has_completed_focus = PRC_ms98_three_gorges_accel
+		}
+		cost = 40
+		days_remove = 60
+		fire_only_once = yes
+		ai_will_do = { factor = 85 }
+		remove_effect = {
+			set_variable = { var = ms98_tgd_stage value = 2 }
+			set_variable = { var = ms98_tgd_water value = 95 }
+			add_ideas = ms98_tgd_power_1
+			custom_effect_tooltip = ms98_tgd_stage2_tt
+		}
+	}
+
+	ms98_tgd_stage_3_cofferdam_closure = {
+		icon = GFX_decision_generic_industry
+		visible = {
+			check_variable = { var = ms98_tgd_stage value = 2 compare = equals }
+		}
+		available = {
+			check_variable = { var = ms98_tgd_resettlement value = 60 compare = greater_than_or_equals }
+		}
+		cost = 50
+		days_remove = 70
+		fire_only_once = yes
+		ai_will_do = { factor = 80 }
+		remove_effect = {
+			set_variable = { var = ms98_tgd_stage value = 3 }
+			set_variable = { var = ms98_tgd_water value = 135 }
+			set_variable = { var = ms98_tgd_gw value = 5 }
+			swap_ideas = {
+				remove_idea = ms98_tgd_power_1
+				add_idea = ms98_tgd_power_2
+			}
+			620 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+			}
+			custom_effect_tooltip = ms98_tgd_stage3_tt
+		}
+	}
+
+	ms98_tgd_stage_4_powerhouse_turbines = {
+		icon = GFX_decision_generic_industry
+		visible = {
+			check_variable = { var = ms98_tgd_stage value = 3 compare = equals }
+		}
+		available = {
+			check_variable = { var = ms98_tgd_resettlement value = 85 compare = greater_than_or_equals }
+		}
+		cost = 60
+		days_remove = 75
+		fire_only_once = yes
+		ai_will_do = { factor = 80 }
+		remove_effect = {
+			set_variable = { var = ms98_tgd_stage value = 4 }
+			set_variable = { var = ms98_tgd_water value = 156 }
+			set_variable = { var = ms98_tgd_gw value = 12 }
+			swap_ideas = {
+				remove_idea = ms98_tgd_power_2
+				add_idea = ms98_tgd_power_3
+			}
+			1037 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
+			}
+			custom_effect_tooltip = ms98_tgd_stage4_tt
+		}
+	}
+
+	ms98_tgd_resettlement_program = {
+		icon = GFX_decision_generic_welfare
+		visible = {
+			check_variable = { var = ms98_tgd_resettlement value = 100 compare = less_than }
+		}
+		cost = 25
+		days_remove = 25
+		ai_will_do = { factor = 75 }
+		remove_effect = {
+			add_to_variable = { var = ms98_tgd_resettlement value = 20 }
+			if = {
+				limit = { check_variable = { var = ms98_tgd_resettlement value = 100 compare = greater_than } }
+				set_variable = { var = ms98_tgd_resettlement value = 100 }
+			}
+			add_stability = 0.015
+			custom_effect_tooltip = ms98_tgd_resettlement_up_tt
+		}
+	}
+
+	ms98_tgd_dam_aa_bunkers = {
+		icon = GFX_decision_generic_fortification
+		available = {
+			has_completed_focus = PRC_ms98_integrated_air_defense
+		}
+		cost = 30
+		days_remove = 35
+		fire_only_once = yes
+		ai_will_do = { factor = 60 }
+		remove_effect = {
+			620 = {
+				add_building_construction = { type = anti_air_building level = 3 instant_build = yes }
+			}
+			1037 = {
+				add_building_construction = { type = anti_air_building level = 2 instant_build = yes }
+			}
+			set_country_flag = ms98_tgd_aa_fortified
+			custom_effect_tooltip = ms98_tgd_aa_tt
+		}
+	}
+}
+
+ms98_yandi_project_category = {
+	ms98_yandi_tokamak_plasma_run = {
+		icon = GFX_decision_generic_research
+		visible = {
+			check_variable = { var = ms98_fusion_progress value = 100 compare = less_than }
+		}
+		available = {
+			has_completed_focus = PRC_ms98_macro_atomic_fusion_verify
+		}
+		cost = 30
+		days_remove = 30
+		ai_will_do = { factor = 85 }
+		remove_effect = {
+			add_to_variable = { var = ms98_fusion_progress value = 25 }
+			if = {
+				limit = { check_variable = { var = ms98_fusion_progress value = 100 compare = greater_than } }
+				set_variable = { var = ms98_fusion_progress value = 100 }
+			}
+			custom_effect_tooltip = ms98_yandi_fusion_up_tt
+		}
+	}
+
+	ms98_yandi_long_march_module_launch = {
+		icon = GFX_decision_generic_air
+		visible = {
+			check_variable = { var = ms98_yandi_progress value = 100 compare = less_than }
+		}
+		available = {
+			has_completed_focus = PRC_ms98_yandi_station_program
+		}
+		cost = 35
+		days_remove = 35
+		ai_will_do = { factor = 85 }
+		remove_effect = {
+			add_to_variable = { var = ms98_yandi_progress value = 25 }
+			if = {
+				limit = { check_variable = { var = ms98_yandi_progress value = 100 compare = greater_than } }
+				set_variable = { var = ms98_yandi_progress value = 100 }
+			}
+			add_war_support = 0.015
+			custom_effect_tooltip = ms98_yandi_orbit_up_tt
+		}
+	}
+
+	ms98_yandi_zero_g_alloy_forge = {
+		icon = GFX_decision_generic_industry
+		available = {
+			check_variable = { var = ms98_yandi_progress value = 50 compare = greater_than_or_equals }
+		}
+		cost = 40
+		days_remove = 30
+		fire_only_once = yes
+		ai_will_do = { factor = 75 }
+		remove_effect = {
+			744 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+			}
+			add_tech_bonus = {
+				name = ms98_zero_g_materials
+				bonus = 1.0
+				uses = 1
+				category = industry
+			}
+		}
+	}
+
+	ms98_yandi_orbit_station_commission = {
+		icon = GFX_decision_generic_military_parade
+		available = {
+			check_variable = { var = ms98_yandi_progress value = 100 compare = greater_than_or_equals }
+			check_variable = { var = ms98_fusion_progress value = 100 compare = greater_than_or_equals }
+		}
+		cost = 50
+		days_remove = 30
+		fire_only_once = yes
+		ai_will_do = { factor = 95 }
+		remove_effect = {
+			set_country_flag = ms98_yandi_operational
+			add_stability = 0.05
+			add_war_support = 0.05
+			add_political_power = 100
+			add_research_slot = 1
+			if = {
+				limit = { has_idea = ms98_core_tech_catchup }
+				remove_ideas = ms98_core_tech_catchup
+			}
+			if = {
+				limit = { has_idea = ms98_core_tech_bottleneck_1998 }
+				remove_ideas = ms98_core_tech_bottleneck_1998
+			}
+			add_ideas = ms98_yandi_orbital_dominance_idea
+			custom_effect_tooltip = ms98_yandi_commissioned_tt
+		}
+	}
+}
+
+ms98_crisis_ops_category = {
+	ms98_ops_hk_speculator_counterattack = {
+		icon = GFX_decision_generic_industry
+		visible = {
+			has_country_flag = ms98_hk_attack_active
+		}
+		cost = 25
+		days_remove = 14
+		fire_only_once = yes
+		ai_will_do = { factor = 95 }
+		remove_effect = {
+			clr_country_flag = ms98_hk_attack_active
+			set_country_flag = ms98_hk_defended
+			if = {
+				limit = { has_idea = ms98_hk_speculator_siege_idea }
+				remove_ideas = ms98_hk_speculator_siege_idea
+			}
+			add_timed_idea = {
+				idea = ms98_hk_financial_triumph_idea
+				days = 180
+			}
+			add_political_power = 60
+			add_stability = 0.04
+			326 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+			}
+			custom_effect_tooltip = ms98_hk_victory_tt
+		}
+	}
+
+	ms98_ops_jakarta_evac_bridge = {
+		icon = GFX_decision_generic_air
+		visible = {
+			has_country_flag = ms98_jakarta_crisis_active
+		}
+		custom_cost_trigger = { command_power > 19 }
+		custom_cost_text = ms98_cost_CP_20
+		days_remove = 10
+		fire_only_once = yes
+		ai_will_do = { factor = 95 }
+		complete_effect = {
+			add_command_power = -20
+		}
+		remove_effect = {
+			clr_country_flag = ms98_jakarta_crisis_active
+			set_country_flag = ms98_jakarta_evac_done
+			if = {
+				limit = { has_idea = ms98_overseas_outrage_idea }
+				remove_ideas = ms98_overseas_outrage_idea
+			}
+			add_manpower = 8000
+			add_stability = 0.03
+			add_war_support = 0.03
+			custom_effect_tooltip = ms98_jakarta_evac_tt
+		}
+	}
+
+	ms98_ops_y2k_national_patch = {
+		icon = GFX_decision_generic_research
+		visible = {
+			has_country_flag = ms98_y2k_alert_active
+			NOT = { has_country_flag = ms98_y2k_prepared }
+		}
+		cost = 30
+		days_remove = 20
+		fire_only_once = yes
+		ai_will_do = { factor = 90 }
+		remove_effect = {
+			set_country_flag = ms98_y2k_prepared
+			clr_country_flag = ms98_y2k_alert_active
+			if = {
+				limit = { has_idea = ms98_y2k_bug_crisis_idea }
+				remove_ideas = ms98_y2k_bug_crisis_idea
+			}
+			add_ideas = ms98_y2k_immune_dividend_idea
+		}
+	}
+
+	ms98_ops_macau_handover_protocol = {
+		icon = GFX_decision_generic_nationalism
+		visible = {
+			date > 1999.10.1
+			729 = { NOT = { is_owned_by = PRC } }
+		}
+		available = {
+			OR = {
+				date > 1999.12.18
+				has_completed_focus = PRC_ms98_macau_return_prep
+			}
+		}
+		cost = 15
+		days_remove = 5
+		fire_only_once = yes
+		ai_will_do = { factor = 100 }
+		remove_effect = {
+			PRC = {
+				transfer_state = 729
+				add_state_core = 729
+			}
+			add_stability = 0.05
+			add_political_power = 50
+		}
+	}
+}

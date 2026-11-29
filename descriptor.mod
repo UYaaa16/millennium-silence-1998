@@ -1,0 +1,17 @@
+name="千禧静默：1998"
+version="1.0.0"
+tags={
+	"Alternative History"
+	"Map"
+	"National Focuses"
+	"Events"
+}
+picture="thumbnail.png"
+supported_version="1.20.*"
+replace_path="common/bookmarks"
+replace_path="common/frontend/backgrounds"
+replace_path="common/national_focus"
+replace_path="history/states"
+replace_path="history/countries"
+replace_path="events"
+replace_path="gfx/loadingscreens"

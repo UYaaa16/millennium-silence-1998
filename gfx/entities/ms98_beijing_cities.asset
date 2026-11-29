@@ -1,0 +1,39 @@
+## Beijing Dedicated Orthogonal Modern City Entities
+
+entity = {
+	name = "beijing_city_01_entity"
+	pdxmesh = "beijing_city_01"
+	scale = 0.2
+}
+
+entity = {
+	name = "beijing_city_02_entity"
+	pdxmesh = "beijing_city_02"
+	scale = 1
+}
+
+entity = {
+	name = "beijing_city_03_entity"
+	pdxmesh = "beijing_city_03"
+	scale = 0.3
+	locator = { name = "damage_locator_01"	position = { 0.4 0.0 0.4 } }
+	locator = { name = "damage_locator_02"	position = { -0.1 0.0 -0.3 } }
+	locator = { name = "damage_locator_03"	position = { 0.3 0.0 0.5 } }
+	locator = { name = "damage_locator_04"	position = { -0.15 0.0 -0.2 } }
+
+	default_state = "idle"
+	state = { name = "idle" }
+	state = { name = "damaged"
+		event = { time = 0.1 node="damage_locator_03" particle = "city_smoke_particle" }
+	}
+	state = { name = "burning"
+		event = { time = 0.1 node="damage_locator_01" particle = "city_fire_l_particle" }
+		event = { time = 0.2 node="damage_locator_02" particle = "city_fire_2_particle" }
+	}
+}
+
+entity = {
+	name = "beijing_city_04_entity"
+	pdxmesh = "beijing_city_04"
+	scale = 1
+}

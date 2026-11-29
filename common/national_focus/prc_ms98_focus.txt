@@ -1,0 +1,1003 @@
+focus_tree = {
+	id = prc_ms98_focus_tree
+
+	country = {
+		factor = 0
+		modifier = {
+			add = 10
+			tag = PRC
+		}
+	}
+
+	default = no
+	continuous_focus_position = { x = 50 y = 1400 }
+
+	# ==========================================================
+	# 第一支柱：内政法治与世纪庆典 (x = 0..4)
+	# ==========================================================
+	focus = {
+		id = PRC_ms98_1998_state_council_reform
+		icon = GFX_ms98_focus_state_council
+		x = 2
+		y = 0
+		cost = 10
+		ai_will_do = { factor = 50 }
+		completion_reward = {
+			add_political_power = 100
+			swap_ideas = {
+				remove_idea = ms98_bloated_bureaucracy_1998
+				add_idea = ms98_state_council_streamlined
+			}
+		}
+	}
+
+	focus = {
+		id = PRC_ms98_rule_of_law
+		icon = GFX_ms98_focus_rule_of_law
+		prerequisite = { focus = PRC_ms98_1998_state_council_reform }
+		x = 0
+		y = 1
+		cost = 10
+		ai_will_do = { factor = 35 }
+		completion_reward = {
+			add_stability = 0.05
+			add_ideas = ms98_rule_of_law_idea
+		}
+	}
+
+	focus = {
+		id = PRC_ms98_education_and_medical
+		icon = GFX_ms98_focus_edu_med
+		prerequisite = { focus = PRC_ms98_1998_state_council_reform }
+		x = 2
+		y = 1
+		cost = 10
+		ai_will_do = { factor = 45 }
+		completion_reward = {
+			add_ideas = ms98_education_science_boom
+			add_tech_bonus = {
+				name = PRC_ms98_edu_bonus
+				bonus = 0.5
+				uses = 1
+				category = electronics
+			}
+		}
+	}
+
+	focus = {
+		id = PRC_ms98_social_security_system
+		icon = GFX_ms98_focus_social_security
+		prerequisite = { focus = PRC_ms98_1998_state_council_reform }
+		x = 4
+		y = 1
+		cost = 10
+		ai_will_do = { factor = 35 }
+		completion_reward = {
+			add_ideas = ms98_social_security_net
+		}
+	}
+
+	focus = {
+		id = PRC_ms98_deepen_education_1999
+		icon = GFX_ms98_focus_edu_1999
+		prerequisite = { focus = PRC_ms98_rule_of_law }
+		prerequisite = { focus = PRC_ms98_education_and_medical }
+		x = 1
+		y = 2
+		cost = 10
+		ai_will_do = { factor = 40 }
+		completion_reward = {
+			add_research_slot = 1
+			swap_ideas = {
+				remove_idea = ms98_education_science_boom
+				add_idea = ms98_education_science_boom_2
+			}
+		}
+	}
+
+	focus = {
+		id = PRC_ms98_internet_culture_boom
+		icon = GFX_ms98_focus_internet_culture
+		prerequisite = { focus = PRC_ms98_education_and_medical }
+		prerequisite = { focus = PRC_ms98_social_security_system }
+		x = 3
+		y = 2
+		cost = 10
+		ai_will_do = { factor = 35 }
+		completion_reward = {
+			add_ideas = ms98_internet_wave_idea
+			add_tech_bonus = {
+				name = PRC_ms98_net_bonus
+				bonus = 0.75
+				uses = 1
+				category = computing_tech
+			}
+		}
+	}
+
+	focus = {
+		id = PRC_ms98_50th_anniversary_parade
+		icon = GFX_ms98_focus_parade_50
+		prerequisite = { focus = PRC_ms98_deepen_education_1999 }
+		prerequisite = { focus = PRC_ms98_internet_culture_boom }
+		available = {
+			date > 1999.6.1
+		}
+		x = 2
+		y = 3
+		cost = 10
+		ai_will_do = { factor = 80 }
+		completion_reward = {
+			add_ideas = ms98_parade_50th_pride
+			army_experience = 35
+			air_experience = 25
+			add_war_support = 0.08
+			country_event = { id = ms98_story.16 }
+		}
+	}
+
+	focus = {
+		id = PRC_ms98_macau_return_prep
+		icon = GFX_ms98_focus_macau_return
+		prerequisite = { focus = PRC_ms98_50th_anniversary_parade }
+		available = {
+			date > 1999.10.15
+		}
+		x = 2
+		y = 4
+		cost = 5
+		ai_will_do = { factor = 90 }
+		completion_reward = {
+			add_political_power = 75
+			add_stability = 0.04
+			add_ideas = ms98_pearl_river_integration_idea
+			729 = {
+				add_claim_by = PRC
+			}
+		}
+	}
+
+	# ==========================================================
+	# 第二支柱：经济突围与国企改革双路线 (x = 7..13)
+	# ==========================================================
+	focus = {
+		id = PRC_ms98_asia_financial_firewall
+		icon = GFX_ms98_focus_afc_firewall
+		x = 10
+		y = 0
+		cost = 10
+		ai_will_do = { factor = 60 }
+		completion_reward = {
+			add_political_power = 50
+			add_stability = 0.03
+			swap_ideas = {
+				remove_idea = ms98_afc_light_idea
+				add_idea = ms98_afc_contained_idea
+			}
+			613 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = industrial_complex
+					level = 2
+					instant_build = yes
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = PRC_ms98_hk_currency_defense
+		icon = GFX_ms98_focus_hk_defense
+		prerequisite = { focus = PRC_ms98_asia_financial_firewall }
+		x = 10
+		y = 1
+		cost = 5
+		ai_will_do = { factor = 75 }
+		completion_reward = {
+			if = {
+				limit = { has_idea = ms98_afc_contained_idea }
+				remove_ideas = ms98_afc_contained_idea
+			}
+			if = {
+				limit = { has_idea = ms98_afc_light_idea }
+				remove_ideas = ms98_afc_light_idea
+			}
+			add_ideas = ms98_asian_anchor_idea
+			326 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = industrial_complex
+					level = 1
+					instant_build = yes
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = PRC_ms98_soe_reform_tackle
+		icon = GFX_ms98_focus_soe_tackle
+		prerequisite = { focus = PRC_ms98_hk_currency_defense }
+		x = 10
+		y = 2
+		cost = 10
+		ai_will_do = { factor = 55 }
+		completion_reward = {
+			swap_ideas = {
+				remove_idea = ms98_soe_burden_1998
+				add_idea = ms98_soe_pain_transition
+			}
+			country_event = { id = ms98_story.5 }
+		}
+	}
+
+	focus = {
+		id = PRC_ms98_soe_market_efficiency
+		icon = GFX_ms98_focus_soe_market
+		prerequisite = { focus = PRC_ms98_soe_reform_tackle }
+		mutually_exclusive = { focus = PRC_ms98_soe_public_bedrock }
+		x = 8
+		y = 3
+		cost = 10
+		ai_will_do = { factor = 50 }
+		completion_reward = {
+			swap_ideas = {
+				remove_idea = ms98_soe_pain_transition
+				add_idea = ms98_soe_market_boom
+			}
+			592 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = industrial_complex
+					level = 2
+					instant_build = yes
+				}
+			}
+			1034 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = industrial_complex
+					level = 1
+					instant_build = yes
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = PRC_ms98_soe_public_bedrock
+		icon = GFX_ms98_focus_soe_public
+		prerequisite = { focus = PRC_ms98_soe_reform_tackle }
+		mutually_exclusive = { focus = PRC_ms98_soe_market_efficiency }
+		x = 12
+		y = 3
+		cost = 10
+		ai_will_do = { factor = 50 }
+		completion_reward = {
+			swap_ideas = {
+				remove_idea = ms98_soe_pain_transition
+				add_idea = ms98_soe_public_pillars
+			}
+			716 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = arms_factory
+					level = 2
+					instant_build = yes
+				}
+			}
+			615 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = industrial_complex
+					level = 1
+					instant_build = yes
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = PRC_ms98_continue_soe_reform_1999
+		icon = GFX_ms98_focus_soe_1999
+		prerequisite = {
+			focus = PRC_ms98_soe_market_efficiency
+			focus = PRC_ms98_soe_public_bedrock
+		}
+		x = 10
+		y = 4
+		cost = 10
+		ai_will_do = { factor = 45 }
+		completion_reward = {
+			add_stability = 0.05
+			if = {
+				limit = { has_idea = ms98_soe_market_boom }
+				swap_ideas = {
+					remove_idea = ms98_soe_market_boom
+					add_idea = ms98_soe_market_boom_2
+				}
+			}
+			else_if = {
+				limit = { has_idea = ms98_soe_public_pillars }
+				swap_ideas = {
+					remove_idea = ms98_soe_public_pillars
+					add_idea = ms98_soe_public_pillars_2
+				}
+			}
+			add_tech_bonus = {
+				name = PRC_ms98_ind_bonus
+				bonus = 0.75
+				uses = 2
+				category = industry
+			}
+		}
+	}
+
+	focus = {
+		id = PRC_ms98_wto_blocked_pivot
+		icon = GFX_ms98_focus_wto_pivot
+		prerequisite = { focus = PRC_ms98_continue_soe_reform_1999 }
+		available = {
+			OR = {
+				has_global_flag = ms98_ev_wto_blocked_fired
+				date > 1999.10.1
+			}
+		}
+		x = 8
+		y = 5
+		cost = 5
+		ai_will_do = { factor = 60 }
+		completion_reward = {
+			add_war_support = 0.05
+			add_political_power = 80
+			if = {
+				limit = { has_idea = ms98_wto_deadlock_shock_idea }
+				remove_ideas = ms98_wto_deadlock_shock_idea
+			}
+			add_ideas = ms98_autonomous_pivot_idea
+		}
+	}
+
+	focus = {
+		id = PRC_ms98_western_development_proposal
+		icon = GFX_ms98_focus_west_dev
+		prerequisite = { focus = PRC_ms98_continue_soe_reform_1999 }
+		x = 12
+		y = 5
+		cost = 10
+		ai_will_do = { factor = 55 }
+		completion_reward = {
+			swap_ideas = {
+				remove_idea = ms98_regional_imbalance_1998
+				add_idea = ms98_western_dev_idea
+			}
+			744 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = infrastructure
+					level = 2
+					instant_build = yes
+				}
+			}
+			1041 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = infrastructure
+					level = 2
+					instant_build = yes
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = PRC_ms98_domestic_supply_chain
+		icon = GFX_ms98_focus_domestic_chain
+		prerequisite = { focus = PRC_ms98_wto_blocked_pivot }
+		x = 8
+		y = 6
+		cost = 10
+		ai_will_do = { factor = 50 }
+		completion_reward = {
+			if = {
+				limit = { has_idea = ms98_core_tech_bottleneck_1998 }
+				swap_ideas = {
+					remove_idea = ms98_core_tech_bottleneck_1998
+					add_idea = ms98_core_tech_catchup
+				}
+			}
+			607 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = arms_factory
+					level = 2
+					instant_build = yes
+				}
+			}
+			1036 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = arms_factory
+					level = 2
+					instant_build = yes
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = PRC_ms98_energy_rail_corridor
+		icon = GFX_ms98_focus_energy_corridor
+		prerequisite = { focus = PRC_ms98_western_development_proposal }
+		x = 12
+		y = 6
+		cost = 10
+		ai_will_do = { factor = 45 }
+		completion_reward = {
+			swap_ideas = {
+				remove_idea = ms98_western_dev_idea
+				add_idea = ms98_western_dev_idea_2
+			}
+			617 = {
+				add_building_construction = {
+					type = infrastructure
+					level = 2
+					instant_build = yes
+				}
+				add_building_construction = {
+					type = synthetic_refinery
+					level = 1
+					instant_build = yes
+				}
+			}
+			283 = {
+				add_building_construction = {
+					type = infrastructure
+					level = 2
+					instant_build = yes
+				}
+			}
+		}
+	}
+
+	# ==========================================================
+	# 第三支柱：海湾战争的警钟与九八军改双路线 (x = 16..22)
+	# ==========================================================
+	focus = {
+		id = PRC_ms98_gulf_war_wake_up
+		icon = GFX_ms98_focus_gulf_wakeup
+		x = 19
+		y = 0
+		cost = 10
+		ai_will_do = { factor = 70 }
+		completion_reward = {
+			army_experience = 40
+			air_experience = 30
+			navy_experience = 20
+			swap_ideas = {
+				remove_idea = ms98_gulf_war_shock_1998
+				add_idea = ms98_gulf_war_reform_1
+			}
+		}
+	}
+
+	focus = {
+		id = PRC_ms98_half_million_disarmament
+		icon = GFX_ms98_focus_disarm_500k
+		prerequisite = { focus = PRC_ms98_gulf_war_wake_up }
+		x = 19
+		y = 1
+		cost = 10
+		ai_will_do = { factor = 65 }
+		completion_reward = {
+			add_command_power = 40
+			swap_ideas = {
+				remove_idea = ms98_pla_commercial_legacy_1998
+				add_idea = ms98_pla_streamlined_corps
+			}
+			add_doctrine_cost_reduction = {
+				name = PRC_ms98_doc_red
+				cost_reduction = 0.5
+				uses = 2
+				category = land_doctrine
+			}
+		}
+	}
+
+	focus = {
+		id = PRC_ms98_ew_corps_founding
+		icon = GFX_ms98_focus_ew_corps
+		prerequisite = { focus = PRC_ms98_half_million_disarmament }
+		x = 17
+		y = 2
+		cost = 10
+		ai_will_do = { factor = 60 }
+		completion_reward = {
+			add_ideas = ms98_ew_corps_idea
+		}
+	}
+
+	focus = {
+		id = PRC_ms98_integrated_air_defense
+		icon = GFX_ms98_focus_air_defense
+		prerequisite = { focus = PRC_ms98_half_million_disarmament }
+		x = 21
+		y = 2
+		cost = 10
+		ai_will_do = { factor = 60 }
+		completion_reward = {
+			add_ideas = ms98_homeland_air_shield_idea
+			608 = {
+				add_building_construction = {
+					type = anti_air_building
+					level = 2
+					instant_build = yes
+				}
+				add_building_construction = {
+					type = radar_station
+					level = 1
+					instant_build = yes
+				}
+			}
+			613 = {
+				add_building_construction = {
+					type = anti_air_building
+					level = 2
+					instant_build = yes
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = PRC_ms98_doctrine_info_combined
+		icon = GFX_ms98_focus_doc_info
+		prerequisite = { focus = PRC_ms98_ew_corps_founding }
+		prerequisite = { focus = PRC_ms98_integrated_air_defense }
+		mutually_exclusive = { focus = PRC_ms98_doctrine_a2ad }
+		x = 17
+		y = 3
+		cost = 10
+		ai_will_do = { factor = 55 }
+		completion_reward = {
+			if = {
+				limit = { has_idea = ms98_gulf_war_reform_1 }
+				swap_ideas = {
+					remove_idea = ms98_gulf_war_reform_1
+					add_idea = ms98_pla_info_reform_idea
+				}
+			}
+			else = {
+				swap_ideas = {
+					remove_idea = ms98_gulf_war_shock_1998
+					add_idea = ms98_pla_info_reform_idea
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = PRC_ms98_doctrine_a2ad
+		icon = GFX_ms98_focus_doc_a2ad
+		prerequisite = { focus = PRC_ms98_ew_corps_founding }
+		prerequisite = { focus = PRC_ms98_integrated_air_defense }
+		mutually_exclusive = { focus = PRC_ms98_doctrine_info_combined }
+		x = 21
+		y = 3
+		cost = 10
+		ai_will_do = { factor = 50 }
+		completion_reward = {
+			if = {
+				limit = { has_idea = ms98_gulf_war_reform_1 }
+				swap_ideas = {
+					remove_idea = ms98_gulf_war_reform_1
+					add_idea = ms98_pla_a2ad_doctrine_idea
+				}
+			}
+			else = {
+				swap_ideas = {
+					remove_idea = ms98_gulf_war_shock_1998
+					add_idea = ms98_pla_a2ad_doctrine_idea
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = PRC_ms98_modern_armor_brigades
+		icon = GFX_ms98_focus_armor_99
+		prerequisite = {
+			focus = PRC_ms98_doctrine_info_combined
+			focus = PRC_ms98_doctrine_a2ad
+		}
+		x = 16
+		y = 4
+		cost = 10
+		ai_will_do = { factor = 45 }
+		completion_reward = {
+			add_ideas = ms98_type99_armor_corps_idea
+			add_tech_bonus = {
+				name = PRC_ms98_armor_bonus
+				bonus = 0.75
+				uses = 2
+				category = armor
+			}
+			army_experience = 25
+		}
+	}
+
+	focus = {
+		id = PRC_ms98_modern_air_superiority
+		icon = GFX_ms98_focus_j11_air
+		prerequisite = {
+			focus = PRC_ms98_doctrine_info_combined
+			focus = PRC_ms98_doctrine_a2ad
+		}
+		x = 19
+		y = 4
+		cost = 10
+		ai_will_do = { factor = 50 }
+		completion_reward = {
+			add_ideas = ms98_j11_air_wing_idea
+			add_tech_bonus = {
+				name = PRC_ms98_air_bonus
+				bonus = 0.75
+				uses = 2
+				category = light_fighter
+			}
+			air_experience = 30
+		}
+	}
+
+	focus = {
+		id = PRC_ms98_carrier_killer_missiles
+		icon = GFX_ms98_focus_antiship
+		prerequisite = {
+			focus = PRC_ms98_doctrine_info_combined
+			focus = PRC_ms98_doctrine_a2ad
+		}
+		x = 22
+		y = 4
+		cost = 10
+		ai_will_do = { factor = 45 }
+		completion_reward = {
+			add_ideas = ms98_coastal_missile_net_idea
+			navy_experience = 30
+			609 = {
+				add_building_construction = {
+					type = coastal_bunker
+					level = 2
+					province = 10068
+					instant_build = yes
+				}
+			}
+			743 = {
+				add_building_construction = {
+					type = coastal_bunker
+					level = 2
+					province = 10000
+					instant_build = yes
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = PRC_ms98_northern_border_alert
+		icon = GFX_ms98_focus_north_alert
+		prerequisite = { focus = PRC_ms98_modern_armor_brigades }
+		prerequisite = { focus = PRC_ms98_modern_air_superiority }
+		prerequisite = { focus = PRC_ms98_carrier_killer_missiles }
+		x = 19
+		y = 5
+		cost = 10
+		ai_will_do = { factor = 60 }
+		completion_reward = {
+			add_ideas = ms98_northern_bastion_idea
+			717 = {
+				add_building_construction = {
+					type = air_base
+					level = 2
+					instant_build = yes
+				}
+			}
+			716 = {
+				add_building_construction = {
+					type = arms_factory
+					level = 2
+					instant_build = yes
+				}
+			}
+		}
+	}
+
+	# ==========================================================
+	# 第四支柱：「星火」宏原子聚变与炎帝号空间站 (x = 25..29)
+	# ==========================================================
+	focus = {
+		id = PRC_ms98_basic_physics_breakthrough
+		icon = GFX_ms98_focus_physics_863
+		x = 27
+		y = 0
+		cost = 10
+		ai_will_do = { factor = 65 }
+		completion_reward = {
+			add_tech_bonus = {
+				name = PRC_ms98_physics_bonus
+				bonus = 0.75
+				uses = 1
+				category = electronics
+			}
+			add_to_variable = { var = ms98_fusion_progress value = 15 }
+			clamp_variable = { var = ms98_fusion_progress min = 0 max = 100 }
+		}
+	}
+
+	focus = {
+		id = PRC_ms98_macro_atomic_fusion_verify
+		icon = GFX_ms98_focus_macro_fusion
+		prerequisite = { focus = PRC_ms98_basic_physics_breakthrough }
+		available = {
+			OR = {
+				has_global_flag = ms98_ev_starfire_1999_fired
+				date > 1999.1.1
+			}
+		}
+		x = 27
+		y = 1
+		cost = 10
+		ai_will_do = { factor = 85 }
+		completion_reward = {
+			set_country_flag = ms98_starfire_active
+			add_to_variable = { var = ms98_fusion_progress value = 25 }
+			clamp_variable = { var = ms98_fusion_progress min = 0 max = 100 }
+			add_political_power = 50
+		}
+	}
+
+	focus = {
+		id = PRC_ms98_yandi_station_program
+		icon = GFX_ms98_focus_yandi_prog
+		prerequisite = { focus = PRC_ms98_macro_atomic_fusion_verify }
+		x = 27
+		y = 2
+		cost = 10
+		ai_will_do = { factor = 90 }
+		completion_reward = {
+			set_country_flag = ms98_yandi_launched_plan
+			add_to_variable = { var = ms98_yandi_progress value = 30 }
+			clamp_variable = { var = ms98_yandi_progress min = 0 max = 100 }
+			country_event = { id = ms98_story.17 }
+		}
+	}
+
+	focus = {
+		id = PRC_ms98_fusion_civil_energy
+		icon = GFX_ms98_focus_fusion_civil
+		prerequisite = { focus = PRC_ms98_yandi_station_program }
+		mutually_exclusive = { focus = PRC_ms98_high_energy_em_research }
+		x = 25
+		y = 3
+		cost = 10
+		ai_will_do = { factor = 45 }
+		completion_reward = {
+			add_ideas = ms98_macro_fusion_civil_grid
+			add_to_variable = { var = ms98_fusion_progress value = 20 }
+			clamp_variable = { var = ms98_fusion_progress min = 0 max = 100 }
+		}
+	}
+
+	focus = {
+		id = PRC_ms98_high_energy_em_research
+		icon = GFX_ms98_focus_em_pulse
+		prerequisite = { focus = PRC_ms98_yandi_station_program }
+		mutually_exclusive = { focus = PRC_ms98_fusion_civil_energy }
+		x = 29
+		y = 3
+		cost = 10
+		ai_will_do = { factor = 55 }
+		completion_reward = {
+			add_ideas = ms98_high_energy_em_prep
+			add_to_variable = { var = ms98_yandi_progress value = 20 }
+			clamp_variable = { var = ms98_yandi_progress min = 0 max = 100 }
+		}
+	}
+
+	focus = {
+		id = PRC_ms98_yandi_orbital_docking
+		icon = GFX_ms98_focus_yandi_dock
+		prerequisite = {
+			focus = PRC_ms98_fusion_civil_energy
+			focus = PRC_ms98_high_energy_em_research
+		}
+		x = 27
+		y = 4
+		cost = 10
+		ai_will_do = { factor = 85 }
+		completion_reward = {
+			add_to_variable = { var = ms98_yandi_progress value = 25 }
+			clamp_variable = { var = ms98_yandi_progress min = 0 max = 100 }
+			add_to_variable = { var = ms98_fusion_progress value = 15 }
+			clamp_variable = { var = ms98_fusion_progress min = 0 max = 100 }
+			add_stability = 0.05
+			add_war_support = 0.05
+		}
+	}
+
+	focus = {
+		id = PRC_ms98_full_spectrum_doctrine_seed
+		icon = GFX_ms98_focus_full_spectrum
+		prerequisite = { focus = PRC_ms98_yandi_orbital_docking }
+		x = 27
+		y = 5
+		cost = 10
+		ai_will_do = { factor = 90 }
+		completion_reward = {
+			add_ideas = ms98_full_spectrum_plan_idea
+			set_country_flag = ms98_full_spectrum_theory_unlocked
+		}
+	}
+
+	# ==========================================================
+	# 第五支柱：周边危机、抗洪三峡联动与迈向新千年 (x = 32..36)
+	# ==========================================================
+	focus = {
+		id = PRC_ms98_three_gorges_accel
+		icon = GFX_ms98_focus_tgd_accel
+		x = 34
+		y = 0
+		cost = 10
+		ai_will_do = { factor = 55 }
+		completion_reward = {
+			add_political_power = 40
+			add_to_variable = { var = ms98_tgd_water value = 10 }
+			1037 = {
+				add_building_construction = {
+					type = infrastructure
+					level = 1
+					instant_build = yes
+				}
+			}
+			620 = {
+				add_building_construction = {
+					type = infrastructure
+					level = 1
+					instant_build = yes
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = PRC_ms98_flood98_national_mobilization
+		icon = GFX_ms98_focus_flood_98
+		prerequisite = { focus = PRC_ms98_three_gorges_accel }
+		available = {
+			OR = {
+				has_global_flag = ms98_ev_flood98_fired
+				date > 1998.6.1
+			}
+		}
+		x = 32
+		y = 1
+		cost = 5
+		ai_will_do = { factor = 100 }
+		completion_reward = {
+			add_to_variable = { var = ms98_flood_levee value = 18 }
+			clamp_variable = { var = ms98_flood_levee min = 0 max = 100 }
+			add_stability = 0.04
+			add_war_support = 0.04
+			add_timed_idea = {
+				idea = ms98_flood_rail_priority_idea
+				days = 120
+			}
+		}
+	}
+
+	focus = {
+		id = PRC_ms98_overseas_evacuation_shield
+		icon = GFX_ms98_focus_evac_shield
+		prerequisite = { focus = PRC_ms98_three_gorges_accel }
+		available = {
+			OR = {
+				has_global_flag = ms98_ev_indonesia_may_fired
+				date > 1998.5.1
+			}
+		}
+		x = 36
+		y = 1
+		cost = 5
+		ai_will_do = { factor = 75 }
+		completion_reward = {
+			add_ideas = ms98_overseas_shield_idea
+			navy_experience = 20
+		}
+	}
+
+	focus = {
+		id = PRC_ms98_belgrade_embassy_resolve
+		icon = GFX_ms98_focus_belgrade_rage
+		prerequisite = { focus = PRC_ms98_flood98_national_mobilization }
+		prerequisite = { focus = PRC_ms98_overseas_evacuation_shield }
+		available = {
+			OR = {
+				has_global_flag = ms98_ev_belgrade_fired
+				date > 1999.5.1
+			}
+		}
+		x = 34
+		y = 2
+		cost = 5
+		ai_will_do = { factor = 95 }
+		completion_reward = {
+			add_ideas = ms98_belgrade_fury_idea
+			add_war_support = 0.10
+		}
+	}
+
+	focus = {
+		id = PRC_ms98_counter_russia_nato_encircle
+		icon = GFX_ms98_focus_north_encircle
+		prerequisite = { focus = PRC_ms98_belgrade_embassy_resolve }
+		x = 32
+		y = 3
+		cost = 10
+		ai_will_do = { factor = 60 }
+		completion_reward = {
+			add_opinion_modifier = {
+				target = SOV
+				modifier = hostile_status
+			}
+			714 = {
+				add_building_construction = {
+					type = infrastructure
+					level = 1
+					instant_build = yes
+				}
+			}
+			717 = {
+				add_building_construction = {
+					type = arms_factory
+					level = 1
+					instant_build = yes
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = PRC_ms98_y2k_digital_defense
+		icon = GFX_ms98_focus_y2k_def
+		prerequisite = { focus = PRC_ms98_belgrade_embassy_resolve }
+		x = 36
+		y = 3
+		cost = 5
+		ai_will_do = { factor = 80 }
+		completion_reward = {
+			set_country_flag = ms98_y2k_prepared
+			if = {
+				limit = { has_idea = ms98_y2k_bug_crisis_idea }
+				remove_ideas = ms98_y2k_bug_crisis_idea
+			}
+			add_ideas = ms98_y2k_immune_dividend_idea
+		}
+	}
+
+	focus = {
+		id = PRC_ms98_millennium_dawn_summit
+		icon = GFX_ms98_focus_dawn_2000
+		prerequisite = { focus = PRC_ms98_counter_russia_nato_encircle }
+		prerequisite = { focus = PRC_ms98_y2k_digital_defense }
+		x = 34
+		y = 4
+		cost = 10
+		ai_will_do = { factor = 90 }
+		completion_reward = {
+			add_political_power = 120
+			add_stability = 0.05
+			add_war_support = 0.05
+			add_ideas = ms98_millennium_readiness_idea
+			set_country_flag = ms98_act1_completed
+		}
+	}
+}

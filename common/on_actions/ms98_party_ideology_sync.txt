@@ -1,0 +1,58 @@
+# Auto-sync legacy savegames so all 41 named 1998 countries switch from vanilla
+# sub-ideologies to their custom party dossier sub-ideology on the next daily tick.
+on_actions = {
+	on_daily = {
+		effect = {
+			if = {
+				limit = {
+					NOT = { has_global_flag = ms98_party_subideologies_synced_v1 }
+				}
+				set_global_flag = ms98_party_subideologies_synced_v1
+
+				PRC = { if = { limit = { has_government = communism  OR = { has_country_leader_ideology = marxism has_country_leader_ideology = leninism has_country_leader_ideology = stalinism } } set_country_leader_ideology = ms98_chinese_socialism } }
+				PRK = { if = { limit = { has_government = communism  OR = { has_country_leader_ideology = stalinism has_country_leader_ideology = marxism has_country_leader_ideology = leninism } } set_country_leader_ideology = ms98_prk_juche_socialism } }
+				VIN = { if = { limit = { has_government = communism  OR = { has_country_leader_ideology = marxism has_country_leader_ideology = leninism has_country_leader_ideology = stalinism } } set_country_leader_ideology = ms98_vin_doi_moi_socialism } }
+				LAO = { if = { limit = { has_government = communism  OR = { has_country_leader_ideology = marxism has_country_leader_ideology = leninism has_country_leader_ideology = stalinism } } set_country_leader_ideology = ms98_lao_peoples_democracy } }
+
+				USA = { if = { limit = { has_government = democratic OR = { has_country_leader_ideology = liberalism has_country_leader_ideology = conservatism has_country_leader_ideology = socialism } } set_country_leader_ideology = ms98_usa_new_democrat } }
+				SOV = { if = { limit = { has_government = democratic OR = { has_country_leader_ideology = conservatism has_country_leader_ideology = liberalism has_country_leader_ideology = socialism } } set_country_leader_ideology = ms98_sov_our_home_russia } }
+				KOR = { if = { limit = { has_government = democratic OR = { has_country_leader_ideology = liberalism has_country_leader_ideology = conservatism has_country_leader_ideology = socialism } } set_country_leader_ideology = ms98_kor_new_politics } }
+				JAP = { if = { limit = { has_government = democratic OR = { has_country_leader_ideology = conservatism has_country_leader_ideology = liberalism has_country_leader_ideology = socialism } } set_country_leader_ideology = ms98_jap_ldp_conservatism } }
+				ENG = { if = { limit = { has_government = democratic OR = { has_country_leader_ideology = socialism has_country_leader_ideology = liberalism has_country_leader_ideology = conservatism } } set_country_leader_ideology = ms98_eng_new_labour } }
+				FRA = { if = { limit = { has_government = democratic OR = { has_country_leader_ideology = conservatism has_country_leader_ideology = liberalism has_country_leader_ideology = socialism } } set_country_leader_ideology = ms98_fra_gaullism } }
+				GER = { if = { limit = { has_government = democratic OR = { has_country_leader_ideology = conservatism has_country_leader_ideology = liberalism has_country_leader_ideology = socialism } } set_country_leader_ideology = ms98_ger_christian_democracy } }
+				ITA = { if = { limit = { has_government = democratic OR = { has_country_leader_ideology = liberalism has_country_leader_ideology = conservatism has_country_leader_ideology = socialism } } set_country_leader_ideology = ms98_ita_olive_tree } }
+				CHI = { if = { limit = { has_government = democratic OR = { has_country_leader_ideology = conservatism has_country_leader_ideology = liberalism has_country_leader_ideology = socialism } } set_country_leader_ideology = ms98_chi_kmt_reform } }
+				RAJ = { if = { limit = { has_government = democratic OR = { has_country_leader_ideology = socialism has_country_leader_ideology = liberalism has_country_leader_ideology = conservatism } } set_country_leader_ideology = ms98_raj_united_front } }
+				CAN = { if = { limit = { has_government = democratic OR = { has_country_leader_ideology = liberalism has_country_leader_ideology = conservatism has_country_leader_ideology = socialism } } set_country_leader_ideology = ms98_can_liberal_centrism } }
+				AST = { if = { limit = { has_government = democratic OR = { has_country_leader_ideology = conservatism has_country_leader_ideology = liberalism has_country_leader_ideology = socialism } } set_country_leader_ideology = ms98_ast_liberal_coalition } }
+				UKR = { if = { limit = { has_government = democratic OR = { has_country_leader_ideology = conservatism has_country_leader_ideology = liberalism has_country_leader_ideology = socialism } } set_country_leader_ideology = ms98_ukr_presidential_centrism } }
+				POL = { if = { limit = { has_government = democratic OR = { has_country_leader_ideology = socialism has_country_leader_ideology = liberalism has_country_leader_ideology = conservatism } } set_country_leader_ideology = ms98_pol_social_democracy } }
+				TUR = { if = { limit = { has_government = democratic OR = { has_country_leader_ideology = conservatism has_country_leader_ideology = liberalism has_country_leader_ideology = socialism } } set_country_leader_ideology = ms98_tur_motherland_coalition } }
+				SAF = { if = { limit = { has_government = democratic OR = { has_country_leader_ideology = socialism has_country_leader_ideology = liberalism has_country_leader_ideology = conservatism } } set_country_leader_ideology = ms98_saf_anc_democracy } }
+				BRA = { if = { limit = { has_government = democratic OR = { has_country_leader_ideology = socialism has_country_leader_ideology = liberalism has_country_leader_ideology = conservatism } } set_country_leader_ideology = ms98_bra_psdb_reform } }
+				SPR = { if = { limit = { has_government = democratic OR = { has_country_leader_ideology = conservatism has_country_leader_ideology = liberalism has_country_leader_ideology = socialism } } set_country_leader_ideology = ms98_spr_peoples_party } }
+				ISR = { if = { limit = { has_government = democratic OR = { has_country_leader_ideology = conservatism has_country_leader_ideology = liberalism has_country_leader_ideology = socialism } } set_country_leader_ideology = ms98_isr_likud_nationalism } }
+				MEX = { if = { limit = { has_government = democratic OR = { has_country_leader_ideology = liberalism has_country_leader_ideology = conservatism has_country_leader_ideology = socialism } } set_country_leader_ideology = ms98_mex_pri_institutionalism } }
+				MON = { if = { limit = { has_government = democratic OR = { has_country_leader_ideology = conservatism has_country_leader_ideology = liberalism has_country_leader_ideology = socialism } } set_country_leader_ideology = ms98_mon_democratic_union } }
+				SIA = { if = { limit = { has_government = democratic OR = { has_country_leader_ideology = liberalism has_country_leader_ideology = conservatism has_country_leader_ideology = socialism } } set_country_leader_ideology = ms98_sia_democrat_reform } }
+				PHI = { if = { limit = { has_government = democratic OR = { has_country_leader_ideology = conservatism has_country_leader_ideology = liberalism has_country_leader_ideology = socialism } } set_country_leader_ideology = ms98_phi_lakas_cmd } }
+
+				PAK = { if = { limit = { has_government = neutrality OR = { has_country_leader_ideology = centrism has_country_leader_ideology = despotism has_country_leader_ideology = moderatism } } set_country_leader_ideology = ms98_pak_pml_conservatism } }
+				YUG = { if = { limit = { has_government = neutrality OR = { has_country_leader_ideology = despotism has_country_leader_ideology = centrism has_country_leader_ideology = moderatism } } set_country_leader_ideology = ms98_yug_sps_nationalism } }
+				PER = { if = { limit = { has_government = neutrality OR = { has_country_leader_ideology = moderatism has_country_leader_ideology = despotism has_country_leader_ideology = centrism } } set_country_leader_ideology = ms98_per_islamic_reformism } }
+				SAU = { if = { limit = { has_government = neutrality OR = { has_country_leader_ideology = despotism has_country_leader_ideology = centrism has_country_leader_ideology = moderatism } } set_country_leader_ideology = ms98_sau_house_of_saud } }
+				BLR = { if = { limit = { has_government = neutrality OR = { has_country_leader_ideology = despotism has_country_leader_ideology = centrism has_country_leader_ideology = moderatism } } set_country_leader_ideology = ms98_blr_presidential_vertical } }
+				IRQ = { if = { limit = { has_government = neutrality OR = { has_country_leader_ideology = despotism has_country_leader_ideology = centrism has_country_leader_ideology = moderatism } } set_country_leader_ideology = ms98_irq_baathism } }
+				INS = { if = { limit = { has_government = neutrality OR = { has_country_leader_ideology = despotism has_country_leader_ideology = centrism has_country_leader_ideology = moderatism } } set_country_leader_ideology = ms98_ins_golkar_new_order } }
+				EGY = { if = { limit = { has_government = neutrality OR = { has_country_leader_ideology = despotism has_country_leader_ideology = centrism has_country_leader_ideology = moderatism } } set_country_leader_ideology = ms98_egy_ndp_statism } }
+				KAZ = { if = { limit = { has_government = neutrality OR = { has_country_leader_ideology = despotism has_country_leader_ideology = centrism has_country_leader_ideology = moderatism } } set_country_leader_ideology = ms98_kaz_nazarbayev_statism } }
+				MAL = { if = { limit = { has_government = neutrality OR = { has_country_leader_ideology = centrism has_country_leader_ideology = despotism has_country_leader_ideology = moderatism } } set_country_leader_ideology = ms98_mal_barisan_nasional } }
+				SNG = { if = { limit = { has_government = neutrality OR = { has_country_leader_ideology = centrism has_country_leader_ideology = despotism has_country_leader_ideology = moderatism } } set_country_leader_ideology = ms98_sng_pap_meritocracy } }
+				BRM = { if = { limit = { has_government = neutrality OR = { has_country_leader_ideology = despotism has_country_leader_ideology = centrism has_country_leader_ideology = moderatism } } set_country_leader_ideology = ms98_brm_spdc_junta } }
+				CAM = { if = { limit = { has_government = neutrality OR = { has_country_leader_ideology = despotism has_country_leader_ideology = centrism has_country_leader_ideology = moderatism } } set_country_leader_ideology = ms98_cam_cpp_dominance } }
+				BRN = { if = { limit = { has_government = neutrality OR = { has_country_leader_ideology = despotism has_country_leader_ideology = centrism has_country_leader_ideology = moderatism } } set_country_leader_ideology = ms98_brn_mib_monarchy } }
+			}
+		}
+	}
+}

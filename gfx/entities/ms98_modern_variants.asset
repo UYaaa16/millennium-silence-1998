@@ -1,0 +1,39 @@
+## Asian Modern City Variant B Entities
+
+entity = {
+	name = "asia_city_01b_entity"
+	pdxmesh = "asia_city_01b"
+	scale = 0.2
+}
+
+entity = {
+	name = "asia_city_02b_entity"
+	pdxmesh = "asia_city_02b"
+	scale = 1
+}
+
+entity = {
+	name = "asia_city_03b_entity"
+	pdxmesh = "asia_city_03b"
+	scale = 0.3
+	locator = { name = "damage_locator_01"	position = { 0.4 0.0 0.4 } }
+	locator = { name = "damage_locator_02"	position = { -0.1 0.0 -0.3 } }
+	locator = { name = "damage_locator_03"	position = { 0.3 0.0 0.5 } }
+	locator = { name = "damage_locator_04"	position = { -0.15 0.0 -0.2 } }
+
+	default_state = "idle"
+	state = { name = "idle" }
+	state = { name = "damaged"
+		event = { time = 0.1 node="damage_locator_03" particle = "city_smoke_particle" }
+	}
+	state = { name = "burning"
+		event = { time = 0.1 node="damage_locator_01" particle = "city_fire_l_particle" }
+		event = { time = 0.2 node="damage_locator_02" particle = "city_fire_2_particle" }
+	}
+}
+
+entity = {
+	name = "asia_city_04b_entity"
+	pdxmesh = "asia_city_04b"
+	scale = 1
+}

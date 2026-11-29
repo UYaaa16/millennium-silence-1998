@@ -1,0 +1,285 @@
+on_actions = {
+	on_startup = {
+		effect = {
+			# 1. 全局无核世界观约束（为后续全频带阻塞干扰与现代常规决战留出舞台）
+			every_country = {
+				limit = {
+					OR = {
+						is_major = yes
+						tag = PRC
+						tag = USA
+						tag = SOV
+						tag = ENG
+						tag = FRA
+						tag = GER
+						tag = JAP
+						tag = KOR
+						tag = PRK
+						tag = RAJ
+						tag = PAK
+						tag = ISR
+						tag = CHI
+					}
+				}
+				add_ideas = ms98_no_nuclear_world_idea
+			}
+
+			# 2. 1998 亚洲金融风暴差异化冲击 & 全球主要大国开局精神
+			KOR = { add_ideas = ms98_afc_severe_idea }
+			INS = { add_ideas = ms98_afc_severe_idea }
+			SIA = { add_ideas = ms98_afc_severe_idea }
+			MAL = { add_ideas = ms98_afc_severe_idea }
+			JAP = { add_ideas = ms98_afc_medium_idea }
+			SNG = { add_ideas = ms98_afc_medium_idea }
+			PHI = { add_ideas = ms98_afc_medium_idea }
+			CHI = { add_ideas = ms98_afc_medium_idea }
+			USA = { add_ideas = ms98_usa_unipolar_hegemon_1998 }
+			SOV = { add_ideas = ms98_sov_post_soviet_crisis_1998 }
+			PRK = { add_ideas = ms98_prk_arduous_march_1998 }
+
+			# 3. 初始化中国大工程与抗洪动态仪表盘变量
+			PRC = {
+				set_variable = { var = ms98_tgd_stage value = 1 }
+				set_variable = { var = ms98_tgd_water value = 66 }
+				set_variable = { var = ms98_tgd_resettlement value = 35 }
+				set_variable = { var = ms98_tgd_gw value = 0 }
+
+				set_variable = { var = ms98_flood_levee value = 65 }
+				set_variable = { var = ms98_flood_waves_cleared value = 0 }
+
+				set_variable = { var = ms98_fusion_progress value = 0 }
+				set_variable = { var = ms98_yandi_progress value = 0 }
+			}
+		}
+	}
+
+	# ==========================================================
+	# 第一幕（1998–2000.03）历史与架空时间轴事件引擎
+	# 彻底移除 1998.1.2 秒开战逻辑，改为沉浸式筹备→危机→大战推进
+	# ==========================================================
+	on_daily_PRC = {
+		effect = {
+			# 1998.01.05 开篇简报
+			if = {
+				limit = {
+					date > 1998.1.4
+					NOT = { has_global_flag = ms98_ev_prologue_fired }
+				}
+				set_global_flag = ms98_ev_prologue_fired
+				PRC = { country_event = { id = ms98_story.1 } }
+			}
+
+			# 1998.02.15 台海危机余波告警
+			if = {
+				limit = {
+					date > 1998.2.14
+					NOT = { has_global_flag = ms98_ev_strait_echo_fired }
+				}
+				set_global_flag = ms98_ev_strait_echo_fired
+				PRC = { country_event = { id = ms98_story.2 } }
+			}
+
+			# 1998.05.13 印度尼西亚黑色五月事件
+			if = {
+				limit = {
+					date > 1998.5.12
+					NOT = { has_global_flag = ms98_ev_indonesia_may_fired }
+				}
+				set_global_flag = ms98_ev_indonesia_may_fired
+				PRC = { country_event = { id = ms98_story.3 } }
+			}
+
+			# 1998.06.15 1998特大洪水爆发（激活抗洪大决议组）
+			if = {
+				limit = {
+					date > 1998.6.14
+					NOT = { has_global_flag = ms98_ev_flood98_fired }
+				}
+				set_global_flag = ms98_ev_flood98_fired
+				PRC = { country_event = { id = ms98_story.4 } }
+			}
+
+			# 1998.08.15 香港金融保卫战高潮
+			if = {
+				limit = {
+					date > 1998.8.14
+					NOT = { has_global_flag = ms98_ev_hk_finance_fired }
+				}
+				set_global_flag = ms98_ev_hk_finance_fired
+				PRC = { country_event = { id = ms98_story.6 } }
+			}
+
+			# 1999.02.01 宏观材料突破：宏原子聚变理论确立 & 炎帝号立项
+			if = {
+				limit = {
+					date > 1999.1.31
+					NOT = { has_global_flag = ms98_ev_starfire_1999_fired }
+				}
+				set_global_flag = ms98_ev_starfire_1999_fired
+				PRC = { country_event = { id = ms98_story.8 } }
+			}
+
+			# 1999.04.01 俄罗斯亲西方政府上台并加入北约、中俄关系降至冰点
+			if = {
+				limit = {
+					date > 1999.3.31
+					NOT = { has_global_flag = ms98_ev_russia_nato_fired }
+				}
+				set_global_flag = ms98_ev_russia_nato_fired
+				PRC = { country_event = { id = ms98_story.9 } }
+				news_event = { id = ms98_story.19 days = 1 }
+			}
+
+			# 1999.05.08 中国驻南联盟大使馆遭北约轰炸
+			if = {
+				limit = {
+					date > 1999.5.7
+					NOT = { has_global_flag = ms98_ev_belgrade_fired }
+				}
+				set_global_flag = ms98_ev_belgrade_fired
+				PRC = { country_event = { id = ms98_story.10 } }
+			}
+
+			# 1999.07.01 亚洲金融危机退潮（清除亚洲各国AFC Debuff）
+			if = {
+				limit = {
+					date > 1999.6.30
+					NOT = { has_global_flag = ms98_ev_afc_end_fired }
+				}
+				set_global_flag = ms98_ev_afc_end_fired
+				PRC = { country_event = { id = ms98_story.11 } }
+			}
+
+			# 1999.08.25 第二次车臣战争新闻
+			if = {
+				limit = {
+					date > 1999.8.24
+					NOT = { has_global_flag = ms98_ev_chechnya_fired }
+				}
+				set_global_flag = ms98_ev_chechnya_fired
+				news_event = { id = ms98_story.20 }
+			}
+
+			# 1999.10.01 新中国成立五十周年大庆提示
+			if = {
+				limit = {
+					date > 1999.9.30
+					NOT = { has_global_flag = ms98_ev_50th_anniv_fired }
+				}
+				set_global_flag = ms98_ev_50th_anniv_fired
+				PRC = { country_event = { id = ms98_story.12 } }
+			}
+
+			# 1999.11.15 中美入世谈判因美方阻挠最终破裂
+			if = {
+				limit = {
+					date > 1999.11.14
+					NOT = { has_global_flag = ms98_ev_wto_blocked_fired }
+				}
+				set_global_flag = ms98_ev_wto_blocked_fired
+				PRC = { country_event = { id = ms98_story.13 } }
+			}
+
+			# 1999.12.20 澳门回归前奏事件（解锁立即收回或正式典礼）
+			if = {
+				limit = {
+					date > 1999.12.19
+					NOT = { has_global_flag = ms98_ev_macau_fired }
+				}
+				set_global_flag = ms98_ev_macau_fired
+				PRC = { country_event = { id = ms98_story.14 } }
+			}
+
+			# 1999.12.31 全球千年虫危机爆发（各大国吃Debuff）
+			if = {
+				limit = {
+					date > 1999.12.30
+					NOT = { has_global_flag = ms98_ev_y2k_fired }
+				}
+				set_global_flag = ms98_ev_y2k_fired
+				PRC = { country_event = { id = ms98_story.15 } }
+				news_event = { id = ms98_story.21 days = 1 }
+			}
+
+			# 2000.03.01 第二幕序章：黄海北方界线炮声（朝鲜半岛危机预兆）
+			if = {
+				limit = {
+					date > 2000.2.28
+					NOT = { has_global_flag = ms98_ev_act2_prologue_fired }
+				}
+				set_global_flag = ms98_ev_act2_prologue_fired
+				PRC = { country_event = { id = ms98_story.18 } }
+				news_event = { id = ms98_story.22 days = 2 }
+			}
+
+			# ==========================================================
+			# 1998-1999 全球世界新闻时间线 (ms98_world.1..12)
+			# ==========================================================
+			if = {
+				limit = { date > 1998.2.7 NOT = { has_global_flag = ms98_wnews_nagano_fired } }
+				set_global_flag = ms98_wnews_nagano_fired
+				news_event = { id = ms98_world.1 }
+			}
+			if = {
+				limit = { date > 1998.5.11 NOT = { has_global_flag = ms98_wnews_south_asia_fired } }
+				set_global_flag = ms98_wnews_south_asia_fired
+				news_event = { id = ms98_world.2 }
+			}
+			if = {
+				limit = { date > 1998.5.20 NOT = { has_global_flag = ms98_wnews_suharto_fired } }
+				set_global_flag = ms98_wnews_suharto_fired
+				INS = { add_stability = -0.05 }
+				news_event = { id = ms98_world.3 }
+			}
+			if = {
+				limit = { date > 1998.7.12 NOT = { has_global_flag = ms98_wnews_wc98_fired } }
+				set_global_flag = ms98_wnews_wc98_fired
+				news_event = { id = ms98_world.4 }
+			}
+			if = {
+				limit = { date > 1998.8.17 NOT = { has_global_flag = ms98_wnews_rus_default_fired } }
+				set_global_flag = ms98_wnews_rus_default_fired
+				SOV = {
+					add_stability = -0.05
+					add_political_power = -50
+				}
+				news_event = { id = ms98_world.5 }
+			}
+			if = {
+				limit = { date > 1998.11.20 NOT = { has_global_flag = ms98_wnews_iss_fired } }
+				set_global_flag = ms98_wnews_iss_fired
+				news_event = { id = ms98_world.6 }
+			}
+			if = {
+				limit = { date > 1998.12.16 NOT = { has_global_flag = ms98_wnews_desert_fox_fired } }
+				set_global_flag = ms98_wnews_desert_fox_fired
+				news_event = { id = ms98_world.7 }
+			}
+			if = {
+				limit = { date > 1999.1.1 NOT = { has_global_flag = ms98_wnews_euro_fired } }
+				set_global_flag = ms98_wnews_euro_fired
+				news_event = { id = ms98_world.8 }
+			}
+			if = {
+				limit = { date > 1999.3.11 NOT = { has_global_flag = ms98_wnews_nato_east_fired } }
+				set_global_flag = ms98_wnews_nato_east_fired
+				news_event = { id = ms98_world.9 }
+			}
+			if = {
+				limit = { date > 1999.3.24 NOT = { has_global_flag = ms98_wnews_kosovo_fired } }
+				set_global_flag = ms98_wnews_kosovo_fired
+				news_event = { id = ms98_world.10 }
+			}
+			if = {
+				limit = { date > 1999.6.15 NOT = { has_global_flag = ms98_wnews_yeonpyeong_fired } }
+				set_global_flag = ms98_wnews_yeonpyeong_fired
+				news_event = { id = ms98_world.11 }
+			}
+			if = {
+				limit = { date > 1999.12.30 NOT = { has_global_flag = ms98_wnews_kremlin_fired } }
+				set_global_flag = ms98_wnews_kremlin_fired
+				news_event = { id = ms98_world.12 }
+			}
+		}
+	}
+}

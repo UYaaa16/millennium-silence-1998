@@ -1,0 +1,433 @@
+add_namespace = ms98_story
+
+# 1998.01.05 - Asian Financial Crisis & RMB Stability
+country_event = {
+	id = ms98_story.1
+	title = ms98_story.1.t
+	desc = ms98_story.1.d
+	picture = GFX_report_event_ms98_1998_beijing
+
+	is_triggered_only = yes
+
+	option = {
+		name = ms98_story.1.a
+		add_political_power = 40
+		add_stability = 0.02
+	}
+	option = {
+		name = ms98_story.1.b
+		add_political_power = 20
+		add_command_power = 15
+	}
+}
+
+# 1998.03.10 - 9th NPC & State Council Reform
+country_event = {
+	id = ms98_story.2
+	title = ms98_story.2.t
+	desc = ms98_story.2.d
+	picture = GFX_report_event_ms98_1998_beijing
+
+	is_triggered_only = yes
+
+	option = {
+		name = ms98_story.2.a
+		add_political_power = 35
+		add_stability = 0.02
+	}
+}
+
+# 1998.05.14 - Indonesia Black May Crisis
+country_event = {
+	id = ms98_story.3
+	title = ms98_story.3.t
+	desc = ms98_story.3.d
+	picture = GFX_report_event_ms98_jakarta
+
+	is_triggered_only = yes
+
+	option = {
+		name = ms98_story.3.a
+		set_country_flag = ms98_jakarta_crisis_active
+		add_timed_idea = {
+			idea = ms98_overseas_outrage_idea
+			days = 120
+		}
+		add_war_support = 0.03
+		add_political_power = 15
+	}
+	option = {
+		name = ms98_story.3.b
+		set_country_flag = ms98_jakarta_evac_done
+		add_command_power = -15
+		add_manpower = 6000
+		add_war_support = 0.04
+	}
+}
+
+# 1998.06.15 - 1998 Yangtze & Nenjiang Catastrophic Flood
+country_event = {
+	id = ms98_story.4
+	title = ms98_story.4.t
+	desc = ms98_story.4.d
+	picture = GFX_report_event_ms98_flood98
+
+	is_triggered_only = yes
+
+	option = {
+		name = ms98_story.4.a
+		set_country_flag = ms98_flood_98_active
+		add_ideas = ms98_flood_98_active_idea
+		activate_mission = ms98_flood_wave_1_wuhan
+		add_war_support = 0.03
+	}
+}
+
+# Focus Event - SOE Reform Crossroads
+country_event = {
+	id = ms98_story.5
+	title = ms98_story.5.t
+	desc = ms98_story.5.d
+	picture = GFX_report_event_ms98_1998_beijing
+
+	is_triggered_only = yes
+
+	option = {
+		name = ms98_story.5.a
+		add_political_power = 30
+	}
+	option = {
+		name = ms98_story.5.b
+		add_stability = 0.03
+	}
+}
+
+# 1998.08.15 - Hong Kong Financial Defense Battle
+country_event = {
+	id = ms98_story.6
+	title = ms98_story.6.t
+	desc = ms98_story.6.d
+	picture = GFX_report_event_ms98_hk_finance
+
+	is_triggered_only = yes
+
+	option = {
+		name = ms98_story.6.a
+		set_country_flag = ms98_hk_attack_active
+		add_timed_idea = {
+			idea = ms98_hk_speculator_siege_idea
+			days = 180
+		}
+		add_political_power = 20
+	}
+}
+
+# 1998 Flood Conclusion
+country_event = {
+	id = ms98_story.7
+	title = ms98_story.7.t
+	desc = ms98_story.7.d
+	picture = GFX_report_event_ms98_flood98
+
+	is_triggered_only = yes
+
+	option = {
+		name = ms98_story.7.a
+		remove_ideas = ms98_flood_98_active_idea
+		if = {
+			limit = { has_country_flag = ms98_flood_98_triumph }
+			add_ideas = ms98_flood_98_heroic_spirit
+			add_stability = 0.05
+			add_war_support = 0.05
+			add_political_power = 75
+		}
+		else = {
+			add_ideas = ms98_flood_98_aftermath
+			add_stability = 0.02
+		}
+	}
+}
+
+# 1999.02.10 - Project Starfire & Macro-Atomic Breakthrough
+country_event = {
+	id = ms98_story.8
+	title = ms98_story.8.t
+	desc = ms98_story.8.d
+	picture = GFX_report_event_ms98_starfire
+
+	is_triggered_only = yes
+
+	option = {
+		name = ms98_story.8.a
+		set_country_flag = ms98_starfire_active
+		add_to_variable = { var = ms98_fusion_progress value = 10 }
+		add_tech_bonus = {
+			name = ms98_starfire_briefing
+			bonus = 0.75
+			uses = 1
+			category = electronics
+		}
+	}
+}
+
+# 1999.04.12 - Russia-NATO Rift Deepens
+country_event = {
+	id = ms98_story.9
+	title = ms98_story.9.t
+	desc = ms98_story.9.d
+	picture = GFX_report_event_ms98_belgrade
+
+	is_triggered_only = yes
+
+	option = {
+		name = ms98_story.9.a
+		add_war_support = 0.03
+		add_political_power = 20
+	}
+}
+
+# 1999.05.08 - Belgrade Embassy Bombing
+country_event = {
+	id = ms98_story.10
+	title = ms98_story.10.t
+	desc = ms98_story.10.d
+	picture = GFX_report_event_ms98_belgrade
+
+	is_triggered_only = yes
+
+	option = {
+		name = ms98_story.10.a
+		set_country_flag = ms98_belgrade_tragedy
+		add_war_support = 0.06
+		add_stability = -0.02
+		add_political_power = 40
+		add_opinion_modifier = { target = USA modifier = medium_decrease }
+	}
+}
+
+# 1999.06.20 - Sino-US WTO Negotiation Deadlock
+country_event = {
+	id = ms98_story.11
+	title = ms98_story.11.t
+	desc = ms98_story.11.d
+	picture = GFX_report_event_ms98_hk_finance
+
+	is_triggered_only = yes
+
+	option = {
+		name = ms98_story.11.a
+		set_country_flag = ms98_wto_stalled
+		add_timed_idea = {
+			idea = ms98_wto_deadlock_shock_idea
+			days = 180
+		}
+		add_political_power = 25
+		add_stability = 0.01
+	}
+}
+
+# 1999.10.01 - 50th National Day Anniversary Parade
+country_event = {
+	id = ms98_story.12
+	title = ms98_story.12.t
+	desc = ms98_story.12.d
+	picture = GFX_report_event_ms98_parade50
+
+	is_triggered_only = yes
+
+	option = {
+		name = ms98_story.12.a
+		if = {
+			limit = { NOT = { has_idea = ms98_parade_50th_pride } }
+			add_ideas = ms98_parade_50th_pride
+		}
+		add_stability = 0.05
+		add_war_support = 0.05
+		add_political_power = 50
+	}
+}
+
+# 1999.11.20 - Y2K National Infrastructure Alert
+country_event = {
+	id = ms98_story.13
+	title = ms98_story.13.t
+	desc = ms98_story.13.d
+	picture = GFX_report_event_ms98_starfire
+
+	is_triggered_only = yes
+
+	option = {
+		name = ms98_story.13.a
+		set_country_flag = ms98_y2k_alert_active
+		if = {
+			limit = { NOT = { has_country_flag = ms98_y2k_prepared } }
+			add_ideas = ms98_y2k_bug_crisis_idea
+		}
+		else = {
+			add_political_power = 30
+		}
+	}
+}
+
+# 1999.12.20 - Return of Macau
+country_event = {
+	id = ms98_story.14
+	title = ms98_story.14.t
+	desc = ms98_story.14.d
+	picture = GFX_report_event_ms98_macau
+
+	is_triggered_only = yes
+
+	option = {
+		name = ms98_story.14.a
+		if = {
+			limit = { 729 = { NOT = { is_owned_by = PRC } } }
+			PRC = {
+				transfer_state = 729
+				add_state_core = 729
+			}
+		}
+		add_stability = 0.05
+		add_political_power = 50
+	}
+}
+
+# 2000.01.01 - Millennium Dawn
+country_event = {
+	id = ms98_story.15
+	title = ms98_story.15.t
+	desc = ms98_story.15.d
+	picture = GFX_report_event_ms98_1998_beijing
+
+	is_triggered_only = yes
+
+	option = {
+		name = ms98_story.15.a
+		if = {
+			limit = { has_idea = ms98_y2k_bug_crisis_idea }
+			remove_ideas = ms98_y2k_bug_crisis_idea
+		}
+		add_political_power = 35
+		add_stability = 0.02
+	}
+}
+
+# Focus Event - 50th Parade PLA Review
+country_event = {
+	id = ms98_story.16
+	title = ms98_story.16.t
+	desc = ms98_story.16.d
+	picture = GFX_report_event_ms98_parade50
+
+	is_triggered_only = yes
+
+	option = {
+		name = ms98_story.16.a
+		army_experience = 25
+		air_experience = 15
+		add_doctrine_cost_reduction = {
+			name = ms98_parade_doctrine_review
+			cost_reduction = 0.5
+			uses = 1
+			category = land_doctrine
+		}
+	}
+}
+
+# Focus Event - Yandi Space Station Blueprint
+country_event = {
+	id = ms98_story.17
+	title = ms98_story.17.t
+	desc = ms98_story.17.d
+	picture = GFX_report_event_ms98_starfire
+
+	is_triggered_only = yes
+
+	option = {
+		name = ms98_story.17.a
+		add_to_variable = { var = ms98_yandi_progress value = 25 }
+		if = {
+			limit = { check_variable = { var = ms98_yandi_progress value = 100 compare = greater_than } }
+			set_variable = { var = ms98_yandi_progress value = 100 }
+		}
+		air_experience = 20
+	}
+}
+
+# 2000.03.01 - Act 2 Prologue: Yellow Sea & Korea NLL Escalation
+country_event = {
+	id = ms98_story.18
+	title = ms98_story.18.t
+	desc = ms98_story.18.d
+	picture = GFX_report_event_ms98_yellow_sea
+
+	is_triggered_only = yes
+
+	option = {
+		name = ms98_story.18.a
+		set_country_flag = ms98_act2_prologue_yellow_sea
+		add_ideas = ms98_yellow_sea_alert_idea
+		add_war_support = 0.04
+		add_political_power = 30
+	}
+}
+
+# Global News 19 - Russia-NATO Rift
+news_event = {
+	id = ms98_story.19
+	title = ms98_story.19.t
+	desc = ms98_story.19.d
+	picture = GFX_report_event_ms98_news_rus_nato
+
+	major = yes
+	is_triggered_only = yes
+
+	option = {
+		name = ms98_story.19.a
+	}
+}
+
+# Global News 20 - Kosovo War & Belgrade Shockwave
+news_event = {
+	id = ms98_story.20
+	title = ms98_story.20.t
+	desc = ms98_story.20.d
+	picture = GFX_report_event_ms98_news_rus_nato
+
+	major = yes
+	is_triggered_only = yes
+
+	option = {
+		name = ms98_story.20.a
+	}
+}
+
+# Global News 21 - Millennium Clock & Global Y2K
+news_event = {
+	id = ms98_story.21
+	title = ms98_story.21.t
+	desc = ms98_story.21.d
+	picture = GFX_report_event_ms98_news_y2k
+
+	major = yes
+	is_triggered_only = yes
+
+	option = {
+		name = ms98_story.21.a
+	}
+}
+
+# Global News 22 - Yellow Sea NLL Gunfire & Approaching Storms
+news_event = {
+	id = ms98_story.22
+	title = ms98_story.22.t
+	desc = ms98_story.22.d
+	picture = GFX_report_event_ms98_news_korea_spark
+
+	major = yes
+	is_triggered_only = yes
+
+	option = {
+		name = ms98_story.22.a
+	}
+}
