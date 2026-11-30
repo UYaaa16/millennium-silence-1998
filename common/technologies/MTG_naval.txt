@@ -199,6 +199,11 @@ technologies = {
 
 		start_year = 2002
 
+		path = {
+			leads_to_tech = ms98_nav_052d_aegis
+			research_cost_coeff = 1
+		}
+
 		folder = {
 			name = mtgnavalfolder
 			position = { x = 0 y = 20 }
@@ -925,6 +930,11 @@ technologies = {
 
 		start_year = 2002
 
+		path = {
+			leads_to_tech = ms98_nav_055_cruiser
+			research_cost_coeff = 1
+		}
+
 		folder = {
 			name = mtgnavalfolder
 			position = {  x = -1 y = 20 }
@@ -1313,6 +1323,11 @@ technologies = {
 
 		start_year = 2002
 
+		path = {
+			leads_to_tech = ms98_nav_arsenal_ship
+			research_cost_coeff = 1
+		}
+
 		folder = {
 			name = mtgnavalfolder
 			position = {  x = 0 y = 20 }
@@ -1678,6 +1693,11 @@ early_ship_hull_carrier = {
 
 		start_year = 2002
 
+		path = {
+			leads_to_tech = ms98_nav_emals_carrier
+			research_cost_coeff = 1
+		}
+
 		folder = {
 			name = mtgnavalfolder
 			position = {  x = -1 y = 20 }
@@ -1912,6 +1932,11 @@ early_ship_hull_carrier = {
 		research_cost = 2.0
 
 		start_year = 2002
+
+		path = {
+			leads_to_tech = ms98_nav_095_quiet_sub
+			research_cost_coeff = 1
+		}
 
 		folder = {
 			name = mtgnavalfolder
@@ -2371,6 +2396,275 @@ early_ship_hull_carrier = {
 		naval_repair_support_value_factor = -0.15
 		allow = {
 			always = no
+		}
+	}
+
+	# === MS98 EXPANDED TECHS START ===
+	ms98_nav_052d_aegis = {
+		enable_equipments = {
+			ship_hull_light_5
+		}
+		research_cost = 2
+		start_year = 2005
+
+		navy_anti_air_attack_factor = 0.10
+		destroyer = {
+			lg_attack = 0.15
+			max_organisation = 10
+		}
+
+		folder = {
+			name = mtgnavalfolder
+			position = { x = 0 y = 26 }
+		}
+		folder = {
+			name = prc_mtgnavalfolder
+			position = { x = 0 y = 26 }
+		}
+		categories = {
+			naval_equipment
+			dd_tech
+			mio_cat_tech_all_screen_ship_and_modules
+			mio_cat_tech_all_destroyer_and_modules
+		}
+		ai_will_do = { factor = 3 }
+	}
+
+	ms98_nav_055_cruiser = {
+		enable_equipments = {
+			ship_hull_cruiser_5
+		}
+		research_cost = 2.5
+		start_year = 2007
+
+		navy_anti_air_attack_factor = 0.12
+		light_cruiser = {
+			hg_attack = 0.15
+			lg_attack = 0.15
+		}
+		heavy_cruiser = {
+			hg_attack = 0.15
+			lg_attack = 0.12
+		}
+
+		path = {
+			leads_to_tech = ms98_nav_055b_2010
+			research_cost_coeff = 1
+		}
+		folder = {
+			name = mtgnavalfolder
+			position = { x = -1 y = 26 }
+		}
+		folder = {
+			name = prc_mtgnavalfolder
+			position = { x = -1 y = 26 }
+		}
+		categories = {
+			naval_equipment
+			cl_tech
+			ca_tech
+			mio_cat_tech_all_cruiser_and_modules
+		}
+		ai_will_do = { factor = 3 }
+	}
+
+	ms98_nav_emals_carrier = {
+		enable_equipments = {
+			ship_hull_carrier_4
+		}
+		research_cost = 2.5
+		start_year = 2007
+
+		navy_anti_air_attack_factor = 0.10
+		carrier = {
+			max_organisation = 15
+			lg_attack = 0.10
+		}
+
+		path = {
+			leads_to_tech = ms98_nav_cvn_2010
+			research_cost_coeff = 1
+		}
+		folder = {
+			name = mtgnavalfolder
+			position = { x = -1 y = 26 }
+		}
+		folder = {
+			name = prc_mtgnavalfolder
+			position = { x = -1 y = 26 }
+		}
+		categories = {
+			naval_equipment
+			cv_tech
+			mio_cat_tech_all_carrier_and_modules
+		}
+		ai_will_do = { factor = 3 }
+	}
+
+	ms98_nav_095_quiet_sub = {
+		enable_equipments = {
+			ship_hull_submarine_5
+		}
+		research_cost = 2
+		start_year = 2006
+
+		naval_torpedo_reveal_chance_factor = -0.10
+		submarine = {
+			torpedo_attack = 0.15
+			sub_detection = 0.10
+		}
+
+		path = {
+			leads_to_tech = ms98_nav_uuv_sub_2010
+			research_cost_coeff = 1
+		}
+		folder = {
+			name = mtgnavalfolder
+			position = { x = -2 y = 26 }
+		}
+		folder = {
+			name = prc_mtgnavalfolder
+			position = { x = -2 y = 26 }
+		}
+		categories = {
+			naval_equipment
+			ss_tech
+			mio_cat_tech_all_submarine_and_modules
+		}
+		ai_will_do = { factor = 3 }
+	}
+
+	ms98_nav_arsenal_ship = {
+		enable_equipments = {
+			ship_hull_heavy_5
+		}
+		research_cost = 2.5
+		start_year = 2008
+
+		naval_retreat_speed = 0.10
+		battleship = {
+			hg_attack = 0.18
+			lg_attack = 0.12
+		}
+		battle_cruiser = {
+			hg_attack = 0.18
+			lg_attack = 0.12
+		}
+
+		folder = {
+			name = mtgnavalfolder
+			position = { x = 0 y = 26 }
+		}
+		folder = {
+			name = prc_mtgnavalfolder
+			position = { x = 0 y = 26 }
+		}
+		categories = {
+			naval_equipment
+			bb_tech
+			bc_tech
+			mio_cat_tech_all_capital_ship_and_modules
+		}
+		ai_will_do = { factor = 3 }
+	}
+	# === MS98 EXPANDED TECHS END ===
+
+
+
+
+	ms98_nav_055b_2010 = {
+		enable_equipments = {
+			ship_hull_cruiser_6
+		}
+		research_cost = 2.5
+		start_year = 2010
+
+		navy_anti_air_attack_factor = 0.12
+		light_cruiser = {
+			hg_attack = 0.15
+			lg_attack = 0.15
+		}
+		heavy_cruiser = {
+			hg_attack = 0.15
+		}
+
+		folder = {
+			name = mtgnavalfolder
+			position = { x = -1 y = 32 }
+		}
+		folder = {
+			name = prc_mtgnavalfolder
+			position = { x = -1 y = 32 }
+		}
+		categories = {
+			naval_equipment
+			cl_tech
+			ca_tech
+			mio_cat_tech_all_cruiser_and_modules
+		}
+		ai_will_do = {
+			base = 2
+		}
+	}
+
+	ms98_nav_cvn_2010 = {
+		enable_equipments = {
+			ship_hull_carrier_5
+		}
+		research_cost = 2.5
+		start_year = 2010
+
+		carrier = {
+			max_organisation = 10
+			naval_speed = 0.10
+		}
+		sortie_efficiency = 0.12
+
+		folder = {
+			name = mtgnavalfolder
+			position = { x = -1 y = 32 }
+		}
+		folder = {
+			name = prc_mtgnavalfolder
+			position = { x = -1 y = 32 }
+		}
+		categories = {
+			naval_equipment
+			cv_tech
+			mio_cat_tech_all_carrier_and_modules
+		}
+		ai_will_do = {
+			base = 2
+		}
+	}
+
+	ms98_nav_uuv_sub_2010 = {
+		enable_equipments = {
+			ship_hull_submarine_6
+		}
+		research_cost = 2.5
+		start_year = 2010
+
+		submarine = {
+			sub_visibility = -0.15
+			torpedo_attack = 0.12
+		}
+
+		folder = {
+			name = mtgnavalfolder
+			position = { x = -2 y = 32 }
+		}
+		folder = {
+			name = prc_mtgnavalfolder
+			position = { x = -2 y = 32 }
+		}
+		categories = {
+			naval_equipment
+			ss_tech
+			mio_cat_tech_all_submarine_and_modules
+		}
+		ai_will_do = {
+			base = 2
 		}
 	}
 }

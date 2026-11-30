@@ -1,6 +1,205 @@
 on_actions = {
 	on_startup = {
 		effect = {
+			# 0. 默认完成1997年之前的基础通用科技（严格保留互斥分支与DLC/国家限定）
+			every_country = {
+				set_technology = {
+					popup = no
+					# 步兵与特种基础
+					infantry_weapons = 1
+					infantry_weapons1 = 1
+					support_weapons = 1
+					tech_trucks = 1
+					motorised_infantry = 1
+					paratroopers = 1
+					marines = 1
+					tech_mountaineers = 1
+					# 支援连与后勤铁道
+					tech_support = 1
+					tech_engineers = 1
+					tech_recon = 1
+					tech_military_police = 1
+					tech_maintenance_company = 1
+					tech_field_hospital = 1
+					tech_logistics_company = 1
+					tech_signal_company = 1
+					basic_train = 1
+					railway_gun = 1
+					# 火炮与防空反坦
+					gw_artillery = 1
+					interwar_artillery = 1
+					interwar_antiair = 1
+					interwar_antitank = 1
+					# 电子、雷达与防御工程
+					electronic_mechanical_engineering = 1
+					radio = 1
+					radio_detection = 1
+					mechanical_computing = 1
+					basic_fire_control_system = 1
+					basic_fortification_tech = 1
+					coastal_fort_tech_1 = 1
+					# 工业与能源基建（不强行锁死密集/分散互斥线）
+					basic_machine_tools = 1
+					improved_machine_tools = 1
+					improved_equipment_conversion = 1
+					construction1 = 1
+					construction2 = 1
+					excavation1 = 1
+					excavation2 = 1
+					fuel_silos = 1
+					fuel_refining = 1
+					fuel_refining2 = 1
+					synth_oil_experiments = 1
+					oil_processing = 1
+					rubber_processing = 1
+					# 无人机起步
+					ms98_uav_recon_1 = 1
+				}
+				if = {
+					limit = { has_dlc = "By Blood Alone" }
+					set_technology = {
+						popup = no
+						bba_early_transport_plane = 1
+						iw_small_airframe = 1
+						basic_small_airframe = 1
+						iw_medium_airframe = 1
+						basic_medium_airframe = 1
+						iw_large_airframe = 1
+						basic_large_airframe = 1
+						early_bombs = 1
+						armor_piercing_bombs = 1
+						air_torpedoe_1 = 1
+						aa_lmg = 1
+						engines_1 = 1
+						engines_2 = 1
+						range_improvements = 1
+						aircraft_construction = 1
+					}
+					if = {
+						limit = { has_dlc = "La Resistance" }
+						set_technology = {
+							popup = no
+							photo_reconnaisance = 1
+						}
+					}
+				}
+				else = {
+					set_technology = {
+						popup = no
+						early_transport_plane = 1
+						early_fighter = 1
+						cv_early_fighter = 1
+						fighter1 = 1
+						cv_fighter1 = 1
+						CAS1 = 1
+						cv_CAS1 = 1
+						naval_bomber1 = 1
+						cv_naval_bomber1 = 1
+						early_bomber = 1
+						heavy_fighter1 = 1
+						tactical_bomber1 = 1
+						strategic_bomber1 = 1
+					}
+					if = {
+						limit = { has_dlc = "La Resistance" }
+						set_technology = {
+							popup = no
+							scout_plane1 = 1
+						}
+					}
+				}
+				if = {
+					limit = { has_dlc = "No Step Back" }
+					set_technology = {
+						popup = no
+						gwtank_chassis = 1
+						basic_light_tank_chassis = 1
+						improved_light_tank_chassis = 1
+						basic_heavy_tank_chassis = 1
+						armor_tech_1 = 1
+						engine_tech_1 = 1
+						armored_train = 1
+					}
+				}
+				else = {
+					set_technology = {
+						popup = no
+						gwtank = 1
+						basic_light_tank = 1
+						improved_light_tank = 1
+						basic_heavy_tank = 1
+					}
+				}
+				if = {
+					limit = { has_dlc = "Man the Guns" }
+					set_technology = {
+						popup = no
+						early_ship_hull_light = 1
+						basic_ship_hull_light = 1
+						early_ship_hull_cruiser = 1
+						basic_ship_hull_cruiser = 1
+						early_ship_hull_heavy = 1
+						basic_ship_hull_heavy = 1
+						basic_ship_hull_carrier = 1
+						early_ship_hull_submarine = 1
+						basic_ship_hull_submarine = 1
+						mtg_transport = 1
+						basic_battery = 1
+						basic_light_battery = 1
+						basic_light_shell = 1
+						basic_heavy_battery = 1
+						basic_heavy_shell = 1
+						basic_torpedo = 1
+						magnetic_detonator = 1
+						improved_ship_torpedo_launcher = 1
+						basic_depth_charges = 1
+						improved_depth_charges = 1
+						sonar = 1
+						improved_sonar = 1
+						smoke_generator = 1
+						basic_naval_mines = 1
+						submarine_mine_laying = 1
+						improved_naval_mines = 1
+						basic_cruiser_armor_scheme = 1
+						basic_heavy_armor_scheme = 1
+						damage_control_1 = 1
+						fire_control_methods_1 = 1
+					}
+				}
+				else = {
+					set_technology = {
+						popup = no
+						early_destroyer = 1
+						basic_destroyer = 1
+						early_light_cruiser = 1
+						basic_light_cruiser = 1
+						early_heavy_cruiser = 1
+						basic_heavy_cruiser = 1
+						early_battlecruiser = 1
+						early_battleship = 1
+						basic_battleship = 1
+						early_carrier = 1
+						basic_carrier = 1
+						early_submarine = 1
+						basic_submarine = 1
+						transport = 1
+					}
+				}
+				if = {
+					limit = { has_dlc = "La Resistance" }
+					set_technology = {
+						popup = no
+						armored_car1 = 1
+					}
+				}
+				if = {
+					limit = { has_dlc = "No Compromise, No Surrender" }
+					set_technology = {
+						popup = no
+						rangers_tech = 1
+					}
+				}
+			}
 			# 1. 全局无核世界观约束（为后续全频带阻塞干扰与现代常规决战留出舞台）
 			every_country = {
 				limit = {

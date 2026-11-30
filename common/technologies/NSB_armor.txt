@@ -22,18 +22,10 @@ technologies = {
 		show_equipment_icon = yes
 
 		enable_equipments = {
-			light_tank_chassis_0
 			medium_tank_chassis_0
-			heavy_tank_chassis_0
-			light_tank_destroyer_chassis_0
 			medium_tank_destroyer_chassis_0
-			heavy_tank_destroyer_chassis_0
-			light_tank_artillery_chassis_0
 			medium_tank_artillery_chassis_0
-			heavy_tank_artillery_chassis_0
-			light_tank_aa_chassis_0
 			medium_tank_aa_chassis_0
-			heavy_tank_aa_chassis_0
 		}
 		enable_equipment_modules = {
 			tank_torsion_bar_suspension
@@ -734,7 +726,7 @@ technologies = {
 		}
 
 		research_cost = 2
-		start_year = 1999
+		start_year = 1998
 
 		folder = {
 			name = nsb_armour_folder
@@ -1024,6 +1016,11 @@ technologies = {
 		research_cost = 2.5
 		start_year = 2006
 
+		path = {
+			leads_to_tech = ms98_arm_hybrid_powerpack
+			research_cost_coeff = 1
+		}
+
 		folder = {
 			name = nsb_armour_folder
 			position = { x = 2 y = @1945 }
@@ -1186,7 +1183,7 @@ technologies = {
 		}
 
 		research_cost = 2.5
-		start_year = 1999
+		start_year = 1998
 
 		folder = {
 			name = nsb_armour_folder
@@ -1672,6 +1669,11 @@ technologies = {
 
 		research_cost = 1
 		start_year = 2004
+
+		path = {
+			leads_to_tech = ms98_arm_active_protection
+			research_cost_coeff = 1
+		}
 		folder = {
 			name = nsb_armour_folder
 			position = { x = 3 y = @1944 }
@@ -2507,4 +2509,123 @@ technologies = {
 		special_project_specialization = { specialization_land }
 	}
 
+
+	# === MS98 EXPANDED TECHS START ===
+	ms98_arm_active_protection = {
+		research_cost = 2
+		start_year = 2006
+
+		category_all_armor = {
+			defense = 0.12
+			armor_value = 0.12
+		}
+
+		folder = {
+			name = nsb_armour_folder
+			position = { x = 3 y = 13 }
+		}
+		folder = {
+			name = prc_nsb_armour_folder
+			position = { x = 3 y = 13 }
+		}
+		categories = {
+			armor
+			mio_cat_tech_all_armor_and_modules
+		}
+		ai_will_do = { factor = 3 }
+	}
+
+	ms98_arm_hybrid_powerpack = {
+		research_cost = 2.5
+		start_year = 2008
+
+		category_all_armor = {
+			maximum_speed = 0.10
+			reliability = 0.08
+			breakthrough = 0.10
+		}
+
+		path = {
+			leads_to_tech = ms98_arm_gen4_mbt_net
+			research_cost_coeff = 1
+		}
+
+		folder = {
+			name = nsb_armour_folder
+			position = { x = 2 y = 14 }
+		}
+		folder = {
+			name = prc_nsb_armour_folder
+			position = { x = 2 y = 14 }
+		}
+		categories = {
+			armor
+			mio_cat_tech_all_armor_and_modules
+		}
+		ai_will_do = { factor = 3 }
+	}
+
+	ms98_arm_gen4_mbt_net = {
+		enable_equipments = {
+			modern_tank_chassis_2
+		}
+		research_cost = 2.5
+		start_year = 2009
+
+		category_all_armor = {
+			hard_attack = 0.15
+			soft_attack = 0.12
+			breakthrough = 0.15
+		}
+
+		path = {
+			leads_to_tech = ms98_arm_unmanned_mbt_2010
+			research_cost_coeff = 1
+		}
+		folder = {
+			name = nsb_armour_folder
+			position = { x = 2 y = 16 }
+		}
+		folder = {
+			name = prc_nsb_armour_folder
+			position = { x = 2 y = 16 }
+		}
+		categories = {
+			armor
+			mio_cat_tech_all_armor_and_modules
+		}
+		ai_will_do = { factor = 3 }
+	}
+	# === MS98 EXPANDED TECHS END ===
+
+
+	ms98_arm_unmanned_mbt_2010 = {
+		enable_equipments = {
+			modern_tank_chassis_3
+		}
+		research_cost = 2.5
+		start_year = 2010
+
+		category_all_armor = {
+			hard_attack = 0.15
+			soft_attack = 0.12
+			breakthrough = 0.15
+		}
+
+		folder = {
+			name = nsb_armour_folder
+			position = { x = 2 y = 18 }
+		}
+		folder = {
+			name = prc_nsb_armour_folder
+			position = { x = 2 y = 18 }
+		}
+		categories = {
+			armor
+			mio_cat_tech_all_armor_and_modules
+		}
+		ai_will_do = {
+			base = 2
+		}
+	}
 }

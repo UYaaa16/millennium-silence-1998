@@ -543,6 +543,11 @@ technologies = {
 		
 		research_cost = 1.25
 		start_year = 2001
+
+		path = {
+			leads_to_tech = ms98_el_anti_stealth_vhf
+			research_cost_coeff = 1
+		}
 		
 		folder = {
 			name = electronics_folder
@@ -751,6 +756,11 @@ technologies = {
 		
 		research_cost = 2.5
 		start_year = 2001
+
+		path = {
+			leads_to_tech = ms98_el_supercomputer_tera
+			research_cost_coeff = 1
+		}
 		
 		folder = {
 			name = electronics_folder
@@ -1158,6 +1168,11 @@ technologies = {
 		
 		research_cost = 1
 		start_year = 2000
+
+		path = {
+			leads_to_tech = ms98_el_integrated_fire_ctrl
+			research_cost_coeff = 1
+		}
 		folder = {
 			name = electronics_folder
 			position = { x = @firecontrol y = 12 }
@@ -2243,6 +2258,11 @@ technologies = {
 
 		research_cost = 2.5
 		start_year = 2006
+
+		path = {
+			leads_to_tech = ms98_el_quantum_comms
+			research_cost_coeff = 1
+		}
 		folder = {
 			name = electronics_folder
 			position = { x = @radio y = 20 }
@@ -2260,6 +2280,242 @@ technologies = {
 
 		ai_will_do = {
 			factor = 5
+		}
+	}
+
+	# === MS98 EXPANDED TECHS START ===
+	ms98_el_anti_stealth_vhf = {
+		research_cost = 2
+		start_year = 2004
+
+		static_anti_air_hit_chance_factor = 0.15
+		air_superiority_detect_factor = 0.10
+
+		path = {
+			leads_to_tech = ms98_el_oth_radar_net
+			research_cost_coeff = 1
+		}
+
+		folder = {
+			name = electronics_folder
+			position = { x = @radar y = 18 }
+		}
+		folder = {
+			name = prc_electronics_folder
+			position = { x = @radar y = 18 }
+		}
+		categories = {
+			electronics
+			radar_tech
+		}
+		ai_will_do = { factor = 4 }
+	}
+
+	ms98_el_oth_radar_net = {
+		research_cost = 2.5
+		start_year = 2008
+
+		recon_factor = 0.12
+		coordination_bonus = 0.06
+
+		path = {
+			leads_to_tech = ms98_el_cognitive_ew_2010
+			research_cost_coeff = 1
+		}
+		folder = {
+			name = electronics_folder
+			position = { x = @radar y = 22 }
+		}
+		folder = {
+			name = prc_electronics_folder
+			position = { x = @radar y = 22 }
+		}
+		categories = {
+			electronics
+			radar_tech
+		}
+		ai_will_do = { factor = 4 }
+	}
+
+	ms98_el_supercomputer_tera = {
+		research_cost = 2
+		start_year = 2004
+
+		research_speed_factor = 0.06
+		decryption_factor = 0.15
+
+		path = {
+			leads_to_tech = ms98_el_ai_command_assist
+			research_cost_coeff = 1
+		}
+
+		folder = {
+			name = electronics_folder
+			position = { x = @computing y = 18 }
+		}
+		folder = {
+			name = prc_electronics_folder
+			position = { x = @computing y = 18 }
+		}
+		categories = {
+			electronics
+			computing_tech
+		}
+		ai_will_do = { factor = 6 }
+	}
+
+	ms98_el_ai_command_assist = {
+		research_cost = 2.5
+		start_year = 2008
+
+		research_speed_factor = 0.06
+		planning_speed = 0.15
+		max_planning = 0.10
+
+		path = {
+			leads_to_tech = ms98_el_optical_comp_2010
+			research_cost_coeff = 1
+		}
+		folder = {
+			name = electronics_folder
+			position = { x = @computing y = 22 }
+		}
+		folder = {
+			name = prc_electronics_folder
+			position = { x = @computing y = 22 }
+		}
+		categories = {
+			electronics
+			computing_tech
+		}
+		ai_will_do = { factor = 6 }
+	}
+
+	ms98_el_quantum_comms = {
+		research_cost = 2.5
+		start_year = 2008
+
+		encryption_factor = 0.25
+		army_org_factor = 0.05
+		land_reinforce_rate = 0.03
+
+		path = {
+			leads_to_tech = ms98_el_leo_sat_net_2010
+			research_cost_coeff = 1
+		}
+		folder = {
+			name = electronics_folder
+			position = { x = @radio y = 22 }
+		}
+		folder = {
+			name = prc_electronics_folder
+			position = { x = @radio y = 22 }
+		}
+		categories = {
+			electronics
+			computing_tech
+		}
+		ai_will_do = { factor = 4 }
+	}
+
+	ms98_el_integrated_fire_ctrl = {
+		research_cost = 2
+		start_year = 2006
+
+		coordination_bonus = 0.08
+		air_mission_efficiency = 0.05
+
+		folder = {
+			name = electronics_folder
+			position = { x = @firecontrol y = 20 }
+		}
+		folder = {
+			name = prc_electronics_folder
+			position = { x = @firecontrol y = 20 }
+		}
+		categories = {
+			electronics
+			radar_tech
+		}
+		ai_will_do = { factor = 4 }
+	}
+	# === MS98 EXPANDED TECHS END ===
+
+
+
+
+	ms98_el_cognitive_ew_2010 = {
+		research_cost = 2.5
+		start_year = 2010
+
+		air_superiority_detect_factor = 0.10
+		static_anti_air_hit_chance_factor = 0.08
+		decryption_factor = 0.10
+
+		folder = {
+			name = electronics_folder
+			position = { x = @radar y = 24 }
+		}
+		folder = {
+			name = prc_electronics_folder
+			position = { x = @radar y = 24 }
+		}
+		categories = {
+			electronics
+			radar_tech
+		}
+		ai_will_do = {
+			base = 2
+		}
+	}
+
+	ms98_el_optical_comp_2010 = {
+		research_cost = 2.5
+		start_year = 2010
+
+		research_speed_factor = 0.06
+		planning_speed = 0.10
+		coordination_bonus = 0.05
+
+		folder = {
+			name = electronics_folder
+			position = { x = @computing y = 24 }
+		}
+		folder = {
+			name = prc_electronics_folder
+			position = { x = @computing y = 24 }
+		}
+		categories = {
+			electronics
+			computing_tech
+		}
+		ai_will_do = {
+			base = 2
+		}
+	}
+
+	ms98_el_leo_sat_net_2010 = {
+		research_cost = 2.5
+		start_year = 2010
+
+		encryption_factor = 0.15
+		coordination_bonus = 0.05
+		land_reinforce_rate = 0.03
+
+		folder = {
+			name = electronics_folder
+			position = { x = @radio y = 24 }
+		}
+		folder = {
+			name = prc_electronics_folder
+			position = { x = @radio y = 24 }
+		}
+		categories = {
+			electronics
+			computing_tech
+		}
+		ai_will_do = {
+			base = 2
 		}
 	}
 }

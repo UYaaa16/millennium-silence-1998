@@ -384,6 +384,11 @@ technologies = {
 
 		start_year = 2004
 
+		path = {
+			leads_to_tech = ms98_nav_vls_universal
+			research_cost_coeff = 1
+		}
+
 		enable_equipment_modules = {
 			ship_light_battery_4
 			ship_light_medium_battery_4
@@ -555,6 +560,11 @@ technologies = {
 		research_cost = 1
 
 		start_year = 2004
+
+		path = {
+			leads_to_tech = ms98_nav_yj21_ship_hyper
+			research_cost_coeff = 1
+		}
 
 		enable_equipment_modules = {
 			ship_heavy_battery_4
@@ -833,6 +843,11 @@ technologies = {
 		research_cost = 1
 
 		start_year = 2004
+
+		path = {
+			leads_to_tech = ms98_nav_railgun_ciws
+			research_cost_coeff = 1
+		}
 
 		enable_equipment_modules = {
 			dp_light_battery_4
@@ -1215,6 +1230,11 @@ technologies = {
 		research_cost = 1.5
 
 		start_year = 2004
+
+		path = {
+			leads_to_tech = ms98_nav_supercav_torp
+			research_cost_coeff = 1
+		}
 
 		enable_equipment_modules = {
 			ship_torpedo_4
@@ -2569,4 +2589,158 @@ technologies = {
 		special_project_specialization = { specialization_naval }
 	}
 
+
+	# === MS98 EXPANDED TECHS START ===
+	ms98_nav_vls_universal = {
+		allow_branch = {
+			original_tag = PRC
+		}
+
+		research_cost = 2
+		start_year = 2007
+
+		navy_anti_air_attack_factor = 0.10
+		critical_receive_chance = -0.05
+		destroyer = {
+			lg_attack = 0.12
+		}
+		light_cruiser = {
+			lg_attack = 0.12
+		}
+
+		folder = {
+			name = prc_mtgnavalsupportfolder
+			position = { x = -3 y = 22 }
+		}
+		categories = {
+			naval_artillery
+			naval_equipment
+			ship_modules_tech
+		}
+		ai_will_do = { factor = 3 }
+	}
+
+	ms98_nav_yj21_ship_hyper = {
+		allow_branch = {
+			original_tag = PRC
+		}
+
+		research_cost = 2.5
+		start_year = 2007
+
+		naval_critical_effect_factor = 0.15
+		battleship = {
+			hg_attack = 0.15
+		}
+		heavy_cruiser = {
+			hg_attack = 0.15
+		}
+
+		folder = {
+			name = prc_mtgnavalsupportfolder
+			position = { x = 3 y = 22 }
+		}
+		categories = {
+			naval_artillery
+			naval_equipment
+			ship_modules_tech
+		}
+		ai_will_do = { factor = 3 }
+	}
+
+	ms98_nav_railgun_ciws = {
+		allow_branch = {
+			original_tag = PRC
+		}
+
+		research_cost = 2.5
+		start_year = 2007
+
+		navy_anti_air_attack_factor = 0.15
+		critical_receive_chance = -0.08
+		destroyer = {
+			anti_air_attack = 0.12
+			lg_attack = 0.08
+		}
+		light_cruiser = {
+			anti_air_attack = 0.12
+			lg_attack = 0.08
+		}
+
+		path = {
+			leads_to_tech = ms98_nav_laser_ciws_2010
+			research_cost_coeff = 1
+		}
+		folder = {
+			name = prc_mtgnavalsupportfolder
+			position = { x = 0 y = 22 }
+		}
+		categories = {
+			naval_artillery
+			naval_equipment
+			ship_modules_tech
+		}
+		ai_will_do = { factor = 3 }
+	}
+
+	ms98_nav_supercav_torp = {
+		allow_branch = {
+			original_tag = PRC
+		}
+
+		research_cost = 2
+		start_year = 2006
+
+		naval_torpedo_reveal_chance_factor = -0.15
+		submarine = {
+			torpedo_attack = 0.18
+		}
+		destroyer = {
+			torpedo_attack = 0.15
+		}
+
+		folder = {
+			name = prc_mtgnavalsupportfolder
+			position = { x = 0 y = 22 }
+		}
+		categories = {
+			naval_equipment
+			ship_modules_tech
+			ss_tech
+		}
+		ai_will_do = { factor = 3 }
+	}
+	# === MS98 EXPANDED TECHS END ===
+
+
+	ms98_nav_laser_ciws_2010 = {
+		allow_branch = {
+			original_tag = PRC
+		}
+
+		research_cost = 2.5
+		start_year = 2010
+
+		navy_anti_air_attack_factor = 0.15
+		critical_receive_chance = -0.10
+		destroyer = {
+			anti_air_attack = 0.15
+		}
+		light_cruiser = {
+			anti_air_attack = 0.15
+		}
+
+		folder = {
+			name = prc_mtgnavalsupportfolder
+			position = { x = 0 y = 25 }
+		}
+		categories = {
+			naval_artillery
+			naval_equipment
+			ship_modules_tech
+		}
+		ai_will_do = {
+			base = 2
+		}
+	}
 }
