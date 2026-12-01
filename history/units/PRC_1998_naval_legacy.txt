@@ -1,0 +1,91 @@
+### 1998.01.01 中国人民解放军海军 三大舰队现役舰艇部署（兼容无MtG模式） ###
+
+units = {
+	fleet = {
+		name = "北海舰队"
+		naval_base = 10000
+		task_force = {
+			name = "驱逐舰第1支队"
+			location = 10000
+			ship = { name = "112 哈尔滨舰" pride_of_the_fleet = yes definition = destroyer start_experience_factor = 0.65 equipment = { destroyer_2 = { amount = 1 owner = PRC } } }
+			ship = { name = "113 青岛舰" definition = destroyer start_experience_factor = 0.60 equipment = { destroyer_2 = { amount = 1 owner = PRC } } }
+			ship = { name = "105 济南舰" definition = destroyer start_experience_factor = 0.45 equipment = { destroyer_1 = { amount = 1 owner = PRC } } }
+			ship = { name = "106 西安舰" definition = destroyer start_experience_factor = 0.45 equipment = { destroyer_1 = { amount = 1 owner = PRC } } }
+			ship = { name = "539 安庆舰" definition = destroyer start_experience_factor = 0.55 equipment = { destroyer_1 = { amount = 1 owner = PRC } } }
+			ship = { name = "540 淮南舰" definition = destroyer start_experience_factor = 0.55 equipment = { destroyer_1 = { amount = 1 owner = PRC } } }
+		}
+		task_force = {
+			name = "北海潜艇第1基地"
+			location = 10000
+			ship = { name = "401 长征1号" definition = submarine start_experience_factor = 0.50 equipment = { submarine_2 = { amount = 1 owner = PRC } } }
+			ship = { name = "402 长征2号" definition = submarine start_experience_factor = 0.50 equipment = { submarine_2 = { amount = 1 owner = PRC } } }
+			ship = { name = "352 远征52号" definition = submarine start_experience_factor = 0.40 equipment = { submarine_1 = { amount = 1 owner = PRC } } }
+		}
+	}
+
+	fleet = {
+		name = "东海舰队"
+		naval_base = 1055
+		task_force = {
+			name = "驱逐舰第6支队"
+			location = 1055
+			ship = { name = "131 南京舰" definition = destroyer start_experience_factor = 0.45 equipment = { destroyer_1 = { amount = 1 owner = PRC } } }
+			ship = { name = "132 合肥舰" definition = destroyer start_experience_factor = 0.45 equipment = { destroyer_1 = { amount = 1 owner = PRC } } }
+			ship = { name = "521 嘉兴舰" definition = destroyer start_experience_factor = 0.55 equipment = { destroyer_1 = { amount = 1 owner = PRC } } }
+			ship = { name = "522 连云港舰" definition = destroyer start_experience_factor = 0.55 equipment = { destroyer_1 = { amount = 1 owner = PRC } } }
+		}
+		task_force = {
+			name = "东海潜艇第22支队"
+			location = 1055
+			ship = { name = "364 远征64号" definition = submarine start_experience_factor = 0.65 equipment = { submarine_2 = { amount = 1 owner = PRC } } }
+			ship = { name = "365 远征65号" definition = submarine start_experience_factor = 0.65 equipment = { submarine_2 = { amount = 1 owner = PRC } } }
+			ship = { name = "320 远征20号" definition = submarine start_experience_factor = 0.55 equipment = { submarine_2 = { amount = 1 owner = PRC } } }
+		}
+	}
+
+	fleet = {
+		name = "南海舰队"
+		naval_base = 11981
+		task_force = {
+			name = "驱逐舰第2支队"
+			location = 11981
+			ship = { name = "165 湛江舰" definition = destroyer start_experience_factor = 0.55 equipment = { destroyer_1 = { amount = 1 owner = PRC } } }
+			ship = { name = "166 珠海舰" definition = destroyer start_experience_factor = 0.55 equipment = { destroyer_1 = { amount = 1 owner = PRC } } }
+			ship = { name = "564 宜昌舰" definition = destroyer start_experience_factor = 0.55 equipment = { destroyer_1 = { amount = 1 owner = PRC } } }
+			ship = { name = "565 玉林舰" definition = destroyer start_experience_factor = 0.55 equipment = { destroyer_1 = { amount = 1 owner = PRC } } }
+		}
+		task_force = {
+			name = "南海潜艇第32支队"
+			location = 1070
+			ship = { name = "362 远征62号" definition = submarine start_experience_factor = 0.45 equipment = { submarine_1 = { amount = 1 owner = PRC } } }
+			ship = { name = "363 远征63号" definition = submarine start_experience_factor = 0.45 equipment = { submarine_1 = { amount = 1 owner = PRC } } }
+		}
+	}
+}
+
+instant_effect = {
+	add_equipment_production = {
+		equipment = { type = destroyer_2 creator = "PRC" }
+		requested_factories = 5
+		progress = 0.70
+		amount = 1
+	}
+	add_equipment_production = {
+		equipment = { type = destroyer_1 creator = "PRC" }
+		requested_factories = 5
+		progress = 0.45
+		amount = 2
+	}
+	add_equipment_production = {
+		equipment = { type = submarine_2 creator = "PRC" }
+		requested_factories = 3
+		progress = 0.40
+		amount = 2
+	}
+	add_equipment_production = {
+		equipment = { type = convoy_1 creator = "PRC" }
+		requested_factories = 2
+		progress = 0.60
+		amount = 10
+	}
+}

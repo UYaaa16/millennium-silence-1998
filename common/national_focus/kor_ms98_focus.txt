@@ -1,0 +1,435 @@
+focus_tree = {
+	id = kor_ms98_focus_tree
+
+	country = {
+		factor = 0
+		modifier = {
+			add = 10
+			tag = KOR
+		}
+	}
+
+	default = no
+	continuous_focus_position = { x = 50 y = 1100 }
+
+	focus = {
+		id = KOR_ms98_imf_national_overcoming
+		icon = GFX_ms98_focus_kor_imf_national_overcoming
+		x = 11
+		y = 0
+		cost = 5
+		ai_will_do = {
+			factor = 50
+		}
+		available = { }
+		bypass = { }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			add_political_power = 90
+			add_stability = 0.04
+		}
+	}
+
+	focus = {
+		id = KOR_ms98_peoples_government_mandate
+		icon = GFX_ms98_focus_kor_peoples_government_mandate
+		x = -8
+		y = 1
+		relative_position_id = KOR_ms98_imf_national_overcoming
+		prerequisite = { focus = KOR_ms98_imf_national_overcoming }
+		cost = 6
+		ai_will_do = {
+			factor = 50
+		}
+		available = { }
+		bypass = { }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			add_political_power = 75
+		}
+	}
+
+	focus = {
+		id = KOR_ms98_sunshine_engagement
+		icon = GFX_ms98_focus_kor_sunshine_engagement
+		x = -10
+		y = 2
+		relative_position_id = KOR_ms98_imf_national_overcoming
+		prerequisite = { focus = KOR_ms98_peoples_government_mandate }
+		mutually_exclusive = { focus = KOR_ms98_yeonpyeong_vigilance }
+		cost = 6
+		ai_will_do = {
+			factor = 50
+		}
+		available = { }
+		bypass = { }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			add_ideas = KOR_ms98_sunshine_horizon_idea
+			add_stability = 0.05
+		}
+	}
+
+	focus = {
+		id = KOR_ms98_inter_korean_crisis_hotline
+		icon = GFX_ms98_focus_kor_inter_korean_crisis_hotline
+		x = -10
+		y = 3
+		relative_position_id = KOR_ms98_imf_national_overcoming
+		prerequisite = { focus = KOR_ms98_sunshine_engagement }
+		cost = 6
+		ai_will_do = {
+			factor = 50
+		}
+		available = { }
+		bypass = { }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			add_political_power = 60
+			add_stability = 0.05
+		}
+	}
+
+	focus = {
+		id = KOR_ms98_yeonpyeong_vigilance
+		icon = GFX_ms98_focus_kor_yeonpyeong_vigilance
+		x = -6
+		y = 2
+		relative_position_id = KOR_ms98_imf_national_overcoming
+		prerequisite = { focus = KOR_ms98_peoples_government_mandate }
+		mutually_exclusive = { focus = KOR_ms98_sunshine_engagement }
+		cost = 6
+		ai_will_do = {
+			factor = 50
+		}
+		available = { }
+		bypass = { }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_WAR_SUPPORT FOCUS_FILTER_NAVY_XP }
+		completion_reward = {
+			add_ideas = KOR_ms98_iron_armistice_idea
+			add_war_support = 0.08
+		}
+	}
+
+	focus = {
+		id = KOR_ms98_rok_us_combined_drill
+		icon = GFX_ms98_focus_kor_rok_us_combined_drill
+		x = -6
+		y = 3
+		relative_position_id = KOR_ms98_imf_national_overcoming
+		prerequisite = { focus = KOR_ms98_yeonpyeong_vigilance }
+		cost = 6
+		ai_will_do = {
+			factor = 50
+		}
+		available = { }
+		bypass = { }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_ARMY_XP FOCUS_FILTER_WAR_SUPPORT }
+		completion_reward = {
+			army_experience = 25
+			navy_experience = 20
+			add_command_power = 25
+		}
+	}
+
+	focus = {
+		id = KOR_ms98_millennium_democratic_state
+		icon = GFX_ms98_focus_kor_millennium_democratic_state
+		x = -8
+		y = 4
+		relative_position_id = KOR_ms98_imf_national_overcoming
+		prerequisite = { focus = KOR_ms98_inter_korean_crisis_hotline focus = KOR_ms98_rok_us_combined_drill }
+		cost = 6
+		ai_will_do = {
+			factor = 50
+		}
+		available = { }
+		bypass = { }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			add_ideas = KOR_ms98_seoul_resilience_idea
+			add_political_power = 75
+		}
+	}
+
+	focus = {
+		id = KOR_ms98_gold_collection_triumph
+		icon = GFX_ms98_focus_kor_gold_collection_triumph
+		x = 0
+		y = 1
+		relative_position_id = KOR_ms98_imf_national_overcoming
+		prerequisite = { focus = KOR_ms98_imf_national_overcoming }
+		cost = 5
+		ai_will_do = {
+			factor = 50
+		}
+		available = { }
+		bypass = { }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			if = { limit = { has_idea = ms98_afc_severe_idea } swap_ideas = { remove_idea = ms98_afc_severe_idea add_idea = KOR_ms98_imf_recovery_idea } } else = { add_ideas = KOR_ms98_imf_recovery_idea }
+		}
+	}
+
+	focus = {
+		id = KOR_ms98_chaebol_structural_reform
+		icon = GFX_ms98_focus_kor_chaebol_structural_reform
+		x = -2
+		y = 2
+		relative_position_id = KOR_ms98_imf_national_overcoming
+		prerequisite = { focus = KOR_ms98_gold_collection_triumph }
+		cost = 6
+		ai_will_do = {
+			factor = 50
+		}
+		available = { }
+		bypass = { }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			525 = { add_extra_state_shared_building_slots = 2 add_building_construction = { type = industrial_complex level = 2 instant_build = yes } }
+			1030 = { add_extra_state_shared_building_slots = 2 add_building_construction = { type = industrial_complex level = 1 instant_build = yes } }
+		}
+	}
+
+	focus = {
+		id = KOR_ms98_broadband_it_korea
+		icon = GFX_ms98_focus_kor_broadband_it_korea
+		x = 2
+		y = 2
+		relative_position_id = KOR_ms98_imf_national_overcoming
+		prerequisite = { focus = KOR_ms98_gold_collection_triumph }
+		cost = 6
+		ai_will_do = {
+			factor = 50
+		}
+		available = { }
+		bypass = { }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_RESEARCH FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			add_tech_bonus = { name = KOR_ms98_elec_bonus bonus = 0.75 uses = 2 category = electronics }
+			add_tech_bonus = { name = KOR_ms98_comp_bonus bonus = 0.75 uses = 1 category = computing_tech }
+			525 = { add_building_construction = { type = infrastructure level = 2 instant_build = yes } }
+		}
+	}
+
+	focus = {
+		id = KOR_ms98_busan_ulsan_heavy_export
+		icon = GFX_ms98_focus_kor_busan_ulsan_heavy_export
+		x = 0
+		y = 3
+		relative_position_id = KOR_ms98_imf_national_overcoming
+		prerequisite = { focus = KOR_ms98_chaebol_structural_reform }
+		prerequisite = { focus = KOR_ms98_broadband_it_korea }
+		cost = 6
+		ai_will_do = {
+			factor = 50
+		}
+		available = { }
+		bypass = { }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_NAVY_XP }
+		completion_reward = {
+			1030 = { add_extra_state_shared_building_slots = 2 add_building_construction = { type = arms_factory level = 1 instant_build = yes } add_building_construction = { type = dockyard level = 2 instant_build = yes } }
+			1031 = { add_extra_state_shared_building_slots = 2 add_building_construction = { type = arms_factory level = 1 instant_build = yes } add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
+		}
+	}
+
+	focus = {
+		id = KOR_ms98_miracle_on_the_han_reborn
+		icon = GFX_ms98_focus_kor_miracle_on_the_han_reborn
+		x = 0
+		y = 4
+		relative_position_id = KOR_ms98_imf_national_overcoming
+		prerequisite = { focus = KOR_ms98_busan_ulsan_heavy_export }
+		cost = 6
+		ai_will_do = {
+			factor = 50
+		}
+		available = { }
+		bypass = { }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_RESEARCH }
+		completion_reward = {
+			if = { limit = { has_idea = KOR_ms98_imf_recovery_idea } swap_ideas = { remove_idea = KOR_ms98_imf_recovery_idea add_idea = KOR_ms98_han_river_rebirth_idea } } else = { add_ideas = KOR_ms98_han_river_rebirth_idea }
+			add_tech_bonus = { name = KOR_ms98_ind_bonus bonus = 0.75 uses = 2 category = industry }
+		}
+	}
+
+	focus = {
+		id = KOR_ms98_21st_century_elite_military
+		icon = GFX_ms98_focus_kor_21st_century_elite_military
+		x = 8
+		y = 1
+		relative_position_id = KOR_ms98_imf_national_overcoming
+		prerequisite = { focus = KOR_ms98_imf_national_overcoming }
+		cost = 6
+		ai_will_do = {
+			factor = 50
+		}
+		available = { }
+		bypass = { }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		completion_reward = {
+			add_ideas = KOR_ms98_modern_rok_forces_idea
+			add_doctrine_cost_reduction = { name = KOR_ms98_land_doc cost_reduction = 0.5 uses = 2 category = land_doctrine }
+		}
+	}
+
+	focus = {
+		id = KOR_ms98_k1a1_armored_spearhead
+		icon = GFX_ms98_focus_kor_k1a1_armored_spearhead
+		x = 6
+		y = 2
+		relative_position_id = KOR_ms98_imf_national_overcoming
+		prerequisite = { focus = KOR_ms98_21st_century_elite_military }
+		cost = 6
+		ai_will_do = {
+			factor = 50
+		}
+		available = { }
+		bypass = { }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_ARMY_XP FOCUS_FILTER_RESEARCH }
+		completion_reward = {
+			army_experience = 30
+			add_tech_bonus = { name = KOR_ms98_armor_bonus bonus = 0.75 uses = 1 category = armor }
+			add_tech_bonus = { name = KOR_ms98_art_bonus bonus = 0.75 uses = 1 category = artillery }
+		}
+	}
+
+	focus = {
+		id = KOR_ms98_kdx_blue_water_destroyers
+		icon = GFX_ms98_focus_kor_kdx_blue_water_destroyers
+		x = 10
+		y = 2
+		relative_position_id = KOR_ms98_imf_national_overcoming
+		prerequisite = { focus = KOR_ms98_21st_century_elite_military }
+		cost = 6
+		ai_will_do = {
+			factor = 50
+		}
+		available = { }
+		bypass = { }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_NAVY_XP FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			navy_experience = 30
+			1029 = { add_extra_state_shared_building_slots = 2 add_building_construction = { type = dockyard level = 2 instant_build = yes } }
+			add_tech_bonus = { name = KOR_ms98_dd_bonus bonus = 0.75 uses = 2 category = dd_tech }
+		}
+	}
+
+	focus = {
+		id = KOR_ms98_kf16_t50_air_force
+		icon = GFX_ms98_focus_kor_kf16_t50_air_force
+		x = 8
+		y = 3
+		relative_position_id = KOR_ms98_imf_national_overcoming
+		prerequisite = { focus = KOR_ms98_k1a1_armored_spearhead }
+		prerequisite = { focus = KOR_ms98_kdx_blue_water_destroyers }
+		cost = 6
+		ai_will_do = {
+			factor = 50
+		}
+		available = { }
+		bypass = { }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_AIR_XP FOCUS_FILTER_RESEARCH }
+		completion_reward = {
+			air_experience = 35
+			add_tech_bonus = { name = KOR_ms98_air_bonus bonus = 0.75 uses = 2 category = light_fighter }
+			add_doctrine_cost_reduction = { name = KOR_ms98_air_doc cost_reduction = 0.5 uses = 1 category = air_doctrine }
+		}
+	}
+
+	focus = {
+		id = KOR_ms98_seoul_integrated_air_shield
+		icon = GFX_ms98_focus_kor_seoul_integrated_air_shield
+		x = 8
+		y = 4
+		relative_position_id = KOR_ms98_imf_national_overcoming
+		prerequisite = { focus = KOR_ms98_kf16_t50_air_force }
+		cost = 6
+		ai_will_do = {
+			factor = 50
+		}
+		available = { }
+		bypass = { }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		completion_reward = {
+			525 = { add_building_construction = { type = anti_air_building level = 2 instant_build = yes } add_building_construction = { type = radar_station level = 2 instant_build = yes } }
+			add_tech_bonus = { name = KOR_ms98_radar_bonus bonus = 0.75 uses = 1 category = radar_tech }
+		}
+	}
+
+	focus = {
+		id = KOR_ms98_millennium_peninsula_dawn
+		icon = GFX_ms98_focus_kor_millennium_peninsula_dawn
+		x = 0
+		y = 5
+		relative_position_id = KOR_ms98_imf_national_overcoming
+		prerequisite = { focus = KOR_ms98_millennium_democratic_state focus = KOR_ms98_miracle_on_the_han_reborn focus = KOR_ms98_seoul_integrated_air_shield }
+		cost = 6
+		ai_will_do = {
+			factor = 50
+		}
+		available = { }
+		bypass = { }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_RESEARCH FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			add_research_slot = 1
+			add_political_power = 90
+			add_war_support = 0.08
+		}
+	}
+
+}

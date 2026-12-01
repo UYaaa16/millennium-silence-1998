@@ -1,0 +1,162 @@
+scripted_gui = {
+	ms98_trade_econ_toggle_gui = {
+		context_type = player_context
+		parent_window_token = trade_tab
+		window_name = "ms98_trade_econ_toggle_window"
+
+		visible = {
+			always = yes
+		}
+
+		effects = {
+			ms98_econ_toggle_btn_click = {
+				ms98_econ_recalculate = yes
+				if = {
+					limit = { has_country_flag = ms98_econ_panel_hidden }
+					clr_country_flag = ms98_econ_panel_hidden
+				}
+				else = {
+					set_country_flag = ms98_econ_panel_hidden
+				}
+			}
+		}
+	}
+
+	ms98_trade_econ_panel_gui = {
+		context_type = player_context
+		parent_window_token = trade_tab
+		window_name = "ms98_trade_econ_panel_window"
+
+		visible = {
+			NOT = { has_country_flag = ms98_econ_panel_hidden }
+		}
+
+		effects = {
+			ms98_econ_close_btn_click = {
+				set_country_flag = ms98_econ_panel_hidden
+			}
+
+			ms98_econ_tax_low_btn_click = {
+				set_variable = { ms98_tax_level = 1 }
+				ms98_econ_recalculate = yes
+			}
+			ms98_econ_tax_mid_btn_click = {
+				set_variable = { ms98_tax_level = 2 }
+				ms98_econ_recalculate = yes
+			}
+			ms98_econ_tax_high_btn_click = {
+				set_variable = { ms98_tax_level = 3 }
+				ms98_econ_recalculate = yes
+			}
+
+			ms98_econ_mil_low_btn_click = {
+				set_variable = { ms98_mil_budget_level = 1 }
+				ms98_econ_recalculate = yes
+			}
+			ms98_econ_mil_mid_btn_click = {
+				set_variable = { ms98_mil_budget_level = 2 }
+				ms98_econ_recalculate = yes
+			}
+			ms98_econ_mil_high_btn_click = {
+				set_variable = { ms98_mil_budget_level = 3 }
+				ms98_econ_recalculate = yes
+			}
+
+			ms98_econ_invest_civ_btn_click = {
+				subtract_from_variable = { ms98_treasury = 40 }
+				set_country_flag = { flag = ms98_econ_invest_cd days = 30 value = 1 }
+				random_owned_controlled_state = {
+					limit = { is_core_of = ROOT }
+					add_extra_state_shared_building_slots = 1
+					add_building_construction = {
+						type = industrial_complex
+						level = 1
+						instant_build = yes
+					}
+				}
+				ms98_econ_recalculate = yes
+			}
+
+			ms98_econ_invest_mil_btn_click = {
+				subtract_from_variable = { ms98_treasury = 35 }
+				set_country_flag = { flag = ms98_econ_invest_cd days = 30 value = 1 }
+				random_owned_controlled_state = {
+					limit = { is_core_of = ROOT }
+					add_extra_state_shared_building_slots = 1
+					add_building_construction = {
+						type = arms_factory
+						level = 1
+						instant_build = yes
+					}
+				}
+				ms98_econ_recalculate = yes
+			}
+
+			ms98_econ_issue_bond_btn_click = {
+				add_to_variable = { ms98_treasury = 50 }
+				add_to_variable = { ms98_debt = 55 }
+				ms98_econ_recalculate = yes
+			}
+
+			ms98_econ_repay_debt_btn_click = {
+				subtract_from_variable = { ms98_treasury = 40 }
+				subtract_from_variable = { ms98_debt = 40 }
+				clamp_variable = {
+					var = ms98_debt
+					min = 0
+				}
+				add_stability = 0.02
+				ms98_econ_recalculate = yes
+			}
+		}
+
+		triggers = {
+			ms98_econ_tax_low_btn_click_enabled = {
+				NOT = { check_variable = { var = ms98_tax_level value = 1 compare = equals } }
+			}
+			ms98_econ_tax_mid_btn_click_enabled = {
+				NOT = { check_variable = { var = ms98_tax_level value = 2 compare = equals } }
+			}
+			ms98_econ_tax_high_btn_click_enabled = {
+				NOT = { check_variable = { var = ms98_tax_level value = 3 compare = equals } }
+			}
+
+			ms98_econ_mil_low_btn_click_enabled = {
+				NOT = { check_variable = { var = ms98_mil_budget_level value = 1 compare = equals } }
+			}
+			ms98_econ_mil_mid_btn_click_enabled = {
+				NOT = { check_variable = { var = ms98_mil_budget_level value = 2 compare = equals } }
+			}
+			ms98_econ_mil_high_btn_click_enabled = {
+				NOT = { check_variable = { var = ms98_mil_budget_level value = 3 compare = equals } }
+			}
+
+			ms98_econ_invest_civ_btn_click_enabled = {
+				check_variable = { var = ms98_treasury value = 40 compare = greater_than_or_equals }
+				NOT = { has_country_flag = ms98_econ_invest_cd }
+				any_owned_state = {
+					is_controlled_by = ROOT
+					is_core_of = ROOT
+				}
+			}
+
+			ms98_econ_invest_mil_btn_click_enabled = {
+				check_variable = { var = ms98_treasury value = 35 compare = greater_than_or_equals }
+				NOT = { has_country_flag = ms98_econ_invest_cd }
+				any_owned_state = {
+					is_controlled_by = ROOT
+					is_core_of = ROOT
+				}
+			}
+
+			ms98_econ_issue_bond_btn_click_enabled = {
+				check_variable = { var = ms98_debt_ratio value = 150 compare = less_than }
+			}
+
+			ms98_econ_repay_debt_btn_click_enabled = {
+				check_variable = { var = ms98_treasury value = 40 compare = greater_than_or_equals }
+				check_variable = { var = ms98_debt value = 10 compare = greater_than_or_equals }
+			}
+		}
+	}
+}

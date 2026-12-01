@@ -1,0 +1,542 @@
+focus_tree = {
+	id = sov_ms98_focus_tree
+
+	country = {
+		factor = 0
+		modifier = {
+			add = 10
+			tag = SOV
+		}
+	}
+
+	default = no
+	continuous_focus_position = { x = 50 y = 1100 }
+
+	focus = {
+		id = SOV_ms98_kremlin_crossroads
+		icon = GFX_ms98_focus_sov_kremlin_crossroads
+		x = 11
+		y = 0
+		cost = 5
+		ai_will_do = {
+			factor = 50
+		}
+		available = { }
+		bypass = { }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			add_political_power = 100
+			add_stability = 0.03
+		}
+	}
+
+	focus = {
+		id = SOV_ms98_duma_crisis
+		icon = GFX_ms98_focus_sov_duma_crisis
+		x = -8
+		y = 1
+		relative_position_id = SOV_ms98_kremlin_crossroads
+		prerequisite = { focus = SOV_ms98_kremlin_crossroads }
+		cost = 6
+		ai_will_do = {
+			factor = 50
+		}
+		available = { }
+		bypass = { }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			add_political_power = 75
+			army_experience = 10
+		}
+	}
+
+	focus = {
+		id = SOV_ms98_siloviki_ascendancy
+		icon = GFX_ms98_focus_sov_siloviki_ascendancy
+		x = -10
+		y = 2
+		relative_position_id = SOV_ms98_kremlin_crossroads
+		prerequisite = { focus = SOV_ms98_duma_crisis }
+		mutually_exclusive = { focus = SOV_ms98_primakov_consensus }
+		cost = 6
+		ai_will_do = {
+			factor = 50
+		}
+		available = { }
+		bypass = { }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			add_ideas = SOV_ms98_siloviki_state_idea
+			add_popularity = { ideology = neutrality popularity = 0.08 }
+		}
+	}
+
+	focus = {
+		id = SOV_ms98_chechen_iron_fist
+		icon = GFX_ms98_focus_sov_chechen_iron_fist
+		x = -10
+		y = 3
+		relative_position_id = SOV_ms98_kremlin_crossroads
+		prerequisite = { focus = SOV_ms98_siloviki_ascendancy }
+		cost = 6
+		ai_will_do = {
+			factor = 50
+		}
+		available = { }
+		bypass = { }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_WAR_SUPPORT FOCUS_FILTER_ARMY_XP }
+		completion_reward = {
+			add_war_support = 0.08
+			army_experience = 30
+			add_command_power = 25
+		}
+	}
+
+	focus = {
+		id = SOV_ms98_primakov_consensus
+		icon = GFX_ms98_focus_sov_primakov_consensus
+		x = -6
+		y = 2
+		relative_position_id = SOV_ms98_kremlin_crossroads
+		prerequisite = { focus = SOV_ms98_duma_crisis }
+		mutually_exclusive = { focus = SOV_ms98_siloviki_ascendancy }
+		cost = 6
+		ai_will_do = {
+			factor = 50
+		}
+		available = { }
+		bypass = { }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			add_ideas = SOV_ms98_eurasian_consensus_idea
+			add_popularity = { ideology = communism popularity = 0.06 }
+		}
+	}
+
+	focus = {
+		id = SOV_ms98_union_state_revival
+		icon = GFX_ms98_focus_sov_union_state_revival
+		x = -6
+		y = 3
+		relative_position_id = SOV_ms98_kremlin_crossroads
+		prerequisite = { focus = SOV_ms98_primakov_consensus }
+		cost = 6
+		ai_will_do = {
+			factor = 50
+		}
+		available = { }
+		bypass = { }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			add_political_power = 80
+			add_stability = 0.05
+			add_war_support = 0.04
+		}
+	}
+
+	focus = {
+		id = SOV_ms98_kremlin_handover
+		icon = GFX_ms98_focus_sov_kremlin_handover
+		x = -8
+		y = 4
+		relative_position_id = SOV_ms98_kremlin_crossroads
+		prerequisite = { focus = SOV_ms98_chechen_iron_fist focus = SOV_ms98_union_state_revival }
+		cost = 6
+		ai_will_do = {
+			factor = 50
+		}
+		available = { }
+		bypass = { }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			add_ideas = SOV_ms98_sovereign_vertical_idea
+			add_political_power = 75
+		}
+	}
+
+	focus = {
+		id = SOV_ms98_ruble_stabilization
+		icon = GFX_ms98_focus_sov_ruble_stabilization
+		x = 0
+		y = 1
+		relative_position_id = SOV_ms98_kremlin_crossroads
+		prerequisite = { focus = SOV_ms98_kremlin_crossroads }
+		cost = 5
+		ai_will_do = {
+			factor = 50
+		}
+		available = { }
+		bypass = { }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			if = { limit = { has_idea = ms98_sov_post_soviet_crisis_1998 } swap_ideas = { remove_idea = ms98_sov_post_soviet_crisis_1998 add_idea = SOV_ms98_ruble_stabilized_idea } } else = { add_ideas = SOV_ms98_ruble_stabilized_idea }
+		}
+	}
+
+	focus = {
+		id = SOV_ms98_reclaim_oligarch_assets
+		icon = GFX_ms98_focus_sov_reclaim_oligarch_assets
+		x = -2
+		y = 2
+		relative_position_id = SOV_ms98_kremlin_crossroads
+		prerequisite = { focus = SOV_ms98_ruble_stabilization }
+		cost = 6
+		ai_will_do = {
+			factor = 50
+		}
+		available = { }
+		bypass = { }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			219 = { add_extra_state_shared_building_slots = 2 add_building_construction = { type = industrial_complex level = 2 instant_build = yes } }
+			653 = { add_extra_state_shared_building_slots = 2 add_building_construction = { type = industrial_complex level = 1 instant_build = yes } }
+		}
+	}
+
+	focus = {
+		id = SOV_ms98_siberia_rail_revival
+		icon = GFX_ms98_focus_sov_siberia_rail_revival
+		x = 2
+		y = 2
+		relative_position_id = SOV_ms98_kremlin_crossroads
+		prerequisite = { focus = SOV_ms98_ruble_stabilization }
+		cost = 6
+		ai_will_do = {
+			factor = 50
+		}
+		available = { }
+		bypass = { }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			570 = { add_extra_state_shared_building_slots = 2 add_building_construction = { type = infrastructure level = 2 instant_build = yes } add_building_construction = { type = synthetic_refinery level = 1 instant_build = yes } }
+			408 = { add_extra_state_shared_building_slots = 1 add_building_construction = { type = infrastructure level = 2 instant_build = yes } }
+		}
+	}
+
+	focus = {
+		id = SOV_ms98_vpk_arsenal_restart
+		icon = GFX_ms98_focus_sov_vpk_arsenal_restart
+		x = 0
+		y = 3
+		relative_position_id = SOV_ms98_kremlin_crossroads
+		prerequisite = { focus = SOV_ms98_reclaim_oligarch_assets }
+		prerequisite = { focus = SOV_ms98_siberia_rail_revival }
+		cost = 6
+		ai_will_do = {
+			factor = 50
+		}
+		available = { }
+		bypass = { }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			217 = { add_extra_state_shared_building_slots = 2 add_building_construction = { type = arms_factory level = 2 instant_build = yes } }
+			219 = { add_extra_state_shared_building_slots = 2 add_building_construction = { type = arms_factory level = 2 instant_build = yes } }
+		}
+	}
+
+	focus = {
+		id = SOV_ms98_northern_resource_fortress
+		icon = GFX_ms98_focus_sov_northern_resource_fortress
+		x = 0
+		y = 4
+		relative_position_id = SOV_ms98_kremlin_crossroads
+		prerequisite = { focus = SOV_ms98_vpk_arsenal_restart }
+		cost = 6
+		ai_will_do = {
+			factor = 50
+		}
+		available = { }
+		bypass = { }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_RESEARCH }
+		completion_reward = {
+			if = { limit = { has_idea = SOV_ms98_ruble_stabilized_idea } swap_ideas = { remove_idea = SOV_ms98_ruble_stabilized_idea add_idea = SOV_ms98_industrial_sovereignty_idea } } else = { add_ideas = SOV_ms98_industrial_sovereignty_idea }
+			add_tech_bonus = { name = SOV_ms98_ind_bonus bonus = 0.75 uses = 2 category = industry }
+		}
+	}
+
+	focus = {
+		id = SOV_ms98_russian_army_rebuild
+		icon = GFX_ms98_focus_sov_russian_army_rebuild
+		x = 8
+		y = 1
+		relative_position_id = SOV_ms98_kremlin_crossroads
+		prerequisite = { focus = SOV_ms98_kremlin_crossroads }
+		cost = 6
+		ai_will_do = {
+			factor = 50
+		}
+		available = { }
+		bypass = { }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		completion_reward = {
+			army_experience = 30
+			add_doctrine_cost_reduction = { name = SOV_ms98_land_doc cost_reduction = 0.5 uses = 2 category = land_doctrine }
+		}
+	}
+
+	focus = {
+		id = SOV_ms98_sukhoi_flanker_doctrine
+		icon = GFX_ms98_focus_sov_sukhoi_flanker_doctrine
+		x = 6
+		y = 2
+		relative_position_id = SOV_ms98_kremlin_crossroads
+		prerequisite = { focus = SOV_ms98_russian_army_rebuild }
+		cost = 6
+		ai_will_do = {
+			factor = 50
+		}
+		available = { }
+		bypass = { }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_AIR_XP FOCUS_FILTER_RESEARCH }
+		completion_reward = {
+			air_experience = 30
+			add_tech_bonus = { name = SOV_ms98_air_bonus bonus = 0.75 uses = 2 category = light_fighter }
+			add_doctrine_cost_reduction = { name = SOV_ms98_air_doc cost_reduction = 0.5 uses = 1 category = air_doctrine }
+		}
+	}
+
+	focus = {
+		id = SOV_ms98_vdv_and_t90_corps
+		icon = GFX_ms98_focus_sov_vdv_and_t90_corps
+		x = 10
+		y = 2
+		relative_position_id = SOV_ms98_kremlin_crossroads
+		prerequisite = { focus = SOV_ms98_russian_army_rebuild }
+		cost = 6
+		ai_will_do = {
+			factor = 50
+		}
+		available = { }
+		bypass = { }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_ARMY_XP FOCUS_FILTER_RESEARCH }
+		completion_reward = {
+			add_ideas = SOV_ms98_reformed_red_bear_idea
+			add_tech_bonus = { name = SOV_ms98_armor_bonus bonus = 0.75 uses = 2 category = armor }
+		}
+	}
+
+	focus = {
+		id = SOV_ms98_pacific_northern_fleets
+		icon = GFX_ms98_focus_sov_pacific_northern_fleets
+		x = 8
+		y = 3
+		relative_position_id = SOV_ms98_kremlin_crossroads
+		prerequisite = { focus = SOV_ms98_sukhoi_flanker_doctrine }
+		prerequisite = { focus = SOV_ms98_vdv_and_t90_corps }
+		cost = 6
+		ai_will_do = {
+			factor = 50
+		}
+		available = { }
+		bypass = { }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_NAVY_XP FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			navy_experience = 30
+			195 = { add_extra_state_shared_building_slots = 2 add_building_construction = { type = dockyard level = 2 instant_build = yes } }
+			408 = { add_extra_state_shared_building_slots = 1 add_building_construction = { type = dockyard level = 1 instant_build = yes } }
+		}
+	}
+
+	focus = {
+		id = SOV_ms98_arctic_missile_shield
+		icon = GFX_ms98_focus_sov_arctic_missile_shield
+		x = 8
+		y = 4
+		relative_position_id = SOV_ms98_kremlin_crossroads
+		prerequisite = { focus = SOV_ms98_pacific_northern_fleets }
+		cost = 6
+		ai_will_do = {
+			factor = 50
+		}
+		available = { }
+		bypass = { }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		completion_reward = {
+			add_tech_bonus = { name = SOV_ms98_rocket_bonus bonus = 0.75 uses = 2 category = rocketry }
+			219 = { add_building_construction = { type = anti_air_building level = 2 instant_build = yes } add_building_construction = { type = radar_station level = 2 instant_build = yes } }
+		}
+	}
+
+	focus = {
+		id = SOV_ms98_pristina_dash_doctrine
+		icon = GFX_ms98_focus_sov_pristina_dash_doctrine
+		x = 0
+		y = 5
+		relative_position_id = SOV_ms98_kremlin_crossroads
+		prerequisite = { focus = SOV_ms98_kremlin_handover focus = SOV_ms98_northern_resource_fortress focus = SOV_ms98_arctic_missile_shield }
+		cost = 6
+		ai_will_do = {
+			factor = 50
+		}
+		available = { }
+		bypass = { }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_RESEARCH FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			add_research_slot = 1
+			add_political_power = 100
+			add_war_support = 0.10
+		}
+	}
+
+
+	# ==========================================================
+	# ACT II: 2001 FULL-SPECTRUM BARRAGE JAMMING EXTENSION
+	# ==========================================================
+	focus = {
+		id = SOV_ms98_fsbj_2001_eurasian_gamble
+		icon = GFX_ms98_focus_sov_fsbj_gamble
+		allow_branch = {
+			has_global_flag = ms98_fsbj_act2_started
+		}
+		x = 0
+		y = 6
+		relative_position_id = SOV_ms98_kremlin_crossroads
+		prerequisite = { focus = SOV_ms98_pristina_dash_doctrine }
+		cost = 4
+		ai_will_do = { factor = 80 }
+		available = {
+			OR = {
+				date > 2000.12.31
+				has_global_flag = ms98_fsbj_act2_started
+			}
+		}
+		bypass = { }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			add_political_power = 75
+			add_war_support = 0.05
+		}
+	}
+
+	focus = {
+		id = SOV_ms98_fsbj_nato_northern_flank
+		icon = GFX_ms98_focus_sov_fsbj_nato_flank
+		x = -2
+		y = 7
+		relative_position_id = SOV_ms98_kremlin_crossroads
+		prerequisite = { focus = SOV_ms98_fsbj_2001_eurasian_gamble }
+		mutually_exclusive = { focus = SOV_ms98_fsbj_eastern_detente }
+		cost = 5
+		ai_will_do = { factor = 45 }
+		available = { }
+		bypass = { }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_ARMY_XP }
+		completion_reward = {
+			add_opinion_modifier = { target = USA modifier = medium_increase }
+			army_experience = 30
+		}
+	}
+
+	focus = {
+		id = SOV_ms98_fsbj_eastern_detente
+		icon = GFX_ms98_focus_sov_fsbj_eastern_detente
+		x = 2
+		y = 7
+		relative_position_id = SOV_ms98_kremlin_crossroads
+		prerequisite = { focus = SOV_ms98_fsbj_2001_eurasian_gamble }
+		mutually_exclusive = { focus = SOV_ms98_fsbj_nato_northern_flank }
+		cost = 5
+		ai_will_do = { factor = 55 }
+		available = { }
+		bypass = { }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			add_opinion_modifier = { target = PRC modifier = medium_increase }
+			add_stability = 0.04
+			add_political_power = 50
+		}
+	}
+
+	focus = {
+		id = SOV_ms98_fsbj_post_blackout_armor
+		icon = GFX_ms98_focus_sov_fsbj_armor
+		x = 0
+		y = 8
+		relative_position_id = SOV_ms98_kremlin_crossroads
+		prerequisite = {
+			focus = SOV_ms98_fsbj_nato_northern_flank
+			focus = SOV_ms98_fsbj_eastern_detente
+		}
+		cost = 5
+		ai_will_do = { factor = 80 }
+		available = { }
+		bypass = { }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_ARMY_XP FOCUS_FILTER_RESEARCH }
+		completion_reward = {
+			army_experience = 40
+			add_tech_bonus = {
+				name = SOV_ms98_fsbj_tank_bonus
+				bonus = 0.75
+				uses = 2
+				category = armor
+			}
+			add_ideas = ms98_fsbj_optical_retrofit_idea
+		}
+	}
+}

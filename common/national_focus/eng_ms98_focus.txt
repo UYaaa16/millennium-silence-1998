@@ -1,0 +1,437 @@
+focus_tree = {
+	id = eng_ms98_focus_tree
+
+	country = {
+		factor = 0
+		modifier = {
+			add = 10
+			tag = ENG
+		}
+	}
+
+	default = no
+	continuous_focus_position = { x = 50 y = 1100 }
+
+	focus = {
+		id = ENG_ms98_cool_britannia_crossroads
+		icon = GFX_ms98_focus_eng_cool_britannia_crossroads
+		x = 11
+		y = 0
+		cost = 5
+		ai_will_do = {
+			factor = 50
+		}
+		available = { }
+		bypass = { }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			add_political_power = 90
+			add_stability = 0.03
+		}
+	}
+
+	focus = {
+		id = ENG_ms98_devolution_and_whitehall
+		icon = GFX_ms98_focus_eng_devolution_and_whitehall
+		x = -8
+		y = 1
+		relative_position_id = ENG_ms98_cool_britannia_crossroads
+		prerequisite = { focus = ENG_ms98_cool_britannia_crossroads }
+		cost = 6
+		ai_will_do = {
+			factor = 50
+		}
+		available = { }
+		bypass = { }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			add_political_power = 75
+			add_stability = 0.05
+		}
+	}
+
+	focus = {
+		id = ENG_ms98_atlantic_special_pact
+		icon = GFX_ms98_focus_eng_atlantic_special_pact
+		x = -10
+		y = 2
+		relative_position_id = ENG_ms98_cool_britannia_crossroads
+		prerequisite = { focus = ENG_ms98_devolution_and_whitehall }
+		mutually_exclusive = { focus = ENG_ms98_european_third_way }
+		cost = 6
+		ai_will_do = {
+			factor = 50
+		}
+		available = { }
+		bypass = { }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_WAR_SUPPORT }
+		completion_reward = {
+			add_ideas = ENG_ms98_atlantic_spearhead_idea
+			add_war_support = 0.05
+		}
+	}
+
+	focus = {
+		id = ENG_ms98_desert_fox_contingency
+		icon = GFX_ms98_focus_eng_desert_fox_contingency
+		x = -10
+		y = 3
+		relative_position_id = ENG_ms98_cool_britannia_crossroads
+		prerequisite = { focus = ENG_ms98_atlantic_special_pact }
+		cost = 6
+		ai_will_do = {
+			factor = 50
+		}
+		available = { }
+		bypass = { }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_WAR_SUPPORT FOCUS_FILTER_AIR_XP }
+		completion_reward = {
+			air_experience = 25
+			navy_experience = 25
+			add_command_power = 25
+		}
+	}
+
+	focus = {
+		id = ENG_ms98_european_third_way
+		icon = GFX_ms98_focus_eng_european_third_way
+		x = -6
+		y = 2
+		relative_position_id = ENG_ms98_cool_britannia_crossroads
+		prerequisite = { focus = ENG_ms98_devolution_and_whitehall }
+		mutually_exclusive = { focus = ENG_ms98_atlantic_special_pact }
+		cost = 6
+		ai_will_do = {
+			factor = 50
+		}
+		available = { }
+		bypass = { }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			add_ideas = ENG_ms98_commonwealth_pivot_idea
+			add_political_power = 60
+		}
+	}
+
+	focus = {
+		id = ENG_ms98_st_malo_defense_accord
+		icon = GFX_ms98_focus_eng_st_malo_defense_accord
+		x = -6
+		y = 3
+		relative_position_id = ENG_ms98_cool_britannia_crossroads
+		prerequisite = { focus = ENG_ms98_european_third_way }
+		cost = 6
+		ai_will_do = {
+			factor = 50
+		}
+		available = { }
+		bypass = { }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_ARMY_XP }
+		completion_reward = {
+			army_experience = 25
+			add_stability = 0.04
+			add_command_power = 20
+		}
+	}
+
+	focus = {
+		id = ENG_ms98_global_britain_doctrine
+		icon = GFX_ms98_focus_eng_global_britain_doctrine
+		x = -8
+		y = 4
+		relative_position_id = ENG_ms98_cool_britannia_crossroads
+		prerequisite = { focus = ENG_ms98_desert_fox_contingency focus = ENG_ms98_st_malo_defense_accord }
+		cost = 6
+		ai_will_do = {
+			factor = 50
+		}
+		available = { }
+		bypass = { }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			add_ideas = ENG_ms98_whitehall_consensus_idea
+			add_political_power = 75
+		}
+	}
+
+	focus = {
+		id = ENG_ms98_city_of_london_engine
+		icon = GFX_ms98_focus_eng_city_of_london_engine
+		x = 0
+		y = 1
+		relative_position_id = ENG_ms98_cool_britannia_crossroads
+		prerequisite = { focus = ENG_ms98_cool_britannia_crossroads }
+		cost = 5
+		ai_will_do = {
+			factor = 50
+		}
+		available = { }
+		bypass = { }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			126 = { add_extra_state_shared_building_slots = 2 add_building_construction = { type = industrial_complex level = 2 instant_build = yes } }
+		}
+	}
+
+	focus = {
+		id = ENG_ms98_bae_systems_merger
+		icon = GFX_ms98_focus_eng_bae_systems_merger
+		x = -2
+		y = 2
+		relative_position_id = ENG_ms98_cool_britannia_crossroads
+		prerequisite = { focus = ENG_ms98_city_of_london_engine }
+		cost = 6
+		ai_will_do = {
+			factor = 50
+		}
+		available = { }
+		bypass = { }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			add_ideas = ENG_ms98_bae_industrial_base_idea
+			132 = { add_extra_state_shared_building_slots = 2 add_building_construction = { type = arms_factory level = 2 instant_build = yes } }
+			128 = { add_extra_state_shared_building_slots = 1 add_building_construction = { type = arms_factory level = 1 instant_build = yes } }
+		}
+	}
+
+	focus = {
+		id = ENG_ms98_north_sea_energy_rail
+		icon = GFX_ms98_focus_eng_north_sea_energy_rail
+		x = 2
+		y = 2
+		relative_position_id = ENG_ms98_cool_britannia_crossroads
+		prerequisite = { focus = ENG_ms98_city_of_london_engine }
+		cost = 6
+		ai_will_do = {
+			factor = 50
+		}
+		available = { }
+		bypass = { }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			127 = { add_extra_state_shared_building_slots = 2 add_building_construction = { type = infrastructure level = 2 instant_build = yes } add_building_construction = { type = synthetic_refinery level = 1 instant_build = yes } }
+			128 = { add_extra_state_shared_building_slots = 1 add_building_construction = { type = industrial_complex level = 1 instant_build = yes } }
+		}
+	}
+
+	focus = {
+		id = ENG_ms98_british_aerospace_electronics
+		icon = GFX_ms98_focus_eng_british_aerospace_electronics
+		x = 0
+		y = 3
+		relative_position_id = ENG_ms98_cool_britannia_crossroads
+		prerequisite = { focus = ENG_ms98_bae_systems_merger }
+		prerequisite = { focus = ENG_ms98_north_sea_energy_rail }
+		cost = 6
+		ai_will_do = {
+			factor = 50
+		}
+		available = { }
+		bypass = { }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_RESEARCH }
+		completion_reward = {
+			133 = { add_extra_state_shared_building_slots = 2 add_building_construction = { type = industrial_complex level = 1 instant_build = yes } add_building_construction = { type = arms_factory level = 1 instant_build = yes } }
+			add_tech_bonus = { name = ENG_ms98_elec_bonus bonus = 0.75 uses = 2 category = electronics }
+		}
+	}
+
+	focus = {
+		id = ENG_ms98_maritime_trade_hub
+		icon = GFX_ms98_focus_eng_maritime_trade_hub
+		x = 0
+		y = 4
+		relative_position_id = ENG_ms98_cool_britannia_crossroads
+		prerequisite = { focus = ENG_ms98_british_aerospace_electronics }
+		cost = 6
+		ai_will_do = {
+			factor = 50
+		}
+		available = { }
+		bypass = { }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_RESEARCH }
+		completion_reward = {
+			add_ideas = ENG_ms98_britannia_industry_idea
+			add_tech_bonus = { name = ENG_ms98_ind_bonus bonus = 0.75 uses = 2 category = industry }
+		}
+	}
+
+	focus = {
+		id = ENG_ms98_strategic_defence_review
+		icon = GFX_ms98_focus_eng_strategic_defence_review
+		x = 8
+		y = 1
+		relative_position_id = ENG_ms98_cool_britannia_crossroads
+		prerequisite = { focus = ENG_ms98_cool_britannia_crossroads }
+		cost = 6
+		ai_will_do = {
+			factor = 50
+		}
+		available = { }
+		bypass = { }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_ARMY_XP FOCUS_FILTER_NAVY_XP }
+		completion_reward = {
+			add_ideas = ENG_ms98_royal_expeditionary_idea
+			add_doctrine_cost_reduction = { name = ENG_ms98_land_doc cost_reduction = 0.5 uses = 1 category = land_doctrine }
+			add_doctrine_cost_reduction = { name = ENG_ms98_nav_doc cost_reduction = 0.5 uses = 1 category = naval_doctrine }
+		}
+	}
+
+	focus = {
+		id = ENG_ms98_joint_rapid_reaction_force
+		icon = GFX_ms98_focus_eng_joint_rapid_reaction_force
+		x = 6
+		y = 2
+		relative_position_id = ENG_ms98_cool_britannia_crossroads
+		prerequisite = { focus = ENG_ms98_strategic_defence_review }
+		cost = 6
+		ai_will_do = {
+			factor = 50
+		}
+		available = { }
+		bypass = { }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_ARMY_XP FOCUS_FILTER_RESEARCH }
+		completion_reward = {
+			army_experience = 30
+			add_tech_bonus = { name = ENG_ms98_armor_bonus bonus = 0.75 uses = 2 category = armor }
+		}
+	}
+
+	focus = {
+		id = ENG_ms98_typhoon_and_raf_strike
+		icon = GFX_ms98_focus_eng_typhoon_and_raf_strike
+		x = 10
+		y = 2
+		relative_position_id = ENG_ms98_cool_britannia_crossroads
+		prerequisite = { focus = ENG_ms98_strategic_defence_review }
+		cost = 6
+		ai_will_do = {
+			factor = 50
+		}
+		available = { }
+		bypass = { }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_AIR_XP FOCUS_FILTER_RESEARCH }
+		completion_reward = {
+			air_experience = 30
+			add_tech_bonus = { name = ENG_ms98_air_bonus bonus = 0.75 uses = 2 category = light_fighter }
+		}
+	}
+
+	focus = {
+		id = ENG_ms98_royal_navy_future_carriers
+		icon = GFX_ms98_focus_eng_royal_navy_future_carriers
+		x = 8
+		y = 3
+		relative_position_id = ENG_ms98_cool_britannia_crossroads
+		prerequisite = { focus = ENG_ms98_joint_rapid_reaction_force }
+		prerequisite = { focus = ENG_ms98_typhoon_and_raf_strike }
+		cost = 6
+		ai_will_do = {
+			factor = 50
+		}
+		available = { }
+		bypass = { }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_NAVY_XP FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			navy_experience = 35
+			133 = { add_extra_state_shared_building_slots = 2 add_building_construction = { type = dockyard level = 2 instant_build = yes } }
+			127 = { add_extra_state_shared_building_slots = 1 add_building_construction = { type = dockyard level = 1 instant_build = yes } }
+			add_tech_bonus = { name = ENG_ms98_cv_bonus bonus = 0.75 uses = 1 category = cv_tech }
+		}
+	}
+
+	focus = {
+		id = ENG_ms98_amphibious_commando_corps
+		icon = GFX_ms98_focus_eng_amphibious_commando_corps
+		x = 8
+		y = 4
+		relative_position_id = ENG_ms98_cool_britannia_crossroads
+		prerequisite = { focus = ENG_ms98_royal_navy_future_carriers }
+		cost = 6
+		ai_will_do = {
+			factor = 50
+		}
+		available = { }
+		bypass = { }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_NAVY_XP FOCUS_FILTER_RESEARCH }
+		completion_reward = {
+			add_tech_bonus = { name = ENG_ms98_dd_bonus bonus = 0.75 uses = 1 category = dd_tech }
+			add_tech_bonus = { name = ENG_ms98_radar_bonus bonus = 0.75 uses = 1 category = radar_tech }
+		}
+	}
+
+	focus = {
+		id = ENG_ms98_millennium_crown_watch
+		icon = GFX_ms98_focus_eng_millennium_crown_watch
+		x = 0
+		y = 5
+		relative_position_id = ENG_ms98_cool_britannia_crossroads
+		prerequisite = { focus = ENG_ms98_global_britain_doctrine focus = ENG_ms98_maritime_trade_hub focus = ENG_ms98_amphibious_commando_corps }
+		cost = 6
+		ai_will_do = {
+			factor = 50
+		}
+		available = { }
+		bypass = { }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_RESEARCH FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			add_research_slot = 1
+			add_political_power = 90
+			add_war_support = 0.08
+		}
+	}
+
+}

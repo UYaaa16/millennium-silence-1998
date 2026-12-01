@@ -1,0 +1,69 @@
+ms98_sub_cvbg_air_wing_tempo = {
+	track = carriers
+	name = ms98_sub_cvbg_air_wing_tempo_NAME
+	description = ms98_sub_cvbg_air_wing_tempo_DESC
+	icon = GFX_ms98_sub_cvbg_air_wing_tempo_icon
+	xp_cost = 100
+	xp_type = navy
+	available = {
+		always = yes
+	}
+	visible = { always = yes }
+	ai_will_do = {
+		base = 10
+	}
+	sortie_efficiency = 0.15
+	rewards = {
+		deck_cycle_cadence = {
+			sortie_efficiency = 0.20
+		}
+		e2_airborne_early_warning = {
+			carrier = { carrier_surface_detection = 0.20 }
+		}
+		night_carrier_landing = {
+			navy_carrier_air_agility_factor = 0.10
+		}
+		alpha_strike_packages = {
+			navy_carrier_air_targetting_factor = 0.15
+			port_strike = 0.15
+		}
+		sustained_blue_water_cv = {
+			carrier = { max_organisation = 40 }
+		}
+	}
+}
+
+ms98_sub_fleet_air_defense_cap = {
+	track = carriers
+	name = ms98_sub_fleet_air_defense_cap_NAME
+	description = ms98_sub_fleet_air_defense_cap_DESC
+	icon = GFX_ms98_sub_fleet_air_defense_cap_icon
+	xp_cost = 100
+	xp_type = navy
+	available = {
+		always = yes
+	}
+	visible = { always = yes }
+	ai_will_do = {
+		base = 10
+	}
+	carrier_capacity_penalty_reduction = -0.15
+	rewards = {
+		outer_cap_barrier = {
+			navy_carrier_air_agility_factor = 0.12
+		}
+		link16_fleet_air_net = {
+			navy_anti_air_attack_factor = 0.15
+		}
+		compact_hangar_staging = {
+			carrier = { anti_air_attack = 0.25 max_organisation = 25 }
+		}
+		rapid_alert_catapult = {
+			naval_detection = 0.10
+		}
+		impenetrable_taskforce = {
+			carrier_capacity_penalty_reduction = -0.15
+			sortie_efficiency = 0.10
+		}
+	}
+}

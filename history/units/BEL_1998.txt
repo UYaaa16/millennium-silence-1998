@@ -1,0 +1,102 @@
+### 1998.01.01 BEL 陆军常备部队与武器储备 ###
+
+division_template = {
+	name = "北约重装机械化师"
+	regiments = {
+		mechanized = { x = 0 y = 0 }
+		mechanized = { x = 0 y = 1 }
+		mechanized = { x = 0 y = 2 }
+		mechanized = { x = 1 y = 0 }
+		medium_armor = { x = 1 y = 1 }
+		medium_armor = { x = 1 y = 2 }
+		artillery_brigade = { x = 2 y = 0 }
+	}
+	support = {
+		engineer = { x = 0 y = 0 }
+		recon = { x = 0 y = 1 }
+		logistics_company = { x = 0 y = 2 }
+		signal_company = { x = 0 y = 3 }
+	}
+}
+division_template = {
+	name = "北约装甲师"
+	regiments = {
+		medium_armor = { x = 0 y = 0 }
+		medium_armor = { x = 0 y = 1 }
+		medium_armor = { x = 0 y = 2 }
+		medium_armor = { x = 1 y = 0 }
+		mechanized = { x = 2 y = 0 }
+		mechanized = { x = 2 y = 1 }
+		artillery_brigade = { x = 3 y = 0 }
+	}
+	support = {
+		engineer = { x = 0 y = 0 }
+		recon = { x = 0 y = 1 }
+		signal_company = { x = 0 y = 2 }
+	}
+}
+division_template = {
+	name = "北约摩托化步兵旅"
+	regiments = {
+		motorized = { x = 0 y = 0 }
+		motorized = { x = 0 y = 1 }
+		motorized = { x = 0 y = 2 }
+		motorized = { x = 1 y = 0 }
+		motorized = { x = 1 y = 1 }
+		artillery_brigade = { x = 2 y = 0 }
+	}
+	support = {
+		engineer = { x = 0 y = 0 }
+		recon = { x = 0 y = 1 }
+	}
+}
+
+division_template = {
+	name = "北约空降突击师"
+	regiments = {
+		paratrooper = { x = 0 y = 0 }
+		paratrooper = { x = 0 y = 1 }
+		paratrooper = { x = 0 y = 2 }
+		paratrooper = { x = 1 y = 0 }
+		paratrooper = { x = 1 y = 1 }
+	}
+	support = {
+		engineer = { x = 0 y = 0 }
+		recon = { x = 0 y = 1 }
+		artillery = { x = 0 y = 2 }
+	}
+}
+
+units = {
+	division = { name = "第1机械化旅（利奥波兹堡）" location = 3516 division_template = "北约重装机械化师" start_experience_factor = 0.48 }
+	division = { name = "第7机械化旅（马尔什）" location = 516 division_template = "北约重装机械化师" start_experience_factor = 0.48 }
+	division = { name = "比利时伞兵突击团" location = 6598 division_template = "北约空降突击师" start_experience_factor = 0.48 }
+}
+
+instant_effect = {
+	add_equipment_to_stockpile = { type = infantry_equipment_2 amount = 5000 producer = BEL }
+	add_equipment_to_stockpile = { type = support_equipment_1 amount = 400 producer = BEL }
+	add_equipment_to_stockpile = { type = artillery_equipment_1 amount = 250 producer = BEL }
+	add_equipment_to_stockpile = { type = motorized_equipment_1 amount = 450 producer = BEL }
+	add_equipment_to_stockpile = { type = mechanized_equipment_1 amount = 280 producer = BEL }
+	if = { limit = { has_dlc = "No Step Back" } add_equipment_to_stockpile = { type = medium_tank_chassis_1 amount = 140 producer = BEL } }
+	else = { add_equipment_to_stockpile = { type = medium_tank_equipment_1 amount = 140 producer = BEL } }
+	add_equipment_production = { equipment = { type = infantry_equipment_2 creator = "BEL" } requested_factories = 1 progress = 0.55 efficiency = 70 }
+	add_equipment_production = { equipment = { type = support_equipment_1 creator = "BEL" } requested_factories = 1 progress = 0.50 efficiency = 65 }
+	add_equipment_production = { equipment = { type = artillery_equipment_1 creator = "BEL" } requested_factories = 1 progress = 0.45 efficiency = 60 }
+	add_equipment_production = { equipment = { type = mechanized_equipment_1 creator = "BEL" } requested_factories = 1 progress = 0.45 efficiency = 55 }
+	if = {
+		limit = { has_dlc = "No Step Back" }
+		add_equipment_production = { equipment = { type = medium_tank_chassis_1 creator = "BEL" version_name = "豹 1A5BE 主战坦克" } requested_factories = 1 progress = 0.45 efficiency = 55 }
+	}
+	else = {
+		add_equipment_production = { equipment = { type = medium_tank_equipment_1 creator = "BEL" } requested_factories = 1 progress = 0.45 efficiency = 55 }
+	}
+	if = {
+		limit = { has_dlc = "By Blood Alone" }
+		add_equipment_production = { equipment = { type = small_plane_airframe_1 creator = "BEL" version_name = "F-16A MLU 战隼" } requested_factories = 1 progress = 0.50 efficiency = 60 }
+	}
+	else = {
+		add_equipment_production = { equipment = { type = fighter_equipment_1 creator = "BEL" } requested_factories = 1 progress = 0.50 efficiency = 60 }
+	}
+}

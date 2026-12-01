@@ -1,3 +1,48 @@
+### 1998.01.01 中国人民解放军陆军 七大军区现役主力编制 ###
+
+division_template = {
+	name = "重装机械化师"
+	regiments = {
+		mechanized = { x = 0 y = 0 }
+		mechanized = { x = 0 y = 1 }
+		mechanized = { x = 0 y = 2 }
+		mechanized = { x = 1 y = 0 }
+		medium_armor = { x = 1 y = 1 }
+		medium_armor = { x = 1 y = 2 }
+		medium_armor = { x = 2 y = 0 }
+		artillery_brigade = { x = 3 y = 0 }
+		artillery_brigade = { x = 3 y = 1 }
+	}
+	support = {
+		engineer = { x = 0 y = 0 }
+		recon = { x = 0 y = 1 }
+		anti_air = { x = 0 y = 2 }
+		logistics_company = { x = 0 y = 3 }
+		signal_company = { x = 0 y = 4 }
+	}
+}
+
+division_template = {
+	name = "装甲师"
+	regiments = {
+		medium_armor = { x = 0 y = 0 }
+		medium_armor = { x = 0 y = 1 }
+		medium_armor = { x = 0 y = 2 }
+		medium_armor = { x = 1 y = 0 }
+		medium_armor = { x = 1 y = 1 }
+		mechanized = { x = 2 y = 0 }
+		mechanized = { x = 2 y = 1 }
+		mechanized = { x = 2 y = 2 }
+		artillery_brigade = { x = 3 y = 0 }
+	}
+	support = {
+		engineer = { x = 0 y = 0 }
+		recon = { x = 0 y = 1 }
+		maintenance_company = { x = 0 y = 2 }
+		anti_air = { x = 0 y = 3 }
+	}
+}
+
 division_template = {
 	name = "摩步师"
 	regiments = {
@@ -7,13 +52,16 @@ division_template = {
 		infantry = { x = 1 y = 0 }
 		infantry = { x = 1 y = 1 }
 		infantry = { x = 1 y = 2 }
-		infantry = { x = 2 y = 0 }
-		infantry = { x = 2 y = 1 }
+		motorized = { x = 2 y = 0 }
+		motorized = { x = 2 y = 1 }
 		artillery_brigade = { x = 3 y = 0 }
+		artillery_brigade = { x = 3 y = 1 }
 	}
 	support = {
 		engineer = { x = 0 y = 0 }
 		recon = { x = 0 y = 1 }
+		anti_air = { x = 0 y = 2 }
+		anti_tank = { x = 0 y = 3 }
 	}
 }
 
@@ -26,37 +74,266 @@ division_template = {
 		motorized = { x = 1 y = 0 }
 		motorized = { x = 1 y = 1 }
 		motorized = { x = 1 y = 2 }
+		light_armor = { x = 2 y = 0 }
+		artillery_brigade = { x = 3 y = 0 }
 	}
 	support = {
 		engineer = { x = 0 y = 0 }
 		recon = { x = 0 y = 1 }
+		signal_company = { x = 0 y = 2 }
+	}
+}
+
+division_template = {
+	name = "海军陆战旅"
+	regiments = {
+		marine = { x = 0 y = 0 }
+		marine = { x = 0 y = 1 }
+		marine = { x = 0 y = 2 }
+		marine = { x = 1 y = 0 }
+		marine = { x = 1 y = 1 }
+		marine = { x = 1 y = 2 }
+		light_armor = { x = 2 y = 0 }
+		light_armor = { x = 2 y = 1 }
+	}
+	support = {
+		engineer = { x = 0 y = 0 }
+		recon = { x = 0 y = 1 }
+		artillery = { x = 0 y = 2 }
+	}
+}
+
+division_template = {
+	name = "空降兵师"
+	regiments = {
+		paratrooper = { x = 0 y = 0 }
+		paratrooper = { x = 0 y = 1 }
+		paratrooper = { x = 0 y = 2 }
+		paratrooper = { x = 1 y = 0 }
+		paratrooper = { x = 1 y = 1 }
+		paratrooper = { x = 1 y = 2 }
+	}
+	support = {
+		engineer = { x = 0 y = 0 }
+		recon = { x = 0 y = 1 }
+		anti_tank = { x = 0 y = 2 }
+		artillery = { x = 0 y = 3 }
+	}
+}
+
+division_template = {
+	name = "高原山地旅"
+	regiments = {
+		mountaineers = { x = 0 y = 0 }
+		mountaineers = { x = 0 y = 1 }
+		mountaineers = { x = 0 y = 2 }
+		mountaineers = { x = 1 y = 0 }
+		mountaineers = { x = 1 y = 1 }
+		mountaineers = { x = 1 y = 2 }
+		artillery_brigade = { x = 2 y = 0 }
+	}
+	support = {
+		engineer = { x = 0 y = 0 }
+		recon = { x = 0 y = 1 }
+		logistics_company = { x = 0 y = 2 }
 	}
 }
 
 units = {
-	# 沈阳—辽宁—丹东走廊防区
-	division = { name = "第39集团军第115摩步师" location = 11771 division_template = "摩步师" start_experience_factor = 0.45 }
-	division = { name = "第39集团军第116机动旅" location = 11771 division_template = "快速机动旅" start_experience_factor = 0.50 }
-	division = { name = "第40集团军辽东守备师" location = 11764 division_template = "摩步师" start_experience_factor = 0.40 }
-	division = { name = "辽宁前线第1摩步师" location = 11836 division_template = "摩步师" start_experience_factor = 0.40 }
-	division = { name = "辽宁前线第2机动旅" location = 11836 division_template = "快速机动旅" start_experience_factor = 0.40 }
-	division = { name = "大连海防摩步师" location = 1150 division_template = "摩步师" start_experience_factor = 0.35 }
-	# 长春与黑龙江北线
-	division = { name = "第16集团军长春守备师" location = 4572 division_template = "摩步师" start_experience_factor = 0.40 }
-	division = { name = "第16集团军吉林机动旅" location = 10433 division_template = "快速机动旅" start_experience_factor = 0.40 }
-	division = { name = "黑龙江北境第1师" location = 1693 division_template = "摩步师" start_experience_factor = 0.35 }
-	division = { name = "黑龙江北境第2师" location = 7848 division_template = "摩步师" start_experience_factor = 0.35 }
-	# 京津总预备队
-	division = { name = "第38集团军第112机动旅" location = 9843 division_template = "快速机动旅" start_experience_factor = 0.55 }
-	division = { name = "第38集团军第113摩步师" location = 9843 division_template = "摩步师" start_experience_factor = 0.50 }
-	division = { name = "京津卫戍第1师" location = 10068 division_template = "摩步师" start_experience_factor = 0.40 }
-	# 西北僵局战区（新疆与内蒙古）
-	division = { name = "新疆军区第4摩步师" location = 4709 division_template = "摩步师" start_experience_factor = 0.45 }
-	division = { name = "新疆军区第6机动旅" location = 10545 division_template = "快速机动旅" start_experience_factor = 0.45 }
-	division = { name = "南疆守备摩步师" location = 5016 division_template = "摩步师" start_experience_factor = 0.35 }
-	division = { name = "内蒙古第1机动旅" location = 10372 division_template = "快速机动旅" start_experience_factor = 0.40 }
-	division = { name = "河套守备摩步师" location = 3427 division_template = "摩步师" start_experience_factor = 0.35 }
-	# 东南沿海守备
-	division = { name = "东海警备第1师" location = 7014 division_template = "摩步师" start_experience_factor = 0.35 }
-	division = { name = "华南警备第1师" location = 1047 division_template = "摩步师" start_experience_factor = 0.35 }
+	### 北京军区（第24、27、38、65集团军 + 京津卫戍/内蒙军区） ###
+	division = { name = "第38集团军第112重装机步师" location = 9843 division_template = "重装机械化师" start_experience_factor = 0.65 }
+	division = { name = "第38集团军第113摩步师" location = 9843 division_template = "摩步师" start_experience_factor = 0.55 }
+	division = { name = "第38集团军第6装甲师" location = 9843 division_template = "装甲师" start_experience_factor = 0.60 }
+	division = { name = "第27集团军第188摩步师" location = 4190 division_template = "摩步师" start_experience_factor = 0.50 }
+	division = { name = "第65集团军第193摩步师" location = 1052 division_template = "摩步师" start_experience_factor = 0.45 }
+	division = { name = "第24集团军第1装甲师" location = 10068 division_template = "装甲师" start_experience_factor = 0.50 }
+	division = { name = "北京卫戍区警卫第1师" location = 9843 division_template = "快速机动旅" start_experience_factor = 0.55 }
+	division = { name = "天津警备区海防摩步师" location = 10068 division_template = "摩步师" start_experience_factor = 0.40 }
+	division = { name = "内蒙古军区第1机动旅" location = 10372 division_template = "快速机动旅" start_experience_factor = 0.40 }
+	division = { name = "河套边防摩步师" location = 3427 division_template = "摩步师" start_experience_factor = 0.35 }
+
+	### 沈阳军区（第16、23、39、40集团军 + 辽东大连海防） ###
+	division = { name = "第39集团军第116重装机步师" location = 11771 division_template = "重装机械化师" start_experience_factor = 0.60 }
+	division = { name = "第39集团军第115摩步师" location = 11771 division_template = "摩步师" start_experience_factor = 0.50 }
+	division = { name = "第39集团军第3装甲师" location = 11771 division_template = "装甲师" start_experience_factor = 0.55 }
+	division = { name = "第40集团军第118摩步师" location = 11764 division_template = "摩步师" start_experience_factor = 0.45 }
+	division = { name = "第40集团军辽西机动旅" location = 11836 division_template = "快速机动旅" start_experience_factor = 0.45 }
+	division = { name = "第16集团军第46摩步师" location = 4572 division_template = "摩步师" start_experience_factor = 0.45 }
+	division = { name = "第16集团军第4装甲师" location = 10433 division_template = "装甲师" start_experience_factor = 0.50 }
+	division = { name = "第23集团军黑龙江第67摩步师" location = 1693 division_template = "摩步师" start_experience_factor = 0.40 }
+	division = { name = "大连海防守备摩步师" location = 1150 division_template = "摩步师" start_experience_factor = 0.40 }
+
+	### 济南军区（战略总预备队：第20、26、54集团军） ###
+	division = { name = "第54集团军第127重装机步师" location = 9958 division_template = "重装机械化师" start_experience_factor = 0.65 }
+	division = { name = "第54集团军第162摩步师" location = 9958 division_template = "摩步师" start_experience_factor = 0.55 }
+	division = { name = "第54集团军第11装甲师" location = 11931 division_template = "装甲师" start_experience_factor = 0.55 }
+	division = { name = "第26集团军第199摩步师" location = 1069 division_template = "摩步师" start_experience_factor = 0.45 }
+	division = { name = "第26集团军第8装甲师" location = 10000 division_template = "装甲师" start_experience_factor = 0.50 }
+	division = { name = "第20集团军第58快速机动旅" location = 7656 division_template = "快速机动旅" start_experience_factor = 0.50 }
+
+	### 南京军区（台海一线：第1、12、31集团军 + 上海警备） ###
+	division = { name = "第1集团军第1两栖重装师" location = 7191 division_template = "重装机械化师" start_experience_factor = 0.60 }
+	division = { name = "第1集团军第10装甲师" location = 7191 division_template = "装甲师" start_experience_factor = 0.55 }
+	division = { name = "第12集团军第36摩步师" location = 11913 division_template = "摩步师" start_experience_factor = 0.50 }
+	division = { name = "第12集团军第2装甲师" location = 7025 division_template = "装甲师" start_experience_factor = 0.50 }
+	division = { name = "第31集团军第86摩步师" location = 4196 division_template = "摩步师" start_experience_factor = 0.50 }
+	division = { name = "第31集团军第91摩步师" location = 7071 division_template = "摩步师" start_experience_factor = 0.50 }
+	division = { name = "上海警备区海防摩步师" location = 7014 division_template = "摩步师" start_experience_factor = 0.40 }
+	division = { name = "福建前线第31集团军机动旅" location = 4196 division_template = "快速机动旅" start_experience_factor = 0.50 }
+
+	### 广州军区（第41、42集团军 + 空降15军 + 海南 + 陆战队 + 驻港） ###
+	division = { name = "第42集团军第124两栖机步师" location = 1047 division_template = "重装机械化师" start_experience_factor = 0.55 }
+	division = { name = "第42集团军第163摩步师" location = 7108 division_template = "摩步师" start_experience_factor = 0.45 }
+	division = { name = "第41集团军第121摩步师" location = 7137 division_template = "摩步师" start_experience_factor = 0.45 }
+	division = { name = "第41集团军第123机动旅" location = 10404 division_template = "快速机动旅" start_experience_factor = 0.45 }
+	division = { name = "空降兵第15军第43空降师" location = 4619 division_template = "空降兵师" start_experience_factor = 0.65 }
+	division = { name = "空降兵第15军第44空降师" location = 4619 division_template = "空降兵师" start_experience_factor = 0.65 }
+	division = { name = "空降兵第15军第45空降师" location = 4619 division_template = "空降兵师" start_experience_factor = 0.60 }
+	division = { name = "驻香港部队快速机动旅" location = 10062 division_template = "快速机动旅" start_experience_factor = 0.60 }
+	division = { name = "海南军区海防摩步师" location = 1070 division_template = "摩步师" start_experience_factor = 0.40 }
+	division = { name = "海军陆战队第1旅" location = 11981 division_template = "海军陆战旅" start_experience_factor = 0.65 }
+
+	### 兰州军区（第21、47集团军 + 新疆军区） ###
+	division = { name = "第21集团军第61摩步师" location = 7301 division_template = "摩步师" start_experience_factor = 0.45 }
+	division = { name = "第21集团军第12装甲师" location = 2022 division_template = "装甲师" start_experience_factor = 0.45 }
+	division = { name = "第47集团军第139摩步师" location = 7301 division_template = "摩步师" start_experience_factor = 0.45 }
+	division = { name = "新疆军区第4摩步师" location = 4709 division_template = "摩步师" start_experience_factor = 0.50 }
+	division = { name = "新疆军区第6机步师" location = 10545 division_template = "快速机动旅" start_experience_factor = 0.50 }
+	division = { name = "新疆军区第8摩步师" location = 4682 division_template = "摩步师" start_experience_factor = 0.45 }
+	division = { name = "南疆军区喀什高原山地旅" location = 4973 division_template = "高原山地旅" start_experience_factor = 0.55 }
+
+	### 成都军区（第13、14集团军 + 西藏军区） ###
+	division = { name = "第13集团军第149快速机动师" location = 4925 division_template = "快速机动旅" start_experience_factor = 0.60 }
+	division = { name = "第13集团军第37摩步师" location = 6999 division_template = "摩步师" start_experience_factor = 0.45 }
+	division = { name = "第14集团军第40摩步师" location = 1319 division_template = "摩步师" start_experience_factor = 0.50 }
+	division = { name = "第14集团军第31摩步师" location = 4504 division_template = "摩步师" start_experience_factor = 0.45 }
+	division = { name = "西藏军区第52高原山地旅" location = 5033 division_template = "高原山地旅" start_experience_factor = 0.60 }
+	division = { name = "西藏军区第53高原山地旅" location = 4900 division_template = "高原山地旅" start_experience_factor = 0.55 }
+}
+
+instant_effect = {
+	### 初始战备库存 ###
+	add_equipment_to_stockpile = { type = infantry_equipment_2 amount = 20000 producer = PRC }
+	add_equipment_to_stockpile = { type = support_equipment_1 amount = 2000 producer = PRC }
+	add_equipment_to_stockpile = { type = artillery_equipment_1 amount = 1400 producer = PRC }
+	add_equipment_to_stockpile = { type = rocket_artillery_equipment_1 amount = 400 producer = PRC }
+	add_equipment_to_stockpile = { type = anti_air_equipment_1 amount = 800 producer = PRC }
+	add_equipment_to_stockpile = { type = anti_tank_equipment_1 amount = 800 producer = PRC }
+	add_equipment_to_stockpile = { type = motorized_equipment_1 amount = 2200 producer = PRC }
+	add_equipment_to_stockpile = { type = mechanized_equipment_1 amount = 600 producer = PRC }
+	add_equipment_to_stockpile = { type = train_equipment_1 amount = 80 producer = PRC }
+	add_equipment_to_stockpile = { type = ms98_uav_equipment_1 amount = 150 producer = PRC }
+
+	if = {
+		limit = { has_dlc = "No Step Back" }
+		add_equipment_to_stockpile = { type = medium_tank_chassis_0 variant_name = "ZTZ-59D主战坦克" amount = 300 producer = PRC }
+		add_equipment_to_stockpile = { type = medium_tank_chassis_1 variant_name = "ZTZ-88B主战坦克" amount = 150 producer = PRC }
+		add_equipment_to_stockpile = { type = light_tank_chassis_1 variant_name = "ZTS-63A水陆轻坦" amount = 100 producer = PRC }
+	}
+	else = {
+		add_equipment_to_stockpile = { type = medium_tank_equipment_1 amount = 450 producer = PRC }
+		add_equipment_to_stockpile = { type = light_tank_equipment_1 amount = 100 producer = PRC }
+	}
+
+	### 初始军工生产线（合计58座军用工厂投入量产） ###
+	add_equipment_production = {
+		equipment = { type = infantry_equipment_2 creator = "PRC" }
+		requested_factories = 10
+		progress = 0.65
+		efficiency = 70
+	}
+	add_equipment_production = {
+		equipment = { type = infantry_equipment_2 creator = "PRC" }
+		requested_factories = 10
+		progress = 0.55
+		efficiency = 65
+	}
+	add_equipment_production = {
+		equipment = { type = support_equipment_1 creator = "PRC" }
+		requested_factories = 5
+		progress = 0.60
+		efficiency = 65
+	}
+	add_equipment_production = {
+		equipment = { type = artillery_equipment_1 creator = "PRC" }
+		requested_factories = 5
+		progress = 0.55
+		efficiency = 60
+	}
+	add_equipment_production = {
+		equipment = { type = motorized_equipment_1 creator = "PRC" }
+		requested_factories = 4
+		progress = 0.60
+		efficiency = 65
+	}
+	add_equipment_production = {
+		equipment = { type = mechanized_equipment_1 creator = "PRC" }
+		requested_factories = 5
+		progress = 0.45
+		efficiency = 50
+	}
+	add_equipment_production = {
+		equipment = { type = train_equipment_1 creator = "PRC" }
+		requested_factories = 2
+		progress = 0.50
+		efficiency = 60
+	}
+	if = {
+		limit = { has_dlc = "No Step Back" }
+		add_equipment_production = {
+			equipment = { type = medium_tank_chassis_1 creator = "PRC" version_name = "ZTZ-88B主战坦克" }
+			requested_factories = 6
+			progress = 0.45
+			efficiency = 55
+		}
+	}
+	else = {
+		add_equipment_production = {
+			equipment = { type = medium_tank_equipment_1 creator = "PRC" }
+			requested_factories = 6
+			progress = 0.45
+			efficiency = 55
+		}
+	}
+	if = {
+		limit = { has_dlc = "By Blood Alone" }
+		add_equipment_production = {
+			equipment = { type = small_plane_airframe_1 creator = "PRC" version_name = "歼-8II" }
+			requested_factories = 5
+			progress = 0.50
+			efficiency = 55
+		}
+		add_equipment_production = {
+			equipment = { type = medium_plane_airframe_1 creator = "PRC" version_name = "歼轰-7 飞豹" }
+			requested_factories = 4
+			progress = 0.40
+			efficiency = 45
+		}
+		add_equipment_production = {
+			equipment = { type = large_plane_airframe_0 creator = "PRC" version_name = "轰-6D" }
+			requested_factories = 2
+			progress = 0.35
+			efficiency = 50
+		}
+	}
+	else = {
+		add_equipment_production = {
+			equipment = { type = fighter_equipment_1 creator = "PRC" }
+			requested_factories = 5
+			progress = 0.50
+			efficiency = 55
+		}
+		add_equipment_production = {
+			equipment = { type = tac_bomber_equipment_1 creator = "PRC" }
+			requested_factories = 4
+			progress = 0.40
+			efficiency = 45
+		}
+		add_equipment_production = {
+			equipment = { type = strat_bomber_equipment_1 creator = "PRC" }
+			requested_factories = 2
+			progress = 0.35
+			efficiency = 50
+		}
+	}
 }

@@ -1,0 +1,435 @@
+focus_tree = {
+	id = fra_ms98_focus_tree
+
+	country = {
+		factor = 0
+		modifier = {
+			add = 10
+			tag = FRA
+		}
+	}
+
+	default = no
+	continuous_focus_position = { x = 50 y = 1100 }
+
+	focus = {
+		id = FRA_ms98_cohabitation_crossroads
+		icon = GFX_ms98_focus_fra_cohabitation_crossroads
+		x = 11
+		y = 0
+		cost = 5
+		ai_will_do = {
+			factor = 50
+		}
+		available = { }
+		bypass = { }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			add_political_power = 90
+			add_stability = 0.04
+		}
+	}
+
+	focus = {
+		id = FRA_ms98_elysee_european_vision
+		icon = GFX_ms98_focus_fra_elysee_european_vision
+		x = -8
+		y = 1
+		relative_position_id = FRA_ms98_cohabitation_crossroads
+		prerequisite = { focus = FRA_ms98_cohabitation_crossroads }
+		cost = 6
+		ai_will_do = {
+			factor = 50
+		}
+		available = { }
+		bypass = { }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			add_political_power = 75
+		}
+	}
+
+	focus = {
+		id = FRA_ms98_gaullist_autonomy
+		icon = GFX_ms98_focus_fra_gaullist_autonomy
+		x = -10
+		y = 2
+		relative_position_id = FRA_ms98_cohabitation_crossroads
+		prerequisite = { focus = FRA_ms98_elysee_european_vision }
+		mutually_exclusive = { focus = FRA_ms98_euro_integration_drive }
+		cost = 6
+		ai_will_do = {
+			factor = 50
+		}
+		available = { }
+		bypass = { }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_WAR_SUPPORT }
+		completion_reward = {
+			add_ideas = FRA_ms98_gaullist_autonomy_idea
+			add_war_support = 0.06
+		}
+	}
+
+	focus = {
+		id = FRA_ms98_francophone_security_net
+		icon = GFX_ms98_focus_fra_francophone_security_net
+		x = -10
+		y = 3
+		relative_position_id = FRA_ms98_cohabitation_crossroads
+		prerequisite = { focus = FRA_ms98_gaullist_autonomy }
+		cost = 6
+		ai_will_do = {
+			factor = 50
+		}
+		available = { }
+		bypass = { }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_WAR_SUPPORT FOCUS_FILTER_NAVY_XP }
+		completion_reward = {
+			navy_experience = 20
+			army_experience = 20
+			add_command_power = 25
+		}
+	}
+
+	focus = {
+		id = FRA_ms98_euro_integration_drive
+		icon = GFX_ms98_focus_fra_euro_integration_drive
+		x = -6
+		y = 2
+		relative_position_id = FRA_ms98_cohabitation_crossroads
+		prerequisite = { focus = FRA_ms98_elysee_european_vision }
+		mutually_exclusive = { focus = FRA_ms98_gaullist_autonomy }
+		cost = 6
+		ai_will_do = {
+			factor = 50
+		}
+		available = { }
+		bypass = { }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			add_ideas = FRA_ms98_european_pillar_idea
+			add_political_power = 60
+		}
+	}
+
+	focus = {
+		id = FRA_ms98_common_security_charter
+		icon = GFX_ms98_focus_fra_common_security_charter
+		x = -6
+		y = 3
+		relative_position_id = FRA_ms98_cohabitation_crossroads
+		prerequisite = { focus = FRA_ms98_euro_integration_drive }
+		cost = 6
+		ai_will_do = {
+			factor = 50
+		}
+		available = { }
+		bypass = { }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_RESEARCH }
+		completion_reward = {
+			add_stability = 0.05
+			add_tech_bonus = { name = FRA_ms98_charter_elec bonus = 0.5 uses = 1 category = electronics }
+		}
+	}
+
+	focus = {
+		id = FRA_ms98_elysee_defense_mandate
+		icon = GFX_ms98_focus_fra_elysee_defense_mandate
+		x = -8
+		y = 4
+		relative_position_id = FRA_ms98_cohabitation_crossroads
+		prerequisite = { focus = FRA_ms98_francophone_security_net focus = FRA_ms98_common_security_charter }
+		cost = 6
+		ai_will_do = {
+			factor = 50
+		}
+		available = { }
+		bypass = { }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			add_ideas = FRA_ms98_republican_resolve_idea
+			add_political_power = 75
+		}
+	}
+
+	focus = {
+		id = FRA_ms98_euro_convergence_engine
+		icon = GFX_ms98_focus_fra_euro_convergence_engine
+		x = 0
+		y = 1
+		relative_position_id = FRA_ms98_cohabitation_crossroads
+		prerequisite = { focus = FRA_ms98_cohabitation_crossroads }
+		cost = 5
+		ai_will_do = {
+			factor = 50
+		}
+		available = { }
+		bypass = { }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			16 = { add_extra_state_shared_building_slots = 2 add_building_construction = { type = industrial_complex level = 2 instant_build = yes } }
+		}
+	}
+
+	focus = {
+		id = FRA_ms98_state_aerospace_consolidation
+		icon = GFX_ms98_focus_fra_state_aerospace_consolidation
+		x = -2
+		y = 2
+		relative_position_id = FRA_ms98_cohabitation_crossroads
+		prerequisite = { focus = FRA_ms98_euro_convergence_engine }
+		cost = 6
+		ai_will_do = {
+			factor = 50
+		}
+		available = { }
+		bypass = { }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			add_ideas = FRA_ms98_aerospace_champion_idea
+			19 = { add_extra_state_shared_building_slots = 2 add_building_construction = { type = arms_factory level = 2 instant_build = yes } }
+			16 = { add_extra_state_shared_building_slots = 1 add_building_construction = { type = arms_factory level = 1 instant_build = yes } }
+		}
+	}
+
+	focus = {
+		id = FRA_ms98_tgv_and_energy_grid
+		icon = GFX_ms98_focus_fra_tgv_and_energy_grid
+		x = 2
+		y = 2
+		relative_position_id = FRA_ms98_cohabitation_crossroads
+		prerequisite = { focus = FRA_ms98_euro_convergence_engine }
+		cost = 6
+		ai_will_do = {
+			factor = 50
+		}
+		available = { }
+		bypass = { }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			20 = { add_extra_state_shared_building_slots = 2 add_building_construction = { type = infrastructure level = 2 instant_build = yes } add_building_construction = { type = industrial_complex level = 1 instant_build = yes } }
+			21 = { add_extra_state_shared_building_slots = 1 add_building_construction = { type = infrastructure level = 2 instant_build = yes } add_building_construction = { type = synthetic_refinery level = 1 instant_build = yes } }
+		}
+	}
+
+	focus = {
+		id = FRA_ms98_paris_tech_corridor
+		icon = GFX_ms98_focus_fra_paris_tech_corridor
+		x = 0
+		y = 3
+		relative_position_id = FRA_ms98_cohabitation_crossroads
+		prerequisite = { focus = FRA_ms98_state_aerospace_consolidation }
+		prerequisite = { focus = FRA_ms98_tgv_and_energy_grid }
+		cost = 6
+		ai_will_do = {
+			factor = 50
+		}
+		available = { }
+		bypass = { }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_RESEARCH }
+		completion_reward = {
+			14 = { add_extra_state_shared_building_slots = 2 add_building_construction = { type = industrial_complex level = 1 instant_build = yes } add_building_construction = { type = arms_factory level = 1 instant_build = yes } }
+			add_tech_bonus = { name = FRA_ms98_elec_bonus bonus = 0.75 uses = 2 category = electronics }
+		}
+	}
+
+	focus = {
+		id = FRA_ms98_dirigiste_industrial_shield
+		icon = GFX_ms98_focus_fra_dirigiste_industrial_shield
+		x = 0
+		y = 4
+		relative_position_id = FRA_ms98_cohabitation_crossroads
+		prerequisite = { focus = FRA_ms98_paris_tech_corridor }
+		cost = 6
+		ai_will_do = {
+			factor = 50
+		}
+		available = { }
+		bypass = { }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_RESEARCH }
+		completion_reward = {
+			add_ideas = FRA_ms98_french_industrial_core_idea
+			add_tech_bonus = { name = FRA_ms98_ind_bonus bonus = 0.75 uses = 2 category = industry }
+		}
+	}
+
+	focus = {
+		id = FRA_ms98_professionnalisation_armees
+		icon = GFX_ms98_focus_fra_professionnalisation_armees
+		x = 8
+		y = 1
+		relative_position_id = FRA_ms98_cohabitation_crossroads
+		prerequisite = { focus = FRA_ms98_cohabitation_crossroads }
+		cost = 6
+		ai_will_do = {
+			factor = 50
+		}
+		available = { }
+		bypass = { }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		completion_reward = {
+			add_ideas = FRA_ms98_professional_force_idea
+			add_doctrine_cost_reduction = { name = FRA_ms98_land_doc cost_reduction = 0.5 uses = 2 category = land_doctrine }
+		}
+	}
+
+	focus = {
+		id = FRA_ms98_leclerc_and_projection
+		icon = GFX_ms98_focus_fra_leclerc_and_projection
+		x = 6
+		y = 2
+		relative_position_id = FRA_ms98_cohabitation_crossroads
+		prerequisite = { focus = FRA_ms98_professionnalisation_armees }
+		cost = 6
+		ai_will_do = {
+			factor = 50
+		}
+		available = { }
+		bypass = { }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_ARMY_XP FOCUS_FILTER_RESEARCH }
+		completion_reward = {
+			army_experience = 30
+			add_tech_bonus = { name = FRA_ms98_armor_bonus bonus = 0.75 uses = 2 category = armor }
+		}
+	}
+
+	focus = {
+		id = FRA_ms98_rafale_omnirole_wing
+		icon = GFX_ms98_focus_fra_rafale_omnirole_wing
+		x = 10
+		y = 2
+		relative_position_id = FRA_ms98_cohabitation_crossroads
+		prerequisite = { focus = FRA_ms98_professionnalisation_armees }
+		cost = 6
+		ai_will_do = {
+			factor = 50
+		}
+		available = { }
+		bypass = { }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_AIR_XP FOCUS_FILTER_RESEARCH }
+		completion_reward = {
+			air_experience = 35
+			add_tech_bonus = { name = FRA_ms98_air_bonus bonus = 0.75 uses = 2 category = light_fighter }
+			add_doctrine_cost_reduction = { name = FRA_ms98_air_doc cost_reduction = 0.5 uses = 1 category = air_doctrine }
+		}
+	}
+
+	focus = {
+		id = FRA_ms98_charles_de_gaulle_taskforce
+		icon = GFX_ms98_focus_fra_charles_de_gaulle_taskforce
+		x = 8
+		y = 3
+		relative_position_id = FRA_ms98_cohabitation_crossroads
+		prerequisite = { focus = FRA_ms98_leclerc_and_projection }
+		prerequisite = { focus = FRA_ms98_rafale_omnirole_wing }
+		cost = 6
+		ai_will_do = {
+			factor = 50
+		}
+		available = { }
+		bypass = { }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_NAVY_XP FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			navy_experience = 35
+			21 = { add_extra_state_shared_building_slots = 2 add_building_construction = { type = dockyard level = 2 instant_build = yes } }
+			14 = { add_extra_state_shared_building_slots = 1 add_building_construction = { type = dockyard level = 1 instant_build = yes } }
+			add_tech_bonus = { name = FRA_ms98_cv_bonus bonus = 0.75 uses = 1 category = cv_tech }
+		}
+	}
+
+	focus = {
+		id = FRA_ms98_dga_c4isr_network
+		icon = GFX_ms98_focus_fra_dga_c4isr_network
+		x = 8
+		y = 4
+		relative_position_id = FRA_ms98_cohabitation_crossroads
+		prerequisite = { focus = FRA_ms98_charles_de_gaulle_taskforce }
+		cost = 6
+		ai_will_do = {
+			factor = 50
+		}
+		available = { }
+		bypass = { }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		completion_reward = {
+			add_tech_bonus = { name = FRA_ms98_radar_bonus bonus = 0.75 uses = 1 category = radar_tech }
+			add_tech_bonus = { name = FRA_ms98_comp_bonus bonus = 0.75 uses = 1 category = computing_tech }
+		}
+	}
+
+	focus = {
+		id = FRA_ms98_multipolar_tricolor
+		icon = GFX_ms98_focus_fra_multipolar_tricolor
+		x = 0
+		y = 5
+		relative_position_id = FRA_ms98_cohabitation_crossroads
+		prerequisite = { focus = FRA_ms98_elysee_defense_mandate focus = FRA_ms98_dirigiste_industrial_shield focus = FRA_ms98_dga_c4isr_network }
+		cost = 6
+		ai_will_do = {
+			factor = 50
+		}
+		available = { }
+		bypass = { }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_RESEARCH FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			add_research_slot = 1
+			add_political_power = 100
+			add_war_support = 0.08
+		}
+	}
+
+}

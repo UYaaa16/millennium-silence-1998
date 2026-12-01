@@ -1,0 +1,425 @@
+scripted_diplomatic_actions = {
+
+	ms98_diplo_strategic_partnership = {
+		allowed = {
+			always = yes
+		}
+		visible = {
+			NOT = { has_war_with = ROOT }
+		}
+		selectable = {
+			NOT = { has_war_with = ROOT }
+			NOT = { has_opinion_modifier = ms98_op_strategic_partnership }
+		}
+
+		requires_acceptance = yes
+		cost = 50
+		command_power = 0
+		show_acceptance_on_action_button = yes
+		icon = 1
+
+		can_be_sent = {
+			always = yes
+		}
+		can_be_accepted = {
+			always = yes
+		}
+
+		send_description = ms98_diplo_strategic_partnership_send_desc
+		receive_description = ms98_diplo_strategic_partnership_receive_desc
+		accept_title = ms98_diplo_strategic_partnership_accept_title
+		accept_description = ms98_diplo_strategic_partnership_accept_desc
+		reject_title = ms98_diplo_strategic_partnership_reject_title
+		reject_description = ms98_diplo_strategic_partnership_reject_desc
+
+		complete_effect = {
+			add_opinion_modifier = {
+				target = ROOT
+				modifier = ms98_op_strategic_partnership
+			}
+			add_stability = 0.02
+			ROOT = {
+				add_opinion_modifier = {
+					target = PREV
+					modifier = ms98_op_strategic_partnership
+				}
+				add_stability = 0.02
+			}
+		}
+
+		ai_acceptance = {
+			ms98_diplo_cond_base_reluctance = {
+				base = -15
+			}
+			ms98_diplo_cond_positive_opinion = {
+				base = 0
+				modifier = {
+					add = 25
+					has_opinion = { target = ROOT value > 19 }
+				}
+				modifier = {
+					add = 20
+					has_opinion = { target = ROOT value > 49 }
+				}
+			}
+			ms98_diplo_cond_same_ideology = {
+				base = 0
+				modifier = {
+					add = 20
+					has_government = ROOT
+				}
+			}
+			ms98_diplo_cond_hostility = {
+				base = 0
+				modifier = {
+					add = -50
+					has_opinion = { target = ROOT value < -19 }
+				}
+			}
+		}
+
+		ai_desire = {
+			base = -10
+		}
+	}
+
+	ms98_diplo_joint_exercise = {
+		allowed = {
+			always = yes
+		}
+		visible = {
+			NOT = { has_war_with = ROOT }
+		}
+		selectable = {
+			NOT = { has_war_with = ROOT }
+			NOT = { has_opinion_modifier = ms98_op_joint_exercise }
+			has_opinion = { target = ROOT value > -10 }
+		}
+
+		requires_acceptance = yes
+		cost = 35
+		command_power = 15
+		show_acceptance_on_action_button = yes
+		icon = 1
+
+		can_be_sent = {
+			always = yes
+		}
+		can_be_accepted = {
+			always = yes
+		}
+
+		send_description = ms98_diplo_joint_exercise_send_desc
+		receive_description = ms98_diplo_joint_exercise_receive_desc
+		accept_title = ms98_diplo_joint_exercise_accept_title
+		accept_description = ms98_diplo_joint_exercise_accept_desc
+		reject_title = ms98_diplo_joint_exercise_reject_title
+		reject_description = ms98_diplo_joint_exercise_reject_desc
+
+		complete_effect = {
+			add_opinion_modifier = {
+				target = ROOT
+				modifier = ms98_op_joint_exercise
+			}
+			army_experience = 10
+			air_experience = 5
+			navy_experience = 5
+			ROOT = {
+				add_opinion_modifier = {
+					target = PREV
+					modifier = ms98_op_joint_exercise
+				}
+				army_experience = 10
+				air_experience = 5
+				navy_experience = 5
+			}
+		}
+
+		ai_acceptance = {
+			ms98_diplo_cond_base_reluctance = {
+				base = -10
+			}
+			ms98_diplo_cond_positive_opinion = {
+				base = 0
+				modifier = {
+					add = 20
+					has_opinion = { target = ROOT value > 14 }
+				}
+				modifier = {
+					add = 20
+					has_opinion = { target = ROOT value > 39 }
+				}
+			}
+			ms98_diplo_cond_same_faction = {
+				base = 0
+				modifier = {
+					add = 25
+					is_in_faction_with = ROOT
+				}
+			}
+			ms98_diplo_cond_hostility = {
+				base = 0
+				modifier = {
+					add = -40
+					has_opinion = { target = ROOT value < 0 }
+				}
+			}
+		}
+
+		ai_desire = {
+			base = -10
+		}
+	}
+
+	ms98_diplo_tech_arms_mou = {
+		allowed = {
+			always = yes
+		}
+		visible = {
+			NOT = { has_war_with = ROOT }
+		}
+		selectable = {
+			NOT = { has_war_with = ROOT }
+			NOT = { has_opinion_modifier = ms98_op_tech_coop }
+			has_opinion = { target = ROOT value > 19 }
+		}
+
+		requires_acceptance = yes
+		cost = 75
+		command_power = 0
+		show_acceptance_on_action_button = yes
+		icon = 1
+
+		can_be_sent = {
+			always = yes
+		}
+		can_be_accepted = {
+			always = yes
+		}
+
+		send_description = ms98_diplo_tech_arms_mou_send_desc
+		receive_description = ms98_diplo_tech_arms_mou_receive_desc
+		accept_title = ms98_diplo_tech_arms_mou_accept_title
+		accept_description = ms98_diplo_tech_arms_mou_accept_desc
+		reject_title = ms98_diplo_tech_arms_mou_reject_title
+		reject_description = ms98_diplo_tech_arms_mou_reject_desc
+
+		complete_effect = {
+			add_opinion_modifier = {
+				target = ROOT
+				modifier = ms98_op_tech_coop
+			}
+			add_tech_bonus = {
+				name = ms98_diplo_tech_arms_mou
+				bonus = 0.35
+				uses = 1
+				category = electronics
+			}
+			ROOT = {
+				add_opinion_modifier = {
+					target = PREV
+					modifier = ms98_op_tech_coop
+				}
+				add_tech_bonus = {
+					name = ms98_diplo_tech_arms_mou
+					bonus = 0.35
+					uses = 1
+					category = electronics
+				}
+			}
+		}
+
+		ai_acceptance = {
+			ms98_diplo_cond_base_reluctance = {
+				base = -20
+			}
+			ms98_diplo_cond_positive_opinion = {
+				base = 0
+				modifier = {
+					add = 30
+					has_opinion = { target = ROOT value > 29 }
+				}
+				modifier = {
+					add = 20
+					has_opinion = { target = ROOT value > 59 }
+				}
+			}
+			ms98_diplo_cond_same_ideology = {
+				base = 0
+				modifier = {
+					add = 20
+					has_government = ROOT
+				}
+			}
+		}
+
+		ai_desire = {
+			base = -10
+		}
+	}
+
+	ms98_diplo_financial_sanctions = {
+		allowed = {
+			always = yes
+		}
+		visible = {
+			NOT = { is_in_faction_with = ROOT }
+		}
+		selectable = {
+			NOT = { is_in_faction_with = ROOT }
+			NOT = { is_subject_of = ROOT }
+			NOT = { has_idea = ms98_diplo_sanctioned_idea }
+		}
+
+		requires_acceptance = no
+		cost = 60
+		command_power = 0
+		show_acceptance_on_action_button = no
+		icon = 1
+
+		can_be_sent = {
+			always = yes
+		}
+
+		send_description = ms98_diplo_financial_sanctions_send_desc
+
+		complete_effect = {
+			add_timed_idea = {
+				idea = ms98_diplo_sanctioned_idea
+				days = 365
+			}
+			add_opinion_modifier = {
+				target = ROOT
+				modifier = ms98_op_financial_sanctions
+			}
+			ROOT = {
+				add_opinion_modifier = {
+					target = PREV
+					modifier = ms98_op_financial_sanctions
+				}
+				add_threat = 0.5
+			}
+		}
+
+		ai_desire = {
+			base = -10
+		}
+	}
+
+	ms98_diplo_currency_bailout = {
+		allowed = {
+			always = yes
+		}
+		visible = {
+			NOT = { has_war_with = ROOT }
+		}
+		selectable = {
+			NOT = { has_war_with = ROOT }
+			NOT = { has_idea = ms98_diplo_bailout_aid_idea }
+			ROOT = {
+				num_of_civilian_factories > 5
+			}
+		}
+
+		requires_acceptance = yes
+		cost = 60
+		command_power = 0
+		show_acceptance_on_action_button = yes
+		icon = 1
+
+		can_be_sent = {
+			always = yes
+		}
+		can_be_accepted = {
+			always = yes
+		}
+
+		send_description = ms98_diplo_currency_bailout_send_desc
+		receive_description = ms98_diplo_currency_bailout_receive_desc
+		accept_title = ms98_diplo_currency_bailout_accept_title
+		accept_description = ms98_diplo_currency_bailout_accept_desc
+		reject_title = ms98_diplo_currency_bailout_reject_title
+		reject_description = ms98_diplo_currency_bailout_reject_desc
+
+		complete_effect = {
+			add_timed_idea = {
+				idea = ms98_diplo_bailout_aid_idea
+				days = 365
+			}
+			add_stability = 0.03
+			add_opinion_modifier = {
+				target = ROOT
+				modifier = ms98_op_economic_bailout
+			}
+			ROOT = {
+				add_opinion_modifier = {
+					target = PREV
+					modifier = ms98_op_economic_bailout
+				}
+				add_political_power = 15
+			}
+		}
+
+		ai_acceptance = {
+			ms98_diplo_cond_economic_need = {
+				base = 25
+			}
+			ms98_diplo_cond_hostility = {
+				base = 0
+				modifier = {
+					add = -40
+					has_opinion = { target = ROOT value < -29 }
+				}
+			}
+		}
+
+		ai_desire = {
+			base = -10
+		}
+	}
+
+	ms98_diplo_diplomatic_demarche = {
+		allowed = {
+			always = yes
+		}
+		visible = {
+			NOT = { has_war_with = ROOT }
+		}
+		selectable = {
+			NOT = { has_war_with = ROOT }
+			NOT = { is_in_faction_with = ROOT }
+			NOT = { has_opinion_modifier = ms98_op_diplomatic_demarche }
+		}
+
+		requires_acceptance = no
+		cost = 20
+		command_power = 0
+		show_acceptance_on_action_button = no
+		icon = 1
+
+		can_be_sent = {
+			always = yes
+		}
+
+		send_description = ms98_diplo_diplomatic_demarche_send_desc
+
+		complete_effect = {
+			add_opinion_modifier = {
+				target = ROOT
+				modifier = ms98_op_diplomatic_demarche
+			}
+			add_political_power = -15
+			ROOT = {
+				add_opinion_modifier = {
+					target = PREV
+					modifier = ms98_op_diplomatic_demarche
+				}
+				add_war_support = 0.02
+			}
+		}
+
+		ai_desire = {
+			base = -10
+		}
+	}
+}

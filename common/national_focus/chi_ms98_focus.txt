@@ -1,0 +1,431 @@
+focus_tree = {
+	id = chi_ms98_focus_tree
+
+	country = {
+		factor = 0
+		modifier = {
+			add = 10
+			tag = CHI
+		}
+	}
+
+	default = no
+	continuous_focus_position = { x = 50 y = 1100 }
+
+	focus = {
+		id = CHI_ms98_cross_strait_alert
+		icon = GFX_ms98_focus_chi_cross_strait_alert
+		x = 11
+		y = 0
+		cost = 5
+		ai_will_do = {
+			factor = 50
+		}
+		available = { }
+		bypass = { }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			add_political_power = 80
+			add_stability = 0.03
+		}
+	}
+
+	focus = {
+		id = CHI_ms98_taipei_political_turmoil
+		icon = GFX_ms98_focus_chi_taipei_political_turmoil
+		x = -8
+		y = 1
+		relative_position_id = CHI_ms98_cross_strait_alert
+		prerequisite = { focus = CHI_ms98_cross_strait_alert }
+		cost = 6
+		ai_will_do = {
+			factor = 50
+		}
+		available = { }
+		bypass = { }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			add_political_power = 75
+		}
+	}
+
+	focus = {
+		id = CHI_ms98_two_states_escalation
+		icon = GFX_ms98_focus_chi_two_states_escalation
+		x = -10
+		y = 2
+		relative_position_id = CHI_ms98_cross_strait_alert
+		prerequisite = { focus = CHI_ms98_taipei_political_turmoil }
+		mutually_exclusive = { focus = CHI_ms98_pragmatic_cross_strait_guard }
+		cost = 6
+		ai_will_do = {
+			factor = 50
+		}
+		available = { }
+		bypass = { }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_WAR_SUPPORT }
+		completion_reward = {
+			add_ideas = CHI_ms98_fortress_taiwan_idea
+			add_war_support = 0.08
+		}
+	}
+
+	focus = {
+		id = CHI_ms98_reserve_command_mobilization
+		icon = GFX_ms98_focus_chi_reserve_command_mobilization
+		x = -10
+		y = 3
+		relative_position_id = CHI_ms98_cross_strait_alert
+		prerequisite = { focus = CHI_ms98_two_states_escalation }
+		cost = 6
+		ai_will_do = {
+			factor = 50
+		}
+		available = { }
+		bypass = { }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_ARMY_XP FOCUS_FILTER_WAR_SUPPORT }
+		completion_reward = {
+			army_experience = 25
+			add_manpower = 45000
+			add_command_power = 25
+		}
+	}
+
+	focus = {
+		id = CHI_ms98_pragmatic_cross_strait_guard
+		icon = GFX_ms98_focus_chi_pragmatic_cross_strait_guard
+		x = -6
+		y = 2
+		relative_position_id = CHI_ms98_cross_strait_alert
+		prerequisite = { focus = CHI_ms98_taipei_political_turmoil }
+		mutually_exclusive = { focus = CHI_ms98_two_states_escalation }
+		cost = 6
+		ai_will_do = {
+			factor = 50
+		}
+		available = { }
+		bypass = { }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			add_ideas = CHI_ms98_pragmatic_shield_idea
+			add_stability = 0.06
+		}
+	}
+
+	focus = {
+		id = CHI_ms98_civil_defense_consolidation
+		icon = GFX_ms98_focus_chi_civil_defense_consolidation
+		x = -6
+		y = 3
+		relative_position_id = CHI_ms98_cross_strait_alert
+		prerequisite = { focus = CHI_ms98_pragmatic_cross_strait_guard }
+		cost = 6
+		ai_will_do = {
+			factor = 50
+		}
+		available = { }
+		bypass = { }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			add_stability = 0.05
+			524 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } add_building_construction = { type = anti_air_building level = 1 instant_build = yes } }
+		}
+	}
+
+	focus = {
+		id = CHI_ms98_emergency_defense_council
+		icon = GFX_ms98_focus_chi_emergency_defense_council
+		x = -8
+		y = 4
+		relative_position_id = CHI_ms98_cross_strait_alert
+		prerequisite = { focus = CHI_ms98_reserve_command_mobilization focus = CHI_ms98_civil_defense_consolidation }
+		cost = 6
+		ai_will_do = {
+			factor = 50
+		}
+		available = { }
+		bypass = { }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			add_ideas = CHI_ms98_island_command_idea
+			add_political_power = 75
+		}
+	}
+
+	focus = {
+		id = CHI_ms98_weather_asian_crisis
+		icon = GFX_ms98_focus_chi_weather_asian_crisis
+		x = 0
+		y = 1
+		relative_position_id = CHI_ms98_cross_strait_alert
+		prerequisite = { focus = CHI_ms98_cross_strait_alert }
+		cost = 5
+		ai_will_do = {
+			factor = 50
+		}
+		available = { }
+		bypass = { }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			if = { limit = { has_idea = ms98_afc_medium_idea } swap_ideas = { remove_idea = ms98_afc_medium_idea add_idea = CHI_ms98_export_resilience_idea } } else = { add_ideas = CHI_ms98_export_resilience_idea }
+		}
+	}
+
+	focus = {
+		id = CHI_ms98_hsinchu_wafer_shield
+		icon = GFX_ms98_focus_chi_hsinchu_wafer_shield
+		x = -2
+		y = 2
+		relative_position_id = CHI_ms98_cross_strait_alert
+		prerequisite = { focus = CHI_ms98_weather_asian_crisis }
+		cost = 6
+		ai_will_do = {
+			factor = 50
+		}
+		available = { }
+		bypass = { }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_RESEARCH }
+		completion_reward = {
+			524 = { add_extra_state_shared_building_slots = 2 add_building_construction = { type = industrial_complex level = 2 instant_build = yes } }
+			add_tech_bonus = { name = CHI_ms98_elec_bonus bonus = 0.75 uses = 2 category = electronics }
+		}
+	}
+
+	focus = {
+		id = CHI_ms98_kaohsiung_port_logistics
+		icon = GFX_ms98_focus_chi_kaohsiung_port_logistics
+		x = 2
+		y = 2
+		relative_position_id = CHI_ms98_cross_strait_alert
+		prerequisite = { focus = CHI_ms98_weather_asian_crisis }
+		cost = 6
+		ai_will_do = {
+			factor = 50
+		}
+		available = { }
+		bypass = { }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			524 = { add_extra_state_shared_building_slots = 2 add_building_construction = { type = dockyard level = 1 instant_build = yes } add_building_construction = { type = infrastructure level = 2 instant_build = yes } }
+		}
+	}
+
+	focus = {
+		id = CHI_ms98_industrial_mobilization_act
+		icon = GFX_ms98_focus_chi_industrial_mobilization_act
+		x = 0
+		y = 3
+		relative_position_id = CHI_ms98_cross_strait_alert
+		prerequisite = { focus = CHI_ms98_hsinchu_wafer_shield }
+		prerequisite = { focus = CHI_ms98_kaohsiung_port_logistics }
+		cost = 6
+		ai_will_do = {
+			factor = 50
+		}
+		available = { }
+		bypass = { }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			524 = { add_extra_state_shared_building_slots = 2 add_building_construction = { type = arms_factory level = 2 instant_build = yes } }
+		}
+	}
+
+	focus = {
+		id = CHI_ms98_silicon_fortress_economy
+		icon = GFX_ms98_focus_chi_silicon_fortress_economy
+		x = 0
+		y = 4
+		relative_position_id = CHI_ms98_cross_strait_alert
+		prerequisite = { focus = CHI_ms98_industrial_mobilization_act }
+		cost = 6
+		ai_will_do = {
+			factor = 50
+		}
+		available = { }
+		bypass = { }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_RESEARCH }
+		completion_reward = {
+			if = { limit = { has_idea = CHI_ms98_export_resilience_idea } swap_ideas = { remove_idea = CHI_ms98_export_resilience_idea add_idea = CHI_ms98_silicon_island_idea } } else = { add_ideas = CHI_ms98_silicon_island_idea }
+			add_tech_bonus = { name = CHI_ms98_ind_bonus bonus = 0.75 uses = 2 category = industry }
+		}
+	}
+
+	focus = {
+		id = CHI_ms98_jing_shi_military_reform
+		icon = GFX_ms98_focus_chi_jing_shi_military_reform
+		x = 8
+		y = 1
+		relative_position_id = CHI_ms98_cross_strait_alert
+		prerequisite = { focus = CHI_ms98_cross_strait_alert }
+		cost = 6
+		ai_will_do = {
+			factor = 50
+		}
+		available = { }
+		bypass = { }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		completion_reward = {
+			army_experience = 25
+			add_doctrine_cost_reduction = { name = CHI_ms98_land_doc cost_reduction = 0.5 uses = 2 category = land_doctrine }
+		}
+	}
+
+	focus = {
+		id = CHI_ms98_air_defense_idf_mirage
+		icon = GFX_ms98_focus_chi_air_defense_idf_mirage
+		x = 6
+		y = 2
+		relative_position_id = CHI_ms98_cross_strait_alert
+		prerequisite = { focus = CHI_ms98_jing_shi_military_reform }
+		cost = 6
+		ai_will_do = {
+			factor = 50
+		}
+		available = { }
+		bypass = { }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_AIR_XP FOCUS_FILTER_RESEARCH }
+		completion_reward = {
+			air_experience = 30
+			add_tech_bonus = { name = CHI_ms98_air_bonus bonus = 0.75 uses = 1 category = light_fighter }
+			524 = { add_building_construction = { type = anti_air_building level = 2 instant_build = yes } add_building_construction = { type = radar_station level = 2 instant_build = yes } }
+		}
+	}
+
+	focus = {
+		id = CHI_ms98_coastal_asymmetrical_missile
+		icon = GFX_ms98_focus_chi_coastal_asymmetrical_missile
+		x = 10
+		y = 2
+		relative_position_id = CHI_ms98_cross_strait_alert
+		prerequisite = { focus = CHI_ms98_jing_shi_military_reform }
+		cost = 6
+		ai_will_do = {
+			factor = 50
+		}
+		available = { }
+		bypass = { }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_ARMY_XP FOCUS_FILTER_RESEARCH }
+		completion_reward = {
+			add_tech_bonus = { name = CHI_ms98_art_bonus bonus = 0.75 uses = 2 category = artillery }
+			add_doctrine_cost_reduction = { name = CHI_ms98_air_doc cost_reduction = 0.5 uses = 1 category = air_doctrine }
+		}
+	}
+
+	focus = {
+		id = CHI_ms98_kangding_chengkung_fleet
+		icon = GFX_ms98_focus_chi_kangding_chengkung_fleet
+		x = 8
+		y = 3
+		relative_position_id = CHI_ms98_cross_strait_alert
+		prerequisite = { focus = CHI_ms98_air_defense_idf_mirage }
+		prerequisite = { focus = CHI_ms98_coastal_asymmetrical_missile }
+		cost = 6
+		ai_will_do = {
+			factor = 50
+		}
+		available = { }
+		bypass = { }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_NAVY_XP FOCUS_FILTER_RESEARCH }
+		completion_reward = {
+			navy_experience = 30
+			add_ideas = CHI_ms98_strait_denial_idea
+			add_tech_bonus = { name = CHI_ms98_dd_bonus bonus = 0.75 uses = 1 category = dd_tech }
+		}
+	}
+
+	focus = {
+		id = CHI_ms98_integrated_strait_command
+		icon = GFX_ms98_focus_chi_integrated_strait_command
+		x = 8
+		y = 4
+		relative_position_id = CHI_ms98_cross_strait_alert
+		prerequisite = { focus = CHI_ms98_kangding_chengkung_fleet }
+		cost = 6
+		ai_will_do = {
+			factor = 50
+		}
+		available = { }
+		bypass = { }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		completion_reward = {
+			add_tech_bonus = { name = CHI_ms98_radar_bonus bonus = 0.75 uses = 1 category = radar_tech }
+			add_tech_bonus = { name = CHI_ms98_comp_bonus bonus = 0.75 uses = 1 category = computing_tech }
+		}
+	}
+
+	focus = {
+		id = CHI_ms98_millennium_island_bastion
+		icon = GFX_ms98_focus_chi_millennium_island_bastion
+		x = 0
+		y = 5
+		relative_position_id = CHI_ms98_cross_strait_alert
+		prerequisite = { focus = CHI_ms98_emergency_defense_council focus = CHI_ms98_silicon_fortress_economy focus = CHI_ms98_integrated_strait_command }
+		cost = 6
+		ai_will_do = {
+			factor = 50
+		}
+		available = { }
+		bypass = { }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_RESEARCH FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			add_research_slot = 1
+			add_political_power = 80
+			add_war_support = 0.08
+		}
+	}
+
+}

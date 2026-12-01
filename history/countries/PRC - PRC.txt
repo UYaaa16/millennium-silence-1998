@@ -1,20 +1,36 @@
 capital = 608
 
 oob = "PRC_1998"
+if = {
+	limit = { has_dlc = "Man the Guns" }
+	set_naval_oob = "PRC_1998_naval_mtg"
+}
+else = {
+	set_naval_oob = "PRC_1998_naval_legacy"
+}
+if = {
+	limit = { has_dlc = "By Blood Alone" }
+	set_air_oob = "PRC_1998_air_bba"
+}
+else = {
+	set_air_oob = "PRC_1998_air_legacy"
+}
 
 set_research_slots = 5
 set_stability = 0.72
 set_war_support = 0.76
-set_convoys = 250
+set_convoys = 350
 
 set_technology = {
-	# 默认1997年前基础科技（通用无DLC依赖部分 + PRC初始1997/1998已有科技）
+	# 默认1997年前基础科技 + PRC 1998年初现役体系科技
 	infantry_weapons = 1
 	infantry_weapons1 = 1
 	infantry_weapons2 = 1
 	support_weapons = 1
+	support_weapons2 = 1
 	tech_trucks = 1
 	motorised_infantry = 1
+	mechanised_infantry = 1
 	paratroopers = 1
 	marines = 1
 	tech_mountaineers = 1
@@ -31,6 +47,8 @@ set_technology = {
 	railway_gun = 1
 	gw_artillery = 1
 	interwar_artillery = 1
+	artillery1 = 1
+	rocket_artillery = 1
 	interwar_antiair = 1
 	antiair1 = 1
 	interwar_antitank = 1
@@ -39,8 +57,11 @@ set_technology = {
 	radio = 1
 	radio_detection = 1
 	improved_radio = 1
+	cavity_magnatron = 1
 	mechanical_computing = 1
+	computing_machine = 1
 	basic_fire_control_system = 1
+	improved_fire_control_system = 1
 	basic_fortification_tech = 1
 	coastal_fort_tech_1 = 1
 	ms98_uav_recon_1 = 1
@@ -58,6 +79,149 @@ set_technology = {
 	synth_oil_experiments = 1
 	oil_processing = 1
 	rubber_processing = 1
+}
+
+if = {
+	limit = { has_dlc = "La Resistance" }
+	set_technology = {
+		armored_car1 = 1
+		photo_reconnaisance = 1
+	}
+}
+else = {
+	set_technology = {
+		basic_encryption = 1
+		basic_decryption = 1
+	}
+}
+
+if = {
+	limit = { has_dlc = "No Step Back" }
+	set_technology = {
+		gwtank_chassis = 1
+		basic_light_tank_chassis = 1
+		improved_light_tank_chassis = 1
+		basic_medium_tank_chassis = 1
+		improved_medium_tank_chassis = 1
+		basic_heavy_tank_chassis = 1
+		amphibious_tank_chassis = 1
+		armor_tech_1 = 1
+		armor_tech_2 = 1
+		engine_tech_1 = 1
+		engine_tech_2 = 1
+		armored_train = 1
+	}
+}
+else = {
+	set_technology = {
+		gwtank = 1
+		basic_light_tank = 1
+		improved_light_tank = 1
+		basic_medium_tank = 1
+		basic_heavy_tank = 1
+	}
+}
+
+if = {
+	limit = { has_dlc = "By Blood Alone" }
+	set_technology = {
+		bba_early_transport_plane = 1
+		iw_small_airframe = 1
+		basic_small_airframe = 1
+		improved_small_airframe = 1
+		iw_medium_airframe = 1
+		basic_medium_airframe = 1
+		iw_large_airframe = 1
+		basic_large_airframe = 1
+		early_bombs = 1
+		armor_piercing_bombs = 1
+		air_torpedoe_1 = 1
+		aa_lmg = 1
+		aa_hmg = 1
+		aa_cannon_1 = 1
+		engines_1 = 1
+		engines_2 = 1
+		engines_3 = 1
+		range_improvements = 1
+		aircraft_construction = 1
+		survivability_studies = 1
+	}
+}
+else = {
+	set_technology = {
+		early_transport_plane = 1
+		early_fighter = 1
+		cv_early_fighter = 1
+		fighter1 = 1
+		cv_fighter1 = 1
+		fighter2 = 1
+		CAS1 = 1
+		cv_CAS1 = 1
+		naval_bomber1 = 1
+		cv_naval_bomber1 = 1
+		early_bomber = 1
+		heavy_fighter1 = 1
+		tactical_bomber1 = 1
+		strategic_bomber1 = 1
+	}
+}
+
+if = {
+	limit = { has_dlc = "Man the Guns" }
+	set_technology = {
+		early_ship_hull_light = 1
+		basic_ship_hull_light = 1
+		improved_ship_hull_light = 1
+		early_ship_hull_cruiser = 1
+		basic_ship_hull_cruiser = 1
+		early_ship_hull_heavy = 1
+		basic_ship_hull_heavy = 1
+		basic_ship_hull_carrier = 1
+		early_ship_hull_submarine = 1
+		basic_ship_hull_submarine = 1
+		mtg_transport = 1
+		basic_battery = 1
+		basic_light_battery = 1
+		basic_light_shell = 1
+		improved_light_battery = 1
+		basic_heavy_battery = 1
+		basic_heavy_shell = 1
+		basic_dp_light_battery = 1
+		basic_torpedo = 1
+		magnetic_detonator = 1
+		improved_ship_torpedo_launcher = 1
+		basic_depth_charges = 1
+		improved_depth_charges = 1
+		sonar = 1
+		improved_sonar = 1
+		smoke_generator = 1
+		basic_naval_mines = 1
+		submarine_mine_laying = 1
+		improved_naval_mines = 1
+		basic_cruiser_armor_scheme = 1
+		basic_heavy_armor_scheme = 1
+		damage_control_1 = 1
+		fire_control_methods_1 = 1
+		degaussing = 1
+	}
+}
+else = {
+	set_technology = {
+		early_destroyer = 1
+		basic_destroyer = 1
+		early_light_cruiser = 1
+		basic_light_cruiser = 1
+		early_heavy_cruiser = 1
+		basic_heavy_cruiser = 1
+		early_battlecruiser = 1
+		early_battleship = 1
+		basic_battleship = 1
+		early_carrier = 1
+		basic_carrier = 1
+		early_submarine = 1
+		basic_submarine = 1
+		transport = 1
+	}
 }
 
 set_politics = {
@@ -107,3 +271,285 @@ recruit_character = ms98_PRC_liu_huaqing
 recruit_character = ms98_PRC_wu_shengli
 recruit_character = ms98_PRC_xu_qiliang
 recruit_character = ms98_PRC_ma_xiaotian
+
+### ==========================================================
+### 1998 中国人民解放军陆海空现役标准装备变体
+### ==========================================================
+if = {
+	limit = { has_dlc = "No Step Back" }
+	create_equipment_variant = {
+		name = "ZTZ-59D主战坦克"
+		type = medium_tank_chassis_0
+		parent_version = 0
+		modules = {
+			turret_type_slot = tank_medium_three_man_tank_turret
+			main_armament_slot = tank_medium_cannon
+			suspension_type_slot = tank_torsion_bar_suspension
+			armor_type_slot = tank_cast_armor
+			engine_type_slot = tank_diesel_engine
+			special_type_slot_1 = tank_radio_1
+			special_type_slot_2 = armor_skirts
+			special_type_slot_3 = sloped_armor
+		}
+		upgrades = {
+			tank_nsb_engine_upgrade = 4
+			tank_nsb_armor_upgrade = 4
+		}
+	}
+	create_equipment_variant = {
+		name = "ZTZ-88B主战坦克"
+		type = medium_tank_chassis_1
+		parent_version = 0
+		modules = {
+			turret_type_slot = tank_medium_three_man_tank_turret
+			main_armament_slot = tank_medium_cannon
+			suspension_type_slot = tank_torsion_bar_suspension
+			armor_type_slot = tank_welded_armor
+			engine_type_slot = tank_diesel_engine
+			special_type_slot_1 = tank_radio_1
+			special_type_slot_2 = armor_skirts
+			special_type_slot_3 = sloped_armor
+			special_type_slot_4 = smoke_launchers
+		}
+		upgrades = {
+			tank_nsb_engine_upgrade = 6
+			tank_nsb_armor_upgrade = 6
+		}
+	}
+	create_equipment_variant = {
+		name = "ZTS-63A水陆轻坦"
+		type = light_tank_chassis_1
+		parent_version = 0
+		modules = {
+			turret_type_slot = tank_light_three_man_tank_turret
+			main_armament_slot = tank_small_cannon_2
+			suspension_type_slot = tank_torsion_bar_suspension
+			armor_type_slot = tank_welded_armor
+			engine_type_slot = tank_diesel_engine
+			special_type_slot_1 = tank_radio_1
+			special_type_slot_2 = smoke_launchers
+		}
+		upgrades = {
+			tank_nsb_engine_upgrade = 4
+			tank_nsb_armor_upgrade = 2
+		}
+	}
+}
+
+if = {
+	limit = { has_dlc = "By Blood Alone" }
+	create_equipment_variant = {
+		name = "歼-7E"
+		type = small_plane_airframe_0
+		modules = {
+			fixed_main_weapon_slot = aircraft_cannon_1_1x
+			fixed_auxiliary_weapon_slot_1 = light_mg_2x
+			engine_type_slot = engine_1_1x
+			special_type_slot_1 = drop_tanks
+			special_type_slot_2 = radio_navigation_1
+		}
+	}
+	create_equipment_variant = {
+		name = "歼-8II"
+		type = small_plane_airframe_1
+		modules = {
+			fixed_main_weapon_slot = aircraft_cannon_1_1x
+			fixed_auxiliary_weapon_slot_1 = heavy_mg_2x
+			engine_type_slot = engine_2_2x
+			special_type_slot_1 = drop_tanks
+			special_type_slot_2 = radio_navigation_1
+		}
+	}
+	create_equipment_variant = {
+		name = "苏-27SK"
+		type = small_plane_airframe_1
+		modules = {
+			fixed_main_weapon_slot = aircraft_cannon_1_2x
+			fixed_auxiliary_weapon_slot_1 = heavy_mg_2x
+			engine_type_slot = engine_2_2x
+			special_type_slot_1 = self_sealing_fuel_tanks_small
+			special_type_slot_2 = radio_navigation_1
+		}
+	}
+	create_equipment_variant = {
+		name = "强-5D"
+		type = small_plane_cas_airframe_0
+		modules = {
+			fixed_main_weapon_slot = bomb_locks
+			fixed_auxiliary_weapon_slot_1 = rocket_rails
+			engine_type_slot = engine_1_1x
+			special_type_slot_1 = armor_plate_small
+			special_type_slot_2 = self_sealing_fuel_tanks_small
+		}
+	}
+	create_equipment_variant = {
+		name = "歼轰-7 飞豹"
+		type = medium_plane_airframe_1
+		modules = {
+			fixed_main_weapon_slot = medium_bomb_bay
+			fixed_auxiliary_weapon_slot_1 = torpedo_mounting
+			fixed_auxiliary_weapon_slot_2 = armor_piercing_bomb_locks
+			engine_type_slot = engine_2_2x
+			special_type_slot_1 = fuel_tanks_medium
+			special_type_slot_2 = self_sealing_fuel_tanks_medium
+		}
+	}
+	create_equipment_variant = {
+		name = "轰-6D"
+		type = large_plane_airframe_0
+		modules = {
+			fixed_main_weapon_slot = large_bomb_bay
+			fixed_auxiliary_weapon_slot_1 = torpedo_mounting
+			engine_type_slot = engine_1_4x
+			special_type_slot_1 = self_sealing_fuel_tanks_large
+			special_type_slot_2 = radio_navigation_1
+		}
+	}
+}
+
+if = {
+	limit = { has_dlc = "Man the Guns" }
+	create_equipment_variant = {
+		name = "051型 旅大级"
+		type = ship_hull_light_1
+		parent_version = 0
+		obsolete = yes
+		modules = {
+			fixed_ship_battery_slot = dp_light_battery_1
+			fixed_ship_anti_air_slot = ship_anti_air_1
+			fixed_ship_fire_control_system_slot = ship_fire_control_system_1
+			fixed_ship_radar_slot = ship_radar_1
+			fixed_ship_torpedo_slot = ship_torpedo_1
+			fixed_ship_engine_slot = light_ship_engine_1
+			mid_1_custom_slot = ship_depth_charge_1
+			rear_1_custom_slot = ship_torpedo_1
+		}
+	}
+	create_equipment_variant = {
+		name = "052型 旅沪级"
+		type = ship_hull_light_2
+		parent_version = 0
+		modules = {
+			fixed_ship_battery_slot = dp_light_battery_2
+			fixed_ship_anti_air_slot = ship_anti_air_2
+			fixed_ship_fire_control_system_slot = ship_fire_control_system_1
+			fixed_ship_radar_slot = ship_radar_1
+			fixed_ship_torpedo_slot = ship_torpedo_2
+			fixed_ship_engine_slot = light_ship_engine_2
+			mid_1_custom_slot = ship_depth_charge_2
+			rear_1_custom_slot = ship_airplane_launcher_1
+		}
+	}
+	create_equipment_variant = {
+		name = "053H型 江湖级"
+		type = ship_hull_light_1
+		parent_version = 0
+		obsolete = yes
+		modules = {
+			fixed_ship_battery_slot = dp_light_battery_1
+			fixed_ship_anti_air_slot = ship_anti_air_1
+			fixed_ship_fire_control_system_slot = ship_fire_control_system_1
+			fixed_ship_radar_slot = ship_radar_1
+			fixed_ship_torpedo_slot = ship_torpedo_1
+			fixed_ship_engine_slot = light_ship_engine_1
+			mid_1_custom_slot = ship_depth_charge_1
+			rear_1_custom_slot = ship_anti_air_1
+		}
+	}
+	create_equipment_variant = {
+		name = "053H3型 江卫II级"
+		type = ship_hull_light_1
+		parent_version = 0
+		modules = {
+			fixed_ship_battery_slot = dp_light_battery_2
+			fixed_ship_anti_air_slot = ship_anti_air_2
+			fixed_ship_fire_control_system_slot = ship_fire_control_system_1
+			fixed_ship_radar_slot = ship_radar_1
+			fixed_ship_torpedo_slot = ship_torpedo_2
+			fixed_ship_engine_slot = light_ship_engine_2
+			mid_1_custom_slot = ship_depth_charge_1
+			rear_1_custom_slot = ship_anti_air_2
+		}
+	}
+	create_equipment_variant = {
+		name = "051B型 深圳级"
+		type = ship_hull_cruiser_2
+		parent_version = 0
+		modules = {
+			fixed_ship_battery_slot = ship_medium_battery_2
+			fixed_ship_anti_air_slot = ship_anti_air_2
+			fixed_ship_fire_control_system_slot = ship_fire_control_system_1
+			fixed_ship_radar_slot = ship_radar_1
+			fixed_ship_engine_slot = cruiser_ship_engine_2
+			fixed_ship_secondaries_slot = dp_ship_secondaries_2
+			fixed_ship_armor_slot = ship_armor_cruiser_2
+			front_1_custom_slot = dp_light_battery_2
+			mid_1_custom_slot = ship_torpedo_2
+			mid_2_custom_slot = ship_anti_air_2
+			rear_1_custom_slot = ship_airplane_launcher_1
+		}
+	}
+	create_equipment_variant = {
+		name = "001工程改装舰"
+		type = ship_hull_carrier_1
+		parent_version = 0
+		modules = {
+			fixed_ship_deck_slot_1 = ship_deck_space
+			fixed_ship_deck_slot_2 = ship_deck_space
+			fixed_ship_anti_air_slot = ship_anti_air_2
+			fixed_ship_radar_slot = ship_radar_1
+			fixed_ship_engine_slot = carrier_ship_engine_2
+			fixed_ship_secondaries_slot = dp_ship_secondaries_2
+			fixed_ship_armor_slot = ship_armor_cruiser_2
+			front_1_custom_slot = ship_anti_air_2
+			mid_1_custom_slot = ship_armor_carrier_deck
+		}
+	}
+	create_equipment_variant = {
+		name = "035型 明级"
+		type = ship_hull_submarine_1
+		parent_version = 0
+		obsolete = yes
+		modules = {
+			fixed_ship_torpedo_slot = ship_torpedo_sub_1
+			fixed_ship_engine_slot = sub_ship_engine_1
+			rear_1_custom_slot = ship_torpedo_sub_1
+		}
+	}
+	create_equipment_variant = {
+		name = "039型 宋级"
+		type = ship_hull_submarine_2
+		parent_version = 0
+		modules = {
+			fixed_ship_torpedo_slot = ship_torpedo_sub_2
+			fixed_ship_engine_slot = sub_ship_engine_2
+			rear_1_custom_slot = ship_torpedo_sub_2
+		}
+	}
+	create_equipment_variant = {
+		name = "基洛级 877EKM型"
+		type = ship_hull_submarine_2
+		parent_version = 0
+		modules = {
+			fixed_ship_torpedo_slot = ship_torpedo_sub_2
+			fixed_ship_engine_slot = sub_ship_engine_2
+			rear_1_custom_slot = ship_torpedo_sub_2
+		}
+	}
+	create_equipment_variant = {
+		name = "091型 汉级"
+		type = ship_hull_submarine_2
+		parent_version = 0
+		modules = {
+			fixed_ship_torpedo_slot = ship_torpedo_sub_2
+			fixed_ship_engine_slot = sub_ship_engine_2
+			rear_1_custom_slot = ship_torpedo_sub_2
+		}
+	}
+}
+recruit_character = ms98_PRC_fu_quanyou
+recruit_character = ms98_PRC_chang_wanquan
+recruit_character = ms98_PRC_jing_zhiyuan
+recruit_character = ms98_PRC_li_xinliang
+recruit_character = ms98_PRC_qian_guoliang
+recruit_character = ms98_PRC_liao_xilong

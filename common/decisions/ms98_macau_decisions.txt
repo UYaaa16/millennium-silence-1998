@@ -1,0 +1,205 @@
+ms98_macau_handover_category = {
+	ms98_macau_dec_triad_crackdown = {
+		icon = GFX_decision_generic_prepare_civil_war
+
+		visible = {
+			729 = { NOT = { is_owned_by = PRC } }
+		}
+
+		available = {
+			always = yes
+		}
+
+		cost = 15
+		days_remove = 25
+		fire_only_once = yes
+
+		ai_will_do = {
+			factor = 80
+		}
+
+		remove_effect = {
+			set_country_flag = ms98_macau_triad_cleared
+			add_to_variable = { var = ms98_macau_prep_score value = 20 }
+			add_stability = 0.02
+		}
+	}
+
+	ms98_macau_dec_localization = {
+		icon = GFX_decision_generic_nationalism
+
+		visible = {
+			729 = { NOT = { is_owned_by = PRC } }
+		}
+
+		available = {
+			always = yes
+		}
+
+		cost = 15
+		days_remove = 25
+		fire_only_once = yes
+
+		ai_will_do = {
+			factor = 80
+		}
+
+		remove_effect = {
+			add_to_variable = { var = ms98_macau_prep_score value = 20 }
+			add_political_power = 30
+			if = {
+				limit = { country_exists = POR }
+				POR = { add_opinion_modifier = { target = PRC modifier = medium_increase } }
+			}
+		}
+	}
+
+	ms98_macau_dec_garrison_prep = {
+		icon = GFX_decision_generic_prepare_civil_war
+
+		visible = {
+			729 = { NOT = { is_owned_by = PRC } }
+		}
+
+		available = {
+			always = yes
+		}
+
+		cost = 20
+		days_remove = 30
+		fire_only_once = yes
+
+		ai_will_do = {
+			factor = 85
+		}
+
+		remove_effect = {
+			set_country_flag = ms98_macau_garrison_ready
+			add_to_variable = { var = ms98_macau_prep_score value = 20 }
+			army_experience = 15
+		}
+	}
+
+	ms98_macau_dec_chief_executive = {
+		icon = GFX_decision_generic_nationalism
+
+		visible = {
+			729 = { NOT = { is_owned_by = PRC } }
+		}
+
+		available = {
+			OR = {
+				date > 1999.3.1
+				is_debug = yes
+			}
+		}
+
+		cost = 15
+		days_remove = 20
+		fire_only_once = yes
+
+		ai_will_do = {
+			factor = 90
+		}
+
+		remove_effect = {
+			add_to_variable = { var = ms98_macau_prep_score value = 20 }
+			add_stability = 0.03
+		}
+	}
+
+	ms98_macau_dec_zhuhai_link = {
+		icon = GFX_decision_generic_industry
+
+		visible = {
+			729 = { NOT = { is_owned_by = PRC } }
+		}
+
+		available = {
+			owns_state = 592
+		}
+
+		cost = 20
+		days_remove = 30
+		fire_only_once = yes
+
+		ai_will_do = {
+			factor = 75
+		}
+
+		remove_effect = {
+			add_to_variable = { var = ms98_macau_prep_score value = 20 }
+			592 = {
+				add_building_construction = { type = infrastructure level = 1 instant_build = yes }
+			}
+		}
+	}
+
+	ms98_macau_dec_post_gaming_reform = {
+		icon = GFX_decision_generic_industry
+
+		visible = {
+			729 = { is_owned_by = PRC }
+		}
+
+		available = {
+			owns_state = 729
+		}
+
+		cost = 25
+		days_remove = 35
+		fire_only_once = yes
+
+		ai_will_do = {
+			factor = 90
+		}
+
+		remove_effect = {
+			729 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+			}
+			if = {
+				limit = { NOT = { has_idea = ms98_macau_lotus_prosperity_idea } }
+				add_ideas = ms98_macau_lotus_prosperity_idea
+			}
+		}
+	}
+
+	ms98_macau_dec_post_gba_bridge = {
+		icon = GFX_decision_generic_industry
+
+		visible = {
+			729 = { is_owned_by = PRC }
+		}
+
+		available = {
+			owns_state = 729
+			owns_state = 592
+		}
+
+		cost = 30
+		days_remove = 45
+		fire_only_once = yes
+
+		ai_will_do = {
+			factor = 90
+		}
+
+		remove_effect = {
+			729 = {
+				add_building_construction = { type = infrastructure level = 2 instant_build = yes }
+				add_building_construction = { type = naval_base province = 4189 level = 2 instant_build = yes }
+			}
+			592 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+			}
+			if = {
+				limit = { NOT = { has_idea = ms98_macau_gba_corridor_idea } }
+				add_ideas = ms98_macau_gba_corridor_idea
+			}
+			set_country_flag = ms98_macau_all_integrated
+		}
+	}
+}

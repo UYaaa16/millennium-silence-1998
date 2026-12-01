@@ -1,0 +1,435 @@
+focus_tree = {
+	id = jap_ms98_focus_tree
+
+	country = {
+		factor = 0
+		modifier = {
+			add = 10
+			tag = JAP
+		}
+	}
+
+	default = no
+	continuous_focus_position = { x = 50 y = 1100 }
+
+	focus = {
+		id = JAP_ms98_lost_decade_crossroads
+		icon = GFX_ms98_focus_jap_lost_decade_crossroads
+		x = 11
+		y = 0
+		cost = 5
+		ai_will_do = {
+			factor = 50
+		}
+		available = { }
+		bypass = { }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			add_political_power = 90
+			add_stability = 0.03
+		}
+	}
+
+	focus = {
+		id = JAP_ms98_nagatacho_realignment
+		icon = GFX_ms98_focus_jap_nagatacho_realignment
+		x = -8
+		y = 1
+		relative_position_id = JAP_ms98_lost_decade_crossroads
+		prerequisite = { focus = JAP_ms98_lost_decade_crossroads }
+		cost = 6
+		ai_will_do = {
+			factor = 50
+		}
+		available = { }
+		bypass = { }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			add_political_power = 75
+		}
+	}
+
+	focus = {
+		id = JAP_ms98_defense_guidelines_bill
+		icon = GFX_ms98_focus_jap_defense_guidelines_bill
+		x = -10
+		y = 2
+		relative_position_id = JAP_ms98_lost_decade_crossroads
+		prerequisite = { focus = JAP_ms98_nagatacho_realignment }
+		mutually_exclusive = { focus = JAP_ms98_new_miyazawa_initiative }
+		cost = 6
+		ai_will_do = {
+			factor = 50
+		}
+		available = { }
+		bypass = { }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_WAR_SUPPORT FOCUS_FILTER_NAVY_XP }
+		completion_reward = {
+			add_ideas = JAP_ms98_normalized_security_idea
+			add_war_support = 0.08
+		}
+	}
+
+	focus = {
+		id = JAP_ms98_cabinet_intelligence_office
+		icon = GFX_ms98_focus_jap_cabinet_intelligence_office
+		x = -10
+		y = 3
+		relative_position_id = JAP_ms98_lost_decade_crossroads
+		prerequisite = { focus = JAP_ms98_defense_guidelines_bill }
+		cost = 6
+		ai_will_do = {
+			factor = 50
+		}
+		available = { }
+		bypass = { }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_RESEARCH FOCUS_FILTER_AIR_XP }
+		completion_reward = {
+			air_experience = 20
+			add_tech_bonus = { name = JAP_ms98_sat_radar bonus = 0.75 uses = 1 category = radar_tech }
+		}
+	}
+
+	focus = {
+		id = JAP_ms98_new_miyazawa_initiative
+		icon = GFX_ms98_focus_jap_new_miyazawa_initiative
+		x = -6
+		y = 2
+		relative_position_id = JAP_ms98_lost_decade_crossroads
+		prerequisite = { focus = JAP_ms98_nagatacho_realignment }
+		mutually_exclusive = { focus = JAP_ms98_defense_guidelines_bill }
+		cost = 6
+		ai_will_do = {
+			factor = 50
+		}
+		available = { }
+		bypass = { }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			add_ideas = JAP_ms98_asian_creditor_idea
+			add_political_power = 60
+		}
+	}
+
+	focus = {
+		id = JAP_ms98_autonomous_coast_security
+		icon = GFX_ms98_focus_jap_autonomous_coast_security
+		x = -6
+		y = 3
+		relative_position_id = JAP_ms98_lost_decade_crossroads
+		prerequisite = { focus = JAP_ms98_new_miyazawa_initiative }
+		cost = 6
+		ai_will_do = {
+			factor = 50
+		}
+		available = { }
+		bypass = { }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_NAVY_XP FOCUS_FILTER_STABILITY }
+		completion_reward = {
+			navy_experience = 25
+			add_stability = 0.05
+			add_command_power = 20
+		}
+	}
+
+	focus = {
+		id = JAP_ms98_central_government_reform
+		icon = GFX_ms98_focus_jap_central_government_reform
+		x = -8
+		y = 4
+		relative_position_id = JAP_ms98_lost_decade_crossroads
+		prerequisite = { focus = JAP_ms98_cabinet_intelligence_office focus = JAP_ms98_autonomous_coast_security }
+		cost = 6
+		ai_will_do = {
+			factor = 50
+		}
+		available = { }
+		bypass = { }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			add_ideas = JAP_ms98_reorganized_cabinet_idea
+			add_political_power = 75
+		}
+	}
+
+	focus = {
+		id = JAP_ms98_financial_big_bang
+		icon = GFX_ms98_focus_jap_financial_big_bang
+		x = 0
+		y = 1
+		relative_position_id = JAP_ms98_lost_decade_crossroads
+		prerequisite = { focus = JAP_ms98_lost_decade_crossroads }
+		cost = 5
+		ai_will_do = {
+			factor = 50
+		}
+		available = { }
+		bypass = { }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			if = { limit = { has_idea = ms98_afc_medium_idea } swap_ideas = { remove_idea = ms98_afc_medium_idea add_idea = JAP_ms98_financial_recovery_idea } } else = { add_ideas = JAP_ms98_financial_recovery_idea }
+		}
+	}
+
+	focus = {
+		id = JAP_ms98_keiretsu_industrial_pivot
+		icon = GFX_ms98_focus_jap_keiretsu_industrial_pivot
+		x = -2
+		y = 2
+		relative_position_id = JAP_ms98_lost_decade_crossroads
+		prerequisite = { focus = JAP_ms98_financial_big_bang }
+		cost = 6
+		ai_will_do = {
+			factor = 50
+		}
+		available = { }
+		bypass = { }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_RESEARCH }
+		completion_reward = {
+			282 = { add_extra_state_shared_building_slots = 2 add_building_construction = { type = industrial_complex level = 2 instant_build = yes } }
+			add_tech_bonus = { name = JAP_ms98_elec_bonus bonus = 0.75 uses = 2 category = electronics }
+		}
+	}
+
+	focus = {
+		id = JAP_ms98_mitsubishi_heavy_arsenal
+		icon = GFX_ms98_focus_jap_mitsubishi_heavy_arsenal
+		x = 2
+		y = 2
+		relative_position_id = JAP_ms98_lost_decade_crossroads
+		prerequisite = { focus = JAP_ms98_financial_big_bang }
+		cost = 6
+		ai_will_do = {
+			factor = 50
+		}
+		available = { }
+		bypass = { }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			529 = { add_extra_state_shared_building_slots = 2 add_building_construction = { type = arms_factory level = 2 instant_build = yes } }
+			535 = { add_extra_state_shared_building_slots = 1 add_building_construction = { type = arms_factory level = 1 instant_build = yes } }
+		}
+	}
+
+	focus = {
+		id = JAP_ms98_tsukuba_quantum_computing
+		icon = GFX_ms98_focus_jap_tsukuba_quantum_computing
+		x = 0
+		y = 3
+		relative_position_id = JAP_ms98_lost_decade_crossroads
+		prerequisite = { focus = JAP_ms98_keiretsu_industrial_pivot }
+		prerequisite = { focus = JAP_ms98_mitsubishi_heavy_arsenal }
+		cost = 6
+		ai_will_do = {
+			factor = 50
+		}
+		available = { }
+		bypass = { }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_RESEARCH FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			add_tech_bonus = { name = JAP_ms98_comp_bonus bonus = 0.75 uses = 2 category = computing_tech }
+			531 = { add_extra_state_shared_building_slots = 2 add_building_construction = { type = industrial_complex level = 1 instant_build = yes } add_building_construction = { type = infrastructure level = 2 instant_build = yes } }
+		}
+	}
+
+	focus = {
+		id = JAP_ms98_robotics_manufacturing_edge
+		icon = GFX_ms98_focus_jap_robotics_manufacturing_edge
+		x = 0
+		y = 4
+		relative_position_id = JAP_ms98_lost_decade_crossroads
+		prerequisite = { focus = JAP_ms98_tsukuba_quantum_computing }
+		cost = 6
+		ai_will_do = {
+			factor = 50
+		}
+		available = { }
+		bypass = { }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_RESEARCH }
+		completion_reward = {
+			if = { limit = { has_idea = JAP_ms98_financial_recovery_idea } swap_ideas = { remove_idea = JAP_ms98_financial_recovery_idea add_idea = JAP_ms98_techno_industrial_idea } } else = { add_ideas = JAP_ms98_techno_industrial_idea }
+			add_tech_bonus = { name = JAP_ms98_ind_bonus bonus = 0.75 uses = 2 category = industry }
+		}
+	}
+
+	focus = {
+		id = JAP_ms98_jsdf_modernization_plan
+		icon = GFX_ms98_focus_jap_jsdf_modernization_plan
+		x = 8
+		y = 1
+		relative_position_id = JAP_ms98_lost_decade_crossroads
+		prerequisite = { focus = JAP_ms98_lost_decade_crossroads }
+		cost = 6
+		ai_will_do = {
+			factor = 50
+		}
+		available = { }
+		bypass = { }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_NAVY_XP FOCUS_FILTER_ARMY_XP }
+		completion_reward = {
+			navy_experience = 25
+			add_doctrine_cost_reduction = { name = JAP_ms98_nav_doc cost_reduction = 0.5 uses = 2 category = naval_doctrine }
+		}
+	}
+
+	focus = {
+		id = JAP_ms98_kongo_aegis_destroyer_fleet
+		icon = GFX_ms98_focus_jap_kongo_aegis_destroyer_fleet
+		x = 6
+		y = 2
+		relative_position_id = JAP_ms98_lost_decade_crossroads
+		prerequisite = { focus = JAP_ms98_jsdf_modernization_plan }
+		cost = 6
+		ai_will_do = {
+			factor = 50
+		}
+		available = { }
+		bypass = { }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_NAVY_XP FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			add_ideas = JAP_ms98_maritime_aegis_idea
+			529 = { add_extra_state_shared_building_slots = 2 add_building_construction = { type = dockyard level = 2 instant_build = yes } }
+			531 = { add_extra_state_shared_building_slots = 1 add_building_construction = { type = dockyard level = 1 instant_build = yes } }
+			add_tech_bonus = { name = JAP_ms98_dd_bonus bonus = 0.75 uses = 1 category = dd_tech }
+		}
+	}
+
+	focus = {
+		id = JAP_ms98_f2_support_fighter_program
+		icon = GFX_ms98_focus_jap_f2_support_fighter_program
+		x = 10
+		y = 2
+		relative_position_id = JAP_ms98_lost_decade_crossroads
+		prerequisite = { focus = JAP_ms98_jsdf_modernization_plan }
+		cost = 6
+		ai_will_do = {
+			factor = 50
+		}
+		available = { }
+		bypass = { }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_AIR_XP FOCUS_FILTER_RESEARCH }
+		completion_reward = {
+			air_experience = 30
+			add_tech_bonus = { name = JAP_ms98_air_bonus bonus = 0.75 uses = 2 category = light_fighter }
+			526 = { add_building_construction = { type = anti_air_building level = 2 instant_build = yes } add_building_construction = { type = radar_station level = 2 instant_build = yes } }
+		}
+	}
+
+	focus = {
+		id = JAP_ms98_type90_armored_division
+		icon = GFX_ms98_focus_jap_type90_armored_division
+		x = 8
+		y = 3
+		relative_position_id = JAP_ms98_lost_decade_crossroads
+		prerequisite = { focus = JAP_ms98_kongo_aegis_destroyer_fleet }
+		prerequisite = { focus = JAP_ms98_f2_support_fighter_program }
+		cost = 6
+		ai_will_do = {
+			factor = 50
+		}
+		available = { }
+		bypass = { }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_ARMY_XP FOCUS_FILTER_RESEARCH }
+		completion_reward = {
+			army_experience = 30
+			add_tech_bonus = { name = JAP_ms98_armor_bonus bonus = 0.75 uses = 2 category = armor }
+			add_doctrine_cost_reduction = { name = JAP_ms98_land_doc cost_reduction = 0.5 uses = 1 category = land_doctrine }
+		}
+	}
+
+	focus = {
+		id = JAP_ms98_island_chain_surveillance
+		icon = GFX_ms98_focus_jap_island_chain_surveillance
+		x = 8
+		y = 4
+		relative_position_id = JAP_ms98_lost_decade_crossroads
+		prerequisite = { focus = JAP_ms98_type90_armored_division }
+		cost = 6
+		ai_will_do = {
+			factor = 50
+		}
+		available = { }
+		bypass = { }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_NAVY_XP FOCUS_FILTER_RESEARCH }
+		completion_reward = {
+			add_tech_bonus = { name = JAP_ms98_ss_bonus bonus = 0.75 uses = 1 category = ss_tech }
+			add_tech_bonus = { name = JAP_ms98_nav_air bonus = 0.75 uses = 1 category = naval_bomber }
+		}
+	}
+
+	focus = {
+		id = JAP_ms98_pacific_horizon_2000
+		icon = GFX_ms98_focus_jap_pacific_horizon_2000
+		x = 0
+		y = 5
+		relative_position_id = JAP_ms98_lost_decade_crossroads
+		prerequisite = { focus = JAP_ms98_central_government_reform focus = JAP_ms98_robotics_manufacturing_edge focus = JAP_ms98_island_chain_surveillance }
+		cost = 6
+		ai_will_do = {
+			factor = 50
+		}
+		available = { }
+		bypass = { }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_RESEARCH FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			add_research_slot = 1
+			add_political_power = 90
+			add_war_support = 0.08
+		}
+	}
+
+}

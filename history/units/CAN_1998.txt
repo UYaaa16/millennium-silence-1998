@@ -1,0 +1,87 @@
+### 1998.01.01 CAN 陆军常备部队与武器储备 ###
+
+division_template = {
+	name = "北约重装机械化师"
+	regiments = {
+		mechanized = { x = 0 y = 0 }
+		mechanized = { x = 0 y = 1 }
+		mechanized = { x = 0 y = 2 }
+		mechanized = { x = 1 y = 0 }
+		medium_armor = { x = 1 y = 1 }
+		medium_armor = { x = 1 y = 2 }
+		artillery_brigade = { x = 2 y = 0 }
+	}
+	support = {
+		engineer = { x = 0 y = 0 }
+		recon = { x = 0 y = 1 }
+		logistics_company = { x = 0 y = 2 }
+		signal_company = { x = 0 y = 3 }
+	}
+}
+division_template = {
+	name = "北约装甲师"
+	regiments = {
+		medium_armor = { x = 0 y = 0 }
+		medium_armor = { x = 0 y = 1 }
+		medium_armor = { x = 0 y = 2 }
+		medium_armor = { x = 1 y = 0 }
+		mechanized = { x = 2 y = 0 }
+		mechanized = { x = 2 y = 1 }
+		artillery_brigade = { x = 3 y = 0 }
+	}
+	support = {
+		engineer = { x = 0 y = 0 }
+		recon = { x = 0 y = 1 }
+		signal_company = { x = 0 y = 2 }
+	}
+}
+division_template = {
+	name = "北约摩托化步兵旅"
+	regiments = {
+		motorized = { x = 0 y = 0 }
+		motorized = { x = 0 y = 1 }
+		motorized = { x = 0 y = 2 }
+		motorized = { x = 1 y = 0 }
+		motorized = { x = 1 y = 1 }
+		artillery_brigade = { x = 2 y = 0 }
+	}
+	support = {
+		engineer = { x = 0 y = 0 }
+		recon = { x = 0 y = 1 }
+	}
+}
+
+units = {
+	division = { name = "第1加拿大机械化旅群（埃德蒙顿）" location = 3778 division_template = "北约重装机械化师" start_experience_factor = 0.50 }
+	division = { name = "第2加拿大机械化旅群（佩塔瓦瓦）" location = 4345 division_template = "北约重装机械化师" start_experience_factor = 0.50 }
+	division = { name = "第5加拿大机械化旅群（瓦尔卡蒂埃）" location = 4739 division_template = "北约摩托化步兵旅" start_experience_factor = 0.50 }
+	division = { name = "大西洋快速部署步兵团" location = 3010 division_template = "北约摩托化步兵旅" start_experience_factor = 0.50 }
+}
+
+instant_effect = {
+	add_equipment_to_stockpile = { type = infantry_equipment_2 amount = 7000 producer = CAN }
+	add_equipment_to_stockpile = { type = support_equipment_1 amount = 500 producer = CAN }
+	add_equipment_to_stockpile = { type = artillery_equipment_1 amount = 300 producer = CAN }
+	add_equipment_to_stockpile = { type = motorized_equipment_1 amount = 600 producer = CAN }
+	add_equipment_to_stockpile = { type = mechanized_equipment_1 amount = 400 producer = CAN }
+	if = { limit = { has_dlc = "No Step Back" } add_equipment_to_stockpile = { type = medium_tank_chassis_1 amount = 120 producer = CAN } }
+	else = { add_equipment_to_stockpile = { type = medium_tank_equipment_1 amount = 120 producer = CAN } }
+	add_equipment_production = { equipment = { type = infantry_equipment_2 creator = "CAN" } requested_factories = 3 progress = 0.55 efficiency = 70 }
+	add_equipment_production = { equipment = { type = support_equipment_1 creator = "CAN" } requested_factories = 1 progress = 0.50 efficiency = 65 }
+	add_equipment_production = { equipment = { type = artillery_equipment_1 creator = "CAN" } requested_factories = 1 progress = 0.45 efficiency = 60 }
+	add_equipment_production = { equipment = { type = mechanized_equipment_1 creator = "CAN" } requested_factories = 1 progress = 0.45 efficiency = 55 }
+	if = {
+		limit = { has_dlc = "No Step Back" }
+		add_equipment_production = { equipment = { type = medium_tank_chassis_1 creator = "CAN" version_name = "豹 C1 主战坦克" } requested_factories = 1 progress = 0.45 efficiency = 55 }
+	}
+	else = {
+		add_equipment_production = { equipment = { type = medium_tank_equipment_1 creator = "CAN" } requested_factories = 1 progress = 0.45 efficiency = 55 }
+	}
+	if = {
+		limit = { has_dlc = "By Blood Alone" }
+		add_equipment_production = { equipment = { type = small_plane_airframe_1 creator = "CAN" version_name = "CF-18A 大黄蜂战斗机" } requested_factories = 2 progress = 0.50 efficiency = 60 }
+	}
+	else = {
+		add_equipment_production = { equipment = { type = fighter_equipment_1 creator = "CAN" } requested_factories = 2 progress = 0.50 efficiency = 60 }
+	}
+}

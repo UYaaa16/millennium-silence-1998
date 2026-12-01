@@ -1,0 +1,128 @@
+### 1998.01.01 GER 陆军常备部队与武器储备 ###
+
+division_template = {
+	name = "北约重装机械化师"
+	regiments = {
+		mechanized = { x = 0 y = 0 }
+		mechanized = { x = 0 y = 1 }
+		mechanized = { x = 0 y = 2 }
+		mechanized = { x = 1 y = 0 }
+		medium_armor = { x = 1 y = 1 }
+		medium_armor = { x = 1 y = 2 }
+		artillery_brigade = { x = 2 y = 0 }
+	}
+	support = {
+		engineer = { x = 0 y = 0 }
+		recon = { x = 0 y = 1 }
+		logistics_company = { x = 0 y = 2 }
+		signal_company = { x = 0 y = 3 }
+	}
+}
+division_template = {
+	name = "北约装甲师"
+	regiments = {
+		medium_armor = { x = 0 y = 0 }
+		medium_armor = { x = 0 y = 1 }
+		medium_armor = { x = 0 y = 2 }
+		medium_armor = { x = 1 y = 0 }
+		mechanized = { x = 2 y = 0 }
+		mechanized = { x = 2 y = 1 }
+		artillery_brigade = { x = 3 y = 0 }
+	}
+	support = {
+		engineer = { x = 0 y = 0 }
+		recon = { x = 0 y = 1 }
+		signal_company = { x = 0 y = 2 }
+	}
+}
+division_template = {
+	name = "北约摩托化步兵旅"
+	regiments = {
+		motorized = { x = 0 y = 0 }
+		motorized = { x = 0 y = 1 }
+		motorized = { x = 0 y = 2 }
+		motorized = { x = 1 y = 0 }
+		motorized = { x = 1 y = 1 }
+		artillery_brigade = { x = 2 y = 0 }
+	}
+	support = {
+		engineer = { x = 0 y = 0 }
+		recon = { x = 0 y = 1 }
+	}
+}
+
+division_template = {
+	name = "北约空降突击师"
+	regiments = {
+		paratrooper = { x = 0 y = 0 }
+		paratrooper = { x = 0 y = 1 }
+		paratrooper = { x = 0 y = 2 }
+		paratrooper = { x = 1 y = 0 }
+		paratrooper = { x = 1 y = 1 }
+	}
+	support = {
+		engineer = { x = 0 y = 0 }
+		recon = { x = 0 y = 1 }
+		artillery = { x = 0 y = 2 }
+	}
+}
+
+division_template = {
+	name = "北约山地步兵旅"
+	regiments = {
+		mountaineers = { x = 0 y = 0 }
+		mountaineers = { x = 0 y = 1 }
+		mountaineers = { x = 0 y = 2 }
+		mountaineers = { x = 1 y = 0 }
+		artillery_brigade = { x = 2 y = 0 }
+	}
+	support = {
+		engineer = { x = 0 y = 0 }
+		recon = { x = 0 y = 1 }
+	}
+}
+
+units = {
+	division = { name = "第1装甲师（汉诺威）" location = 375 division_template = "北约装甲师" start_experience_factor = 0.55 }
+	division = { name = "第7装甲师（杜塞尔多夫）" location = 529 division_template = "北约装甲师" start_experience_factor = 0.55 }
+	division = { name = "第10装甲师（西格马林根）" location = 514 division_template = "北约装甲师" start_experience_factor = 0.55 }
+	division = { name = "第5装甲师（美因茨）" location = 405 division_template = "北约装甲师" start_experience_factor = 0.55 }
+	division = { name = "第13装甲掷弹兵师（莱比锡）" location = 564 division_template = "北约重装机械化师" start_experience_factor = 0.55 }
+	division = { name = "第14装甲掷弹兵师（新勃兰登堡）" location = 3368 division_template = "北约重装机械化师" start_experience_factor = 0.55 }
+	division = { name = "法德混合旅" location = 519 division_template = "北约重装机械化师" start_experience_factor = 0.55 }
+	division = { name = "第21装甲旅“利珀”" location = 563 division_template = "北约装甲师" start_experience_factor = 0.55 }
+	division = { name = "第12装甲旅“上普法尔茨”" location = 425 division_template = "北约装甲师" start_experience_factor = 0.55 }
+	division = { name = "第37装甲掷弹兵旅" location = 692 division_template = "北约重装机械化师" start_experience_factor = 0.55 }
+	division = { name = "第1山地师/第23山地旅" location = 561 division_template = "北约山地步兵旅" start_experience_factor = 0.55 }
+	division = { name = "第26“萨尔”空降旅" location = 374 division_template = "北约空降突击师" start_experience_factor = 0.55 }
+	division = { name = "第31“奥尔登堡”空降旅" location = 241 division_template = "北约空降突击师" start_experience_factor = 0.55 }
+	division = { name = "特种作战师快速响应部队" location = 3530 division_template = "北约空降突击师" start_experience_factor = 0.55 }
+}
+
+instant_effect = {
+	add_equipment_to_stockpile = { type = infantry_equipment_2 amount = 15000 producer = GER }
+	add_equipment_to_stockpile = { type = support_equipment_1 amount = 1200 producer = GER }
+	add_equipment_to_stockpile = { type = artillery_equipment_1 amount = 800 producer = GER }
+	add_equipment_to_stockpile = { type = motorized_equipment_1 amount = 1600 producer = GER }
+	add_equipment_to_stockpile = { type = mechanized_equipment_1 amount = 1200 producer = GER }
+	if = { limit = { has_dlc = "No Step Back" } add_equipment_to_stockpile = { type = medium_tank_chassis_2 amount = 650 producer = GER } }
+	else = { add_equipment_to_stockpile = { type = medium_tank_equipment_1 amount = 650 producer = GER } }
+	add_equipment_production = { equipment = { type = infantry_equipment_2 creator = "GER" } requested_factories = 7 progress = 0.55 efficiency = 70 }
+	add_equipment_production = { equipment = { type = support_equipment_1 creator = "GER" } requested_factories = 3 progress = 0.50 efficiency = 65 }
+	add_equipment_production = { equipment = { type = artillery_equipment_1 creator = "GER" } requested_factories = 3 progress = 0.45 efficiency = 60 }
+	add_equipment_production = { equipment = { type = mechanized_equipment_1 creator = "GER" } requested_factories = 3 progress = 0.45 efficiency = 55 }
+	if = {
+		limit = { has_dlc = "No Step Back" }
+		add_equipment_production = { equipment = { type = medium_tank_chassis_2 creator = "GER" version_name = "豹 2A5 主战坦克" } requested_factories = 3 progress = 0.45 efficiency = 55 }
+	}
+	else = {
+		add_equipment_production = { equipment = { type = medium_tank_equipment_1 creator = "GER" } requested_factories = 3 progress = 0.45 efficiency = 55 }
+	}
+	if = {
+		limit = { has_dlc = "By Blood Alone" }
+		add_equipment_production = { equipment = { type = small_plane_airframe_2 creator = "GER" version_name = "F-4F 鬼怪 ICE" } requested_factories = 4 progress = 0.50 efficiency = 60 }
+	}
+	else = {
+		add_equipment_production = { equipment = { type = fighter_equipment_1 creator = "GER" } requested_factories = 4 progress = 0.50 efficiency = 60 }
+	}
+}

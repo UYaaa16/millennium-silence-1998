@@ -1,0 +1,45 @@
+on_actions = {
+	on_daily_PRC = {
+		effect = {
+			# 1998.05.05 - 澳门特别行政区筹委会与治安治理
+			if = {
+				limit = {
+					date > 1998.5.4
+					NOT = { has_global_flag = ms98_macau_ev1_fired }
+				}
+				set_global_flag = ms98_macau_ev1_fired
+				PRC = { country_event = { id = ms98_macau.1 } }
+			}
+
+			# 1998.11.18 - 中葡驻军谈判
+			if = {
+				limit = {
+					date > 1998.11.17
+					NOT = { has_global_flag = ms98_macau_ev2_fired }
+				}
+				set_global_flag = ms98_macau_ev2_fired
+				PRC = { country_event = { id = ms98_macau.2 } }
+			}
+
+			# 1999.05.15 - 首任行政长官选出
+			if = {
+				limit = {
+					date > 1999.5.14
+					NOT = { has_global_flag = ms98_macau_ev3_fired }
+				}
+				set_global_flag = ms98_macau_ev3_fired
+				PRC = { country_event = { id = ms98_macau.3 } }
+			}
+
+			# 1999.11.10 - 驻澳门部队组建完毕
+			if = {
+				limit = {
+					date > 1999.11.9
+					NOT = { has_global_flag = ms98_macau_ev4_fired }
+				}
+				set_global_flag = ms98_macau_ev4_fired
+				PRC = { country_event = { id = ms98_macau.4 } }
+			}
+		}
+	}
+}

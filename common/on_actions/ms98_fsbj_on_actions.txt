@@ -1,0 +1,160 @@
+on_actions = {
+	on_daily = {
+		effect = {
+			# 1999.09.15 - 《全频带阻塞干扰》前传1：庄宇的太阳磁场异常报告‍‌‌‌​​‌​​‌​‌‌‌‌​‌‌​​‌‌‌​​‌‌‌​‌​​​‌​​​​​​​‌​​​​‌​‌​‌‌​​‌‌​​‌‌‌‌​​​​‌‌​​‌‌‌‍
+			if = {
+				limit = {
+					date > 1999.9.14
+					NOT = { has_global_flag = ms98_fsbj_lore_1_fired }
+				}
+				set_global_flag = ms98_fsbj_lore_1_fired
+				PRC = { country_event = { id = ms98_fsbj_lore.1 } }
+			}
+
+			# 2000.08.20 - 《全频带阻塞干扰》前传2：酒泉发射场外的父与子
+			if = {
+				limit = {
+					date > 2000.8.19
+					NOT = { has_global_flag = ms98_fsbj_lore_2_fired }
+				}
+				set_global_flag = ms98_fsbj_lore_2_fired
+				PRC = { country_event = { id = ms98_fsbj_lore.2 } }
+			}
+
+			# 2001.01.10 - 第二幕「全频带阻塞干扰」拉开序幕
+			if = {
+				limit = {
+					date > 2001.1.9
+					NOT = { has_global_flag = ms98_fsbj_ev1_fired }
+				}
+				set_global_flag = ms98_fsbj_ev1_fired
+				PRC = { country_event = { id = ms98_fsbj.1 } }
+			}
+
+			# 2001.02.18 - 高空电子战与全频带压制全面降临
+			if = {
+				limit = {
+					date > 2001.2.17
+					NOT = { has_global_flag = ms98_fsbj_ev2_fired }
+				}
+				set_global_flag = ms98_fsbj_ev2_fired
+				PRC = { country_event = { id = ms98_fsbj.2 } }
+				news_event = { id = ms98_fsbj_news.1 days = 1 }
+			}
+
+			# 2001.03.22 - 北约联合最后通牒
+			if = {
+				limit = {
+					date > 2001.3.21
+					NOT = { has_global_flag = ms98_fsbj_ev3_fired }
+				}
+				set_global_flag = ms98_fsbj_ev3_fired
+				PRC = { country_event = { id = ms98_fsbj.3 } }
+			}
+
+			# 开战后 - 俄军推进至吉林/辽宁防线时触发辽沈防线危急事件
+			if = {
+				limit = {
+					has_global_flag = ms98_fsbj_war_started
+					NOT = { has_global_flag = ms98_liaoning_line_crisis_fired }
+					PRC = { has_war_with = SOV }
+					OR = {
+						328 = { NOT = { is_fully_controlled_by = PRC } }
+						715 = { NOT = { is_fully_controlled_by = PRC } }
+						716 = { NOT = { is_fully_controlled_by = PRC } }
+					}
+				}
+				set_global_flag = ms98_liaoning_line_crisis_fired
+				PRC = { country_event = { id = ms98_fsbj_ops.4 } }
+			}
+
+			# 2001.05.05 - 若未通过国策提前触发，则自动上演地面电子干扰试验失败
+			if = {
+				limit = {
+					date > 2001.5.4
+					NOT = { has_global_flag = ms98_fsbj_ev4_fired }
+					PRC = { NOT = { has_country_flag = ms98_fsbj_ground_jamming_failed } }
+				}
+				set_global_flag = ms98_fsbj_ev4_fired
+				PRC = { country_event = { id = ms98_fsbj.4 } }
+			}
+
+			# 2001.06.12 - 北线机械化交锋与阵地拉锯
+			if = {
+				limit = {
+					date > 2001.6.11
+					NOT = { has_global_flag = ms98_fsbj_ev5_fired }
+				}
+				set_global_flag = ms98_fsbj_ev5_fired
+				PRC = { country_event = { id = ms98_fsbj.5 } }
+				news_event = { id = ms98_fsbj_news.2 days = 1 }
+			}
+
+			# 2001.08.14 - 「炎帝号」轨道最后决断
+			if = {
+				limit = {
+					date > 2001.8.13
+					NOT = { has_global_flag = ms98_fsbj_ev6_fired }
+					PRC = { NOT = { has_country_flag = ms98_fsbj_yandi_dive_authorized } }
+				}
+				set_global_flag = ms98_fsbj_ev6_fired
+				PRC = { country_event = { id = ms98_fsbj.6 } }
+			}
+
+			# 2001.09.25 - 太阳光球边缘：“别了，战友们”
+			if = {
+				limit = {
+					date > 2001.9.24
+					NOT = { has_global_flag = ms98_fsbj_ev7_fired }
+					NOT = { has_global_flag = ms98_fsbj_solar_blackout_active }
+				}
+				set_global_flag = ms98_fsbj_ev7_fired
+				PRC = { country_event = { id = ms98_fsbj.7 } }
+			}
+
+			# 2001.10.18 - “洪水”来了！（若玩家尚未通过国策或决议手动引爆，则按剧情时间线自动引爆）
+			if = {
+				limit = {
+					date > 2001.10.17
+					NOT = { has_global_flag = ms98_fsbj_ev8_fired }
+					NOT = { has_global_flag = ms98_fsbj_solar_blackout_active }
+				}
+				set_global_flag = ms98_fsbj_ev8_fired
+				PRC = { country_event = { id = ms98_fsbj.8 } }
+			}
+
+			# 2001.11.05 - 铁甲盲战：有线电话与步坦大反击
+			if = {
+				limit = {
+					date > 2001.11.4
+					NOT = { has_global_flag = ms98_fsbj_ev9_fired }
+				}
+				set_global_flag = ms98_fsbj_ev9_fired
+				PRC = { country_event = { id = ms98_fsbj.9 } }
+				news_event = { id = ms98_fsbj_news.4 days = 1 }
+			}
+
+			# 2002.01.20 - 太阳风磁暴消退，极光重现与长波复通
+			if = {
+				limit = {
+					date > 2002.1.19
+					NOT = { has_global_flag = ms98_fsbj_ev11_fired }
+				}
+				set_global_flag = ms98_fsbj_ev11_fired
+				PRC = { country_event = { id = ms98_fsbj.11 } }
+				news_event = { id = ms98_fsbj_news.5 days = 1 }
+			}
+
+			# 2002.03.01 - 2002春：致敬「炎帝号」永恒星火
+			if = {
+				limit = {
+					date > 2002.2.28
+					NOT = { has_global_flag = ms98_fsbj_ev12_fired }
+				}
+				set_global_flag = ms98_fsbj_ev12_fired
+				PRC = { country_event = { id = ms98_fsbj.12 } }
+				news_event = { id = ms98_fsbj_news.6 days = 1 }
+			}
+		}
+	}
+}

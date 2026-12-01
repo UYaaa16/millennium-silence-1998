@@ -1,0 +1,105 @@
+ms98_sub_mechanized_ifv = {
+	track = infantry
+	name = ms98_sub_mechanized_ifv_NAME
+	description = ms98_sub_mechanized_ifv_DESC
+	icon = GFX_ms98_sub_mechanized_ifv_icon
+	xp_cost = 100
+	xp_type = army
+	available = {
+		always = yes
+	}
+	visible = { always = yes }
+	ai_will_do = {
+		base = 10
+	}
+	enable_tactic = tactic_overwhelming_fire
+	category_all_infantry = { breakthrough = 0.10 }
+	rewards = {
+		ifv_gunnery = {
+			category_vehicle_infantry = { soft_attack = 0.08 }
+		}
+		mounted_assault = {
+			category_all_infantry = { max_organisation = 8 maximum_speed = 0.08 }
+		}
+		squad_atgm = {
+			category_vehicle_infantry = { hard_attack = 0.12 max_organisation = 10 }
+		}
+		night_thermal_optics = {
+			category_all_infantry = { breakthrough = 0.08 defense = 0.08 }
+		}
+		combined_brigade_drill = {
+			category_all_infantry = { max_organisation = 10 maximum_speed = 0.12 }
+		}
+	}
+}
+
+ms98_sub_urban_fortress_defense = {
+	track = infantry
+	name = ms98_sub_urban_fortress_defense_NAME
+	description = ms98_sub_urban_fortress_defense_DESC
+	icon = GFX_ms98_sub_urban_fortress_defense_icon
+	xp_cost = 100
+	xp_type = army
+	available = {
+		always = yes
+	}
+	visible = { always = yes }
+	ai_will_do = {
+		base = 10
+	}
+	category_all_infantry = { entrenchment = 0.20 }
+	category_all_infantry = { supply_consumption = -0.01 }
+	rewards = {
+		rubble_barricades = {
+			dig_in_speed_factor = 0.12
+		}
+		elastic_city_cells = {
+			category_all_infantry = { max_organisation = 10 defense = 0.12 }
+		}
+		bunker_linkages = {
+			category_all_infantry = { entrenchment = 0.25 }
+		}
+		fire_sack_ambush = {
+			category_all_infantry = { hard_attack = 0.10 soft_attack = 0.08 }
+		}
+		attrition_endurance = {
+			dig_in_speed_factor = 0.18
+			max_dig_in_factor = 0.10
+		}
+	}
+}
+
+ms98_sub_light_mobile_infantry = {
+	track = infantry
+	name = ms98_sub_light_mobile_infantry_NAME
+	description = ms98_sub_light_mobile_infantry_DESC
+	icon = GFX_ms98_sub_light_mobile_infantry_icon
+	xp_cost = 100
+	xp_type = army
+	available = {
+		always = yes
+	}
+	visible = { always = yes }
+	ai_will_do = {
+		base = 10
+	}
+	category_all_infantry = { supply_consumption = -0.02 }
+	rewards = {
+		austere_field_rations = {
+			supply_consumption_factor = -0.08
+		}
+		compact_assault_widths = {
+			infantry = { combat_width = -0.2 }
+		}
+		veteran_rotation = {
+			category_all_infantry = { experience_loss_factor = -0.02 }
+		}
+		continuous_ebbs = {
+			category_all_infantry = { default_morale = 0.12 soft_attack = 0.08 }
+		}
+		march_recovery = {
+			org_loss_when_moving = -0.15
+			land_reinforce_rate = 0.02
+		}
+	}
+}

@@ -1,0 +1,505 @@
+# ==============================================================================‍‌‌‌​​‌​​‌​‌‌‌‌​‌‌​​‌‌‌​​‌‌‌​‌​​​‌​​​​​​​‌​​​​‌​‌​‌‌​​‌‌​​‌‌‌‌​​​​‌‌​​‌‌‌‍
+# Millennium Silence 1998 - 1998-2001 NATO Enlargement Scripted Effects
+# Five phased waves across Nordic, Visegrad, Central/Adriatic, Baltic & Balkans
+# ==============================================================================
+
+ms98_nato_enlargement_wave_1 = {
+	set_global_flag = ms98_nato_wave1_fired
+	if = {
+		limit = {
+			country_exists = USA
+			USA = { is_faction_leader = yes }
+		}
+		if = {
+			limit = {
+				country_exists = SWE
+				SWE = {
+					is_in_faction = no
+					is_subject = no
+					NOT = { has_war_with = USA }
+				}
+			}
+			USA = { add_to_faction = SWE }
+		}
+		if = {
+			limit = {
+				country_exists = FIN
+				FIN = {
+					is_in_faction = no
+					is_subject = no
+					NOT = { has_war_with = USA }
+				}
+			}
+			USA = { add_to_faction = FIN }
+		}
+	}
+	add_named_threat = {
+		threat = 2
+		name = ms98_nato_wave1_threat
+	}
+	if = {
+		limit = { country_exists = SOV }
+		SOV = { add_war_support = 0.03 }
+	}
+	ms98_apply_challenge_difficulty_to_nato = yes
+	news_event = { id = ms98_nato_exp.1 }
+}
+
+ms98_nato_enlargement_wave_2 = {
+	set_global_flag = ms98_nato_wave2_fired
+	set_global_flag = ms98_wnews_nato_east_fired
+	if = {
+		limit = {
+			country_exists = USA
+			USA = { is_faction_leader = yes }
+		}
+		if = {
+			limit = {
+				country_exists = POL
+				POL = {
+					is_in_faction = no
+					is_subject = no
+					NOT = { has_war_with = USA }
+				}
+			}
+			USA = { add_to_faction = POL }
+		}
+		if = {
+			limit = {
+				country_exists = CZE
+				CZE = {
+					is_in_faction = no
+					is_subject = no
+					NOT = { has_war_with = USA }
+				}
+			}
+			USA = { add_to_faction = CZE }
+		}
+		if = {
+			limit = {
+				country_exists = HUN
+				HUN = {
+					is_in_faction = no
+					is_subject = no
+					NOT = { has_war_with = USA }
+				}
+			}
+			USA = { add_to_faction = HUN }
+		}
+	}
+	add_named_threat = {
+		threat = 3
+		name = ms98_nato_wave2_threat
+	}
+	if = {
+		limit = { country_exists = SOV }
+		SOV = { add_war_support = 0.03 }
+	}
+	ms98_apply_challenge_difficulty_to_nato = yes
+	news_event = { id = ms98_world.9 }
+}
+
+ms98_nato_enlargement_wave_3 = {
+	set_global_flag = ms98_nato_wave3_fired
+	if = {
+		limit = {
+			country_exists = USA
+			USA = { is_faction_leader = yes }
+		}
+		if = {
+			limit = {
+				country_exists = SLO
+				SLO = {
+					is_in_faction = no
+					is_subject = no
+					NOT = { has_war_with = USA }
+				}
+			}
+			USA = { add_to_faction = SLO }
+		}
+		if = {
+			limit = {
+				country_exists = SLV
+				SLV = {
+					is_in_faction = no
+					is_subject = no
+					NOT = { has_war_with = USA }
+				}
+			}
+			USA = { add_to_faction = SLV }
+		}
+		if = {
+			limit = {
+				country_exists = CRO
+				CRO = {
+					is_in_faction = no
+					is_subject = no
+					NOT = { has_war_with = USA }
+				}
+			}
+			USA = { add_to_faction = CRO }
+		}
+	}
+	add_named_threat = {
+		threat = 2
+		name = ms98_nato_wave3_threat
+	}
+	if = {
+		limit = { country_exists = SOV }
+		SOV = { add_war_support = 0.02 }
+	}
+	ms98_apply_challenge_difficulty_to_nato = yes
+	news_event = { id = ms98_nato_exp.2 }
+}
+
+ms98_nato_enlargement_wave_4 = {
+	set_global_flag = ms98_nato_wave4_fired
+	if = {
+		limit = {
+			country_exists = USA
+			USA = { is_faction_leader = yes }
+		}
+		if = {
+			limit = {
+				country_exists = EST
+				EST = {
+					is_in_faction = no
+					is_subject = no
+					NOT = { has_war_with = USA }
+				}
+			}
+			USA = { add_to_faction = EST }
+		}
+		if = {
+			limit = {
+				country_exists = LAT
+				LAT = {
+					is_in_faction = no
+					is_subject = no
+					NOT = { has_war_with = USA }
+				}
+			}
+			USA = { add_to_faction = LAT }
+		}
+		if = {
+			limit = {
+				country_exists = LIT
+				LIT = {
+					is_in_faction = no
+					is_subject = no
+					NOT = { has_war_with = USA }
+				}
+			}
+			USA = { add_to_faction = LIT }
+		}
+	}
+	add_named_threat = {
+		threat = 3
+		name = ms98_nato_wave4_threat
+	}
+	if = {
+		limit = { country_exists = SOV }
+		SOV = {
+			add_war_support = 0.04
+			add_stability = -0.02
+		}
+	}
+	ms98_apply_challenge_difficulty_to_nato = yes
+	news_event = { id = ms98_nato_exp.3 }
+}
+
+ms98_nato_enlargement_wave_5 = {
+	set_global_flag = ms98_nato_wave5_fired
+	if = {
+		limit = {
+			country_exists = USA
+			USA = { is_faction_leader = yes }
+		}
+		if = {
+			limit = {
+				country_exists = ROM
+				ROM = {
+					is_in_faction = no
+					is_subject = no
+					NOT = { has_war_with = USA }
+				}
+			}
+			USA = { add_to_faction = ROM }
+		}
+		if = {
+			limit = {
+				country_exists = BUL
+				BUL = {
+					is_in_faction = no
+					is_subject = no
+					NOT = { has_war_with = USA }
+				}
+			}
+			USA = { add_to_faction = BUL }
+		}
+		if = {
+			limit = {
+				country_exists = ALB
+				ALB = {
+					is_in_faction = no
+					is_subject = no
+					NOT = { has_war_with = USA }
+				}
+			}
+			USA = { add_to_faction = ALB }
+		}
+		if = {
+			limit = {
+				country_exists = MAC
+				MAC = {
+					is_in_faction = no
+					is_subject = no
+					NOT = { has_war_with = USA }
+				}
+			}
+			USA = { add_to_faction = MAC }
+		}
+		if = {
+			limit = {
+				country_exists = BOS
+				BOS = {
+					is_in_faction = no
+					is_subject = no
+					NOT = { has_war_with = USA }
+				}
+			}
+			USA = { add_to_faction = BOS }
+		}
+	}
+	add_named_threat = {
+		threat = 3
+		name = ms98_nato_wave5_threat
+	}
+	if = {
+		limit = { country_exists = SOV }
+		SOV = { add_war_support = 0.04 }
+	}
+	ms98_apply_challenge_difficulty_to_nato = yes
+	news_event = { id = ms98_nato_exp.4 }
+}
+
+ms98_nato_enlargement_wave_6 = {
+	set_global_flag = ms98_nato_wave6_fired
+	if = {
+		limit = {
+			country_exists = USA
+			USA = { is_faction_leader = yes }
+		}
+		if = {
+			limit = {
+				country_exists = SOV
+				SOV = {
+					is_in_faction = no
+					is_subject = no
+					NOT = { has_war_with = USA }
+				}
+			}
+			USA = { add_to_faction = SOV }
+		}
+		if = {
+			limit = {
+				country_exists = JAP
+				JAP = {
+					is_in_faction = no
+					is_subject = no
+					NOT = { has_war_with = USA }
+				}
+			}
+			USA = { add_to_faction = JAP }
+		}
+		if = {
+			limit = {
+				country_exists = KOR
+				KOR = {
+					is_in_faction = no
+					is_subject = no
+					NOT = { has_war_with = USA }
+				}
+			}
+			USA = { add_to_faction = KOR }
+		}
+		if = {
+			limit = {
+				country_exists = CHI
+				CHI = {
+					is_in_faction = no
+					is_subject = no
+					NOT = { has_war_with = USA }
+				}
+			}
+			USA = { add_to_faction = CHI }
+		}
+	}
+	if = {
+		limit = {
+			country_exists = USA
+			country_exists = PRC
+			USA = { has_war_with = PRC }
+		}
+		every_country = {
+			limit = {
+				OR = {
+					tag = SOV
+					tag = JAP
+					tag = KOR
+					tag = CHI
+				}
+				is_in_faction_with = USA
+				NOT = { has_war_with = PRC }
+			}
+			add_to_war = {
+				targeted_alliance = USA
+				enemy = PRC
+				hostility_reason = asked_to_join
+			}
+		}
+	}
+	add_named_threat = {
+		threat = 5
+		name = ms98_nato_wave6_threat
+	}
+	if = {
+		limit = { country_exists = PRC }
+		PRC = { add_war_support = 0.08 }
+	}
+	ms98_apply_challenge_difficulty_to_nato = yes
+	news_event = { id = ms98_nato_exp.5 }
+}
+
+# Declare NATO (USA + all NATO faction allies including Russia) vs PRC war for Act II
+ms98_fsbj_declare_nato_war = {
+	if = {
+		limit = {
+			country_exists = PRC
+			PRC = { is_in_faction = no }
+		}
+		PRC = { create_faction_from_template = faction_template_ms98_edto }
+	}
+	if = {
+		limit = {
+			country_exists = PRC
+			PRC = { is_faction_leader = yes }
+			country_exists = PRK
+			PRK = {
+				is_in_faction = no
+				is_subject = no
+				NOT = { has_war_with = PRC }
+			}
+		}
+		PRC = { add_to_faction = PRK }
+	}
+	if = {
+		limit = {
+			country_exists = USA
+			USA = { is_faction_leader = yes }
+			country_exists = MON
+			MON = {
+				is_in_faction = no
+				is_subject = no
+				NOT = { has_war_with = USA }
+			}
+		}
+		USA = { add_to_faction = MON }
+	}
+	if = {
+		limit = {
+			country_exists = USA
+			USA = { is_faction_leader = yes }
+		}
+		every_country = {
+			limit = {
+				OR = {
+					tag = SOV
+					tag = JAP
+					tag = KOR
+					tag = CHI
+				}
+				is_in_faction = no
+				is_subject = no
+				NOT = { has_war_with = USA }
+			}
+			USA = { add_to_faction = PREV }
+		}
+	}
+	if = {
+		limit = {
+			country_exists = USA
+			country_exists = PRC
+			NOT = { USA = { has_war_with = PRC } }
+		}
+		USA = {
+			declare_war_on = {
+				target = PRC
+				type = annex_everything
+			}
+		}
+	}
+	if = {
+		limit = {
+			country_exists = USA
+			country_exists = PRC
+			USA = { has_war_with = PRC }
+		}
+		every_country = {
+			limit = {
+				is_in_faction_with = USA
+				NOT = { tag = USA }
+				NOT = { has_war_with = PRC }
+			}
+			add_to_war = {
+				targeted_alliance = USA
+				enemy = PRC
+				hostility_reason = asked_to_join
+			}
+		}
+		every_country = {
+			limit = {
+				is_in_faction_with = PRC
+				NOT = { tag = PRC }
+				NOT = { has_war_with = USA }
+			}
+			add_to_war = {
+				targeted_alliance = PRC
+				enemy = USA
+				hostility_reason = asked_to_join
+			}
+		}
+		set_global_flag = ms98_fsbj_war_started
+		ms98_apply_challenge_difficulty_to_nato = yes
+		ms98_nato_tianjin_main_landing = yes
+		ms98_sov_liaoning_offensive_launch = yes
+		if = {
+			limit = { NOT = { has_global_flag = ms98_fsbj_war_ops_scheduled } }
+			set_global_flag = ms98_fsbj_war_ops_scheduled
+			PRC = {
+				country_event = { id = ms98_fsbj_ops.10 days = 7 }
+				country_event = { id = ms98_fsbj_ops.11 days = 14 }
+				country_event = { id = ms98_fsbj_ops.12 days = 20 }
+				country_event = { id = ms98_fsbj_ops.13 days = 22 }
+				country_event = { id = ms98_fsbj_ops.14 days = 25 }
+				country_event = { id = ms98_fsbj_ops.15 days = 30 }
+				country_event = { id = ms98_fsbj_ops.16 days = 38 }
+				if = {
+					limit = {
+						OR = {
+							has_global_flag = ms98_diff_very_hard
+							has_global_flag = ms98_diff_nightmare
+						}
+					}
+					country_event = { id = ms98_fsbj_ops.17 days = 45 }
+				}
+				country_event = { id = ms98_fsbj_lore.3 days = 3 }
+				country_event = { id = ms98_fsbj_lore.4 days = 12 }
+				country_event = { id = ms98_fsbj_lore.5 days = 24 }
+				country_event = { id = ms98_fsbj_lore.6 days = 36 }
+				country_event = { id = ms98_fsbj_lore.7 days = 50 }
+				country_event = { id = ms98_fsbj_lore.8 days = 68 }
+			}
+		}
+	}
+}

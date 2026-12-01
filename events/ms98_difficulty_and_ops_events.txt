@@ -1,0 +1,262 @@
+add_namespace = ms98_difficulty
+add_namespace = ms98_fsbj_ops
+
+# ==============================================================================‍‌‌‌​​‌​​‌​‌‌‌‌​‌‌​​‌‌‌​​‌‌‌​‌​​​‌​​​​​​​‌​​​​‌​‌​‌‌​​‌‌​​‌‌‌‌​​​​‌‌​​‌‌‌‍
+# 开局事件：挑战北约战役难度选择
+# ==============================================================================
+country_event = {
+	id = ms98_difficulty.1
+	title = ms98_difficulty.1.t
+	desc = ms98_difficulty.1.d
+	picture = GFX_report_event_ms98_fsbj_ultimatum
+
+	is_triggered_only = yes
+
+	option = {
+		name = ms98_difficulty.1.a
+		ai_chance = { base = 100 }
+		clr_global_flag = ms98_diff_hard
+		clr_global_flag = ms98_diff_very_hard
+		clr_global_flag = ms98_diff_nightmare
+		set_global_flag = ms98_diff_standard
+		ms98_apply_challenge_difficulty_to_nato = yes
+		custom_effect_tooltip = ms98_diff_standard_tt
+	}
+
+	option = {
+		name = ms98_difficulty.1.b
+		ai_chance = { base = 0 }
+		clr_global_flag = ms98_diff_standard
+		clr_global_flag = ms98_diff_very_hard
+		clr_global_flag = ms98_diff_nightmare
+		set_global_flag = ms98_diff_hard
+		ms98_apply_challenge_difficulty_to_nato = yes
+		custom_effect_tooltip = ms98_diff_hard_tt
+	}
+
+	option = {
+		name = ms98_difficulty.1.c
+		ai_chance = { base = 0 }
+		clr_global_flag = ms98_diff_standard
+		clr_global_flag = ms98_diff_hard
+		clr_global_flag = ms98_diff_nightmare
+		set_global_flag = ms98_diff_very_hard
+		ms98_apply_challenge_difficulty_to_nato = yes
+		custom_effect_tooltip = ms98_diff_very_hard_tt
+	}
+
+	option = {
+		name = ms98_difficulty.1.d_opt
+		ai_chance = { base = 0 }
+		clr_global_flag = ms98_diff_standard
+		clr_global_flag = ms98_diff_hard
+		clr_global_flag = ms98_diff_very_hard
+		set_global_flag = ms98_diff_nightmare
+		ms98_apply_challenge_difficulty_to_nato = yes
+		custom_effect_tooltip = ms98_diff_nightmare_tt
+	}
+}
+
+# ==============================================================================
+# 开战战报 1：北约主力登陆天津强攻北京 + 俄军主力扑向东北辽沈防线
+# ==============================================================================
+country_event = {
+	id = ms98_fsbj_ops.1
+	title = ms98_fsbj_ops.1.t
+	desc = ms98_fsbj_ops.1.d
+	picture = GFX_report_event_ms98_yellow_sea
+
+	is_triggered_only = yes
+
+	option = {
+		name = ms98_fsbj_ops.1.a
+		add_command_power = 15
+		add_war_support = 0.03
+	}
+}
+
+# ==============================================================================
+# 开战战报 2：北约两栖编队在山东/华东沿海多点登滩牵制（主力仍在京津）
+# ==============================================================================
+country_event = {
+	id = ms98_fsbj_ops.2
+	title = ms98_fsbj_ops.2.t
+	desc = ms98_fsbj_ops.2.d
+	picture = GFX_report_event_ms98_fsbj_alert_2001
+
+	is_triggered_only = yes
+
+	option = {
+		name = ms98_fsbj_ops.2.a
+		add_command_power = 10
+		add_war_support = 0.02
+	}
+}
+
+# ==============================================================================
+# 开战战报 3：东南沿海与辽东半岛多线登滩警报（困难及以上）
+# ==============================================================================
+country_event = {
+	id = ms98_fsbj_ops.3
+	title = ms98_fsbj_ops.3.t
+	desc = ms98_fsbj_ops.3.d
+	picture = GFX_report_event_ms98_yellow_sea
+
+	is_triggered_only = yes
+
+	option = {
+		name = ms98_fsbj_ops.3.a
+		add_war_support = 0.03
+	}
+}
+
+# ==============================================================================
+# 战局危机 4：俄军主力猛推逼近辽宁防线
+# ==============================================================================
+country_event = {
+	id = ms98_fsbj_ops.4
+	title = ms98_fsbj_ops.4.t
+	desc = ms98_fsbj_ops.4.d
+	picture = GFX_report_event_ms98_fsbj_armor_clash
+
+	is_triggered_only = yes
+
+	option = {
+		name = ms98_fsbj_ops.4.a
+		add_command_power = -20
+		if = {
+			limit = { 716 = { is_controlled_by = PRC } }
+			716 = {
+				add_building_construction = {
+					type = land_fort
+					level = 2
+					instant_build = yes
+					province = 11771
+				}
+				add_building_construction = {
+					type = land_fort
+					level = 2
+					instant_build = yes
+					province = 11764
+				}
+			}
+		}
+		if = {
+			limit = { 715 = { is_controlled_by = PRC } }
+			715 = {
+				add_building_construction = {
+					type = land_fort
+					level = 2
+					instant_build = yes
+					province = 11836
+				}
+			}
+		}
+		add_timed_idea = {
+			idea = ms98_prc_liaoning_defense_idea
+			days = 120
+		}
+	}
+
+	option = {
+		name = ms98_fsbj_ops.4.b
+		army_experience = 25
+		add_war_support = 0.05
+		add_timed_idea = {
+			idea = ms98_prc_liaoning_defense_idea
+			days = 90
+		}
+	}
+}
+
+# ==============================================================================
+# 战局警报 5：天津港未收复导致北约后续装甲梯队源源涌入
+# ==============================================================================
+country_event = {
+	id = ms98_fsbj_ops.5
+	title = ms98_fsbj_ops.5.t
+	desc = ms98_fsbj_ops.5.d
+	picture = GFX_report_event_ms98_fsbj_tank_advance
+
+	is_triggered_only = yes
+
+	option = {
+		name = ms98_fsbj_ops.5.a
+		add_command_power = 10
+	}
+}
+
+# ==============================================================================
+# 隐藏分波次调度事件（按实际开战日偏移执行沿海登陆与后续梯队）
+# ==============================================================================
+country_event = {
+	id = ms98_fsbj_ops.10
+	hidden = yes
+	is_triggered_only = yes
+	immediate = {
+		ms98_nato_coastal_landing_wave_qingdao = yes
+	}
+}
+
+country_event = {
+	id = ms98_fsbj_ops.11
+	hidden = yes
+	is_triggered_only = yes
+	immediate = {
+		ms98_nato_coastal_landing_wave_shanghai = yes
+	}
+}
+
+country_event = {
+	id = ms98_fsbj_ops.12
+	hidden = yes
+	is_triggered_only = yes
+	immediate = {
+		ms98_sov_liaoning_second_echelon = yes
+	}
+}
+
+country_event = {
+	id = ms98_fsbj_ops.13
+	hidden = yes
+	is_triggered_only = yes
+	immediate = {
+		ms98_nato_coastal_landing_wave_fuzhou = yes
+	}
+}
+
+country_event = {
+	id = ms98_fsbj_ops.14
+	hidden = yes
+	is_triggered_only = yes
+	immediate = {
+		ms98_nato_tianjin_reinforcement_wave = yes
+	}
+}
+
+country_event = {
+	id = ms98_fsbj_ops.15
+	hidden = yes
+	is_triggered_only = yes
+	immediate = {
+		ms98_nato_coastal_landing_wave_dalian = yes
+	}
+}
+
+country_event = {
+	id = ms98_fsbj_ops.16
+	hidden = yes
+	is_triggered_only = yes
+	immediate = {
+		ms98_nato_coastal_landing_wave_guangzhou = yes
+	}
+}
+
+country_event = {
+	id = ms98_fsbj_ops.17
+	hidden = yes
+	is_triggered_only = yes
+	immediate = {
+		ms98_nato_tianjin_reinforcement_wave = yes
+	}
+}

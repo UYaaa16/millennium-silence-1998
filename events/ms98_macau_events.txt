@@ -1,0 +1,235 @@
+add_namespace = ms98_macau
+
+# 1998.05.05 - 1. 澳门特别行政区筹委会与1998治安重拳整治
+country_event = {
+	id = ms98_macau.1
+	title = ms98_macau.1.t
+	desc = ms98_macau.1.d
+	picture = GFX_report_event_ms98_macau_ruins
+
+	is_triggered_only = yes
+
+	immediate = {
+		hidden_effect = {
+			set_global_flag = ms98_macau_prep_started
+			set_variable = { var = ms98_macau_prep_score value = 0 }
+		}
+	}
+
+	option = {
+		name = ms98_macau.1.a
+		add_to_variable = { var = ms98_macau_prep_score value = 10 }
+		add_political_power = -15
+		add_stability = 0.02
+	}
+
+	option = {
+		name = ms98_macau.1.b
+		add_to_variable = { var = ms98_macau_prep_score value = 5 }
+		add_political_power = 15
+	}
+}
+
+# 1998.11.18 - 2. 中葡联合联络小组驻军与防务谈判
+country_event = {
+	id = ms98_macau.2
+	title = ms98_macau.2.t
+	desc = ms98_macau.2.d
+	picture = GFX_report_event_ms98_macau_garrison
+
+	is_triggered_only = yes
+
+	option = {
+		name = ms98_macau.2.a
+		add_to_variable = { var = ms98_macau_prep_score value = 15 }
+		set_country_flag = ms98_macau_garrison_ready
+		add_war_support = 0.03
+	}
+
+	option = {
+		name = ms98_macau.2.b
+		add_to_variable = { var = ms98_macau_prep_score value = 10 }
+		add_stability = 0.02
+		if = {
+			limit = { country_exists = POR }
+			POR = { add_opinion_modifier = { target = PRC modifier = medium_increase } }
+		}
+	}
+}
+
+# 1999.05.15 - 3. 何厚铧当选澳门特别行政区首任行政长官
+country_event = {
+	id = ms98_macau.3
+	title = ms98_macau.3.t
+	desc = ms98_macau.3.d
+	picture = GFX_report_event_ms98_macau_ruins
+
+	is_triggered_only = yes
+
+	option = {
+		name = ms98_macau.3.a
+		add_to_variable = { var = ms98_macau_prep_score value = 15 }
+		add_stability = 0.03
+		add_political_power = 30
+	}
+}
+
+# 1999.11.10 - 4. 中国人民解放军驻澳门部队正式组建完毕
+country_event = {
+	id = ms98_macau.4
+	title = ms98_macau.4.t
+	desc = ms98_macau.4.d
+	picture = GFX_report_event_ms98_macau_garrison
+
+	is_triggered_only = yes
+
+	option = {
+		name = ms98_macau.4.a
+		add_to_variable = { var = ms98_macau_prep_score value = 10 }
+		set_country_flag = ms98_macau_garrison_ready
+		army_experience = 15
+		add_war_support = 0.02
+	}
+}
+
+# 1999.12.20 - 5. 七子归来：澳门回归祖国盛大交接仪式
+country_event = {
+	id = ms98_macau.5
+	title = ms98_macau.5.t
+	desc = ms98_macau.5.d
+	picture = GFX_report_event_ms98_macau_handover
+
+	is_triggered_only = yes
+
+	immediate = {
+		hidden_effect = {
+			set_global_flag = ms98_macau_handover_done
+			set_global_flag = ms98_ev_macau_fired
+			if = {
+				limit = { 729 = { NOT = { is_owned_by = PRC } } }
+				PRC = {
+					transfer_state = 729
+					add_state_core = 729
+				}
+			}
+			if = {
+				limit = { 729 = { is_core_of = POR } }
+				729 = { remove_core_of = POR }
+			}
+			729 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = infrastructure level = 1 instant_build = yes }
+			}
+			if = {
+				limit = {
+					check_variable = { ms98_macau_prep_score >= 60 }
+				}
+				if = {
+					limit = { NOT = { has_idea = ms98_macau_lotus_prosperity_idea } }
+					add_ideas = ms98_macau_lotus_prosperity_idea
+				}
+				add_stability = 0.03
+			}
+		}
+	}
+
+	option = {
+		name = ms98_macau.5.a
+		729 = {
+			create_unit = {
+				division = "name = \"中国人民解放军驻澳门部队\" division_template = \"快速机动旅\" start_experience_factor = 0.6 start_equipment_factor = 1.0"
+				owner = PRC
+				prioritize_location = 4189
+			}
+		}
+		add_stability = 0.05
+		add_political_power = 60
+		if = {
+			limit = { country_exists = POR }
+			POR = { country_event = { id = ms98_macau.6 days = 1 } }
+		}
+		news_event = { id = ms98_macau.10 hours = 6 }
+		PRC = { country_event = { id = ms98_macau.7 days = 60 } }
+	}
+
+	option = {
+		name = ms98_macau.5.b
+		729 = {
+			add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+		}
+		add_stability = 0.06
+		add_political_power = 90
+		if = {
+			limit = { country_exists = POR }
+			POR = { country_event = { id = ms98_macau.6 days = 1 } }
+		}
+		news_event = { id = ms98_macau.10 hours = 6 }
+		PRC = { country_event = { id = ms98_macau.7 days = 60 } }
+	}
+}
+
+# 1999.12.21 - 6. 葡萄牙视角：告别澳门与新世纪葡中关系
+country_event = {
+	id = ms98_macau.6
+	title = ms98_macau.6.t
+	desc = ms98_macau.6.d
+	picture = GFX_report_event_ms98_macau_bridge
+
+	is_triggered_only = yes
+
+	option = {
+		name = ms98_macau.6.a
+		add_stability = 0.03
+		add_political_power = 25
+	}
+}
+
+# 2000.02 - 7. 澳人治澳与珠澳协同发展规划
+country_event = {
+	id = ms98_macau.7
+	title = ms98_macau.7.t
+	desc = ms98_macau.7.d
+	picture = GFX_report_event_ms98_macau_bridge
+
+	is_triggered_only = yes
+
+	option = {
+		name = ms98_macau.7.a
+		if = {
+			limit = { NOT = { has_idea = ms98_macau_lotus_prosperity_idea } }
+			add_ideas = ms98_macau_lotus_prosperity_idea
+		}
+		729 = {
+			add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+		}
+	}
+
+	option = {
+		name = ms98_macau.7.b
+		if = {
+			limit = { NOT = { has_idea = ms98_macau_gba_corridor_idea } }
+			add_ideas = ms98_macau_gba_corridor_idea
+		}
+		if = {
+			limit = { owns_state = 592 }
+			592 = {
+				add_building_construction = { type = infrastructure level = 1 instant_build = yes }
+			}
+		}
+	}
+}
+
+# 1999.12.20 - 全球新闻：四百年游子归乡——澳门正式回归中国
+news_event = {
+	id = ms98_macau.10
+	title = ms98_macau.10.t
+	desc = ms98_macau.10.d
+	picture = GFX_report_event_ms98_macau_handover
+
+	major = yes
+	is_triggered_only = yes
+
+	option = {
+		name = ms98_macau.10.a
+	}
+}

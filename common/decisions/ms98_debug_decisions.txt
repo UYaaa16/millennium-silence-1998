@@ -1,0 +1,412 @@
+ms98_debug_category = {
+	ms98_dbg_fire_fsbj_event1 = {
+		icon = GFX_decision_generic_prepare_civil_war
+
+		visible = {
+			is_debug = yes
+		}
+
+		available = {
+			always = yes
+		}
+
+		cost = 0
+		days_re_enable = 0
+
+		complete_effect = {
+			set_global_flag = ms98_fsbj_ev3_fired
+			PRC = {
+				country_event = { id = ms98_fsbj.1 }
+			}
+			ms98_fsbj_declare_nato_war = yes
+		}
+
+		ai_will_do = {
+			factor = 0
+		}
+	}
+
+	ms98_dbg_trigger_ew_blindness = {
+		icon = GFX_decision_generic_prepare_civil_war
+
+		visible = {
+			is_debug = yes
+		}
+
+		available = {
+			always = yes
+		}
+
+		cost = 0
+		days_re_enable = 0
+
+		complete_effect = {
+			set_global_flag = ms98_fsbj_ev2_fired
+			PRC = {
+				country_event = { id = ms98_fsbj.2 }
+			}
+		}
+
+		ai_will_do = {
+			factor = 0
+		}
+	}
+
+	ms98_dbg_trigger_yandi_dive = {
+		icon = GFX_decision_generic_prepare_civil_war
+
+		visible = {
+			is_debug = yes
+		}
+
+		available = {
+			always = yes
+		}
+
+		cost = 0
+		days_re_enable = 0
+
+		complete_effect = {
+			set_global_flag = ms98_fsbj_ev6_fired
+			PRC = {
+				country_event = { id = ms98_fsbj.6 }
+			}
+		}
+
+		ai_will_do = {
+			factor = 0
+		}
+	}
+
+	ms98_dbg_trigger_solar_flood = {
+		icon = GFX_decision_generic_prepare_civil_war
+
+		visible = {
+			is_debug = yes
+		}
+
+		available = {
+			always = yes
+		}
+
+		cost = 0
+		days_re_enable = 0
+
+		complete_effect = {
+			set_global_flag = ms98_fsbj_ev8_fired
+			PRC = {
+				country_event = { id = ms98_fsbj.8 }
+			}
+		}
+
+		ai_will_do = {
+			factor = 0
+		}
+	}
+
+	ms98_dbg_trigger_aftermath_events = {
+		icon = GFX_decision_generic_prepare_civil_war
+
+		visible = {
+			is_debug = yes
+		}
+
+		available = {
+			always = yes
+		}
+
+		cost = 0
+		days_re_enable = 0
+
+		complete_effect = {
+			set_global_flag = ms98_fsbj_ev11_fired
+			set_global_flag = ms98_fsbj_ev12_fired
+			PRC = {
+				country_event = { id = ms98_fsbj.11 }
+				country_event = { id = ms98_fsbj.12 }
+			}
+		}
+
+		ai_will_do = {
+			factor = 0
+		}
+	}
+
+	ms98_dbg_reset_fsbj_state = {
+		icon = GFX_decision_generic_industry
+
+		visible = {
+			is_debug = yes
+		}
+
+		available = {
+			always = yes
+		}
+
+		cost = 0
+		days_re_enable = 0
+
+		complete_effect = {
+			clr_global_flag = ms98_fsbj_act2_started
+			clr_global_flag = ms98_fsbj_ev1_fired
+			clr_global_flag = ms98_fsbj_ev2_fired
+			clr_global_flag = ms98_fsbj_ev3_fired
+			clr_global_flag = ms98_fsbj_ev4_fired
+			clr_global_flag = ms98_fsbj_ev5_fired
+			clr_global_flag = ms98_fsbj_ev6_fired
+			clr_global_flag = ms98_fsbj_ev7_fired
+			clr_global_flag = ms98_fsbj_ev8_fired
+			clr_global_flag = ms98_fsbj_ev9_fired
+			clr_global_flag = ms98_fsbj_ev11_fired
+			clr_global_flag = ms98_fsbj_ev12_fired
+			clr_global_flag = ms98_fsbj_solar_blackout_active
+			PRC = {
+				clr_country_flag = ms98_fsbj_crisis_unlocked
+				clr_country_flag = ms98_fsbj_wire_deployed
+				clr_country_flag = ms98_fsbj_optical_sights_done
+				clr_country_flag = ms98_fsbj_ground_jamming_failed
+				clr_country_flag = ms98_fsbj_yandi_dive_authorized
+			}
+			every_country = {
+				if = { limit = { has_idea = ms98_fsbj_ew_blindness_idea } remove_ideas = ms98_fsbj_ew_blindness_idea }
+				if = { limit = { has_idea = ms98_fsbj_nato_c4isr_dominance } remove_ideas = ms98_fsbj_nato_c4isr_dominance }
+				if = { limit = { has_idea = ms98_fsbj_nato_blinded_idea } remove_ideas = ms98_fsbj_nato_blinded_idea }
+				if = { limit = { has_idea = ms98_fsbj_global_blackout_idea } remove_ideas = ms98_fsbj_global_blackout_idea }
+				if = { limit = { has_idea = ms98_fsbj_pla_iron_counteroffensive_idea } remove_ideas = ms98_fsbj_pla_iron_counteroffensive_idea }
+				if = { limit = { has_idea = ms98_fsbj_optical_retrofit_idea } remove_ideas = ms98_fsbj_optical_retrofit_idea }
+				if = { limit = { has_idea = ms98_fsbj_dawn_victory_idea } remove_ideas = ms98_fsbj_dawn_victory_idea }
+				if = { limit = { has_idea = ms98_fsbj_yandi_memorial_idea } remove_ideas = ms98_fsbj_yandi_memorial_idea }
+			}
+			if = {
+				limit = { USA = { has_war_with = PRC } }
+				USA = { white_peace = PRC }
+			}
+			if = {
+				limit = { PRC = { is_faction_leader = yes } }
+				PRC = { dismantle_faction = yes }
+			}
+			if = {
+				limit = { MON = { is_in_faction_with = USA } }
+				MON = { leave_faction = yes }
+			}
+			every_country = {
+				limit = { OR = { tag = PRC tag = USA tag = SOV } }
+				mark_focus_tree_layout_dirty = yes
+			}
+		}
+
+		ai_will_do = {
+			factor = 0
+		}
+	}
+
+	ms98_dbg_nato_next_wave = {
+		icon = GFX_decision_generic_prepare_civil_war
+
+		visible = {
+			is_debug = yes
+		}
+
+		available = {
+			always = yes
+		}
+
+		cost = 0
+		days_re_enable = 0
+
+		complete_effect = {
+			if = {
+				limit = { NOT = { has_global_flag = ms98_nato_wave1_fired } }
+				ms98_nato_enlargement_wave_1 = yes
+			}
+			else_if = {
+				limit = { NOT = { has_global_flag = ms98_nato_wave2_fired } }
+				ms98_nato_enlargement_wave_2 = yes
+			}
+			else_if = {
+				limit = { NOT = { has_global_flag = ms98_nato_wave3_fired } }
+				ms98_nato_enlargement_wave_3 = yes
+			}
+			else_if = {
+				limit = { NOT = { has_global_flag = ms98_nato_wave4_fired } }
+				ms98_nato_enlargement_wave_4 = yes
+			}
+			else_if = {
+				limit = { NOT = { has_global_flag = ms98_nato_wave5_fired } }
+				ms98_nato_enlargement_wave_5 = yes
+			}
+			else_if = {
+				limit = { NOT = { has_global_flag = ms98_nato_wave6_fired } }
+				ms98_nato_enlargement_wave_6 = yes
+			}
+		}
+
+		ai_will_do = {
+			factor = 0
+		}
+	}
+
+	ms98_dbg_nato_reset = {
+		icon = GFX_decision_generic_industry
+
+		visible = {
+			is_debug = yes
+		}
+
+		available = {
+			always = yes
+		}
+
+		cost = 0
+		days_re_enable = 0
+
+		complete_effect = {
+			clr_global_flag = ms98_nato_wave1_fired
+			clr_global_flag = ms98_nato_wave2_fired
+			clr_global_flag = ms98_wnews_nato_east_fired
+			clr_global_flag = ms98_nato_wave3_fired
+			clr_global_flag = ms98_nato_wave4_fired
+			clr_global_flag = ms98_nato_wave5_fired
+			clr_global_flag = ms98_nato_wave6_fired
+			every_country = {
+				limit = {
+					is_in_faction_with = USA
+					OR = {
+						tag = SWE
+						tag = FIN
+						tag = POL
+						tag = CZE
+						tag = HUN
+						tag = SLO
+						tag = SLV
+						tag = CRO
+						tag = EST
+						tag = LAT
+						tag = LIT
+						tag = ROM
+						tag = BUL
+						tag = ALB
+						tag = MAC
+						tag = BOS
+						tag = SOV
+						tag = JAP
+						tag = KOR
+						tag = CHI
+						tag = MON
+					}
+				}
+				leave_faction = yes
+			}
+		}
+
+		ai_will_do = {
+			factor = 0
+		}
+	}
+
+	ms98_dbg_start_macau_chain = {
+		icon = GFX_decision_generic_nationalism
+
+		visible = {
+			is_debug = yes
+		}
+
+		available = {
+			always = yes
+		}
+
+		cost = 0
+		days_re_enable = 0
+
+		complete_effect = {
+			set_global_flag = ms98_macau_prep_started
+			PRC = {
+				country_event = { id = ms98_macau.1 }
+			}
+		}
+
+		ai_will_do = {
+			factor = 0
+		}
+	}
+
+	ms98_dbg_trigger_macau_handover = {
+		icon = GFX_decision_generic_nationalism
+
+		visible = {
+			is_debug = yes
+		}
+
+		available = {
+			always = yes
+		}
+
+		cost = 0
+		days_re_enable = 0
+
+		complete_effect = {
+			set_global_flag = ms98_macau_prep_started
+			clr_global_flag = ms98_macau_handover_done
+			PRC = {
+				set_country_flag = ms98_macau_garrison_ready
+				set_variable = { var = ms98_macau_prep_score value = 80 }
+				country_event = { id = ms98_macau.5 }
+			}
+		}
+
+		ai_will_do = {
+			factor = 0
+		}
+	}
+
+	ms98_dbg_open_difficulty_menu = {
+		icon = GFX_decision_generic_prepare_civil_war
+
+		visible = {
+			is_debug = yes
+		}
+
+		available = {
+			always = yes
+		}
+
+		cost = 0
+		days_re_enable = 0
+
+		complete_effect = {
+			PRC = {
+				country_event = { id = ms98_difficulty.1 }
+			}
+		}
+
+		ai_will_do = {
+			factor = 0
+		}
+	}
+
+	ms98_dbg_preview_fsbj_lore = {
+		icon = GFX_decision_generic_prepare_civil_war
+
+		visible = {
+			is_debug = yes
+		}
+
+		available = {
+			always = yes
+		}
+
+		cost = 0
+		days_re_enable = 0
+
+		complete_effect = {
+			PRC = {
+				country_event = { id = ms98_fsbj_lore.1 }
+				country_event = { id = ms98_fsbj_lore.9 hours = 2 }
+			}
+		}
+
+		ai_will_do = {
+			factor = 0
+		}
+	}
+}

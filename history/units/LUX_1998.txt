@@ -1,0 +1,64 @@
+### 1998.01.01 LUX 陆军常备部队与武器储备 ###
+
+division_template = {
+	name = "北约重装机械化师"
+	regiments = {
+		mechanized = { x = 0 y = 0 }
+		mechanized = { x = 0 y = 1 }
+		mechanized = { x = 0 y = 2 }
+		mechanized = { x = 1 y = 0 }
+		medium_armor = { x = 1 y = 1 }
+		medium_armor = { x = 1 y = 2 }
+		artillery_brigade = { x = 2 y = 0 }
+	}
+	support = {
+		engineer = { x = 0 y = 0 }
+		recon = { x = 0 y = 1 }
+		logistics_company = { x = 0 y = 2 }
+		signal_company = { x = 0 y = 3 }
+	}
+}
+division_template = {
+	name = "北约装甲师"
+	regiments = {
+		medium_armor = { x = 0 y = 0 }
+		medium_armor = { x = 0 y = 1 }
+		medium_armor = { x = 0 y = 2 }
+		medium_armor = { x = 1 y = 0 }
+		mechanized = { x = 2 y = 0 }
+		mechanized = { x = 2 y = 1 }
+		artillery_brigade = { x = 3 y = 0 }
+	}
+	support = {
+		engineer = { x = 0 y = 0 }
+		recon = { x = 0 y = 1 }
+		signal_company = { x = 0 y = 2 }
+	}
+}
+division_template = {
+	name = "北约摩托化步兵旅"
+	regiments = {
+		motorized = { x = 0 y = 0 }
+		motorized = { x = 0 y = 1 }
+		motorized = { x = 0 y = 2 }
+		motorized = { x = 1 y = 0 }
+		motorized = { x = 1 y = 1 }
+		artillery_brigade = { x = 2 y = 0 }
+	}
+	support = {
+		engineer = { x = 0 y = 0 }
+		recon = { x = 0 y = 1 }
+	}
+}
+
+units = {
+	division = { name = "卢森堡第1轻步兵营（驻德北约混编）" location = 6583 division_template = "北约摩托化步兵旅" start_experience_factor = 0.45 }
+}
+
+instant_effect = {
+	add_equipment_to_stockpile = { type = infantry_equipment_2 amount = 1200 producer = LUX }
+	add_equipment_to_stockpile = { type = support_equipment_1 amount = 120 producer = LUX }
+	add_equipment_to_stockpile = { type = artillery_equipment_1 amount = 60 producer = LUX }
+	add_equipment_to_stockpile = { type = motorized_equipment_1 amount = 140 producer = LUX }
+	add_equipment_production = { equipment = { type = infantry_equipment_2 creator = "LUX" } requested_factories = 1 progress = 0.55 efficiency = 70 }
+}

@@ -1,0 +1,181 @@
+# ==============================================================================
+# Millennium Silence 1998 - Trade Tab Macroeconomic & Fiscal Effects
+# ==============================================================================
+
+ms98_econ_recalculate = {
+	# 1. GDP ($B USD / 十亿美元): civ*9 + mil*5 + nav*4 + 15
+	set_variable = { ms98_gdp = 15 }
+	set_temp_variable = { t_civ = num_of_civilian_factories }
+	multiply_temp_variable = { t_civ = 9 }
+	set_temp_variable = { t_mil = num_of_military_factories }
+	multiply_temp_variable = { t_mil = 5 }
+	set_temp_variable = { t_nav = num_of_naval_factories }
+	multiply_temp_variable = { t_nav = 4 }
+	add_to_variable = { ms98_gdp = t_civ }
+	add_to_variable = { ms98_gdp = t_mil }
+	add_to_variable = { ms98_gdp = t_nav }
+
+	# 2. Tax Income
+	set_variable = { ms98_tax_income = ms98_gdp }
+	if = {
+		limit = { check_variable = { var = ms98_tax_level value = 1 compare = equals } }
+		multiply_variable = { ms98_tax_income = 0.011 }
+	}
+	else_if = {
+		limit = { check_variable = { var = ms98_tax_level value = 3 compare = equals } }
+		multiply_variable = { ms98_tax_income = 0.023 }
+	}
+	else = {
+		multiply_variable = { ms98_tax_income = 0.016 }
+	}
+
+	# 3. Trade Income (linked to Trade Law)
+	set_variable = { ms98_trade_income = num_of_civilian_factories }
+	multiply_variable = { ms98_trade_income = 0.08 }
+	if = {
+		limit = {
+			OR = {
+				has_idea = free_trade
+				has_idea = export_focus
+			}
+		}
+		multiply_variable = { ms98_trade_income = 1.25 }
+	}
+	else_if = {
+		limit = { has_idea = closed_economy }
+		multiply_variable = { ms98_trade_income = 0.70 }
+	}
+
+	set_variable = { ms98_monthly_income = ms98_tax_income }
+	add_to_variable = { ms98_monthly_income = ms98_trade_income }
+
+	# 4. Military Upkeep
+	set_temp_variable = { t_bat = num_battalions }
+	multiply_temp_variable = { t_bat = 0.018 }
+	set_temp_variable = { t_mil_upkeep = num_of_military_factories }
+	multiply_temp_variable = { t_mil_upkeep = 0.10 }
+	set_temp_variable = { t_nav_upkeep = num_of_naval_factories }
+	multiply_temp_variable = { t_nav_upkeep = 0.12 }
+
+	set_variable = { ms98_mil_expense = t_bat }
+	add_to_variable = { ms98_mil_expense = t_mil_upkeep }
+	add_to_variable = { ms98_mil_expense = t_nav_upkeep }
+
+	if = {
+		limit = { check_variable = { var = ms98_mil_budget_level value = 1 compare = equals } }
+		multiply_variable = { ms98_mil_expense = 0.65 }
+	}
+	else_if = {
+		limit = { check_variable = { var = ms98_mil_budget_level value = 3 compare = equals } }
+		multiply_variable = { ms98_mil_expense = 1.45 }
+	}
+
+	# 5. Civil Spending & Debt Interest
+	set_variable = { ms98_civ_expense = ms98_gdp }
+	multiply_variable = { ms98_civ_expense = 0.006 }
+
+	set_variable = { ms98_interest_expense = ms98_debt }
+	multiply_variable = { ms98_interest_expense = 0.005 }
+
+	set_variable = { ms98_monthly_expense = ms98_mil_expense }
+	add_to_variable = { ms98_monthly_expense = ms98_civ_expense }
+	add_to_variable = { ms98_monthly_expense = ms98_interest_expense }
+
+	# 6. Net Monthly Balance & Debt-to-GDP Ratio (%)
+	set_variable = { ms98_net_balance = ms98_monthly_income }
+	subtract_from_variable = { ms98_net_balance = ms98_monthly_expense }
+
+	set_variable = { ms98_debt_ratio = ms98_debt }
+	divide_variable = { ms98_debt_ratio = ms98_gdp }
+	multiply_variable = { ms98_debt_ratio = 100 }
+
+	# 7. Dynamic Modifier Values
+	set_variable = { ms98_econ_cg_mod = 0 }
+	set_variable = { ms98_econ_build_mod = 0 }
+	set_variable = { ms98_econ_mil_cap_mod = 0 }
+	set_variable = { ms98_econ_dock_cap_mod = 0 }
+	set_variable = { ms98_econ_stab_mod = 0 }
+	set_variable = { ms98_econ_org_mod = 0 }
+
+	if = {
+		limit = { check_variable = { var = ms98_tax_level value = 1 compare = equals } }
+		add_to_variable = { ms98_econ_build_mod = 0.08 }
+		add_to_variable = { ms98_econ_cg_mod = -0.04 }
+		add_to_variable = { ms98_econ_stab_mod = 0.05 }
+	}
+	else_if = {
+		limit = { check_variable = { var = ms98_tax_level value = 3 compare = equals } }
+		add_to_variable = { ms98_econ_cg_mod = 0.05 }
+		add_to_variable = { ms98_econ_stab_mod = -0.05 }
+	}
+
+	if = {
+		limit = { check_variable = { var = ms98_mil_budget_level value = 1 compare = equals } }
+		add_to_variable = { ms98_econ_mil_cap_mod = -0.08 }
+		add_to_variable = { ms98_econ_dock_cap_mod = -0.08 }
+		add_to_variable = { ms98_econ_org_mod = -0.05 }
+	}
+	else_if = {
+		limit = { check_variable = { var = ms98_mil_budget_level value = 3 compare = equals } }
+		add_to_variable = { ms98_econ_mil_cap_mod = 0.10 }
+		add_to_variable = { ms98_econ_dock_cap_mod = 0.10 }
+		add_to_variable = { ms98_econ_org_mod = 0.06 }
+	}
+
+	if = {
+		limit = { check_variable = { var = ms98_debt_ratio value = 100 compare = greater_than } }
+		add_to_variable = { ms98_econ_cg_mod = 0.06 }
+		add_to_variable = { ms98_econ_build_mod = -0.08 }
+		add_to_variable = { ms98_econ_stab_mod = -0.05 }
+	}
+	if = {
+		limit = { check_variable = { var = ms98_debt_ratio value = 150 compare = greater_than } }
+		add_to_variable = { ms98_econ_cg_mod = 0.08 }
+		add_to_variable = { ms98_econ_build_mod = -0.10 }
+		add_to_variable = { ms98_econ_stab_mod = -0.08 }
+	}
+}
+
+ms98_econ_init_country = {
+	if = {
+		limit = { NOT = { has_country_flag = ms98_econ_initialized } }
+		set_country_flag = ms98_econ_initialized
+		set_variable = { ms98_tax_level = 2 }
+		set_variable = { ms98_mil_budget_level = 2 }
+		set_variable = { ms98_debt = 0 }
+		ms98_econ_recalculate = yes
+
+		set_variable = { ms98_treasury = ms98_gdp }
+		multiply_variable = { ms98_treasury = 0.20 }
+		clamp_variable = {
+			var = ms98_treasury
+			min = 25
+		}
+
+		set_variable = { ms98_debt = ms98_gdp }
+		multiply_variable = { ms98_debt = 0.15 }
+
+		if = {
+			limit = { NOT = { has_dynamic_modifier = { modifier = ms98_economy_dynamic_modifier } } }
+			add_dynamic_modifier = { modifier = ms98_economy_dynamic_modifier }
+		}
+		ms98_econ_recalculate = yes
+	}
+}
+
+ms98_econ_monthly_tick = {
+	if = {
+		limit = { NOT = { has_country_flag = ms98_econ_initialized } }
+		ms98_econ_init_country = yes
+	}
+	ms98_econ_recalculate = yes
+	add_to_variable = { ms98_treasury = ms98_net_balance }
+	if = {
+		limit = { check_variable = { var = ms98_treasury value = 0 compare = less_than } }
+		set_temp_variable = { t_deficit = ms98_treasury }
+		multiply_temp_variable = { t_deficit = -1 }
+		add_to_variable = { ms98_debt = t_deficit }
+		set_variable = { ms98_treasury = 0 }
+	}
+	ms98_econ_recalculate = yes
+}

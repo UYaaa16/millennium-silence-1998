@@ -1,0 +1,550 @@
+focus_tree = {
+	id = usa_ms98_focus_tree
+
+	country = {
+		factor = 0
+		modifier = {
+			add = 10
+			tag = USA
+		}
+	}
+
+	default = no
+	continuous_focus_position = { x = 50 y = 1100 }
+
+	focus = {
+		id = USA_ms98_american_century_eve
+		icon = GFX_ms98_focus_usa_american_century_eve
+		x = 11
+		y = 0
+		cost = 5
+		ai_will_do = {
+			factor = 50
+		}
+		available = { }
+		bypass = { }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			add_political_power = 100
+			add_stability = 0.03
+		}
+	}
+
+	focus = {
+		id = USA_ms98_washington_gridlock
+		icon = GFX_ms98_focus_usa_washington_gridlock
+		x = -8
+		y = 1
+		relative_position_id = USA_ms98_american_century_eve
+		prerequisite = { focus = USA_ms98_american_century_eve }
+		cost = 6
+		ai_will_do = {
+			factor = 50
+		}
+		available = { }
+		bypass = { }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			add_political_power = 75
+			add_stability = 0.04
+		}
+	}
+
+	focus = {
+		id = USA_ms98_democratic_internationalism
+		icon = GFX_ms98_focus_usa_democratic_internationalism
+		x = -10
+		y = 2
+		relative_position_id = USA_ms98_american_century_eve
+		prerequisite = { focus = USA_ms98_washington_gridlock }
+		mutually_exclusive = { focus = USA_ms98_pnac_doctrine }
+		cost = 6
+		ai_will_do = {
+			factor = 50
+		}
+		available = { }
+		bypass = { }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			add_ideas = USA_ms98_pax_americana_idea
+			add_political_power = 50
+		}
+	}
+
+	focus = {
+		id = USA_ms98_nato_eastward_lockin
+		icon = GFX_ms98_focus_usa_nato_eastward_lockin
+		x = -10
+		y = 3
+		relative_position_id = USA_ms98_american_century_eve
+		prerequisite = { focus = USA_ms98_democratic_internationalism }
+		cost = 6
+		ai_will_do = {
+			factor = 50
+		}
+		available = { }
+		bypass = { }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_WAR_SUPPORT }
+		completion_reward = {
+			add_war_support = 0.06
+			add_command_power = 30
+			air_experience = 20
+		}
+	}
+
+	focus = {
+		id = USA_ms98_pnac_doctrine
+		icon = GFX_ms98_focus_usa_pnac_doctrine
+		x = -6
+		y = 2
+		relative_position_id = USA_ms98_american_century_eve
+		prerequisite = { focus = USA_ms98_washington_gridlock }
+		mutually_exclusive = { focus = USA_ms98_democratic_internationalism }
+		cost = 6
+		ai_will_do = {
+			factor = 50
+		}
+		available = { }
+		bypass = { }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_WAR_SUPPORT }
+		completion_reward = {
+			add_ideas = USA_ms98_pnac_primacy_idea
+			add_war_support = 0.08
+		}
+	}
+
+	focus = {
+		id = USA_ms98_homeland_fortress_act
+		icon = GFX_ms98_focus_usa_homeland_fortress_act
+		x = -6
+		y = 3
+		relative_position_id = USA_ms98_american_century_eve
+		prerequisite = { focus = USA_ms98_pnac_doctrine }
+		cost = 6
+		ai_will_do = {
+			factor = 50
+		}
+		available = { }
+		bypass = { }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_WAR_SUPPORT }
+		completion_reward = {
+			add_political_power = 50
+			army_experience = 25
+			navy_experience = 20
+		}
+	}
+
+	focus = {
+		id = USA_ms98_executive_bipartisan_mandate
+		icon = GFX_ms98_focus_usa_executive_bipartisan_mandate
+		x = -8
+		y = 4
+		relative_position_id = USA_ms98_american_century_eve
+		prerequisite = { focus = USA_ms98_nato_eastward_lockin focus = USA_ms98_homeland_fortress_act }
+		cost = 6
+		ai_will_do = {
+			factor = 50
+		}
+		available = { }
+		bypass = { }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			add_ideas = USA_ms98_bipartisan_arsenal_idea
+			add_political_power = 75
+		}
+	}
+
+	focus = {
+		id = USA_ms98_dotcom_industrial_boom
+		icon = GFX_ms98_focus_usa_dotcom_industrial_boom
+		x = 0
+		y = 1
+		relative_position_id = USA_ms98_american_century_eve
+		prerequisite = { focus = USA_ms98_american_century_eve }
+		cost = 5
+		ai_will_do = {
+			factor = 50
+		}
+		available = { }
+		bypass = { }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_RESEARCH }
+		completion_reward = {
+			if = { limit = { has_idea = ms98_usa_unipolar_hegemon_1998 } swap_ideas = { remove_idea = ms98_usa_unipolar_hegemon_1998 add_idea = USA_ms98_silicon_hegemony_idea } } else = { add_ideas = USA_ms98_silicon_hegemony_idea }
+		}
+	}
+
+	focus = {
+		id = USA_ms98_silicon_valley_defense_nexus
+		icon = GFX_ms98_focus_usa_silicon_valley_defense_nexus
+		x = -2
+		y = 2
+		relative_position_id = USA_ms98_american_century_eve
+		prerequisite = { focus = USA_ms98_dotcom_industrial_boom }
+		cost = 6
+		ai_will_do = {
+			factor = 50
+		}
+		available = { }
+		bypass = { }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_RESEARCH FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			378 = { add_extra_state_shared_building_slots = 2 add_building_construction = { type = industrial_complex level = 2 instant_build = yes } }
+			add_tech_bonus = { name = USA_ms98_elec_bonus bonus = 0.75 uses = 2 category = electronics }
+			add_tech_bonus = { name = USA_ms98_comp_bonus bonus = 0.75 uses = 1 category = computing_tech }
+		}
+	}
+
+	focus = {
+		id = USA_ms98_rust_belt_defense_contracts
+		icon = GFX_ms98_focus_usa_rust_belt_defense_contracts
+		x = 2
+		y = 2
+		relative_position_id = USA_ms98_american_century_eve
+		prerequisite = { focus = USA_ms98_dotcom_industrial_boom }
+		cost = 6
+		ai_will_do = {
+			factor = 50
+		}
+		available = { }
+		bypass = { }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			395 = { add_extra_state_shared_building_slots = 2 add_building_construction = { type = arms_factory level = 2 instant_build = yes } }
+			360 = { add_extra_state_shared_building_slots = 2 add_building_construction = { type = arms_factory level = 2 instant_build = yes } }
+		}
+	}
+
+	focus = {
+		id = USA_ms98_energy_independence_grid
+		icon = GFX_ms98_focus_usa_energy_independence_grid
+		x = 0
+		y = 3
+		relative_position_id = USA_ms98_american_century_eve
+		prerequisite = { focus = USA_ms98_silicon_valley_defense_nexus }
+		prerequisite = { focus = USA_ms98_rust_belt_defense_contracts }
+		cost = 6
+		ai_will_do = {
+			factor = 50
+		}
+		available = { }
+		bypass = { }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			358 = { add_extra_state_shared_building_slots = 2 add_building_construction = { type = infrastructure level = 2 instant_build = yes } add_building_construction = { type = synthetic_refinery level = 1 instant_build = yes } }
+			add_tech_bonus = { name = USA_ms98_synth_bonus bonus = 0.75 uses = 1 category = synth_resources }
+		}
+	}
+
+	focus = {
+		id = USA_ms98_hyperpower_arsenal
+		icon = GFX_ms98_focus_usa_hyperpower_arsenal
+		x = 0
+		y = 4
+		relative_position_id = USA_ms98_american_century_eve
+		prerequisite = { focus = USA_ms98_energy_independence_grid }
+		cost = 6
+		ai_will_do = {
+			factor = 50
+		}
+		available = { }
+		bypass = { }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_RESEARCH }
+		completion_reward = {
+			if = { limit = { has_idea = USA_ms98_silicon_hegemony_idea } swap_ideas = { remove_idea = USA_ms98_silicon_hegemony_idea add_idea = USA_ms98_millennium_arsenal_idea } } else = { add_ideas = USA_ms98_millennium_arsenal_idea }
+			add_tech_bonus = { name = USA_ms98_ind_bonus bonus = 0.75 uses = 2 category = industry }
+		}
+	}
+
+	focus = {
+		id = USA_ms98_rma_joint_vision_2010
+		icon = GFX_ms98_focus_usa_rma_joint_vision_2010
+		x = 8
+		y = 1
+		relative_position_id = USA_ms98_american_century_eve
+		prerequisite = { focus = USA_ms98_american_century_eve }
+		cost = 6
+		ai_will_do = {
+			factor = 50
+		}
+		available = { }
+		bypass = { }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_ARMY_XP FOCUS_FILTER_AIR_XP }
+		completion_reward = {
+			add_ideas = USA_ms98_joint_force_rma_idea
+			add_doctrine_cost_reduction = { name = USA_ms98_air_doc cost_reduction = 0.5 uses = 2 category = air_doctrine }
+		}
+	}
+
+	focus = {
+		id = USA_ms98_stealth_air_dominance
+		icon = GFX_ms98_focus_usa_stealth_air_dominance
+		x = 6
+		y = 2
+		relative_position_id = USA_ms98_american_century_eve
+		prerequisite = { focus = USA_ms98_rma_joint_vision_2010 }
+		cost = 6
+		ai_will_do = {
+			factor = 50
+		}
+		available = { }
+		bypass = { }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_AIR_XP FOCUS_FILTER_RESEARCH }
+		completion_reward = {
+			air_experience = 35
+			add_tech_bonus = { name = USA_ms98_air_bonus bonus = 0.75 uses = 2 category = light_fighter }
+		}
+	}
+
+	focus = {
+		id = USA_ms98_carrier_strike_transformation
+		icon = GFX_ms98_focus_usa_carrier_strike_transformation
+		x = 10
+		y = 2
+		relative_position_id = USA_ms98_american_century_eve
+		prerequisite = { focus = USA_ms98_rma_joint_vision_2010 }
+		cost = 6
+		ai_will_do = {
+			factor = 50
+		}
+		available = { }
+		bypass = { }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_NAVY_XP FOCUS_FILTER_RESEARCH }
+		completion_reward = {
+			navy_experience = 35
+			add_tech_bonus = { name = USA_ms98_cv_bonus bonus = 0.75 uses = 1 category = cv_tech }
+			add_tech_bonus = { name = USA_ms98_dd_bonus bonus = 0.75 uses = 1 category = dd_tech }
+		}
+	}
+
+	focus = {
+		id = USA_ms98_digitized_heavy_divisions
+		icon = GFX_ms98_focus_usa_digitized_heavy_divisions
+		x = 8
+		y = 3
+		relative_position_id = USA_ms98_american_century_eve
+		prerequisite = { focus = USA_ms98_stealth_air_dominance }
+		prerequisite = { focus = USA_ms98_carrier_strike_transformation }
+		cost = 6
+		ai_will_do = {
+			factor = 50
+		}
+		available = { }
+		bypass = { }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_ARMY_XP FOCUS_FILTER_RESEARCH }
+		completion_reward = {
+			army_experience = 35
+			add_tech_bonus = { name = USA_ms98_armor_bonus bonus = 0.75 uses = 2 category = armor }
+			add_doctrine_cost_reduction = { name = USA_ms98_land_doc cost_reduction = 0.5 uses = 1 category = land_doctrine }
+		}
+	}
+
+	focus = {
+		id = USA_ms98_pacific_pivot_forward_bases
+		icon = GFX_ms98_focus_usa_pacific_pivot_forward_bases
+		x = 8
+		y = 4
+		relative_position_id = USA_ms98_american_century_eve
+		prerequisite = { focus = USA_ms98_digitized_heavy_divisions }
+		cost = 6
+		ai_will_do = {
+			factor = 50
+		}
+		available = { }
+		bypass = { }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_NAVY_XP }
+		completion_reward = {
+			378 = { add_extra_state_shared_building_slots = 2 add_building_construction = { type = dockyard level = 2 instant_build = yes } }
+			361 = { add_extra_state_shared_building_slots = 2 add_building_construction = { type = arms_factory level = 1 instant_build = yes } add_building_construction = { type = dockyard level = 1 instant_build = yes } }
+		}
+	}
+
+	focus = {
+		id = USA_ms98_uncontested_spectrum
+		icon = GFX_ms98_focus_usa_uncontested_spectrum
+		x = 0
+		y = 5
+		relative_position_id = USA_ms98_american_century_eve
+		prerequisite = { focus = USA_ms98_executive_bipartisan_mandate focus = USA_ms98_hyperpower_arsenal focus = USA_ms98_pacific_pivot_forward_bases }
+		cost = 6
+		ai_will_do = {
+			factor = 50
+		}
+		available = { }
+		bypass = { }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_RESEARCH FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			add_research_slot = 1
+			add_political_power = 100
+			add_war_support = 0.08
+		}
+	}
+
+
+	# ==========================================================
+	# ACT II: 2001 FULL-SPECTRUM BARRAGE JAMMING EXTENSION
+	# ==========================================================
+	focus = {
+		id = USA_ms98_fsbj_east_asia_intervention
+		icon = GFX_ms98_focus_usa_fsbj_intervention
+		allow_branch = {
+			has_global_flag = ms98_fsbj_act2_started
+		}
+		x = 0
+		y = 6
+		relative_position_id = USA_ms98_american_century_eve
+		prerequisite = { focus = USA_ms98_uncontested_spectrum }
+		cost = 4
+		ai_will_do = { factor = 80 }
+		available = {
+			OR = {
+				date > 2000.12.31
+				has_global_flag = ms98_fsbj_act2_started
+			}
+		}
+		bypass = { }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_WAR_SUPPORT }
+		completion_reward = {
+			add_political_power = 60
+			add_war_support = 0.06
+			add_command_power = 25
+		}
+	}
+
+	focus = {
+		id = USA_ms98_fsbj_spectrum_supremacy_ops
+		icon = GFX_ms98_focus_usa_fsbj_spectrum_ops
+		x = -2
+		y = 7
+		relative_position_id = USA_ms98_american_century_eve
+		prerequisite = { focus = USA_ms98_fsbj_east_asia_intervention }
+		cost = 5
+		ai_will_do = { factor = 75 }
+		available = { }
+		bypass = { }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_AIR_XP FOCUS_FILTER_RESEARCH }
+		completion_reward = {
+			air_experience = 35
+			if = {
+				limit = { NOT = { has_global_flag = ms98_fsbj_solar_blackout_active } NOT = { has_idea = ms98_fsbj_nato_c4isr_dominance } }
+				add_ideas = ms98_fsbj_nato_c4isr_dominance
+			}
+		}
+	}
+
+	focus = {
+		id = USA_ms98_fsbj_pacific_coalition_command
+		icon = GFX_ms98_focus_usa_fsbj_pacific_cmd
+		x = 2
+		y = 7
+		relative_position_id = USA_ms98_american_century_eve
+		prerequisite = { focus = USA_ms98_fsbj_east_asia_intervention }
+		cost = 5
+		ai_will_do = { factor = 75 }
+		available = { }
+		bypass = { }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_NAVY_XP FOCUS_FILTER_ARMY_XP }
+		completion_reward = {
+			navy_experience = 35
+			army_experience = 25
+			add_doctrine_cost_reduction = {
+				name = USA_ms98_fsbj_joint_doc
+				cost_reduction = 0.50
+				uses = 1
+				category = air_doctrine
+			}
+		}
+	}
+
+	focus = {
+		id = USA_ms98_fsbj_analog_emergency_fallback
+		icon = GFX_ms98_focus_usa_fsbj_analog_fallback
+		x = 0
+		y = 8
+		relative_position_id = USA_ms98_american_century_eve
+		prerequisite = {
+			focus = USA_ms98_fsbj_spectrum_supremacy_ops
+			focus = USA_ms98_fsbj_pacific_coalition_command
+		}
+		cost = 5
+		ai_will_do = { factor = 90 }
+		available = {
+			has_global_flag = ms98_fsbj_solar_blackout_active
+		}
+		bypass = { }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_ARMY_XP FOCUS_FILTER_RESEARCH }
+		completion_reward = {
+			if = {
+				limit = { has_idea = ms98_fsbj_nato_blinded_idea }
+				remove_ideas = ms98_fsbj_nato_blinded_idea
+			}
+			add_ideas = ms98_fsbj_optical_retrofit_idea
+			add_political_power = 50
+		}
+	}
+}

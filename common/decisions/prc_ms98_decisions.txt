@@ -89,7 +89,7 @@ ms98_flood_98_category = {
 	}
 
 	ms98_flood_deploy_pla_vanguard = {
-		icon = GFX_decision_generic_military_parade
+		icon = GFX_decision_generic_army_support
 		visible = { has_country_flag = ms98_flood_98_active }
 		cost = 15
 		days_remove = 10
@@ -367,7 +367,7 @@ ms98_yandi_project_category = {
 	}
 
 	ms98_yandi_orbit_station_commission = {
-		icon = GFX_decision_generic_military_parade
+		icon = GFX_decision_generic_nationalism
 		available = {
 			check_variable = { var = ms98_yandi_progress value = 100 compare = greater_than_or_equals }
 			check_variable = { var = ms98_fusion_progress value = 100 compare = greater_than_or_equals }
@@ -492,12 +492,10 @@ ms98_crisis_ops_category = {
 		fire_only_once = yes
 		ai_will_do = { factor = 100 }
 		remove_effect = {
-			PRC = {
-				transfer_state = 729
-				add_state_core = 729
+			if = {
+				limit = { NOT = { has_global_flag = ms98_macau_handover_done } }
+				PRC = { country_event = { id = ms98_macau.5 } }
 			}
-			add_stability = 0.05
-			add_political_power = 50
 		}
 	}
 }

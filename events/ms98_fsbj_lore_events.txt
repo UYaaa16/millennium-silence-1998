@@ -1,0 +1,344 @@
+add_namespace = ms98_fsbj_lore
+
+# ==============================================================================‍‌‌‌​​‌​​‌​‌‌‌‌​‌‌​​‌‌‌​​‌‌‌​‌​​​‌​​​​​​​‌​​​​‌​‌​‌‌​​‌‌​​‌‌‌‌​​​​‌‌​​‌‌‌‍
+# 《全频带阻塞干扰》深度剧情事件链 (ms98_fsbj_lore.1 .. 12)
+# ==============================================================================
+
+# 1. 1999.09.15 - 庄宇的太阳磁场异常报告
+country_event = {
+	id = ms98_fsbj_lore.1
+	title = ms98_fsbj_lore.1.t
+	desc = ms98_fsbj_lore.1.d
+	picture = GFX_report_event_ms98_starfire
+
+	is_triggered_only = yes
+
+	option = {
+		name = ms98_fsbj_lore.1.a
+		add_political_power = 25
+		add_tech_bonus = {
+			name = ms98_lore_solar_study
+			bonus = 0.25
+			uses = 1
+			category = electronics
+		}
+		set_country_flag = ms98_lore_solar_model_archived
+	}
+
+	option = {
+		name = ms98_fsbj_lore.1.b
+		army_experience = 20
+		add_command_power = 10
+	}
+}
+
+# 2. 2000.08.20 - 父与子：酒泉发射场外的机械怀表
+country_event = {
+	id = ms98_fsbj_lore.2
+	title = ms98_fsbj_lore.2.t
+	desc = ms98_fsbj_lore.2.d
+	picture = GFX_report_event_ms98_fsbj_space_memorial
+
+	is_triggered_only = yes
+
+	option = {
+		name = ms98_fsbj_lore.2.a
+		add_stability = 0.03
+		add_war_support = 0.03
+		add_political_power = 20
+	}
+
+	option = {
+		name = ms98_fsbj_lore.2.b
+		add_political_power = -15
+		add_command_power = 25
+		set_country_flag = ms98_lore_extra_yandi_fuel
+	}
+}
+
+# 3. 战后第 3 天 - 单向透明的炼狱：第一波精确打击之夜
+country_event = {
+	id = ms98_fsbj_lore.3
+	title = ms98_fsbj_lore.3.t
+	desc = ms98_fsbj_lore.3.d
+	picture = GFX_report_event_ms98_fsbj_radar_ruins
+
+	is_triggered_only = yes
+
+	trigger = {
+		has_war_with = USA
+		NOT = { has_global_flag = ms98_fsbj_solar_blackout_active }
+	}
+
+	option = {
+		name = ms98_fsbj_lore.3.a
+		army_experience = 20
+		add_timed_idea = {
+			idea = ms98_lore_radio_silence_discipline
+			days = 60
+		}
+	}
+
+	option = {
+		name = ms98_fsbj_lore.3.b
+		air_experience = 15
+		add_war_support = 0.04
+		add_manpower = -3000
+	}
+}
+
+# 4. 战后第 12 天 - 麦田里的铁皮假坦克与微波炉诱饵
+country_event = {
+	id = ms98_fsbj_lore.4
+	title = ms98_fsbj_lore.4.t
+	desc = ms98_fsbj_lore.4.d
+	picture = GFX_report_event_ms98_fsbj_tank_advance
+
+	is_triggered_only = yes
+
+	trigger = {
+		has_war_with = USA
+		NOT = { has_global_flag = ms98_fsbj_solar_blackout_active }
+	}
+
+	option = {
+		name = ms98_fsbj_lore.4.a
+		add_political_power = -15
+		add_timed_idea = {
+			idea = ms98_lore_decoy_warfare_idea
+			days = 90
+		}
+	}
+
+	option = {
+		name = ms98_fsbj_lore.4.b
+		add_equipment_to_stockpile = {
+			type = support_equipment
+			amount = 350
+		}
+		add_command_power = 15
+	}
+}
+
+# 5. 战后第 24 天 - “把我们拖回二战！”：西山地下联指的电子洪水构想
+country_event = {
+	id = ms98_fsbj_lore.5
+	title = ms98_fsbj_lore.5.t
+	desc = ms98_fsbj_lore.5.d
+	picture = GFX_report_event_ms98_fsbj_bunker_phone
+
+	is_triggered_only = yes
+
+	trigger = {
+		has_war_with = USA
+		NOT = { has_global_flag = ms98_fsbj_solar_blackout_active }
+	}
+
+	option = {
+		name = ms98_fsbj_lore.5.a
+		army_experience = 30
+		add_war_support = 0.04
+		add_timed_idea = {
+			idea = ms98_lore_analog_drill_idea
+			days = 90
+		}
+	}
+
+	option = {
+		name = ms98_fsbj_lore.5.b
+		add_tech_bonus = {
+			name = ms98_lore_flood_theory
+			bonus = 0.50
+			uses = 1
+			category = electronics
+		}
+		add_political_power = 25
+	}
+}
+
+# 6. 战后第 36 天 - 红旗与白雪：第88师装甲团的手旗协同突击
+country_event = {
+	id = ms98_fsbj_lore.6
+	title = ms98_fsbj_lore.6.t
+	desc = ms98_fsbj_lore.6.d
+	picture = GFX_report_event_ms98_fsbj_armor_clash
+
+	is_triggered_only = yes
+
+	trigger = {
+		has_war_with = USA
+		NOT = { has_global_flag = ms98_fsbj_solar_blackout_active }
+	}
+
+	option = {
+		name = ms98_fsbj_lore.6.a
+		add_war_support = 0.05
+		army_experience = 25
+		add_command_power = 15
+	}
+
+	option = {
+		name = ms98_fsbj_lore.6.b
+		add_political_power = -20
+		add_equipment_to_stockpile = {
+			type = infantry_equipment
+			amount = 4000
+		}
+		add_equipment_to_stockpile = {
+			type = artillery_equipment
+			amount = 250
+		}
+	}
+}
+
+# 7. 战后第 50 天 - 老庄将军的通电：“只要天空黑下来，我们就赢了”
+country_event = {
+	id = ms98_fsbj_lore.7
+	title = ms98_fsbj_lore.7.t
+	desc = ms98_fsbj_lore.7.d
+	picture = GFX_report_event_ms98_fsbj_alert_2001
+
+	is_triggered_only = yes
+
+	trigger = {
+		has_war_with = USA
+		NOT = { has_global_flag = ms98_fsbj_solar_blackout_active }
+	}
+
+	option = {
+		name = ms98_fsbj_lore.7.a
+		add_timed_idea = {
+			idea = ms98_lore_hold_until_flood_idea
+			days = 90
+		}
+	}
+
+	option = {
+		name = ms98_fsbj_lore.7.b
+		add_manpower = 25000
+		add_command_power = 20
+	}
+}
+
+# 8. 战后第 68 天 - 「炎帝号」熄灭所有舱灯：奔赴炽白火海的最后航程
+country_event = {
+	id = ms98_fsbj_lore.8
+	title = ms98_fsbj_lore.8.t
+	desc = ms98_fsbj_lore.8.d
+	picture = GFX_report_event_ms98_fsbj_yandi_orbit
+
+	is_triggered_only = yes
+
+	trigger = {
+		has_war_with = USA
+		NOT = { has_global_flag = ms98_fsbj_solar_blackout_active }
+	}
+
+	option = {
+		name = ms98_fsbj_lore.8.a
+		add_stability = 0.05
+		add_war_support = 0.05
+		add_political_power = 30
+	}
+
+	option = {
+		name = ms98_fsbj_lore.8.b
+		add_command_power = 30
+		army_experience = 20
+	}
+}
+
+# 9. “洪水”爆发后第 3 天 - 白昼极光：失明的“猛禽”与坠落的战斧
+country_event = {
+	id = ms98_fsbj_lore.9
+	title = ms98_fsbj_lore.9.t
+	desc = ms98_fsbj_lore.9.d
+	picture = GFX_report_event_ms98_fsbj_solar_flare
+
+	is_triggered_only = yes
+
+	option = {
+		name = ms98_fsbj_lore.9.a
+		army_experience = 35
+		add_command_power = 25
+		add_war_support = 0.05
+	}
+
+	option = {
+		name = ms98_fsbj_lore.9.b
+		air_experience = 35
+		add_command_power = 20
+	}
+}
+
+# 10. “洪水”爆发后第 18 天 - 三百米视距：炮口对炮口的钢铁拼刺刀
+country_event = {
+	id = ms98_fsbj_lore.10
+	title = ms98_fsbj_lore.10.t
+	desc = ms98_fsbj_lore.10.d
+	picture = GFX_report_event_ms98_fsbj_tank_advance
+
+	is_triggered_only = yes
+
+	option = {
+		name = ms98_fsbj_lore.10.a
+		add_timed_idea = {
+			idea = ms98_lore_close_quarters_armor_idea
+			days = 90
+		}
+	}
+
+	option = {
+		name = ms98_fsbj_lore.10.b
+		army_experience = 30
+		add_equipment_to_stockpile = {
+			type = artillery_equipment
+			amount = 300
+		}
+	}
+}
+
+# 11. “洪水”爆发后第 35 天 - 寂静战场上的怀表：老庄将军仰望正午极光
+country_event = {
+	id = ms98_fsbj_lore.11
+	title = ms98_fsbj_lore.11.t
+	desc = ms98_fsbj_lore.11.d
+	picture = GFX_report_event_ms98_fsbj_aurora_sky
+
+	is_triggered_only = yes
+
+	option = {
+		name = ms98_fsbj_lore.11.a
+		add_stability = 0.06
+		add_war_support = 0.06
+		add_political_power = 50
+	}
+}
+
+# 12. “洪水”爆发后第 75 天 - 沉默后的重逢：被覆线尽头的万家灯火
+country_event = {
+	id = ms98_fsbj_lore.12
+	title = ms98_fsbj_lore.12.t
+	desc = ms98_fsbj_lore.12.d
+	picture = GFX_report_event_ms98_1998_beijing
+
+	is_triggered_only = yes
+
+	option = {
+		name = ms98_fsbj_lore.12.a
+		add_stability = 0.05
+		add_political_power = 60
+		add_tech_bonus = {
+			name = ms98_lore_post_flood_tech
+			bonus = 0.50
+			uses = 1
+			category = electronics
+		}
+		add_tech_bonus = {
+			name = ms98_lore_post_flood_ind
+			bonus = 0.50
+			uses = 1
+			category = industry
+		}
+	}
+}

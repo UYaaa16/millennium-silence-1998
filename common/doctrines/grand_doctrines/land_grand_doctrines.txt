@@ -1,0 +1,324 @@
+ms98_airland_network_warfare = {
+	folder = land
+	name = ms98_airland_network_warfare_NAME
+	description = ms98_airland_network_warfare_DESC
+	icon = GFX_ms98_airland_network_warfare_icon
+	available = {
+		always = yes
+	}
+	xp_cost = 100
+	xp_type = army
+	ai_will_do = {
+		base = 10
+	}
+	tracks = {
+		infantry
+		combat_support
+		armor
+		operations
+	}
+	planning_speed = 0.20
+	coordination_bonus = 0.12
+	enable_tactic = tactic_unexpected_thrust
+	milestones = {
+		{
+			org_loss_when_moving = -0.15
+			land_reinforce_rate = 0.02
+			enable_tactic = tactic_delay
+			effect = {
+				if = {
+					limit = { NOT = { has_variable = infantry_milestone_var } }
+					set_variable = { infantry_milestone_var = 1 }
+				}
+				else = {
+					add_to_variable = { infantry_milestone_var = 1 }
+				}
+			}
+		}
+		{
+			planning_speed = 0.15
+			coordination_bonus = 0.10
+			enable_tactic = tactic_overwhelming_fire
+			effect = {
+				if = {
+					limit = { NOT = { has_variable = support_milestone_var } }
+					set_variable = { support_milestone_var = 1 }
+				}
+				else = {
+					add_to_variable = { support_milestone_var = 1 }
+				}
+			}
+		}
+		{
+			additional_brigade_column_size = 1
+			category_all_armor = { breakthrough = 0.12 }
+			enable_tactic = tactic_blitz
+			effect = {
+				if = {
+					limit = { NOT = { has_variable = armor_milestone_var } }
+					set_variable = { armor_milestone_var = 1 }
+				}
+				else = {
+					add_to_variable = { armor_milestone_var = 1 }
+				}
+			}
+		}
+		{
+			command_power_gain = 0.25
+			category_regimental_support_battalions = { max_organisation = 10 breakthrough = 0.10 }
+			enable_tactic = tactic_backhand_blow
+			effect = {
+				if = {
+					limit = { NOT = { has_variable = operations_milestone_var } }
+					set_variable = { operations_milestone_var = 1 }
+				}
+				else = {
+					add_to_variable = { operations_milestone_var = 1 }
+				}
+			}
+		}
+	}
+}
+
+ms98_combined_firepower_strike = {
+	folder = land
+	name = ms98_combined_firepower_strike_NAME
+	description = ms98_combined_firepower_strike_DESC
+	icon = GFX_ms98_combined_firepower_strike_icon
+	available = {
+		always = yes
+	}
+	xp_cost = 100
+	xp_type = army
+	ai_will_do = {
+		base = 10
+	}
+	tracks = {
+		infantry
+		combat_support
+		armor
+		operations
+	}
+	enable_tactic = tactic_overwhelming_fire
+	category_line_artillery = { soft_attack = 0.12 }
+	category_support_artillery = { soft_attack = 0.08 }
+	milestones = {
+		{
+			supply_consumption_factor = -0.10
+			enable_tactic = tactic_elastic_defense
+			effect = {
+				if = {
+					limit = { NOT = { has_variable = infantry_milestone_var } }
+					set_variable = { infantry_milestone_var = 1 }
+				}
+				else = {
+					add_to_variable = { infantry_milestone_var = 1 }
+				}
+			}
+		}
+		{
+			additional_brigade_column_size = 1
+			category_support_battalions = { max_organisation = 10 }
+			enable_tactic = tactic_barrage
+			effect = {
+				if = {
+					limit = { NOT = { has_variable = support_milestone_var } }
+					set_variable = { support_milestone_var = 1 }
+				}
+				else = {
+					add_to_variable = { support_milestone_var = 1 }
+				}
+			}
+		}
+		{
+			category_army = { default_morale = 0.10 }
+			category_regimental_support_battalions = { soft_attack = 0.08 hard_attack = 0.08 }
+			enable_tactic = tactic_delay
+			effect = {
+				if = {
+					limit = { NOT = { has_variable = armor_milestone_var } }
+					set_variable = { armor_milestone_var = 1 }
+				}
+				else = {
+					add_to_variable = { armor_milestone_var = 1 }
+				}
+			}
+		}
+		{
+			planning_decay_rate_factor = -0.15
+			category_army = { default_morale = 0.15 }
+			enable_tactic = tactic_tactical_withdrawal
+			effect = {
+				if = {
+					limit = { NOT = { has_variable = operations_milestone_var } }
+					set_variable = { operations_milestone_var = 1 }
+				}
+				else = {
+					add_to_variable = { operations_milestone_var = 1 }
+				}
+			}
+		}
+	}
+}
+
+ms98_deep_operations_assault = {
+	folder = land
+	name = ms98_deep_operations_assault_NAME
+	description = ms98_deep_operations_assault_DESC
+	icon = GFX_ms98_deep_operations_assault_icon
+	available = {
+		always = yes
+	}
+	xp_cost = 100
+	xp_type = army
+	ai_will_do = {
+		base = 10
+	}
+	tracks = {
+		infantry
+		combat_support
+		armor
+		operations
+	}
+	army_speed_factor = 0.10
+	max_planning = 0.10
+	enable_tactic = tactic_planned_attack
+	milestones = {
+		{
+			additional_brigade_column_size = 1
+			org_loss_when_moving = -0.10
+			enable_tactic = tactic_blitz
+			effect = {
+				if = {
+					limit = { NOT = { has_variable = infantry_milestone_var } }
+					set_variable = { infantry_milestone_var = 1 }
+				}
+				else = {
+					add_to_variable = { infantry_milestone_var = 1 }
+				}
+			}
+		}
+		{
+			category_line_artillery = { breakthrough = 0.10 }
+			land_reinforce_rate = 0.02
+			enable_tactic = tactic_barrage
+			effect = {
+				if = {
+					limit = { NOT = { has_variable = support_milestone_var } }
+					set_variable = { support_milestone_var = 1 }
+				}
+				else = {
+					add_to_variable = { support_milestone_var = 1 }
+				}
+			}
+		}
+		{
+			category_tanks = { breakthrough = 0.15 maximum_speed = 0.10 }
+			enable_tactic = tactic_breakthrough
+			effect = {
+				if = {
+					limit = { NOT = { has_variable = armor_milestone_var } }
+					set_variable = { armor_milestone_var = 1 }
+				}
+				else = {
+					add_to_variable = { armor_milestone_var = 1 }
+				}
+			}
+		}
+		{
+			max_command_power = 30
+			coordination_bonus = 0.12
+			enable_tactic = tactic_backhand_blow
+			effect = {
+				if = {
+					limit = { NOT = { has_variable = operations_milestone_var } }
+					set_variable = { operations_milestone_var = 1 }
+				}
+				else = {
+					add_to_variable = { operations_milestone_var = 1 }
+				}
+			}
+		}
+	}
+}
+
+ms98_asymmetric_hybrid_defense = {
+	folder = land
+	name = ms98_asymmetric_hybrid_defense_NAME
+	description = ms98_asymmetric_hybrid_defense_DESC
+	icon = GFX_ms98_asymmetric_hybrid_defense_icon
+	available = {
+		always = yes
+	}
+	xp_cost = 100
+	xp_type = army
+	ai_will_do = {
+		base = 10
+	}
+	tracks = {
+		infantry
+		combat_support
+		armor
+		operations
+	}
+	no_supply_grace = 48
+	out_of_supply_factor = -0.15
+	enable_tactic = tactic_relentless_assault
+	milestones = {
+		{
+			infantry = { combat_width = -0.2 }
+			category_regimental_support_battalions = { supply_consumption = -0.02 default_morale = 0.10 }
+			enable_tactic = tactic_human_wave_tactics
+			effect = {
+				if = {
+					limit = { NOT = { has_variable = infantry_milestone_var } }
+					set_variable = { infantry_milestone_var = 1 }
+				}
+				else = {
+					add_to_variable = { infantry_milestone_var = 1 }
+				}
+			}
+		}
+		{
+			additional_brigade_column_size = 1
+			max_dig_in_factor = 0.10
+			enable_tactic = tactic_elastic_defense
+			effect = {
+				if = {
+					limit = { NOT = { has_variable = support_milestone_var } }
+					set_variable = { support_milestone_var = 1 }
+				}
+				else = {
+					add_to_variable = { support_milestone_var = 1 }
+				}
+			}
+		}
+		{
+			land_reinforce_rate = 0.03
+			enable_tactic = tactic_overwhelming_fire
+			effect = {
+				if = {
+					limit = { NOT = { has_variable = armor_milestone_var } }
+					set_variable = { armor_milestone_var = 1 }
+				}
+				else = {
+					add_to_variable = { armor_milestone_var = 1 }
+				}
+			}
+		}
+		{
+			supply_consumption_factor = -0.15
+			minimum_training_level = -0.10
+			enable_tactic = tactic_backhand_blow
+			effect = {
+				if = {
+					limit = { NOT = { has_variable = operations_milestone_var } }
+					set_variable = { operations_milestone_var = 1 }
+				}
+				else = {
+					add_to_variable = { operations_milestone_var = 1 }
+				}
+			}
+		}
+	}
+}

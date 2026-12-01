@@ -1,0 +1,57 @@
+on_actions = {
+	on_daily = {
+		effect = {
+			if = {
+				limit = {
+					OR = {
+						tag = USA
+						AND = {
+							NOT = { country_exists = USA }
+							tag = PRC
+						}
+					}
+				}
+				# Wave 1: 1998.10.15 - Nordic Enlargement (SWE, FIN)
+				if = {
+					limit = {
+						date > 1998.10.14
+						NOT = { has_global_flag = ms98_nato_wave1_fired }
+					}
+					ms98_nato_enlargement_wave_1 = yes
+				}
+				# Wave 3: 1999.10.20 - Central & Adriatic Enlargement (SLO, SLV, CRO)
+				if = {
+					limit = {
+						date > 1999.10.19
+						NOT = { has_global_flag = ms98_nato_wave3_fired }
+					}
+					ms98_nato_enlargement_wave_3 = yes
+				}
+				# Wave 4: 2000.06.15 - Baltic Enlargement (EST, LAT, LIT)
+				if = {
+					limit = {
+						date > 2000.6.14
+						NOT = { has_global_flag = ms98_nato_wave4_fired }
+					}
+					ms98_nato_enlargement_wave_4 = yes
+				}
+				# Wave 5: 2000.11.20 - Black Sea & Balkan Enlargement (ROM, BUL, ALB, MAC, BOS)
+				if = {
+					limit = {
+						date > 2000.11.19
+						NOT = { has_global_flag = ms98_nato_wave5_fired }
+					}
+					ms98_nato_enlargement_wave_5 = yes
+				}
+				# Wave 6: 2001.01.05 - Final Stage: Russian Federation Joins NATO (SOV)
+				if = {
+					limit = {
+						date > 2001.1.4
+						NOT = { has_global_flag = ms98_nato_wave6_fired }
+					}
+					ms98_nato_enlargement_wave_6 = yes
+				}
+			}
+		}
+	}
+}

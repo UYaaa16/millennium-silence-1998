@@ -1,0 +1,356 @@
+add_namespace = ms98_fsbj
+add_namespace = ms98_fsbj_news
+
+# 2001.01.10 - 1. 世纪寒潮与一级战备‍‌‌‌​​‌​​‌​‌‌‌‌​‌‌​​‌‌‌​​‌‌‌​‌​​​‌​​​​​​​‌​​​​‌​‌​‌‌​​‌‌​​‌‌‌‌​​​​‌‌​​‌‌‌‍
+country_event = {
+	id = ms98_fsbj.1
+	title = ms98_fsbj.1.t
+	desc = ms98_fsbj.1.d
+	picture = GFX_report_event_ms98_fsbj_alert_2001
+
+	is_triggered_only = yes
+
+	option = {
+		name = ms98_fsbj.1.a
+		set_global_flag = ms98_fsbj_act2_started
+		set_global_flag = ms98_fsbj_ev1_fired
+		set_country_flag = ms98_fsbj_crisis_unlocked
+		custom_effect_tooltip = ms98_fsbj_unlock_branch_tt
+		every_country = {
+			limit = { OR = { tag = PRC tag = USA tag = SOV } }
+			mark_focus_tree_layout_dirty = yes
+		}
+		add_political_power = 40
+		add_war_support = 0.05
+	}
+}
+
+# 2001.02.18 - 2. 电磁窒息：高空电子压制降临
+country_event = {
+	id = ms98_fsbj.2
+	title = ms98_fsbj.2.t
+	desc = ms98_fsbj.2.d
+	picture = GFX_report_event_ms98_fsbj_nato_ew_plane
+
+	is_triggered_only = yes
+
+	option = {
+		name = ms98_fsbj.2.a
+		if = {
+			limit = { NOT = { has_idea = ms98_fsbj_ew_blindness_idea } }
+			add_ideas = ms98_fsbj_ew_blindness_idea
+		}
+		if = {
+			limit = {
+				USA = { exists = yes NOT = { has_idea = ms98_fsbj_nato_c4isr_dominance } NOT = { has_global_flag = ms98_fsbj_solar_blackout_active } }
+			}
+			USA = { add_ideas = ms98_fsbj_nato_c4isr_dominance }
+		}
+		add_war_support = 0.04
+	}
+}
+
+# 2001.03.22 - 3. 多国联合最后通牒与前线紧绷
+country_event = {
+	id = ms98_fsbj.3
+	title = ms98_fsbj.3.t
+	desc = ms98_fsbj.3.d
+	picture = GFX_report_event_ms98_fsbj_ultimatum
+
+	is_triggered_only = yes
+
+	option = {
+		name = ms98_fsbj.3.a
+		add_political_power = 50
+		add_war_support = 0.06
+		add_opinion_modifier = { target = USA modifier = large_decrease }
+		ms98_fsbj_declare_nato_war = yes
+	}
+}
+
+# 2001.05.05 / Focus - 4. 地面全频带干扰试验折戟
+country_event = {
+	id = ms98_fsbj.4
+	title = ms98_fsbj.4.t
+	desc = ms98_fsbj.4.d
+	picture = GFX_report_event_ms98_fsbj_radar_ruins
+
+	is_triggered_only = yes
+
+	option = {
+		name = ms98_fsbj.4.a
+		set_country_flag = ms98_fsbj_ground_jamming_failed
+		add_tech_bonus = {
+			name = ms98_fsbj_ew_lesson
+			bonus = 0.50
+			uses = 1
+			category = electronics
+		}
+	}
+}
+
+# 2001.06.12 - 5. 北线大反击遭遇防线危机
+country_event = {
+	id = ms98_fsbj.5
+	title = ms98_fsbj.5.t
+	desc = ms98_fsbj.5.d
+	picture = GFX_report_event_ms98_fsbj_armor_clash
+
+	is_triggered_only = yes
+
+	option = {
+		name = ms98_fsbj.5.a
+		add_manpower = -8000
+		army_experience = 25
+		add_war_support = 0.05
+	}
+	option = {
+		name = ms98_fsbj.5.b
+		add_command_power = -20
+		add_stability = 0.02
+		army_experience = 15
+	}
+}
+
+# 2001.08.14 / Focus - 6. 「炎帝号」轨道最后指令与离别
+country_event = {
+	id = ms98_fsbj.6
+	title = ms98_fsbj.6.t
+	desc = ms98_fsbj.6.d
+	picture = GFX_report_event_ms98_fsbj_yandi_orbit
+
+	is_triggered_only = yes
+
+	option = {
+		name = ms98_fsbj.6.a
+		set_country_flag = ms98_fsbj_yandi_dive_authorized
+		add_political_power = 40
+		add_war_support = 0.05
+	}
+}
+
+# 2001.09.25 - 7. 太阳光球边缘的微弱电波：“别了，战友们”
+country_event = {
+	id = ms98_fsbj.7
+	title = ms98_fsbj.7.t
+	desc = ms98_fsbj.7.d
+	picture = GFX_report_event_ms98_fsbj_solar_corona
+
+	is_triggered_only = yes
+
+	option = {
+		name = ms98_fsbj.7.a
+		add_war_support = 0.05
+		add_political_power = 25
+	}
+}
+
+# 2001.10.18 / Focus - 8. “洪水”来了！（全球全频带阻塞爆发）
+country_event = {
+	id = ms98_fsbj.8
+	title = ms98_fsbj.8.t
+	desc = ms98_fsbj.8.d
+	picture = GFX_report_event_ms98_fsbj_solar_flare
+
+	is_triggered_only = yes
+
+	immediate = {
+		hidden_effect = {
+			if = {
+				limit = { NOT = { has_global_flag = ms98_fsbj_solar_blackout_active } }
+				set_global_flag = ms98_fsbj_solar_blackout_active
+				PRC = {
+					if = {
+						limit = { has_idea = ms98_fsbj_ew_blindness_idea }
+						remove_ideas = ms98_fsbj_ew_blindness_idea
+					}
+					if = {
+						limit = { NOT = { has_idea = ms98_fsbj_pla_iron_counteroffensive_idea } }
+						add_timed_idea = { idea = ms98_fsbj_pla_iron_counteroffensive_idea days = 180 }
+					}
+					if = {
+						limit = { NOT = { has_idea = ms98_fsbj_global_blackout_idea } }
+						add_timed_idea = { idea = ms98_fsbj_global_blackout_idea days = 180 }
+					}
+				}
+				every_country = {
+					limit = {
+						OR = {
+							is_in_faction_with = USA
+							tag = USA
+							tag = JAP
+							tag = KOR
+						}
+					}
+					if = {
+						limit = { has_idea = ms98_fsbj_nato_c4isr_dominance }
+						remove_ideas = ms98_fsbj_nato_c4isr_dominance
+					}
+					if = {
+						limit = { NOT = { has_idea = ms98_fsbj_nato_blinded_idea } }
+						add_timed_idea = { idea = ms98_fsbj_nato_blinded_idea days = 180 }
+					}
+				}
+				PRC = {
+					country_event = { id = ms98_fsbj_lore.9 days = 3 }
+					country_event = { id = ms98_fsbj_lore.10 days = 18 }
+					country_event = { id = ms98_fsbj_lore.11 days = 35 }
+					country_event = { id = ms98_fsbj_lore.12 days = 75 }
+				}
+			}
+		}
+	}
+
+	option = {
+		name = ms98_fsbj.8.a
+		effect_tooltip = {
+			remove_ideas = ms98_fsbj_ew_blindness_idea
+			add_timed_idea = { idea = ms98_fsbj_pla_iron_counteroffensive_idea days = 180 }
+			add_timed_idea = { idea = ms98_fsbj_global_blackout_idea days = 180 }
+		}
+		news_event = { id = ms98_fsbj_news.3 hours = 4 }
+	}
+}
+
+# 2001.11.05 - 9. 铁甲盲战：有线电话线上的大突击
+country_event = {
+	id = ms98_fsbj.9
+	title = ms98_fsbj.9.t
+	desc = ms98_fsbj.9.d
+	picture = GFX_report_event_ms98_fsbj_bunker_phone
+
+	is_triggered_only = yes
+
+	option = {
+		name = ms98_fsbj.9.a
+		army_experience = 40
+		add_war_support = 0.05
+	}
+}
+
+# 2001.12.15 / Focus - 10. 防线反转与战役决定性突破
+country_event = {
+	id = ms98_fsbj.10
+	title = ms98_fsbj.10.t
+	desc = ms98_fsbj.10.d
+	picture = GFX_report_event_ms98_fsbj_tank_advance
+
+	is_triggered_only = yes
+
+	option = {
+		name = ms98_fsbj.10.a
+		add_political_power = 80
+		add_stability = 0.04
+	}
+}
+
+# 2002.01.20 - 11. 高空电离渐散，长波恢复连通
+country_event = {
+	id = ms98_fsbj.11
+	title = ms98_fsbj.11.t
+	desc = ms98_fsbj.11.d
+	picture = GFX_report_event_ms98_fsbj_aurora_sky
+
+	is_triggered_only = yes
+
+	option = {
+		name = ms98_fsbj.11.a
+		add_political_power = 50
+		add_stability = 0.03
+	}
+}
+
+# 2002.03.01 - 12. 给新世纪的太阳：致敬「炎帝号」先驱
+country_event = {
+	id = ms98_fsbj.12
+	title = ms98_fsbj.12.t
+	desc = ms98_fsbj.12.d
+	picture = GFX_report_event_ms98_fsbj_space_memorial
+
+	is_triggered_only = yes
+
+	option = {
+		name = ms98_fsbj.12.a
+		if = {
+			limit = { NOT = { has_idea = ms98_fsbj_yandi_memorial_idea } }
+			add_ideas = ms98_fsbj_yandi_memorial_idea
+		}
+		add_stability = 0.05
+		add_war_support = 0.05
+	}
+}
+
+# ==========================================================
+# GLOBAL NEWS EVENTS (ms98_fsbj_news.1..6)
+# ==========================================================
+news_event = {
+	id = ms98_fsbj_news.1
+	title = ms98_fsbj_news.1.t
+	desc = ms98_fsbj_news.1.d
+	picture = GFX_report_event_ms98_fsbj_nato_ew_plane
+
+	major = yes
+	is_triggered_only = yes
+
+	option = { name = ms98_fsbj_news.1.a }
+}
+
+news_event = {
+	id = ms98_fsbj_news.2
+	title = ms98_fsbj_news.2.t
+	desc = ms98_fsbj_news.2.d
+	picture = GFX_report_event_ms98_fsbj_armor_clash
+
+	major = yes
+	is_triggered_only = yes
+
+	option = { name = ms98_fsbj_news.2.a }
+}
+
+news_event = {
+	id = ms98_fsbj_news.3
+	title = ms98_fsbj_news.3.t
+	desc = ms98_fsbj_news.3.d
+	picture = GFX_report_event_ms98_fsbj_solar_flare
+
+	major = yes
+	is_triggered_only = yes
+
+	option = { name = ms98_fsbj_news.3.a }
+}
+
+news_event = {
+	id = ms98_fsbj_news.4
+	title = ms98_fsbj_news.4.t
+	desc = ms98_fsbj_news.4.d
+	picture = GFX_report_event_ms98_fsbj_bunker_phone
+
+	major = yes
+	is_triggered_only = yes
+
+	option = { name = ms98_fsbj_news.4.a }
+}
+
+news_event = {
+	id = ms98_fsbj_news.5
+	title = ms98_fsbj_news.5.t
+	desc = ms98_fsbj_news.5.d
+	picture = GFX_report_event_ms98_fsbj_aurora_sky
+
+	major = yes
+	is_triggered_only = yes
+
+	option = { name = ms98_fsbj_news.5.a }
+}
+
+news_event = {
+	id = ms98_fsbj_news.6
+	title = ms98_fsbj_news.6.t
+	desc = ms98_fsbj_news.6.d
+	picture = GFX_report_event_ms98_fsbj_space_memorial
+
+	major = yes
+	is_triggered_only = yes
+
+	option = { name = ms98_fsbj_news.6.a }
+}

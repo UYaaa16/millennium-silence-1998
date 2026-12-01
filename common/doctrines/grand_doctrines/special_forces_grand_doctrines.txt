@@ -1,0 +1,97 @@
+ms98_sf_joint_tier1_ops = {
+	folder = special_forces
+	name = ms98_sf_joint_tier1_ops_NAME
+	description = ms98_sf_joint_tier1_ops_DESC
+	icon = GFX_ms98_sf_joint_tier1_ops_icon
+	available = {
+		OR = { has_tech = tech_mountaineers has_tech = marines has_tech = paratroopers }
+	}
+	xp_cost = 60
+	xp_type = army
+	ai_will_do = {
+		base = 10
+	}
+	tracks = {
+		special_forces_first
+		special_forces_second
+	}
+	category_special_forces = { max_organisation = 10 }
+	special_forces_no_supply_grace = 24
+	milestones = {
+		{
+			special_forces_cap = 0.03
+			category_special_forces = { acclimatization_hot_climate_gain_factor = 0.10 acclimatization_cold_climate_gain_factor = 0.10 soft_attack = 0.06 breakthrough = 0.06 }
+			effect = {
+				if = {
+					limit = { NOT = { has_variable = special_forces_milestone_var } }
+					set_variable = { special_forces_milestone_var = 1 }
+				}
+				else = {
+					add_to_variable = { special_forces_milestone_var = 1 }
+				}
+			}
+		}
+		{
+			special_forces_cap = 0.03
+			category_special_forces = { acclimatization_hot_climate_gain_factor = 0.10 acclimatization_cold_climate_gain_factor = 0.10 soft_attack = 0.06 defense = 0.06 }
+			effect = {
+				if = {
+					limit = { NOT = { has_variable = special_forces_milestone_var } }
+					set_variable = { special_forces_milestone_var = 1 }
+				}
+				else = {
+					add_to_variable = { special_forces_milestone_var = 1 }
+				}
+			}
+		}
+	}
+}
+
+ms98_sf_rapid_deployment_corps = {
+	folder = special_forces
+	name = ms98_sf_rapid_deployment_corps_NAME
+	description = ms98_sf_rapid_deployment_corps_DESC
+	icon = GFX_ms98_sf_rapid_deployment_corps_icon
+	available = {
+		OR = { has_tech = tech_mountaineers has_tech = marines has_tech = paratroopers }
+	}
+	xp_cost = 60
+	xp_type = army
+	ai_will_do = {
+		base = 10
+	}
+	tracks = {
+		special_forces_first
+		special_forces_second
+	}
+	special_forces_cap = 0.05
+	special_forces_training_time_factor = -0.20
+	milestones = {
+		{
+			special_forces_cap = 0.05
+			category_special_forces = { soft_attack = 0.06 }
+			effect = {
+				if = {
+					limit = { NOT = { has_variable = special_forces_milestone_var } }
+					set_variable = { special_forces_milestone_var = 1 }
+				}
+				else = {
+					add_to_variable = { special_forces_milestone_var = 1 }
+				}
+			}
+		}
+		{
+			special_forces_cap = 0.05
+			category_special_forces = { max_organisation = 6 }
+			effect = {
+				if = {
+					limit = { NOT = { has_variable = special_forces_milestone_var } }
+					set_variable = { special_forces_milestone_var = 1 }
+				}
+				else = {
+					add_to_variable = { special_forces_milestone_var = 1 }
+				}
+			}
+		}
+	}
+}
