@@ -1,0 +1,355 @@
+add_namespace = ms98_debug
+
+# ==============================================================================
+# 1. Act III Route Direct Switcher (Page 1/2: Victory Routes V1-V4)
+# ==============================================================================
+country_event = {
+	id = ms98_debug.1
+	title = ms98_debug.1.t
+	desc = ms98_debug.1.d
+	picture = GFX_report_event_ms98_parade50
+
+	is_triggered_only = yes
+
+	option = {
+		name = ms98_debug.1.a
+		ai_chance = { factor = 0 }
+		ms98_debug_clear_act3_routes = yes
+		ms98_debug_reunify_china_d4 = yes
+		set_global_flag = ms98_war1_ended
+		set_global_flag = ms98_war1_prc_victory
+		set_global_flag = ms98_interwar_active
+		clr_global_flag = ms98_war1_prc_defeat
+		PRC = {
+			if = { limit = { has_idea = ms98_act3_bohai_treaty_shackles } remove_ideas = ms98_act3_bohai_treaty_shackles }
+			set_country_flag = ms98_route_v1
+			set_country_flag = ms98_act3_route_chosen
+		}
+		every_country = {
+			limit = { OR = { tag = PRC tag = USA tag = SOV } }
+			mark_focus_tree_layout_dirty = yes
+		}
+	}
+
+	option = {
+		name = ms98_debug.1.b
+		ai_chance = { factor = 0 }
+		ms98_debug_clear_act3_routes = yes
+		ms98_debug_reunify_china_d4 = yes
+		set_global_flag = ms98_war1_ended
+		set_global_flag = ms98_war1_prc_victory
+		set_global_flag = ms98_interwar_active
+		clr_global_flag = ms98_war1_prc_defeat
+		PRC = {
+			if = { limit = { has_idea = ms98_act3_bohai_treaty_shackles } remove_ideas = ms98_act3_bohai_treaty_shackles }
+			set_country_flag = ms98_route_v2
+			set_country_flag = ms98_act3_route_chosen
+		}
+		every_country = {
+			limit = { OR = { tag = PRC tag = USA tag = SOV } }
+			mark_focus_tree_layout_dirty = yes
+		}
+	}
+
+	option = {
+		name = ms98_debug.1.c
+		ai_chance = { factor = 0 }
+		ms98_debug_clear_act3_routes = yes
+		ms98_debug_reunify_china_d4 = yes
+		set_global_flag = ms98_war1_ended
+		set_global_flag = ms98_war1_prc_victory
+		set_global_flag = ms98_interwar_active
+		clr_global_flag = ms98_war1_prc_defeat
+		PRC = {
+			if = { limit = { has_idea = ms98_act3_bohai_treaty_shackles } remove_ideas = ms98_act3_bohai_treaty_shackles }
+			set_country_flag = ms98_route_v3
+			set_country_flag = ms98_act3_route_chosen
+		}
+		every_country = {
+			limit = { OR = { tag = PRC tag = USA tag = SOV } }
+			mark_focus_tree_layout_dirty = yes
+		}
+	}
+
+	option = {
+		name = ms98_debug.1.d_opt
+		ai_chance = { factor = 0 }
+		ms98_debug_clear_act3_routes = yes
+		ms98_debug_reunify_china_d4 = yes
+		set_global_flag = ms98_war1_ended
+		set_global_flag = ms98_war1_prc_victory
+		set_global_flag = ms98_interwar_active
+		clr_global_flag = ms98_war1_prc_defeat
+		PRC = {
+			if = { limit = { has_idea = ms98_act3_bohai_treaty_shackles } remove_ideas = ms98_act3_bohai_treaty_shackles }
+			set_country_flag = ms98_route_v4
+			set_country_flag = ms98_act3_route_chosen
+		}
+		every_country = {
+			limit = { OR = { tag = PRC tag = USA tag = SOV } }
+			mark_focus_tree_layout_dirty = yes
+		}
+	}
+
+	option = {
+		name = ms98_debug.1.e
+		ai_chance = { factor = 0 }
+		country_event = { id = ms98_debug.2 }
+	}
+}
+
+# ==============================================================================
+# 2. Act III Route Direct Switcher (Page 2/2: Defeat Routes D1-D4)
+# ==============================================================================
+country_event = {
+	id = ms98_debug.2
+	title = ms98_debug.2.t
+	desc = ms98_debug.2.d
+	picture = GFX_report_event_ms98_fsbj_radar_ruins
+
+	is_triggered_only = yes
+
+	option = {
+		name = ms98_debug.2.a
+		ai_chance = { factor = 0 }
+		ms98_debug_clear_act3_routes = yes
+		ms98_debug_reunify_china_d4 = yes
+		set_global_flag = ms98_war1_ended
+		set_global_flag = ms98_war1_prc_defeat
+		set_global_flag = ms98_interwar_active
+		clr_global_flag = ms98_war1_prc_victory
+		PRC = {
+			if = { limit = { NOT = { has_idea = ms98_act3_bohai_treaty_shackles } } add_ideas = ms98_act3_bohai_treaty_shackles }
+			if = { limit = { has_character = ms98_PRC_general_zhuang } promote_character = ms98_PRC_general_zhuang }
+			set_country_flag = ms98_route_d1
+			set_country_flag = ms98_act3_route_chosen
+		}
+		ms98_act3_enter_d1_black_shield = yes
+		every_country = {
+			limit = { OR = { tag = PRC tag = USA tag = SOV } }
+			mark_focus_tree_layout_dirty = yes
+		}
+	}
+
+	option = {
+		name = ms98_debug.2.b
+		ai_chance = { factor = 0 }
+		ms98_debug_clear_act3_routes = yes
+		ms98_debug_reunify_china_d4 = yes
+		set_global_flag = ms98_war1_ended
+		set_global_flag = ms98_war1_prc_defeat
+		set_global_flag = ms98_interwar_active
+		clr_global_flag = ms98_war1_prc_victory
+		PRC = {
+			if = { limit = { NOT = { has_idea = ms98_act3_bohai_treaty_shackles } } add_ideas = ms98_act3_bohai_treaty_shackles }
+			set_country_flag = ms98_route_d2
+			set_country_flag = ms98_act3_route_chosen
+		}
+		ms98_act3_enter_d2_third_front = yes
+		every_country = {
+			limit = { OR = { tag = PRC tag = USA tag = SOV } }
+			mark_focus_tree_layout_dirty = yes
+		}
+	}
+
+	option = {
+		name = ms98_debug.2.c
+		ai_chance = { factor = 0 }
+		ms98_debug_clear_act3_routes = yes
+		ms98_debug_reunify_china_d4 = yes
+		set_global_flag = ms98_war1_ended
+		set_global_flag = ms98_war1_prc_defeat
+		set_global_flag = ms98_interwar_active
+		clr_global_flag = ms98_war1_prc_victory
+		PRC = {
+			if = { limit = { NOT = { has_idea = ms98_act3_bohai_treaty_shackles } } add_ideas = ms98_act3_bohai_treaty_shackles }
+			set_country_flag = ms98_route_d3
+			set_country_flag = ms98_act3_route_chosen
+		}
+		ms98_act3_enter_d3_capitalist_shanghai = yes
+		every_country = {
+			limit = { OR = { tag = PRC tag = USA tag = SOV } }
+			mark_focus_tree_layout_dirty = yes
+		}
+	}
+
+	option = {
+		name = ms98_debug.2.d_opt
+		ai_chance = { factor = 0 }
+		ms98_debug_clear_act3_routes = yes
+		set_global_flag = ms98_war1_ended
+		set_global_flag = ms98_war1_prc_defeat
+		set_global_flag = ms98_interwar_active
+		clr_global_flag = ms98_war1_prc_victory
+		PRC = {
+			if = { limit = { NOT = { has_idea = ms98_act3_bohai_treaty_shackles } } add_ideas = ms98_act3_bohai_treaty_shackles }
+			set_country_flag = ms98_route_d4
+			set_country_flag = ms98_act3_route_chosen
+		}
+		if = {
+			limit = { NOT = { has_global_flag = ms98_d4_shattered } }
+			ms98_act3_shatter_china_d4 = yes
+		}
+		every_country = {
+			limit = { OR = { tag = PRC tag = USA tag = SOV } }
+			mark_focus_tree_layout_dirty = yes
+		}
+	}
+
+	option = {
+		name = ms98_debug.2.e
+		ai_chance = { factor = 0 }
+		country_event = { id = ms98_debug.1 }
+	}
+}
+
+# ==============================================================================
+# 3. Act II Story Beat Selector (Page 1/2: FSBJ Core Nodes)
+# ==============================================================================
+country_event = {
+	id = ms98_debug.10
+	title = ms98_debug.10.t
+	desc = ms98_debug.10.d
+	picture = GFX_report_event_ms98_fsbj_alert_2001
+
+	is_triggered_only = yes
+
+	option = {
+		name = ms98_debug.10.a
+		ai_chance = { factor = 0 }
+		set_global_flag = ms98_fsbj_ev2_fired
+		PRC = { country_event = { id = ms98_fsbj.2 } }
+	}
+
+	option = {
+		name = ms98_debug.10.b
+		ai_chance = { factor = 0 }
+		set_global_flag = ms98_fsbj_ev6_fired
+		PRC = { country_event = { id = ms98_fsbj.6 } }
+	}
+
+	option = {
+		name = ms98_debug.10.c
+		ai_chance = { factor = 0 }
+		set_global_flag = ms98_fsbj_ev8_fired
+		PRC = { country_event = { id = ms98_fsbj.8 } }
+	}
+
+	option = {
+		name = ms98_debug.10.d_opt
+		ai_chance = { factor = 0 }
+		set_global_flag = ms98_fsbj_ev11_fired
+		set_global_flag = ms98_fsbj_ev12_fired
+		PRC = {
+			country_event = { id = ms98_fsbj.11 }
+			country_event = { id = ms98_fsbj.12 hours = 2 }
+		}
+	}
+
+	option = {
+		name = ms98_debug.10.e
+		ai_chance = { factor = 0 }
+		country_event = { id = ms98_debug.11 }
+	}
+}
+
+# ==============================================================================
+# 4. Act II Theater Landing & Russian Offensive Tester (Page 2/2)
+# ==============================================================================
+country_event = {
+	id = ms98_debug.11
+	title = ms98_debug.11.t
+	desc = ms98_debug.11.d
+	picture = GFX_report_event_ms98_yellow_sea
+
+	is_triggered_only = yes
+
+	option = {
+		name = ms98_debug.11.a
+		ai_chance = { factor = 0 }
+		ms98_nato_tianjin_main_landing = yes
+		ms98_nato_tianjin_reinforcement_wave = yes
+	}
+
+	option = {
+		name = ms98_debug.11.b
+		ai_chance = { factor = 0 }
+		ms98_nato_coastal_landing_wave_qingdao = yes
+		ms98_nato_coastal_landing_wave_shanghai = yes
+		ms98_nato_coastal_landing_wave_fuzhou = yes
+		ms98_nato_coastal_landing_wave_dalian = yes
+		ms98_nato_coastal_landing_wave_guangzhou = yes
+	}
+
+	option = {
+		name = ms98_debug.11.c
+		ai_chance = { factor = 0 }
+		ms98_sov_liaoning_offensive_launch = yes
+		ms98_sov_liaoning_second_echelon = yes
+	}
+
+	option = {
+		name = ms98_debug.11.d_opt
+		ai_chance = { factor = 0 }
+		country_event = { id = ms98_debug.10 }
+	}
+}
+
+# ==============================================================================
+# 5. Full Spectrum Jamming 24-Chapter Lore Browser
+# ==============================================================================
+country_event = {
+	id = ms98_debug.20
+	title = ms98_debug.20.t
+	desc = ms98_debug.20.d
+	picture = GFX_report_event_ms98_fsbj_alert_2001
+
+	is_triggered_only = yes
+
+	option = {
+		name = ms98_debug.20.a
+		ai_chance = { factor = 0 }
+		PRC = {
+			country_event = { id = ms98_fsbj_lore.1 }
+			country_event = { id = ms98_fsbj_lore.2 hours = 1 }
+		}
+	}
+
+	option = {
+		name = ms98_debug.20.b
+		ai_chance = { factor = 0 }
+		PRC = {
+			country_event = { id = ms98_fsbj_lore.3 }
+			country_event = { id = ms98_fsbj_lore.4 hours = 1 }
+			country_event = { id = ms98_fsbj_lore.6 hours = 2 }
+			country_event = { id = ms98_fsbj_lore.8 hours = 3 }
+		}
+	}
+
+	option = {
+		name = ms98_debug.20.c
+		ai_chance = { factor = 0 }
+		PRC = {
+			country_event = { id = ms98_fsbj_lore.9 }
+			country_event = { id = ms98_fsbj_lore.10 hours = 1 }
+			country_event = { id = ms98_fsbj_lore.11 hours = 2 }
+			country_event = { id = ms98_fsbj_lore.12 hours = 3 }
+		}
+	}
+
+	option = {
+		name = ms98_debug.20.d_opt
+		ai_chance = { factor = 0 }
+		PRC = {
+			country_event = { id = ms98_fsbj_lore.13 }
+			country_event = { id = ms98_fsbj_lore.16 hours = 1 }
+			country_event = { id = ms98_fsbj_lore.19 hours = 2 }
+			country_event = { id = ms98_fsbj_lore.24 hours = 3 }
+		}
+	}
+
+	option = {
+		name = ms98_debug.20.e
+		ai_chance = { factor = 0 }
+	}
+}

@@ -13,22 +13,27 @@ ms98_sub_mechanized_ifv = {
 		base = 10
 	}
 	enable_tactic = tactic_overwhelming_fire
-	category_all_infantry = { breakthrough = 0.10 }
+	category_all_infantry = { breakthrough = 0.12 }
+	category_vehicle_infantry = { max_organisation = 6 }
 	rewards = {
 		ifv_gunnery = {
-			category_vehicle_infantry = { soft_attack = 0.08 }
+			category_vehicle_infantry = { soft_attack = 0.12 ap_attack = 0.12 }
+			coordination_bonus = 0.05
 		}
 		mounted_assault = {
-			category_all_infantry = { max_organisation = 8 maximum_speed = 0.08 }
+			category_all_infantry = { max_organisation = 10 maximum_speed = 0.10 breakthrough = 0.08 }
+			org_loss_when_moving = -0.08
 		}
 		squad_atgm = {
-			category_vehicle_infantry = { hard_attack = 0.12 max_organisation = 10 }
+			category_vehicle_infantry = { hard_attack = 0.16 ap_attack = 0.15 max_organisation = 10 }
 		}
 		night_thermal_optics = {
-			category_all_infantry = { breakthrough = 0.08 defense = 0.08 }
+			land_night_attack = 0.12
+			category_all_infantry = { breakthrough = 0.10 defense = 0.10 }
 		}
 		combined_brigade_drill = {
-			category_all_infantry = { max_organisation = 10 maximum_speed = 0.12 }
+			category_all_infantry = { max_organisation = 12 maximum_speed = 0.14 soft_attack = 0.08 }
+			land_reinforce_rate = 0.02
 		}
 	}
 }
@@ -47,24 +52,29 @@ ms98_sub_urban_fortress_defense = {
 	ai_will_do = {
 		base = 10
 	}
-	category_all_infantry = { entrenchment = 0.20 }
-	category_all_infantry = { supply_consumption = -0.01 }
+	category_all_infantry = { entrenchment = 0.25 supply_consumption = -0.02 }
+	dig_in_speed_factor = 0.15
 	rewards = {
 		rubble_barricades = {
-			dig_in_speed_factor = 0.12
+			dig_in_speed_factor = 0.15
+			max_dig_in = 3
+			production_speed_bunker_factor = 0.15
 		}
 		elastic_city_cells = {
-			category_all_infantry = { max_organisation = 10 defense = 0.12 }
+			category_all_infantry = { max_organisation = 12 defense = 0.15 }
+			pocket_penalty = -0.10
 		}
 		bunker_linkages = {
-			category_all_infantry = { entrenchment = 0.25 }
+			category_all_infantry = { entrenchment = 0.30 }
+			cas_damage_reduction = 0.12
 		}
 		fire_sack_ambush = {
-			category_all_infantry = { hard_attack = 0.10 soft_attack = 0.08 }
+			category_all_infantry = { hard_attack = 0.14 soft_attack = 0.12 ap_attack = 0.10 }
 		}
 		attrition_endurance = {
-			dig_in_speed_factor = 0.18
-			max_dig_in_factor = 0.10
+			dig_in_speed_factor = 0.20
+			max_dig_in_factor = 0.15
+			category_all_infantry = { default_morale = 0.12 }
 		}
 	}
 }
@@ -83,23 +93,27 @@ ms98_sub_light_mobile_infantry = {
 	ai_will_do = {
 		base = 10
 	}
-	category_all_infantry = { supply_consumption = -0.02 }
+	category_all_infantry = { supply_consumption = -0.03 maximum_speed = 0.08 }
+	out_of_supply_factor = -0.10
 	rewards = {
 		austere_field_rations = {
-			supply_consumption_factor = -0.08
+			supply_consumption_factor = -0.10
+			no_supply_grace = 36
 		}
 		compact_assault_widths = {
-			infantry = { combat_width = -0.2 }
+			infantry = { combat_width = -0.2 soft_attack = 0.08 }
+			category_light_infantry = { breakthrough = 0.10 }
 		}
 		veteran_rotation = {
-			category_all_infantry = { experience_loss_factor = -0.02 }
+			category_all_infantry = { experience_loss_factor = -0.04 casualty_trickleback = 0.08 }
 		}
 		continuous_ebbs = {
-			category_all_infantry = { default_morale = 0.12 soft_attack = 0.08 }
+			category_all_infantry = { default_morale = 0.15 soft_attack = 0.12 defense = 0.08 }
 		}
 		march_recovery = {
-			org_loss_when_moving = -0.15
-			land_reinforce_rate = 0.02
+			org_loss_when_moving = -0.18
+			land_reinforce_rate = 0.03
+			land_night_attack = 0.10
 		}
 	}
 }

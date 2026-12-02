@@ -1,0 +1,92 @@
+on_actions = {
+	on_daily_PRC = {
+		effect = {
+			# 1. War 1 Defeat Interception (prevents vanilla Game Over and enters Act III Defeat Routes)
+			if = {
+				limit = {
+					has_global_flag = ms98_fsbj_war_started
+					NOT = { has_global_flag = ms98_war1_ended }
+					PRC = {
+						has_war_with = USA
+						OR = {
+							surrender_progress > 0.58
+							AND = {
+								surrender_progress > 0.38
+								NOT = { controls_state = 608 }
+								NOT = { controls_state = 716 }
+							}
+						}
+					}
+				}
+				ms98_trigger_war1_prc_defeat = yes
+			}
+
+			# 2. War 1 Theater Victory Detection
+			if = {
+				limit = {
+					has_global_flag = ms98_fsbj_war_started
+					NOT = { has_global_flag = ms98_war1_ended }
+					PRC = {
+						has_war_with = USA
+						controls_state = 608
+						controls_state = 609
+						controls_state = 716
+						controls_state = 743
+						controls_state = 613
+						controls_state = 745
+						controls_state = 595
+						controls_state = 592
+						OR = {
+							controls_state = 524
+							SOV = { has_capitulated = yes }
+							AND = {
+								controls_state = 525
+								controls_state = 408
+							}
+						}
+					}
+				}
+				ms98_trigger_war1_prc_victory = yes
+			}
+
+			# 3. War 2 Interwar Escalation Deadline (4.5-year dynamic fallback after War I ends)
+			if = {
+				limit = {
+					has_global_flag = ms98_interwar_active
+					NOT = { has_global_flag = ms98_war2_started }
+					NOT = { has_global_flag = ms98_interwar_escalation_cooldown }
+					country_exists = USA
+				}
+				ms98_launch_war2_showdown = yes
+			}
+
+			# 4. War 2 Final Victory Detection
+			if = {
+				limit = {
+					has_global_flag = ms98_war2_started
+					NOT = { has_global_flag = ms98_war2_ended }
+					PRC = {
+						has_war_with = USA
+						controls_state = 608
+						controls_state = 609
+						controls_state = 613
+						controls_state = 716
+						controls_state = 524
+						OR = {
+							USA = { has_capitulated = yes }
+							AND = {
+								controls_state = 526
+								OR = {
+									controls_state = 282
+									controls_state = 638
+									controls_state = 629
+								}
+							}
+						}
+					}
+				}
+				ms98_trigger_war2_final_victory = yes
+			}
+		}
+	}
+}

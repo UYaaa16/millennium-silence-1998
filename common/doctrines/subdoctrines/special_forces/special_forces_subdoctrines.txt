@@ -13,27 +13,33 @@ ms98_sub_airborne_assault_corps = {
 	ai_will_do = {
 		base = 10
 	}
-	paratroopers = { max_organisation = 8 }
+	category_paratroopers = { max_organisation = 10 }
+	paratrooper_aa_defense = 0.15
 	rewards = {
 		airdrop_bmd_doctrine = {
 			mastery = 60
-			paratroopers = { breakthrough = 0.12 }
+			category_paratroopers = { breakthrough = 0.16 hard_attack = 0.10 }
+			paradrop_organization_factor = 0.12
 		}
 		night_gps_drops = {
 			mastery = 60
-			paratroopers = { max_organisation = 8 }
+			category_paratroopers = { max_organisation = 10 initiative = 0.06 }
+			paratrooper_weight_factor = -0.25
 		}
 		airhead_perimeter = {
 			mastery = 60
-			paratroopers = { defense = 0.12 }
+			category_paratroopers = { defense = 0.16 default_morale = 0.10 }
+			paratrooper_aa_defense = 0.15
 		}
 		austere_para_sustainment = {
 			mastery = 60
-			special_forces_no_supply_grace = 24
+			special_forces_no_supply_grace = 36
+			extra_paratrooper_supply_grace = 36
 		}
 		strategic_sky_shield = {
 			mastery = 60
-			paratroopers = { soft_attack = 0.12 combat_width = -0.2 }
+			category_paratroopers = { soft_attack = 0.16 combat_width = -0.2 }
+			paratroopers_special_forces_contribution_factor = -0.20
 		}
 	}
 }
@@ -53,27 +59,34 @@ ms98_sub_amphibious_marine_raiders = {
 	ai_will_do = {
 		base = 10
 	}
-	marines = { max_organisation = 8 }
+	marine = { max_organisation = 10 }
+	naval_invasion_division_cap = 6
 	rewards = {
 		aav_wave_assault = {
 			mastery = 60
-			marines = { breakthrough = 0.12 }
+			marine = { breakthrough = 0.16 maximum_speed = 0.08 }
+			naval_invasion_planning_bonus_speed = 0.15
 		}
 		obstacle_demolition_divers = {
 			mastery = 60
-			marines = { soft_attack = 0.10 }
+			marine = { soft_attack = 0.14 }
+			naval_invasion_prep_days = -5
 		}
 		beachhead_hold_grit = {
 			mastery = 60
-			marines = { defense = 0.12 }
+			marine = { defense = 0.16 default_morale = 0.10 }
+			extra_marine_supply_grace = 36
 		}
 		hovercraft_rapid_land = {
 			mastery = 60
-			marines = { max_organisation = 10 }
+			marine = { max_organisation = 12 }
+			naval_invasion_division_cap = 8
+			shore_bombardment_bonus = 0.15
 		}
 		island_hopping_mastery = {
 			mastery = 60
-			marines = { soft_attack = 0.10 hard_attack = 0.10 }
+			marine = { soft_attack = 0.14 hard_attack = 0.14 }
+			marines_special_forces_contribution_factor = -0.20
 		}
 	}
 }
@@ -93,28 +106,32 @@ ms98_sub_alpine_arctic_troops = {
 	ai_will_do = {
 		base = 10
 	}
-	acclimatization_cold_climate_gain_factor = 0.20
+	acclimatization_cold_climate_gain_factor = 0.25
+	category_mountaineers = { max_organisation = 6 }
 	rewards = {
 		cold_weather_gear = {
 			mastery = 60
-			acclimatization_cold_climate_gain_factor = 0.15
-			special_forces_out_of_supply_factor = -0.10
+			acclimatization_cold_climate_gain_factor = 0.20
+			special_forces_out_of_supply_factor = -0.14
+			category_mountaineers = { supply_consumption = -0.05 }
 		}
 		ridge_fire_positions = {
 			mastery = 60
-			mountaineers = { defense = 0.12 }
+			category_mountaineers = { defense = 0.16 default_morale = 0.10 }
 		}
 		narrow_pass_width = {
 			mastery = 60
 			mountaineers = { combat_width = -0.2 }
+			category_mountaineers = { breakthrough = 0.10 }
 		}
 		alpine_cohesion = {
 			mastery = 60
-			mountaineers = { max_organisation = 10 }
+			category_mountaineers = { max_organisation = 12 initiative = 0.06 }
+			mountaineers_special_forces_contribution_factor = -0.20
 		}
 		summit_breakthrough = {
 			mastery = 60
-			mountaineers = { soft_attack = 0.12 breakthrough = 0.10 }
+			category_mountaineers = { soft_attack = 0.16 breakthrough = 0.14 hard_attack = 0.10 }
 		}
 	}
 }
@@ -134,31 +151,36 @@ ms98_sub_deep_recon_rangers = {
 	ai_will_do = {
 		base = 10
 	}
-	acclimatization_hot_climate_gain_factor = 0.15
-	acclimatization_cold_climate_gain_factor = 0.15
+	acclimatization_hot_climate_gain_factor = 0.20
+	acclimatization_cold_climate_gain_factor = 0.20
+	special_forces_attack_factor = 0.08
 	rewards = {
 		laser_target_designators = {
 			mastery = 60
-			category_special_forces = { soft_attack = 0.08 breakthrough = 0.08 }
+			category_special_forces = { soft_attack = 0.12 breakthrough = 0.12 }
+			army_bonus_air_superiority_factor = 0.10
 		}
 		survival_without_lines = {
 			mastery = 60
-			special_forces_out_of_supply_factor = -0.15
-			special_forces_no_supply_grace = 24
+			special_forces_out_of_supply_factor = -0.18
+			special_forces_no_supply_grace = 36
 		}
 		accelerated_selection = {
 			mastery = 60
-			special_forces_training_time_factor = -0.15
-			special_forces_cap = 0.02
+			special_forces_training_time_factor = -0.20
+			special_forces_cap = 0.05
+			rangers_special_forces_contribution_factor = -0.20
 		}
 		all_climate_raiders = {
 			mastery = 60
-			acclimatization_hot_climate_gain_factor = 0.15
-			category_special_forces = { defense = 0.08 }
+			acclimatization_hot_climate_gain_factor = 0.20
+			acclimatization_cold_climate_gain_factor = 0.15
+			category_special_forces = { defense = 0.12 maximum_speed = 0.06 }
 		}
 		tier1_operational_apex = {
 			mastery = 60
-			category_special_forces = { max_organisation = 10 soft_attack = 0.08 }
+			special_forces_attack_factor = 0.12
+			category_special_forces = { max_organisation = 12 soft_attack = 0.12 breakthrough = 0.10 }
 		}
 	}
 }

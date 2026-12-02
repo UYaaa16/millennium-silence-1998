@@ -1,0 +1,190 @@
+add_namespace = ms98_postwar
+add_namespace = ms98_postwar_news
+
+# ==============================================================================
+# PRC Post-War Internal Crisis Chain (ms98_postwar.1..4)
+# ==============================================================================
+
+# 1. Grid & Telecom Burnout After Solar Storm / Heavy Combat
+country_event = {
+	id = ms98_postwar.1
+	title = ms98_postwar.1.t
+	desc = ms98_postwar.1.d
+	picture = GFX_report_event_ms98_fsbj_aurora_sky
+
+	is_triggered_only = yes
+
+	option = {
+		name = ms98_postwar.1.a
+		ai_chance = { base = 60 }
+		add_political_power = -45
+		add_to_variable = { ms98_treasury = -35 }
+		ms98_econ_recalculate = yes
+		add_stability = 0.03
+	}
+
+	option = {
+		name = ms98_postwar.1.b
+		ai_chance = { base = 40 }
+		add_stability = -0.05
+		add_war_support = -0.04
+	}
+}
+
+# 2. Demobilization Strain & Veteran Reintegration
+country_event = {
+	id = ms98_postwar.2
+	title = ms98_postwar.2.t
+	desc = ms98_postwar.2.d
+	picture = GFX_report_event_ms98_fsbj_tank_advance
+
+	is_triggered_only = yes
+
+	option = {
+		name = ms98_postwar.2.a
+		ai_chance = { base = 65 }
+		add_to_variable = { ms98_debt = 90 }
+		ms98_econ_recalculate = yes
+		add_stability = 0.04
+		add_war_support = 0.04
+	}
+
+	option = {
+		name = ms98_postwar.2.b
+		ai_chance = { base = 35 }
+		add_manpower = 40000
+		add_stability = -0.05
+		add_political_power = 25
+	}
+}
+
+# 3. War Fatigue, Accountability & Domestic Protests
+country_event = {
+	id = ms98_postwar.3
+	title = ms98_postwar.3.t
+	desc = ms98_postwar.3.d
+	picture = GFX_report_event_ms98_1998_beijing
+
+	is_triggered_only = yes
+
+	option = {
+		name = ms98_postwar.3.a
+		ai_chance = { base = 60 }
+		add_political_power = -50
+		add_stability = 0.05
+	}
+
+	option = {
+		name = ms98_postwar.3.b
+		ai_chance = { base = 40 }
+		add_stability = -0.06
+		add_war_support = 0.05
+	}
+}
+
+# 4. Global Trade Freeze & Credit Crunch
+country_event = {
+	id = ms98_postwar.4
+	title = ms98_postwar.4.t
+	desc = ms98_postwar.4.d
+	picture = GFX_report_event_ms98_hk_finance
+
+	is_triggered_only = yes
+
+	option = {
+		name = ms98_postwar.4.a
+		ai_chance = { base = 60 }
+		add_to_variable = { ms98_debt = 110 }
+		add_to_variable = { ms98_treasury = 50 }
+		ms98_econ_recalculate = yes
+		add_stability = -0.02
+	}
+
+	option = {
+		name = ms98_postwar.4.b
+		ai_chance = { base = 40 }
+		add_political_power = -40
+		add_war_support = -0.04
+	}
+}
+
+# ==============================================================================
+# USA Post-War Internal Reckoning (ms98_postwar.10)
+# ==============================================================================
+country_event = {
+	id = ms98_postwar.10
+	title = ms98_postwar.10.t
+	desc = ms98_postwar.10.d
+	picture = GFX_report_event_ms98_hk_finance
+
+	is_triggered_only = yes
+
+	option = {
+		name = ms98_postwar.10.a
+		ai_chance = { base = 60 }
+		add_political_power = -80
+		add_stability = -0.04
+		add_to_variable = { ms98_debt = 150 }
+		ms98_econ_recalculate = yes
+	}
+
+	option = {
+		name = ms98_postwar.10.b
+		ai_chance = { base = 40 }
+		add_war_support = -0.06
+		add_stability = -0.06
+	}
+}
+
+# ==============================================================================
+# Global Post-War Exhaustion News (ms98_postwar_news.1..5)
+# ==============================================================================
+news_event = {
+	id = ms98_postwar_news.1
+	title = ms98_postwar_news.1.t
+	desc = ms98_postwar_news.1.d
+	picture = GFX_report_event_ms98_world_rus_default
+	major = yes
+	is_triggered_only = yes
+	option = { name = ms98_postwar_news.1.a }
+}
+
+news_event = {
+	id = ms98_postwar_news.2
+	title = ms98_postwar_news.2.t
+	desc = ms98_postwar_news.2.d
+	picture = GFX_report_event_ms98_world_euro_launch
+	major = yes
+	is_triggered_only = yes
+	option = { name = ms98_postwar_news.2.a }
+}
+
+news_event = {
+	id = ms98_postwar_news.3
+	title = ms98_postwar_news.3.t
+	desc = ms98_postwar_news.3.d
+	picture = GFX_report_event_ms98_world_nagano
+	major = yes
+	is_triggered_only = yes
+	option = { name = ms98_postwar_news.3.a }
+}
+
+news_event = {
+	id = ms98_postwar_news.4
+	title = ms98_postwar_news.4.t
+	desc = ms98_postwar_news.4.d
+	picture = GFX_report_event_ms98_world_kremlin_eve
+	major = yes
+	is_triggered_only = yes
+	option = { name = ms98_postwar_news.4.a }
+}
+
+news_event = {
+	id = ms98_postwar_news.5
+	title = ms98_postwar_news.5.t
+	desc = ms98_postwar_news.5.d
+	picture = GFX_report_event_ms98_parade50
+	major = yes
+	is_triggered_only = yes
+	option = { name = ms98_postwar_news.5.a }
+}

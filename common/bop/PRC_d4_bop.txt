@@ -1,0 +1,100 @@
+PRC_d4_power_balance = {
+	initial_value = 0.0
+	left_side = PRC_d4_far_right_side
+	right_side = PRC_d4_current_gov_side
+	decision_category = PRC_d4_bop_category
+
+	### Contested Center Range
+	range = {
+		id = PRC_d4_bop_contested_range
+		min = -0.15
+		max = 0.15
+		modifier = {
+			stability_factor = -0.05
+			political_power_factor = -0.05
+		}
+	}
+
+	### Left Side: Far-Right Ultranationalists (极右翼复仇派)
+	side = {
+		id = PRC_d4_far_right_side
+		icon = "GFX_bop_ms98_d4_far_right"
+
+		range = {
+			id = PRC_d4_bop_far_right_rising
+			min = -0.65
+			max = -0.15
+			modifier = {
+				war_support_factor = 0.12
+				army_attack_factor = 0.08
+				conscription = 0.015
+				stability_factor = -0.08
+				fascism_drift = 0.08
+			}
+		}
+
+		range = {
+			id = PRC_d4_bop_far_right_supremacy
+			min = -1.00
+			max = -0.65
+			modifier = {
+				war_support_factor = 0.20
+				army_attack_factor = 0.15
+				army_core_attack_factor = 0.12
+				conscription = 0.03
+				justify_war_goal_time = -0.35
+				stability_factor = -0.15
+				consumer_goods_factor = -0.10
+			}
+			on_activate = {
+				if = {
+					limit = { NOT = { has_country_flag = ms98_d4_far_right_won } }
+					set_country_flag = ms98_d4_far_right_won
+					clr_country_flag = ms98_d4_gov_won
+					country_event = { id = ms98_act3.40 }
+				}
+			}
+		}
+	}
+
+	### Right Side: Current Republican Central Government (现存共和中央政府)
+	side = {
+		id = PRC_d4_current_gov_side
+		icon = "GFX_bop_ms98_d4_current_gov"
+
+		range = {
+			id = PRC_d4_bop_gov_consolidating
+			min = 0.15
+			max = 0.65
+			modifier = {
+				stability_factor = 0.10
+				political_power_factor = 0.12
+				industrial_capacity_factory = 0.08
+				army_defence_factor = 0.08
+				communism_drift = 0.08
+			}
+		}
+
+		range = {
+			id = PRC_d4_bop_gov_supremacy
+			min = 0.65
+			max = 1.00
+			modifier = {
+				stability_factor = 0.18
+				political_power_factor = 0.22
+				industrial_capacity_factory = 0.15
+				production_speed_buildings_factor = 0.15
+				army_org_factor = 0.10
+				supply_consumption_factor = -0.10
+			}
+			on_activate = {
+				if = {
+					limit = { NOT = { has_country_flag = ms98_d4_gov_won } }
+					set_country_flag = ms98_d4_gov_won
+					clr_country_flag = ms98_d4_far_right_won
+					country_event = { id = ms98_act3.41 }
+				}
+			}
+		}
+	}
+}

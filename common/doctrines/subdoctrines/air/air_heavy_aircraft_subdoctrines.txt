@@ -12,22 +12,28 @@ ms98_sub_standoff_cruise_strike = {
 	ai_will_do = {
 		base = 10
 	}
-	air_strategic_bomber_bombing_factor = 0.15
+	air_strategic_bomber_bombing_factor = 0.18
+	category_strat_bomber = { air_range = 0.12 }
 	rewards = {
 		rotary_cruise_bays = {
-			air_strategic_bomber_bombing_factor = 0.18
+			air_strategic_bomber_bombing_factor = 0.22
+			category_strat_bomber = { air_bombing = 0.14 }
 		}
 		low_rcs_ingress = {
-			strategic_bomb_visibility = -0.30
+			strategic_bomb_visibility = -0.35
+			air_strategic_bomber_night_penalty = -0.20
 		}
 		bunker_buster_precision = {
-			air_strategic_bomber_defence_factor = 0.15
+			air_strategic_bomber_defence_factor = 0.20
+			category_strat_bomber = { air_defence = 0.12 }
 		}
 		global_tanker_bridge = {
-			air_power_projection_factor = 0.15
+			air_power_projection_factor = 0.18
+			air_range_factor = 0.15
 		}
 		industrial_grid_shock = {
-			air_strategic_bomber_bombing_factor = 0.20
+			air_strategic_bomber_bombing_factor = 0.24
+			air_mission_efficiency = 0.10
 		}
 	}
 }
@@ -46,23 +52,29 @@ ms98_sub_long_range_maritime_patrol = {
 	ai_will_do = {
 		base = 10
 	}
-	naval_detection = 0.10
+	naval_detection = 0.14
+	navy_intel_factor = 0.15
 	rewards = {
 		sonobuoy_barriers = {
-			naval_detection = 0.15
+			naval_detection = 0.18
+			spotting_chance = 0.14
 		}
 		maritime_relay_nodes = {
-			naval_strike_targetting_factor = 0.12
+			naval_strike_targetting_factor = 0.16
+			navy_intel_factor = 0.15
 		}
 		air_sea_corridor_watch = {
-			convoy_escort_efficiency = 0.15
+			convoy_escort_efficiency = 0.18
+			mines_sweeping_by_air_factor = 0.20
 		}
 		endurance_flight_crews = {
-			air_accidents_factor = -0.15
-			air_weather_penalty = -0.10
+			air_accidents_factor = -0.18
+			air_weather_penalty = -0.14
+			air_fuel_consumption_factor = -0.08
 		}
 		oceanic_kill_chain = {
-			air_nav_efficiency = 0.15
+			air_nav_efficiency = 0.18
+			category_maritime_patrol_bomber = { naval_strike_attack = 0.16 naval_strike_targetting = 0.14 }
 		}
 	}
 }

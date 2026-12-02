@@ -17,13 +17,16 @@ ms98_airland_network_warfare = {
 		armor
 		operations
 	}
-	planning_speed = 0.20
-	coordination_bonus = 0.12
+	planning_speed = 0.25
+	coordination_bonus = 0.15
+	army_bonus_air_superiority_factor = 0.12
+	land_reinforce_rate = 0.03
 	enable_tactic = tactic_unexpected_thrust
 	milestones = {
 		{
 			org_loss_when_moving = -0.15
-			land_reinforce_rate = 0.02
+			land_reinforce_rate = 0.03
+			category_vehicle_infantry = { max_organisation = 6 soft_attack = 0.08 }
 			enable_tactic = tactic_delay
 			effect = {
 				if = {
@@ -36,8 +39,9 @@ ms98_airland_network_warfare = {
 			}
 		}
 		{
-			planning_speed = 0.15
-			coordination_bonus = 0.10
+			planning_speed = 0.20
+			coordination_bonus = 0.12
+			cas_damage_reduction = 0.10
 			enable_tactic = tactic_overwhelming_fire
 			effect = {
 				if = {
@@ -51,7 +55,7 @@ ms98_airland_network_warfare = {
 		}
 		{
 			additional_brigade_column_size = 1
-			category_all_armor = { breakthrough = 0.12 }
+			category_all_armor = { breakthrough = 0.16 soft_attack = 0.10 max_organisation = 6 }
 			enable_tactic = tactic_blitz
 			effect = {
 				if = {
@@ -64,8 +68,10 @@ ms98_airland_network_warfare = {
 			}
 		}
 		{
-			command_power_gain = 0.25
-			category_regimental_support_battalions = { max_organisation = 10 breakthrough = 0.10 }
+			command_power_gain = 0.35
+			max_planning = 0.15
+			army_bonus_air_superiority_factor = 0.15
+			category_regimental_support_battalions = { max_organisation = 12 breakthrough = 0.12 }
 			enable_tactic = tactic_backhand_blow
 			effect = {
 				if = {
@@ -100,11 +106,14 @@ ms98_combined_firepower_strike = {
 		operations
 	}
 	enable_tactic = tactic_overwhelming_fire
-	category_line_artillery = { soft_attack = 0.12 }
-	category_support_artillery = { soft_attack = 0.08 }
+	category_line_artillery = { soft_attack = 0.18 hard_attack = 0.10 }
+	category_support_artillery = { soft_attack = 0.14 hard_attack = 0.08 }
+	category_army = { default_morale = 0.08 }
+	supply_consumption_factor = -0.06
 	milestones = {
 		{
 			supply_consumption_factor = -0.10
+			category_all_infantry = { soft_attack = 0.10 defense = 0.08 }
 			enable_tactic = tactic_elastic_defense
 			effect = {
 				if = {
@@ -118,7 +127,8 @@ ms98_combined_firepower_strike = {
 		}
 		{
 			additional_brigade_column_size = 1
-			category_support_battalions = { max_organisation = 10 }
+			category_support_battalions = { max_organisation = 12 soft_attack = 0.10 }
+			category_artillery = { soft_attack = 0.12 breakthrough = 0.12 }
 			enable_tactic = tactic_barrage
 			effect = {
 				if = {
@@ -131,8 +141,9 @@ ms98_combined_firepower_strike = {
 			}
 		}
 		{
-			category_army = { default_morale = 0.10 }
-			category_regimental_support_battalions = { soft_attack = 0.08 hard_attack = 0.08 }
+			land_night_attack = 0.12
+			category_army = { default_morale = 0.12 }
+			category_regimental_support_battalions = { soft_attack = 0.12 hard_attack = 0.12 }
 			enable_tactic = tactic_delay
 			effect = {
 				if = {
@@ -145,8 +156,9 @@ ms98_combined_firepower_strike = {
 			}
 		}
 		{
-			planning_decay_rate_factor = -0.15
-			category_army = { default_morale = 0.15 }
+			planning_decay_rate_factor = -0.20
+			coordination_bonus = 0.10
+			category_army = { default_morale = 0.15 max_organisation = 6 }
 			enable_tactic = tactic_tactical_withdrawal
 			effect = {
 				if = {
@@ -180,13 +192,16 @@ ms98_deep_operations_assault = {
 		armor
 		operations
 	}
-	army_speed_factor = 0.10
-	max_planning = 0.10
+	army_speed_factor = 0.12
+	max_planning = 0.12
+	org_loss_when_moving = -0.15
+	category_all_armor = { breakthrough = 0.15 max_organisation = 5 }
 	enable_tactic = tactic_planned_attack
 	milestones = {
 		{
 			additional_brigade_column_size = 1
-			org_loss_when_moving = -0.10
+			org_loss_when_moving = -0.12
+			category_vehicle_infantry = { maximum_speed = 0.10 breakthrough = 0.10 }
 			enable_tactic = tactic_blitz
 			effect = {
 				if = {
@@ -199,8 +214,9 @@ ms98_deep_operations_assault = {
 			}
 		}
 		{
-			category_line_artillery = { breakthrough = 0.10 }
-			land_reinforce_rate = 0.02
+			category_line_artillery = { breakthrough = 0.14 maximum_speed = 0.08 }
+			land_reinforce_rate = 0.03
+			planning_speed = 0.15
 			enable_tactic = tactic_barrage
 			effect = {
 				if = {
@@ -213,7 +229,7 @@ ms98_deep_operations_assault = {
 			}
 		}
 		{
-			category_tanks = { breakthrough = 0.15 maximum_speed = 0.10 }
+			category_tanks = { breakthrough = 0.20 maximum_speed = 0.12 hard_attack = 0.10 soft_attack = 0.10 }
 			enable_tactic = tactic_breakthrough
 			effect = {
 				if = {
@@ -226,8 +242,10 @@ ms98_deep_operations_assault = {
 			}
 		}
 		{
-			max_command_power = 30
-			coordination_bonus = 0.12
+			max_command_power = 40
+			coordination_bonus = 0.14
+			no_supply_grace = 48
+			army_speed_factor = 0.08
 			enable_tactic = tactic_backhand_blow
 			effect = {
 				if = {
@@ -261,13 +279,18 @@ ms98_asymmetric_hybrid_defense = {
 		armor
 		operations
 	}
+	max_dig_in = 6
+	dig_in_speed_factor = 0.20
+	land_night_attack = 0.12
 	no_supply_grace = 48
-	out_of_supply_factor = -0.15
+	out_of_supply_factor = -0.20
+	conscription = 0.015
 	enable_tactic = tactic_relentless_assault
 	milestones = {
 		{
 			infantry = { combat_width = -0.2 }
-			category_regimental_support_battalions = { supply_consumption = -0.02 default_morale = 0.10 }
+			category_all_infantry = { max_organisation = 8 defense = 0.12 }
+			category_regimental_support_battalions = { supply_consumption = -0.02 default_morale = 0.12 }
 			enable_tactic = tactic_human_wave_tactics
 			effect = {
 				if = {
@@ -281,7 +304,9 @@ ms98_asymmetric_hybrid_defense = {
 		}
 		{
 			additional_brigade_column_size = 1
-			max_dig_in_factor = 0.10
+			max_dig_in_factor = 0.15
+			cas_damage_reduction = 0.15
+			category_anti_air = { air_attack = 0.15 }
 			enable_tactic = tactic_elastic_defense
 			effect = {
 				if = {
@@ -294,7 +319,9 @@ ms98_asymmetric_hybrid_defense = {
 			}
 		}
 		{
-			land_reinforce_rate = 0.03
+			land_reinforce_rate = 0.04
+			pocket_penalty = -0.20
+			category_army = { equipment_capture_factor = 0.08 hard_attack = 0.10 }
 			enable_tactic = tactic_overwhelming_fire
 			effect = {
 				if = {
@@ -307,8 +334,10 @@ ms98_asymmetric_hybrid_defense = {
 			}
 		}
 		{
-			supply_consumption_factor = -0.15
-			minimum_training_level = -0.10
+			supply_consumption_factor = -0.18
+			minimum_training_level = -0.12
+			org_loss_at_low_org_factor = -0.15
+			category_army = { default_morale = 0.15 }
 			enable_tactic = tactic_backhand_blow
 			effect = {
 				if = {

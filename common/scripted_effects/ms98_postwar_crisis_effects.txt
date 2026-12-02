@@ -1,0 +1,194 @@
+# ==============================================================================
+# Millennium Silence 1998 - Global Post-War I Exhaustion & Internal Crisis System
+# Applies to PRC, USA, European NATO, Pacific Allies & Russia regardless of War I outcome
+# ==============================================================================
+
+ms98_trigger_global_postwar_crises = {
+	if = {
+		limit = { NOT = { has_global_flag = ms98_postwar_crises_active } }
+		set_global_flag = ms98_postwar_crises_active
+
+		# 1. China: Post-War Total Exhaustion (regardless of victory or defeat)
+		if = {
+			limit = { country_exists = PRC }
+			PRC = {
+				if = {
+					limit = {
+						NOT = { has_idea = ms98_prc_postwar_exhaustion_idea }
+						NOT = { has_idea = ms98_prc_postwar_recovery_idea }
+					}
+					add_ideas = ms98_prc_postwar_exhaustion_idea
+				}
+				add_stability = -0.08
+				add_war_support = -0.10
+				add_to_variable = { ms98_debt = 180 }
+				ms98_econ_recalculate = yes
+				country_event = { id = ms98_postwar.1 days = 10 }
+				country_event = { id = ms98_postwar.2 days = 45 }
+				country_event = { id = ms98_postwar.3 days = 90 }
+				country_event = { id = ms98_postwar.4 days = 140 }
+			}
+		}
+
+		# 2. USA: Wall Street Shock, Anti-War Unrest & Fiscal Blowout
+		if = {
+			limit = { country_exists = USA }
+			USA = {
+				add_timed_idea = {
+					idea = ms98_usa_postwar_turmoil_idea
+					days = 1460
+				}
+				add_stability = -0.18
+				add_war_support = -0.22
+				add_to_variable = { ms98_debt = 300 }
+				ms98_econ_recalculate = yes
+				country_event = { id = ms98_postwar.10 days = 15 }
+			}
+		}
+
+		# 3. European NATO: General Strikes, Debt Squeeze & Transatlantic Friction
+		every_country = {
+			limit = {
+				NOT = { tag = USA }
+				NOT = { tag = PRC }
+				NOT = { tag = SOV }
+				NOT = { tag = JAP }
+				NOT = { tag = KOR }
+				NOT = { tag = CHI }
+				NOT = { tag = AST }
+				NOT = { tag = PHI }
+				OR = {
+					is_in_faction_with = USA
+					tag = ENG
+					tag = FRA
+					tag = GER
+					tag = ITA
+					tag = POL
+					tag = CAN
+				}
+			}
+			add_timed_idea = {
+				idea = ms98_nato_eu_postwar_fracture_idea
+				days = 1400
+			}
+			add_stability = -0.15
+			add_war_support = -0.20
+		}
+
+		# 4. Pacific Allies: Frontline Infrastructure Shock & Economic Stagnation
+		every_country = {
+			limit = {
+				OR = { tag = JAP tag = KOR tag = CHI tag = AST tag = PHI }
+			}
+			add_timed_idea = {
+				idea = ms98_pacific_allies_shock_idea
+				days = 1400
+			}
+			add_stability = -0.16
+			add_war_support = -0.18
+		}
+
+		# 5. Russia: Siberian Exhaustion & Ruble Crash
+		if = {
+			limit = { country_exists = SOV }
+			SOV = {
+				add_timed_idea = {
+					idea = ms98_sov_postwar_crisis_idea
+					days = 1460
+				}
+				add_stability = -0.20
+				add_war_support = -0.20
+			}
+		}
+
+		# 5b. North Korea: Grid & Rationing Exhaustion
+		if = {
+			limit = { country_exists = PRK }
+			PRK = {
+				add_timed_idea = {
+					idea = ms98_prk_postwar_exhaustion_idea
+					days = 1400
+				}
+				add_stability = -0.14
+				add_war_support = -0.14
+			}
+		}
+
+		# 6. Global Media Chronicles of Mutual Exhaustion
+		news_event = { id = ms98_postwar_news.1 days = 20 }
+		news_event = { id = ms98_postwar_news.5 days = 35 }
+		news_event = { id = ms98_postwar_news.2 days = 55 }
+		news_event = { id = ms98_postwar_news.3 days = 95 }
+		news_event = { id = ms98_postwar_news.4 days = 125 }
+	}
+}
+
+ms98_prc_check_postwar_healing = {
+	PRC = {
+		if = {
+			limit = {
+				has_country_flag = ms98_postwar_healed_grid
+				has_country_flag = ms98_postwar_healed_veterans
+				has_country_flag = ms98_postwar_healed_industry
+			}
+			if = { limit = { has_idea = ms98_prc_postwar_exhaustion_idea } remove_ideas = ms98_prc_postwar_exhaustion_idea }
+			if = { limit = { has_idea = ms98_prc_postwar_recovery_idea } remove_ideas = ms98_prc_postwar_recovery_idea }
+			add_stability = 0.08
+			add_political_power = 50
+		}
+		else_if = {
+			limit = {
+				has_idea = ms98_prc_postwar_exhaustion_idea
+				OR = {
+					has_country_flag = ms98_postwar_healed_grid
+					has_country_flag = ms98_postwar_healed_veterans
+					has_country_flag = ms98_postwar_healed_industry
+				}
+			}
+			swap_ideas = {
+				remove_idea = ms98_prc_postwar_exhaustion_idea
+				add_idea = ms98_prc_postwar_recovery_idea
+			}
+		}
+	}
+}
+
+ms98_downgrade_or_clear_usa_postwar = {
+	if = {
+		limit = { has_idea = ms98_usa_postwar_turmoil_idea }
+		remove_ideas = ms98_usa_postwar_turmoil_idea
+		add_timed_idea = { idea = ms98_usa_postwar_recovery_idea days = 540 }
+	}
+}
+
+ms98_downgrade_or_clear_eu_postwar = {
+	if = {
+		limit = { has_idea = ms98_nato_eu_postwar_fracture_idea }
+		remove_ideas = ms98_nato_eu_postwar_fracture_idea
+		add_timed_idea = { idea = ms98_nato_eu_postwar_recovery_idea days = 540 }
+	}
+}
+
+ms98_downgrade_or_clear_pacific_postwar = {
+	if = {
+		limit = { has_idea = ms98_pacific_allies_shock_idea }
+		remove_ideas = ms98_pacific_allies_shock_idea
+		add_timed_idea = { idea = ms98_pacific_allies_recovery_idea days = 540 }
+	}
+}
+
+ms98_downgrade_or_clear_sov_postwar = {
+	if = {
+		limit = { has_idea = ms98_sov_postwar_crisis_idea }
+		remove_ideas = ms98_sov_postwar_crisis_idea
+		add_timed_idea = { idea = ms98_sov_postwar_recovery_idea days = 540 }
+	}
+}
+
+ms98_downgrade_or_clear_prk_postwar = {
+	if = {
+		limit = { has_idea = ms98_prk_postwar_exhaustion_idea }
+		remove_ideas = ms98_prk_postwar_exhaustion_idea
+		add_timed_idea = { idea = ms98_prk_postwar_recovery_idea days = 540 }
+	}
+}

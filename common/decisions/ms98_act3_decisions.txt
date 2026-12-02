@@ -1,0 +1,230 @@
+political_actions = {
+	ms98_act3_claim_war1_victory = {
+		icon = GFX_decision_generic_nationalism
+
+		visible = {
+			tag = PRC
+			has_global_flag = ms98_fsbj_war_started
+			NOT = { has_global_flag = ms98_war1_ended }
+			has_war_with = USA
+		}
+
+		available = {
+			controls_state = 608
+			controls_state = 609
+			controls_state = 716
+			controls_state = 743
+			controls_state = 613
+			controls_state = 745
+			controls_state = 595
+			controls_state = 592
+			OR = {
+				controls_state = 524
+				SOV = { has_capitulated = yes }
+				AND = {
+					controls_state = 525
+					controls_state = 408
+				}
+			}
+		}
+
+		cost = 25
+		days_re_enable = 0
+
+		complete_effect = {
+			ms98_trigger_war1_prc_victory = yes
+		}
+
+		ai_will_do = {
+			factor = 100
+		}
+	}
+
+	ms98_act3_interwar_pay_reparations = {
+		icon = GFX_decision_generic_prepare_civil_war
+
+		visible = {
+			tag = PRC
+			has_global_flag = ms98_interwar_active
+			has_idea = ms98_act3_bohai_treaty_shackles
+		}
+
+		available = {
+			check_variable = { var = ms98_treasury value = 40 compare = greater_than_or_equals }
+		}
+
+		cost = 15
+		days_re_enable = 90
+
+		complete_effect = {
+			subtract_from_variable = { ms98_treasury = 40 }
+			subtract_from_variable = { ms98_debt = 40 }
+			clamp_variable = { var = ms98_debt min = 0 }
+			ms98_econ_recalculate = yes
+			add_stability = 0.04
+			add_political_power = 25
+		}
+
+		ai_will_do = {
+			factor = 40
+		}
+	}
+
+	ms98_act3_interwar_secret_cache = {
+		icon = GFX_decision_generic_army_support
+
+		visible = {
+			tag = PRC
+			has_global_flag = ms98_interwar_active
+			OR = {
+				has_country_flag = ms98_route_d1
+				has_country_flag = ms98_route_d2
+			}
+		}
+
+		available = {
+			has_command_power > 24
+		}
+
+		cost = 0
+		days_re_enable = 60
+
+		complete_effect = {
+			add_command_power = -25
+			add_equipment_to_stockpile = { type = infantry_equipment amount = 3000 }
+			add_equipment_to_stockpile = { type = artillery_equipment amount = 250 }
+			if = {
+				limit = { has_dlc = "No Step Back" }
+				add_equipment_to_stockpile = { type = medium_tank_chassis_1 variant_name = "ZTZ-88B主战坦克" amount = 120 producer = PRC }
+			}
+			else = {
+				add_equipment_to_stockpile = { type = medium_tank_equipment_1 amount = 120 producer = PRC }
+			}
+		}
+
+		ai_will_do = {
+			factor = 60
+		}
+	}
+
+	ms98_act3_interwar_woo_russia = {
+		icon = GFX_decision_generic_nationalism
+
+		visible = {
+			tag = PRC
+			has_global_flag = ms98_interwar_active
+			OR = {
+				has_country_flag = ms98_route_v1
+				has_country_flag = ms98_route_v3
+			}
+			country_exists = SOV
+			SOV = { is_in_faction_with = USA }
+		}
+
+		available = {
+			NOT = { has_war_with = SOV }
+		}
+
+		cost = 75
+		fire_only_once = yes
+
+		complete_effect = {
+			SOV = { leave_faction = yes }
+			add_political_power = 40
+		}
+
+		ai_will_do = {
+			factor = 50
+		}
+	}
+
+	ms98_postwar_heal_grid = {
+		icon = GFX_decision_generic_construction
+
+		visible = {
+			tag = PRC
+			OR = {
+				has_idea = ms98_prc_postwar_exhaustion_idea
+				has_idea = ms98_prc_postwar_recovery_idea
+			}
+		}
+
+		available = {
+			check_variable = { var = ms98_treasury value = 50 compare = greater_than_or_equals }
+		}
+
+		cost = 40
+		fire_only_once = yes
+
+		complete_effect = {
+			subtract_from_variable = { ms98_treasury = 50 }
+			ms98_econ_recalculate = yes
+			set_country_flag = ms98_postwar_healed_grid
+			add_stability = 0.04
+			ms98_prc_check_postwar_healing = yes
+		}
+
+		ai_will_do = { factor = 90 }
+	}
+
+	ms98_postwar_heal_veterans = {
+		icon = GFX_decision_generic_welfare
+
+		visible = {
+			tag = PRC
+			OR = {
+				has_idea = ms98_prc_postwar_exhaustion_idea
+				has_idea = ms98_prc_postwar_recovery_idea
+			}
+		}
+
+		available = {
+			check_variable = { var = ms98_treasury value = 50 compare = greater_than_or_equals }
+		}
+
+		cost = 40
+		fire_only_once = yes
+
+		complete_effect = {
+			subtract_from_variable = { ms98_treasury = 50 }
+			ms98_econ_recalculate = yes
+			set_country_flag = ms98_postwar_healed_veterans
+			add_stability = 0.06
+			add_war_support = 0.06
+			ms98_prc_check_postwar_healing = yes
+		}
+
+		ai_will_do = { factor = 90 }
+	}
+
+	ms98_postwar_heal_industry = {
+		icon = GFX_decision_generic_industry
+
+		visible = {
+			tag = PRC
+			OR = {
+				has_idea = ms98_prc_postwar_exhaustion_idea
+				has_idea = ms98_prc_postwar_recovery_idea
+			}
+		}
+
+		available = {
+			check_variable = { var = ms98_treasury value = 50 compare = greater_than_or_equals }
+		}
+
+		cost = 40
+		fire_only_once = yes
+
+		complete_effect = {
+			subtract_from_variable = { ms98_treasury = 50 }
+			ms98_econ_recalculate = yes
+			set_country_flag = ms98_postwar_healed_industry
+			army_experience = 30
+			air_experience = 30
+			navy_experience = 30
+			ms98_prc_check_postwar_healing = yes
+		}
+
+		ai_will_do = { factor = 90 }
+	}
+}

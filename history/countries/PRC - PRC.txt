@@ -78,7 +78,21 @@ set_technology = {
 	fuel_refining2 = 1
 	synth_oil_experiments = 1
 	oil_processing = 1
-	rubber_processing = 1
+	rubber_processing = 1
+	ms98_helicopter_1 = 1
+	sp_helicopter_transport_pods_tech = 1
+	sp_helicopter_artillery_observers_tech = 1
+}
+
+# 1998 Army Aviation & Helicopter Stockpile
+add_equipment_to_stockpile = {
+	type = helicopter_equipment_1
+	amount = 180
+	producer = PRC
+}
+if = {
+	limit = { has_dlc = "Gotterdammerung" }
+	complete_special_project = { project = sp:sp_air_helicopter }
 }
 
 if = {
@@ -281,6 +295,7 @@ if = {
 		name = "ZTZ-59D主战坦克"
 		type = medium_tank_chassis_0
 		parent_version = 0
+		obsolete = yes
 		modules = {
 			turret_type_slot = tank_medium_three_man_tank_turret
 			main_armament_slot = tank_medium_cannon
@@ -300,6 +315,7 @@ if = {
 		name = "ZTZ-88B主战坦克"
 		type = medium_tank_chassis_1
 		parent_version = 0
+		icon = "GFX_ms98_ico_88b"
 		modules = {
 			turret_type_slot = tank_medium_three_man_tank_turret
 			main_armament_slot = tank_medium_cannon
@@ -553,3 +569,7 @@ recruit_character = ms98_PRC_jing_zhiyuan
 recruit_character = ms98_PRC_li_xinliang
 recruit_character = ms98_PRC_qian_guoliang
 recruit_character = ms98_PRC_liao_xilong
+recruit_character = ms98_PRC_general_zhuang
+
+recruit_character = ms98_PRC_d3_shanghai_directorate
+recruit_character = ms98_PRC_d4_far_right_marshal

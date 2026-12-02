@@ -12,25 +12,30 @@ ms98_sub_missile_cruiser_salvo = {
 	ai_will_do = {
 		base = 10
 	}
-	navy_capital_ship_attack_factor = 0.10
+	navy_capital_ship_attack_factor = 0.12
+	naval_coordination = 0.08
 	rewards = {
 		vls_salvo_coordination = {
-			heavy_cruiser = { hg_attack = 0.12 }
-			battleship = { hg_attack = 0.12 }
+			heavy_cruiser = { hg_attack = 0.16 lg_attack = 0.12 }
+			battleship = { hg_attack = 0.16 }
 		}
 		ciws_point_defense = {
-			navy_anti_air_attack_factor = 0.12
-			navy_capital_ship_defence_factor = 0.10
+			navy_anti_air_attack_factor = 0.16
+			navy_capital_ship_defence_factor = 0.14
+			naval_torpedo_damage_reduction_factor = 0.10
 		}
 		battle_damage_control = {
-			battleship = { max_organisation = 15 }
-			heavy_cruiser = { max_organisation = 15 }
+			battleship = { max_organisation = 18 max_strength = 0.10 }
+			heavy_cruiser = { max_organisation = 18 max_strength = 0.10 }
 		}
 		long_hull_deployment = {
-			strike_force_movement_org_loss = -0.18
+			strike_force_movement_org_loss = -0.20
+			navy_max_range_factor = 0.12
 		}
 		flagship_command_suite = {
-			navy_capital_ship_attack_factor = 0.12
+			navy_capital_ship_attack_factor = 0.15
+			naval_coordination = 0.12
+			critical_receive_chance = -0.15
 		}
 	}
 }
@@ -49,23 +54,30 @@ ms98_sub_amphibious_flagship_ops = {
 	ai_will_do = {
 		base = 10
 	}
-	navy_capital_ship_defence_factor = 0.10
+	navy_capital_ship_defence_factor = 0.12
+	shore_bombardment_bonus = 0.15
 	rewards = {
 		shore_bombardment_grid = {
-			navy_capital_ship_attack_factor = 0.08
-			heavy_cruiser = { lg_attack = 0.10 }
+			navy_capital_ship_attack_factor = 0.10
+			heavy_cruiser = { lg_attack = 0.14 }
+			shore_bombardment_bonus = 0.20
 		}
 		landing_escort_shield = {
-			convoy_escort_efficiency = 0.15
+			convoy_escort_efficiency = 0.18
+			amphibious_invasion_defence = 0.15
 		}
 		vertical_envelopment_deck = {
-			port_strike = 0.20
+			port_strike = 0.22
+			naval_invasion_planning_bonus_speed = 0.15
 		}
 		underway_replenishment = {
-			navy_max_range_factor = 0.12
+			navy_max_range_factor = 0.16
+			naval_supply_consumption_factor = -0.10
 		}
 		joint_beachmaster_ops = {
-			capital_ship = { max_organisation = 12 }
+			battleship = { max_organisation = 15 }
+			heavy_cruiser = { max_organisation = 15 }
+			naval_morale_factor = 0.12
 		}
 	}
 }

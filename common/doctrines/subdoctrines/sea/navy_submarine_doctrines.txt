@@ -12,23 +12,29 @@ ms98_sub_silent_ambush_subs = {
 	ai_will_do = {
 		base = 10
 	}
-	naval_torpedo_reveal_chance_factor = -0.10
+	naval_torpedo_reveal_chance_factor = -0.12
+	submarine = { sub_visibility = -0.10 }
 	rewards = {
 		anechoic_stealth_crawl = {
-			naval_torpedo_reveal_chance_factor = -0.10
+			naval_torpedo_reveal_chance_factor = -0.15
+			submarine = { sub_visibility = -0.12 }
 		}
 		thermocline_masking = {
-			submarine = { max_organisation = 15 }
+			submarine = { max_organisation = 18 }
+			sub_retreat_speed = 0.15
 		}
 		wire_guided_salvo = {
-			submarine = { torpedo_attack = 0.15 }
+			submarine = { torpedo_attack = 0.18 }
+			naval_torpedo_hit_chance_factor = 0.12
 		}
 		sub_missile_pop = {
-			submarine = { surface_detection = 0.15 }
+			submarine = { surface_detection = 0.18 }
+			naval_torpedo_screen_penetration_factor = 0.12
 		}
 		strait_chokehold = {
-			convoy_raiding_efficiency_factor = 0.15
-			mines_planting_by_fleets_factor = 0.15
+			convoy_raiding_efficiency_factor = 0.18
+			mines_planting_by_fleets_factor = 0.20
+			navy_submarine_attack_factor = 0.12
 		}
 	}
 }
@@ -47,22 +53,28 @@ ms98_sub_blue_water_raider_subs = {
 	ai_will_do = {
 		base = 10
 	}
-	convoy_raiding_efficiency_factor = 0.15
+	convoy_raiding_efficiency_factor = 0.18
+	navy_max_range_factor = 0.12
 	rewards = {
 		extended_patrol_stamina = {
-			navy_max_range_factor = 0.15
+			navy_max_range_factor = 0.18
+			submarine = { supply_consumption = -0.10 }
 		}
 		wolfpack_sat_cueing = {
-			convoy_raiding_efficiency_factor = 0.18
+			convoy_raiding_efficiency_factor = 0.22
+			submarine = { convoy_raiding_coordination = 0.15 }
 		}
 		harbor_ingress_mines = {
-			mines_planting_by_fleets_factor = 0.25
+			mines_planting_by_fleets_factor = 0.28
+			naval_mines_damage_factor = 0.15
 		}
 		evasion_countermeasures = {
-			submarine = { max_organisation = 15 }
+			submarine = { max_organisation = 18 sub_visibility = -0.08 }
+			sub_retreat_speed = 0.15
 		}
 		global_undersea_reach = {
-			submarine = { torpedo_attack = 0.12 surface_detection = 0.12 }
+			submarine = { torpedo_attack = 0.16 surface_detection = 0.16 }
+			navy_submarine_attack_factor = 0.12
 		}
 	}
 }

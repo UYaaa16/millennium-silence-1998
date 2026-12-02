@@ -12,23 +12,29 @@ ms98_sub_aegis_area_defense = {
 	ai_will_do = {
 		base = 10
 	}
-	navy_anti_air_attack_factor = 0.15
+	navy_anti_air_attack_factor = 0.18
+	screening_efficiency = 0.10
 	rewards = {
 		cooperative_engagement = {
-			navy_anti_air_attack_factor = 0.15
+			navy_anti_air_attack_factor = 0.18
+			naval_coordination = 0.10
 		}
 		light_cruiser_screen = {
-			light_cruiser = { max_organisation = 15 anti_air_attack = 0.20 }
+			light_cruiser = { max_organisation = 18 anti_air_attack = 0.25 lg_attack = 0.10 }
 		}
 		destroyer_horizon_watch = {
-			destroyer = { max_organisation = 15 surface_detection = 0.15 }
+			destroyer = { max_organisation = 18 surface_detection = 0.18 }
+			naval_detection = 0.10
 		}
 		mine_countermeasure_lane = {
-			mines_planting_by_fleets_factor = 0.20
-			convoy_escort_efficiency = 0.12
+			mines_planting_by_fleets_factor = 0.22
+			mines_sweeping_by_fleets_factor = 0.22
+			convoy_escort_efficiency = 0.14
 		}
 		screen_integrity = {
-			screen_ship = { max_organisation = 12 lg_attack = 0.10 }
+			light_cruiser = { max_organisation = 14 lg_attack = 0.14 naval_light_gun_hit_chance_factor = 0.10 }
+			destroyer = { max_organisation = 14 lg_attack = 0.14 naval_torpedo_hit_chance_factor = 0.10 }
+			screening_efficiency = 0.12
 		}
 	}
 }
@@ -47,23 +53,29 @@ ms98_sub_asw_hunter_killer = {
 	ai_will_do = {
 		base = 10
 	}
-	convoy_escort_efficiency = 0.15
+	convoy_escort_efficiency = 0.18
+	naval_torpedo_reveal_chance_factor = -0.08
 	rewards = {
 		towed_array_bistatic = {
-			destroyer = { sub_detection = 0.20 }
-			light_cruiser = { sub_detection = 0.15 }
+			destroyer = { sub_detection = 0.25 sub_attack = 0.15 }
+			light_cruiser = { sub_detection = 0.18 }
 		}
 		helo_dipping_sonar = {
-			naval_detection = 0.12
+			naval_detection = 0.16
+			naval_torpedo_damage_reduction_factor = 0.10
 		}
 		transocean_convoy_net = {
-			convoy_escort_efficiency = 0.18
+			convoy_escort_efficiency = 0.22
+			convoy_retreat_speed = 0.15
 		}
 		fast_frigate_pursuit = {
-			strike_force_movement_org_loss = -0.15
+			strike_force_movement_org_loss = -0.18
+			destroyer = { naval_speed = 0.10 }
 		}
 		clear_chokepoints = {
-			screen_ship = { sub_detection = 0.15 max_organisation = 10 }
+			destroyer = { sub_detection = 0.20 sub_attack = 0.15 max_organisation = 12 }
+			light_cruiser = { sub_detection = 0.15 max_organisation = 12 }
+			screening_efficiency = 0.10
 		}
 	}
 }

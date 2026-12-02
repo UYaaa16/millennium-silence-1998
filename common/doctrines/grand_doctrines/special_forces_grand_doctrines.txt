@@ -15,12 +15,16 @@ ms98_sf_joint_tier1_ops = {
 		special_forces_first
 		special_forces_second
 	}
-	category_special_forces = { max_organisation = 10 }
-	special_forces_no_supply_grace = 24
+	special_forces_cap = 0.10
+	special_forces_attack_factor = 0.12
+	special_forces_no_supply_grace = 48
+	special_forces_out_of_supply_factor = -0.20
+	category_special_forces = { max_organisation = 12 }
 	milestones = {
 		{
-			special_forces_cap = 0.03
-			category_special_forces = { acclimatization_hot_climate_gain_factor = 0.10 acclimatization_cold_climate_gain_factor = 0.10 soft_attack = 0.06 breakthrough = 0.06 }
+			special_forces_cap = 0.06
+			special_forces_attack_factor = 0.08
+			category_special_forces = { acclimatization_hot_climate_gain_factor = 0.15 acclimatization_cold_climate_gain_factor = 0.15 soft_attack = 0.10 breakthrough = 0.12 initiative = 0.05 }
 			effect = {
 				if = {
 					limit = { NOT = { has_variable = special_forces_milestone_var } }
@@ -32,8 +36,9 @@ ms98_sf_joint_tier1_ops = {
 			}
 		}
 		{
-			special_forces_cap = 0.03
-			category_special_forces = { acclimatization_hot_climate_gain_factor = 0.10 acclimatization_cold_climate_gain_factor = 0.10 soft_attack = 0.06 defense = 0.06 }
+			special_forces_cap = 0.06
+			army_bonus_air_superiority_factor = 0.10
+			category_special_forces = { acclimatization_hot_climate_gain_factor = 0.15 acclimatization_cold_climate_gain_factor = 0.15 soft_attack = 0.10 defense = 0.12 max_organisation = 8 }
 			effect = {
 				if = {
 					limit = { NOT = { has_variable = special_forces_milestone_var } }
@@ -64,12 +69,17 @@ ms98_sf_rapid_deployment_corps = {
 		special_forces_first
 		special_forces_second
 	}
-	special_forces_cap = 0.05
-	special_forces_training_time_factor = -0.20
+	special_forces_cap = 0.12
+	special_forces_training_time_factor = -0.22
+	naval_invasion_division_cap = 8
+	naval_invasion_planning_bonus_speed = 0.20
 	milestones = {
 		{
-			special_forces_cap = 0.05
-			category_special_forces = { soft_attack = 0.06 }
+			special_forces_cap = 0.08
+			extra_marine_supply_grace = 48
+			extra_paratrooper_supply_grace = 48
+			paradrop_organization_factor = 0.15
+			category_special_forces = { soft_attack = 0.10 maximum_speed = 0.08 }
 			effect = {
 				if = {
 					limit = { NOT = { has_variable = special_forces_milestone_var } }
@@ -81,8 +91,11 @@ ms98_sf_rapid_deployment_corps = {
 			}
 		}
 		{
-			special_forces_cap = 0.05
-			category_special_forces = { max_organisation = 6 }
+			special_forces_cap = 0.08
+			shore_bombardment_bonus = 0.20
+			acclimatization_cold_climate_gain_factor = 0.15
+			acclimatization_hot_climate_gain_factor = 0.15
+			category_special_forces = { max_organisation = 10 breakthrough = 0.10 }
 			effect = {
 				if = {
 					limit = { NOT = { has_variable = special_forces_milestone_var } }

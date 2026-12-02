@@ -1,0 +1,360 @@
+PRC_d1_black_shield_ops_category = {
+	PRC_d1_op_ghost_tank_assembly = {
+		icon = GFX_decision_generic_tank
+
+		visible = {
+			has_country_flag = ms98_route_d1
+		}
+
+		available = {
+			always = yes
+		}
+
+		cost = 35
+		days_re_enable = 75
+
+		complete_effect = {
+			if = {
+				limit = { has_dlc = "No Step Back" }
+				add_equipment_to_stockpile = { type = medium_tank_chassis_1 variant_name = "ZTZ-99 主战坦克" amount = 180 producer = PRC }
+			}
+			else = {
+				add_equipment_to_stockpile = { type = medium_tank_equipment_1 amount = 180 producer = PRC }
+			}
+			add_equipment_to_stockpile = { type = mechanized_equipment amount = 250 producer = PRC }
+			custom_effect_tooltip = ms98_d1_readiness_gain_tt
+			custom_effect_tooltip = ms98_d1_suspicion_rise_tt
+			add_to_variable = { ms98_d1_shadow_readiness = 15 }
+			add_to_variable = { ms98_d1_nato_suspicion = 22 }
+			ms98_d1_check_nato_inspection = yes
+		}
+
+		ai_will_do = { factor = 45 }
+	}
+
+	PRC_d1_op_smuggle_russian_avionics = {
+		icon = GFX_decision_generic_air
+
+		visible = {
+			has_country_flag = ms98_route_d1
+		}
+
+		available = {
+			always = yes
+		}
+
+		cost = 40
+		days_re_enable = 90
+
+		complete_effect = {
+			air_experience = 30
+			army_experience = 25
+			add_equipment_to_stockpile = { type = helicopter_equipment_1 amount = 120 producer = PRC }
+			custom_effect_tooltip = ms98_d1_readiness_gain_tt
+			custom_effect_tooltip = ms98_d1_suspicion_rise_tt
+			add_to_variable = { ms98_d1_shadow_readiness = 12 }
+			add_to_variable = { ms98_d1_nato_suspicion = 16 }
+			ms98_d1_check_nato_inspection = yes
+		}
+
+		ai_will_do = { factor = 40 }
+	}
+
+	PRC_d1_op_infiltrate_coastal_dmz = {
+		icon = GFX_decision_generic_prepare_civil_war
+
+		visible = {
+			has_country_flag = ms98_route_d1
+		}
+
+		available = {
+			has_command_power > 19
+		}
+
+		cost = 30
+		days_re_enable = 90
+
+		complete_effect = {
+			add_command_power = -20
+			add_command_power = 25
+			add_equipment_to_stockpile = { type = infantry_equipment amount = 6000 producer = PRC }
+			add_equipment_to_stockpile = { type = artillery_equipment amount = 300 producer = PRC }
+			custom_effect_tooltip = ms98_d1_readiness_gain_tt
+			custom_effect_tooltip = ms98_d1_suspicion_rise_tt
+			add_to_variable = { ms98_d1_shadow_readiness = 18 }
+			add_to_variable = { ms98_d1_nato_suspicion = 20 }
+			ms98_d1_check_nato_inspection = yes
+		}
+
+		ai_will_do = { factor = 40 }
+	}
+
+	PRC_d1_op_decoy_scrap_inspection = {
+		icon = GFX_decision_generic_political_discourse
+
+		visible = {
+			has_country_flag = ms98_route_d1
+		}
+
+		available = {
+			check_variable = { var = ms98_d1_nato_suspicion value = 15 compare = greater_than_or_equals }
+			check_variable = { var = ms98_treasury value = 30 compare = greater_than_or_equals }
+		}
+
+		cost = 35
+		days_re_enable = 60
+
+		complete_effect = {
+			subtract_from_variable = { ms98_treasury = 30 }
+			ms98_econ_recalculate = yes
+			custom_effect_tooltip = ms98_d1_suspicion_drop_tt
+			subtract_from_variable = { ms98_d1_nato_suspicion = 25 }
+			clamp_variable = { var = ms98_d1_nato_suspicion min = 0 max = 100 }
+		}
+
+		ai_will_do = {
+			factor = 30
+			modifier = {
+				factor = 4
+				check_variable = { var = ms98_d1_nato_suspicion value = 60 compare = greater_than_or_equals }
+			}
+		}
+	}
+
+	PRC_d1_op_bribe_treaty_monitors = {
+		icon = GFX_decision_generic_welfare
+
+		visible = {
+			has_country_flag = ms98_route_d1
+		}
+
+		available = {
+			check_variable = { var = ms98_d1_nato_suspicion value = 15 compare = greater_than_or_equals }
+			check_variable = { var = ms98_treasury value = 45 compare = greater_than_or_equals }
+		}
+
+		cost = 25
+		days_re_enable = 60
+
+		complete_effect = {
+			subtract_from_variable = { ms98_treasury = 45 }
+			ms98_econ_recalculate = yes
+			add_stability = 0.04
+			custom_effect_tooltip = ms98_d1_suspicion_drop_tt
+			subtract_from_variable = { ms98_d1_nato_suspicion = 20 }
+			clamp_variable = { var = ms98_d1_nato_suspicion min = 0 max = 100 }
+		}
+
+		ai_will_do = {
+			factor = 25
+			modifier = {
+				factor = 4
+				check_variable = { var = ms98_d1_nato_suspicion value = 65 compare = greater_than_or_equals }
+			}
+		}
+	}
+
+	PRC_d1_op_unleash_black_shield_legions = {
+		icon = GFX_decision_generic_nationalism
+
+		visible = {
+			has_country_flag = ms98_route_d1
+		}
+
+		available = {
+			check_variable = { var = ms98_d1_shadow_readiness value = 60 compare = greater_than_or_equals }
+		}
+
+		cost = 50
+		fire_only_once = yes
+
+		complete_effect = {
+			ms98_d1_spawn_black_shield_legions = yes
+			add_war_support = 0.08
+		}
+
+		ai_will_do = { factor = 100 }
+	}
+}
+
+PRC_d2_third_front_category = {
+	PRC_d2_op_evacuate_coastal_plants = {
+		icon = GFX_decision_generic_construction
+
+		visible = {
+			has_country_flag = ms98_route_d2
+		}
+
+		available = {
+			always = yes
+		}
+
+		cost = 35
+		days_re_enable = 75
+
+		complete_effect = {
+			if = {
+				limit = { controls_state = 1037 }
+				1037 = {
+					add_extra_state_shared_building_slots = 2
+					add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
+				}
+			}
+			else = {
+				capital_scope = {
+					add_extra_state_shared_building_slots = 2
+					add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
+				}
+			}
+			add_stability = 0.04
+			custom_effect_tooltip = ms98_d2_inland_gain_tt
+			add_to_variable = { ms98_d2_inland_industry_level = 20 }
+			clamp_variable = { var = ms98_d2_inland_industry_level min = 0 max = 100 }
+		}
+
+		ai_will_do = { factor = 55 }
+	}
+
+	PRC_d2_op_excavate_bashan_caverns = {
+		icon = GFX_decision_generic_industry
+
+		visible = {
+			has_country_flag = ms98_route_d2
+		}
+
+		available = {
+			always = yes
+		}
+
+		cost = 40
+		days_re_enable = 90
+
+		complete_effect = {
+			if = {
+				limit = { controls_state = 1041 }
+				1041 = {
+					add_extra_state_shared_building_slots = 2
+					add_building_construction = { type = arms_factory level = 2 instant_build = yes }
+					add_building_construction = { type = anti_air_building level = 2 instant_build = yes }
+				}
+			}
+			else = {
+				capital_scope = {
+					add_extra_state_shared_building_slots = 2
+					add_building_construction = { type = arms_factory level = 2 instant_build = yes }
+					add_building_construction = { type = anti_air_building level = 2 instant_build = yes }
+				}
+			}
+			custom_effect_tooltip = ms98_d2_inland_gain_tt
+			add_to_variable = { ms98_d2_inland_industry_level = 15 }
+			clamp_variable = { var = ms98_d2_inland_industry_level min = 0 max = 100 }
+		}
+
+		ai_will_do = { factor = 50 }
+	}
+
+	PRC_d2_op_civilian_drone_workshops = {
+		icon = GFX_decision_generic_air
+
+		visible = {
+			has_country_flag = ms98_route_d2
+		}
+
+		available = {
+			always = yes
+		}
+
+		cost = 35
+		days_re_enable = 75
+
+		complete_effect = {
+			add_equipment_to_stockpile = { type = ms98_uav_equipment_1 amount = 600 producer = PRC }
+			add_equipment_to_stockpile = { type = helicopter_equipment_1 amount = 100 producer = PRC }
+			custom_effect_tooltip = ms98_d2_inland_gain_tt
+			add_to_variable = { ms98_d2_inland_industry_level = 15 }
+			clamp_variable = { var = ms98_d2_inland_industry_level min = 0 max = 100 }
+		}
+
+		ai_will_do = { factor = 45 }
+	}
+
+	PRC_d2_op_seed_coastal_worker_cells = {
+		icon = GFX_decision_generic_army_support
+
+		visible = {
+			has_country_flag = ms98_route_d2
+		}
+
+		available = {
+			always = yes
+		}
+
+		cost = 35
+		days_re_enable = 75
+
+		complete_effect = {
+			add_war_support = 0.05
+			army_experience = 20
+			custom_effect_tooltip = ms98_d2_cells_gain_tt
+			add_to_variable = { ms98_d2_red_cells_strength = 20 }
+			clamp_variable = { var = ms98_d2_red_cells_strength min = 0 max = 100 }
+		}
+
+		ai_will_do = { factor = 50 }
+	}
+
+	PRC_d2_op_activate_third_front_superforge = {
+		icon = GFX_decision_generic_welfare
+
+		visible = {
+			has_country_flag = ms98_route_d2
+		}
+
+		available = {
+			check_variable = { var = ms98_d2_inland_industry_level value = 60 compare = greater_than_or_equals }
+		}
+
+		cost = 50
+		fire_only_once = yes
+
+		complete_effect = {
+			add_ideas = ms98_d2_superforge_idea
+			if = {
+				limit = { controls_state = 1037 }
+				1037 = {
+					add_extra_state_shared_building_slots = 4
+					add_building_construction = { type = arms_factory level = 4 instant_build = yes }
+				}
+			}
+			else = {
+				capital_scope = {
+					add_extra_state_shared_building_slots = 4
+					add_building_construction = { type = arms_factory level = 4 instant_build = yes }
+				}
+			}
+		}
+
+		ai_will_do = { factor = 100 }
+	}
+
+	PRC_d2_op_ignite_coastal_uprising = {
+		icon = GFX_decision_generic_prepare_civil_war
+
+		visible = {
+			has_country_flag = ms98_route_d2
+		}
+
+		available = {
+			check_variable = { var = ms98_d2_red_cells_strength value = 50 compare = greater_than_or_equals }
+		}
+
+		cost = 50
+		fire_only_once = yes
+
+		complete_effect = {
+			ms98_d2_spawn_red_spark_uprising = yes
+		}
+
+		ai_will_do = { factor = 100 }
+	}
+}

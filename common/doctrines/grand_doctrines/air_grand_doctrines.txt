@@ -17,12 +17,16 @@ ms98_air_full_spectrum_dominance = {
 		medium_aircraft
 		heavy_aircraft
 	}
-	air_superiority_efficiency = 0.15
+	air_superiority_efficiency = 0.18
+	air_superiority_detect_factor = 0.14
 	air_escort_efficiency = 0.20
+	air_ace_generation_chance_factor = 0.15
+	category_fighter = { air_agility = 0.12 air_attack = 0.08 }
 	milestones = {
 		{
-			category_fighter = { air_agility = 0.10 }
-			air_intercept_efficiency = 0.15
+			category_fighter = { air_agility = 0.14 air_defence = 0.10 }
+			air_intercept_efficiency = 0.18
+			air_night_penalty = -0.15
 			effect = {
 				if = {
 					limit = { NOT = { has_variable = fighters_milestone_var } }
@@ -34,8 +38,9 @@ ms98_air_full_spectrum_dominance = {
 			}
 		}
 		{
-			army_bonus_air_superiority_factor = 0.15
-			air_nav_efficiency = 0.15
+			army_bonus_air_superiority_factor = 0.18
+			air_nav_efficiency = 0.16
+			air_cas_efficiency = 0.12
 			effect = {
 				if = {
 					limit = { NOT = { has_variable = strikers_milestone_var } }
@@ -47,8 +52,9 @@ ms98_air_full_spectrum_dominance = {
 			}
 		}
 		{
-			category_heavy_fighter = { air_agility = 0.10 }
+			category_heavy_fighter = { air_agility = 0.14 air_attack = 0.10 }
 			air_strategic_bomber_defence_factor = 0.20
+			air_weather_penalty = -0.15
 			effect = {
 				if = {
 					limit = { NOT = { has_variable = mediums_milestone_var } }
@@ -61,7 +67,9 @@ ms98_air_full_spectrum_dominance = {
 		}
 		{
 			air_strategic_bomber_bombing_factor = 0.20
-			air_mission_xp_gain_factor = 0.10
+			air_range_factor = 0.15
+			air_mission_efficiency = 0.10
+			air_mission_xp_gain_factor = 0.12
 			effect = {
 				if = {
 					limit = { NOT = { has_variable = heavies_milestone_var } }
@@ -95,11 +103,15 @@ ms98_air_joint_tactical_strike = {
 		heavy_aircraft
 	}
 	air_superiority_detect_factor = 0.15
-	air_cas_efficiency = 0.20
+	air_cas_efficiency = 0.22
+	ground_attack_factor = 0.15
+	air_nav_efficiency = 0.14
+	naval_strike_targetting_factor = 0.14
 	milestones = {
 		{
 			air_ace_generation_chance_factor = 0.15
-			army_bonus_air_superiority_factor = 0.15
+			army_bonus_air_superiority_factor = 0.16
+			air_escort_efficiency = 0.15
 			effect = {
 				if = {
 					limit = { NOT = { has_variable = fighters_milestone_var } }
@@ -111,8 +123,9 @@ ms98_air_joint_tactical_strike = {
 			}
 		}
 		{
-			air_cas_present_factor = 0.20
-			category_cas = { air_agility = 0.15 }
+			air_cas_present_factor = 0.22
+			air_close_air_support_org_damage_factor = 0.15
+			category_cas = { air_agility = 0.16 air_ground_attack = 0.14 }
 			effect = {
 				if = {
 					limit = { NOT = { has_variable = strikers_milestone_var } }
@@ -124,8 +137,9 @@ ms98_air_joint_tactical_strike = {
 			}
 		}
 		{
-			air_mission_xp_gain_factor = 0.10
-			tac_bomber = { air_bombing = 0.12 }
+			air_mission_xp_gain_factor = 0.14
+			tac_bomber = { air_bombing = 0.15 air_ground_attack = 0.12 }
+			port_strike = 0.20
 			effect = {
 				if = {
 					limit = { NOT = { has_variable = mediums_milestone_var } }
@@ -137,8 +151,9 @@ ms98_air_joint_tactical_strike = {
 			}
 		}
 		{
-			air_strategic_bomber_bombing_factor = 0.15
-			air_interception_detect_factor = 0.10
+			air_strategic_bomber_bombing_factor = 0.18
+			air_interception_detect_factor = 0.12
+			category_nav_bomber = { naval_strike_attack = 0.15 naval_strike_targetting = 0.12 }
 			effect = {
 				if = {
 					limit = { NOT = { has_variable = heavies_milestone_var } }
@@ -171,12 +186,15 @@ ms98_air_integrated_a2ad_shield = {
 		medium_aircraft
 		heavy_aircraft
 	}
-	air_home_defence_factor = 0.15
-	air_interception_detect_factor = 0.20
+	air_intercept_efficiency = 0.18
+	air_home_defence_factor = 0.18
+	air_interception_detect_factor = 0.22
+	air_strategic_bomber_bombing_factor = 0.12
 	milestones = {
 		{
-			category_fighter = { air_agility = 0.10 }
+			category_fighter = { air_agility = 0.12 air_defence = 0.12 }
 			air_mission_xp_gain_factor = 0.15
+			air_training_xp_gain_factor = 0.18
 			effect = {
 				if = {
 					limit = { NOT = { has_variable = fighters_milestone_var } }
@@ -188,8 +206,9 @@ ms98_air_integrated_a2ad_shield = {
 			}
 		}
 		{
-			air_nav_efficiency = 0.20
-			army_bonus_air_superiority_factor = 0.10
+			air_nav_efficiency = 0.22
+			army_bonus_air_superiority_factor = 0.14
+			air_fuel_consumption_factor = -0.10
 			effect = {
 				if = {
 					limit = { NOT = { has_variable = strikers_milestone_var } }
@@ -201,8 +220,9 @@ ms98_air_integrated_a2ad_shield = {
 			}
 		}
 		{
-			category_tac_bomber = { air_bombing = 0.15 }
-			category_heavy_fighter = { air_agility = 0.10 }
+			category_tac_bomber = { air_bombing = 0.16 air_defence = 0.12 }
+			category_heavy_fighter = { air_agility = 0.12 air_attack = 0.12 }
+			air_accidents_factor = -0.15
 			effect = {
 				if = {
 					limit = { NOT = { has_variable = mediums_milestone_var } }
@@ -214,8 +234,9 @@ ms98_air_integrated_a2ad_shield = {
 			}
 		}
 		{
-			air_strategic_bomber_defence_factor = 0.15
-			strategic_bomb_visibility = -0.35
+			air_strategic_bomber_defence_factor = 0.20
+			strategic_bomb_visibility = -0.40
+			air_strategic_bomber_night_penalty = -0.20
 			effect = {
 				if = {
 					limit = { NOT = { has_variable = heavies_milestone_var } }

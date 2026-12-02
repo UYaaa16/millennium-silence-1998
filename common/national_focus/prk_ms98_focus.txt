@@ -429,4 +429,287 @@ focus_tree = {
 		}
 	}
 
+	# ==========================================================
+	# ACT II: 2001 全面战争爆发后战时二阶段国策树 (y=7..10)
+	# ==========================================================
+	focus = {
+		id = PRK_ms98_p2_yalu_blood_alliance
+		icon = GFX_ms98_focus_prk_yalu_defense_pact
+		allow_branch = {
+			has_global_flag = ms98_fsbj_act2_started
+		}
+		x = 11
+		y = 7
+		cost = 4
+		ai_will_do = { factor = 85 }
+		available = { always = yes }
+		bypass = {  }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_WAR_SUPPORT }
+		completion_reward = {
+			add_war_support = 0.10
+			add_manpower = 120000
+		}
+	}
+
+	focus = {
+		id = PRK_ms98_p2_dmz_artillery_storm
+		icon = GFX_ms98_focus_prk_dmz_long_range_artillery
+		prerequisite = { focus = PRK_ms98_p2_yalu_blood_alliance }
+		x = 9
+		y = 8
+		cost = 5
+		ai_will_do = { factor = 85 }
+		available = { always = yes }
+		bypass = {  }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		completion_reward = {
+			add_ideas = ms98_prk_war_iron_brotherhood_idea
+			army_experience = 45
+		}
+	}
+
+	focus = {
+		id = PRK_ms98_p2_kanggye_munitions_surge
+		icon = GFX_ms98_focus_prk_kanggye_underground_state
+		prerequisite = { focus = PRK_ms98_p2_yalu_blood_alliance }
+		x = 13
+		y = 8
+		cost = 5
+		ai_will_do = { factor = 85 }
+		available = { always = yes }
+		bypass = {  }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			random_owned_controlled_state = {
+				add_extra_state_shared_building_slots = 3
+				add_building_construction = { type = arms_factory level = 3 instant_build = yes }
+			}
+		}
+	}
+
+	focus = {
+		id = PRK_ms98_p2_storm_corps_infiltration
+		icon = GFX_ms98_focus_prk_storm_corps_special_warfare
+		prerequisite = { focus = PRK_ms98_p2_dmz_artillery_storm }
+		x = 7
+		y = 9
+		cost = 5
+		ai_will_do = { factor = 85 }
+		available = { always = yes }
+		bypass = {  }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		completion_reward = {
+			add_equipment_to_stockpile = { type = infantry_equipment amount = 12000 }
+			add_command_power = 35
+		}
+	}
+
+	focus = {
+		id = PRK_ms98_p2_rocket_force_salvo
+		icon = GFX_ms98_focus_prk_kwangmyongsong_rocket_force
+		prerequisite = { focus = PRK_ms98_p2_dmz_artillery_storm }
+		prerequisite = { focus = PRK_ms98_p2_kanggye_munitions_surge }
+		x = 11
+		y = 9
+		cost = 5
+		ai_will_do = { factor = 85 }
+		available = { always = yes }
+		bypass = {  }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		completion_reward = {
+			add_tech_bonus = { name = PRK_p2_arty bonus = 0.75 uses = 2 category = artillery }
+		}
+	}
+
+	focus = {
+		id = PRK_ms98_p2_midget_sub_ambush
+		icon = GFX_ms98_focus_prk_midget_sub_coastal_ambush
+		prerequisite = { focus = PRK_ms98_p2_kanggye_munitions_surge }
+		x = 15
+		y = 9
+		cost = 5
+		ai_will_do = { factor = 85 }
+		available = { always = yes }
+		bypass = {  }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_NAVY_XP }
+		completion_reward = {
+			navy_experience = 40
+			add_fuel = 25000
+		}
+	}
+
+	focus = {
+		id = PRK_ms98_p2_rail_logistics_hardened
+		icon = GFX_ms98_focus_prk_coal_power_rail_lifeline
+		prerequisite = { focus = PRK_ms98_p2_storm_corps_infiltration }
+		prerequisite = { focus = PRK_ms98_p2_rocket_force_salvo }
+		x = 8
+		y = 10
+		cost = 6
+		ai_will_do = { factor = 85 }
+		available = { always = yes }
+		bypass = {  }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			random_owned_controlled_state = { add_building_construction = { type = infrastructure level = 2 instant_build = yes } }
+		}
+	}
+
+	focus = {
+		id = PRK_ms98_p2_all_korea_reckoning
+		icon = GFX_ms98_focus_prk_kpa_asymmetric_shield
+		prerequisite = { focus = PRK_ms98_p2_rocket_force_salvo }
+		prerequisite = { focus = PRK_ms98_p2_midget_sub_ambush }
+		x = 14
+		y = 10
+		cost = 6
+		ai_will_do = { factor = 85 }
+		available = { always = yes }
+		bypass = {  }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			add_political_power = 100
+			add_stability = 0.06
+		}
+	}
+
+	# ==========================================================
+	# INTERWAR RECOVERY & REARMAMENT BRANCH (x=8..14, y=12..15)
+	# ==========================================================
+	focus = {
+		id = PRK_ms98_interwar_grain_energy_ration
+		icon = GFX_goal_generic_consumer_goods
+		allow_branch = {
+			has_global_flag = ms98_war1_ended
+		}
+		x = 11
+		y = 12
+		cost = 9
+		ai_will_do = { factor = 95 }
+		available = { always = yes }
+		bypass = {  }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_STABILITY FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			add_stability = 0.06
+			add_political_power = 80
+		}
+	}
+
+	focus = {
+		id = PRK_ms98_interwar_pyongyang_power_fix
+		icon = GFX_goal_generic_construct_civ_factory
+		prerequisite = { focus = PRK_ms98_interwar_grain_energy_ration }
+		x = 8
+		y = 13
+		cost = 10
+		ai_will_do = { factor = 95 }
+		available = { always = yes }
+		bypass = {  }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_STABILITY }
+		completion_reward = {
+			ms98_downgrade_or_clear_prk_postwar = yes
+			add_stability = 0.08
+			random_owned_controlled_state = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
+			}
+		}
+	}
+
+	focus = {
+		id = PRK_ms98_interwar_munitions_stockpile
+		icon = GFX_goal_generic_construct_mil_factory
+		prerequisite = { focus = PRK_ms98_interwar_grain_energy_ration }
+		x = 14
+		y = 13
+		cost = 10
+		ai_will_do = { factor = 95 }
+		available = { always = yes }
+		bypass = {  }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_ARMY_XP }
+		completion_reward = {
+			random_owned_controlled_state = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = arms_factory level = 2 instant_build = yes }
+			}
+			army_experience = 35
+		}
+	}
+
+	focus = {
+		id = PRK_ms98_interwar_kpa_veteran_cadres
+		icon = GFX_goal_generic_production
+		prerequisite = { focus = PRK_ms98_interwar_pyongyang_power_fix }
+		prerequisite = { focus = PRK_ms98_interwar_munitions_stockpile }
+		x = 11
+		y = 14
+		cost = 10
+		ai_will_do = { factor = 95 }
+		available = { always = yes }
+		bypass = {  }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_RESEARCH FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			add_tech_bonus = { name = PRK_ms98_interwar_kpa_veteran_cadres_tech bonus = 0.75 uses = 2 category = artillery }
+			add_equipment_to_stockpile = { type = infantry_equipment amount = 6000 }
+		}
+	}
+
+	focus = {
+		id = PRK_ms98_interwar_juche_fortress_healed
+		icon = GFX_goal_generic_national_unity
+		prerequisite = { focus = PRK_ms98_interwar_kpa_veteran_cadres }
+		x = 11
+		y = 15
+		cost = 10
+		ai_will_do = { factor = 100 }
+		available = { always = yes }
+		bypass = {  }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_WAR_SUPPORT }
+		completion_reward = {
+			if = { limit = { has_idea = ms98_prk_postwar_exhaustion_idea } remove_ideas = ms98_prk_postwar_exhaustion_idea }
+			if = { limit = { has_idea = ms98_prk_postwar_recovery_idea } remove_ideas = ms98_prk_postwar_recovery_idea }
+			add_stability = 0.10
+			add_war_support = 0.10
+			add_political_power = 80
+		}
+	}
 }

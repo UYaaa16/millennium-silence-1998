@@ -12,24 +12,27 @@ ms98_sub_mbt_shock_spearhead = {
 	ai_will_do = {
 		base = 10
 	}
-	category_tanks = { breakthrough = 0.12 }
+	category_tanks = { breakthrough = 0.15 hard_attack = 0.08 }
 	rewards = {
 		hunter_killer_optics = {
-			category_tanks = { soft_attack = 0.08 hard_attack = 0.10 }
+			category_tanks = { soft_attack = 0.12 hard_attack = 0.14 ap_attack = 0.12 }
+			land_night_attack = 0.10
 		}
 		era_reactive_surge = {
-			category_tanks = { defense = 0.12 max_organisation = 6 }
+			category_tanks = { defense = 0.15 max_organisation = 8 reliability = 0.05 }
 		}
 		stabilized_full_speed = {
-			category_tanks = { maximum_speed = 0.10 breakthrough = 0.10 }
+			category_tanks = { maximum_speed = 0.14 breakthrough = 0.14 }
+			org_loss_when_moving = -0.08
 		}
 		armored_logistics_tail = {
-			category_all_armor = { supply_consumption = -0.02 }
-			no_supply_grace = 24
+			category_all_armor = { supply_consumption = -0.03 }
+			no_supply_grace = 36
+			out_of_supply_factor = -0.10
 		}
 		relentless_encirclement = {
 			enable_tactic = tactic_blitz
-			category_all_armor = { breakthrough = 0.12 max_organisation = 8 }
+			category_all_armor = { breakthrough = 0.16 max_organisation = 10 soft_attack = 0.10 }
 		}
 	}
 }
@@ -48,24 +51,29 @@ ms98_sub_combined_arms_brigades = {
 	ai_will_do = {
 		base = 10
 	}
-	category_all_armor = { max_organisation = 6 }
+	category_all_armor = { max_organisation = 8 }
+	coordination_bonus = 0.08
 	rewards = {
 		modular_battalion_groups = {
 			additional_brigade_column_size = 1
-			category_all_armor = { max_organisation = 6 }
+			category_all_armor = { max_organisation = 8 }
+			category_vehicle_infantry = { max_organisation = 6 }
 		}
 		blue_force_tracking = {
-			coordination_bonus = 0.10
-			planning_speed = 0.12
+			coordination_bonus = 0.12
+			planning_speed = 0.16
+			land_reinforce_rate = 0.02
 		}
 		integrated_spg_support = {
-			category_all_armor = { soft_attack = 0.10 }
+			category_all_armor = { soft_attack = 0.14 breakthrough = 0.08 }
+			category_self_propelled_artillery = { soft_attack = 0.14 }
 		}
 		anti_atgm_smoke = {
-			category_tanks = { defense = 0.12 }
+			category_tanks = { defense = 0.15 max_organisation = 6 }
+			cas_damage_reduction = 0.10
 		}
 		full_spectrum_heavy_team = {
-			category_all_armor = { breakthrough = 0.10 default_morale = 0.10 }
+			category_all_armor = { breakthrough = 0.14 default_morale = 0.14 hard_attack = 0.10 }
 		}
 	}
 }
@@ -84,23 +92,26 @@ ms98_sub_armored_counterattack = {
 	ai_will_do = {
 		base = 10
 	}
-	category_tanks = { hard_attack = 0.12 }
+	category_tanks = { hard_attack = 0.15 defense = 0.08 }
 	rewards = {
 		hull_down_ambush = {
-			category_all_armor = { defense = 0.12 hard_attack = 0.08 }
+			category_all_armor = { defense = 0.16 hard_attack = 0.12 entrenchment = 0.15 }
 		}
 		atgm_carrier_screens = {
-			category_vehicle_infantry = { hard_attack = 0.12 }
+			category_vehicle_infantry = { hard_attack = 0.16 ap_attack = 0.14 }
+			category_tank_destroyers = { hard_attack = 0.14 }
 		}
 		flank_pinch_tactics = {
 			enable_tactic = tactic_backhand_blow
+			category_all_armor = { breakthrough = 0.12 soft_attack = 0.08 }
 		}
 		reserve_surge_readiness = {
-			land_reinforce_rate = 0.02
-			category_tanks = { default_morale = 0.12 }
+			land_reinforce_rate = 0.03
+			planning_speed = 0.12
+			category_tanks = { default_morale = 0.15 }
 		}
 		decisive_anvil = {
-			category_all_armor = { hard_attack = 0.12 breakthrough = 0.08 }
+			category_all_armor = { hard_attack = 0.16 breakthrough = 0.12 max_organisation = 8 }
 		}
 	}
 }

@@ -1,0 +1,658 @@
+add_namespace = ms98_act3
+add_namespace = ms98_act3_news
+
+# ==============================================================================
+# 1. 第一战胜利：东方纪元的十字路口（V1..V4 四条胜利路线抉择）
+# ==============================================================================
+country_event = {
+	id = ms98_act3.1
+	title = ms98_act3.1.t
+	desc = ms98_act3.1.d
+	picture = GFX_report_event_ms98_parade50
+
+	is_triggered_only = yes
+
+	# V1: 蓝水霸业：决战西太平洋
+	option = {
+		name = ms98_act3.1.a
+		ai_chance = { base = 40 }
+		set_country_flag = ms98_route_v1
+		set_country_flag = ms98_act3_route_chosen
+		mark_focus_tree_layout_dirty = yes
+		custom_effect_tooltip = ms98_route_v1_tt
+	}
+
+	# V2: 炎帝星火：宏聚变航天飞升
+	option = {
+		name = ms98_act3.1.b
+		ai_chance = { base = 25 }
+		set_country_flag = ms98_route_v2
+		set_country_flag = ms98_act3_route_chosen
+		mark_focus_tree_layout_dirty = yes
+		custom_effect_tooltip = ms98_route_v2_tt
+	}
+
+	# V3: 赤旗远征：欧亚新国际同盟
+	option = {
+		name = ms98_act3.1.c
+		ai_chance = { base = 20 }
+		set_country_flag = ms98_route_v3
+		set_country_flag = ms98_act3_route_chosen
+		mark_focus_tree_layout_dirty = yes
+		custom_effect_tooltip = ms98_route_v3_tt
+	}
+
+	# V4: 鹰派先发：不给帝国喘息之机
+	option = {
+		name = ms98_act3.1.d_opt
+		ai_chance = { base = 15 }
+		set_country_flag = ms98_route_v4
+		set_country_flag = ms98_act3_route_chosen
+		mark_focus_tree_layout_dirty = yes
+		custom_effect_tooltip = ms98_route_v4_tt
+	}
+}
+
+# ==============================================================================
+# 2. 第一战失利：渤海城下停战之后（方案A：硬门槛防线与三步政局危机链）
+# ==============================================================================
+country_event = {
+	id = ms98_act3.2
+	title = ms98_act3.2.t
+	desc = ms98_act3.2.d
+	picture = GFX_report_event_ms98_fsbj_radar_ruins
+
+	is_triggered_only = yes
+
+	# 战况/国情彻底崩盘：无法弹压，直接锁定进入 D4 六方割据
+	option = {
+		name = ms98_act3.2.d_forced
+		trigger = { has_country_flag = ms98_defeat_snap_d4_forced }
+		ai_chance = { base = 100 }
+		custom_effect_tooltip = ms98_defeat_cond_d4_tt
+		country_event = { id = ms98_act3.4 }
+	}
+
+	# 未至直接崩盘：强行稳住中枢威权，召开深夜非常御前紧急会议
+	option = {
+		name = ms98_act3.2.a
+		trigger = { NOT = { has_country_flag = ms98_defeat_snap_d4_forced } }
+		ai_chance = { base = 85 }
+		add_political_power = -35
+		add_stability = -0.04
+		country_event = { id = ms98_act3.3 days = 3 }
+	}
+
+	# 中枢退让妥协，允许各大区自行募兵保境（滑入 D4 裂解）
+	option = {
+		name = ms98_act3.2.b
+		trigger = { NOT = { has_country_flag = ms98_defeat_snap_d4_forced } }
+		ai_chance = { base = 15 }
+		add_stability = -0.08
+		country_event = { id = ms98_act3.4 days = 2 }
+	}
+}
+
+# ==============================================================================
+# 2B. 战败危机链 Stage 2：中南海深夜权力真空（D1 / D2 / D3 条件抉择）
+# ==============================================================================
+country_event = {
+	id = ms98_act3.3
+	title = ms98_act3.3.t
+	desc = ms98_act3.3.d
+	picture = GFX_report_event_ms98_fsbj_radar_ruins
+
+	is_triggered_only = yes
+
+	# D1: 黑盾雪耻（仅战意/动员条件达标时解锁）
+	option = {
+		name = ms98_act3.3.a
+		trigger = { has_country_flag = ms98_defeat_snap_d1_ready }
+		ai_chance = { base = 45 }
+		set_country_flag = ms98_route_d1
+		set_country_flag = ms98_act3_route_chosen
+		clr_country_flag = ms98_defeat_snap_d4_forced
+		clr_country_flag = ms98_defeat_snap_d1_ready
+		clr_country_flag = ms98_defeat_snap_d3_ready
+		ms98_act3_enter_d1_black_shield = yes
+		mark_focus_tree_layout_dirty = yes
+		custom_effect_tooltip = ms98_defeat_cond_d1_tt
+		custom_effect_tooltip = ms98_route_d1_tt
+	}
+
+	# D2: 大三线星火（稳健西迁兜底路线）
+	option = {
+		name = ms98_act3.3.b
+		ai_chance = { base = 30 }
+		set_country_flag = ms98_route_d2
+		set_country_flag = ms98_act3_route_chosen
+		clr_country_flag = ms98_defeat_snap_d4_forced
+		clr_country_flag = ms98_defeat_snap_d1_ready
+		clr_country_flag = ms98_defeat_snap_d3_ready
+		ms98_act3_enter_d2_third_front = yes
+		mark_focus_tree_layout_dirty = yes
+		custom_effect_tooltip = ms98_defeat_cond_d2_tt
+		custom_effect_tooltip = ms98_route_d2_tt
+	}
+
+	# D3: 以资制资（仅债务/沿海贸易开放条件达标时解锁）
+	option = {
+		name = ms98_act3.3.c
+		trigger = { has_country_flag = ms98_defeat_snap_d3_ready }
+		ai_chance = { base = 25 }
+		set_country_flag = ms98_route_d3
+		set_country_flag = ms98_act3_route_chosen
+		clr_country_flag = ms98_defeat_snap_d4_forced
+		clr_country_flag = ms98_defeat_snap_d1_ready
+		clr_country_flag = ms98_defeat_snap_d3_ready
+		ms98_act3_enter_d3_capitalist_shanghai = yes
+		mark_focus_tree_layout_dirty = yes
+		custom_effect_tooltip = ms98_defeat_cond_d3_tt
+		custom_effect_tooltip = ms98_route_d3_tt
+	}
+}
+
+# ==============================================================================
+# 2C. 战败危机链 Stage 3：权威解体与六方割据（进入 D4）
+# ==============================================================================
+country_event = {
+	id = ms98_act3.4
+	title = ms98_act3.4.t
+	desc = ms98_act3.4.d
+	picture = GFX_report_event_ms98_fsbj_radar_ruins
+
+	is_triggered_only = yes
+
+	option = {
+		name = ms98_act3.4.a
+		ai_chance = { base = 100 }
+		set_country_flag = ms98_route_d4
+		set_country_flag = ms98_act3_route_chosen
+		clr_country_flag = ms98_defeat_snap_d4_forced
+		clr_country_flag = ms98_defeat_snap_d1_ready
+		clr_country_flag = ms98_defeat_snap_d3_ready
+		ms98_act3_shatter_china_d4 = yes
+		mark_focus_tree_layout_dirty = yes
+		custom_effect_tooltip = ms98_defeat_cond_d4_tt
+		custom_effect_tooltip = ms98_route_d4_tt
+	}
+}
+
+# ==============================================================================
+# 3. 各路线开篇故事事件 (ms98_act3.10..17)
+# ==============================================================================
+country_event = {
+	id = ms98_act3.10
+	title = ms98_act3.10.t
+	desc = ms98_act3.10.d
+	picture = GFX_report_event_ms98_yellow_sea
+	is_triggered_only = yes
+	option = {
+		name = ms98_act3.10.a
+		navy_experience = 30
+		add_war_support = 0.04
+	}
+}
+
+country_event = {
+	id = ms98_act3.11
+	title = ms98_act3.11.t
+	desc = ms98_act3.11.d
+	picture = GFX_report_event_ms98_starfire
+	is_triggered_only = yes
+	option = {
+		name = ms98_act3.11.a
+		add_political_power = 40
+		add_stability = 0.04
+	}
+}
+
+country_event = {
+	id = ms98_act3.12
+	title = ms98_act3.12.t
+	desc = ms98_act3.12.d
+	picture = GFX_report_event_ms98_1998_beijing
+	is_triggered_only = yes
+	option = {
+		name = ms98_act3.12.a
+		add_political_power = 50
+		add_war_support = 0.04
+	}
+}
+
+country_event = {
+	id = ms98_act3.13
+	title = ms98_act3.13.t
+	desc = ms98_act3.13.d
+	picture = GFX_report_event_ms98_fsbj_tank_advance
+	is_triggered_only = yes
+	option = {
+		name = ms98_act3.13.a
+		add_command_power = 30
+		army_experience = 25
+	}
+}
+
+country_event = {
+	id = ms98_act3.14
+	title = ms98_act3.14.t
+	desc = ms98_act3.14.d
+	picture = GFX_report_event_ms98_fsbj_bunker_phone
+	is_triggered_only = yes
+	option = {
+		name = ms98_act3.14.a
+		ai_chance = { base = 60 }
+		add_war_support = 0.06
+		add_command_power = 25
+		custom_effect_tooltip = ms98_d1_readiness_gain_tt
+		add_to_variable = { ms98_d1_shadow_readiness = 10 }
+		ms98_d1_check_nato_inspection = yes
+	}
+	option = {
+		name = ms98_act3.14.b
+		ai_chance = { base = 40 }
+		add_stability = 0.05
+		custom_effect_tooltip = ms98_d1_suspicion_drop_tt
+		subtract_from_variable = { ms98_d1_nato_suspicion = 15 }
+		clamp_variable = { var = ms98_d1_nato_suspicion min = 0 max = 100 }
+	}
+}
+
+country_event = {
+	id = ms98_act3.15
+	title = ms98_act3.15.t
+	desc = ms98_act3.15.d
+	picture = GFX_report_event_ms98_flood98
+	is_triggered_only = yes
+	option = {
+		name = ms98_act3.15.a
+		ai_chance = { base = 60 }
+		add_stability = 0.05
+		add_manpower = 80000
+		custom_effect_tooltip = ms98_d2_inland_gain_tt
+		add_to_variable = { ms98_d2_inland_industry_level = 10 }
+		clamp_variable = { var = ms98_d2_inland_industry_level min = 0 max = 100 }
+	}
+	option = {
+		name = ms98_act3.15.b
+		ai_chance = { base = 40 }
+		add_war_support = 0.06
+		add_equipment_to_stockpile = { type = infantry_equipment amount = 5000 producer = PRC }
+		custom_effect_tooltip = ms98_d2_cells_gain_tt
+		add_to_variable = { ms98_d2_red_cells_strength = 10 }
+		clamp_variable = { var = ms98_d2_red_cells_strength min = 0 max = 100 }
+	}
+}
+
+country_event = {
+	id = ms98_act3.16
+	title = ms98_act3.16.t
+	desc = ms98_act3.16.d
+	picture = GFX_report_event_ms98_hk_finance
+	is_triggered_only = yes
+	option = {
+		name = ms98_act3.16.a
+		add_political_power = 40
+	}
+}
+
+country_event = {
+	id = ms98_act3.17
+	title = ms98_act3.17.t
+	desc = ms98_act3.17.d
+	picture = GFX_report_event_ms98_fsbj_armor_clash
+	is_triggered_only = yes
+	option = {
+		name = ms98_act3.17.a
+		add_war_support = 0.08
+		army_experience = 40
+	}
+}
+
+# ==============================================================================
+# 4. 第二次大决战爆发 (ms98_act3.20)
+# ==============================================================================
+country_event = {
+	id = ms98_act3.20
+	title = ms98_act3.20.t
+	desc = ms98_act3.20.d
+	picture = GFX_report_event_ms98_fsbj_ultimatum
+
+	is_triggered_only = yes
+
+	option = {
+		name = ms98_act3.20.a
+		add_war_support = 0.10
+		add_command_power = 35
+	}
+}
+
+# ==============================================================================
+# 5. 八大路线终局大结局事件 (ms98_act3.30..37)
+# ==============================================================================
+country_event = {
+	id = ms98_act3.30
+	title = ms98_act3.30.t
+	desc = ms98_act3.30.d
+	picture = GFX_report_event_ms98_parade50
+	is_triggered_only = yes
+	option = { name = ms98_act3.30.a add_political_power = 200 add_stability = 0.15 }
+}
+
+country_event = {
+	id = ms98_act3.31
+	title = ms98_act3.31.t
+	desc = ms98_act3.31.d
+	picture = GFX_report_event_ms98_fsbj_space_memorial
+	is_triggered_only = yes
+	option = { name = ms98_act3.31.a add_political_power = 200 add_stability = 0.15 }
+}
+
+country_event = {
+	id = ms98_act3.32
+	title = ms98_act3.32.t
+	desc = ms98_act3.32.d
+	picture = GFX_report_event_ms98_1998_beijing
+	is_triggered_only = yes
+	option = { name = ms98_act3.32.a add_political_power = 200 add_stability = 0.15 }
+}
+
+country_event = {
+	id = ms98_act3.33
+	title = ms98_act3.33.t
+	desc = ms98_act3.33.d
+	picture = GFX_report_event_ms98_fsbj_tank_advance
+	is_triggered_only = yes
+	option = { name = ms98_act3.33.a add_political_power = 200 add_war_support = 0.15 }
+}
+
+country_event = {
+	id = ms98_act3.34
+	title = ms98_act3.34.t
+	desc = ms98_act3.34.d
+	picture = GFX_report_event_ms98_fsbj_aurora_sky
+	is_triggered_only = yes
+	option = { name = ms98_act3.34.a add_political_power = 200 add_stability = 0.15 }
+}
+
+country_event = {
+	id = ms98_act3.35
+	title = ms98_act3.35.t
+	desc = ms98_act3.35.d
+	picture = GFX_report_event_ms98_flood98
+	is_triggered_only = yes
+	option = { name = ms98_act3.35.a add_political_power = 200 add_stability = 0.15 }
+}
+
+country_event = {
+	id = ms98_act3.36
+	title = ms98_act3.36.t
+	desc = ms98_act3.36.d
+	picture = GFX_report_event_ms98_hk_finance
+	is_triggered_only = yes
+	option = { name = ms98_act3.36.a add_political_power = 200 add_stability = 0.15 }
+}
+
+country_event = {
+	id = ms98_act3.37
+	title = ms98_act3.37.t
+	desc = ms98_act3.37.d
+	picture = GFX_report_event_ms98_parade50
+	is_triggered_only = yes
+	option = { name = ms98_act3.37.a add_political_power = 250 add_stability = 0.20 }
+}
+
+# ==============================================================================
+# 6. 第三幕全球新闻 (ms98_act3_news.1..6)
+# ==============================================================================
+news_event = {
+	id = ms98_act3_news.1
+	title = ms98_act3_news.1.t
+	desc = ms98_act3_news.1.d
+	picture = GFX_report_event_ms98_parade50
+	major = yes
+	is_triggered_only = yes
+	option = { name = ms98_act3_news.1.a }
+}
+
+news_event = {
+	id = ms98_act3_news.2
+	title = ms98_act3_news.2.t
+	desc = ms98_act3_news.2.d
+	picture = GFX_report_event_ms98_fsbj_radar_ruins
+	major = yes
+	is_triggered_only = yes
+	option = { name = ms98_act3_news.2.a }
+}
+
+news_event = {
+	id = ms98_act3_news.4
+	title = ms98_act3_news.4.t
+	desc = ms98_act3_news.4.d
+	picture = GFX_report_event_ms98_belgrade
+	major = yes
+	is_triggered_only = yes
+	option = { name = ms98_act3_news.4.a }
+}
+
+news_event = {
+	id = ms98_act3_news.5
+	title = ms98_act3_news.5.t
+	desc = ms98_act3_news.5.d
+	picture = GFX_report_event_ms98_yellow_sea
+	major = yes
+	is_triggered_only = yes
+	option = { name = ms98_act3_news.5.a }
+}
+
+news_event = {
+	id = ms98_act3_news.6
+	title = ms98_act3_news.6.t
+	desc = ms98_act3_news.6.d
+	picture = GFX_report_event_ms98_fsbj_aurora_sky
+	major = yes
+	is_triggered_only = yes
+	option = { name = ms98_act3_news.6.a }
+}
+
+# ==============================================================================
+# 7. D4 权力平衡终局事件 (ms98_act3.40 极右翼上台 / ms98_act3.41 现政府巩固)
+# ==============================================================================
+country_event = {
+	id = ms98_act3.40
+	title = ms98_act3.40.t
+	desc = ms98_act3.40.d
+	picture = GFX_report_event_ms98_fsbj_ultimatum
+
+	is_triggered_only = yes
+
+	option = {
+		name = ms98_act3.40.a
+		ai_chance = { base = 100 }
+		if = {
+			limit = { has_character = ms98_PRC_d4_far_right_marshal }
+			promote_character = ms98_PRC_d4_far_right_marshal
+		}
+		set_politics = {
+			ruling_party = fascism
+			elections_allowed = no
+		}
+		set_popularities = {
+			fascism = 58
+			communism = 22
+			neutrality = 15
+			democratic = 5
+		}
+		set_party_name = {
+			ideology = fascism
+			long_name = PRC_d4_far_right_party_long
+			name = PRC_d4_far_right_party
+		}
+		set_cosmetic_tag = MS98_PRC_D4_FAR_RIGHT
+		add_war_support = 0.10
+		army_experience = 25
+	}
+}
+
+country_event = {
+	id = ms98_act3.41
+	title = ms98_act3.41.t
+	desc = ms98_act3.41.d
+	picture = GFX_report_event_ms98_parade50
+
+	is_triggered_only = yes
+
+	option = {
+		name = ms98_act3.41.a
+		ai_chance = { base = 100 }
+		set_politics = {
+			ruling_party = communism
+			elections_allowed = no
+		}
+		if = {
+			limit = { has_character = ms98_PRC_zhu_rongji }
+			promote_character = ms98_PRC_zhu_rongji
+		}
+		drop_cosmetic_tag = yes
+		add_popularity = { ideology = communism popularity = 0.18 }
+		add_stability = 0.12
+		add_political_power = 120
+	}
+}
+
+# ==============================================================================
+# 8. D1 / D2 剧情与危机事件链 (ms98_act3.50..55)
+# ==============================================================================
+country_event = {
+	id = ms98_act3.50
+	title = ms98_act3.50.t
+	desc = ms98_act3.50.d
+	picture = GFX_report_event_ms98_fsbj_bunker_phone
+
+	is_triggered_only = yes
+
+	option = {
+		name = ms98_act3.50.a
+		ai_chance = { base = 60 }
+		add_war_support = 0.08
+		add_political_power = 60
+		add_stability = -0.04
+	}
+
+	option = {
+		name = ms98_act3.50.b
+		ai_chance = { base = 40 }
+		add_stability = 0.06
+		add_command_power = 30
+	}
+}
+
+country_event = {
+	id = ms98_act3.51
+	title = ms98_act3.51.t
+	desc = ms98_act3.51.d
+	picture = GFX_report_event_ms98_yellow_sea
+
+	is_triggered_only = yes
+
+	option = {
+		name = ms98_act3.51.a
+		ai_chance = { base = 100 }
+		add_tech_bonus = { name = ms98_d1_intel_steal bonus = 0.75 uses = 2 category = electronics }
+		custom_effect_tooltip = ms98_d1_suspicion_drop_tt
+		subtract_from_variable = { ms98_d1_nato_suspicion = 25 }
+		clamp_variable = { var = ms98_d1_nato_suspicion min = 0 max = 100 }
+	}
+}
+
+country_event = {
+	id = ms98_act3.52
+	title = ms98_act3.52.t
+	desc = ms98_act3.52.d
+	picture = GFX_report_event_ms98_fsbj_ultimatum
+
+	is_triggered_only = yes
+
+	option = {
+		name = ms98_act3.52.a
+		ai_chance = { base = 45 }
+		trigger = {
+			check_variable = { var = ms98_treasury value = 50 compare = greater_than_or_equals }
+		}
+		subtract_from_variable = { ms98_treasury = 50 }
+		ms98_econ_recalculate = yes
+		custom_effect_tooltip = ms98_d1_suspicion_drop_tt
+		subtract_from_variable = { ms98_d1_nato_suspicion = 20 }
+		clamp_variable = { var = ms98_d1_nato_suspicion min = 0 max = 100 }
+	}
+
+	option = {
+		name = ms98_act3.52.b
+		ai_chance = { base = 35 }
+		add_equipment_to_stockpile = { type = infantry_equipment amount = -3000 }
+		custom_effect_tooltip = ms98_d1_suspicion_drop_tt
+		subtract_from_variable = { ms98_d1_nato_suspicion = 25 }
+		clamp_variable = { var = ms98_d1_nato_suspicion min = 0 max = 100 }
+	}
+
+	option = {
+		name = ms98_act3.52.c
+		ai_chance = { base = 20 }
+		add_stability = -0.08
+		add_war_support = 0.10
+		add_political_power = -40
+	}
+}
+
+country_event = {
+	id = ms98_act3.53
+	title = ms98_act3.53.t
+	desc = ms98_act3.53.d
+	picture = GFX_report_event_ms98_flood98
+
+	is_triggered_only = yes
+
+	option = {
+		name = ms98_act3.53.a
+		ai_chance = { base = 100 }
+		add_stability = 0.08
+		custom_effect_tooltip = ms98_d2_inland_gain_tt
+		add_to_variable = { ms98_d2_inland_industry_level = 15 }
+		clamp_variable = { var = ms98_d2_inland_industry_level min = 0 max = 100 }
+	}
+}
+
+country_event = {
+	id = ms98_act3.54
+	title = ms98_act3.54.t
+	desc = ms98_act3.54.d
+	picture = GFX_report_event_ms98_fsbj_tank_advance
+
+	is_triggered_only = yes
+
+	option = {
+		name = ms98_act3.54.a
+		ai_chance = { base = 100 }
+		add_equipment_to_stockpile = { type = ms98_uav_equipment_1 amount = 500 producer = PRC }
+		add_manpower = 120000
+		custom_effect_tooltip = ms98_d2_cells_gain_tt
+		add_to_variable = { ms98_d2_red_cells_strength = 15 }
+		clamp_variable = { var = ms98_d2_red_cells_strength min = 0 max = 100 }
+	}
+}
+
+country_event = {
+	id = ms98_act3.55
+	title = ms98_act3.55.t
+	desc = ms98_act3.55.d
+	picture = GFX_report_event_ms98_parade50
+
+	is_triggered_only = yes
+
+	option = {
+		name = ms98_act3.55.a
+		ai_chance = { base = 100 }
+		add_war_support = 0.10
+		add_political_power = 80
+	}
+}

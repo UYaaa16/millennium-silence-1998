@@ -1,0 +1,371 @@
+# ==============================================================================
+# Millennium Silence 1998 - Debug Helper Scripted Effects
+# ==============================================================================
+
+ms98_debug_clear_act3_routes = {
+	PRC = {
+		clr_country_flag = ms98_route_v1
+		clr_country_flag = ms98_route_v2
+		clr_country_flag = ms98_route_v3
+		clr_country_flag = ms98_route_v4
+		clr_country_flag = ms98_route_d1
+		clr_country_flag = ms98_route_d2
+		clr_country_flag = ms98_route_d3
+		clr_country_flag = ms98_route_d4
+		clr_country_flag = ms98_act3_route_chosen
+		clr_country_flag = ms98_defeat_snap_d4_forced
+		clr_country_flag = ms98_defeat_snap_d1_ready
+		clr_country_flag = ms98_defeat_snap_d3_ready
+		clr_country_flag = ms98_d3_capitalist_installed
+		clr_country_flag = ms98_d1_initialized
+		clr_country_flag = ms98_d2_initialized
+		clr_country_flag = ms98_d4_far_right_won
+		clr_country_flag = ms98_d4_gov_won
+		clear_variable = ms98_d1_shadow_readiness
+		clear_variable = ms98_d1_nato_suspicion
+		clear_variable = ms98_d2_inland_industry_level
+		clear_variable = ms98_d2_red_cells_strength
+		if = {
+			limit = { has_power_balance = { id = PRC_d4_power_balance } }
+			remove_power_balance = { id = PRC_d4_power_balance }
+		}
+		drop_cosmetic_tag = yes
+		set_politics = {
+			ruling_party = communism
+			elections_allowed = no
+		}
+		set_popularities = {
+			communism = 85
+			neutrality = 11
+			democratic = 3
+			fascism = 1
+		}
+		if = {
+			limit = { has_character = ms98_PRC_zhu_rongji }
+			promote_character = ms98_PRC_zhu_rongji
+		}
+		if = {
+			limit = { 608 = { is_owned_by = PRC } }
+			set_capital = { state = 608 }
+		}
+		if = { limit = { has_idea = ms98_v1_pacific_prosperity_idea } remove_ideas = ms98_v1_pacific_prosperity_idea }
+		if = { limit = { has_idea = ms98_v1_blue_water_dominance_idea } remove_ideas = ms98_v1_blue_water_dominance_idea }
+		if = { limit = { has_idea = ms98_v2_macro_fusion_grid_idea } remove_ideas = ms98_v2_macro_fusion_grid_idea }
+		if = { limit = { has_idea = ms98_v2_all_optical_supremacy_idea } remove_ideas = ms98_v2_all_optical_supremacy_idea }
+		if = { limit = { has_idea = ms98_v3_digital_planned_core_idea } remove_ideas = ms98_v3_digital_planned_core_idea }
+		if = { limit = { has_idea = ms98_v3_new_international_wave_idea } remove_ideas = ms98_v3_new_international_wave_idea }
+		if = { limit = { has_idea = ms98_v4_hawk_war_cabinet_idea } remove_ideas = ms98_v4_hawk_war_cabinet_idea }
+		if = { limit = { has_idea = ms98_v4_preemptive_thunder_idea } remove_ideas = ms98_v4_preemptive_thunder_idea }
+		if = { limit = { has_idea = ms98_d1_black_shield_junta_idea } remove_ideas = ms98_d1_black_shield_junta_idea }
+		if = { limit = { has_idea = ms98_d1_blood_oath_vengeance_idea } remove_ideas = ms98_d1_blood_oath_vengeance_idea }
+		if = { limit = { has_idea = ms98_d1_iron_curtain_idea } remove_ideas = ms98_d1_iron_curtain_idea }
+		if = { limit = { has_idea = ms98_d1_shadow_decapitation_idea } remove_ideas = ms98_d1_shadow_decapitation_idea }
+		if = { limit = { has_idea = ms98_d2_third_front_bastion_idea } remove_ideas = ms98_d2_third_front_bastion_idea }
+		if = { limit = { has_idea = ms98_d2_peoples_ocean_war_idea } remove_ideas = ms98_d2_peoples_ocean_war_idea }
+		if = { limit = { has_idea = ms98_d2_mountain_arsenal_idea } remove_ideas = ms98_d2_mountain_arsenal_idea }
+		if = { limit = { has_idea = ms98_d2_digital_militia_idea } remove_ideas = ms98_d2_digital_militia_idea }
+		if = { limit = { has_idea = ms98_d2_superforge_idea } remove_ideas = ms98_d2_superforge_idea }
+		if = { limit = { has_idea = ms98_d3_shock_capital_boom_idea } remove_ideas = ms98_d3_shock_capital_boom_idea }
+		if = { limit = { has_idea = ms98_d3_sovereign_coup_surge_idea } remove_ideas = ms98_d3_sovereign_coup_surge_idea }
+		if = { limit = { has_idea = ms98_d4_shattered_banner_grit_idea } remove_ideas = ms98_d4_shattered_banner_grit_idea }
+		if = { limit = { has_idea = ms98_d4_forged_reunified_republic_idea } remove_ideas = ms98_d4_forged_reunified_republic_idea }
+	}
+}
+
+ms98_debug_reunify_china_d4 = {
+	every_state = {
+		limit = {
+			is_core_of = PRC
+			OR = {
+				is_owned_by = MAN
+				is_owned_by = GXC
+				is_owned_by = XSM
+				is_owned_by = SHX
+				is_owned_by = TIB
+			}
+		}
+		PRC = { transfer_state = PREV }
+	}
+	every_country = {
+		limit = {
+			OR = {
+				tag = MAN
+				tag = GXC
+				tag = XSM
+				tag = SHX
+				tag = TIB
+			}
+		}
+		drop_cosmetic_tag = yes
+	}
+	if = {
+		limit = { 714 = { is_owned_by = SOV } }
+		PRC = { transfer_state = 714 }
+	}
+	if = {
+		limit = { 761 = { is_owned_by = SOV } }
+		PRC = { transfer_state = 761 }
+	}
+	every_state = {
+		limit = {
+			OR = {
+				state = 609
+				state = 743
+				state = 613
+				state = 745
+				state = 592
+				state = 408
+				state = 409
+			}
+		}
+		set_demilitarized_zone = no
+	}
+	if = {
+		limit = { 608 = { is_owned_by = PRC } }
+		PRC = { set_capital = { state = 608 } }
+	}
+	clr_global_flag = ms98_d4_shattered
+}
+
+ms98_debug_reset_act3 = {
+	clr_global_flag = ms98_war1_ended
+	clr_global_flag = ms98_war1_prc_victory
+	clr_global_flag = ms98_war1_prc_defeat
+	clr_global_flag = ms98_interwar_active
+	clr_global_flag = ms98_interwar_truce_active
+	clr_global_flag = ms98_interwar_escalation_cooldown
+	clr_global_flag = ms98_war2_started
+	clr_global_flag = ms98_war2_ended
+	clr_global_flag = ms98_war2_prc_victory
+	clr_global_flag = ms98_d4_shattered
+	clr_global_flag = ms98_postwar_crises_active
+	PRC = {
+		clr_country_flag = ms98_postwar_healed_grid
+		clr_country_flag = ms98_postwar_healed_veterans
+		clr_country_flag = ms98_postwar_healed_industry
+	}
+	ms98_debug_clear_act3_routes = yes
+	ms98_debug_reunify_china_d4 = yes
+	every_country = {
+		if = { limit = { has_idea = ms98_act3_bohai_treaty_shackles } remove_ideas = ms98_act3_bohai_treaty_shackles }
+		if = { limit = { has_idea = ms98_usa_war2_c4isr_v2_idea } remove_ideas = ms98_usa_war2_c4isr_v2_idea }
+		if = { limit = { has_idea = ms98_prc_war2_total_resolve_idea } remove_ideas = ms98_prc_war2_total_resolve_idea }
+		if = { limit = { has_idea = ms98_prc_postwar_exhaustion_idea } remove_ideas = ms98_prc_postwar_exhaustion_idea }
+		if = { limit = { has_idea = ms98_prc_postwar_recovery_idea } remove_ideas = ms98_prc_postwar_recovery_idea }
+		if = { limit = { has_idea = ms98_usa_postwar_turmoil_idea } remove_ideas = ms98_usa_postwar_turmoil_idea }
+		if = { limit = { has_idea = ms98_usa_postwar_recovery_idea } remove_ideas = ms98_usa_postwar_recovery_idea }
+		if = { limit = { has_idea = ms98_nato_eu_postwar_fracture_idea } remove_ideas = ms98_nato_eu_postwar_fracture_idea }
+		if = { limit = { has_idea = ms98_nato_eu_postwar_recovery_idea } remove_ideas = ms98_nato_eu_postwar_recovery_idea }
+		if = { limit = { has_idea = ms98_pacific_allies_shock_idea } remove_ideas = ms98_pacific_allies_shock_idea }
+		if = { limit = { has_idea = ms98_pacific_allies_recovery_idea } remove_ideas = ms98_pacific_allies_recovery_idea }
+		if = { limit = { has_idea = ms98_sov_postwar_crisis_idea } remove_ideas = ms98_sov_postwar_crisis_idea }
+		if = { limit = { has_idea = ms98_sov_postwar_recovery_idea } remove_ideas = ms98_sov_postwar_recovery_idea }
+		if = { limit = { has_idea = ms98_prk_postwar_exhaustion_idea } remove_ideas = ms98_prk_postwar_exhaustion_idea }
+		if = { limit = { has_idea = ms98_prk_postwar_recovery_idea } remove_ideas = ms98_prk_postwar_recovery_idea }
+	}
+	every_country = {
+		limit = {
+			NOT = { tag = PRC }
+			has_war_with = PRC
+		}
+		white_peace = PRC
+	}
+	every_country = {
+		limit = { OR = { tag = PRC tag = USA tag = SOV tag = ENG tag = FRA tag = GER tag = JAP tag = KOR tag = CHI tag = PRK } }
+		mark_focus_tree_layout_dirty = yes
+	}
+}
+
+ms98_debug_reset_all_acts = {
+	clr_global_flag = ms98_fsbj_act2_started
+	clr_global_flag = ms98_fsbj_war_started
+	clr_global_flag = ms98_fsbj_war_ops_scheduled
+	clr_global_flag = ms98_fsbj_ev1_fired
+	clr_global_flag = ms98_fsbj_ev2_fired
+	clr_global_flag = ms98_fsbj_ev3_fired
+	clr_global_flag = ms98_fsbj_ev4_fired
+	clr_global_flag = ms98_fsbj_ev5_fired
+	clr_global_flag = ms98_fsbj_ev6_fired
+	clr_global_flag = ms98_fsbj_ev7_fired
+	clr_global_flag = ms98_fsbj_ev8_fired
+	clr_global_flag = ms98_fsbj_ev9_fired
+	clr_global_flag = ms98_fsbj_ev11_fired
+	clr_global_flag = ms98_fsbj_ev12_fired
+	clr_global_flag = ms98_fsbj_solar_blackout_active
+	clr_global_flag = ms98_nato_wave1_fired
+	clr_global_flag = ms98_nato_wave2_fired
+	clr_global_flag = ms98_wnews_nato_east_fired
+	clr_global_flag = ms98_nato_wave3_fired
+	clr_global_flag = ms98_nato_wave4_fired
+	clr_global_flag = ms98_nato_wave5_fired
+	clr_global_flag = ms98_nato_wave6_fired
+	PRC = {
+		clr_country_flag = ms98_fsbj_crisis_unlocked
+		clr_country_flag = ms98_fsbj_wire_deployed
+		clr_country_flag = ms98_fsbj_optical_sights_done
+		clr_country_flag = ms98_fsbj_ground_jamming_failed
+		clr_country_flag = ms98_fsbj_yandi_dive_authorized
+	}
+	every_country = {
+		if = { limit = { has_idea = ms98_fsbj_ew_blindness_idea } remove_ideas = ms98_fsbj_ew_blindness_idea }
+		if = { limit = { has_idea = ms98_fsbj_nato_c4isr_dominance } remove_ideas = ms98_fsbj_nato_c4isr_dominance }
+		if = { limit = { has_idea = ms98_fsbj_nato_blinded_idea } remove_ideas = ms98_fsbj_nato_blinded_idea }
+		if = { limit = { has_idea = ms98_fsbj_global_blackout_idea } remove_ideas = ms98_fsbj_global_blackout_idea }
+		if = { limit = { has_idea = ms98_fsbj_pla_iron_counteroffensive_idea } remove_ideas = ms98_fsbj_pla_iron_counteroffensive_idea }
+		if = { limit = { has_idea = ms98_fsbj_optical_retrofit_idea } remove_ideas = ms98_fsbj_optical_retrofit_idea }
+		if = { limit = { has_idea = ms98_fsbj_dawn_victory_idea } remove_ideas = ms98_fsbj_dawn_victory_idea }
+		if = { limit = { has_idea = ms98_fsbj_yandi_memorial_idea } remove_ideas = ms98_fsbj_yandi_memorial_idea }
+		if = { limit = { has_idea = ms98_nato_beachhead_supply_idea } remove_ideas = ms98_nato_beachhead_supply_idea }
+		if = { limit = { has_idea = ms98_sov_liaoning_blitz_idea } remove_ideas = ms98_sov_liaoning_blitz_idea }
+		if = { limit = { has_idea = ms98_prc_war2_grand_mobilization_idea } remove_ideas = ms98_prc_war2_grand_mobilization_idea }
+		if = { limit = { has_idea = ms98_prc_war2_pacific_spear_idea } remove_ideas = ms98_prc_war2_pacific_spear_idea }
+		if = { limit = { has_idea = ms98_prc_war2_ew_counter_idea } remove_ideas = ms98_prc_war2_ew_counter_idea }
+		if = { limit = { has_idea = ms98_prc_war2_iron_storm_idea } remove_ideas = ms98_prc_war2_iron_storm_idea }
+		if = { limit = { has_idea = ms98_usa_war2_pacific_armada_idea } remove_ideas = ms98_usa_war2_pacific_armada_idea }
+		if = { limit = { has_idea = ms98_sov_war2_siberian_bear_idea } remove_ideas = ms98_sov_war2_siberian_bear_idea }
+		if = { limit = { has_idea = ms98_eng_war_taskforce_idea } remove_ideas = ms98_eng_war_taskforce_idea }
+		if = { limit = { has_idea = ms98_fra_war_expedition_idea } remove_ideas = ms98_fra_war_expedition_idea }
+		if = { limit = { has_idea = ms98_ger_war_bundeswehr_idea } remove_ideas = ms98_ger_war_bundeswehr_idea }
+		if = { limit = { has_idea = ms98_jap_war_aegis_shield_idea } remove_ideas = ms98_jap_war_aegis_shield_idea }
+		if = { limit = { has_idea = ms98_kor_war_peninsula_shield_idea } remove_ideas = ms98_kor_war_peninsula_shield_idea }
+		if = { limit = { has_idea = ms98_chi_war_island_fortress_idea } remove_ideas = ms98_chi_war_island_fortress_idea }
+		if = { limit = { has_idea = ms98_prk_war_iron_brotherhood_idea } remove_ideas = ms98_prk_war_iron_brotherhood_idea }
+	}
+	if = {
+		limit = { PRC = { is_faction_leader = yes } }
+		PRC = { dismantle_faction = yes }
+	}
+	every_country = {
+		limit = {
+			is_in_faction_with = USA
+			OR = {
+				tag = SWE
+				tag = FIN
+				tag = POL
+				tag = CZE
+				tag = HUN
+				tag = SLO
+				tag = SLV
+				tag = CRO
+				tag = EST
+				tag = LAT
+				tag = LIT
+				tag = ROM
+				tag = BUL
+				tag = ALB
+				tag = MAC
+				tag = BOS
+				tag = SOV
+				tag = JAP
+				tag = KOR
+				tag = CHI
+				tag = MON
+			}
+		}
+		leave_faction = yes
+	}
+	ms98_debug_reset_act3 = yes
+}
+
+ms98_debug_complete_active_route = {
+	PRC = {
+		if = {
+			limit = { has_country_flag = ms98_route_v1 }
+			if = { limit = { NOT = { has_completed_focus = PRC_ms98_v1_blue_water_horizon } } complete_national_focus = PRC_ms98_v1_blue_water_horizon }
+			if = { limit = { NOT = { has_completed_focus = PRC_ms98_v1_east_asia_common_market } } complete_national_focus = PRC_ms98_v1_east_asia_common_market }
+			if = { limit = { NOT = { has_completed_focus = PRC_ms98_v1_first_island_chain_ports } } complete_national_focus = PRC_ms98_v1_first_island_chain_ports }
+			if = { limit = { NOT = { has_completed_focus = PRC_ms98_v1_supercarrier_003_004 } } complete_national_focus = PRC_ms98_v1_supercarrier_003_004 }
+			if = { limit = { NOT = { has_completed_focus = PRC_ms98_v1_055_aegis_destroyer_fleet } } complete_national_focus = PRC_ms98_v1_055_aegis_destroyer_fleet }
+			if = { limit = { NOT = { has_completed_focus = PRC_ms98_v1_rmb_pacific_anchor } } complete_national_focus = PRC_ms98_v1_rmb_pacific_anchor }
+			if = { limit = { NOT = { has_completed_focus = PRC_ms98_v1_pacific_marines_corps } } complete_national_focus = PRC_ms98_v1_pacific_marines_corps }
+			if = { limit = { NOT = { has_completed_focus = PRC_ms98_v1_break_second_chain } } complete_national_focus = PRC_ms98_v1_break_second_chain }
+			if = { limit = { NOT = { has_completed_focus = PRC_ms98_v1_pacific_mastery } } complete_national_focus = PRC_ms98_v1_pacific_mastery }
+		}
+		else_if = {
+			limit = { has_country_flag = ms98_route_v2 }
+			if = { limit = { NOT = { has_completed_focus = PRC_ms98_v2_yandi_eternal_torch } } complete_national_focus = PRC_ms98_v2_yandi_eternal_torch }
+			if = { limit = { NOT = { has_completed_focus = PRC_ms98_v2_controlled_macro_fusion } } complete_national_focus = PRC_ms98_v2_controlled_macro_fusion }
+			if = { limit = { NOT = { has_completed_focus = PRC_ms98_v2_all_optical_quantum_net } } complete_national_focus = PRC_ms98_v2_all_optical_quantum_net }
+			if = { limit = { NOT = { has_completed_focus = PRC_ms98_v2_near_space_laser_grid } } complete_national_focus = PRC_ms98_v2_near_space_laser_grid }
+			if = { limit = { NOT = { has_completed_focus = PRC_ms98_v2_j36_tri_engine_wing } } complete_national_focus = PRC_ms98_v2_j36_tri_engine_wing }
+			if = { limit = { NOT = { has_completed_focus = PRC_ms98_v2_hypersonic_railgun_corps } } complete_national_focus = PRC_ms98_v2_hypersonic_railgun_corps }
+			if = { limit = { NOT = { has_completed_focus = PRC_ms98_v2_orbital_shield_station } } complete_national_focus = PRC_ms98_v2_orbital_shield_station }
+			if = { limit = { NOT = { has_completed_focus = PRC_ms98_v2_burn_away_the_shroud } } complete_national_focus = PRC_ms98_v2_burn_away_the_shroud }
+			if = { limit = { NOT = { has_completed_focus = PRC_ms98_v2_sunlit_sky_ascendancy } } complete_national_focus = PRC_ms98_v2_sunlit_sky_ascendancy }
+		}
+		else_if = {
+			limit = { has_country_flag = ms98_route_v3 }
+			if = { limit = { NOT = { has_completed_focus = PRC_ms98_v3_red_banner_horizon } } complete_national_focus = PRC_ms98_v3_red_banner_horizon }
+			if = { limit = { NOT = { has_completed_focus = PRC_ms98_v3_digital_planned_economy } } complete_national_focus = PRC_ms98_v3_digital_planned_economy }
+			if = { limit = { NOT = { has_completed_focus = PRC_ms98_v3_eurasian_workers_aid } } complete_national_focus = PRC_ms98_v3_eurasian_workers_aid }
+			if = { limit = { NOT = { has_completed_focus = PRC_ms98_v3_peoples_steel_trusts } } complete_national_focus = PRC_ms98_v3_peoples_steel_trusts }
+			if = { limit = { NOT = { has_completed_focus = PRC_ms98_v3_edto_global_charter } } complete_national_focus = PRC_ms98_v3_edto_global_charter }
+			if = { limit = { NOT = { has_completed_focus = PRC_ms98_v3_red_armored_international } } complete_national_focus = PRC_ms98_v3_red_armored_international }
+			if = { limit = { NOT = { has_completed_focus = PRC_ms98_v3_liberate_sea_lanes } } complete_national_focus = PRC_ms98_v3_liberate_sea_lanes }
+			if = { limit = { NOT = { has_completed_focus = PRC_ms98_v3_shatter_unipolar_order } } complete_national_focus = PRC_ms98_v3_shatter_unipolar_order }
+			if = { limit = { NOT = { has_completed_focus = PRC_ms98_v3_world_without_hegemon } } complete_national_focus = PRC_ms98_v3_world_without_hegemon }
+		}
+		else_if = {
+			limit = { has_country_flag = ms98_route_v4 }
+			if = { limit = { NOT = { has_completed_focus = PRC_ms98_v4_no_breathing_room } } complete_national_focus = PRC_ms98_v4_no_breathing_room }
+			if = { limit = { NOT = { has_completed_focus = PRC_ms98_v4_permanent_war_readiness } } complete_national_focus = PRC_ms98_v4_permanent_war_readiness }
+			if = { limit = { NOT = { has_completed_focus = PRC_ms98_v4_round_the_clock_arsenals } } complete_national_focus = PRC_ms98_v4_round_the_clock_arsenals }
+			if = { limit = { NOT = { has_completed_focus = PRC_ms98_v4_stockpile_99a_j20 } } complete_national_focus = PRC_ms98_v4_stockpile_99a_j20 }
+			if = { limit = { NOT = { has_completed_focus = PRC_ms98_v4_amphibious_spear_fleet } } complete_national_focus = PRC_ms98_v4_amphibious_spear_fleet }
+			if = { limit = { NOT = { has_completed_focus = PRC_ms98_v4_decapitation_missile_salvo } } complete_national_focus = PRC_ms98_v4_decapitation_missile_salvo }
+			if = { limit = { NOT = { has_completed_focus = PRC_ms98_v4_preemptive_lightning_strike } } complete_national_focus = PRC_ms98_v4_preemptive_lightning_strike }
+			if = { limit = { NOT = { has_completed_focus = PRC_ms98_v4_shatter_pacific_bases } } complete_national_focus = PRC_ms98_v4_shatter_pacific_bases }
+			if = { limit = { NOT = { has_completed_focus = PRC_ms98_v4_iron_peace_in_asia } } complete_national_focus = PRC_ms98_v4_iron_peace_in_asia }
+		}
+		else_if = {
+			limit = { has_country_flag = ms98_route_d1 }
+			if = { limit = { NOT = { has_completed_focus = PRC_ms98_d1_black_shield_junta } } complete_national_focus = PRC_ms98_d1_black_shield_junta }
+			if = { limit = { NOT = { has_completed_focus = PRC_ms98_d1_qinling_underground_bunkers } } complete_national_focus = PRC_ms98_d1_qinling_underground_bunkers }
+			if = { limit = { NOT = { has_completed_focus = PRC_ms98_d1_secret_armor_rebuild } } complete_national_focus = PRC_ms98_d1_secret_armor_rebuild }
+			if = { limit = { NOT = { has_completed_focus = PRC_ms98_d1_anti_stealth_radar_wall } } complete_national_focus = PRC_ms98_d1_anti_stealth_radar_wall }
+			if = { limit = { NOT = { has_completed_focus = PRC_ms98_d1_silent_officer_purges } } complete_national_focus = PRC_ms98_d1_silent_officer_purges }
+			if = { limit = { NOT = { has_completed_focus = PRC_ms98_d1_stockpile_in_shadows } } complete_national_focus = PRC_ms98_d1_stockpile_in_shadows }
+			if = { limit = { NOT = { has_completed_focus = PRC_ms98_d1_tear_bohai_treaty } } complete_national_focus = PRC_ms98_d1_tear_bohai_treaty }
+			if = { limit = { NOT = { has_completed_focus = PRC_ms98_d1_storm_coastal_demil_zones } } complete_national_focus = PRC_ms98_d1_storm_coastal_demil_zones }
+			if = { limit = { NOT = { has_completed_focus = PRC_ms98_d1_reclaim_northern_border } } complete_national_focus = PRC_ms98_d1_reclaim_northern_border }
+		}
+		else_if = {
+			limit = { has_country_flag = ms98_route_d2 }
+			if = { limit = { NOT = { has_completed_focus = PRC_ms98_d2_westward_to_chongqing } } complete_national_focus = PRC_ms98_d2_westward_to_chongqing }
+			if = { limit = { NOT = { has_completed_focus = PRC_ms98_d2_sichuan_shaanxi_forge } } complete_national_focus = PRC_ms98_d2_sichuan_shaanxi_forge }
+			if = { limit = { NOT = { has_completed_focus = PRC_ms98_d2_masses_mobilization } } complete_national_focus = PRC_ms98_d2_masses_mobilization }
+			if = { limit = { NOT = { has_completed_focus = PRC_ms98_d2_swarm_uav_and_militia } } complete_national_focus = PRC_ms98_d2_swarm_uav_and_militia }
+			if = { limit = { NOT = { has_completed_focus = PRC_ms98_d2_inland_rail_lifelines } } complete_national_focus = PRC_ms98_d2_inland_rail_lifelines }
+			if = { limit = { NOT = { has_completed_focus = PRC_ms98_d2_peoples_war_doctrine } } complete_national_focus = PRC_ms98_d2_peoples_war_doctrine }
+			if = { limit = { NOT = { has_completed_focus = PRC_ms98_d2_purge_comprador_ports } } complete_national_focus = PRC_ms98_d2_purge_comprador_ports }
+			if = { limit = { NOT = { has_completed_focus = PRC_ms98_d2_eastern_liberation_surge } } complete_national_focus = PRC_ms98_d2_eastern_liberation_surge }
+			if = { limit = { NOT = { has_completed_focus = PRC_ms98_d2_unbroken_red_horizon } } complete_national_focus = PRC_ms98_d2_unbroken_red_horizon }
+		}
+		else_if = {
+			limit = { has_country_flag = ms98_route_d3 }
+			if = { limit = { NOT = { has_completed_focus = PRC_ms98_d3_coastal_openness_pivot } } complete_national_focus = PRC_ms98_d3_coastal_openness_pivot }
+			if = { limit = { NOT = { has_completed_focus = PRC_ms98_d3_attract_global_capital } } complete_national_focus = PRC_ms98_d3_attract_global_capital }
+			if = { limit = { NOT = { has_completed_focus = PRC_ms98_d3_reverse_engineer_supply_chain } } complete_national_focus = PRC_ms98_d3_reverse_engineer_supply_chain }
+			if = { limit = { NOT = { has_completed_focus = PRC_ms98_d3_bide_time_civilian_boom } } complete_national_focus = PRC_ms98_d3_bide_time_civilian_boom }
+			if = { limit = { NOT = { has_completed_focus = PRC_ms98_d3_quietly_absorb_tech } } complete_national_focus = PRC_ms98_d3_quietly_absorb_tech }
+			if = { limit = { NOT = { has_completed_focus = PRC_ms98_d3_dual_use_conversion } } complete_national_focus = PRC_ms98_d3_dual_use_conversion }
+			if = { limit = { NOT = { has_completed_focus = PRC_ms98_d3_economic_sovereignty_coup } } complete_national_focus = PRC_ms98_d3_economic_sovereignty_coup }
+			if = { limit = { NOT = { has_completed_focus = PRC_ms98_d3_armada_from_shipyards } } complete_national_focus = PRC_ms98_d3_armada_from_shipyards }
+			if = { limit = { NOT = { has_completed_focus = PRC_ms98_d3_strike_with_modern_parity } } complete_national_focus = PRC_ms98_d3_strike_with_modern_parity }
+		}
+		else_if = {
+			limit = { has_country_flag = ms98_route_d4 }
+			if = { limit = { NOT = { has_completed_focus = PRC_ms98_d4_hold_western_bastion } } complete_national_focus = PRC_ms98_d4_hold_western_bastion }
+			if = { limit = { NOT = { has_completed_focus = PRC_ms98_d4_rally_veteran_corps } } complete_national_focus = PRC_ms98_d4_rally_veteran_corps }
+			if = { limit = { NOT = { has_completed_focus = PRC_ms98_d4_reclaim_tibet_plateau } } complete_national_focus = PRC_ms98_d4_reclaim_tibet_plateau }
+			if = { limit = { NOT = { has_completed_focus = PRC_ms98_d4_reclaim_northwest_steel } } complete_national_focus = PRC_ms98_d4_reclaim_northwest_steel }
+			if = { limit = { NOT = { has_completed_focus = PRC_ms98_d4_reclaim_north_china_heart } } complete_national_focus = PRC_ms98_d4_reclaim_north_china_heart }
+			if = { limit = { NOT = { has_completed_focus = PRC_ms98_d4_liberate_southeast_coast } } complete_national_focus = PRC_ms98_d4_liberate_southeast_coast }
+			if = { limit = { NOT = { has_completed_focus = PRC_ms98_d4_liberate_manchuria_cradle } } complete_national_focus = PRC_ms98_d4_liberate_manchuria_cradle }
+			ms98_debug_reunify_china_d4 = yes
+			if = { limit = { NOT = { has_completed_focus = PRC_ms98_d4_forged_reunified_republic } } complete_national_focus = PRC_ms98_d4_forged_reunified_republic }
+			if = { limit = { NOT = { has_completed_focus = PRC_ms98_d4_march_for_ultimate_revenge } } complete_national_focus = PRC_ms98_d4_march_for_ultimate_revenge }
+			if = { limit = { NOT = { has_completed_focus = PRC_ms98_d4_phoenix_from_ashes } } complete_national_focus = PRC_ms98_d4_phoenix_from_ashes }
+		}
+	}
+}
