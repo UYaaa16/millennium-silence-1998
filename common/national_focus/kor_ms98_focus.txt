@@ -591,7 +591,7 @@ focus_tree = {
 	# ==========================================================
 	focus = {
 		id = KOR_ms98_interwar_imf_recovery_fund
-		icon = GFX_goal_generic_consumer_goods
+		icon = GFX_ms98_focus_kor_iw_imf
 		allow_branch = {
 			has_global_flag = ms98_war1_ended
 		}
@@ -613,7 +613,7 @@ focus_tree = {
 
 	focus = {
 		id = KOR_ms98_interwar_seoul_reconstruction
-		icon = GFX_goal_generic_construct_civ_factory
+		icon = GFX_ms98_focus_kor_iw_seoul
 		prerequisite = { focus = KOR_ms98_interwar_imf_recovery_fund }
 		x = 8
 		y = 13
@@ -637,7 +637,7 @@ focus_tree = {
 
 	focus = {
 		id = KOR_ms98_interwar_chaebol_export_rebound
-		icon = GFX_goal_generic_construct_mil_factory
+		icon = GFX_ms98_focus_kor_iw_chaebol
 		prerequisite = { focus = KOR_ms98_interwar_imf_recovery_fund }
 		x = 14
 		y = 13
@@ -660,7 +660,7 @@ focus_tree = {
 
 	focus = {
 		id = KOR_ms98_interwar_roka_refit_corps
-		icon = GFX_goal_generic_production
+		icon = GFX_ms98_focus_kor_iw_roka
 		prerequisite = { focus = KOR_ms98_interwar_seoul_reconstruction }
 		prerequisite = { focus = KOR_ms98_interwar_chaebol_export_rebound }
 		x = 11
@@ -681,7 +681,7 @@ focus_tree = {
 
 	focus = {
 		id = KOR_ms98_interwar_han_river_resurgence
-		icon = GFX_goal_generic_national_unity
+		icon = GFX_ms98_focus_kor_iw_han_river
 		prerequisite = { focus = KOR_ms98_interwar_roka_refit_corps }
 		x = 11
 		y = 15
@@ -699,6 +699,130 @@ focus_tree = {
 			add_stability = 0.10
 			add_war_support = 0.10
 			add_political_power = 80
+		}
+	}
+
+	# POST-WAR PENINSULA ARMS REFORM EXPANSION (y=16..19)
+	focus = {
+		id = KOR_ms98_postwar_defense_reform_2020
+		icon = GFX_ms98_focus_kor_21st_century_elite_military
+		prerequisite = { focus = KOR_ms98_interwar_han_river_resurgence }
+		x = 11
+		y = 16
+		cost = 9
+		ai_will_do = { factor = 90 }
+		available = { always = yes }
+		bypass = {  }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_WAR_SUPPORT }
+		completion_reward = {
+			add_political_power = 80
+			add_war_support = 0.08
+		}
+	}
+
+	focus = {
+		id = KOR_ms98_postwar_k2_black_panther_surge
+		icon = GFX_ms98_focus_kor_k1a1_armored_spearhead
+		prerequisite = { focus = KOR_ms98_postwar_defense_reform_2020 }
+		x = 8
+		y = 17
+		cost = 10
+		ai_will_do = { factor = 90 }
+		available = { always = yes }
+		bypass = {  }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_ARMY_XP FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			army_experience = 50
+			random_owned_controlled_state = { add_extra_state_shared_building_slots = 2 add_building_construction = { type = arms_factory level = 2 instant_build = yes } }
+			add_tech_bonus = { name = kor_k2 bonus = 1.0 uses = 1 category = armor }
+		}
+	}
+
+	focus = {
+		id = KOR_ms98_postwar_sejong_aegis_fleet
+		icon = GFX_ms98_focus_kor_kdx_blue_water_destroyers
+		prerequisite = { focus = KOR_ms98_postwar_defense_reform_2020 }
+		x = 14
+		y = 17
+		cost = 10
+		ai_will_do = { factor = 90 }
+		available = { always = yes }
+		bypass = {  }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_NAVY_XP FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			navy_experience = 45
+			random_owned_controlled_state = { limit = { is_coastal = yes } add_extra_state_shared_building_slots = 2 add_building_construction = { type = dockyard level = 2 instant_build = yes } }
+		}
+	}
+
+	focus = {
+		id = KOR_ms98_postwar_kill_chain_missiles
+		icon = GFX_ms98_focus_kor_seoul_integrated_air_shield
+		prerequisite = { focus = KOR_ms98_postwar_k2_black_panther_surge }
+		x = 8
+		y = 18
+		cost = 9
+		ai_will_do = { factor = 90 }
+		available = { always = yes }
+		bypass = {  }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		completion_reward = {
+			add_tech_bonus = { name = kor_killchain bonus = 1.0 uses = 2 category = rocketry }
+			air_experience = 35
+		}
+	}
+
+	focus = {
+		id = KOR_ms98_postwar_rok_nato_interoperability
+		icon = GFX_ms98_focus_kor_rok_us_combined_drill
+		prerequisite = { focus = KOR_ms98_postwar_sejong_aegis_fleet }
+		x = 14
+		y = 18
+		cost = 9
+		ai_will_do = { factor = 90 }
+		available = { always = yes }
+		bypass = {  }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		completion_reward = {
+			army_experience = 40
+			add_command_power = 40
+			add_manpower = 100000
+		}
+	}
+
+	focus = {
+		id = KOR_ms98_postwar_peninsula_iron_vanguard
+		icon = GFX_ms98_focus_kor_millennium_peninsula_dawn
+		prerequisite = { focus = KOR_ms98_postwar_kill_chain_missiles }
+		prerequisite = { focus = KOR_ms98_postwar_rok_nato_interoperability }
+		x = 11
+		y = 19
+		cost = 10
+		ai_will_do = { factor = 100 }
+		available = { always = yes }
+		bypass = {  }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			add_ideas = ms98_kor_postwar_iron_vanguard_idea
+			add_political_power = 100
 		}
 	}
 }

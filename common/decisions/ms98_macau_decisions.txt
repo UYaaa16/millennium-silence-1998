@@ -1,4 +1,82 @@
 ms98_macau_handover_category = {
+	ms98_macau_dec_negotiate_portugal = {
+		icon = GFX_decision_generic_political_discourse
+
+		visible = {
+			country_exists = POR
+			729 = { is_owned_by = POR }
+			NOT = { has_global_flag = ms98_macau_handover_done }
+			NOT = { has_country_flag = ms98_macau_neg_in_progress }
+		}
+
+		available = {
+			NOT = { has_war_with = POR }
+			OR = {
+				date > 1999.10.1
+				check_variable = { ms98_macau_prep_score >= 40 }
+				has_completed_focus = PRC_ms98_macau_return_prep
+				is_debug = yes
+			}
+		}
+
+		cost = 25
+		days_remove = 15
+		days_re_enable = 60
+
+		ai_will_do = {
+			factor = 95
+		}
+
+		complete_effect = {
+			set_country_flag = ms98_macau_neg_in_progress
+		}
+
+		remove_effect = {
+			clr_country_flag = ms98_macau_neg_in_progress
+			if = {
+				limit = {
+					country_exists = POR
+					729 = { is_owned_by = POR }
+					NOT = { has_war_with = POR }
+				}
+				PRC = { country_event = { id = ms98_macau.20 } }
+			}
+		}
+	}
+
+	ms98_macau_dec_ultimatum_portugal = {
+		icon = GFX_decision_generic_prepare_civil_war
+
+		visible = {
+			has_country_flag = ms98_macau_por_refused
+			country_exists = POR
+			729 = { is_owned_by = POR }
+			NOT = { has_global_flag = ms98_macau_handover_done }
+		}
+
+		available = {
+			NOT = { has_war_with = POR }
+		}
+
+		cost = 30
+		days_remove = 10
+		fire_only_once = yes
+
+		ai_will_do = {
+			factor = 100
+		}
+
+		remove_effect = {
+			if = {
+				limit = {
+					country_exists = POR
+					729 = { is_owned_by = POR }
+				}
+				POR = { country_event = { id = ms98_macau.24 days = 1 } }
+			}
+		}
+	}
+
 	ms98_macau_dec_triad_crackdown = {
 		icon = GFX_decision_generic_prepare_civil_war
 

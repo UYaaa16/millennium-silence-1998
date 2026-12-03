@@ -586,7 +586,7 @@ focus_tree = {
 	# ==========================================================
 	focus = {
 		id = CHI_ms98_interwar_strait_emergency_fund
-		icon = GFX_goal_generic_consumer_goods
+		icon = GFX_ms98_focus_chi_iw_fund
 		allow_branch = {
 			has_global_flag = ms98_war1_ended
 		}
@@ -608,7 +608,7 @@ focus_tree = {
 
 	focus = {
 		id = CHI_ms98_interwar_hsinchu_fab_recovery
-		icon = GFX_goal_generic_construct_civ_factory
+		icon = GFX_ms98_focus_chi_iw_hsinchu
 		prerequisite = { focus = CHI_ms98_interwar_strait_emergency_fund }
 		x = 8
 		y = 13
@@ -632,7 +632,7 @@ focus_tree = {
 
 	focus = {
 		id = CHI_ms98_interwar_harbor_fort_rebuild
-		icon = GFX_goal_generic_construct_naval_dockyard
+		icon = GFX_ms98_focus_chi_iw_harbor
 		prerequisite = { focus = CHI_ms98_interwar_strait_emergency_fund }
 		x = 14
 		y = 13
@@ -657,7 +657,7 @@ focus_tree = {
 
 	focus = {
 		id = CHI_ms98_interwar_air_defense_restock
-		icon = GFX_goal_generic_production
+		icon = GFX_ms98_focus_chi_iw_airdef
 		prerequisite = { focus = CHI_ms98_interwar_hsinchu_fab_recovery }
 		prerequisite = { focus = CHI_ms98_interwar_harbor_fort_rebuild }
 		x = 11
@@ -678,7 +678,7 @@ focus_tree = {
 
 	focus = {
 		id = CHI_ms98_interwar_island_resilience_restored
-		icon = GFX_goal_generic_national_unity
+		icon = GFX_ms98_focus_chi_iw_resilience
 		prerequisite = { focus = CHI_ms98_interwar_air_defense_restock }
 		x = 11
 		y = 15
@@ -696,6 +696,129 @@ focus_tree = {
 			add_stability = 0.10
 			add_war_support = 0.10
 			add_political_power = 80
+		}
+	}
+
+	# POST-WAR ISLAND PORCUPINE & SILICON SHIELD EXPANSION (y=16..19)
+	focus = {
+		id = CHI_ms98_postwar_porcupine_fortress_2
+		icon = GFX_ms98_focus_chi_integrated_strait_command
+		prerequisite = { focus = CHI_ms98_interwar_island_resilience_restored }
+		x = 11
+		y = 16
+		cost = 9
+		ai_will_do = { factor = 90 }
+		available = { always = yes }
+		bypass = {  }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_WAR_SUPPORT }
+		completion_reward = {
+			add_political_power = 80
+			add_war_support = 0.08
+		}
+	}
+
+	focus = {
+		id = CHI_ms98_postwar_tsmc_silicon_shield
+		icon = GFX_ms98_focus_chi_silicon_fortress_economy
+		prerequisite = { focus = CHI_ms98_postwar_porcupine_fortress_2 }
+		x = 8
+		y = 17
+		cost = 10
+		ai_will_do = { factor = 90 }
+		available = { always = yes }
+		bypass = {  }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_RESEARCH FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			add_tech_bonus = { name = chi_tsmc bonus = 1.0 uses = 2 category = electronics }
+			random_owned_controlled_state = { add_extra_state_shared_building_slots = 2 add_building_construction = { type = industrial_complex level = 2 instant_build = yes } }
+		}
+	}
+
+	focus = {
+		id = CHI_ms98_postwar_asymmetric_missile_boats
+		icon = GFX_ms98_focus_chi_coastal_asymmetrical_missile
+		prerequisite = { focus = CHI_ms98_postwar_porcupine_fortress_2 }
+		x = 14
+		y = 17
+		cost = 9
+		ai_will_do = { factor = 90 }
+		available = { always = yes }
+		bypass = {  }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_NAVY_XP }
+		completion_reward = {
+			navy_experience = 45
+			random_owned_controlled_state = { limit = { is_coastal = yes } add_extra_state_shared_building_slots = 2 add_building_construction = { type = dockyard level = 2 instant_build = yes } }
+		}
+	}
+
+	focus = {
+		id = CHI_ms98_postwar_underground_airbases
+		icon = GFX_ms98_focus_chi_air_defense_idf_mirage
+		prerequisite = { focus = CHI_ms98_postwar_tsmc_silicon_shield }
+		x = 8
+		y = 18
+		cost = 9
+		ai_will_do = { factor = 90 }
+		available = { always = yes }
+		bypass = {  }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			air_experience = 40
+			random_owned_controlled_state = { add_building_construction = { type = anti_air_building level = 2 instant_build = yes } add_building_construction = { type = bunker level = 2 instant_build = yes } }
+		}
+	}
+
+	focus = {
+		id = CHI_ms98_postwar_pacific_allied_interop
+		icon = GFX_ms98_focus_chi_kangding_chengkung_fleet
+		prerequisite = { focus = CHI_ms98_postwar_asymmetric_missile_boats }
+		x = 14
+		y = 18
+		cost = 9
+		ai_will_do = { factor = 90 }
+		available = { always = yes }
+		bypass = {  }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		completion_reward = {
+			army_experience = 35
+			add_command_power = 35
+			add_equipment_to_stockpile = { type = infantry_equipment amount = 6000 producer = CHI }
+		}
+	}
+
+	focus = {
+		id = CHI_ms98_postwar_first_chain_anchor
+		icon = GFX_ms98_focus_chi_millennium_island_bastion
+		prerequisite = { focus = CHI_ms98_postwar_underground_airbases }
+		prerequisite = { focus = CHI_ms98_postwar_pacific_allied_interop }
+		x = 11
+		y = 19
+		cost = 10
+		ai_will_do = { factor = 100 }
+		available = { always = yes }
+		bypass = {  }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			add_ideas = ms98_chi_postwar_silicon_porcupine_idea
+			add_political_power = 100
 		}
 	}
 }

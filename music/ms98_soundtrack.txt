@@ -1,77 +1,160 @@
 # Auto-plays inside HOI4's default enabled base_music station (no manual radio toggle needed!)
+# Strict Peacetime vs Wartime dynamic switching with TFR-style synthwave & high-intensity combat tracks
 music_station = "base_music"
+
+# ==============================================================================
+# 1. PEACETIME & GEOPOLITICAL TENSION POOL (Muted when at war)
+# ==============================================================================
+music = {
+	song = "ms98_tfr_midnight_drive"
+	chance = {
+		factor = 7
+		modifier = { factor = 0 has_war = yes }
+	}
+}
+
+music = {
+	song = "ms98_tfr_perpetual_tension"
+	chance = {
+		factor = 7
+		modifier = { factor = 0 has_war = yes }
+		modifier = { factor = 1.5 threat > 0.25 }
+	}
+}
+
+music = {
+	song = "ms98_tfr_darker_waves"
+	chance = {
+		factor = 7
+		modifier = { factor = 0 has_war = yes }
+		modifier = { factor = 1.5 threat > 0.25 }
+	}
+}
+
+music = {
+	song = "ms98_tfr_lines_of_code"
+	chance = {
+		factor = 7
+		modifier = { factor = 0 has_war = yes }
+	}
+}
+
+music = {
+	song = "ms98_tfr_cyberpunk_sonata"
+	chance = {
+		factor = 7
+		modifier = { factor = 0 has_war = yes }
+		modifier = { factor = 1.5 has_global_flag = ms98_interwar_active }
+	}
+}
 
 music = {
 	song = "ms98_dvorak_new_world_ii"
 	chance = {
-		factor = 5
-		modifier = {
-			factor = 1.6
-			has_war = no
-		}
+		factor = 3
+		modifier = { factor = 0 has_war = yes }
 	}
 }
 
 music = {
 	song = "ms98_holst_jupiter"
 	chance = {
-		factor = 5
-		modifier = {
-			factor = 1.6
-			has_war = no
-		}
+		factor = 3
+		modifier = { factor = 0 has_war = yes }
 	}
 }
 
 music = {
 	song = "ms98_swan_lake_scene"
 	chance = {
-		factor = 5
-		modifier = {
-			factor = 1.4
-			has_war = no
-		}
+		factor = 3
+		modifier = { factor = 0 has_war = yes }
 	}
 }
 
 music = {
 	song = "ms98_tchaikovsky_6_iv"
 	chance = {
-		factor = 4
-		modifier = {
-			factor = 1.5
-			has_war = no
-		}
+		factor = 3
+		modifier = { factor = 0 has_war = yes }
+	}
+}
+
+# ==============================================================================
+# 2. WARTIME TFR COMBAT & ORCHESTRAL CLIMAX POOL (Muted during peace)
+# ==============================================================================
+music = {
+	song = "ms98_tfr_war_outbreak"
+	chance = {
+		factor = 12
+		modifier = { factor = 0 has_war = no }
+		modifier = { factor = 1.6 has_global_flag = ms98_fsbj_war_started }
 	}
 }
 
 music = {
-	song = "ms98_dvorak_new_world_iv"
+	song = "ms98_tfr_commando_action"
 	chance = {
-		factor = 4
-		modifier = {
-			factor = 2.0
-			has_war = yes
-		}
-		modifier = {
-			factor = 1.5
-			threat > 0.25
-		}
+		factor = 10
+		modifier = { factor = 0 has_war = no }
+	}
+}
+
+music = {
+	song = "ms98_tfr_enemy_spotted"
+	chance = {
+		factor = 10
+		modifier = { factor = 0 has_war = no }
+	}
+}
+
+music = {
+	song = "ms98_tfr_new_factory_129"
+	chance = {
+		factor = 9
+		modifier = { factor = 0 has_war = no }
+	}
+}
+
+music = {
+	song = "ms98_tfr_mecha_assault"
+	chance = {
+		factor = 10
+		modifier = { factor = 0 has_war = no }
+	}
+}
+
+music = {
+	song = "ms98_tfr_orbital_colossus"
+	chance = {
+		factor = 9
+		modifier = { factor = 0 has_war = no }
+		modifier = { factor = 2.0 has_global_flag = ms98_fsbj_solar_blackout_active }
+	}
+}
+
+music = {
+	song = "ms98_tfr_war2_finale"
+	chance = {
+		factor = 9
+		modifier = { factor = 0 has_war = no }
+		modifier = { factor = 2.2 has_global_flag = ms98_war2_started }
 	}
 }
 
 music = {
 	song = "ms98_holst_mars"
 	chance = {
-		factor = 3
-		modifier = {
-			factor = 3.0
-			has_war = yes
-		}
-		modifier = {
-			factor = 1.8
-			threat > 0.40
-		}
+		factor = 4
+		modifier = { factor = 0 has_war = no }
+	}
+}
+
+music = {
+	song = "ms98_o_fortuna"
+	chance = {
+		factor = 4
+		modifier = { factor = 0 has_war = no }
 	}
 }
 
@@ -79,24 +162,14 @@ music = {
 	song = "ms98_shostakovich_8_iii"
 	chance = {
 		factor = 3
-		modifier = {
-			factor = 2.8
-			has_war = yes
-		}
+		modifier = { factor = 0 has_war = no }
 	}
 }
 
 music = {
-	song = "ms98_o_fortuna"
+	song = "ms98_dvorak_new_world_iv"
 	chance = {
-		factor = 2
-		modifier = {
-			factor = 3.5
-			has_war = yes
-		}
-		modifier = {
-			factor = 2.0
-			threat > 0.50
-		}
+		factor = 3
+		modifier = { factor = 0 has_war = no }
 	}
 }

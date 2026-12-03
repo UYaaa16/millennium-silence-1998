@@ -1,4 +1,4 @@
-### 1998.01.01 DEN 陆军常备部队与武器储备 ###
+### 1998.01.01 DEN 陆军常备部队与武器储备（按1998年现役约17k地面兵力实装） ###
 
 division_template = {
 	name = "北约重装机械化师"
@@ -7,9 +7,16 @@ division_template = {
 		mechanized = { x = 0 y = 1 }
 		mechanized = { x = 0 y = 2 }
 		mechanized = { x = 1 y = 0 }
-		medium_armor = { x = 1 y = 1 }
-		medium_armor = { x = 1 y = 2 }
-		artillery_brigade = { x = 2 y = 0 }
+		mechanized = { x = 1 y = 1 }
+		mechanized = { x = 1 y = 2 }
+		medium_armor = { x = 2 y = 0 }
+		medium_armor = { x = 2 y = 1 }
+		medium_armor = { x = 2 y = 2 }
+		medium_armor = { x = 2 y = 3 }
+		artillery_brigade = { x = 3 y = 0 }
+		artillery_brigade = { x = 3 y = 1 }
+		artillery_brigade = { x = 3 y = 2 }
+		artillery_brigade = { x = 3 y = 3 }
 	}
 	support = {
 		engineer = { x = 0 y = 0 }
@@ -18,6 +25,7 @@ division_template = {
 		signal_company = { x = 0 y = 3 }
 	}
 }
+
 division_template = {
 	name = "北约装甲师"
 	regiments = {
@@ -25,9 +33,15 @@ division_template = {
 		medium_armor = { x = 0 y = 1 }
 		medium_armor = { x = 0 y = 2 }
 		medium_armor = { x = 1 y = 0 }
+		medium_armor = { x = 1 y = 1 }
+		medium_armor = { x = 1 y = 2 }
 		mechanized = { x = 2 y = 0 }
 		mechanized = { x = 2 y = 1 }
+		mechanized = { x = 2 y = 2 }
+		mechanized = { x = 2 y = 3 }
+		mechanized = { x = 2 y = 4 }
 		artillery_brigade = { x = 3 y = 0 }
+		artillery_brigade = { x = 3 y = 1 }
 	}
 	support = {
 		engineer = { x = 0 y = 0 }
@@ -35,6 +49,7 @@ division_template = {
 		signal_company = { x = 0 y = 2 }
 	}
 }
+
 division_template = {
 	name = "北约摩托化步兵旅"
 	regiments = {
@@ -52,18 +67,17 @@ division_template = {
 }
 
 units = {
-	division = { name = "日德兰师第1机械化旅" location = 6287 division_template = "北约装甲师" start_experience_factor = 0.48 }
-	division = { name = "第2西兰机械化旅" location = 6364 division_template = "北约重装机械化师" start_experience_factor = 0.48 }
-	division = { name = "丹麦国际旅" location = 3325 division_template = "北约摩托化步兵旅" start_experience_factor = 0.48 }
+	division = { name = "日德兰重装机械化与装甲师核心" location = 6287 division_template = "北约装甲师" start_experience_factor = 0.48 }
+	division = { name = "第1西兰王室卫队机动旅" location = 6364 division_template = "北约摩托化步兵旅" start_experience_factor = 0.48 }
 }
 
 instant_effect = {
-	add_equipment_to_stockpile = { type = infantry_equipment_2 amount = 4500 producer = DEN }
-	add_equipment_to_stockpile = { type = support_equipment_1 amount = 360 producer = DEN }
-	add_equipment_to_stockpile = { type = artillery_equipment_1 amount = 220 producer = DEN }
-	add_equipment_to_stockpile = { type = motorized_equipment_1 amount = 400 producer = DEN }
-	add_equipment_to_stockpile = { type = mechanized_equipment_1 amount = 240 producer = DEN }
-	if = { limit = { has_dlc = "No Step Back" } add_equipment_to_stockpile = { type = medium_tank_chassis_1 amount = 120 producer = DEN } }
+	add_equipment_to_stockpile = { type = infantry_equipment_2 amount = 2500 producer = DEN }
+	add_equipment_to_stockpile = { type = support_equipment_1 amount = 250 producer = DEN }
+	add_equipment_to_stockpile = { type = artillery_equipment_1 amount = 170 producer = DEN }
+	add_equipment_to_stockpile = { type = motorized_equipment_1 amount = 300 producer = DEN }
+	add_equipment_to_stockpile = { type = mechanized_equipment_1 amount = 190 producer = DEN }
+	if = { limit = { has_dlc = "No Step Back" } add_equipment_to_stockpile = { type = medium_tank_chassis_2 amount = 120 producer = DEN } }
 	else = { add_equipment_to_stockpile = { type = medium_tank_equipment_1 amount = 120 producer = DEN } }
 	add_equipment_production = { equipment = { type = infantry_equipment_2 creator = "DEN" } requested_factories = 1 progress = 0.55 efficiency = 70 }
 	add_equipment_production = { equipment = { type = support_equipment_1 creator = "DEN" } requested_factories = 1 progress = 0.50 efficiency = 65 }

@@ -1,0 +1,180 @@
+add_namespace = ms98_net
+
+# 1998.09 - Silicon Valley Dot-Com Wave & WWW Dawn (Global News)
+news_event = {
+	id = ms98_net.1
+	title = ms98_net.1.t
+	desc = ms98_net.1.d
+	picture = GFX_report_event_ms98_news_y2k
+
+	major = yes
+	is_triggered_only = yes
+
+	option = {
+		name = ms98_net.1.a
+		add_political_power = 15
+	}
+}
+
+# 1999.03 - Zhongguancun & Hangzhou Dot-Com Startup Wave (PRC Country Event)
+country_event = {
+	id = ms98_net.2
+	title = ms98_net.2.t
+	desc = ms98_net.2.d
+	picture = GFX_report_event_ms98_1998_beijing
+
+	is_triggered_only = yes
+
+	option = {
+		name = ms98_net.2.a
+		ai_chance = { factor = 60 }
+		add_ideas = ms98_internet_startup_boom_idea
+		add_tech_bonus = {
+			name = ms98_net_startup_bonus
+			bonus = 0.50
+			uses = 1
+			category = computing_tech
+		}
+		if = {
+			limit = { NOT = { has_tech = ms98_internet_backbone_1998 } }
+			set_technology = { ms98_internet_backbone_1998 = 1 }
+		}
+	}
+
+	option = {
+		name = ms98_net.2.b
+		ai_chance = { factor = 40 }
+		add_ideas = ms98_internet_state_backbone_idea
+		add_political_power = 40
+		if = {
+			limit = { NOT = { has_tech = ms98_internet_backbone_1998 } }
+			set_technology = { ms98_internet_backbone_1998 = 1 }
+		}
+	}
+}
+
+# 2000.04 - NASDAQ Dot-Com Bubble Burst (Global News + Western Shock)
+news_event = {
+	id = ms98_net.3
+	title = ms98_net.3.t
+	desc = ms98_net.3.d
+	picture = GFX_report_event_ms98_hk_finance
+
+	major = yes
+	is_triggered_only = yes
+
+	immediate = {
+		hidden_effect = {
+			every_country = {
+				limit = {
+					OR = {
+						tag = USA
+						tag = ENG
+						tag = FRA
+						tag = GER
+						tag = CAN
+						tag = JAP
+						tag = ITA
+						tag = HOL
+					}
+					NOT = { has_idea = ms98_dotcom_crash_idea }
+				}
+				add_timed_idea = {
+					idea = ms98_dotcom_crash_idea
+					days = 180
+				}
+			}
+		}
+	}
+
+	option = {
+		name = ms98_net.3.a
+		if = {
+			limit = {
+				OR = {
+					tag = USA
+					tag = ENG
+					tag = FRA
+					tag = GER
+					tag = CAN
+					tag = JAP
+					tag = ITA
+					tag = HOL
+				}
+			}
+			custom_effect_tooltip = ms98_net_dotcom_crash_tt
+		}
+	}
+}
+
+# 2001.05 - Trans-Pacific Honker & Hacker Cyber Clash (PRC / USA Country Event)
+country_event = {
+	id = ms98_net.4
+	title = ms98_net.4.t
+	desc = ms98_net.4.d
+	picture = GFX_report_event_ms98_starfire
+
+	is_triggered_only = yes
+
+	option = {
+		name = ms98_net.4.a
+		ai_chance = { factor = 55 }
+		add_timed_idea = {
+			idea = ms98_net_cyber_shield_idea
+			days = 180
+		}
+		add_political_power = 25
+	}
+
+	option = {
+		name = ms98_net.4.b
+		ai_chance = { factor = 45 }
+		add_tech_bonus = {
+			name = ms98_net_cyber_recon_bonus
+			bonus = 0.50
+			uses = 1
+			category = electronics
+		}
+		add_command_power = 25
+		if = {
+			limit = { tag = PRC }
+			USA = {
+				add_timed_idea = {
+					idea = ms98_net_cyber_disrupted_idea
+					days = 120
+				}
+			}
+		}
+		else_if = {
+			limit = { tag = USA }
+			PRC = {
+				add_timed_idea = {
+					idea = ms98_net_cyber_disrupted_idea
+					days = 120
+				}
+			}
+		}
+	}
+}
+
+# 2004.06 - Broadband Over 100M & Web 2.0 Era (Global News)
+news_event = {
+	id = ms98_net.5
+	title = ms98_net.5.t
+	desc = ms98_net.5.d
+	picture = GFX_report_event_ms98_news_y2k
+
+	major = yes
+	is_triggered_only = yes
+
+	option = {
+		name = ms98_net.5.a
+		if = {
+			limit = {
+				has_tech = ms98_internet_broadband_2000
+				NOT = { has_idea = ms98_internet_digital_dividend_idea }
+			}
+			add_ideas = ms98_internet_digital_dividend_idea
+		}
+	}
+}

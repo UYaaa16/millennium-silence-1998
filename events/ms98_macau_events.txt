@@ -233,3 +233,250 @@ news_event = {
 		name = ms98_macau.10.a
 	}
 }
+
+# ==============================================================================
+# 中葡澳门回归外交谈判事件链 (ms98_macau.20..26)
+# ==============================================================================
+
+# 20. PRC - 与葡萄牙展开澳门政权交接正式谈判
+country_event = {
+	id = ms98_macau.20
+	title = ms98_macau.20.t
+	desc = ms98_macau.20.d
+	picture = GFX_report_event_ms98_macau_bridge
+
+	is_triggered_only = yes
+
+	option = {
+		name = ms98_macau.20.a
+		add_political_power = -20
+		clr_country_flag = ms98_macau_offer_generous
+		clr_country_flag = ms98_macau_offer_hardline
+		set_country_flag = ms98_macau_offer_amicable
+		if = {
+			limit = { country_exists = POR }
+			POR = { country_event = { id = ms98_macau.21 days = 3 } }
+		}
+	}
+
+	option = {
+		name = ms98_macau.20.b
+		add_political_power = -40
+		clr_country_flag = ms98_macau_offer_amicable
+		clr_country_flag = ms98_macau_offer_hardline
+		set_country_flag = ms98_macau_offer_generous
+		add_to_variable = { var = ms98_macau_prep_score value = 20 }
+		if = {
+			limit = { country_exists = POR }
+			POR = {
+				add_opinion_modifier = { target = PRC modifier = medium_increase }
+				country_event = { id = ms98_macau.21 days = 3 }
+			}
+		}
+	}
+
+	option = {
+		name = ms98_macau.20.c
+		add_political_power = 15
+		add_war_support = 0.03
+		clr_country_flag = ms98_macau_offer_amicable
+		clr_country_flag = ms98_macau_offer_generous
+		set_country_flag = ms98_macau_offer_hardline
+		if = {
+			limit = { country_exists = POR }
+			POR = { country_event = { id = ms98_macau.21 days = 3 } }
+		}
+	}
+}
+
+# 21. POR - 里斯本回应北京的澳门回归交接方案
+country_event = {
+	id = ms98_macau.21
+	title = ms98_macau.21.t
+	desc = ms98_macau.21.d
+	picture = GFX_report_event_ms98_macau_handover
+
+	is_triggered_only = yes
+
+	option = {
+		name = ms98_macau.21.a
+		ai_chance = {
+			base = 75
+			modifier = {
+				add = 40
+				PRC = { has_country_flag = ms98_macau_offer_generous }
+			}
+			modifier = {
+				add = 25
+				PRC = { has_country_flag = ms98_macau_offer_amicable }
+			}
+			modifier = {
+				add = 25
+				PRC = { check_variable = { ms98_macau_prep_score >= 40 } }
+			}
+			modifier = {
+				add = -30
+				PRC = { has_country_flag = ms98_macau_offer_hardline }
+			}
+		}
+		PRC = { country_event = { id = ms98_macau.22 days = 2 } }
+	}
+
+	option = {
+		name = ms98_macau.21.b
+		ai_chance = {
+			base = 20
+			modifier = {
+				factor = 0
+				PRC = { has_country_flag = ms98_macau_offer_generous }
+			}
+			modifier = {
+				add = 20
+				PRC = { has_country_flag = ms98_macau_offer_hardline }
+			}
+			modifier = {
+				add = -15
+				PRC = { check_variable = { ms98_macau_prep_score >= 60 } }
+			}
+		}
+		PRC = { country_event = { id = ms98_macau.23 days = 2 } }
+	}
+
+	option = {
+		name = ms98_macau.21.c
+		ai_chance = {
+			base = 5
+			modifier = {
+				factor = 0
+				PRC = {
+					OR = {
+						has_country_flag = ms98_macau_offer_amicable
+						has_country_flag = ms98_macau_offer_generous
+					}
+				}
+			}
+			modifier = {
+				add = 20
+				PRC = { has_country_flag = ms98_macau_offer_hardline }
+			}
+		}
+		PRC = {
+			set_country_flag = ms98_macau_por_refused
+			country_event = { id = ms98_macau.25 days = 2 }
+		}
+	}
+}
+
+# 22. PRC - 中葡谈判圆满达成：正式启动澳门政权交接
+country_event = {
+	id = ms98_macau.22
+	title = ms98_macau.22.t
+	desc = ms98_macau.22.d
+	picture = GFX_report_event_ms98_macau_handover
+
+	is_triggered_only = yes
+
+	option = {
+		name = ms98_macau.22.a
+		clr_country_flag = ms98_macau_por_refused
+		add_political_power = 25
+		add_stability = 0.02
+		if = {
+			limit = { NOT = { has_global_flag = ms98_macau_handover_done } }
+			PRC = { country_event = { id = ms98_macau.5 days = 1 } }
+		}
+	}
+}
+
+# 23. PRC - 里斯本要求保障在澳葡资过渡期商业权益
+country_event = {
+	id = ms98_macau.23
+	title = ms98_macau.23.t
+	desc = ms98_macau.23.d
+	picture = GFX_report_event_ms98_macau_bridge
+
+	is_triggered_only = yes
+
+	option = {
+		name = ms98_macau.23.a
+		add_political_power = -30
+		clr_country_flag = ms98_macau_por_refused
+		if = {
+			limit = { country_exists = POR }
+			POR = { add_opinion_modifier = { target = PRC modifier = medium_increase } }
+		}
+		if = {
+			limit = { NOT = { has_global_flag = ms98_macau_handover_done } }
+			PRC = { country_event = { id = ms98_macau.5 days = 1 } }
+		}
+	}
+
+	option = {
+		name = ms98_macau.23.b
+		add_political_power = 20
+		add_war_support = 0.03
+		set_country_flag = ms98_macau_por_refused
+	}
+}
+
+# 24. POR - 北京发出澳门主权最后通牒
+country_event = {
+	id = ms98_macau.24
+	title = ms98_macau.24.t
+	desc = ms98_macau.24.d
+	picture = GFX_report_event_ms98_macau_garrison
+
+	is_triggered_only = yes
+
+	option = {
+		name = ms98_macau.24.a
+		ai_chance = { base = 85 }
+		add_stability = -0.05
+		PRC = { country_event = { id = ms98_macau.22 days = 1 } }
+	}
+
+	option = {
+		name = ms98_macau.24.b
+		ai_chance = { base = 15 }
+		PRC = { country_event = { id = ms98_macau.26 days = 1 } }
+	}
+}
+
+# 25. PRC - 葡萄牙拖延或拒绝移交澳门
+country_event = {
+	id = ms98_macau.25
+	title = ms98_macau.25.t
+	desc = ms98_macau.25.d
+	picture = GFX_report_event_ms98_macau_ruins
+
+	is_triggered_only = yes
+
+	option = {
+		name = ms98_macau.25.a
+		add_war_support = 0.05
+		custom_effect_tooltip = ms98_macau_ultimatum_unlocked_tt
+	}
+}
+
+# 26. PRC - 葡方无视最后通牒：授权武力收复澳门
+country_event = {
+	id = ms98_macau.26
+	title = ms98_macau.26.t
+	desc = ms98_macau.26.d
+	picture = GFX_report_event_ms98_macau_garrison
+
+	is_triggered_only = yes
+
+	option = {
+		name = ms98_macau.26.a
+		add_war_support = 0.08
+		if = {
+			limit = { country_exists = POR }
+			create_wargoal = {
+				type = take_state_focus
+				target = POR
+				generator = { 729 }
+			}
+		}
+	}
+}

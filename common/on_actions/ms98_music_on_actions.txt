@@ -1,0 +1,44 @@
+on_actions = {
+	# Dynamic TFR-style BGM switching when a player enters or leaves war
+	on_war = {
+		effect = {
+			if = {
+				limit = {
+					ROOT = {
+						is_ai = no
+						NOT = { has_country_flag = ms98_war_bgm_cooldown }
+					}
+				}
+				ROOT = {
+					set_country_flag = { flag = ms98_war_bgm_cooldown days = 14 value = 1 }
+					random_list = {
+						35 = { scoped_play_song = "ms98_tfr_war_outbreak" }
+						25 = { scoped_play_song = "ms98_tfr_commando_action" }
+						20 = { scoped_play_song = "ms98_tfr_enemy_spotted" }
+						20 = { scoped_play_song = "ms98_tfr_mecha_assault" }
+					}
+				}
+			}
+		}
+	}
+
+	on_peace = {
+		effect = {
+			if = {
+				limit = {
+					ROOT = {
+						is_ai = no
+						has_war = no
+					}
+				}
+				ROOT = {
+					random_list = {
+						40 = { scoped_play_song = "ms98_tfr_midnight_drive" }
+						30 = { scoped_play_song = "ms98_tfr_cyberpunk_sonata" }
+						30 = { scoped_play_song = "ms98_tfr_perpetual_tension" }
+					}
+				}
+			}
+		}
+	}
+}

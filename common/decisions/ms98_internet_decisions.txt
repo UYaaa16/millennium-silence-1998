@@ -1,0 +1,173 @@
+ms98_internet_ops_category = {
+
+	ms98_net_expand_fiber_backbone = {
+		icon = GFX_decision_generic_construction
+		cost = 40
+		days_remove = 180
+		days_re_enable = 365
+		fire_only_once = no
+
+		available = {
+			has_tech = ms98_internet_backbone_1998
+		}
+
+		modifier = {
+			research_speed_factor = 0.06
+			production_speed_infrastructure_factor = 0.10
+			production_speed_industrial_complex_factor = 0.10
+		}
+
+		complete_effect = {
+			random_owned_controlled_state = {
+				limit = {
+					free_building_slots = {
+						building = infrastructure
+						size > 0
+					}
+				}
+				add_building_construction = {
+					type = infrastructure
+					level = 1
+					instant_build = yes
+				}
+			}
+		}
+
+		ai_will_do = {
+			base = 8
+		}
+	}
+
+	ms98_net_support_ecommerce_hubs = {
+		icon = GFX_decision_generic_research
+		cost = 60
+		fire_only_once = yes
+
+		visible = {
+			NOT = { has_idea = ms98_internet_digital_dividend_idea }
+		}
+
+		available = {
+			has_tech = ms98_internet_ecommerce_2003
+		}
+
+		complete_effect = {
+			add_ideas = ms98_internet_digital_dividend_idea
+			add_political_power = 25
+		}
+
+		ai_will_do = {
+			base = 12
+		}
+	}
+
+	ms98_net_cyber_shield_drill = {
+		icon = GFX_decision_generic_operation
+		cost = 35
+		days_remove = 180
+		days_re_enable = 270
+		fire_only_once = no
+
+		available = {
+			has_tech = ms98_internet_cyber_defense_2005
+		}
+
+		complete_effect = {
+			if = {
+				limit = { has_idea = ms98_net_cyber_disrupted_idea }
+				remove_ideas = ms98_net_cyber_disrupted_idea
+			}
+		}
+
+		modifier = {
+			encryption_factor = 0.30
+			army_defence_factor = 0.05
+			stability_factor = 0.04
+		}
+
+		ai_will_do = {
+			base = 6
+			modifier = {
+				factor = 4
+				has_idea = ms98_net_cyber_disrupted_idea
+			}
+		}
+	}
+
+	ms98_net_cyber_disruption_op = {
+		icon = GFX_decision_generic_intelligence_operation
+		cost = 50
+		days_re_enable = 300
+		fire_only_once = no
+
+		visible = {
+			has_war = yes
+		}
+
+		available = {
+			has_tech = ms98_internet_cyber_offense_2005
+			any_enemy_country = {
+				NOT = { has_idea = ms98_net_cyber_disrupted_idea }
+			}
+		}
+
+		complete_effect = {
+			add_command_power = 15
+			random_enemy_country = {
+				limit = {
+					is_major = yes
+					NOT = { has_idea = ms98_net_cyber_disrupted_idea }
+				}
+				add_timed_idea = {
+					idea = ms98_net_cyber_disrupted_idea
+					days = 120
+				}
+			}
+			if = {
+				limit = {
+					NOT = {
+						any_enemy_country = {
+							is_major = yes
+							has_idea = ms98_net_cyber_disrupted_idea
+						}
+					}
+				}
+				random_enemy_country = {
+					limit = {
+						NOT = { has_idea = ms98_net_cyber_disrupted_idea }
+					}
+					add_timed_idea = {
+						idea = ms98_net_cyber_disrupted_idea
+						days = 120
+					}
+				}
+			}
+		}
+
+		ai_will_do = {
+			base = 8
+		}
+	}
+
+	ms98_net_online_war_mobilization = {
+		icon = GFX_decision_generic_political_discourse
+		cost = 35
+		days_remove = 150
+		days_re_enable = 365
+		fire_only_once = no
+
+		available = {
+			has_tech = ms98_internet_broadband_2000
+		}
+
+		modifier = {
+			war_support_factor = 0.08
+			stability_factor = 0.05
+			political_power_gain = 0.25
+		}
+
+		ai_will_do = {
+			base = 6
+		}
+	}
+}

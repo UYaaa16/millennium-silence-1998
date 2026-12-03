@@ -651,7 +651,7 @@ focus_tree = {
 	# ==========================================================
 	focus = {
 		id = SOV_ms98_interwar_ruble_stabilization
-		icon = GFX_goal_generic_consumer_goods
+		icon = GFX_ms98_focus_sov_iw_ruble
 		allow_branch = {
 			has_global_flag = ms98_war1_ended
 		}
@@ -674,7 +674,7 @@ focus_tree = {
 
 	focus = {
 		id = SOV_ms98_interwar_siberian_rail_repair
-		icon = GFX_goal_generic_construct_infrastructure
+		icon = GFX_ms98_focus_sov_iw_rail
 		prerequisite = { focus = SOV_ms98_interwar_ruble_stabilization }
 		x = 19
 		y = 11
@@ -697,7 +697,7 @@ focus_tree = {
 
 	focus = {
 		id = SOV_ms98_interwar_kremlin_revival
-		icon = GFX_goal_generic_national_unity
+		icon = GFX_ms98_focus_sov_iw_kremlin
 		prerequisite = { focus = SOV_ms98_interwar_siberian_rail_repair }
 		x = 19
 		y = 12
@@ -715,6 +715,89 @@ focus_tree = {
 			add_war_support = 0.10
 			add_stability = 0.06
 			army_experience = 35
+		}
+	}
+
+	# POST-WAR EURASIAN COLOSSUS REARMAMENT (y=13..14)
+	focus = {
+		id = SOV_ms98_war2_arctic_nuclear_submarines
+		icon = GFX_ms98_focus_sov_pacific_northern_fleets
+		prerequisite = { focus = SOV_ms98_war2_eurasian_pivot_doctrine }
+		x = 8
+		y = 13
+		cost = 10
+		ai_will_do = { factor = 90 }
+		available = { always = yes }
+		bypass = {  }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_NAVY_XP FOCUS_FILTER_RESEARCH }
+		completion_reward = {
+			navy_experience = 50
+			add_tech_bonus = { name = sov_ssbn bonus = 1.0 uses = 2 category = ss_tech }
+		}
+	}
+
+	focus = {
+		id = SOV_ms98_war2_su35_s400_shield
+		icon = GFX_ms98_focus_sov_arctic_missile_shield
+		prerequisite = { focus = SOV_ms98_war2_eurasian_pivot_doctrine }
+		prerequisite = { focus = SOV_ms98_war2_second_showdown_ready }
+		x = 11
+		y = 13
+		cost = 10
+		ai_will_do = { factor = 90 }
+		available = { always = yes }
+		bypass = {  }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		completion_reward = {
+			air_experience = 45
+			add_tech_bonus = { name = sov_su35 bonus = 1.0 uses = 2 category = jet_technology }
+		}
+	}
+
+	focus = {
+		id = SOV_ms98_war2_urals_armor_factories
+		icon = GFX_ms98_focus_sov_vdv_and_t90_corps
+		prerequisite = { focus = SOV_ms98_war2_second_showdown_ready }
+		x = 14
+		y = 13
+		cost = 10
+		ai_will_do = { factor = 90 }
+		available = { always = yes }
+		bypass = {  }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			random_owned_controlled_state = { add_extra_state_shared_building_slots = 3 add_building_construction = { type = arms_factory level = 3 instant_build = yes } }
+		}
+	}
+
+	focus = {
+		id = SOV_ms98_war2_eurasian_colossus_reborn
+		icon = GFX_ms98_focus_sov_pristina_dash_doctrine
+		prerequisite = { focus = SOV_ms98_war2_arctic_nuclear_submarines }
+		prerequisite = { focus = SOV_ms98_war2_su35_s400_shield }
+		prerequisite = { focus = SOV_ms98_war2_urals_armor_factories }
+		x = 11
+		y = 14
+		cost = 10
+		ai_will_do = { factor = 100 }
+		available = { always = yes }
+		bypass = {  }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			add_ideas = ms98_sov_postwar_eurasian_colossus_idea
+			add_political_power = 120
 		}
 	}
 }

@@ -456,7 +456,7 @@ news_event = {
 }
 
 # ==============================================================================
-# 7. D4 权力平衡终局事件 (ms98_act3.40 极右翼上台 / ms98_act3.41 现政府巩固)
+# 7. D4 权力平衡终局事件 (ms98_act3.40 极端复仇共产主义掌权 / ms98_act3.41 极端民族主义掌权)
 # ==============================================================================
 country_event = {
 	id = ms98_act3.40
@@ -469,28 +469,35 @@ country_event = {
 	option = {
 		name = ms98_act3.40.a
 		ai_chance = { base = 100 }
-		if = {
-			limit = { has_character = ms98_PRC_d4_far_right_marshal }
-			promote_character = ms98_PRC_d4_far_right_marshal
-		}
 		set_politics = {
-			ruling_party = fascism
+			ruling_party = communism
 			elections_allowed = no
 		}
+		set_country_flag = ms98_d4_zhu_chenghu_installed
+		set_country_flag = ms98_d4_natleft_v2_installed
+		set_country_flag = ms98_d4_demleft_v3_installed
+		create_country_leader = {
+			name = "ms98_PRC_d4_far_right_marshal"
+			desc = "ms98_PRC_d4_far_right_marshal_desc"
+			picture = "gfx/leaders/PRC/portrait_ms98_PRC_zhu_chenghu.png"
+			expire = "2020.1.1"
+			ideology = ms98_revanchist_communism
+			traits = { ms98_trait_zhu_chenghu }
+		}
 		set_popularities = {
-			fascism = 58
-			communism = 22
-			neutrality = 15
-			democratic = 5
+			communism = 68
+			fascism = 20
+			neutrality = 8
+			democratic = 4
 		}
 		set_party_name = {
-			ideology = fascism
-			long_name = PRC_d4_far_right_party_long
-			name = PRC_d4_far_right_party
+			ideology = communism
+			long_name = PRC_d4_revanchist_comm_party_long
+			name = PRC_d4_revanchist_comm_party
 		}
 		set_cosmetic_tag = MS98_PRC_D4_FAR_RIGHT
-		add_war_support = 0.10
-		army_experience = 25
+		add_war_support = 0.15
+		army_experience = 40
 	}
 }
 
@@ -498,7 +505,7 @@ country_event = {
 	id = ms98_act3.41
 	title = ms98_act3.41.t
 	desc = ms98_act3.41.d
-	picture = GFX_report_event_ms98_parade50
+	picture = GFX_report_event_ms98_fsbj_armor_clash
 
 	is_triggered_only = yes
 
@@ -506,17 +513,34 @@ country_event = {
 		name = ms98_act3.41.a
 		ai_chance = { base = 100 }
 		set_politics = {
-			ruling_party = communism
+			ruling_party = fascism
 			elections_allowed = no
 		}
-		if = {
-			limit = { has_character = ms98_PRC_zhu_rongji }
-			promote_character = ms98_PRC_zhu_rongji
+		set_country_flag = ms98_d4_zhu_chenghu_installed
+		set_country_flag = ms98_d4_natleft_v2_installed
+		set_country_flag = ms98_d4_demleft_v3_installed
+		create_country_leader = {
+			name = "ms98_PRC_d4_far_right_marshal"
+			desc = "ms98_PRC_d4_far_right_marshal_desc"
+			picture = "gfx/leaders/PRC/portrait_ms98_PRC_zhu_chenghu.png"
+			expire = "2020.1.1"
+			ideology = ms98_ultranationalism
+			traits = { ms98_trait_zhu_chenghu }
 		}
-		drop_cosmetic_tag = yes
-		add_popularity = { ideology = communism popularity = 0.18 }
-		add_stability = 0.12
-		add_political_power = 120
+		set_popularities = {
+			fascism = 68
+			communism = 20
+			neutrality = 8
+			democratic = 4
+		}
+		set_party_name = {
+			ideology = fascism
+			long_name = PRC_d4_ultranat_party_long
+			name = PRC_d4_ultranat_party
+		}
+		set_cosmetic_tag = MS98_PRC_D4_FAR_RIGHT
+		add_war_support = 0.15
+		army_experience = 40
 	}
 }
 

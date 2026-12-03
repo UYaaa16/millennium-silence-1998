@@ -1,0 +1,383 @@
+on_actions = {
+	on_state_control_changed = {
+		effect = {
+			# ==============================================================
+			# Chinese Cities Falling to Hostile Forces (ROOT = new controller, FROM = old controller, FROM.FROM = state)
+			# ==============================================================
+
+			# 1. Beijing (608 / 9843)
+			if = {
+				limit = {
+					FROM = { tag = PRC }
+					ROOT = { has_war_with = PRC }
+					FROM.FROM = { state = 608 }
+					NOT = { has_global_flag = ms98_city_fall_beijing }
+				}
+				set_global_flag = ms98_city_fall_beijing
+				news_event = { id = ms98_city_fall.1 hours = 4 }
+			}
+
+			# 25. Liberation of Beijing (PRC retakes 608 after it fell)
+			if = {
+				limit = {
+					ROOT = { tag = PRC }
+					FROM = { has_war_with = PRC }
+					FROM.FROM = { state = 608 }
+					has_global_flag = ms98_city_fall_beijing
+					NOT = { has_global_flag = ms98_city_recapture_beijing }
+				}
+				set_global_flag = ms98_city_recapture_beijing
+				news_event = { id = ms98_city_fall.25 hours = 4 }
+			}
+
+			# 2. Tianjin (609 / 10068)
+			if = {
+				limit = {
+					FROM = { tag = PRC }
+					ROOT = { has_war_with = PRC }
+					FROM.FROM = { state = 609 }
+					NOT = { has_global_flag = ms98_city_fall_tianjin }
+				}
+				set_global_flag = ms98_city_fall_tianjin
+				news_event = { id = ms98_city_fall.2 hours = 6 }
+			}
+
+			# 3. Shanghai (613 / 7014)
+			if = {
+				limit = {
+					FROM = { tag = PRC }
+					ROOT = { has_war_with = PRC }
+					FROM.FROM = { state = 613 }
+					NOT = { has_global_flag = ms98_city_fall_shanghai }
+				}
+				set_global_flag = ms98_city_fall_shanghai
+				news_event = { id = ms98_city_fall.3 hours = 4 }
+			}
+
+			# 4. Nanjing (1035 / 11913)
+			if = {
+				limit = {
+					FROM = { tag = PRC }
+					ROOT = { has_war_with = PRC }
+					FROM.FROM = { state = 1035 }
+					NOT = { has_global_flag = ms98_city_fall_nanjing }
+				}
+				set_global_flag = ms98_city_fall_nanjing
+				news_event = { id = ms98_city_fall.4 hours = 4 }
+			}
+
+			# 5. Hangzhou / Zhejiang (596 / 7191)
+			if = {
+				limit = {
+					FROM = { tag = PRC }
+					ROOT = { has_war_with = PRC }
+					FROM.FROM = { state = 596 }
+					NOT = { PRC = { controls_province = 7191 } }
+					NOT = { has_global_flag = ms98_city_fall_hangzhou }
+				}
+				set_global_flag = ms98_city_fall_hangzhou
+				news_event = { id = ms98_city_fall.5 hours = 4 }
+			}
+
+			# 6. Fuzhou / Fujian (595 / 4196)
+			if = {
+				limit = {
+					FROM = { tag = PRC }
+					ROOT = { has_war_with = PRC }
+					FROM.FROM = { state = 595 }
+					NOT = { PRC = { controls_province = 4196 } }
+					NOT = { has_global_flag = ms98_city_fall_fuzhou }
+				}
+				set_global_flag = ms98_city_fall_fuzhou
+				news_event = { id = ms98_city_fall.6 hours = 4 }
+			}
+
+			# 7. Guangzhou (592 / 1047)
+			if = {
+				limit = {
+					FROM = { tag = PRC }
+					ROOT = { has_war_with = PRC }
+					FROM.FROM = { state = 592 }
+					NOT = { PRC = { controls_province = 1047 } }
+					NOT = { has_global_flag = ms98_city_fall_guangzhou }
+				}
+				set_global_flag = ms98_city_fall_guangzhou
+				news_event = { id = ms98_city_fall.7 hours = 4 }
+			}
+
+			# 8. Hong Kong (326 / 10062)
+			if = {
+				limit = {
+					FROM = { tag = PRC }
+					ROOT = { has_war_with = PRC }
+					FROM.FROM = { state = 326 }
+					NOT = { has_global_flag = ms98_city_fall_hongkong }
+				}
+				set_global_flag = ms98_city_fall_hongkong
+				news_event = { id = ms98_city_fall.8 hours = 4 }
+			}
+
+			# 9. Wuhan (1036 / 4619)
+			if = {
+				limit = {
+					FROM = { tag = PRC }
+					ROOT = { has_war_with = PRC }
+					FROM.FROM = { state = 1036 }
+					NOT = { has_global_flag = ms98_city_fall_wuhan }
+				}
+				set_global_flag = ms98_city_fall_wuhan
+				news_event = { id = ms98_city_fall.9 hours = 4 }
+			}
+
+			# 10. Shenyang (716 / 11771)
+			if = {
+				limit = {
+					FROM = { tag = PRC }
+					ROOT = { has_war_with = PRC }
+					FROM.FROM = { state = 716 }
+					NOT = { has_global_flag = ms98_city_fall_shenyang }
+				}
+				set_global_flag = ms98_city_fall_shenyang
+				news_event = { id = ms98_city_fall.10 hours = 4 }
+			}
+
+			# 11. Harbin (717 / 10433)
+			if = {
+				limit = {
+					FROM = { tag = PRC }
+					ROOT = { has_war_with = PRC }
+					FROM.FROM = { state = 717 }
+					NOT = { has_global_flag = ms98_city_fall_harbin }
+				}
+				set_global_flag = ms98_city_fall_harbin
+				news_event = { id = ms98_city_fall.11 hours = 4 }
+			}
+
+			# 12. Chongqing (1037 / 6999)
+			if = {
+				limit = {
+					FROM = { tag = PRC }
+					ROOT = { has_war_with = PRC }
+					FROM.FROM = { state = 1037 }
+					NOT = { has_global_flag = ms98_city_fall_chongqing }
+				}
+				set_global_flag = ms98_city_fall_chongqing
+				news_event = { id = ms98_city_fall.12 hours = 4 }
+			}
+
+			# 13. Xi'an (744 / 7301)
+			if = {
+				limit = {
+					FROM = { tag = PRC }
+					ROOT = { has_war_with = PRC }
+					FROM.FROM = { state = 744 }
+					NOT = { has_global_flag = ms98_city_fall_xian }
+				}
+				set_global_flag = ms98_city_fall_xian
+				news_event = { id = ms98_city_fall.13 hours = 4 }
+			}
+
+			# 14. Jinan (1038 / 1069)
+			if = {
+				limit = {
+					FROM = { tag = PRC }
+					ROOT = { has_war_with = PRC }
+					FROM.FROM = { state = 1038 }
+					NOT = { has_global_flag = ms98_city_fall_jinan }
+				}
+				set_global_flag = ms98_city_fall_jinan
+				news_event = { id = ms98_city_fall.14 hours = 4 }
+			}
+
+			# ==============================================================
+			# Indo-Pacific, Russian & NATO Major Cities Captured in Wartime
+			# ==============================================================
+
+			# 15. Taipei (524 / 7186) captured by PRC or PRC faction
+			if = {
+				limit = {
+					OR = {
+						ROOT = { tag = PRC }
+						ROOT = { is_in_faction_with = PRC }
+					}
+					FROM = { has_war_with = PRC }
+					FROM.FROM = { state = 524 }
+					NOT = { has_global_flag = ms98_city_fall_taipei }
+				}
+				set_global_flag = ms98_city_fall_taipei
+				news_event = { id = ms98_city_fall.15 hours = 4 }
+			}
+
+			# 16. Seoul (525 / 7125) captured by PRC or PRC faction
+			if = {
+				limit = {
+					OR = {
+						ROOT = { tag = PRC }
+						ROOT = { is_in_faction_with = PRC }
+					}
+					FROM = { has_war_with = PRC }
+					FROM.FROM = { state = 525 }
+					NOT = { has_global_flag = ms98_city_fall_seoul }
+				}
+				set_global_flag = ms98_city_fall_seoul
+				news_event = { id = ms98_city_fall.16 hours = 4 }
+			}
+
+			# 17. Pyongyang (527 / 4052) captured by US/ROK/NATO forces
+			if = {
+				limit = {
+					OR = {
+						ROOT = { tag = USA }
+						ROOT = { tag = KOR }
+						ROOT = { is_in_faction_with = USA }
+					}
+					FROM.FROM = { state = 527 }
+					NOT = { has_global_flag = ms98_city_fall_pyongyang }
+				}
+				set_global_flag = ms98_city_fall_pyongyang
+				news_event = { id = ms98_city_fall.17 hours = 4 }
+			}
+
+			# 18. Tokyo (282 / 1182) captured by PRC or PRC faction
+			if = {
+				limit = {
+					OR = {
+						ROOT = { tag = PRC }
+						ROOT = { is_in_faction_with = PRC }
+					}
+					FROM = { has_war_with = PRC }
+					FROM.FROM = { state = 282 }
+					NOT = { has_global_flag = ms98_city_fall_tokyo }
+				}
+				set_global_flag = ms98_city_fall_tokyo
+				news_event = { id = ms98_city_fall.18 hours = 4 }
+			}
+
+			# 19. Vladivostok (408 / 957) captured by PRC or PRC faction
+			if = {
+				limit = {
+					OR = {
+						ROOT = { tag = PRC }
+						ROOT = { is_in_faction_with = PRC }
+					}
+					FROM = { has_war_with = PRC }
+					FROM.FROM = { state = 408 }
+					NOT = { has_global_flag = ms98_city_fall_vladivostok }
+				}
+				set_global_flag = ms98_city_fall_vladivostok
+				news_event = { id = ms98_city_fall.19 hours = 4 }
+			}
+
+			# 20. Hanoi (671 / 4075) captured by PRC or PRC faction
+			if = {
+				limit = {
+					OR = {
+						ROOT = { tag = PRC }
+						ROOT = { is_in_faction_with = PRC }
+					}
+					FROM = { has_war_with = PRC }
+					FROM.FROM = { state = 671 }
+					NOT = { has_global_flag = ms98_city_fall_hanoi }
+				}
+				set_global_flag = ms98_city_fall_hanoi
+				news_event = { id = ms98_city_fall.20 hours = 4 }
+			}
+
+			# 21. New Delhi (439 / 2086) captured by PRC or PRC faction
+			if = {
+				limit = {
+					OR = {
+						ROOT = { tag = PRC }
+						ROOT = { is_in_faction_with = PRC }
+					}
+					FROM = { has_war_with = PRC }
+					FROM.FROM = { state = 439 }
+					NOT = { has_global_flag = ms98_city_fall_new_delhi }
+				}
+				set_global_flag = ms98_city_fall_new_delhi
+				news_event = { id = ms98_city_fall.21 hours = 4 }
+			}
+
+			# 22. Manila (327 / 10265) captured by PRC or PRC faction
+			if = {
+				limit = {
+					OR = {
+						ROOT = { tag = PRC }
+						ROOT = { is_in_faction_with = PRC }
+					}
+					FROM = { has_war_with = PRC }
+					FROM.FROM = { state = 327 }
+					NOT = { has_global_flag = ms98_city_fall_manila }
+				}
+				set_global_flag = ms98_city_fall_manila
+				news_event = { id = ms98_city_fall.22 hours = 4 }
+			}
+
+			# 23. Moscow (219 / 6380) captured by PRC or PRC faction
+			if = {
+				limit = {
+					OR = {
+						ROOT = { tag = PRC }
+						ROOT = { is_in_faction_with = PRC }
+					}
+					FROM = { has_war_with = PRC }
+					FROM.FROM = { state = 219 }
+					NOT = { has_global_flag = ms98_city_fall_moscow }
+				}
+				set_global_flag = ms98_city_fall_moscow
+				news_event = { id = ms98_city_fall.23 hours = 4 }
+			}
+
+			# 24. Washington D.C. (361 / 3957) captured by PRC or PRC faction
+			if = {
+				limit = {
+					OR = {
+						ROOT = { tag = PRC }
+						ROOT = { is_in_faction_with = PRC }
+					}
+					FROM = { has_war_with = PRC }
+					FROM.FROM = { state = 361 }
+					NOT = { has_global_flag = ms98_city_fall_washington }
+				}
+				set_global_flag = ms98_city_fall_washington
+				news_event = { id = ms98_city_fall.24 hours = 4 }
+			}
+		}
+	}
+
+	# Weekly fallback for multi-VP coastal states in case state control flipped before the provincial capital VP fell
+	on_weekly_PRC = {
+		effect = {
+			if = {
+				limit = {
+					has_war = yes
+					NOT = { has_global_flag = ms98_city_fall_hangzhou }
+					NOT = { controls_province = 7191 }
+					596 = { is_owned_by = PRC }
+				}
+				set_global_flag = ms98_city_fall_hangzhou
+				news_event = { id = ms98_city_fall.5 hours = 2 }
+			}
+			if = {
+				limit = {
+					has_war = yes
+					NOT = { has_global_flag = ms98_city_fall_fuzhou }
+					NOT = { controls_province = 4196 }
+					595 = { is_owned_by = PRC }
+				}
+				set_global_flag = ms98_city_fall_fuzhou
+				news_event = { id = ms98_city_fall.6 hours = 2 }
+			}
+			if = {
+				limit = {
+					has_war = yes
+					NOT = { has_global_flag = ms98_city_fall_guangzhou }
+					NOT = { controls_province = 1047 }
+					592 = { is_owned_by = PRC }
+				}
+				set_global_flag = ms98_city_fall_guangzhou
+				news_event = { id = ms98_city_fall.7 hours = 2 }
+			}
+		}
+	}
+}

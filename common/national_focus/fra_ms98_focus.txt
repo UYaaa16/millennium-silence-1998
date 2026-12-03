@@ -588,7 +588,7 @@ focus_tree = {
 	# ==========================================================
 	focus = {
 		id = FRA_ms98_interwar_social_accord
-		icon = GFX_goal_generic_consumer_goods
+		icon = GFX_ms98_focus_fra_iw_social
 		allow_branch = {
 			has_global_flag = ms98_war1_ended
 		}
@@ -610,7 +610,7 @@ focus_tree = {
 
 	focus = {
 		id = FRA_ms98_interwar_paris_fiscal_shield
-		icon = GFX_goal_generic_construct_civ_factory
+		icon = GFX_ms98_focus_fra_iw_fiscal
 		prerequisite = { focus = FRA_ms98_interwar_social_accord }
 		x = 8
 		y = 13
@@ -634,7 +634,7 @@ focus_tree = {
 
 	focus = {
 		id = FRA_ms98_interwar_toulon_dockyard_repair
-		icon = GFX_goal_generic_construct_naval_dockyard
+		icon = GFX_ms98_focus_fra_iw_toulon
 		prerequisite = { focus = FRA_ms98_interwar_social_accord }
 		x = 14
 		y = 13
@@ -659,7 +659,7 @@ focus_tree = {
 
 	focus = {
 		id = FRA_ms98_interwar_autonomous_rearm
-		icon = GFX_goal_generic_production
+		icon = GFX_ms98_focus_fra_iw_rearm
 		prerequisite = { focus = FRA_ms98_interwar_paris_fiscal_shield }
 		prerequisite = { focus = FRA_ms98_interwar_toulon_dockyard_repair }
 		x = 11
@@ -680,7 +680,7 @@ focus_tree = {
 
 	focus = {
 		id = FRA_ms98_interwar_fifth_republic_restored
-		icon = GFX_goal_generic_national_unity
+		icon = GFX_ms98_focus_fra_iw_restored
 		prerequisite = { focus = FRA_ms98_interwar_autonomous_rearm }
 		x = 11
 		y = 15
@@ -698,6 +698,153 @@ focus_tree = {
 			add_stability = 0.10
 			add_war_support = 0.10
 			add_political_power = 80
+		}
+	}
+
+	# POST-WAR EUROPEAN PILLAR & FORCE PROJECTION (y=16..19)
+	focus = {
+		id = FRA_ms98_postwar_elysee_white_paper
+		icon = GFX_ms98_focus_fra_elysee_defense_mandate
+		prerequisite = { focus = FRA_ms98_interwar_fifth_republic_restored }
+		x = 11
+		y = 16
+		cost = 9
+		ai_will_do = { factor = 90 }
+		available = { always = yes }
+		bypass = {  }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			add_political_power = 80
+			add_command_power = 35
+			add_war_support = 0.06
+		}
+	}
+
+	focus = {
+		id = FRA_ms98_postwar_second_nuclear_carrier
+		icon = GFX_ms98_focus_fra_charles_de_gaulle_taskforce
+		prerequisite = { focus = FRA_ms98_postwar_elysee_white_paper }
+		x = 7
+		y = 17
+		cost = 10
+		ai_will_do = { factor = 90 }
+		available = { always = yes }
+		bypass = {  }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_NAVY_XP FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			navy_experience = 50
+			random_owned_controlled_state = { limit = { is_coastal = yes } add_extra_state_shared_building_slots = 2 add_building_construction = { type = dockyard level = 2 instant_build = yes } }
+			add_tech_bonus = { name = fra_cv2 bonus = 1.0 uses = 1 category = cv_tech }
+		}
+	}
+
+	focus = {
+		id = FRA_ms98_postwar_european_defense_fund
+		icon = GFX_ms98_focus_fra_common_security_charter
+		prerequisite = { focus = FRA_ms98_postwar_elysee_white_paper }
+		x = 11
+		y = 17
+		cost = 9
+		ai_will_do = { factor = 90 }
+		available = { always = yes }
+		bypass = {  }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			random_owned_controlled_state = { add_extra_state_shared_building_slots = 2 add_building_construction = { type = arms_factory level = 2 instant_build = yes } }
+			add_political_power = 60
+		}
+	}
+
+	focus = {
+		id = FRA_ms98_postwar_indo_pacific_territories
+		icon = GFX_ms98_focus_fra_rafale_omnirole_wing
+		prerequisite = { focus = FRA_ms98_postwar_elysee_white_paper }
+		x = 15
+		y = 17
+		cost = 9
+		ai_will_do = { factor = 90 }
+		available = { always = yes }
+		bypass = {  }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_NAVY_XP }
+		completion_reward = {
+			air_experience = 40
+			navy_experience = 30
+			add_equipment_to_stockpile = { type = convoy amount = 200 producer = FRA }
+		}
+	}
+
+	focus = {
+		id = FRA_ms98_postwar_leclerc_xlr_modernize
+		icon = GFX_ms98_focus_fra_leclerc_and_projection
+		prerequisite = { focus = FRA_ms98_postwar_second_nuclear_carrier }
+		prerequisite = { focus = FRA_ms98_postwar_european_defense_fund }
+		x = 9
+		y = 18
+		cost = 10
+		ai_will_do = { factor = 90 }
+		available = { always = yes }
+		bypass = {  }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_ARMY_XP FOCUS_FILTER_RESEARCH }
+		completion_reward = {
+			army_experience = 45
+			add_tech_bonus = { name = fra_xlr bonus = 1.0 uses = 2 category = armor }
+		}
+	}
+
+	focus = {
+		id = FRA_ms98_postwar_helios_space_command
+		icon = GFX_ms98_focus_fra_dga_c4isr_network
+		prerequisite = { focus = FRA_ms98_postwar_european_defense_fund }
+		prerequisite = { focus = FRA_ms98_postwar_indo_pacific_territories }
+		x = 13
+		y = 18
+		cost = 10
+		ai_will_do = { factor = 90 }
+		available = { always = yes }
+		bypass = {  }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		completion_reward = {
+			add_tech_bonus = { name = fra_helios bonus = 1.0 uses = 2 category = electronics }
+			add_command_power = 30
+		}
+	}
+
+	focus = {
+		id = FRA_ms98_postwar_tricolor_global_pillar
+		icon = GFX_ms98_focus_fra_multipolar_tricolor
+		prerequisite = { focus = FRA_ms98_postwar_leclerc_xlr_modernize }
+		prerequisite = { focus = FRA_ms98_postwar_helios_space_command }
+		x = 11
+		y = 19
+		cost = 10
+		ai_will_do = { factor = 100 }
+		available = { always = yes }
+		bypass = {  }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			add_ideas = ms98_fra_postwar_european_pillar_idea
+			add_political_power = 120
 		}
 	}
 }

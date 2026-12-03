@@ -334,6 +334,72 @@ ms98_nato_enlargement_wave_6 = {
 			}
 			USA = { add_to_faction = CHI }
 		}
+		if = {
+			limit = {
+				country_exists = VIN
+				VIN = {
+					is_in_faction = no
+					is_subject = no
+					NOT = { has_war_with = USA }
+				}
+			}
+			USA = { add_to_faction = VIN }
+		}
+		if = {
+			limit = {
+				country_exists = RAJ
+				RAJ = {
+					is_in_faction = no
+					is_subject = no
+					NOT = { has_war_with = USA }
+				}
+			}
+			USA = { add_to_faction = RAJ }
+		}
+		if = {
+			limit = {
+				country_exists = PHI
+				PHI = {
+					is_in_faction = no
+					is_subject = no
+					NOT = { has_war_with = USA }
+				}
+			}
+			USA = { add_to_faction = PHI }
+		}
+		if = {
+			limit = {
+				country_exists = PAK
+				PAK = {
+					is_in_faction = no
+					is_subject = no
+					NOT = { has_war_with = USA }
+				}
+			}
+			USA = { add_to_faction = PAK }
+		}
+		if = {
+			limit = {
+				country_exists = BAN
+				BAN = {
+					is_in_faction = no
+					is_subject = no
+					NOT = { has_war_with = USA }
+				}
+			}
+			USA = { add_to_faction = BAN }
+		}
+		if = {
+			limit = {
+				country_exists = AST
+				AST = {
+					is_in_faction = no
+					is_subject = no
+					NOT = { has_war_with = USA }
+				}
+			}
+			USA = { add_to_faction = AST }
+		}
 	}
 	if = {
 		limit = {
@@ -348,6 +414,12 @@ ms98_nato_enlargement_wave_6 = {
 					tag = JAP
 					tag = KOR
 					tag = CHI
+					tag = VIN
+					tag = RAJ
+					tag = PHI
+					tag = PAK
+					tag = BAN
+					tag = AST
 				}
 				is_in_faction_with = USA
 				NOT = { has_war_with = PRC }
@@ -418,6 +490,12 @@ ms98_fsbj_declare_nato_war = {
 					tag = JAP
 					tag = KOR
 					tag = CHI
+					tag = VIN
+					tag = RAJ
+					tag = PHI
+					tag = PAK
+					tag = BAN
+					tag = AST
 				}
 				is_in_faction = no
 				is_subject = no
@@ -470,6 +548,10 @@ ms98_fsbj_declare_nato_war = {
 			}
 		}
 		set_global_flag = ms98_fsbj_war_started
+		PRC = {
+			set_country_flag = { flag = ms98_war_bgm_cooldown days = 14 value = 1 }
+		}
+		play_song = "ms98_tfr_war_outbreak"
 		ms98_apply_challenge_difficulty_to_nato = yes
 		ms98_nato_tianjin_main_landing = yes
 		ms98_sov_liaoning_offensive_launch = yes
@@ -478,12 +560,15 @@ ms98_fsbj_declare_nato_war = {
 			set_global_flag = ms98_fsbj_war_ops_scheduled
 			PRC = {
 				country_event = { id = ms98_fsbj_ops.10 days = 7 }
+				country_event = { id = ms98_fsbj_ops.18 days = 10 }
 				country_event = { id = ms98_fsbj_ops.11 days = 14 }
+				country_event = { id = ms98_fsbj_ops.13 days = 18 }
 				country_event = { id = ms98_fsbj_ops.12 days = 20 }
-				country_event = { id = ms98_fsbj_ops.13 days = 22 }
+				country_event = { id = ms98_fsbj_ops.16 days = 23 }
 				country_event = { id = ms98_fsbj_ops.14 days = 25 }
-				country_event = { id = ms98_fsbj_ops.15 days = 30 }
-				country_event = { id = ms98_fsbj_ops.16 days = 38 }
+				country_event = { id = ms98_fsbj_ops.19 days = 28 }
+				country_event = { id = ms98_fsbj_ops.15 days = 32 }
+				country_event = { id = ms98_fsbj_ops.20 days = 38 }
 				if = {
 					limit = {
 						OR = {

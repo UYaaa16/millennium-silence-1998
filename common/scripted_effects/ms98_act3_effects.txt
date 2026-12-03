@@ -40,8 +40,11 @@ ms98_trigger_war1_prc_victory = {
 		set_global_flag = ms98_war1_ended
 		set_global_flag = ms98_war1_prc_victory
 		set_global_flag = ms98_interwar_active
-		set_global_flag = { flag = ms98_interwar_truce_active days = 1095 value = 1 }
-		set_global_flag = { flag = ms98_interwar_escalation_cooldown days = 1640 value = 1 }
+		set_global_flag = { flag = ms98_interwar_truce_active days = 2190 value = 1 }
+		set_global_flag = { flag = ms98_interwar_escalation_cooldown days = 2920 value = 1 }
+		set_global_flag = ms98_interwar_pacing_v2_synced
+		news_event = { id = ms98_interwar_exp.1 days = 1095 }
+		news_event = { id = ms98_interwar_exp.2 days = 1825 }
 		ms98_act3_cleanup_war1_spirits = yes
 
 		every_country = {
@@ -50,6 +53,19 @@ ms98_trigger_war1_prc_victory = {
 				has_war_with = PRC
 			}
 			white_peace = PRC
+		}
+
+		if = {
+			limit = {
+				country_exists = PRK
+			}
+			every_country = {
+				limit = {
+					NOT = { tag = PRK }
+					has_war_with = PRK
+				}
+				white_peace = PRK
+			}
 		}
 
 		if = {
@@ -157,8 +173,11 @@ ms98_trigger_war1_prc_defeat = {
 		set_global_flag = ms98_war1_ended
 		set_global_flag = ms98_war1_prc_defeat
 		set_global_flag = ms98_interwar_active
-		set_global_flag = { flag = ms98_interwar_truce_active days = 1095 value = 1 }
-		set_global_flag = { flag = ms98_interwar_escalation_cooldown days = 1640 value = 1 }
+		set_global_flag = { flag = ms98_interwar_truce_active days = 2190 value = 1 }
+		set_global_flag = { flag = ms98_interwar_escalation_cooldown days = 2920 value = 1 }
+		set_global_flag = ms98_interwar_pacing_v2_synced
+		news_event = { id = ms98_interwar_exp.1 days = 1095 }
+		news_event = { id = ms98_interwar_exp.2 days = 1825 }
 		ms98_act3_cleanup_war1_spirits = yes
 
 		every_country = {
@@ -167,6 +186,41 @@ ms98_trigger_war1_prc_defeat = {
 				has_war_with = PRC
 			}
 			white_peace = PRC
+		}
+
+		if = {
+			limit = {
+				country_exists = PRK
+			}
+			every_country = {
+				limit = {
+					NOT = { tag = PRK }
+					has_war_with = PRK
+				}
+				white_peace = PRK
+			}
+		}
+
+		if = {
+			limit = {
+				country_exists = KOR
+				country_exists = PRK
+			}
+			every_state = {
+				limit = {
+					OR = {
+						is_owned_by = PRK
+						is_core_of = PRK
+					}
+				}
+				add_core_of = KOR
+			}
+			KOR = {
+				annex_country = {
+					target = PRK
+					transfer_troops = no
+				}
+			}
 		}
 
 		every_state = {
@@ -413,12 +467,47 @@ ms98_act3_shatter_china_d4 = {
 			}
 			if = {
 				limit = { NOT = { has_power_balance = { id = PRC_d4_power_balance } } }
+				set_politics = {
+					ruling_party = democratic
+					elections_allowed = yes
+				}
+				set_popularities = {
+					democratic = 58
+					communism = 20
+					fascism = 16
+					neutrality = 6
+				}
+				set_country_flag = ms98_d4_demleft_v3_installed
+				if = {
+					limit = { has_character = ms98_PRC_wen_jiabao }
+					promote_character = {
+						character = ms98_PRC_wen_jiabao
+						ideology = ms98_democratic_left
+					}
+				}
+				else = {
+					create_country_leader = {
+						name = "ms98_PRC_wen_jiabao"
+						desc = "ms98_PRC_wen_jiabao_leader_desc"
+						picture = "gfx/leaders/PRC/portrait_ms98_PRC_wen_jiabao.png"
+						expire = "2020.1.1"
+						ideology = ms98_democratic_left
+						traits = { ms98_trait_wen_jiabao }
+					}
+				}
+				set_party_name = {
+					ideology = democratic
+					long_name = PRC_d4_dem_left_party_long
+					name = PRC_d4_dem_left_party
+				}
+				set_cosmetic_tag = MS98_PRC_D4_DEM_LEFT
 				set_power_balance = {
 					id = PRC_d4_power_balance
 					left_side = PRC_d4_far_right_side
 					right_side = PRC_d4_current_gov_side
 					set_value = 0.0
 				}
+				ms98_d4_bop_refresh_ui = yes
 			}
 		}
 
@@ -434,6 +523,10 @@ ms98_launch_war2_showdown = {
 			NOT = { has_global_flag = ms98_war2_started }
 		}
 		set_global_flag = ms98_war2_started
+		PRC = {
+			set_country_flag = { flag = ms98_war_bgm_cooldown days = 14 value = 1 }
+		}
+		play_song = "ms98_tfr_war2_finale"
 		clr_global_flag = ms98_interwar_active
 		clr_global_flag = ms98_interwar_truce_active
 		clr_global_flag = ms98_interwar_escalation_cooldown
@@ -483,7 +576,7 @@ ms98_launch_war2_showdown = {
 			limit = { USA = { is_faction_leader = yes } }
 			every_country = {
 				limit = {
-					OR = { tag = AST tag = PHI tag = JAP tag = KOR }
+					OR = { tag = AST tag = PHI tag = JAP tag = KOR tag = VIN tag = RAJ tag = PAK tag = BAN }
 					is_in_faction = no
 					is_subject = no
 					NOT = { has_war_with = USA }
@@ -608,6 +701,19 @@ ms98_trigger_war2_final_victory = {
 				has_war_with = PRC
 			}
 			white_peace = PRC
+		}
+
+		if = {
+			limit = {
+				country_exists = PRK
+			}
+			every_country = {
+				limit = {
+					NOT = { tag = PRK }
+					has_war_with = PRK
+				}
+				white_peace = PRK
+			}
 		}
 
 		# Transfer key liberated territories

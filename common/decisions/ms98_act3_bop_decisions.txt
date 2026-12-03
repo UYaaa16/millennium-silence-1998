@@ -1,5 +1,5 @@
 PRC_d4_bop_category = {
-	# === 极右翼复仇派抉择 (向左偏移) ===
+	# === 左侧：极端复仇共产主义抉择 (向左偏移) ===
 	PRC_d4_bop_rally_revanchist_youth = {
 		icon = GFX_decision_generic_political_discourse
 
@@ -19,13 +19,14 @@ PRC_d4_bop_category = {
 				id = PRC_d4_power_balance
 				value = -0.15
 			}
-			add_war_support = 0.05
-			add_manpower = 60000
-			add_popularity = { ideology = fascism popularity = 0.06 }
+			ms98_d4_bop_refresh_ui = yes
+			add_war_support = 0.06
+			add_manpower = 80000
+			add_popularity = { ideology = communism popularity = 0.08 }
 		}
 
 		ai_will_do = {
-			factor = 30
+			factor = 35
 		}
 	}
 
@@ -48,13 +49,15 @@ PRC_d4_bop_category = {
 				id = PRC_d4_power_balance
 				value = -0.18
 			}
-			add_equipment_to_stockpile = { type = infantry_equipment amount = 8000 }
-			army_experience = 25
-			add_stability = -0.04
+			ms98_d4_bop_refresh_ui = yes
+			add_equipment_to_stockpile = { type = infantry_equipment amount = 12000 }
+			army_experience = 30
+			add_popularity = { ideology = communism popularity = 0.06 }
+			add_stability = -0.03
 		}
 
 		ai_will_do = {
-			factor = 25
+			factor = 30
 		}
 	}
 
@@ -73,18 +76,19 @@ PRC_d4_bop_category = {
 		days_re_enable = 90
 
 		complete_effect = {
-			add_command_power = -15
-			add_command_power = 20
+			add_command_power = 25
 			add_power_balance_value = {
 				id = PRC_d4_power_balance
 				value = -0.20
 			}
-			add_popularity = { ideology = fascism popularity = 0.08 }
-			add_stability = -0.05
+			ms98_d4_bop_refresh_ui = yes
+			add_popularity = { ideology = communism popularity = 0.10 }
+			add_war_support = 0.05
+			add_stability = -0.04
 		}
 
 		ai_will_do = {
-			factor = 25
+			factor = 30
 		}
 	}
 
@@ -110,14 +114,61 @@ PRC_d4_bop_category = {
 				id = PRC_d4_power_balance
 				value = -0.35
 			}
+			ms98_d4_bop_refresh_ui = yes
 		}
 
 		ai_will_do = {
-			factor = 50
+			factor = 55
 		}
 	}
 
-	# === 现存共和中央政府抉择 (向右偏移) ===
+	# === 中间：稳固现存民左执政党 (回调向中心 0%) ===
+	PRC_d4_bop_stabilize_natleft_center = {
+		icon = GFX_decision_generic_welfare
+
+		visible = {
+			has_power_balance = { id = PRC_d4_power_balance }
+			OR = {
+				power_balance_value = { id = PRC_d4_power_balance value < -0.15 }
+				power_balance_value = { id = PRC_d4_power_balance value > 0.15 }
+			}
+		}
+
+		available = {
+			always = yes
+		}
+
+		cost = 40
+		days_re_enable = 75
+
+		complete_effect = {
+			if = {
+				limit = {
+					power_balance_value = { id = PRC_d4_power_balance value < 0 }
+				}
+				add_power_balance_value = {
+					id = PRC_d4_power_balance
+					value = 0.20
+				}
+			}
+			else = {
+				add_power_balance_value = {
+					id = PRC_d4_power_balance
+					value = -0.20
+				}
+			}
+			ms98_d4_bop_refresh_ui = yes
+			add_popularity = { ideology = democratic popularity = 0.08 }
+			add_stability = 0.06
+			add_political_power = 35
+		}
+
+		ai_will_do = {
+			factor = 10
+		}
+	}
+
+	# === 右侧：极端民族主义抉择 (向右偏移) ===
 	PRC_d4_bop_reinforce_party_commissars = {
 		icon = GFX_decision_generic_political_discourse
 
@@ -126,7 +177,7 @@ PRC_d4_bop_category = {
 		}
 
 		available = {
-			has_stability > 0.15
+			has_war_support > 0.25
 		}
 
 		cost = 35
@@ -137,12 +188,14 @@ PRC_d4_bop_category = {
 				id = PRC_d4_power_balance
 				value = 0.15
 			}
-			add_stability = 0.05
-			add_popularity = { ideology = communism popularity = 0.06 }
+			ms98_d4_bop_refresh_ui = yes
+			add_war_support = 0.06
+			add_manpower = 80000
+			add_popularity = { ideology = fascism popularity = 0.08 }
 		}
 
 		ai_will_do = {
-			factor = 40
+			factor = 35
 		}
 	}
 
@@ -165,15 +218,16 @@ PRC_d4_bop_category = {
 				id = PRC_d4_power_balance
 				value = 0.18
 			}
-			add_stability = 0.06
+			ms98_d4_bop_refresh_ui = yes
+			add_popularity = { ideology = fascism popularity = 0.06 }
 			capital_scope = {
-				add_extra_state_shared_building_slots = 1
-				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = arms_factory level = 2 instant_build = yes }
 			}
 		}
 
 		ai_will_do = {
-			factor = 45
+			factor = 35
 		}
 	}
 
@@ -196,18 +250,20 @@ PRC_d4_bop_category = {
 				id = PRC_d4_power_balance
 				value = 0.20
 			}
-			add_popularity = { ideology = communism popularity = 0.08 }
-			add_popularity = { ideology = fascism popularity = -0.06 }
+			ms98_d4_bop_refresh_ui = yes
+			add_popularity = { ideology = fascism popularity = 0.10 }
+			army_experience = 30
 			add_political_power = 40
+			add_stability = -0.04
 		}
 
 		ai_will_do = {
-			factor = 40
+			factor = 35
 		}
 	}
 
 	PRC_d4_bop_restore_constitutional_order = {
-		icon = GFX_decision_generic_welfare
+		icon = GFX_decision_generic_nationalism
 
 		visible = {
 			has_power_balance = { id = PRC_d4_power_balance }
@@ -228,6 +284,7 @@ PRC_d4_bop_category = {
 				id = PRC_d4_power_balance
 				value = 0.35
 			}
+			ms98_d4_bop_refresh_ui = yes
 		}
 
 		ai_will_do = {

@@ -2518,4 +2518,207 @@ technologies = {
 			base = 2
 		}
 	}
+
+	# ==========================================================
+	# 千禧静默：1998-2008 互联网基础设施与网络攻防科技线
+	# ==========================================================
+	ms98_internet_backbone_1998 = {
+		research_speed_factor = 0.04
+		production_speed_industrial_complex_factor = 0.05
+		political_power_factor = 0.05
+
+		path = {
+			leads_to_tech = ms98_internet_broadband_2000
+			research_cost_coeff = 1
+		}
+
+		research_cost = 1.25
+		start_year = 1998
+		folder = {
+			name = electronics_folder
+			position = { x = 1 y = 0 }
+		}
+		folder = {
+			name = prc_electronics_folder
+			position = { x = 1 y = 0 }
+		}
+		categories = {
+			electronics
+			computing_tech
+		}
+		ai_will_do = {
+			base = 5
+			modifier = {
+				factor = 3
+				is_major = yes
+			}
+		}
+	}
+
+	ms98_internet_broadband_2000 = {
+		research_speed_factor = 0.05
+		production_speed_infrastructure_factor = 0.10
+		production_speed_industrial_complex_factor = 0.06
+		production_factory_efficiency_gain_factor = 0.05
+
+		path = {
+			leads_to_tech = ms98_internet_ecommerce_2003
+			research_cost_coeff = 1
+		}
+
+		research_cost = 1.75
+		start_year = 2000
+		folder = {
+			name = electronics_folder
+			position = { x = 1 y = 2 }
+		}
+		folder = {
+			name = prc_electronics_folder
+			position = { x = 1 y = 2 }
+		}
+		categories = {
+			electronics
+			computing_tech
+		}
+		ai_will_do = {
+			base = 5
+			modifier = {
+				factor = 3
+				date > "2000.1.1"
+			}
+		}
+	}
+
+	ms98_internet_ecommerce_2003 = {
+		production_factory_max_efficiency_factor = 0.08
+		consumer_goods_factor = -0.04
+		production_speed_buildings_factor = 0.05
+
+		path = {
+			leads_to_tech = ms98_internet_cyber_defense_2005
+			research_cost_coeff = 1
+		}
+		path = {
+			leads_to_tech = ms98_internet_cyber_offense_2005
+			research_cost_coeff = 1
+		}
+
+		research_cost = 2.0
+		start_year = 2003
+		folder = {
+			name = electronics_folder
+			position = { x = 1 y = 4 }
+		}
+		folder = {
+			name = prc_electronics_folder
+			position = { x = 1 y = 4 }
+		}
+		categories = {
+			electronics
+			computing_tech
+		}
+		ai_will_do = {
+			base = 5
+			modifier = {
+				factor = 3
+				date > "2003.1.1"
+			}
+		}
+	}
+
+	ms98_internet_cyber_defense_2005 = {
+		encryption_factor = 0.25
+		stability_factor = 0.05
+		coordination_bonus = 0.05
+
+		path = {
+			leads_to_tech = ms98_internet_mobile_cloud_2008
+			research_cost_coeff = 1
+		}
+
+		research_cost = 2.0
+		start_year = 2005
+		folder = {
+			name = electronics_folder
+			position = { x = 0 y = 6 }
+		}
+		folder = {
+			name = prc_electronics_folder
+			position = { x = 0 y = 6 }
+		}
+		categories = {
+			electronics
+			computing_tech
+		}
+		ai_will_do = {
+			base = 4
+			modifier = {
+				factor = 3
+				date > "2005.1.1"
+			}
+		}
+	}
+
+	ms98_internet_cyber_offense_2005 = {
+		decryption_factor = 0.25
+		recon_factor = 0.06
+		planning_speed = 0.08
+		army_attack_factor = 0.03
+
+		path = {
+			leads_to_tech = ms98_internet_mobile_cloud_2008
+			research_cost_coeff = 1
+		}
+
+		research_cost = 2.0
+		start_year = 2005
+		folder = {
+			name = electronics_folder
+			position = { x = 2 y = 6 }
+		}
+		folder = {
+			name = prc_electronics_folder
+			position = { x = 2 y = 6 }
+		}
+		categories = {
+			electronics
+			computing_tech
+		}
+		ai_will_do = {
+			base = 4
+			modifier = {
+				factor = 3
+				date > "2005.1.1"
+			}
+		}
+	}
+
+	ms98_internet_mobile_cloud_2008 = {
+		research_speed_factor = 0.06
+		industrial_capacity_factory = 0.06
+		coordination_bonus = 0.06
+		consumer_goods_factor = -0.03
+
+		research_cost = 2.5
+		start_year = 2008
+		folder = {
+			name = electronics_folder
+			position = { x = 1 y = 8 }
+		}
+		folder = {
+			name = prc_electronics_folder
+			position = { x = 1 y = 8 }
+		}
+		categories = {
+			electronics
+			computing_tech
+		}
+		ai_will_do = {
+			base = 5
+			modifier = {
+				factor = 3
+				date > "2008.1.1"
+			}
+		}
+	}
 }

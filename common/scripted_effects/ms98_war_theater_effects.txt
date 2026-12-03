@@ -71,6 +71,10 @@ ms98_ensure_nato_expeditionary_templates = {
 				tag = ENG
 				tag = FRA
 				tag = GER
+				tag = ITA
+				tag = CAN
+				tag = JAP
+				tag = AST
 			}
 			NOT = { has_country_flag = ms98_exp_templates_ready }
 		}
@@ -599,9 +603,16 @@ ms98_nato_coastal_landing_wave_qingdao = {
 		ms98_ensure_nato_expeditionary_templates = yes
 		USA = {
 			set_province_controller = 10000
-			add_timed_idea = { idea = ms98_nato_beachhead_supply_idea days = 30 }
+			add_timed_idea = { idea = ms98_nato_beachhead_supply_idea days = 45 }
+			add_fuel = 20000
 		}
 		743 = {
+			add_building_construction = {
+				type = naval_base
+				level = 2
+				instant_build = yes
+				province = 10000
+			}
 			create_unit = {
 				division = "division_template = \"北约远征两栖突击旅\" start_experience_factor = 0.60 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
 				owner = USA
@@ -614,7 +625,7 @@ ms98_nato_coastal_landing_wave_qingdao = {
 				owner = USA
 				prioritize_location = 10000
 				allow_spawning_on_enemy_provs = yes
-				count = 1
+				count = 2
 			}
 			if = {
 				limit = {
@@ -625,7 +636,7 @@ ms98_nato_coastal_landing_wave_qingdao = {
 					}
 				}
 				create_unit = {
-					division = "division_template = \"北约远征两栖突击旅\" start_experience_factor = 0.65 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+					division = "division_template = \"北约远征重装装甲师\" start_experience_factor = 0.65 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
 					owner = USA
 					prioritize_location = 10000
 					allow_spawning_on_enemy_provs = yes
@@ -634,6 +645,122 @@ ms98_nato_coastal_landing_wave_qingdao = {
 			}
 		}
 		PRC = { country_event = { id = ms98_fsbj_ops.2 } }
+	}
+}
+
+ms98_nato_coastal_landing_wave_zhejiang = {
+	if = {
+		limit = {
+			country_exists = USA
+			country_exists = PRC
+			USA = { has_war_with = PRC }
+		}
+		ms98_ensure_nato_expeditionary_templates = yes
+		USA = {
+			set_province_controller = 9974
+			add_timed_idea = { idea = ms98_nato_beachhead_supply_idea days = 45 }
+			add_fuel = 25000
+			add_equipment_to_stockpile = { type = convoy amount = 120 }
+		}
+		if = {
+			limit = { country_exists = JAP JAP = { is_in_faction_with = USA has_war_with = PRC } }
+			JAP = {
+				set_province_controller = 1055
+				add_timed_idea = { idea = ms98_nato_beachhead_supply_idea days = 45 }
+				add_fuel = 20000
+				add_equipment_to_stockpile = { type = convoy amount = 100 }
+			}
+		}
+		else = {
+			USA = { set_province_controller = 1055 }
+		}
+		596 = {
+			add_building_construction = {
+				type = naval_base
+				level = 2
+				instant_build = yes
+				province = 9974
+			}
+			add_building_construction = {
+				type = naval_base
+				level = 1
+				instant_build = yes
+				province = 1055
+			}
+			# Ningbo (9974) assault echelon
+			create_unit = {
+				division = "division_template = \"北约远征两栖突击旅\" start_experience_factor = 0.60 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+				owner = USA
+				prioritize_location = 9974
+				allow_spawning_on_enemy_provs = yes
+				count = 2
+			}
+			create_unit = {
+				division = "division_template = \"北约远征机械化师\" start_experience_factor = 0.60 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+				owner = USA
+				prioritize_location = 9974
+				allow_spawning_on_enemy_provs = yes
+				count = 2
+			}
+			# Wenzhou (1055) flank echelon
+			if = {
+				limit = { country_exists = JAP JAP = { is_in_faction_with = USA has_war_with = PRC } }
+				create_unit = {
+					division = "division_template = \"北约远征两栖突击旅\" start_experience_factor = 0.60 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+					owner = JAP
+					prioritize_location = 1055
+					allow_spawning_on_enemy_provs = yes
+					count = 2
+				}
+				create_unit = {
+					division = "division_template = \"北约远征机械化师\" start_experience_factor = 0.60 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+					owner = JAP
+					prioritize_location = 1055
+					allow_spawning_on_enemy_provs = yes
+					count = 1
+				}
+			}
+			else = {
+				create_unit = {
+					division = "division_template = \"北约远征两栖突击旅\" start_experience_factor = 0.60 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+					owner = USA
+					prioritize_location = 1055
+					allow_spawning_on_enemy_provs = yes
+					count = 2
+				}
+			}
+			if = {
+				limit = {
+					OR = {
+						has_global_flag = ms98_diff_hard
+						has_global_flag = ms98_diff_very_hard
+						has_global_flag = ms98_diff_nightmare
+					}
+				}
+				create_unit = {
+					division = "division_template = \"北约远征重装装甲师\" start_experience_factor = 0.65 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+					owner = USA
+					prioritize_location = 9974
+					allow_spawning_on_enemy_provs = yes
+					count = 2
+				}
+			}
+			if = {
+				limit = {
+					OR = {
+						has_global_flag = ms98_diff_very_hard
+						has_global_flag = ms98_diff_nightmare
+					}
+				}
+				create_unit = {
+					division = "division_template = \"北约远征机械化师\" start_experience_factor = 0.70 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+					owner = USA
+					prioritize_location = 1055
+					allow_spawning_on_enemy_provs = yes
+					count = 2
+				}
+			}
+		}
 	}
 }
 
@@ -647,41 +774,65 @@ ms98_nato_coastal_landing_wave_shanghai = {
 		ms98_ensure_nato_expeditionary_templates = yes
 		if = {
 			limit = { country_exists = ENG ENG = { is_in_faction_with = USA has_war_with = PRC } }
-			ENG = { set_province_controller = 7014 }
+			ENG = {
+				set_province_controller = 7014
+				add_timed_idea = { idea = ms98_nato_beachhead_supply_idea days = 50 }
+				add_fuel = 25000
+				add_equipment_to_stockpile = { type = convoy amount = 120 }
+			}
 			613 = {
 				create_unit = {
-					division = "division_template = \"北约远征两栖突击旅\" start_experience_factor = 0.60 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+					division = "division_template = \"北约远征两栖突击旅\" start_experience_factor = 0.65 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
 					owner = ENG
 					prioritize_location = 7014
 					allow_spawning_on_enemy_provs = yes
 					count = 2
+				}
+				create_unit = {
+					division = "division_template = \"北约远征机械化师\" start_experience_factor = 0.65 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+					owner = ENG
+					prioritize_location = 7014
+					allow_spawning_on_enemy_provs = yes
+					count = 1
 				}
 			}
 		}
 		else = {
 			USA = { set_province_controller = 7014 }
 		}
+		USA = {
+			add_timed_idea = { idea = ms98_nato_beachhead_supply_idea days = 50 }
+			add_fuel = 25000
+		}
 		613 = {
 			create_unit = {
-				division = "division_template = \"北约远征机械化师\" start_experience_factor = 0.60 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+				division = "division_template = \"北约远征重装装甲师\" start_experience_factor = 0.65 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
 				owner = USA
 				prioritize_location = 7014
 				allow_spawning_on_enemy_provs = yes
-				count = 1
+				count = 2
+			}
+			create_unit = {
+				division = "division_template = \"北约远征机械化师\" start_experience_factor = 0.65 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+				owner = USA
+				prioritize_location = 7014
+				allow_spawning_on_enemy_provs = yes
+				count = 2
 			}
 			if = {
 				limit = {
 					OR = {
+						has_global_flag = ms98_diff_hard
 						has_global_flag = ms98_diff_very_hard
 						has_global_flag = ms98_diff_nightmare
 					}
 				}
 				create_unit = {
-					division = "division_template = \"北约远征两栖突击旅\" start_experience_factor = 0.65 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+					division = "division_template = \"北约远征重装装甲师\" start_experience_factor = 0.70 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
 					owner = USA
 					prioritize_location = 7014
 					allow_spawning_on_enemy_provs = yes
-					count = 1
+					count = 2
 				}
 			}
 		}
@@ -694,21 +845,111 @@ ms98_nato_coastal_landing_wave_fuzhou = {
 			country_exists = USA
 			country_exists = PRC
 			USA = { has_war_with = PRC }
-			OR = {
-				has_global_flag = ms98_diff_hard
-				has_global_flag = ms98_diff_very_hard
-				has_global_flag = ms98_diff_nightmare
-			}
 		}
 		ms98_ensure_nato_expeditionary_templates = yes
-		USA = { set_province_controller = 4196 }
+		USA = {
+			set_province_controller = 4196
+			add_timed_idea = { idea = ms98_nato_beachhead_supply_idea days = 50 }
+			add_fuel = 25000
+			add_equipment_to_stockpile = { type = convoy amount = 120 }
+		}
+		if = {
+			limit = { country_exists = FRA FRA = { is_in_faction_with = USA has_war_with = PRC } }
+			FRA = {
+				set_province_controller = 7071
+				add_timed_idea = { idea = ms98_nato_beachhead_supply_idea days = 50 }
+				add_fuel = 20000
+				add_equipment_to_stockpile = { type = convoy amount = 100 }
+			}
+		}
+		else = {
+			USA = { set_province_controller = 7071 }
+		}
 		595 = {
+			add_building_construction = {
+				type = naval_base
+				level = 2
+				instant_build = yes
+				province = 4196
+			}
+			add_building_construction = {
+				type = naval_base
+				level = 2
+				instant_build = yes
+				province = 7071
+			}
+			# Fuzhou (4196)
 			create_unit = {
-				division = "division_template = \"北约远征两栖突击旅\" start_experience_factor = 0.60 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+				division = "division_template = \"北约远征两栖突击旅\" start_experience_factor = 0.65 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
 				owner = USA
 				prioritize_location = 4196
 				allow_spawning_on_enemy_provs = yes
-				count = 3
+				count = 2
+			}
+			create_unit = {
+				division = "division_template = \"北约远征机械化师\" start_experience_factor = 0.65 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+				owner = USA
+				prioritize_location = 4196
+				allow_spawning_on_enemy_provs = yes
+				count = 2
+			}
+			# Xiamen (7071)
+			if = {
+				limit = { country_exists = FRA FRA = { is_in_faction_with = USA has_war_with = PRC } }
+				create_unit = {
+					division = "division_template = \"北约远征两栖突击旅\" start_experience_factor = 0.65 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+					owner = FRA
+					prioritize_location = 7071
+					allow_spawning_on_enemy_provs = yes
+					count = 2
+				}
+				create_unit = {
+					division = "division_template = \"北约远征机械化师\" start_experience_factor = 0.65 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+					owner = FRA
+					prioritize_location = 7071
+					allow_spawning_on_enemy_provs = yes
+					count = 1
+				}
+			}
+			else = {
+				create_unit = {
+					division = "division_template = \"北约远征两栖突击旅\" start_experience_factor = 0.65 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+					owner = USA
+					prioritize_location = 7071
+					allow_spawning_on_enemy_provs = yes
+					count = 3
+				}
+			}
+			if = {
+				limit = {
+					OR = {
+						has_global_flag = ms98_diff_hard
+						has_global_flag = ms98_diff_very_hard
+						has_global_flag = ms98_diff_nightmare
+					}
+				}
+				create_unit = {
+					division = "division_template = \"北约远征重装装甲师\" start_experience_factor = 0.70 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+					owner = USA
+					prioritize_location = 4196
+					allow_spawning_on_enemy_provs = yes
+					count = 2
+				}
+			}
+			if = {
+				limit = {
+					OR = {
+						has_global_flag = ms98_diff_very_hard
+						has_global_flag = ms98_diff_nightmare
+					}
+				}
+				create_unit = {
+					division = "division_template = \"北约远征重装装甲师\" start_experience_factor = 0.70 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+					owner = USA
+					prioritize_location = 7071
+					allow_spawning_on_enemy_provs = yes
+					count = 2
+				}
 			}
 		}
 		PRC = { country_event = { id = ms98_fsbj_ops.3 } }
@@ -722,12 +963,16 @@ ms98_nato_coastal_landing_wave_dalian = {
 			country_exists = PRC
 			USA = { has_war_with = PRC }
 			OR = {
+				has_global_flag = ms98_diff_hard
 				has_global_flag = ms98_diff_very_hard
 				has_global_flag = ms98_diff_nightmare
 			}
 		}
 		ms98_ensure_nato_expeditionary_templates = yes
-		USA = { set_province_controller = 1150 }
+		USA = {
+			set_province_controller = 1150
+			add_timed_idea = { idea = ms98_nato_beachhead_supply_idea days = 45 }
+		}
 		745 = {
 			create_unit = {
 				division = "division_template = \"北约远征两栖突击旅\" start_experience_factor = 0.65 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
@@ -753,41 +998,360 @@ ms98_nato_coastal_landing_wave_guangzhou = {
 			country_exists = USA
 			country_exists = PRC
 			USA = { has_war_with = PRC }
-			has_global_flag = ms98_diff_nightmare
 		}
 		ms98_ensure_nato_expeditionary_templates = yes
+		every_country = {
+			limit = {
+				OR = {
+					tag = USA
+					tag = ENG
+					tag = FRA
+					tag = AST
+					tag = CAN
+				}
+				is_in_faction_with = USA
+				has_war_with = PRC
+			}
+			add_timed_idea = { idea = ms98_nato_beachhead_supply_idea days = 60 }
+			add_fuel = 30000
+			add_equipment_to_stockpile = { type = convoy amount = 120 }
+		}
+
+		# 1. Hong Kong (326 / 10062 - Level 6 Port)
 		if = {
 			limit = { country_exists = ENG ENG = { is_in_faction_with = USA has_war_with = PRC } }
-			ENG = { set_province_controller = 1047 }
-			592 = {
+			ENG = { set_province_controller = 10062 }
+			326 = {
 				create_unit = {
-					division = "division_template = \"北约远征两栖突击旅\" start_experience_factor = 0.70 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+					division = "division_template = \"北约远征两栖突击旅\" start_experience_factor = 0.65 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
 					owner = ENG
+					prioritize_location = 10062
+					allow_spawning_on_enemy_provs = yes
+					count = 2
+				}
+				create_unit = {
+					division = "division_template = \"北约远征重装装甲师\" start_experience_factor = 0.65 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+					owner = ENG
+					prioritize_location = 10062
+					allow_spawning_on_enemy_provs = yes
+					count = 2
+				}
+			}
+		}
+		else = {
+			USA = { set_province_controller = 10062 }
+			326 = {
+				create_unit = {
+					division = "division_template = \"北约远征两栖突击旅\" start_experience_factor = 0.65 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+					owner = USA
+					prioritize_location = 10062
+					allow_spawning_on_enemy_provs = yes
+					count = 2
+				}
+				create_unit = {
+					division = "division_template = \"北约远征机械化师\" start_experience_factor = 0.65 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+					owner = USA
+					prioritize_location = 10062
+					allow_spawning_on_enemy_provs = yes
+					count = 2
+				}
+			}
+		}
+
+		# 2. Guangzhou / Pearl River Estuary (592 / 1047 - Level 5 Port)
+		USA = { set_province_controller = 1047 }
+		592 = {
+			add_building_construction = {
+				type = naval_base
+				level = 2
+				instant_build = yes
+				province = 1047
+			}
+			create_unit = {
+				division = "division_template = \"北约远征重装装甲师\" start_experience_factor = 0.65 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+				owner = USA
+				prioritize_location = 1047
+				allow_spawning_on_enemy_provs = yes
+				count = 2
+			}
+			create_unit = {
+				division = "division_template = \"北约远征机械化师\" start_experience_factor = 0.65 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+				owner = USA
+				prioritize_location = 1047
+				allow_spawning_on_enemy_provs = yes
+				count = 2
+			}
+			create_unit = {
+				division = "division_template = \"北约远征两栖突击旅\" start_experience_factor = 0.65 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+				owner = USA
+				prioritize_location = 1047
+				allow_spawning_on_enemy_provs = yes
+				count = 2
+			}
+			if = {
+				limit = {
+					OR = {
+						has_global_flag = ms98_diff_hard
+						has_global_flag = ms98_diff_very_hard
+						has_global_flag = ms98_diff_nightmare
+					}
+				}
+				create_unit = {
+					division = "division_template = \"北约远征重装装甲师\" start_experience_factor = 0.70 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+					owner = USA
 					prioritize_location = 1047
+					allow_spawning_on_enemy_provs = yes
+					count = 2
+				}
+			}
+			if = {
+				limit = {
+					OR = {
+						has_global_flag = ms98_diff_very_hard
+						has_global_flag = ms98_diff_nightmare
+					}
+				}
+				create_unit = {
+					division = "division_template = \"北约远征机械化师\" start_experience_factor = 0.75 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+					owner = USA
+					prioritize_location = 1047
+					allow_spawning_on_enemy_provs = yes
+					count = 2
+				}
+			}
+		}
+
+		# 3. Shantou / Eastern Guangdong (593 / 9938)
+		if = {
+			limit = { country_exists = AST AST = { is_in_faction_with = USA has_war_with = PRC } }
+			AST = { set_province_controller = 9938 }
+			593 = {
+				add_building_construction = {
+					type = naval_base
+					level = 2
+					instant_build = yes
+					province = 9938
+				}
+				create_unit = {
+					division = "division_template = \"北约远征两栖突击旅\" start_experience_factor = 0.65 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+					owner = AST
+					prioritize_location = 9938
+					allow_spawning_on_enemy_provs = yes
+					count = 2
+				}
+				create_unit = {
+					division = "division_template = \"北约远征机械化师\" start_experience_factor = 0.65 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+					owner = AST
+					prioritize_location = 9938
+					allow_spawning_on_enemy_provs = yes
+					count = 1
+				}
+			}
+		}
+		else = {
+			USA = { set_province_controller = 9938 }
+			593 = {
+				add_building_construction = {
+					type = naval_base
+					level = 2
+					instant_build = yes
+					province = 9938
+				}
+				create_unit = {
+					division = "division_template = \"北约远征两栖突击旅\" start_experience_factor = 0.65 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+					owner = USA
+					prioritize_location = 9938
 					allow_spawning_on_enemy_provs = yes
 					count = 3
 				}
 			}
 		}
+
+		PRC = { country_event = { id = ms98_fsbj_ops.6 } }
+	}
+}
+
+ms98_nato_coastal_landing_wave_hainan_zhanjiang = {
+	if = {
+		limit = {
+			country_exists = USA
+			country_exists = PRC
+			USA = { has_war_with = PRC }
+		}
+		ms98_ensure_nato_expeditionary_templates = yes
+		USA = {
+			set_province_controller = 1070
+			add_timed_idea = { idea = ms98_nato_beachhead_supply_idea days = 50 }
+			add_fuel = 25000
+		}
+		if = {
+			limit = { country_exists = CAN CAN = { is_in_faction_with = USA has_war_with = PRC } }
+			CAN = {
+				set_province_controller = 11981
+				add_timed_idea = { idea = ms98_nato_beachhead_supply_idea days = 50 }
+				add_fuel = 20000
+			}
+		}
 		else = {
-			USA = { set_province_controller = 1047 }
+			USA = { set_province_controller = 11981 }
+		}
+
+		# Haikou / Hainan (591 / 1070)
+		591 = {
+			add_building_construction = {
+				type = naval_base
+				level = 2
+				instant_build = yes
+				province = 1070
+			}
+			create_unit = {
+				division = "division_template = \"北约远征两栖突击旅\" start_experience_factor = 0.65 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+				owner = USA
+				prioritize_location = 1070
+				allow_spawning_on_enemy_provs = yes
+				count = 2
+			}
+			create_unit = {
+				division = "division_template = \"北约远征机械化师\" start_experience_factor = 0.65 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+				owner = USA
+				prioritize_location = 1070
+				allow_spawning_on_enemy_provs = yes
+				count = 1
+			}
+		}
+
+		# Zhanjiang / Leizhou Peninsula (728 / 11981)
+		728 = {
+			add_building_construction = {
+				type = naval_base
+				level = 2
+				instant_build = yes
+				province = 11981
+			}
+			if = {
+				limit = { country_exists = CAN CAN = { is_in_faction_with = USA has_war_with = PRC } }
+				create_unit = {
+					division = "division_template = \"北约远征两栖突击旅\" start_experience_factor = 0.65 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+					owner = CAN
+					prioritize_location = 11981
+					allow_spawning_on_enemy_provs = yes
+					count = 2
+				}
+				create_unit = {
+					division = "division_template = \"北约远征机械化师\" start_experience_factor = 0.65 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+					owner = CAN
+					prioritize_location = 11981
+					allow_spawning_on_enemy_provs = yes
+					count = 1
+				}
+			}
+			else = {
+				create_unit = {
+					division = "division_template = \"北约远征两栖突击旅\" start_experience_factor = 0.65 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+					owner = USA
+					prioritize_location = 11981
+					allow_spawning_on_enemy_provs = yes
+					count = 2
+				}
+				create_unit = {
+					division = "division_template = \"北约远征机械化师\" start_experience_factor = 0.65 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+					owner = USA
+					prioritize_location = 11981
+					allow_spawning_on_enemy_provs = yes
+					count = 1
+				}
+			}
+			if = {
+				limit = {
+					OR = {
+						has_global_flag = ms98_diff_hard
+						has_global_flag = ms98_diff_very_hard
+						has_global_flag = ms98_diff_nightmare
+					}
+				}
+				create_unit = {
+					division = "division_template = \"北约远征重装装甲师\" start_experience_factor = 0.70 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+					owner = USA
+					prioritize_location = 11981
+					allow_spawning_on_enemy_provs = yes
+					count = 2
+				}
+			}
+		}
+
+		PRC = { country_event = { id = ms98_fsbj_ops.7 } }
+	}
+}
+
+ms98_nato_south_china_reinforcement_wave = {
+	if = {
+		limit = {
+			country_exists = USA
+			country_exists = PRC
+			USA = { has_war_with = PRC }
+		}
+		ms98_ensure_nato_expeditionary_templates = yes
+		# Reinforce Guangzhou if still held by NATO
+		if = {
+			limit = { NOT = { PRC = { controls_province = 1047 } } }
 			592 = {
 				create_unit = {
-					division = "division_template = \"北约远征两栖突击旅\" start_experience_factor = 0.70 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+					division = "division_template = \"北约远征重装装甲师\" start_experience_factor = 0.70 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
 					owner = USA
 					prioritize_location = 1047
 					allow_spawning_on_enemy_provs = yes
 					count = 3
 				}
+				create_unit = {
+					division = "division_template = \"北约远征机械化师\" start_experience_factor = 0.70 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+					owner = USA
+					prioritize_location = 1047
+					allow_spawning_on_enemy_provs = yes
+					count = 2
+				}
 			}
 		}
-		592 = {
-			create_unit = {
-				division = "division_template = \"北约远征机械化师\" start_experience_factor = 0.70 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
-				owner = USA
-				prioritize_location = 1047
-				allow_spawning_on_enemy_provs = yes
-				count = 2
+		# Reinforce Hong Kong if still held by NATO
+		if = {
+			limit = {
+				NOT = { PRC = { controls_province = 10062 } }
+				country_exists = ENG
+				ENG = { is_in_faction_with = USA has_war_with = PRC }
+			}
+			326 = {
+				create_unit = {
+					division = "division_template = \"北约远征重装装甲师\" start_experience_factor = 0.70 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+					owner = ENG
+					prioritize_location = 10062
+					allow_spawning_on_enemy_provs = yes
+					count = 2
+				}
+			}
+		}
+		# Reinforce Fuzhou if still held by NATO
+		if = {
+			limit = { NOT = { PRC = { controls_province = 4196 } } }
+			595 = {
+				create_unit = {
+					division = "division_template = \"北约远征机械化师\" start_experience_factor = 0.70 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+					owner = USA
+					prioritize_location = 4196
+					allow_spawning_on_enemy_provs = yes
+					count = 2
+				}
+			}
+		}
+		# Reinforce Ningbo if still held by NATO
+		if = {
+			limit = { NOT = { PRC = { controls_province = 9974 } } }
+			596 = {
+				create_unit = {
+					division = "division_template = \"北约远征重装装甲师\" start_experience_factor = 0.70 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+					owner = USA
+					prioritize_location = 9974
+					allow_spawning_on_enemy_provs = yes
+					count = 2
+				}
 			}
 		}
 	}

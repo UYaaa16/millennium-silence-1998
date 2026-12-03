@@ -1,0 +1,122 @@
+add_namespace = ms98_interwar_exp
+
+# ==============================================================================
+# 1. Year-3 Interwar Cold War News Event
+# ==============================================================================
+news_event = {
+	id = ms98_interwar_exp.1
+	title = ms98_interwar_exp.1.t
+	desc = ms98_interwar_exp.1.d
+	picture = GFX_report_event_ms98_hk_finance
+
+	major = yes
+	is_triggered_only = yes
+
+	option = {
+		name = ms98_interwar_exp.1.a
+	}
+}
+
+# ==============================================================================
+# 2. Year-5 Interwar Tension Warning Before War 2 Window
+# ==============================================================================
+news_event = {
+	id = ms98_interwar_exp.2
+	title = ms98_interwar_exp.2.t
+	desc = ms98_interwar_exp.2.d
+	picture = GFX_report_event_ms98_parade50
+
+	major = yes
+	is_triggered_only = yes
+
+	option = {
+		name = ms98_interwar_exp.2.a
+	}
+}
+
+# ==============================================================================
+# 3. D4 Post-Unification Constitutional Congress (3-Way Political Crossroads)
+# ==============================================================================
+country_event = {
+	id = ms98_interwar_exp.10
+	title = ms98_interwar_exp.10.t
+	desc = ms98_interwar_exp.10.d
+	picture = GFX_report_event_ms98_1998_beijing
+
+	is_triggered_only = yes
+
+	# Lean Left: Extreme Revanchist Communism
+	option = {
+		name = ms98_interwar_exp.10.a
+		ai_chance = { base = 30 }
+		if = {
+			limit = { has_power_balance = { id = PRC_d4_power_balance } }
+			add_power_balance_value = {
+				id = PRC_d4_power_balance
+				value = -0.18
+			}
+			ms98_d4_bop_refresh_ui = yes
+		}
+		add_popularity = { ideology = communism popularity = 0.08 }
+		add_war_support = 0.05
+	}
+
+	# Hold Center: Democratic-Left Ruling Coalition
+	option = {
+		name = ms98_interwar_exp.10.b
+		ai_chance = { base = 40 }
+		if = {
+			limit = { has_power_balance = { id = PRC_d4_power_balance } }
+			if = {
+				limit = { power_balance_value = { id = PRC_d4_power_balance value < 0 } }
+				add_power_balance_value = {
+					id = PRC_d4_power_balance
+					value = 0.18
+				}
+			}
+			else_if = {
+				limit = { power_balance_value = { id = PRC_d4_power_balance value > 0 } }
+				add_power_balance_value = {
+					id = PRC_d4_power_balance
+					value = -0.18
+				}
+			}
+			ms98_d4_bop_refresh_ui = yes
+		}
+		add_popularity = { ideology = democratic popularity = 0.08 }
+		add_stability = 0.06
+	}
+
+	# Lean Right: Ultranationalist Iron Directorate
+	option = {
+		name = ms98_interwar_exp.10.c
+		ai_chance = { base = 30 }
+		if = {
+			limit = { has_power_balance = { id = PRC_d4_power_balance } }
+			add_power_balance_value = {
+				id = PRC_d4_power_balance
+				value = 0.18
+			}
+			ms98_d4_bop_refresh_ui = yes
+		}
+		add_popularity = { ideology = fascism popularity = 0.08 }
+		army_experience = 25
+	}
+}
+
+# ==============================================================================
+# 4. NATO Pacific Summit News Event
+# ==============================================================================
+news_event = {
+	id = ms98_interwar_exp.11
+	title = ms98_interwar_exp.11.t
+	desc = ms98_interwar_exp.11.d
+	picture = GFX_report_event_ms98_world_euro_launch
+
+	major = yes
+	is_triggered_only = yes
+
+	option = {
+		name = ms98_interwar_exp.11.a
+	}
+}

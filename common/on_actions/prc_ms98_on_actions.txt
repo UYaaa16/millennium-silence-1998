@@ -543,10 +543,11 @@ on_actions = {
 				PRC = { country_event = { id = ms98_story.13 } }
 			}
 
-			# 1999.12.20 澳门回归祖国盛大交接仪式
+			# 1999.12.20 澳门回归祖国盛大交接仪式（AI 自动兜底；玩家通过决议与葡萄牙谈判）
 			if = {
 				limit = {
 					date > 1999.12.19
+					PRC = { is_ai = yes }
 					NOT = { has_global_flag = ms98_ev_macau_fired }
 					NOT = { has_global_flag = ms98_macau_handover_done }
 				}

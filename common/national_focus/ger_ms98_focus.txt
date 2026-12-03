@@ -587,7 +587,7 @@ focus_tree = {
 	# ==========================================================
 	focus = {
 		id = GER_ms98_interwar_bundesbank_anchor
-		icon = GFX_goal_generic_consumer_goods
+		icon = GFX_ms98_focus_ger_iw_bundesbank
 		allow_branch = {
 			has_global_flag = ms98_war1_ended
 		}
@@ -609,7 +609,7 @@ focus_tree = {
 
 	focus = {
 		id = GER_ms98_interwar_ruhr_labor_pact
-		icon = GFX_goal_generic_construct_civ_factory
+		icon = GFX_ms98_focus_ger_iw_ruhr
 		prerequisite = { focus = GER_ms98_interwar_bundesbank_anchor }
 		x = 8
 		y = 13
@@ -633,7 +633,7 @@ focus_tree = {
 
 	focus = {
 		id = GER_ms98_interwar_bundeswehr_reform
-		icon = GFX_goal_generic_construct_mil_factory
+		icon = GFX_ms98_focus_ger_iw_bundeswehr
 		prerequisite = { focus = GER_ms98_interwar_bundesbank_anchor }
 		x = 14
 		y = 13
@@ -656,7 +656,7 @@ focus_tree = {
 
 	focus = {
 		id = GER_ms98_interwar_leopard_depot_rebuild
-		icon = GFX_goal_generic_production
+		icon = GFX_ms98_focus_ger_iw_leopard
 		prerequisite = { focus = GER_ms98_interwar_ruhr_labor_pact }
 		prerequisite = { focus = GER_ms98_interwar_bundeswehr_reform }
 		x = 11
@@ -677,7 +677,7 @@ focus_tree = {
 
 	focus = {
 		id = GER_ms98_interwar_european_engine_reborn
-		icon = GFX_goal_generic_national_unity
+		icon = GFX_ms98_focus_ger_iw_engine
 		prerequisite = { focus = GER_ms98_interwar_leopard_depot_rebuild }
 		x = 11
 		y = 15
@@ -695,6 +695,150 @@ focus_tree = {
 			add_stability = 0.10
 			add_war_support = 0.10
 			add_political_power = 80
+		}
+	}
+
+	# POST-WAR ZEITENWENDE & NATO ARMORED CORE (y=16..19)
+	focus = {
+		id = GER_ms98_postwar_zeitenwende_speech
+		icon = GFX_ms98_focus_ger_berlin_chancellery_order
+		prerequisite = { focus = GER_ms98_interwar_european_engine_reborn }
+		x = 11
+		y = 16
+		cost = 9
+		ai_will_do = { factor = 90 }
+		available = { always = yes }
+		bypass = {  }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_WAR_SUPPORT }
+		completion_reward = {
+			add_political_power = 80
+			add_war_support = 0.08
+			add_command_power = 35
+		}
+	}
+
+	focus = {
+		id = GER_ms98_postwar_special_defense_fund
+		icon = GFX_ms98_focus_ger_iw_bundesbank
+		prerequisite = { focus = GER_ms98_postwar_zeitenwende_speech }
+		x = 7
+		y = 17
+		cost = 10
+		ai_will_do = { factor = 90 }
+		available = { always = yes }
+		bypass = {  }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			random_owned_controlled_state = { add_extra_state_shared_building_slots = 3 add_building_construction = { type = arms_factory level = 3 instant_build = yes } }
+		}
+	}
+
+	focus = {
+		id = GER_ms98_postwar_nato_eastern_shield
+		icon = GFX_ms98_focus_ger_eu_rapid_corps_leadership
+		prerequisite = { focus = GER_ms98_postwar_zeitenwende_speech }
+		x = 11
+		y = 17
+		cost = 9
+		ai_will_do = { factor = 90 }
+		available = { always = yes }
+		bypass = {  }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		completion_reward = {
+			army_experience = 45
+			add_manpower = 120000
+		}
+	}
+
+	focus = {
+		id = GER_ms98_postwar_euro_rail_tank_corridor
+		icon = GFX_ms98_focus_ger_trans_european_autobahn
+		prerequisite = { focus = GER_ms98_postwar_zeitenwende_speech }
+		x = 15
+		y = 17
+		cost = 9
+		ai_will_do = { factor = 90 }
+		available = { always = yes }
+		bypass = {  }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			every_owned_state = { limit = { is_core_of = GER } add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
+			add_equipment_to_stockpile = { type = train_equipment amount = 100 producer = GER }
+		}
+	}
+
+	focus = {
+		id = GER_ms98_postwar_leopard2a6_puma_corps
+		icon = GFX_ms98_focus_ger_leopard2_a5_panzerkorps
+		prerequisite = { focus = GER_ms98_postwar_special_defense_fund }
+		prerequisite = { focus = GER_ms98_postwar_nato_eastern_shield }
+		x = 9
+		y = 18
+		cost = 10
+		ai_will_do = { factor = 90 }
+		available = { always = yes }
+		bypass = {  }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_ARMY_XP FOCUS_FILTER_RESEARCH }
+		completion_reward = {
+			add_tech_bonus = { name = ger_leo2a6 bonus = 1.0 uses = 2 category = armor }
+			add_equipment_to_stockpile = { type = mechanized_equipment amount = 300 producer = GER }
+		}
+	}
+
+	focus = {
+		id = GER_ms98_postwar_luftwaffe_meteor_wing
+		icon = GFX_ms98_focus_ger_luftwaffe_eurofighter_wing
+		prerequisite = { focus = GER_ms98_postwar_nato_eastern_shield }
+		prerequisite = { focus = GER_ms98_postwar_euro_rail_tank_corridor }
+		x = 13
+		y = 18
+		cost = 10
+		ai_will_do = { factor = 90 }
+		available = { always = yes }
+		bypass = {  }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		completion_reward = {
+			air_experience = 45
+			add_tech_bonus = { name = ger_air_meteor bonus = 1.0 uses = 2 category = air_equipment }
+		}
+	}
+
+	focus = {
+		id = GER_ms98_postwar_european_armored_backbone
+		icon = GFX_ms98_focus_ger_millennium_mitteleuropa
+		prerequisite = { focus = GER_ms98_postwar_leopard2a6_puma_corps }
+		prerequisite = { focus = GER_ms98_postwar_luftwaffe_meteor_wing }
+		x = 11
+		y = 19
+		cost = 10
+		ai_will_do = { factor = 100 }
+		available = { always = yes }
+		bypass = {  }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			add_ideas = ms98_ger_postwar_zeitenwende_idea
+			add_political_power = 120
 		}
 	}
 }

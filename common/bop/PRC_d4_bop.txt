@@ -2,34 +2,48 @@ PRC_d4_power_balance = {
 	initial_value = 0.0
 	left_side = PRC_d4_far_right_side
 	right_side = PRC_d4_current_gov_side
-	decision_category = PRC_d4_bop_category
+	decision_category = PRC_d4_bop_popup_stub
 
-	### Contested Center Range
+	### Center Range: Democratic-Left Ruling Party (现存民主左派执政党)
 	range = {
 		id = PRC_d4_bop_contested_range
 		min = -0.15
 		max = 0.15
 		modifier = {
-			stability_factor = -0.05
-			political_power_factor = -0.05
+			democratic_drift = 0.06
+			stability_factor = 0.08
+			political_power_factor = 0.10
+			industrial_capacity_factory = 0.08
+			war_support_factor = 0.08
+			army_org_factor = 0.05
+		}
+		on_activate = {
+			ms98_d4_bop_refresh_ui = yes
 		}
 	}
 
-	### Left Side: Far-Right Ultranationalists (极右翼复仇派)
+	### Left Side: Extreme Revanchist Communism (极端复仇共产主义)
 	side = {
 		id = PRC_d4_far_right_side
-		icon = "GFX_bop_ms98_d4_far_right"
+		icon = "GFX_bop_ms98_d4_current_gov"
 
 		range = {
 			id = PRC_d4_bop_far_right_rising
 			min = -0.65
 			max = -0.15
 			modifier = {
-				war_support_factor = 0.12
-				army_attack_factor = 0.08
-				conscription = 0.015
-				stability_factor = -0.08
-				fascism_drift = 0.08
+				communism_drift = 0.12
+				war_support_factor = 0.22
+				industrial_capacity_factory = 0.20
+				production_speed_arms_factory_factor = 0.25
+				army_attack_factor = 0.14
+				army_morale_factor = 0.18
+				conscription = 0.03
+				consumer_goods_factor = -0.15
+				stability_factor = -0.06
+			}
+			on_activate = {
+				ms98_d4_bop_refresh_ui = yes
 			}
 		}
 
@@ -38,15 +52,23 @@ PRC_d4_power_balance = {
 			min = -1.00
 			max = -0.65
 			modifier = {
-				war_support_factor = 0.20
-				army_attack_factor = 0.15
-				army_core_attack_factor = 0.12
-				conscription = 0.03
-				justify_war_goal_time = -0.35
-				stability_factor = -0.15
-				consumer_goods_factor = -0.10
+				war_support_factor = 0.35
+				army_attack_factor = 0.25
+				army_core_attack_factor = 0.25
+				army_morale_factor = 0.30
+				army_org_factor = 0.15
+				industrial_capacity_factory = 0.35
+				production_factory_max_efficiency_factor = 0.20
+				production_speed_arms_factory_factor = 0.35
+				consumer_goods_factor = -0.25
+				conscription = 0.06
+				mobilization_speed = 0.40
+				supply_consumption_factor = -0.20
+				justify_war_goal_time = -0.50
+				stability_factor = -0.10
 			}
 			on_activate = {
+				ms98_d4_bop_refresh_ui = yes
 				if = {
 					limit = { NOT = { has_country_flag = ms98_d4_far_right_won } }
 					set_country_flag = ms98_d4_far_right_won
@@ -57,21 +79,28 @@ PRC_d4_power_balance = {
 		}
 	}
 
-	### Right Side: Current Republican Central Government (现存共和中央政府)
+	### Right Side: Extreme Nationalism / Ultranationalism (极端民族主义)
 	side = {
 		id = PRC_d4_current_gov_side
-		icon = "GFX_bop_ms98_d4_current_gov"
+		icon = "GFX_bop_ms98_d4_far_right"
 
 		range = {
 			id = PRC_d4_bop_gov_consolidating
 			min = 0.15
 			max = 0.65
 			modifier = {
-				stability_factor = 0.10
-				political_power_factor = 0.12
-				industrial_capacity_factory = 0.08
-				army_defence_factor = 0.08
-				communism_drift = 0.08
+				fascism_drift = 0.12
+				war_support_factor = 0.25
+				army_attack_factor = 0.16
+				breakthrough_factor = 0.18
+				army_speed_factor = 0.12
+				conscription = 0.035
+				justify_war_goal_time = -0.40
+				consumer_goods_factor = -0.15
+				stability_factor = -0.06
+			}
+			on_activate = {
+				ms98_d4_bop_refresh_ui = yes
 			}
 		}
 
@@ -80,14 +109,23 @@ PRC_d4_power_balance = {
 			min = 0.65
 			max = 1.00
 			modifier = {
-				stability_factor = 0.18
-				political_power_factor = 0.22
-				industrial_capacity_factory = 0.15
-				production_speed_buildings_factor = 0.15
-				army_org_factor = 0.10
-				supply_consumption_factor = -0.10
+				war_support_factor = 0.40
+				army_attack_factor = 0.30
+				army_core_attack_factor = 0.25
+				breakthrough_factor = 0.30
+				army_speed_factor = 0.18
+				army_armor_attack_factor = 0.22
+				planning_speed = 0.35
+				conscription = 0.06
+				mobilization_speed = 0.45
+				consumer_goods_factor = -0.25
+				industrial_capacity_factory = 0.25
+				nuclear_production_factor = 0.25
+				justify_war_goal_time = -0.60
+				stability_factor = -0.10
 			}
 			on_activate = {
+				ms98_d4_bop_refresh_ui = yes
 				if = {
 					limit = { NOT = { has_country_flag = ms98_d4_gov_won } }
 					set_country_flag = ms98_d4_gov_won

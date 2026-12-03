@@ -1,0 +1,1046 @@
+add_namespace = ms98_city_fall
+
+# ==============================================================================
+# Millennium Silence 1998 - City Fall & Liberation News Events
+# 25 major cities across China, Indo-Pacific, Russia, and the United States
+# ==============================================================================
+
+# 1. Fall of Beijing (State 608 / VP 9843)
+news_event = {
+	id = ms98_city_fall.1
+	title = ms98_city_fall.1.t
+	desc = ms98_city_fall.1.d
+	picture = GFX_report_event_ms98_1998_beijing
+
+	major = yes
+	is_triggered_only = yes
+
+	option = {
+		name = ms98_city_fall.1.a
+		trigger = {
+			OR = {
+				tag = PRC
+				is_in_faction_with = PRC
+			}
+		}
+		if = {
+			limit = { tag = PRC }
+			add_stability = -0.05
+			add_war_support = 0.06
+		}
+	}
+
+	option = {
+		name = ms98_city_fall.1.b
+		trigger = {
+			has_war_with = PRC
+		}
+	}
+
+	option = {
+		name = ms98_city_fall.1.c
+		trigger = {
+			NOT = { tag = PRC }
+			NOT = { is_in_faction_with = PRC }
+			NOT = { has_war_with = PRC }
+		}
+	}
+}
+
+# 2. Fall of Tianjin (State 609 / VP 10068)
+news_event = {
+	id = ms98_city_fall.2
+	title = ms98_city_fall.2.t
+	desc = ms98_city_fall.2.d
+	picture = GFX_report_event_ms98_yellow_sea
+
+	major = yes
+	is_triggered_only = yes
+
+	option = {
+		name = ms98_city_fall.2.a
+		trigger = {
+			OR = {
+				tag = PRC
+				is_in_faction_with = PRC
+			}
+		}
+	}
+
+	option = {
+		name = ms98_city_fall.2.b
+		trigger = {
+			has_war_with = PRC
+		}
+	}
+
+	option = {
+		name = ms98_city_fall.2.c
+		trigger = {
+			NOT = { tag = PRC }
+			NOT = { is_in_faction_with = PRC }
+			NOT = { has_war_with = PRC }
+		}
+	}
+}
+
+# 3. Fall of Shanghai (State 613 / VP 7014)
+news_event = {
+	id = ms98_city_fall.3
+	title = ms98_city_fall.3.t
+	desc = ms98_city_fall.3.d
+	picture = GFX_report_event_ms98_hk_finance
+
+	major = yes
+	is_triggered_only = yes
+
+	option = {
+		name = ms98_city_fall.3.a
+		trigger = {
+			OR = {
+				tag = PRC
+				is_in_faction_with = PRC
+			}
+		}
+		if = {
+			limit = { tag = PRC }
+			add_stability = -0.03
+		}
+	}
+
+	option = {
+		name = ms98_city_fall.3.b
+		trigger = {
+			has_war_with = PRC
+		}
+	}
+
+	option = {
+		name = ms98_city_fall.3.c
+		trigger = {
+			NOT = { tag = PRC }
+			NOT = { is_in_faction_with = PRC }
+			NOT = { has_war_with = PRC }
+		}
+	}
+}
+
+# 4. Fall of Nanjing (State 1035 / VP 11913)
+news_event = {
+	id = ms98_city_fall.4
+	title = ms98_city_fall.4.t
+	desc = ms98_city_fall.4.d
+	picture = GFX_report_event_ms98_fsbj_radar_ruins
+
+	major = yes
+	is_triggered_only = yes
+
+	immediate = {
+		hidden_effect = {
+			set_global_flag = fall_of_nanjing
+		}
+	}
+
+	option = {
+		name = ms98_city_fall.4.a
+		trigger = {
+			OR = {
+				tag = PRC
+				is_in_faction_with = PRC
+			}
+		}
+		if = {
+			limit = { tag = PRC }
+			add_war_support = 0.04
+		}
+	}
+
+	option = {
+		name = ms98_city_fall.4.b
+		trigger = {
+			has_war_with = PRC
+		}
+	}
+
+	option = {
+		name = ms98_city_fall.4.c
+		trigger = {
+			NOT = { tag = PRC }
+			NOT = { is_in_faction_with = PRC }
+			NOT = { has_war_with = PRC }
+		}
+	}
+}
+
+# 5. Fall of Hangzhou (State 596 / VP 7191)
+news_event = {
+	id = ms98_city_fall.5
+	title = ms98_city_fall.5.t
+	desc = ms98_city_fall.5.d
+	picture = GFX_report_event_ms98_fsbj_alert_2001
+
+	major = yes
+	is_triggered_only = yes
+
+	option = {
+		name = ms98_city_fall.5.a
+		trigger = {
+			OR = {
+				tag = PRC
+				is_in_faction_with = PRC
+			}
+		}
+	}
+
+	option = {
+		name = ms98_city_fall.5.b
+		trigger = {
+			has_war_with = PRC
+		}
+	}
+
+	option = {
+		name = ms98_city_fall.5.c
+		trigger = {
+			NOT = { tag = PRC }
+			NOT = { is_in_faction_with = PRC }
+			NOT = { has_war_with = PRC }
+		}
+	}
+}
+
+# 6. Fall of Fuzhou (State 595 / VP 4196)
+news_event = {
+	id = ms98_city_fall.6
+	title = ms98_city_fall.6.t
+	desc = ms98_city_fall.6.d
+	picture = GFX_report_event_ms98_yellow_sea
+
+	major = yes
+	is_triggered_only = yes
+
+	option = {
+		name = ms98_city_fall.6.a
+		trigger = {
+			OR = {
+				tag = PRC
+				is_in_faction_with = PRC
+			}
+		}
+	}
+
+	option = {
+		name = ms98_city_fall.6.b
+		trigger = {
+			has_war_with = PRC
+		}
+	}
+
+	option = {
+		name = ms98_city_fall.6.c
+		trigger = {
+			NOT = { tag = PRC }
+			NOT = { is_in_faction_with = PRC }
+			NOT = { has_war_with = PRC }
+		}
+	}
+}
+
+# 7. Fall of Guangzhou (State 592 / VP 1047)
+news_event = {
+	id = ms98_city_fall.7
+	title = ms98_city_fall.7.t
+	desc = ms98_city_fall.7.d
+	picture = GFX_report_event_ms98_fsbj_tank_advance
+
+	major = yes
+	is_triggered_only = yes
+
+	option = {
+		name = ms98_city_fall.7.a
+		trigger = {
+			OR = {
+				tag = PRC
+				is_in_faction_with = PRC
+			}
+		}
+		if = {
+			limit = { tag = PRC }
+			add_stability = -0.03
+		}
+	}
+
+	option = {
+		name = ms98_city_fall.7.b
+		trigger = {
+			has_war_with = PRC
+		}
+	}
+
+	option = {
+		name = ms98_city_fall.7.c
+		trigger = {
+			NOT = { tag = PRC }
+			NOT = { is_in_faction_with = PRC }
+			NOT = { has_war_with = PRC }
+		}
+	}
+}
+
+# 8. Fall of Hong Kong (State 326 / VP 10062)
+news_event = {
+	id = ms98_city_fall.8
+	title = ms98_city_fall.8.t
+	desc = ms98_city_fall.8.d
+	picture = GFX_report_event_ms98_hk_finance
+
+	major = yes
+	is_triggered_only = yes
+
+	option = {
+		name = ms98_city_fall.8.a
+		trigger = {
+			OR = {
+				tag = PRC
+				is_in_faction_with = PRC
+			}
+		}
+	}
+
+	option = {
+		name = ms98_city_fall.8.b
+		trigger = {
+			has_war_with = PRC
+		}
+	}
+
+	option = {
+		name = ms98_city_fall.8.c
+		trigger = {
+			NOT = { tag = PRC }
+			NOT = { is_in_faction_with = PRC }
+			NOT = { has_war_with = PRC }
+		}
+	}
+}
+
+# 9. Fall of Wuhan (State 1036 / VP 4619)
+news_event = {
+	id = ms98_city_fall.9
+	title = ms98_city_fall.9.t
+	desc = ms98_city_fall.9.d
+	picture = GFX_report_event_ms98_flood98
+
+	major = yes
+	is_triggered_only = yes
+
+	option = {
+		name = ms98_city_fall.9.a
+		trigger = {
+			OR = {
+				tag = PRC
+				is_in_faction_with = PRC
+			}
+		}
+		if = {
+			limit = { tag = PRC }
+			add_stability = -0.03
+		}
+	}
+
+	option = {
+		name = ms98_city_fall.9.b
+		trigger = {
+			has_war_with = PRC
+		}
+	}
+
+	option = {
+		name = ms98_city_fall.9.c
+		trigger = {
+			NOT = { tag = PRC }
+			NOT = { is_in_faction_with = PRC }
+			NOT = { has_war_with = PRC }
+		}
+	}
+}
+
+# 10. Fall of Shenyang (State 716 / VP 11771)
+news_event = {
+	id = ms98_city_fall.10
+	title = ms98_city_fall.10.t
+	desc = ms98_city_fall.10.d
+	picture = GFX_report_event_ms98_fsbj_armor_clash
+
+	major = yes
+	is_triggered_only = yes
+
+	option = {
+		name = ms98_city_fall.10.a
+		trigger = {
+			OR = {
+				tag = PRC
+				is_in_faction_with = PRC
+			}
+		}
+	}
+
+	option = {
+		name = ms98_city_fall.10.b
+		trigger = {
+			has_war_with = PRC
+		}
+	}
+
+	option = {
+		name = ms98_city_fall.10.c
+		trigger = {
+			NOT = { tag = PRC }
+			NOT = { is_in_faction_with = PRC }
+			NOT = { has_war_with = PRC }
+		}
+	}
+}
+
+# 11. Fall of Harbin (State 717 / VP 10433)
+news_event = {
+	id = ms98_city_fall.11
+	title = ms98_city_fall.11.t
+	desc = ms98_city_fall.11.d
+	picture = GFX_report_event_ms98_fsbj_tank_advance
+
+	major = yes
+	is_triggered_only = yes
+
+	option = {
+		name = ms98_city_fall.11.a
+		trigger = {
+			OR = {
+				tag = PRC
+				is_in_faction_with = PRC
+			}
+		}
+	}
+
+	option = {
+		name = ms98_city_fall.11.b
+		trigger = {
+			has_war_with = PRC
+		}
+	}
+
+	option = {
+		name = ms98_city_fall.11.c
+		trigger = {
+			NOT = { tag = PRC }
+			NOT = { is_in_faction_with = PRC }
+			NOT = { has_war_with = PRC }
+		}
+	}
+}
+
+# 12. Fall of Chongqing (State 1037 / VP 6999)
+news_event = {
+	id = ms98_city_fall.12
+	title = ms98_city_fall.12.t
+	desc = ms98_city_fall.12.d
+	picture = GFX_report_event_ms98_fsbj_bunker_phone
+
+	major = yes
+	is_triggered_only = yes
+
+	option = {
+		name = ms98_city_fall.12.a
+		trigger = {
+			OR = {
+				tag = PRC
+				is_in_faction_with = PRC
+			}
+		}
+		if = {
+			limit = { tag = PRC }
+			add_stability = -0.04
+		}
+	}
+
+	option = {
+		name = ms98_city_fall.12.b
+		trigger = {
+			has_war_with = PRC
+		}
+	}
+
+	option = {
+		name = ms98_city_fall.12.c
+		trigger = {
+			NOT = { tag = PRC }
+			NOT = { is_in_faction_with = PRC }
+			NOT = { has_war_with = PRC }
+		}
+	}
+}
+
+# 13. Fall of Xi'an (State 744 / VP 7301)
+news_event = {
+	id = ms98_city_fall.13
+	title = ms98_city_fall.13.t
+	desc = ms98_city_fall.13.d
+	picture = GFX_report_event_ms98_fsbj_radar_ruins
+
+	major = yes
+	is_triggered_only = yes
+
+	option = {
+		name = ms98_city_fall.13.a
+		trigger = {
+			OR = {
+				tag = PRC
+				is_in_faction_with = PRC
+			}
+		}
+	}
+
+	option = {
+		name = ms98_city_fall.13.b
+		trigger = {
+			has_war_with = PRC
+		}
+	}
+
+	option = {
+		name = ms98_city_fall.13.c
+		trigger = {
+			NOT = { tag = PRC }
+			NOT = { is_in_faction_with = PRC }
+			NOT = { has_war_with = PRC }
+		}
+	}
+}
+
+# 14. Fall of Jinan (State 1038 / VP 1069)
+news_event = {
+	id = ms98_city_fall.14
+	title = ms98_city_fall.14.t
+	desc = ms98_city_fall.14.d
+	picture = GFX_report_event_ms98_fsbj_armor_clash
+
+	major = yes
+	is_triggered_only = yes
+
+	option = {
+		name = ms98_city_fall.14.a
+		trigger = {
+			OR = {
+				tag = PRC
+				is_in_faction_with = PRC
+			}
+		}
+	}
+
+	option = {
+		name = ms98_city_fall.14.b
+		trigger = {
+			has_war_with = PRC
+		}
+	}
+
+	option = {
+		name = ms98_city_fall.14.c
+		trigger = {
+			NOT = { tag = PRC }
+			NOT = { is_in_faction_with = PRC }
+			NOT = { has_war_with = PRC }
+		}
+	}
+}
+
+# 15. Capture of Taipei (State 524 / VP 7186)
+news_event = {
+	id = ms98_city_fall.15
+	title = ms98_city_fall.15.t
+	desc = ms98_city_fall.15.d
+	picture = GFX_report_event_ms98_parade50
+
+	major = yes
+	is_triggered_only = yes
+
+	option = {
+		name = ms98_city_fall.15.a
+		trigger = {
+			OR = {
+				tag = PRC
+				is_in_faction_with = PRC
+			}
+		}
+		if = {
+			limit = { tag = PRC }
+			add_stability = 0.05
+			add_war_support = 0.05
+		}
+	}
+
+	option = {
+		name = ms98_city_fall.15.b
+		trigger = {
+			OR = {
+				tag = CHI
+				is_in_faction_with = USA
+			}
+		}
+	}
+
+	option = {
+		name = ms98_city_fall.15.c
+		trigger = {
+			NOT = { tag = PRC }
+			NOT = { is_in_faction_with = PRC }
+			NOT = { tag = CHI }
+			NOT = { is_in_faction_with = USA }
+		}
+	}
+}
+
+# 16. Fall of Seoul (State 525 / VP 7125)
+news_event = {
+	id = ms98_city_fall.16
+	title = ms98_city_fall.16.t
+	desc = ms98_city_fall.16.d
+	picture = GFX_report_event_ms98_news_korea_spark
+
+	major = yes
+	is_triggered_only = yes
+
+	option = {
+		name = ms98_city_fall.16.a
+		trigger = {
+			OR = {
+				tag = PRC
+				is_in_faction_with = PRC
+			}
+		}
+	}
+
+	option = {
+		name = ms98_city_fall.16.b
+		trigger = {
+			OR = {
+				tag = KOR
+				is_in_faction_with = USA
+			}
+		}
+	}
+
+	option = {
+		name = ms98_city_fall.16.c
+		trigger = {
+			NOT = { tag = PRC }
+			NOT = { is_in_faction_with = PRC }
+			NOT = { tag = KOR }
+			NOT = { is_in_faction_with = USA }
+		}
+	}
+}
+
+# 17. Fall of Pyongyang (State 527 / VP 4052)
+news_event = {
+	id = ms98_city_fall.17
+	title = ms98_city_fall.17.t
+	desc = ms98_city_fall.17.d
+	picture = GFX_report_event_ms98_world_yeonpyeong
+
+	major = yes
+	is_triggered_only = yes
+
+	option = {
+		name = ms98_city_fall.17.a
+		trigger = {
+			OR = {
+				tag = PRC
+				is_in_faction_with = PRC
+			}
+		}
+	}
+
+	option = {
+		name = ms98_city_fall.17.b
+		trigger = {
+			OR = {
+				tag = KOR
+				is_in_faction_with = USA
+			}
+		}
+	}
+
+	option = {
+		name = ms98_city_fall.17.c
+		trigger = {
+			NOT = { tag = PRC }
+			NOT = { is_in_faction_with = PRC }
+			NOT = { tag = KOR }
+			NOT = { is_in_faction_with = USA }
+		}
+	}
+}
+
+# 18. Fall of Tokyo (State 282 / VP 1182)
+news_event = {
+	id = ms98_city_fall.18
+	title = ms98_city_fall.18.t
+	desc = ms98_city_fall.18.d
+	picture = GFX_report_event_ms98_world_nagano
+
+	major = yes
+	is_triggered_only = yes
+
+	immediate = {
+		hidden_effect = {
+			set_global_flag = fall_of_tokyo_usa
+			set_global_flag = fall_of_tokyo_sov
+			set_global_flag = fall_of_tokyo_chi
+		}
+	}
+
+	option = {
+		name = ms98_city_fall.18.a
+		trigger = {
+			OR = {
+				tag = PRC
+				is_in_faction_with = PRC
+			}
+		}
+		if = {
+			limit = { tag = PRC }
+			add_war_support = 0.05
+		}
+	}
+
+	option = {
+		name = ms98_city_fall.18.b
+		trigger = {
+			OR = {
+				tag = JAP
+				is_in_faction_with = USA
+			}
+		}
+	}
+
+	option = {
+		name = ms98_city_fall.18.c
+		trigger = {
+			NOT = { tag = PRC }
+			NOT = { is_in_faction_with = PRC }
+			NOT = { tag = JAP }
+			NOT = { is_in_faction_with = USA }
+		}
+	}
+}
+
+# 19. Fall of Vladivostok (State 408 / VP 957)
+news_event = {
+	id = ms98_city_fall.19
+	title = ms98_city_fall.19.t
+	desc = ms98_city_fall.19.d
+	picture = GFX_report_event_ms98_news_rus_nato
+
+	major = yes
+	is_triggered_only = yes
+
+	option = {
+		name = ms98_city_fall.19.a
+		trigger = {
+			OR = {
+				tag = PRC
+				is_in_faction_with = PRC
+			}
+		}
+	}
+
+	option = {
+		name = ms98_city_fall.19.b
+		trigger = {
+			OR = {
+				tag = SOV
+				is_in_faction_with = USA
+			}
+		}
+	}
+
+	option = {
+		name = ms98_city_fall.19.c
+		trigger = {
+			NOT = { tag = PRC }
+			NOT = { is_in_faction_with = PRC }
+			NOT = { tag = SOV }
+			NOT = { is_in_faction_with = USA }
+		}
+	}
+}
+
+# 20. Fall of Hanoi (State 671 / VP 4075)
+news_event = {
+	id = ms98_city_fall.20
+	title = ms98_city_fall.20.t
+	desc = ms98_city_fall.20.d
+	picture = GFX_report_event_ms98_fsbj_tank_advance
+
+	major = yes
+	is_triggered_only = yes
+
+	option = {
+		name = ms98_city_fall.20.a
+		trigger = {
+			OR = {
+				tag = PRC
+				is_in_faction_with = PRC
+			}
+		}
+	}
+
+	option = {
+		name = ms98_city_fall.20.b
+		trigger = {
+			OR = {
+				tag = VIN
+				is_in_faction_with = USA
+			}
+		}
+	}
+
+	option = {
+		name = ms98_city_fall.20.c
+		trigger = {
+			NOT = { tag = PRC }
+			NOT = { is_in_faction_with = PRC }
+			NOT = { tag = VIN }
+			NOT = { is_in_faction_with = USA }
+		}
+	}
+}
+
+# 21. Fall of New Delhi (State 439 / VP 2086)
+news_event = {
+	id = ms98_city_fall.21
+	title = ms98_city_fall.21.t
+	desc = ms98_city_fall.21.d
+	picture = GFX_report_event_ms98_world_south_asia
+
+	major = yes
+	is_triggered_only = yes
+
+	option = {
+		name = ms98_city_fall.21.a
+		trigger = {
+			OR = {
+				tag = PRC
+				is_in_faction_with = PRC
+			}
+		}
+	}
+
+	option = {
+		name = ms98_city_fall.21.b
+		trigger = {
+			OR = {
+				tag = RAJ
+				is_in_faction_with = USA
+			}
+		}
+	}
+
+	option = {
+		name = ms98_city_fall.21.c
+		trigger = {
+			NOT = { tag = PRC }
+			NOT = { is_in_faction_with = PRC }
+			NOT = { tag = RAJ }
+			NOT = { is_in_faction_with = USA }
+		}
+	}
+}
+
+# 22. Fall of Manila (State 327 / VP 10265)
+news_event = {
+	id = ms98_city_fall.22
+	title = ms98_city_fall.22.t
+	desc = ms98_city_fall.22.d
+	picture = GFX_report_event_ms98_yellow_sea
+
+	major = yes
+	is_triggered_only = yes
+
+	option = {
+		name = ms98_city_fall.22.a
+		trigger = {
+			OR = {
+				tag = PRC
+				is_in_faction_with = PRC
+			}
+		}
+	}
+
+	option = {
+		name = ms98_city_fall.22.b
+		trigger = {
+			OR = {
+				tag = PHI
+				is_in_faction_with = USA
+			}
+		}
+	}
+
+	option = {
+		name = ms98_city_fall.22.c
+		trigger = {
+			NOT = { tag = PRC }
+			NOT = { is_in_faction_with = PRC }
+			NOT = { tag = PHI }
+			NOT = { is_in_faction_with = USA }
+		}
+	}
+}
+
+# 23. Fall of Moscow (State 219 / VP 6380)
+news_event = {
+	id = ms98_city_fall.23
+	title = ms98_city_fall.23.t
+	desc = ms98_city_fall.23.d
+	picture = GFX_report_event_ms98_world_kremlin_eve
+
+	major = yes
+	is_triggered_only = yes
+
+	immediate = {
+		hidden_effect = {
+			set_global_flag = fall_of_moscow
+			set_global_flag = fall_of_moscow_allies
+		}
+	}
+
+	option = {
+		name = ms98_city_fall.23.a
+		trigger = {
+			OR = {
+				tag = PRC
+				is_in_faction_with = PRC
+			}
+		}
+		if = {
+			limit = { tag = PRC }
+			add_war_support = 0.05
+		}
+	}
+
+	option = {
+		name = ms98_city_fall.23.b
+		trigger = {
+			OR = {
+				tag = SOV
+				is_in_faction_with = USA
+			}
+		}
+	}
+
+	option = {
+		name = ms98_city_fall.23.c
+		trigger = {
+			NOT = { tag = PRC }
+			NOT = { is_in_faction_with = PRC }
+			NOT = { tag = SOV }
+			NOT = { is_in_faction_with = USA }
+		}
+	}
+}
+
+# 24. Fall of Washington D.C. (State 361 / VP 3957)
+news_event = {
+	id = ms98_city_fall.24
+	title = ms98_city_fall.24.t
+	desc = ms98_city_fall.24.d
+	picture = GFX_report_event_ms98_world_nato_east
+
+	major = yes
+	is_triggered_only = yes
+
+	immediate = {
+		hidden_effect = {
+			set_global_flag = fall_of_washington
+		}
+	}
+
+	option = {
+		name = ms98_city_fall.24.a
+		trigger = {
+			OR = {
+				tag = PRC
+				is_in_faction_with = PRC
+			}
+		}
+		if = {
+			limit = { tag = PRC }
+			add_stability = 0.08
+			add_war_support = 0.08
+		}
+	}
+
+	option = {
+		name = ms98_city_fall.24.b
+		trigger = {
+			OR = {
+				tag = USA
+				is_in_faction_with = USA
+			}
+		}
+	}
+
+	option = {
+		name = ms98_city_fall.24.c
+		trigger = {
+			NOT = { tag = PRC }
+			NOT = { is_in_faction_with = PRC }
+			NOT = { tag = USA }
+			NOT = { is_in_faction_with = USA }
+		}
+	}
+}
+
+# 25. Liberation of Beijing (State 608 / VP 9843 recaptured by PRC)
+news_event = {
+	id = ms98_city_fall.25
+	title = ms98_city_fall.25.t
+	desc = ms98_city_fall.25.d
+	picture = GFX_report_event_ms98_parade50
+
+	major = yes
+	is_triggered_only = yes
+
+	option = {
+		name = ms98_city_fall.25.a
+		trigger = {
+			OR = {
+				tag = PRC
+				is_in_faction_with = PRC
+			}
+		}
+		if = {
+			limit = { tag = PRC }
+			add_stability = 0.08
+			add_war_support = 0.08
+		}
+	}
+
+	option = {
+		name = ms98_city_fall.25.b
+		trigger = {
+			has_war_with = PRC
+		}
+	}
+
+	option = {
+		name = ms98_city_fall.25.c
+		trigger = {
+			NOT = { tag = PRC }
+			NOT = { is_in_faction_with = PRC }
+			NOT = { has_war_with = PRC }
+		}
+	}
+}

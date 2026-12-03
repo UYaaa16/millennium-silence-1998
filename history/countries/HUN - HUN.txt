@@ -1,6 +1,6 @@
 capital = 43
 
-
+oob = "HUN_1998"
 set_research_slots = 4
 set_stability = 0.65
 set_war_support = 0.55
@@ -17,6 +17,13 @@ set_technology = {
 	interwar_antiair = 1
 	ms98_helicopter_1 = 1
 	sp_helicopter_transport_pods_tech = 1
+	infantry_weapons2 = 1
+	motorised_infantry = 1
+	mechanised_infantry = 1
+	tech_logistics_company = 1
+	tech_signal_company = 1
+	interwar_artillery = 1
+	artillery1 = 1
 }
 
 # 1998 Army Aviation & Helicopter Stockpile
@@ -28,6 +35,14 @@ add_equipment_to_stockpile = {
 if = {
 	limit = { has_dlc = "Gotterdammerung" }
 	complete_special_project = { project = sp:sp_air_helicopter }
+}
+
+if = {
+	limit = { has_dlc = "No Step Back" }
+	set_technology = { gwtank_chassis = 1 basic_medium_tank_chassis = 1 }
+}
+else = {
+	set_technology = { gwtank = 1 basic_medium_tank = 1 }
 }
 
 set_politics = {
@@ -45,3 +60,7 @@ set_popularities = {
 }
 
 recruit_character = ms98_HUN_gyula_horn
+
+add_ideas = {
+	limited_conscription
+}

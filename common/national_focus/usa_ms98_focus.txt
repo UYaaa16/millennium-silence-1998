@@ -588,6 +588,26 @@ focus_tree = {
 	}
 
 	focus = {
+		id = USA_ms98_war2_pentagon_reform_commission
+		icon = GFX_ms98_focus_usa_rma_joint_vision_2010
+		prerequisite = { focus = USA_ms98_war2_anti_blackout_c4isr }
+		x = 14
+		y = 11
+		cost = 9
+		ai_will_do = { factor = 90 }
+		available = { always = yes }
+		bypass = {  }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_ARMY_XP FOCUS_FILTER_RESEARCH }
+		completion_reward = {
+			army_experience = 45
+			add_doctrine_cost_reduction = { name = usa_pentagon_ref cost_reduction = 0.50 uses = 2 category = land_doctrine }
+		}
+	}
+
+	focus = {
 		id = USA_ms98_war2_next_gen_carrier_fleet
 		icon = GFX_ms98_focus_usa_fsbj_analog_fallback
 		prerequisite = { focus = USA_ms98_war2_anti_blackout_c4isr }
@@ -610,19 +630,170 @@ focus_tree = {
 	}
 
 	focus = {
-		id = USA_ms98_war2_launch_rematch
-		icon = GFX_ms98_focus_usa_fsbj_intervention
+		id = USA_ms98_war2_aukus_pacific_charter
+		icon = GFX_ms98_focus_usa_pacific_pivot_forward_bases
+		prerequisite = { focus = USA_ms98_war2_guam_australia_fortress }
+		x = 22
+		y = 11
+		cost = 9
+		ai_will_do = { factor = 90 }
+		available = { always = yes }
+		bypass = {  }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_NAVY_XP }
+		completion_reward = {
+			add_political_power = 80
+			if = { limit = { country_exists = AST NOT = { has_war_with = AST } } AST = { add_war_support = 0.08 navy_experience = 30 } }
+			if = { limit = { country_exists = ENG NOT = { has_war_with = ENG } } ENG = { add_war_support = 0.06 navy_experience = 30 } }
+		}
+	}
+
+	focus = {
+		id = USA_ms98_war2_f22_b2_mass_production
+		icon = GFX_ms98_focus_usa_stealth_air_dominance
+		prerequisite = { focus = USA_ms98_war2_pentagon_reform_commission }
+		prerequisite = { focus = USA_ms98_war2_next_gen_carrier_fleet }
+		x = 15
+		y = 12
+		cost = 10
+		ai_will_do = { factor = 90 }
+		available = { always = yes }
+		bypass = {  }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_RESEARCH }
+		completion_reward = {
+			air_experience = 55
+			add_tech_bonus = { name = usa_stealth_surge bonus = 1.0 uses = 2 category = jet_technology }
+			random_owned_controlled_state = { add_extra_state_shared_building_slots = 2 add_building_construction = { type = arms_factory level = 2 instant_build = yes } }
+		}
+	}
+
+	focus = {
+		id = USA_ms98_war2_nato_global_article5
+		icon = GFX_ms98_focus_usa_nato_eastward_lockin
 		prerequisite = { focus = USA_ms98_war2_next_gen_carrier_fleet }
 		x = 18
 		y = 12
-		cost = 8
+		cost = 9
 		ai_will_do = { factor = 90 }
+		available = { always = yes }
+		bypass = {  }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			news_event = { id = ms98_interwar_exp.11 }
+			add_political_power = 100
+			every_country = { limit = { is_in_faction_with = USA } add_war_support = 0.06 add_command_power = 25 }
+		}
+	}
+
+	focus = {
+		id = USA_ms98_war2_darwin_yokosuka_stockpiles
+		icon = GFX_ms98_focus_usa_carrier_strike_transformation
+		prerequisite = { focus = USA_ms98_war2_next_gen_carrier_fleet }
+		prerequisite = { focus = USA_ms98_war2_aukus_pacific_charter }
+		x = 21
+		y = 12
+		cost = 10
+		ai_will_do = { factor = 90 }
+		available = { always = yes }
+		bypass = {  }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_NAVY_XP }
+		completion_reward = {
+			add_fuel = 80000
+			add_equipment_to_stockpile = { type = convoy amount = 300 producer = USA }
+			navy_experience = 40
+		}
+	}
+
+	focus = {
+		id = USA_ms98_war2_missile_defense_shield
+		icon = GFX_ms98_focus_usa_homeland_fortress_act
+		prerequisite = { focus = USA_ms98_war2_f22_b2_mass_production }
+		prerequisite = { focus = USA_ms98_war2_nato_global_article5 }
+		x = 16
+		y = 13
+		cost = 9
+		ai_will_do = { factor = 90 }
+		available = { always = yes }
+		bypass = {  }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		completion_reward = {
+			add_tech_bonus = { name = usa_bmd bonus = 1.0 uses = 2 category = rocketry }
+			add_stability = 0.05
+		}
+	}
+
+	focus = {
+		id = USA_ms98_war2_pacific_coalition_exercises
+		icon = GFX_ms98_focus_usa_digitized_heavy_divisions
+		prerequisite = { focus = USA_ms98_war2_nato_global_article5 }
+		prerequisite = { focus = USA_ms98_war2_darwin_yokosuka_stockpiles }
+		x = 20
+		y = 13
+		cost = 9
+		ai_will_do = { factor = 90 }
+		available = { always = yes }
+		bypass = {  }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_ARMY_XP FOCUS_FILTER_NAVY_XP }
+		completion_reward = {
+			army_experience = 45
+			navy_experience = 45
+			add_command_power = 40
+		}
+	}
+
+	focus = {
+		id = USA_ms98_war2_war_plan_orange_2008
+		icon = GFX_ms98_focus_usa_uncontested_spectrum
+		prerequisite = { focus = USA_ms98_war2_missile_defense_shield }
+		prerequisite = { focus = USA_ms98_war2_pacific_coalition_exercises }
+		x = 18
+		y = 14
+		cost = 9
+		ai_will_do = { factor = 90 }
+		available = { always = yes }
+		bypass = {  }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_WAR_SUPPORT }
+		completion_reward = {
+			add_ideas = ms98_usa_postwar_pentagon_reform_idea
+			add_war_support = 0.08
+		}
+	}
+
+	focus = {
+		id = USA_ms98_war2_launch_rematch
+		icon = GFX_ms98_focus_usa_fsbj_intervention
+		prerequisite = { focus = USA_ms98_war2_war_plan_orange_2008 }
+		x = 18
+		y = 15
+		cost = 8
+		ai_will_do = { factor = 90 modifier = { factor = 0 date < 2008.1.1 } }
 		available = {
 			custom_trigger_tooltip = {
 				tooltip = ms98_interwar_truce_ended_tt
 				NOT = { has_global_flag = ms98_interwar_truce_active }
 			}
 			NOT = { has_idea = ms98_usa_postwar_turmoil_idea }
+			has_completed_focus = USA_ms98_interwar_american_recovery_complete
 		}
 		bypass = { has_global_flag = ms98_war2_started }
 		cancel_if_invalid = yes
@@ -697,6 +868,26 @@ focus_tree = {
 	}
 
 	focus = {
+		id = USA_ms98_war2_bohai_inspection_regime
+		icon = GFX_ms98_focus_usa_executive_bipartisan_mandate
+		prerequisite = { focus = USA_ms98_war2_asia_iron_curtain_garrison }
+		x = 2
+		y = 11
+		cost = 9
+		ai_will_do = { factor = 90 }
+		available = { always = yes }
+		bypass = {  }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			add_political_power = 90
+			add_command_power = 35
+		}
+	}
+
+	focus = {
 		id = USA_ms98_war2_contain_eastern_rebirth
 		icon = GFX_ms98_focus_usa_fsbj_analog_fallback
 		prerequisite = { focus = USA_ms98_war2_asia_iron_curtain_garrison }
@@ -718,19 +909,166 @@ focus_tree = {
 	}
 
 	focus = {
-		id = USA_ms98_war2_enforce_unipolar_order
-		icon = GFX_ms98_focus_usa_fsbj_intervention
+		id = USA_ms98_war2_pacific_dollar_hegemony
+		icon = GFX_ms98_focus_usa_dotcom_industrial_boom
+		prerequisite = { focus = USA_ms98_war2_extract_war_indemnities }
+		x = 10
+		y = 11
+		cost = 9
+		ai_will_do = { factor = 90 }
+		available = { always = yes }
+		bypass = {  }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			add_to_variable = { ms98_treasury = 140 } ms98_econ_recalculate = yes
+			add_stability = 0.05
+		}
+	}
+
+	focus = {
+		id = USA_ms98_war2_nato_indo_pacific_command
+		icon = GFX_ms98_focus_usa_democratic_internationalism
+		prerequisite = { focus = USA_ms98_war2_bohai_inspection_regime }
+		prerequisite = { focus = USA_ms98_war2_contain_eastern_rebirth }
+		x = 3
+		y = 12
+		cost = 9
+		ai_will_do = { factor = 90 }
+		available = { always = yes }
+		bypass = {  }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			news_event = { id = ms98_interwar_exp.11 }
+			every_country = { limit = { is_in_faction_with = USA } add_political_power = 50 add_war_support = 0.05 }
+		}
+	}
+
+	focus = {
+		id = USA_ms98_war2_australia_japan_anchor
+		icon = GFX_ms98_focus_usa_pacific_pivot_forward_bases
 		prerequisite = { focus = USA_ms98_war2_contain_eastern_rebirth }
 		x = 6
 		y = 12
-		cost = 8
+		cost = 9
 		ai_will_do = { factor = 90 }
+		available = { always = yes }
+		bypass = {  }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_NAVY_XP }
+		completion_reward = {
+			if = { limit = { country_exists = AST NOT = { has_war_with = AST } } AST = { add_war_support = 0.08 navy_experience = 30 } }
+			if = { limit = { country_exists = JAP NOT = { has_war_with = JAP } } JAP = { add_war_support = 0.08 navy_experience = 30 } }
+		}
+	}
+
+	focus = {
+		id = USA_ms98_war2_smart_sanctions_embargo
+		icon = GFX_ms98_focus_usa_silicon_valley_defense_nexus
+		prerequisite = { focus = USA_ms98_war2_contain_eastern_rebirth }
+		prerequisite = { focus = USA_ms98_war2_pacific_dollar_hegemony }
+		x = 9
+		y = 12
+		cost = 9
+		ai_will_do = { factor = 90 }
+		available = { always = yes }
+		bypass = {  }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			add_tech_bonus = { name = usa_sanct_tech bonus = 0.75 uses = 2 category = electronics }
+			add_political_power = 75
+		}
+	}
+
+	focus = {
+		id = USA_ms98_war2_carrier_rotation_wall
+		icon = GFX_ms98_focus_usa_carrier_strike_transformation
+		prerequisite = { focus = USA_ms98_war2_nato_indo_pacific_command }
+		prerequisite = { focus = USA_ms98_war2_australia_japan_anchor }
+		x = 4
+		y = 13
+		cost = 10
+		ai_will_do = { factor = 90 }
+		available = { always = yes }
+		bypass = {  }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_NAVY_XP FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			navy_experience = 50
+			random_owned_controlled_state = { limit = { is_coastal = yes } add_extra_state_shared_building_slots = 2 add_building_construction = { type = dockyard level = 2 instant_build = yes } }
+		}
+	}
+
+	focus = {
+		id = USA_ms98_war2_preemptive_hegemony_doctrine
+		icon = GFX_ms98_focus_usa_pnac_doctrine
+		prerequisite = { focus = USA_ms98_war2_australia_japan_anchor }
+		prerequisite = { focus = USA_ms98_war2_smart_sanctions_embargo }
+		x = 8
+		y = 13
+		cost = 9
+		ai_will_do = { factor = 90 }
+		available = { always = yes }
+		bypass = {  }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_WAR_SUPPORT }
+		completion_reward = {
+			army_experience = 40
+			air_experience = 40
+			add_war_support = 0.08
+		}
+	}
+
+	focus = {
+		id = USA_ms98_war2_operation_pacific_lock
+		icon = GFX_ms98_focus_usa_american_century_eve
+		prerequisite = { focus = USA_ms98_war2_carrier_rotation_wall }
+		prerequisite = { focus = USA_ms98_war2_preemptive_hegemony_doctrine }
+		x = 6
+		y = 14
+		cost = 9
+		ai_will_do = { factor = 90 }
+		available = { always = yes }
+		bypass = {  }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			add_ideas = ms98_usa_postwar_unipolar_hegemony_idea
+			add_command_power = 40
+		}
+	}
+
+	focus = {
+		id = USA_ms98_war2_enforce_unipolar_order
+		icon = GFX_ms98_focus_usa_fsbj_intervention
+		prerequisite = { focus = USA_ms98_war2_operation_pacific_lock }
+		x = 6
+		y = 15
+		cost = 8
+		ai_will_do = { factor = 90 modifier = { factor = 0 date < 2008.1.1 } }
 		available = {
 			custom_trigger_tooltip = {
 				tooltip = ms98_interwar_truce_ended_tt
 				NOT = { has_global_flag = ms98_interwar_truce_active }
 			}
 			NOT = { has_idea = ms98_usa_postwar_turmoil_idea }
+			has_completed_focus = USA_ms98_interwar_american_recovery_complete
 		}
 		bypass = { has_global_flag = ms98_war2_started }
 		cancel_if_invalid = yes
@@ -743,7 +1081,7 @@ focus_tree = {
 	}
 
 	# ==========================================================
-	# ACT II-B / WAR II: 美国太平洋总决战二阶段国策树 (x=8..16, y=14..18)
+	# ACT II-B / WAR II: 美国太平洋总决战二阶段国策树 (x=8..16, y=17..21)
 	# ==========================================================
 	focus = {
 		id = USA_ms98_war2_arsenal_awakens
@@ -752,7 +1090,7 @@ focus_tree = {
 			has_global_flag = ms98_war2_started
 		}
 		x = 12
-		y = 14
+		y = 17
 		cost = 4
 		ai_will_do = { factor = 100 }
 		available = { always = yes }
@@ -773,7 +1111,7 @@ focus_tree = {
 		icon = GFX_ms98_focus_usa_carrier_strike_transformation
 		prerequisite = { focus = USA_ms98_war2_arsenal_awakens }
 		x = 8
-		y = 15
+		y = 18
 		cost = 5
 		ai_will_do = { factor = 85 }
 		available = { always = yes }
@@ -793,7 +1131,7 @@ focus_tree = {
 		icon = GFX_ms98_focus_usa_pacific_pivot_forward_bases
 		prerequisite = { focus = USA_ms98_war2_supercarrier_surge }
 		x = 8
-		y = 16
+		y = 19
 		cost = 5
 		ai_will_do = { factor = 85 }
 		available = { always = yes }
@@ -816,7 +1154,7 @@ focus_tree = {
 		icon = GFX_ms98_focus_usa_fsbj_pacific_cmd
 		prerequisite = { focus = USA_ms98_war2_island_fortress_guam }
 		x = 8
-		y = 17
+		y = 20
 		cost = 6
 		ai_will_do = { factor = 85 }
 		available = { always = yes }
@@ -835,7 +1173,7 @@ focus_tree = {
 		icon = GFX_ms98_focus_usa_stealth_air_dominance
 		prerequisite = { focus = USA_ms98_war2_arsenal_awakens }
 		x = 12
-		y = 15
+		y = 18
 		cost = 5
 		ai_will_do = { factor = 85 }
 		available = { always = yes }
@@ -855,7 +1193,7 @@ focus_tree = {
 		icon = GFX_ms98_focus_usa_uncontested_spectrum
 		prerequisite = { focus = USA_ms98_war2_stealth_bomber_wing }
 		x = 12
-		y = 16
+		y = 19
 		cost = 5
 		ai_will_do = { factor = 85 }
 		available = { always = yes }
@@ -874,7 +1212,7 @@ focus_tree = {
 		icon = GFX_ms98_focus_usa_energy_independence_grid
 		prerequisite = { focus = USA_ms98_war2_hardened_satellite_net }
 		x = 12
-		y = 17
+		y = 20
 		cost = 5
 		ai_will_do = { factor = 85 }
 		available = { always = yes }
@@ -896,7 +1234,7 @@ focus_tree = {
 		icon = GFX_ms98_focus_usa_digitized_heavy_divisions
 		prerequisite = { focus = USA_ms98_war2_arsenal_awakens }
 		x = 16
-		y = 15
+		y = 18
 		cost = 5
 		ai_will_do = { factor = 85 }
 		available = { always = yes }
@@ -916,7 +1254,7 @@ focus_tree = {
 		icon = GFX_ms98_focus_usa_rust_belt_defense_contracts
 		prerequisite = { focus = USA_ms98_war2_nato_expeditionary_corps }
 		x = 16
-		y = 16
+		y = 19
 		cost = 5
 		ai_will_do = { factor = 85 }
 		available = { always = yes }
@@ -936,7 +1274,7 @@ focus_tree = {
 		icon = GFX_ms98_focus_usa_rma_joint_vision_2010
 		prerequisite = { focus = USA_ms98_war2_arsenal_lend_lease }
 		x = 16
-		y = 17
+		y = 20
 		cost = 6
 		ai_will_do = { factor = 85 }
 		available = { always = yes }
@@ -957,7 +1295,7 @@ focus_tree = {
 		prerequisite = { focus = USA_ms98_war2_global_sanction_blockade }
 		prerequisite = { focus = USA_ms98_war2_joint_invasion_plan }
 		x = 12
-		y = 18
+		y = 21
 		cost = 7
 		ai_will_do = { factor = 100 }
 		available = { always = yes }
@@ -974,11 +1312,11 @@ focus_tree = {
 	}
 
 	# ==========================================================
-	# INTERWAR CRISIS RECOVERY (War I -> War II) x=24..30, y=9..12
+	# INTERWAR CRISIS RECOVERY (War I -> War II) x=24..30, y=9..15
 	# ==========================================================
 	focus = {
 		id = USA_ms98_interwar_wall_street_bailout
-		icon = GFX_goal_generic_consumer_goods
+		icon = GFX_ms98_focus_usa_iw_bailout
 		allow_branch = {
 			has_global_flag = ms98_war1_ended
 		}
@@ -1003,7 +1341,7 @@ focus_tree = {
 
 	focus = {
 		id = USA_ms98_interwar_veteran_gi_bill
-		icon = GFX_goal_generic_national_unity
+		icon = GFX_ms98_focus_usa_iw_gi_bill
 		prerequisite = { focus = USA_ms98_interwar_wall_street_bailout }
 		x = 24
 		y = 10
@@ -1023,7 +1361,7 @@ focus_tree = {
 
 	focus = {
 		id = USA_ms98_interwar_bipartisan_truce
-		icon = GFX_goal_generic_construct_civ_factory
+		icon = GFX_ms98_focus_usa_iw_truce
 		prerequisite = { focus = USA_ms98_interwar_wall_street_bailout }
 		x = 30
 		y = 10
@@ -1047,7 +1385,7 @@ focus_tree = {
 
 	focus = {
 		id = USA_ms98_interwar_shipyard_refit
-		icon = GFX_goal_generic_construct_naval_dockyard
+		icon = GFX_ms98_focus_usa_iw_shipyard
 		prerequisite = { focus = USA_ms98_interwar_veteran_gi_bill }
 		prerequisite = { focus = USA_ms98_interwar_bipartisan_truce }
 		x = 27
@@ -1073,7 +1411,7 @@ focus_tree = {
 
 	focus = {
 		id = USA_ms98_interwar_american_recovery_complete
-		icon = GFX_goal_generic_propaganda
+		icon = GFX_ms98_focus_usa_iw_recovery
 		prerequisite = { focus = USA_ms98_interwar_shipyard_refit }
 		x = 27
 		y = 12
@@ -1090,6 +1428,87 @@ focus_tree = {
 			if = { limit = { has_idea = ms98_usa_postwar_recovery_idea } remove_ideas = ms98_usa_postwar_recovery_idea }
 			add_stability = 0.10
 			add_war_support = 0.10
+		}
+	}
+
+	focus = {
+		id = USA_ms98_interwar_shale_energy_boom
+		icon = GFX_ms98_focus_usa_energy_independence_grid
+		prerequisite = { focus = USA_ms98_interwar_american_recovery_complete }
+		x = 25
+		y = 13
+		cost = 10
+		ai_will_do = { factor = 90 }
+		available = { always = yes }
+		bypass = {  }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			add_fuel = 100000
+			random_owned_controlled_state = { add_extra_state_shared_building_slots = 3 add_building_construction = { type = synthetic_refinery level = 2 instant_build = yes } add_building_construction = { type = industrial_complex level = 1 instant_build = yes } }
+		}
+	}
+
+	focus = {
+		id = USA_ms98_interwar_darpa_quantum_leap
+		icon = GFX_ms98_focus_usa_silicon_valley_defense_nexus
+		prerequisite = { focus = USA_ms98_interwar_american_recovery_complete }
+		x = 29
+		y = 13
+		cost = 10
+		ai_will_do = { factor = 90 }
+		available = { always = yes }
+		bypass = {  }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		completion_reward = {
+			add_tech_bonus = { name = usa_darpa bonus = 1.0 uses = 2 category = electronics }
+			add_tech_bonus = { name = usa_darpa_air bonus = 0.75 uses = 1 category = air_equipment }
+		}
+	}
+
+	focus = {
+		id = USA_ms98_interwar_nato_burden_sharing
+		icon = GFX_ms98_focus_usa_nato_eastward_lockin
+		prerequisite = { focus = USA_ms98_interwar_shale_energy_boom }
+		prerequisite = { focus = USA_ms98_interwar_darpa_quantum_leap }
+		x = 27
+		y = 14
+		cost = 9
+		ai_will_do = { factor = 90 }
+		available = { always = yes }
+		bypass = {  }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			add_political_power = 90
+			every_country = { limit = { is_in_faction_with = USA } add_political_power = 40 army_experience = 20 }
+		}
+	}
+
+	focus = {
+		id = USA_ms98_interwar_arsenal_of_new_decade
+		icon = GFX_ms98_focus_usa_hyperpower_arsenal
+		prerequisite = { focus = USA_ms98_interwar_nato_burden_sharing }
+		x = 27
+		y = 15
+		cost = 10
+		ai_will_do = { factor = 100 }
+		available = { always = yes }
+		bypass = {  }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			add_ideas = ms98_usa_interwar_new_decade_arsenal_idea
+			random_owned_controlled_state = { add_extra_state_shared_building_slots = 3 add_building_construction = { type = arms_factory level = 3 instant_build = yes } }
 		}
 	}
 }

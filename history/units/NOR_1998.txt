@@ -1,4 +1,4 @@
-### 1998.01.01 NOR 陆军常备部队与武器储备 ###
+### 1998.01.01 NOR 陆军常备部队与武器储备（按1998年现役约18k地面兵力实装） ###
 
 division_template = {
 	name = "北约重装机械化师"
@@ -7,9 +7,16 @@ division_template = {
 		mechanized = { x = 0 y = 1 }
 		mechanized = { x = 0 y = 2 }
 		mechanized = { x = 1 y = 0 }
-		medium_armor = { x = 1 y = 1 }
-		medium_armor = { x = 1 y = 2 }
-		artillery_brigade = { x = 2 y = 0 }
+		mechanized = { x = 1 y = 1 }
+		mechanized = { x = 1 y = 2 }
+		medium_armor = { x = 2 y = 0 }
+		medium_armor = { x = 2 y = 1 }
+		medium_armor = { x = 2 y = 2 }
+		medium_armor = { x = 2 y = 3 }
+		artillery_brigade = { x = 3 y = 0 }
+		artillery_brigade = { x = 3 y = 1 }
+		artillery_brigade = { x = 3 y = 2 }
+		artillery_brigade = { x = 3 y = 3 }
 	}
 	support = {
 		engineer = { x = 0 y = 0 }
@@ -18,6 +25,7 @@ division_template = {
 		signal_company = { x = 0 y = 3 }
 	}
 }
+
 division_template = {
 	name = "北约装甲师"
 	regiments = {
@@ -25,9 +33,15 @@ division_template = {
 		medium_armor = { x = 0 y = 1 }
 		medium_armor = { x = 0 y = 2 }
 		medium_armor = { x = 1 y = 0 }
+		medium_armor = { x = 1 y = 1 }
+		medium_armor = { x = 1 y = 2 }
 		mechanized = { x = 2 y = 0 }
 		mechanized = { x = 2 y = 1 }
+		mechanized = { x = 2 y = 2 }
+		mechanized = { x = 2 y = 3 }
+		mechanized = { x = 2 y = 4 }
 		artillery_brigade = { x = 3 y = 0 }
+		artillery_brigade = { x = 3 y = 1 }
 	}
 	support = {
 		engineer = { x = 0 y = 0 }
@@ -35,6 +49,7 @@ division_template = {
 		signal_company = { x = 0 y = 2 }
 	}
 }
+
 division_template = {
 	name = "北约摩托化步兵旅"
 	regiments = {
@@ -67,19 +82,19 @@ division_template = {
 }
 
 units = {
-	division = { name = "第6师（北挪威防区）" location = 6115 division_template = "北约重装机械化师" start_experience_factor = 0.48 }
-	division = { name = "“北方旅”机械化步兵旅" location = 122 division_template = "北约摩托化步兵旅" start_experience_factor = 0.48 }
-	division = { name = "国王卫队第12猎兵营" location = 9296 division_template = "北约山地步兵旅" start_experience_factor = 0.48 }
+	division = { name = "“北挪威”第6机械化合成旅" location = 6115 division_template = "北约摩托化步兵旅" start_experience_factor = 0.48 }
+	division = { name = "奥斯陆首都防卫机动旅" location = 122 division_template = "北约摩托化步兵旅" start_experience_factor = 0.48 }
+	division = { name = "芬马克极地猎兵山地旅" location = 9296 division_template = "北约山地步兵旅" start_experience_factor = 0.48 }
 }
 
 instant_effect = {
-	add_equipment_to_stockpile = { type = infantry_equipment_2 amount = 4500 producer = NOR }
+	add_equipment_to_stockpile = { type = infantry_equipment_2 amount = 3300 producer = NOR }
 	add_equipment_to_stockpile = { type = support_equipment_1 amount = 360 producer = NOR }
-	add_equipment_to_stockpile = { type = artillery_equipment_1 amount = 220 producer = NOR }
-	add_equipment_to_stockpile = { type = motorized_equipment_1 amount = 400 producer = NOR }
-	add_equipment_to_stockpile = { type = mechanized_equipment_1 amount = 220 producer = NOR }
-	if = { limit = { has_dlc = "No Step Back" } add_equipment_to_stockpile = { type = medium_tank_chassis_1 amount = 100 producer = NOR } }
-	else = { add_equipment_to_stockpile = { type = medium_tank_equipment_1 amount = 100 producer = NOR } }
+	add_equipment_to_stockpile = { type = artillery_equipment_1 amount = 255 producer = NOR }
+	add_equipment_to_stockpile = { type = motorized_equipment_1 amount = 450 producer = NOR }
+	add_equipment_to_stockpile = { type = mechanized_equipment_1 amount = 285 producer = NOR }
+	if = { limit = { has_dlc = "No Step Back" } add_equipment_to_stockpile = { type = medium_tank_chassis_2 amount = 135 producer = NOR } }
+	else = { add_equipment_to_stockpile = { type = medium_tank_equipment_1 amount = 135 producer = NOR } }
 	add_equipment_production = { equipment = { type = infantry_equipment_2 creator = "NOR" } requested_factories = 1 progress = 0.55 efficiency = 70 }
 	add_equipment_production = { equipment = { type = support_equipment_1 creator = "NOR" } requested_factories = 1 progress = 0.50 efficiency = 65 }
 	add_equipment_production = { equipment = { type = mechanized_equipment_1 creator = "NOR" } requested_factories = 1 progress = 0.45 efficiency = 55 }

@@ -590,7 +590,7 @@ focus_tree = {
 	# ==========================================================
 	focus = {
 		id = JAP_ms98_interwar_tokyo_market_rescue
-		icon = GFX_goal_generic_consumer_goods
+		icon = GFX_ms98_focus_jap_iw_tokyo
 		allow_branch = {
 			has_global_flag = ms98_war1_ended
 		}
@@ -612,7 +612,7 @@ focus_tree = {
 
 	focus = {
 		id = JAP_ms98_interwar_port_grid_repair
-		icon = GFX_goal_generic_construct_civ_factory
+		icon = GFX_ms98_focus_jap_iw_port_grid
 		prerequisite = { focus = JAP_ms98_interwar_tokyo_market_rescue }
 		x = 8
 		y = 13
@@ -636,7 +636,7 @@ focus_tree = {
 
 	focus = {
 		id = JAP_ms98_interwar_jmsdf_hull_overhaul
-		icon = GFX_goal_generic_construct_naval_dockyard
+		icon = GFX_ms98_focus_jap_iw_jmsdf
 		prerequisite = { focus = JAP_ms98_interwar_tokyo_market_rescue }
 		x = 14
 		y = 13
@@ -660,7 +660,7 @@ focus_tree = {
 
 	focus = {
 		id = JAP_ms98_interwar_archipelago_shield
-		icon = GFX_goal_generic_production
+		icon = GFX_ms98_focus_jap_iw_shield
 		prerequisite = { focus = JAP_ms98_interwar_port_grid_repair }
 		prerequisite = { focus = JAP_ms98_interwar_jmsdf_hull_overhaul }
 		x = 11
@@ -681,7 +681,7 @@ focus_tree = {
 
 	focus = {
 		id = JAP_ms98_interwar_reiwa_precursor_revival
-		icon = GFX_goal_generic_national_unity
+		icon = GFX_ms98_focus_jap_iw_revival
 		prerequisite = { focus = JAP_ms98_interwar_archipelago_shield }
 		x = 11
 		y = 15
@@ -699,6 +699,130 @@ focus_tree = {
 			add_stability = 0.10
 			add_war_support = 0.10
 			add_political_power = 80
+		}
+	}
+
+	# POST-WAR ARCHIPELAGO REARMAMENT EXPANSION (y=16..19)
+	focus = {
+		id = JAP_ms98_postwar_article9_reinterpretation
+		icon = GFX_ms98_focus_jap_defense_guidelines_bill
+		prerequisite = { focus = JAP_ms98_interwar_reiwa_precursor_revival }
+		x = 11
+		y = 16
+		cost = 9
+		ai_will_do = { factor = 90 }
+		available = { always = yes }
+		bypass = {  }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_WAR_SUPPORT }
+		completion_reward = {
+			add_political_power = 80
+			add_war_support = 0.10
+		}
+	}
+
+	focus = {
+		id = JAP_ms98_postwar_izumo_flat_top_carriers
+		icon = GFX_ms98_focus_jap_kongo_aegis_destroyer_fleet
+		prerequisite = { focus = JAP_ms98_postwar_article9_reinterpretation }
+		x = 8
+		y = 17
+		cost = 10
+		ai_will_do = { factor = 90 }
+		available = { always = yes }
+		bypass = {  }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_NAVY_XP FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			navy_experience = 50
+			random_owned_controlled_state = { limit = { is_coastal = yes } add_extra_state_shared_building_slots = 2 add_building_construction = { type = dockyard level = 2 instant_build = yes } }
+			add_tech_bonus = { name = jap_izumo bonus = 1.0 uses = 1 category = cv_tech }
+		}
+	}
+
+	focus = {
+		id = JAP_ms98_postwar_southwest_missile_chain
+		icon = GFX_ms98_focus_jap_island_chain_surveillance
+		prerequisite = { focus = JAP_ms98_postwar_article9_reinterpretation }
+		x = 14
+		y = 17
+		cost = 9
+		ai_will_do = { factor = 90 }
+		available = { always = yes }
+		bypass = {  }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		completion_reward = {
+			add_tech_bonus = { name = jap_asm bonus = 1.0 uses = 2 category = rocketry }
+			add_command_power = 35
+		}
+	}
+
+	focus = {
+		id = JAP_ms98_postwar_type10_amphibious_brigade
+		icon = GFX_ms98_focus_jap_type90_armored_division
+		prerequisite = { focus = JAP_ms98_postwar_izumo_flat_top_carriers }
+		x = 8
+		y = 18
+		cost = 10
+		ai_will_do = { factor = 90 }
+		available = { always = yes }
+		bypass = {  }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_ARMY_XP FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			army_experience = 45
+			random_owned_controlled_state = { add_extra_state_shared_building_slots = 2 add_building_construction = { type = arms_factory level = 2 instant_build = yes } }
+		}
+	}
+
+	focus = {
+		id = JAP_ms98_postwar_us_jap_joint_paccom
+		icon = GFX_ms98_focus_jap_f2_support_fighter_program
+		prerequisite = { focus = JAP_ms98_postwar_southwest_missile_chain }
+		x = 14
+		y = 18
+		cost = 9
+		ai_will_do = { factor = 90 }
+		available = { always = yes }
+		bypass = {  }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		completion_reward = {
+			air_experience = 45
+			navy_experience = 35
+			add_tech_bonus = { name = jap_air_joint bonus = 0.75 uses = 2 category = air_equipment }
+		}
+	}
+
+	focus = {
+		id = JAP_ms98_postwar_unsinkable_pac_bastion
+		icon = GFX_ms98_focus_jap_pacific_horizon_2000
+		prerequisite = { focus = JAP_ms98_postwar_type10_amphibious_brigade }
+		prerequisite = { focus = JAP_ms98_postwar_us_jap_joint_paccom }
+		x = 11
+		y = 19
+		cost = 10
+		ai_will_do = { factor = 100 }
+		available = { always = yes }
+		bypass = {  }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_NAVY_XP }
+		completion_reward = {
+			add_ideas = ms98_jap_postwar_pacific_bastion_idea
+			add_political_power = 100
 		}
 	}
 }

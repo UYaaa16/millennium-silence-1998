@@ -49,11 +49,12 @@ on_actions = {
 				ms98_trigger_war1_prc_victory = yes
 			}
 
-			# 3. War 2 Interwar Escalation Deadline (4.5-year dynamic fallback after War I ends)
+			# 3. War 2 Interwar Escalation Deadline (8-year dynamic fallback after War I ends)
 			if = {
 				limit = {
 					has_global_flag = ms98_interwar_active
 					NOT = { has_global_flag = ms98_war2_started }
+					NOT = { has_global_flag = ms98_interwar_truce_active }
 					NOT = { has_global_flag = ms98_interwar_escalation_cooldown }
 					country_exists = USA
 				}
@@ -86,6 +87,185 @@ on_actions = {
 					}
 				}
 				ms98_trigger_war2_final_victory = yes
+			}
+
+			# 5. Sync D4 Balance of Power Decision-Tab UI Bar
+			if = {
+				limit = {
+					has_power_balance = { id = PRC_d4_power_balance }
+				}
+				ms98_d4_bop_refresh_ui = yes
+			}
+
+			# 6. Auto-sync D4 saves to Democratic-Left center (democratic) unless already shifted to Left/Right extremes
+			if = {
+				limit = {
+					has_power_balance = { id = PRC_d4_power_balance }
+					NOT = { has_country_flag = ms98_d4_demleft_v3_installed }
+				}
+				set_country_flag = ms98_d4_demleft_v3_installed
+				if = {
+					limit = {
+						power_balance_value = { id = PRC_d4_power_balance value > -0.65 }
+						power_balance_value = { id = PRC_d4_power_balance value < 0.65 }
+					}
+					set_politics = {
+						ruling_party = democratic
+						elections_allowed = yes
+					}
+					set_popularities = {
+						democratic = 58
+						communism = 20
+						fascism = 16
+						neutrality = 6
+					}
+					if = {
+						limit = { has_character = ms98_PRC_wen_jiabao }
+						promote_character = {
+							character = ms98_PRC_wen_jiabao
+							ideology = ms98_democratic_left
+						}
+					}
+					else = {
+						create_country_leader = {
+							name = "ms98_PRC_wen_jiabao"
+							desc = "ms98_PRC_wen_jiabao_leader_desc"
+							picture = "gfx/leaders/PRC/portrait_ms98_PRC_wen_jiabao.png"
+							expire = "2020.1.1"
+							ideology = ms98_democratic_left
+							traits = { ms98_trait_wen_jiabao }
+						}
+					}
+					set_party_name = {
+						ideology = democratic
+						long_name = PRC_d4_dem_left_party_long
+						name = PRC_d4_dem_left_party
+					}
+					set_cosmetic_tag = MS98_PRC_D4_DEM_LEFT
+				}
+				else_if = {
+					limit = {
+						power_balance_value = { id = PRC_d4_power_balance value < -0.649 }
+					}
+					set_politics = {
+						ruling_party = communism
+						elections_allowed = no
+					}
+					create_country_leader = {
+						name = "ms98_PRC_d4_far_right_marshal"
+						desc = "ms98_PRC_d4_far_right_marshal_desc"
+						picture = "gfx/leaders/PRC/portrait_ms98_PRC_zhu_chenghu.png"
+						expire = "2020.1.1"
+						ideology = ms98_revanchist_communism
+						traits = { ms98_trait_zhu_chenghu }
+					}
+					set_party_name = {
+						ideology = communism
+						long_name = PRC_d4_revanchist_comm_party_long
+						name = PRC_d4_revanchist_comm_party
+					}
+					set_cosmetic_tag = MS98_PRC_D4_FAR_RIGHT
+				}
+				else = {
+					set_politics = {
+						ruling_party = fascism
+						elections_allowed = no
+					}
+					create_country_leader = {
+						name = "ms98_PRC_d4_far_right_marshal"
+						desc = "ms98_PRC_d4_far_right_marshal_desc"
+						picture = "gfx/leaders/PRC/portrait_ms98_PRC_zhu_chenghu.png"
+						expire = "2020.1.1"
+						ideology = ms98_ultranationalism
+						traits = { ms98_trait_zhu_chenghu }
+					}
+					set_party_name = {
+						ideology = fascism
+						long_name = PRC_d4_ultranat_party_long
+						name = PRC_d4_ultranat_party
+					}
+					set_cosmetic_tag = MS98_PRC_D4_FAR_RIGHT
+				}
+			}
+
+			# 7. Hide Act II (2001 FSBJ) focus branch immediately once War 1 ends (also covers post-war saves)
+			if = {
+				limit = {
+					OR = {
+						has_global_flag = ms98_war1_ended
+						AND = {
+							has_global_flag = ms98_fsbj_war_started
+							has_war = no
+						}
+					}
+					NOT = { has_country_flag = ms98_fsbj_branch_hidden_sync }
+				}
+				set_country_flag = ms98_fsbj_branch_hidden_sync
+				mark_focus_tree_layout_dirty = yes
+			}
+
+			# 8. Extend interwar peace window and refresh post-War-1 focus trees for existing saves
+			if = {
+				limit = {
+					has_global_flag = ms98_interwar_active
+					NOT = { has_global_flag = ms98_war2_started }
+					NOT = { has_global_flag = ms98_interwar_pacing_v2_synced }
+				}
+				set_global_flag = ms98_interwar_pacing_v2_synced
+				set_global_flag = { flag = ms98_interwar_truce_active days = 1825 value = 1 }
+				set_global_flag = { flag = ms98_interwar_escalation_cooldown days = 2555 value = 1 }
+				every_country = {
+					limit = { OR = { tag = PRC tag = USA tag = SOV tag = ENG tag = FRA tag = GER tag = JAP tag = KOR tag = CHI tag = PRK } }
+					mark_focus_tree_layout_dirty = yes
+				}
+			}
+		}
+	}
+
+	on_peace = {
+		effect = {
+			if = {
+				limit = {
+					tag = PRC
+					has_global_flag = ms98_fsbj_war_started
+				}
+				PRC = {
+					set_country_flag = ms98_fsbj_branch_hidden_sync
+					mark_focus_tree_layout_dirty = yes
+				}
+			}
+		}
+	}
+
+	# Fallback: if PRC capitulates in any war against USA/KOR, KOR annexes PRK
+	on_capitulation = {
+		effect = {
+			if = {
+				limit = {
+					ROOT = { tag = PRC }
+					OR = {
+						FROM = { tag = USA }
+						FROM = { tag = KOR }
+						FROM = { is_in_faction_with = USA }
+					}
+					country_exists = KOR
+					country_exists = PRK
+				}
+				every_state = {
+					limit = {
+						OR = {
+							is_owned_by = PRK
+							is_core_of = PRK
+						}
+					}
+					add_core_of = KOR
+				}
+				KOR = {
+					annex_country = {
+						target = PRK
+						transfer_troops = no
+					}
+				}
 			}
 		}
 	}

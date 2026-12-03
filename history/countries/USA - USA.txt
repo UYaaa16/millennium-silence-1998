@@ -1,4 +1,22 @@
-capital = 361
+capital = 361
+
+set_convoys = 500
+oob = "USA_1998"
+if = {
+	limit = { has_dlc = "Man the Guns" }
+	set_naval_oob = "USA_1998_naval_mtg"
+}
+else = {
+	set_naval_oob = "USA_1998_naval_legacy"
+}
+if = {
+	limit = { has_dlc = "By Blood Alone" }
+	set_air_oob = "USA_1998_air_bba"
+}
+else = {
+	set_air_oob = "USA_1998_air_legacy"
+}
+
 set_research_slots = 5
 set_stability = 0.78
 set_war_support = 0.52
@@ -74,7 +92,15 @@ set_technology = {
 	sp_helicopter_transport_pods_tech = 1
 	sp_helicopter_artillery_observers_tech = 1
 	sp_helicopter_med_evac_tech = 1
+	ms98_attack_heli_1 = 1
+	ms98_internet_backbone_1998 = 1
 }
+add_equipment_to_stockpile = {
+	type = ms98_attack_helicopter_equipment_1
+	amount = 240
+	producer = USA
+}
+
 
 # 1998 Army Aviation & Helicopter Stockpile
 add_equipment_to_stockpile = {
