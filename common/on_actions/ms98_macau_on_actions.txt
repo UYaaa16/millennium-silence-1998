@@ -21,6 +21,17 @@ on_actions = {
 				PRC = { country_event = { id = ms98_macau.2 } }
 			}
 
+			# 1999.01.01 - 1999回归元年开启：解锁澳门回归决议面板
+			if = {
+				limit = {
+					date > 1998.12.31
+					NOT = { has_global_flag = ms98_macau_1999_ev_fired }
+					NOT = { has_global_flag = ms98_macau_handover_done }
+				}
+				set_global_flag = ms98_macau_1999_ev_fired
+				PRC = { country_event = { id = ms98_macau.15 } }
+			}
+
 			# 1999.05.15 - 首任行政长官选出
 			if = {
 				limit = {

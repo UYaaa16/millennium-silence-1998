@@ -1,0 +1,337 @@
+ms98_era_projects_category = {
+	# === 一、青藏铁路（2 阶段真实地图铁路工程） ===
+	ms98_era_dec_tibet_rail_permafrost = {
+		icon = GFX_decision_generic_construction
+
+		available = {
+			controls_state = 604
+			controls_state = 322
+		}
+
+		visible = {
+			has_country_flag = ms98_era_tibet_rail_open
+			NOT = { has_country_flag = ms98_era_tibet_permafrost_done }
+		}
+
+		cost = 20
+		days_remove = 30
+		fire_only_once = yes
+
+		remove_effect = {
+			set_country_flag = ms98_era_tibet_permafrost_done
+			604 = {
+				add_building_construction = { type = infrastructure level = 1 instant_build = yes }
+			}
+		}
+
+		ai_will_do = { factor = 80 }
+	}
+
+	ms98_era_dec_tibet_rail_finish = {
+		icon = GFX_decision_generic_industry
+
+		available = {
+			controls_state = 604
+			controls_state = 322
+		}
+
+		visible = {
+			has_country_flag = ms98_era_tibet_rail_open
+			has_country_flag = ms98_era_tibet_permafrost_done
+		}
+
+		cost = 25
+		days_remove = 35
+		fire_only_once = yes
+
+		remove_effect = {
+			clr_country_flag = ms98_era_tibet_rail_open
+			set_country_flag = ms98_era_tibet_rail_completed
+			build_railway = {
+				level = 2
+				build_only_on_allied = yes
+				fallback = yes
+				start_province = 7940
+				target_province = 5033
+			}
+			322 = {
+				add_building_construction = { type = supply_node level = 1 instant_build = yes province = 5033 }
+				add_building_construction = { type = infrastructure level = 1 instant_build = yes }
+			}
+			army_experience = 25
+		}
+
+		ai_will_do = { factor = 90 }
+	}
+
+	# === 二、汶川抗震救灾（90 天限时抢险任务链） ===
+	ms98_era_wenchuan_mission = {
+		icon = GFX_decision_generic_welfare
+
+		allowed = { original_tag = PRC }
+
+		activation = {
+			has_country_flag = ms98_era_wenchuan_active
+		}
+
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = ms98_era_wenchuan_relief_2_tt
+				check_variable = { var = ms98_era_wenchuan_relief value = 2 compare = greater_than_or_equals }
+			}
+		}
+
+		is_good = no
+		days_mission_timeout = 90
+
+		complete_effect = {
+			clr_country_flag = ms98_era_wenchuan_active
+			if = {
+				limit = { has_idea = ms98_era_wenchuan_crisis_idea }
+				remove_ideas = ms98_era_wenchuan_crisis_idea
+			}
+			add_timed_idea = { idea = ms98_era_wenchuan_unity_idea days = 365 }
+			army_experience = 25
+		}
+
+		timeout_effect = {
+			clr_country_flag = ms98_era_wenchuan_active
+			if = {
+				limit = { has_idea = ms98_era_wenchuan_crisis_idea }
+				remove_ideas = ms98_era_wenchuan_crisis_idea
+			}
+			add_stability = -0.05
+		}
+	}
+
+	ms98_era_dec_wenchuan_airdrop = {
+		icon = GFX_decision_generic_air
+
+		visible = {
+			has_country_flag = ms98_era_wenchuan_active
+		}
+
+		cost = 10
+		custom_cost_trigger = {
+			command_power > 14
+		}
+		custom_cost_text = ms98_era_cp15_cost
+
+		days_remove = 10
+		fire_only_once = yes
+
+		complete_effect = {
+			hidden_effect = { add_command_power = -15 }
+		}
+
+		remove_effect = {
+			add_to_variable = { var = ms98_era_wenchuan_relief value = 1 }
+			custom_effect_tooltip = ms98_era_wenchuan_relief_plus1_tt
+			air_experience = 15
+			army_experience = 15
+		}
+
+		ai_will_do = { factor = 100 }
+	}
+
+	ms98_era_dec_wenchuan_dam = {
+		icon = GFX_decision_generic_fortification
+
+		visible = {
+			has_country_flag = ms98_era_wenchuan_active
+		}
+
+		cost = 15
+		custom_cost_trigger = {
+			command_power > 9
+		}
+		custom_cost_text = ms98_era_cp10_cost
+
+		days_remove = 12
+		fire_only_once = yes
+
+		complete_effect = {
+			hidden_effect = { add_command_power = -10 }
+		}
+
+		remove_effect = {
+			add_to_variable = { var = ms98_era_wenchuan_relief value = 1 }
+			custom_effect_tooltip = ms98_era_wenchuan_relief_plus1_tt
+			add_stability = 0.03
+		}
+
+		ai_will_do = { factor = 100 }
+	}
+
+	ms98_era_dec_wenchuan_rebuild = {
+		icon = GFX_decision_generic_construction
+
+		available = {
+			controls_state = 605
+		}
+
+		visible = {
+			has_country_flag = ms98_era_wenchuan_active
+		}
+
+		cost = 20
+		days_remove = 14
+		fire_only_once = yes
+
+		remove_effect = {
+			add_to_variable = { var = ms98_era_wenchuan_relief value = 1 }
+			custom_effect_tooltip = ms98_era_wenchuan_relief_plus1_tt
+			605 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+			}
+		}
+
+		ai_will_do = { factor = 90 }
+	}
+
+	# === 三、四万亿定向投入（高铁 / 特高压 / 半导体） ===
+	ms98_era_dec_4t_hsr = {
+		icon = GFX_decision_generic_construction
+
+		available = {
+			controls_state = 608
+			controls_state = 613
+		}
+
+		visible = {
+			has_country_flag = ms98_era_4trillion_open
+		}
+
+		cost = 20
+		days_remove = 21
+		fire_only_once = yes
+
+		remove_effect = {
+			build_railway = {
+				level = 2
+				build_only_on_allied = yes
+				fallback = yes
+				start_province = 9843
+				target_province = 7014
+			}
+			random_owned_controlled_state = {
+				limit = { is_core_of = PRC }
+				add_building_construction = { type = infrastructure level = 1 instant_build = yes }
+			}
+			random_owned_controlled_state = {
+				limit = { is_core_of = PRC }
+				add_building_construction = { type = infrastructure level = 1 instant_build = yes }
+			}
+		}
+
+		ai_will_do = { factor = 75 }
+	}
+
+	ms98_era_dec_4t_uhv = {
+		icon = GFX_decision_generic_industry
+
+		visible = {
+			has_country_flag = ms98_era_4trillion_open
+		}
+
+		cost = 20
+		days_remove = 21
+		fire_only_once = yes
+
+		remove_effect = {
+			random_owned_controlled_state = {
+				limit = { is_core_of = PRC }
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+			}
+			random_owned_controlled_state = {
+				limit = { is_core_of = PRC }
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+			}
+		}
+
+		ai_will_do = { factor = 75 }
+	}
+
+	ms98_era_dec_4t_semicon = {
+		icon = GFX_decision_generic_research
+
+		visible = {
+			has_country_flag = ms98_era_4trillion_open
+		}
+
+		cost = 25
+		days_remove = 21
+		fire_only_once = yes
+
+		remove_effect = {
+			add_tech_bonus = { name = ms98_era_4t_chip_bonus bonus = 1.0 uses = 1 category = electronics }
+			add_tech_bonus = { name = ms98_era_4t_ind_bonus bonus = 1.0 uses = 1 category = industry }
+		}
+
+		ai_will_do = { factor = 75 }
+	}
+
+	# === 四、一带一路欧亚陆海互联工程 ===
+	ms98_era_dec_bri_rail = {
+		icon = GFX_decision_generic_nationalism
+
+		visible = {
+			has_country_flag = ms98_era_bri_open
+		}
+
+		cost = 20
+		days_remove = 21
+		fire_only_once = yes
+
+		remove_effect = {
+			add_fuel = 25000
+			add_ideas = ms98_era_bri_network_idea
+			if = {
+				limit = {
+					has_global_flag = ms98_cw_overhaul_v1_init
+					has_global_flag = ms98_interwar_active
+					NOT = { has_global_flag = ms98_war2_started }
+				}
+				add_to_variable = { var = ms98_cw_inf_eurasia value = 1 }
+				ms98_cw_check_sphere_locks = yes
+			}
+		}
+
+		ai_will_do = { factor = 80 }
+	}
+
+	ms98_era_dec_bri_ports = {
+		icon = GFX_decision_generic_operation
+
+		visible = {
+			has_country_flag = ms98_era_bri_open
+		}
+
+		cost = 20
+		days_remove = 21
+		fire_only_once = yes
+
+		remove_effect = {
+			random_owned_controlled_state = {
+				limit = { is_core_of = PRC is_coastal = yes }
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = dockyard level = 1 instant_build = yes }
+			}
+			if = {
+				limit = {
+					has_global_flag = ms98_cw_overhaul_v1_init
+					has_global_flag = ms98_interwar_active
+					NOT = { has_global_flag = ms98_war2_started }
+				}
+				add_to_variable = { var = ms98_cw_inf_mideast value = 1 }
+				add_to_variable = { var = ms98_cw_inf_asean value = 1 }
+				ms98_cw_check_sphere_locks = yes
+			}
+		}
+
+		ai_will_do = { factor = 80 }
+	}
+}

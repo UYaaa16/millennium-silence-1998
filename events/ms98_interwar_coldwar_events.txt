@@ -1,0 +1,548 @@
+add_namespace = ms98_cw
+add_namespace = ms98_cw_news
+
+# === 战间期新冷战总简报 ===
+country_event = {
+	id = ms98_cw.1
+	title = ms98_cw.1.t
+	desc = ms98_cw.1.d
+	picture = GFX_report_event_ms98_1998_beijing
+	is_triggered_only = yes
+
+	option = {
+		name = ms98_cw.1.a
+		add_political_power = 25
+	}
+}
+
+# === 热点一：喜马拉雅实控线摩擦（边境冲突） ===
+country_event = {
+	id = ms98_cw.10
+	title = ms98_cw.10.t
+	desc = ms98_cw.10.d
+	picture = GFX_report_event_ms98_world_south_asia
+	is_triggered_only = yes
+
+	trigger = {
+		has_global_flag = ms98_interwar_active
+		NOT = { has_global_flag = ms98_war2_started }
+	}
+
+	option = {
+		name = ms98_cw.10.a
+		set_country_flag = ms98_cw_himalaya_crisis_open
+		custom_effect_tooltip = ms98_cw_unlock_himalaya_tt
+	}
+}
+
+# 攻击方（PRC）获胜
+country_event = {
+	id = ms98_cw.11
+	title = ms98_cw.11.t
+	desc = ms98_cw.11.d
+	picture = GFX_report_event_ms98_parade50
+	is_triggered_only = yes
+
+	option = {
+		name = ms98_cw.11.a
+		if = {
+			limit = { 434 = { is_controlled_by = RAJ } }
+			PRC = { transfer_state = 434 }
+		}
+		army_experience = 40
+		add_war_support = 0.08
+		add_timed_idea = { idea = ms98_cw_himalaya_triumph_idea days = 365 }
+		add_to_variable = { var = ms98_cw_inf_mideast value = 1 }
+		ms98_cw_check_sphere_locks = yes
+	}
+}
+
+# 攻击方（PRC）失利/平局取消
+country_event = {
+	id = ms98_cw.12
+	title = ms98_cw.12.t
+	desc = ms98_cw.12.d
+	picture = GFX_report_event_ms98_world_south_asia
+	is_triggered_only = yes
+
+	option = {
+		name = ms98_cw.12.a
+		army_experience = 15
+	}
+}
+
+# 防守方（RAJ）获胜
+country_event = {
+	id = ms98_cw.13
+	title = ms98_cw.13.t
+	desc = ms98_cw.13.d
+	picture = GFX_report_event_ms98_world_south_asia
+	is_triggered_only = yes
+
+	option = {
+		name = ms98_cw.13.a
+		army_experience = 25
+		add_war_support = 0.05
+	}
+}
+
+# 防守方（RAJ）战败
+country_event = {
+	id = ms98_cw.14
+	title = ms98_cw.14.t
+	desc = ms98_cw.14.d
+	picture = GFX_report_event_ms98_world_south_asia
+	is_triggered_only = yes
+
+	option = {
+		name = ms98_cw.14.a
+		add_stability = -0.05
+	}
+}
+
+# === 热点二：南海岛礁与北部湾摩擦（边境冲突） ===
+country_event = {
+	id = ms98_cw.20
+	title = ms98_cw.20.t
+	desc = ms98_cw.20.d
+	picture = GFX_report_event_ms98_yellow_sea
+	is_triggered_only = yes
+
+	trigger = {
+		has_global_flag = ms98_interwar_active
+		NOT = { has_global_flag = ms98_war2_started }
+	}
+
+	option = {
+		name = ms98_cw.20.a
+		set_country_flag = ms98_cw_tonkin_crisis_open
+		custom_effect_tooltip = ms98_cw_unlock_tonkin_tt
+	}
+}
+
+country_event = {
+	id = ms98_cw.21
+	title = ms98_cw.21.t
+	desc = ms98_cw.21.d
+	picture = GFX_report_event_ms98_yellow_sea
+	is_triggered_only = yes
+
+	option = {
+		name = ms98_cw.21.a
+		army_experience = 35
+		navy_experience = 25
+		add_to_variable = { var = ms98_cw_inf_asean value = 2 }
+		custom_effect_tooltip = ms98_cw_inf_asean_plus2_tt
+		ms98_cw_check_sphere_locks = yes
+	}
+}
+
+country_event = {
+	id = ms98_cw.22
+	title = ms98_cw.22.t
+	desc = ms98_cw.22.d
+	picture = GFX_report_event_ms98_yellow_sea
+	is_triggered_only = yes
+
+	option = {
+		name = ms98_cw.22.a
+		army_experience = 15
+	}
+}
+
+country_event = {
+	id = ms98_cw.23
+	title = ms98_cw.23.t
+	desc = ms98_cw.23.d
+	picture = GFX_report_event_ms98_yellow_sea
+	is_triggered_only = yes
+
+	option = {
+		name = ms98_cw.23.a
+		army_experience = 20
+	}
+}
+
+country_event = {
+	id = ms98_cw.24
+	title = ms98_cw.24.t
+	desc = ms98_cw.24.d
+	picture = GFX_report_event_ms98_yellow_sea
+	is_triggered_only = yes
+
+	option = {
+		name = ms98_cw.24.a
+		add_stability = -0.05
+	}
+}
+
+# === 热点三：中亚/巴基斯坦反恐代理人危机 ===
+country_event = {
+	id = ms98_cw.30
+	title = ms98_cw.30.t
+	desc = ms98_cw.30.d
+	picture = GFX_report_event_ms98_world_south_asia
+	is_triggered_only = yes
+
+	trigger = {
+		has_global_flag = ms98_interwar_active
+		NOT = { has_global_flag = ms98_war2_started }
+	}
+
+	option = {
+		name = ms98_cw.30.a
+		set_country_flag = ms98_cw_pak_crisis_open
+		custom_effect_tooltip = ms98_cw_unlock_pak_tt
+	}
+}
+
+# === 热点四：波斯湾石油航道与防空博弈危机 ===
+country_event = {
+	id = ms98_cw.40
+	title = ms98_cw.40.t
+	desc = ms98_cw.40.d
+	picture = GFX_report_event_ms98_hk_finance
+	is_triggered_only = yes
+
+	trigger = {
+		has_global_flag = ms98_interwar_active
+		NOT = { has_global_flag = ms98_war2_started }
+	}
+
+	option = {
+		name = ms98_cw.40.a
+		set_country_flag = ms98_cw_gulf_crisis_open
+		custom_effect_tooltip = ms98_cw_unlock_gulf_tt
+	}
+}
+
+# === 美方四大势力范围反扑事件 ===
+country_event = {
+	id = ms98_cw.50
+	title = ms98_cw.50.t
+	desc = ms98_cw.50.d
+	picture = GFX_report_event_ms98_news_rus_nato
+	is_triggered_only = yes
+
+	trigger = {
+		has_global_flag = ms98_interwar_active
+		NOT = { has_global_flag = ms98_war2_started }
+		NOT = { has_global_flag = ms98_cw_prc_won_eurasia }
+	}
+
+	option = {
+		name = ms98_cw.50.a
+		add_political_power = -20
+		add_command_power = -15
+		ms98_cw_add_tension_10 = yes
+	}
+
+	option = {
+		name = ms98_cw.50.b
+		subtract_from_variable = { var = ms98_cw_inf_eurasia value = 1 }
+		clamp_variable = { var = ms98_cw_inf_eurasia min = 0 max = 5 }
+		custom_effect_tooltip = ms98_cw_inf_eurasia_minus1_tt
+	}
+}
+
+country_event = {
+	id = ms98_cw.51
+	title = ms98_cw.51.t
+	desc = ms98_cw.51.d
+	picture = GFX_report_event_ms98_yellow_sea
+	is_triggered_only = yes
+
+	trigger = {
+		has_global_flag = ms98_interwar_active
+		NOT = { has_global_flag = ms98_war2_started }
+		NOT = { has_global_flag = ms98_cw_prc_won_asean }
+	}
+
+	option = {
+		name = ms98_cw.51.a
+		add_political_power = -20
+		add_command_power = -15
+		ms98_cw_add_tension_10 = yes
+	}
+
+	option = {
+		name = ms98_cw.51.b
+		subtract_from_variable = { var = ms98_cw_inf_asean value = 1 }
+		clamp_variable = { var = ms98_cw_inf_asean min = 0 max = 5 }
+		custom_effect_tooltip = ms98_cw_inf_asean_minus1_tt
+	}
+}
+
+country_event = {
+	id = ms98_cw.52
+	title = ms98_cw.52.t
+	desc = ms98_cw.52.d
+	picture = GFX_report_event_ms98_hk_finance
+	is_triggered_only = yes
+
+	trigger = {
+		has_global_flag = ms98_interwar_active
+		NOT = { has_global_flag = ms98_war2_started }
+		NOT = { has_global_flag = ms98_cw_prc_won_mideast }
+	}
+
+	option = {
+		name = ms98_cw.52.a
+		add_political_power = -20
+		add_command_power = -15
+		ms98_cw_add_tension_10 = yes
+	}
+
+	option = {
+		name = ms98_cw.52.b
+		subtract_from_variable = { var = ms98_cw_inf_mideast value = 1 }
+		clamp_variable = { var = ms98_cw_inf_mideast min = 0 max = 5 }
+		custom_effect_tooltip = ms98_cw_inf_mideast_minus1_tt
+	}
+}
+
+country_event = {
+	id = ms98_cw.53
+	title = ms98_cw.53.t
+	desc = ms98_cw.53.d
+	picture = GFX_report_event_ms98_news_y2k
+	is_triggered_only = yes
+
+	trigger = {
+		has_global_flag = ms98_interwar_active
+		NOT = { has_global_flag = ms98_war2_started }
+		NOT = { has_global_flag = ms98_cw_prc_won_globalsouth }
+	}
+
+	option = {
+		name = ms98_cw.53.a
+		add_political_power = -20
+		add_command_power = -15
+		ms98_cw_add_tension_10 = yes
+	}
+
+	option = {
+		name = ms98_cw.53.b
+		subtract_from_variable = { var = ms98_cw_inf_globalsouth value = 1 }
+		clamp_variable = { var = ms98_cw_inf_globalsouth min = 0 max = 5 }
+		custom_effect_tooltip = ms98_cw_inf_globalsouth_minus1_tt
+	}
+}
+
+# === 美方四大军备竞赛节点抢先判官（若逾期未完成则被美方抢先夺冠） ===
+country_event = {
+	id = ms98_cw.70
+	hidden = yes
+	is_triggered_only = yes
+
+	trigger = {
+		has_global_flag = ms98_interwar_active
+		NOT = { has_global_flag = ms98_war2_started }
+		NOT = { has_global_flag = ms98_race_carrier_claimed }
+		country_exists = USA
+	}
+
+	immediate = {
+		set_global_flag = ms98_race_carrier_claimed
+		USA = { add_ideas = ms98_race_carrier_winner_idea }
+		ms98_cw_add_tension_10 = yes
+		news_event = { id = ms98_cw_news.21 hours = 2 }
+	}
+}
+
+country_event = {
+	id = ms98_cw.71
+	hidden = yes
+	is_triggered_only = yes
+
+	trigger = {
+		has_global_flag = ms98_interwar_active
+		NOT = { has_global_flag = ms98_war2_started }
+		NOT = { has_global_flag = ms98_race_stealth_claimed }
+		country_exists = USA
+	}
+
+	immediate = {
+		set_global_flag = ms98_race_stealth_claimed
+		USA = { add_ideas = ms98_race_stealth_winner_idea }
+		ms98_cw_add_tension_10 = yes
+		news_event = { id = ms98_cw_news.22 hours = 2 }
+	}
+}
+
+country_event = {
+	id = ms98_cw.72
+	hidden = yes
+	is_triggered_only = yes
+
+	trigger = {
+		has_global_flag = ms98_interwar_active
+		NOT = { has_global_flag = ms98_war2_started }
+		NOT = { has_global_flag = ms98_race_hypersonic_claimed }
+		country_exists = USA
+	}
+
+	immediate = {
+		set_global_flag = ms98_race_hypersonic_claimed
+		USA = { add_ideas = ms98_race_hypersonic_winner_idea }
+		ms98_cw_add_tension_10 = yes
+		news_event = { id = ms98_cw_news.23 hours = 2 }
+	}
+}
+
+country_event = {
+	id = ms98_cw.73
+	hidden = yes
+	is_triggered_only = yes
+
+	trigger = {
+		has_global_flag = ms98_interwar_active
+		NOT = { has_global_flag = ms98_war2_started }
+		NOT = { has_global_flag = ms98_race_space_claimed }
+		country_exists = USA
+	}
+
+	immediate = {
+		set_global_flag = ms98_race_space_claimed
+		USA = { add_ideas = ms98_race_space_winner_idea }
+		ms98_cw_add_tension_10 = yes
+		news_event = { id = ms98_cw_news.24 hours = 2 }
+	}
+}
+
+# === 主动引爆或危机度满 100%：第二次决战最后通牒 ===
+country_event = {
+	id = ms98_cw.90
+	title = ms98_cw.90.t
+	desc = ms98_cw.90.d
+	picture = GFX_report_event_ms98_parade50
+	is_triggered_only = yes
+
+	option = {
+		name = ms98_cw.90.a
+		ms98_launch_war2_showdown = yes
+	}
+}
+
+# === 新冷战势力范围胜出新闻（4 篇） ===
+news_event = {
+	id = ms98_cw_news.1
+	title = ms98_cw_news.1.t
+	desc = ms98_cw_news.1.d
+	picture = GFX_report_event_ms98_news_rus_nato
+	major = yes
+	is_triggered_only = yes
+	option = { name = ms98_cw_news.a }
+}
+
+news_event = {
+	id = ms98_cw_news.2
+	title = ms98_cw_news.2.t
+	desc = ms98_cw_news.2.d
+	picture = GFX_report_event_ms98_yellow_sea
+	major = yes
+	is_triggered_only = yes
+	option = { name = ms98_cw_news.a }
+}
+
+news_event = {
+	id = ms98_cw_news.3
+	title = ms98_cw_news.3.t
+	desc = ms98_cw_news.3.d
+	picture = GFX_report_event_ms98_hk_finance
+	major = yes
+	is_triggered_only = yes
+	option = { name = ms98_cw_news.a }
+}
+
+news_event = {
+	id = ms98_cw_news.4
+	title = ms98_cw_news.4.t
+	desc = ms98_cw_news.4.d
+	picture = GFX_report_event_ms98_1998_beijing
+	major = yes
+	is_triggered_only = yes
+	option = { name = ms98_cw_news.a }
+}
+
+# === 军备竞赛 PRC 优胜全球新闻（4 篇） ===
+news_event = {
+	id = ms98_cw_news.11
+	title = ms98_cw_news.11.t
+	desc = ms98_cw_news.11.d
+	picture = GFX_report_event_ms98_yellow_sea
+	major = yes
+	is_triggered_only = yes
+	option = { name = ms98_cw_news.a }
+}
+
+news_event = {
+	id = ms98_cw_news.12
+	title = ms98_cw_news.12.t
+	desc = ms98_cw_news.12.d
+	picture = GFX_report_event_ms98_parade50
+	major = yes
+	is_triggered_only = yes
+	option = { name = ms98_cw_news.a }
+}
+
+news_event = {
+	id = ms98_cw_news.13
+	title = ms98_cw_news.13.t
+	desc = ms98_cw_news.13.d
+	picture = GFX_report_event_ms98_starfire
+	major = yes
+	is_triggered_only = yes
+	option = { name = ms98_cw_news.a }
+}
+
+news_event = {
+	id = ms98_cw_news.14
+	title = ms98_cw_news.14.t
+	desc = ms98_cw_news.14.d
+	picture = GFX_report_event_ms98_starfire
+	major = yes
+	is_triggered_only = yes
+	option = { name = ms98_cw_news.a }
+}
+
+# === 军备竞赛 USA 抢先全球新闻（4 篇） ===
+news_event = {
+	id = ms98_cw_news.21
+	title = ms98_cw_news.21.t
+	desc = ms98_cw_news.21.d
+	picture = GFX_report_event_ms98_news_y2k
+	major = yes
+	is_triggered_only = yes
+	option = { name = ms98_cw_news.b }
+}
+
+news_event = {
+	id = ms98_cw_news.22
+	title = ms98_cw_news.22.t
+	desc = ms98_cw_news.22.d
+	picture = GFX_report_event_ms98_news_y2k
+	major = yes
+	is_triggered_only = yes
+	option = { name = ms98_cw_news.b }
+}
+
+news_event = {
+	id = ms98_cw_news.23
+	title = ms98_cw_news.23.t
+	desc = ms98_cw_news.23.d
+	picture = GFX_report_event_ms98_news_y2k
+	major = yes
+	is_triggered_only = yes
+	option = { name = ms98_cw_news.b }
+}
+
+news_event = {
+	id = ms98_cw_news.24
+	title = ms98_cw_news.24.t
+	desc = ms98_cw_news.24.d
+	picture = GFX_report_event_ms98_news_y2k
+	major = yes
+	is_triggered_only = yes
+	option = { name = ms98_cw_news.b }
+}

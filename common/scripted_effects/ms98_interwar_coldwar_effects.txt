@@ -1,0 +1,104 @@
+# Interwar Cold War, Proxy Conflicts, Sphere of Influence & Arms Race Scripted Effects
+
+ms98_cw_clamp_tension = {
+	clamp_variable = {
+		var = global.ms98_cw_tension
+		min = 0
+		max = 100
+	}
+}
+
+ms98_cw_add_tension_10 = {
+	add_to_variable = { var = global.ms98_cw_tension value = 10 }
+	ms98_cw_clamp_tension = yes
+}
+
+ms98_cw_add_tension_15 = {
+	add_to_variable = { var = global.ms98_cw_tension value = 15 }
+	ms98_cw_clamp_tension = yes
+}
+
+ms98_cw_sub_tension_12 = {
+	subtract_from_variable = { var = global.ms98_cw_tension value = 12 }
+	ms98_cw_clamp_tension = yes
+}
+
+ms98_cw_init_interwar_coldwar = {
+	if = {
+		limit = {
+			NOT = { has_global_flag = ms98_cw_overhaul_v1_init }
+		}
+		set_global_flag = ms98_cw_overhaul_v1_init
+		set_variable = { var = global.ms98_cw_tension value = 20 }
+		set_global_flag = { flag = ms98_cw_early_war2_lock days = 540 value = 1 }
+
+		PRC = {
+			set_variable = { var = ms98_cw_inf_eurasia value = 0 }
+			set_variable = { var = ms98_cw_inf_asean value = 0 }
+			set_variable = { var = ms98_cw_inf_mideast value = 0 }
+			set_variable = { var = ms98_cw_inf_globalsouth value = 0 }
+
+			# Briefing + 4 Regional Flashpoints + 4 US Counter-Pushes + 4 Arms Race Deadlines
+			country_event = { id = ms98_cw.1 days = 5 }
+			country_event = { id = ms98_cw.10 days = 150 }
+			country_event = { id = ms98_cw.20 days = 360 }
+			country_event = { id = ms98_cw.30 days = 570 }
+			country_event = { id = ms98_cw.40 days = 780 }
+
+			country_event = { id = ms98_cw.50 days = 210 }
+			country_event = { id = ms98_cw.51 days = 420 }
+			country_event = { id = ms98_cw.52 days = 630 }
+			country_event = { id = ms98_cw.53 days = 840 }
+
+			country_event = { id = ms98_cw.70 days = 360 }
+			country_event = { id = ms98_cw.71 days = 580 }
+			country_event = { id = ms98_cw.72 days = 800 }
+			country_event = { id = ms98_cw.73 days = 1020 }
+		}
+	}
+}
+
+ms98_cw_check_sphere_locks = {
+	PRC = {
+		if = {
+			limit = {
+				NOT = { has_global_flag = ms98_cw_prc_won_eurasia }
+				check_variable = { var = ms98_cw_inf_eurasia value = 3 compare = greater_than_or_equals }
+			}
+			set_global_flag = ms98_cw_prc_won_eurasia
+			add_ideas = ms98_cw_eurasia_pact_idea
+			ms98_cw_add_tension_10 = yes
+			news_event = { id = ms98_cw_news.1 hours = 2 }
+		}
+		if = {
+			limit = {
+				NOT = { has_global_flag = ms98_cw_prc_won_asean }
+				check_variable = { var = ms98_cw_inf_asean value = 3 compare = greater_than_or_equals }
+			}
+			set_global_flag = ms98_cw_prc_won_asean
+			add_ideas = ms98_cw_asean_accord_idea
+			ms98_cw_add_tension_10 = yes
+			news_event = { id = ms98_cw_news.2 hours = 2 }
+		}
+		if = {
+			limit = {
+				NOT = { has_global_flag = ms98_cw_prc_won_mideast }
+				check_variable = { var = ms98_cw_inf_mideast value = 3 compare = greater_than_or_equals }
+			}
+			set_global_flag = ms98_cw_prc_won_mideast
+			add_ideas = ms98_cw_mideast_corridor_idea
+			ms98_cw_add_tension_10 = yes
+			news_event = { id = ms98_cw_news.3 hours = 2 }
+		}
+		if = {
+			limit = {
+				NOT = { has_global_flag = ms98_cw_prc_won_globalsouth }
+				check_variable = { var = ms98_cw_inf_globalsouth value = 3 compare = greater_than_or_equals }
+			}
+			set_global_flag = ms98_cw_prc_won_globalsouth
+			add_ideas = ms98_cw_globalsouth_brics_idea
+			ms98_cw_add_tension_10 = yes
+			news_event = { id = ms98_cw_news.4 hours = 2 }
+		}
+	}
+}

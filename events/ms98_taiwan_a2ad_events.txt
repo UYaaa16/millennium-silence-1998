@@ -1,0 +1,187 @@
+add_namespace = ms98_tw_a2ad
+
+# 战时台海反介入与联合渡海作战简报
+country_event = {
+	id = ms98_tw_a2ad.10
+	title = ms98_tw_a2ad.10.t
+	desc = ms98_tw_a2ad.10.d
+	picture = GFX_report_event_ms98_yellow_sea
+	is_triggered_only = yes
+
+	option = {
+		name = ms98_tw_a2ad.10.a
+		add_command_power = 15
+	}
+}
+
+# 联合渡海突击窗口开启：选择抢滩方向与战役方式
+country_event = {
+	id = ms98_tw_a2ad.1
+	title = ms98_tw_a2ad.1.t
+	desc = ms98_tw_a2ad.1.d
+	picture = GFX_report_event_ms98_yellow_sea
+	is_triggered_only = yes
+
+	# 方案 A：桃园—新竹一线北线斩首突击（7214，紧邻台北 7186）
+	option = {
+		name = ms98_tw_a2ad.1.a
+		ai_chance = { factor = 35 }
+		if = {
+			limit = { NOT = { has_template = "台海联合突击旅" } }
+			division_template = {
+				name = "台海联合突击旅"
+				regiments = {
+					marine = { x = 0 y = 0 }
+					marine = { x = 0 y = 1 }
+					marine = { x = 0 y = 2 }
+					marine = { x = 1 y = 0 }
+					marine = { x = 1 y = 1 }
+					marine = { x = 1 y = 2 }
+				}
+				support = {
+					engineer = { x = 0 y = 0 }
+					artillery = { x = 0 y = 1 }
+					recon = { x = 0 y = 2 }
+				}
+			}
+		}
+		add_timed_idea = { idea = ms98_tw_joint_assault_window_idea days = 90 }
+		add_mines = { region = 76 amount = 200 }
+		set_province_controller = 7214
+		524 = {
+			add_building_construction = { type = naval_base level = 2 instant_build = yes province = 7214 }
+			create_unit = {
+				division = "name = \"台海联合抢滩突击旅\" division_template = \"台海联合突击旅\" start_experience_factor = 0.65 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+				owner = PRC
+				prioritize_location = 7214
+				allow_spawning_on_enemy_provs = yes
+				count = 3
+			}
+		}
+		news_event = { id = ms98_tw_a2ad.2 hours = 2 }
+	}
+
+	# 方案 B：台中西海岸腰部穿插突击（1091，分割南北防线）
+	option = {
+		name = ms98_tw_a2ad.1.b
+		ai_chance = { factor = 40 }
+		if = {
+			limit = { NOT = { has_template = "台海联合突击旅" } }
+			division_template = {
+				name = "台海联合突击旅"
+				regiments = {
+					marine = { x = 0 y = 0 }
+					marine = { x = 0 y = 1 }
+					marine = { x = 0 y = 2 }
+					marine = { x = 1 y = 0 }
+					marine = { x = 1 y = 1 }
+					marine = { x = 1 y = 2 }
+				}
+				support = {
+					engineer = { x = 0 y = 0 }
+					artillery = { x = 0 y = 1 }
+					recon = { x = 0 y = 2 }
+				}
+			}
+		}
+		add_timed_idea = { idea = ms98_tw_joint_assault_window_idea days = 90 }
+		add_mines = { region = 76 amount = 200 }
+		set_province_controller = 1091
+		524 = {
+			add_building_construction = { type = naval_base level = 2 instant_build = yes province = 1091 }
+			create_unit = {
+				division = "name = \"台海联合抢滩突击旅\" division_template = \"台海联合突击旅\" start_experience_factor = 0.65 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+				owner = PRC
+				prioritize_location = 1091
+				allow_spawning_on_enemy_provs = yes
+				count = 3
+			}
+		}
+		news_event = { id = ms98_tw_a2ad.2 hours = 2 }
+	}
+
+	# 方案 C：屏东—南部滩头突击（11914，直扑高雄大港 12068）
+	option = {
+		name = ms98_tw_a2ad.1.c
+		ai_chance = { factor = 20 }
+		if = {
+			limit = { NOT = { has_template = "台海联合突击旅" } }
+			division_template = {
+				name = "台海联合突击旅"
+				regiments = {
+					marine = { x = 0 y = 0 }
+					marine = { x = 0 y = 1 }
+					marine = { x = 0 y = 2 }
+					marine = { x = 1 y = 0 }
+					marine = { x = 1 y = 1 }
+					marine = { x = 1 y = 2 }
+				}
+				support = {
+					engineer = { x = 0 y = 0 }
+					artillery = { x = 0 y = 1 }
+					recon = { x = 0 y = 2 }
+				}
+			}
+		}
+		add_timed_idea = { idea = ms98_tw_joint_assault_window_idea days = 90 }
+		add_mines = { region = 76 amount = 200 }
+		set_province_controller = 11914
+		524 = {
+			add_building_construction = { type = naval_base level = 2 instant_build = yes province = 11914 }
+			create_unit = {
+				division = "name = \"台海联合抢滩突击旅\" division_template = \"台海联合突击旅\" start_experience_factor = 0.65 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+				owner = PRC
+				prioritize_location = 11914
+				allow_spawning_on_enemy_provs = yes
+				count = 3
+			}
+		}
+		news_event = { id = ms98_tw_a2ad.2 hours = 2 }
+	}
+
+	# 方案 D：纯手动常规渡海模式（不空降/刷兵，仅极大幅强化火力压制与人工两栖登陆窗）
+	option = {
+		name = ms98_tw_a2ad.1.e
+		ai_chance = { factor = 5 }
+		add_timed_idea = { idea = ms98_tw_joint_assault_window_idea days = 120 }
+		add_mines = { region = 76 amount = 450 }
+		every_enemy_country = {
+			limit = {
+				OR = {
+					is_major = yes
+					controls_state = 524
+					tag = USA
+					tag = CHI
+					tag = JAP
+					tag = ENG
+					tag = FRA
+					tag = AST
+				}
+			}
+			add_timed_idea = {
+				idea = ms98_tw_a2ad_fleet_deterred_idea
+				days = 120
+			}
+		}
+		524 = {
+			damage_building = { type = coastal_bunker damage = 3 }
+			damage_building = { type = anti_air_building damage = 2 }
+			damage_building = { type = air_base damage = 2 }
+			damage_building = { type = naval_base damage = 2 }
+		}
+		news_event = { id = ms98_tw_a2ad.2 hours = 2 }
+	}
+}
+
+news_event = {
+	id = ms98_tw_a2ad.2
+	title = ms98_tw_a2ad.2.t
+	desc = ms98_tw_a2ad.2.d
+	picture = GFX_report_event_ms98_yellow_sea
+	major = yes
+	is_triggered_only = yes
+
+	option = {
+		name = ms98_tw_a2ad.2.a
+	}
+}

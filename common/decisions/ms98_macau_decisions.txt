@@ -3,6 +3,7 @@ ms98_macau_handover_category = {
 		icon = GFX_decision_generic_political_discourse
 
 		visible = {
+			has_global_flag = ms98_macau_1999_unlocked
 			country_exists = POR
 			729 = { is_owned_by = POR }
 			NOT = { has_global_flag = ms98_macau_handover_done }
@@ -10,12 +11,13 @@ ms98_macau_handover_category = {
 		}
 
 		available = {
+			date > 1998.12.31
+			has_global_flag = ms98_macau_1999_unlocked
 			NOT = { has_war_with = POR }
 			OR = {
-				date > 1999.10.1
+				date > 1999.9.30
 				check_variable = { ms98_macau_prep_score >= 40 }
 				has_completed_focus = PRC_ms98_macau_return_prep
-				is_debug = yes
 			}
 		}
 
@@ -166,10 +168,7 @@ ms98_macau_handover_category = {
 		}
 
 		available = {
-			OR = {
-				date > 1999.3.1
-				is_debug = yes
-			}
+			date > 1999.3.1
 		}
 
 		cost = 15

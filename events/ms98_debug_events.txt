@@ -353,3 +353,178 @@ country_event = {
 		ai_chance = { factor = 0 }
 	}
 }
+
+# ==============================================================================
+# 30. 军备竞赛与美方反扑测试菜单
+# ==============================================================================
+country_event = {
+	id = ms98_debug.30
+	title = ms98_debug.30.t
+	desc = ms98_debug.30.d
+	picture = GFX_report_event_ms98_starfire
+
+	is_triggered_only = yes
+
+	option = {
+		name = ms98_debug.30.a
+		ai_chance = { factor = 0 }
+		set_global_flag = ms98_race_carrier_claimed
+		set_global_flag = ms98_race_carrier_prc_won
+		set_global_flag = ms98_race_stealth_claimed
+		set_global_flag = ms98_race_stealth_prc_won
+		set_global_flag = ms98_race_hypersonic_claimed
+		set_global_flag = ms98_race_hypersonic_prc_won
+		set_global_flag = ms98_race_space_claimed
+		set_global_flag = ms98_race_space_prc_won
+		PRC = {
+			add_ideas = ms98_race_carrier_winner_idea
+			add_ideas = ms98_race_stealth_winner_idea
+			add_ideas = ms98_race_hypersonic_winner_idea
+			add_ideas = ms98_race_space_winner_idea
+			news_event = { id = ms98_cw_news.11 hours = 1 }
+			news_event = { id = ms98_cw_news.12 hours = 2 }
+			news_event = { id = ms98_cw_news.13 hours = 3 }
+			news_event = { id = ms98_cw_news.14 hours = 4 }
+		}
+	}
+
+	option = {
+		name = ms98_debug.30.b
+		ai_chance = { factor = 0 }
+		clr_global_flag = ms98_race_carrier_claimed
+		clr_global_flag = ms98_race_stealth_claimed
+		clr_global_flag = ms98_race_hypersonic_claimed
+		clr_global_flag = ms98_race_space_claimed
+		set_global_flag = ms98_interwar_active
+		clr_global_flag = ms98_war2_started
+		PRC = {
+			country_event = { id = ms98_cw.70 hours = 1 }
+			country_event = { id = ms98_cw.71 hours = 2 }
+			country_event = { id = ms98_cw.72 hours = 3 }
+			country_event = { id = ms98_cw.73 hours = 4 }
+		}
+	}
+
+	option = {
+		name = ms98_debug.30.c
+		ai_chance = { factor = 0 }
+		set_global_flag = ms98_interwar_active
+		clr_global_flag = ms98_war2_started
+		PRC = {
+			country_event = { id = ms98_cw.50 hours = 1 }
+			country_event = { id = ms98_cw.51 hours = 2 }
+		}
+	}
+
+	option = {
+		name = ms98_debug.30.e
+		ai_chance = { factor = 0 }
+	}
+}
+
+# ==============================================================================
+# 31. 2002-2020 历史大事件预览菜单
+# ==============================================================================
+country_event = {
+	id = ms98_debug.31
+	title = ms98_debug.31.t
+	desc = ms98_debug.31.d
+	picture = GFX_report_event_ms98_1998_beijing
+
+	is_triggered_only = yes
+
+	option = {
+		name = ms98_debug.31.a
+		ai_chance = { factor = 0 }
+		PRC = {
+			country_event = { id = ms98_era.1 hours = 1 }
+			country_event = { id = ms98_era.2 hours = 2 }
+			country_event = { id = ms98_era.3 hours = 3 }
+			country_event = { id = ms98_era.4 hours = 4 }
+		}
+	}
+
+	option = {
+		name = ms98_debug.31.b
+		ai_chance = { factor = 0 }
+		PRC = {
+			country_event = { id = ms98_era.5 hours = 1 }
+			country_event = { id = ms98_era.6 hours = 2 }
+			country_event = { id = ms98_era.7 hours = 3 }
+		}
+	}
+
+	option = {
+		name = ms98_debug.31.c
+		ai_chance = { factor = 0 }
+		PRC = {
+			country_event = { id = ms98_era.8 hours = 1 }
+			country_event = { id = ms98_era.9 hours = 2 }
+			country_event = { id = ms98_era.10 hours = 3 }
+			country_event = { id = ms98_era.11 hours = 4 }
+			country_event = { id = ms98_era.12 hours = 5 }
+		}
+	}
+
+	option = {
+		name = ms98_debug.31.d_opt
+		ai_chance = { factor = 0 }
+		PRC = {
+			news_event = { id = ms98_era_news.1 hours = 1 }
+			news_event = { id = ms98_era_news.4 hours = 2 }
+			news_event = { id = ms98_era_news.6 hours = 3 }
+			news_event = { id = ms98_era_news.7 hours = 4 }
+			news_event = { id = ms98_era_news.10 hours = 5 }
+			news_event = { id = ms98_era_news.11 hours = 6 }
+		}
+	}
+}
+
+# ==============================================================================
+# 32. 领导人与政党换届（含战时延任）预览菜单
+# ==============================================================================
+country_event = {
+	id = ms98_debug.32
+	title = ms98_debug.32.t
+	desc = ms98_debug.32.d
+	picture = GFX_report_event_ms98_parade50
+
+	is_triggered_only = yes
+
+	option = {
+		name = ms98_debug.32.a
+		ai_chance = { factor = 0 }
+		PRC = {
+			set_country_flag = ms98_has_deferred_succession
+			country_event = { id = ms98_succ.900 hours = 1 }
+		}
+	}
+
+	option = {
+		name = ms98_debug.32.b
+		ai_chance = { factor = 0 }
+		PRC = {
+			news_event = { id = ms98_succ.1 hours = 1 }
+			news_event = { id = ms98_succ.2 hours = 2 }
+		}
+	}
+
+	option = {
+		name = ms98_debug.32.c
+		ai_chance = { factor = 0 }
+		USA = {
+			news_event = { id = ms98_succ.3 hours = 1 }
+			news_event = { id = ms98_succ.4 hours = 2 }
+		}
+		SOV = {
+			news_event = { id = ms98_succ.6 hours = 3 }
+			news_event = { id = ms98_succ.7 hours = 4 }
+		}
+	}
+
+	option = {
+		name = ms98_debug.32.d_opt
+		ai_chance = { factor = 0 }
+		ms98_run_all_historical_successions = yes
+	}
+}

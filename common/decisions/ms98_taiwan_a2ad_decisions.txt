@@ -1,0 +1,339 @@
+ms98_taiwan_a2ad_category = {
+	# 1. 火箭军岸基反舰拒止网
+	ms98_tw_dec_df_a2ad = {
+		icon = GFX_decision_generic_operation
+
+		available = {
+			controls_state = 595
+		}
+
+		visible = {
+			NOT = { controls_state = 524 }
+			has_war = yes
+		}
+
+		cost = 25
+		custom_cost_trigger = {
+			command_power > 19
+		}
+		custom_cost_text = ms98_tw_cp20_cost
+
+		days_remove = 14
+		fire_only_once = yes
+
+		complete_effect = {
+			hidden_effect = {
+				add_command_power = -20
+			}
+		}
+
+		remove_effect = {
+			set_country_flag = ms98_tw_dec_df_a2ad_done
+			add_to_variable = { var = ms98_tw_a2ad_prep value = 1 }
+			custom_effect_tooltip = ms98_tw_prep_plus1_tt
+			add_timed_idea = {
+				idea = ms98_tw_shore_anti_ship_idea
+				days = 180
+			}
+			every_enemy_country = {
+				limit = {
+					OR = {
+						is_major = yes
+						controls_state = 524
+						tag = USA
+						tag = CHI
+						tag = JAP
+						tag = ENG
+						tag = FRA
+						tag = AST
+					}
+				}
+				add_timed_idea = {
+					idea = ms98_tw_a2ad_fleet_deterred_idea
+					days = 180
+				}
+			}
+			524 = {
+				damage_building = { type = radar_station damage = 1 }
+				damage_building = { type = naval_base damage = 2 }
+			}
+		}
+
+		ai_will_do = {
+			factor = 80
+		}
+	}
+
+	# 2. 海峡智能攻势布雷与水道封控
+	ms98_tw_dec_strait_mining = {
+		icon = GFX_decision_generic_fortification
+
+		available = {
+			controls_state = 595
+		}
+
+		visible = {
+			NOT = { controls_state = 524 }
+			has_war = yes
+		}
+
+		cost = 15
+		custom_cost_trigger = {
+			command_power > 14
+		}
+		custom_cost_text = ms98_tw_cp15_cost
+
+		days_remove = 10
+		fire_only_once = yes
+
+		complete_effect = {
+			hidden_effect = {
+				add_command_power = -15
+			}
+		}
+
+		remove_effect = {
+			set_country_flag = ms98_tw_dec_strait_mining_done
+			add_to_variable = { var = ms98_tw_a2ad_prep value = 1 }
+			custom_effect_tooltip = ms98_tw_prep_plus1_tt
+			add_mines = {
+				region = 76
+				amount = 550
+			}
+			add_mines = {
+				region = 75
+				amount = 300
+			}
+			add_equipment_to_stockpile = {
+				type = convoy
+				amount = 25
+				producer = PRC
+			}
+		}
+
+		ai_will_do = {
+			factor = 80
+		}
+	}
+
+	# 3. 征用民用滚装船队与野战抢滩船坞动员
+	ms98_tw_dec_civilian_roro = {
+		icon = GFX_decision_generic_industry
+
+		available = {
+			controls_state = 595
+		}
+
+		visible = {
+			NOT = { controls_state = 524 }
+			has_war = yes
+		}
+
+		cost = 25
+		custom_cost_trigger = {
+			command_power > 19
+		}
+		custom_cost_text = ms98_tw_cp20_cost
+
+		days_remove = 14
+		fire_only_once = yes
+
+		complete_effect = {
+			hidden_effect = {
+				add_command_power = -20
+			}
+		}
+
+		remove_effect = {
+			set_country_flag = ms98_tw_dec_civilian_roro_done
+			add_to_variable = { var = ms98_tw_a2ad_prep value = 1 }
+			custom_effect_tooltip = ms98_tw_prep_plus1_tt
+			add_equipment_to_stockpile = {
+				type = convoy
+				amount = 120
+				producer = PRC
+			}
+			add_timed_idea = {
+				idea = ms98_tw_roro_sealift_idea
+				days = 180
+			}
+		}
+
+		ai_will_do = {
+			factor = 80
+		}
+	}
+
+	# 4. 东南沿海 SEAD 防空压制与台海联合空中走廊
+	ms98_tw_dec_sead_air_corridor = {
+		icon = GFX_decision_generic_air
+
+		available = {
+			controls_state = 595
+		}
+
+		visible = {
+			NOT = { controls_state = 524 }
+			has_war = yes
+		}
+
+		cost = 20
+		custom_cost_trigger = {
+			command_power > 19
+		}
+		custom_cost_text = ms98_tw_cp20_cost
+
+		days_remove = 10
+		fire_only_once = yes
+
+		complete_effect = {
+			hidden_effect = {
+				add_command_power = -20
+			}
+		}
+
+		remove_effect = {
+			set_country_flag = ms98_tw_dec_sead_air_corridor_done
+			add_to_variable = { var = ms98_tw_a2ad_prep value = 1 }
+			custom_effect_tooltip = ms98_tw_prep_plus1_tt
+			add_timed_idea = {
+				idea = ms98_tw_air_corridor_idea
+				days = 120
+			}
+			524 = {
+				damage_building = { type = anti_air_building damage = 2 }
+				damage_building = { type = air_base damage = 2 }
+				controller = {
+					add_timed_idea = {
+						idea = ms98_tw_island_isolation_idea
+						days = 90
+					}
+				}
+			}
+		}
+
+		ai_will_do = {
+			factor = 80
+		}
+	}
+
+	# 5. 启动「联合渡海突击窗口」（开启垂直/两栖联合抢滩战役）
+	ms98_tw_dec_launch_joint_assault = {
+		icon = GFX_decision_generic_army_support
+
+		available = {
+			controls_state = 595
+			custom_trigger_tooltip = {
+				tooltip = ms98_tw_prep_3_tt
+				check_variable = { var = ms98_tw_a2ad_prep value = 3 compare = greater_than_or_equals }
+			}
+			OR = {
+				has_deployed_air_force_size = {
+					size > 250
+					type = fighter
+				}
+				has_global_flag = ms98_fsbj_solar_blackout_active
+			}
+		}
+
+		visible = {
+			NOT = { controls_state = 524 }
+			has_war = yes
+		}
+
+		cost = 35
+		custom_cost_trigger = {
+			command_power > 34
+			has_equipment = { convoy > 29 }
+		}
+		custom_cost_text = ms98_tw_assault_cost
+
+		days_remove = 14
+		days_re_enable = 180
+
+		complete_effect = {
+			hidden_effect = {
+				add_command_power = -35
+				add_equipment_to_stockpile = {
+					type = convoy
+					amount = -30
+				}
+			}
+		}
+
+		remove_effect = {
+			country_event = { id = ms98_tw_a2ad.1 }
+		}
+
+		ai_will_do = {
+			factor = 50
+		}
+	}
+
+	# 6. 持续区域拒止反舰齐射（周期续期震慑与水雷密度）
+	ms98_tw_dec_sustained_a2ad_salvo = {
+		icon = GFX_decision_generic_operation
+
+		available = {
+			controls_state = 595
+		}
+
+		visible = {
+			has_country_flag = ms98_tw_dec_df_a2ad_done
+			NOT = { controls_state = 524 }
+			has_war = yes
+		}
+
+		cost = 15
+		custom_cost_trigger = {
+			command_power > 19
+		}
+		custom_cost_text = ms98_tw_cp20_cost
+
+		days_remove = 7
+		days_re_enable = 60
+
+		complete_effect = {
+			hidden_effect = {
+				add_command_power = -20
+			}
+		}
+
+		remove_effect = {
+			add_timed_idea = {
+				idea = ms98_tw_shore_anti_ship_idea
+				days = 90
+			}
+			every_enemy_country = {
+				limit = {
+					OR = {
+						is_major = yes
+						controls_state = 524
+						tag = USA
+						tag = CHI
+						tag = JAP
+						tag = ENG
+						tag = FRA
+						tag = AST
+					}
+				}
+				add_timed_idea = {
+					idea = ms98_tw_a2ad_fleet_deterred_idea
+					days = 90
+				}
+			}
+			add_mines = {
+				region = 76
+				amount = 200
+			}
+			524 = {
+				damage_building = { type = anti_air_building damage = 1 }
+				damage_building = { type = naval_base damage = 1 }
+			}
+		}
+
+		ai_will_do = {
+			factor = 60
+		}
+	}
+}

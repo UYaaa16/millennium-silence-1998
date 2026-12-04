@@ -1,4 +1,4 @@
-name="千禧静默：1998"
+name="千禧静默 1998：全频带阻塞干扰 | Millennium Silence"
 version="1.0.0"
 tags={
 	"Alternative History"

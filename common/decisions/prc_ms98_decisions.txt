@@ -12,10 +12,13 @@ ms98_flood_98_category = {
 				add_to_variable = { var = ms98_flood_waves_cleared value = 1 }
 				add_stability = 0.02
 				add_war_support = 0.02
+				add_to_variable = { var = ms98_flood_levee value = -22 }
+				clamp_variable = { var = ms98_flood_levee min = 0 max = 100 }
 				custom_effect_tooltip = ms98_flood_wave_1_hold_tt
 			}
 			else = {
-				add_to_variable = { var = ms98_flood_levee value = -10 }
+				add_to_variable = { var = ms98_flood_levee value = -28 }
+				clamp_variable = { var = ms98_flood_levee min = 0 max = 100 }
 				add_stability = -0.04
 				1036 = {
 					damage_building = { type = infrastructure damage = 2 }
@@ -42,10 +45,13 @@ ms98_flood_98_category = {
 				add_to_variable = { var = ms98_flood_waves_cleared value = 1 }
 				add_stability = 0.02
 				add_political_power = 25
+				add_to_variable = { var = ms98_flood_levee value = -25 }
+				clamp_variable = { var = ms98_flood_levee min = 0 max = 100 }
 				custom_effect_tooltip = ms98_flood_wave_2_hold_tt
 			}
 			else = {
-				add_to_variable = { var = ms98_flood_levee value = -12 }
+				add_to_variable = { var = ms98_flood_levee value = -30 }
+				clamp_variable = { var = ms98_flood_levee min = 0 max = 100 }
 				add_stability = -0.05
 				600 = {
 					damage_building = { type = infrastructure damage = 2 }
@@ -93,7 +99,13 @@ ms98_flood_98_category = {
 		visible = { has_country_flag = ms98_flood_98_active }
 		cost = 15
 		days_remove = 10
-		ai_will_do = { factor = 90 }
+		ai_will_do = {
+			factor = 90
+			modifier = {
+				factor = 0
+				check_variable = { var = ms98_flood_levee value = 98 compare = greater_than_or_equals }
+			}
+		}
 		remove_effect = {
 			add_to_variable = { var = ms98_flood_levee value = 12 }
 			if = {
@@ -110,7 +122,13 @@ ms98_flood_98_category = {
 		visible = { has_country_flag = ms98_flood_98_active }
 		cost = 20
 		days_remove = 14
-		ai_will_do = { factor = 85 }
+		ai_will_do = {
+			factor = 85
+			modifier = {
+				factor = 0
+				check_variable = { var = ms98_flood_levee value = 98 compare = greater_than_or_equals }
+			}
+		}
 		remove_effect = {
 			add_to_variable = { var = ms98_flood_levee value = 15 }
 			if = {
@@ -128,7 +146,13 @@ ms98_flood_98_category = {
 		custom_cost_trigger = { command_power > 14 }
 		custom_cost_text = ms98_cost_CP_15
 		days_remove = 10
-		ai_will_do = { factor = 80 }
+		ai_will_do = {
+			factor = 80
+			modifier = {
+				factor = 0
+				check_variable = { var = ms98_flood_levee value = 98 compare = greater_than_or_equals }
+			}
+		}
 		complete_effect = {
 			add_command_power = -15
 		}
@@ -149,7 +173,13 @@ ms98_flood_98_category = {
 		cost = 20
 		days_remove = 12
 		fire_only_once = yes
-		ai_will_do = { factor = 80 }
+		ai_will_do = {
+			factor = 80
+			modifier = {
+				factor = 0
+				check_variable = { var = ms98_flood_levee value = 98 compare = greater_than_or_equals }
+			}
+		}
 		remove_effect = {
 			add_to_variable = { var = ms98_flood_levee value = 14 }
 			if = {
@@ -168,7 +198,13 @@ ms98_flood_98_category = {
 		visible = { has_country_flag = ms98_flood_98_active }
 		cost = 25
 		days_remove = 14
-		ai_will_do = { factor = 75 }
+		ai_will_do = {
+			factor = 75
+			modifier = {
+				factor = 0
+				check_variable = { var = ms98_flood_levee value = 98 compare = greater_than_or_equals }
+			}
+		}
 		remove_effect = {
 			add_to_variable = { var = ms98_flood_levee value = 8 }
 			if = {

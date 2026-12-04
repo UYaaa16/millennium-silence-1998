@@ -1,0 +1,60 @@
+on_actions = {
+	on_daily = {
+		effect = {
+			if = {
+				limit = { tag = PRC }
+				ms98_check_succession_PRC = yes
+			}
+			else_if = {
+				limit = { tag = USA }
+				ms98_check_succession_USA = yes
+			}
+			else_if = {
+				limit = { tag = SOV }
+				ms98_check_succession_SOV = yes
+			}
+			else_if = {
+				limit = { tag = ENG }
+				ms98_check_succession_ENG = yes
+			}
+			else_if = {
+				limit = { tag = FRA }
+				ms98_check_succession_FRA = yes
+			}
+			else_if = {
+				limit = { tag = GER }
+				ms98_check_succession_GER = yes
+			}
+			else_if = {
+				limit = { tag = JAP }
+				ms98_check_succession_JAP = yes
+			}
+			else_if = {
+				limit = { tag = KOR }
+				ms98_check_succession_KOR = yes
+			}
+			else_if = {
+				limit = { tag = CHI }
+				ms98_check_succession_CHI = yes
+			}
+			else_if = {
+				limit = { tag = PRK }
+				ms98_check_succession_PRK = yes
+			}
+			else_if = {
+				limit = { tag = CAN }
+				ms98_check_succession_CAN = yes
+			}
+			else_if = {
+				limit = { tag = AST }
+				ms98_check_succession_AST = yes
+			}
+		}
+	}
+
+	on_peaceconference_ended = {
+		effect = {
+			ms98_run_all_historical_successions = yes
+		}
+	}
+}

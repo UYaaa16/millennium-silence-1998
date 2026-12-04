@@ -1,0 +1,1025 @@
+# Historical Leader & Ruling Party Succession System (1998-2020)
+# - NEVER triggers leader or party change while country is at war (has_war = yes).
+# - If a scheduled term passes during war, sets ms98_has_deferred_succession and notifies player (ms98_succ.900).
+# - Upon ceasefire (has_war = no), evaluates terms in reverse chronological order and promotes the latest due term once.
+# - Respects alt-history regimes (PRC D1-D4 routes, ideology shifts, or subjects).
+
+ms98_run_all_historical_successions = {
+	PRC = { ms98_check_succession_PRC = yes }
+	USA = { ms98_check_succession_USA = yes }
+	SOV = { ms98_check_succession_SOV = yes }
+	ENG = { ms98_check_succession_ENG = yes }
+	FRA = { ms98_check_succession_FRA = yes }
+	GER = { ms98_check_succession_GER = yes }
+	JAP = { ms98_check_succession_JAP = yes }
+	KOR = { ms98_check_succession_KOR = yes }
+	CHI = { ms98_check_succession_CHI = yes }
+	PRK = { ms98_check_succession_PRK = yes }
+	CAN = { ms98_check_succession_CAN = yes }
+	AST = { ms98_check_succession_AST = yes }
+}
+
+ms98_flag_wartime_deferral = {
+	if = {
+		limit = { NOT = { has_country_flag = ms98_has_deferred_succession } }
+		set_country_flag = ms98_has_deferred_succession
+		if = {
+			limit = { is_ai = no }
+			country_event = { id = ms98_succ.900 hours = 1 }
+		}
+	}
+}
+
+ms98_consume_deferral_flag = {
+	if = {
+		limit = { has_country_flag = ms98_has_deferred_succession }
+		clr_country_flag = ms98_has_deferred_succession
+		set_country_flag = { flag = ms98_succ_was_postwar days = 30 value = 1 }
+	}
+}
+
+# === 1. PRC ===
+ms98_check_succession_PRC = {
+	if = {
+		limit = {
+			exists = yes
+			is_subject = no
+			has_government = communism
+			NOT = { has_country_flag = ms98_route_d1 }
+			NOT = { has_country_flag = ms98_route_d2 }
+			NOT = { has_country_flag = ms98_route_d3 }
+			NOT = { has_country_flag = ms98_route_d4 }
+		}
+		if = {
+			limit = { has_war = yes }
+			if = {
+				limit = {
+					OR = {
+						AND = { date > 2002.11.14 NOT = { has_country_flag = ms98_succ_PRC_2002 } }
+						AND = { date > 2012.11.14 NOT = { has_country_flag = ms98_succ_PRC_2012 } }
+					}
+				}
+				ms98_flag_wartime_deferral = yes
+			}
+		}
+		else = {
+			if = {
+				limit = { date > 2012.11.14 NOT = { has_country_flag = ms98_succ_PRC_2012 } }
+				set_country_flag = ms98_succ_PRC_2002
+				set_country_flag = ms98_succ_PRC_2012
+				ms98_consume_deferral_flag = yes
+				set_party_name = { ideology = communism long_name = PRC_communism_party_long name = PRC_communism_party }
+				if = {
+					limit = { has_character = ms98_PRC_xi_jinping }
+					add_country_leader_role = {
+						character = ms98_PRC_xi_jinping
+						promote_leader = yes
+						country_leader = { ideology = ms98_prc_new_era_socialism expire = "2050.1.1.1" }
+					}
+				}
+				else = {
+					create_country_leader = {
+						name = "ms98_PRC_xi_jinping"
+						picture = "gfx/leaders/PRC/portrait_ms98_PRC_xi_jinping.png"
+						expire = "2050.1.1"
+						ideology = ms98_prc_new_era_socialism
+					}
+				}
+				news_event = { id = ms98_succ.2 hours = 1 }
+			}
+			else_if = {
+				limit = { date > 2002.11.14 NOT = { has_country_flag = ms98_succ_PRC_2002 } }
+				set_country_flag = ms98_succ_PRC_2002
+				ms98_consume_deferral_flag = yes
+				set_party_name = { ideology = communism long_name = PRC_communism_party_long name = PRC_communism_party }
+				if = {
+					limit = { has_character = ms98_PRC_hu_jintao }
+					add_country_leader_role = {
+						character = ms98_PRC_hu_jintao
+						promote_leader = yes
+						country_leader = { ideology = ms98_prc_scientific_outlook expire = "2050.1.1.1" }
+					}
+				}
+				else = {
+					create_country_leader = {
+						name = "ms98_PRC_hu_jintao"
+						picture = "gfx/leaders/PRC/portrait_ms98_PRC_hu_jintao.png"
+						expire = "2050.1.1"
+						ideology = ms98_prc_scientific_outlook
+					}
+				}
+				news_event = { id = ms98_succ.1 hours = 1 }
+			}
+		}
+	}
+}
+
+# === 2. USA ===
+ms98_check_succession_USA = {
+	if = {
+		limit = { exists = yes is_subject = no has_government = democratic }
+		if = {
+			limit = { has_war = yes }
+			if = {
+				limit = {
+					OR = {
+						AND = { date > 2001.1.19 NOT = { has_country_flag = ms98_succ_USA_2001 } }
+						AND = { date > 2009.1.19 NOT = { has_country_flag = ms98_succ_USA_2009 } }
+						AND = { date > 2017.1.19 NOT = { has_country_flag = ms98_succ_USA_2017 } }
+					}
+				}
+				ms98_flag_wartime_deferral = yes
+			}
+		}
+		else = {
+			if = {
+				limit = { date > 2017.1.19 NOT = { has_country_flag = ms98_succ_USA_2017 } }
+				set_country_flag = ms98_succ_USA_2001
+				set_country_flag = ms98_succ_USA_2009
+				set_country_flag = ms98_succ_USA_2017
+				ms98_consume_deferral_flag = yes
+				set_party_name = { ideology = democratic long_name = USA_republican_party_long name = USA_republican_party }
+				add_popularity = { ideology = democratic popularity = 0.03 }
+				if = {
+					limit = { has_character = ms98_USA_donald_trump }
+					add_country_leader_role = {
+						character = ms98_USA_donald_trump
+						promote_leader = yes
+						country_leader = { ideology = ms98_usa_america_first expire = "2050.1.1.1" }
+					}
+				}
+				else = {
+					create_country_leader = {
+						name = "ms98_USA_donald_trump"
+						picture = "gfx/leaders/USA/portrait_ms98_USA_donald_trump.png"
+						expire = "2050.1.1"
+						ideology = ms98_usa_america_first
+					}
+				}
+				news_event = { id = ms98_succ.5 hours = 1 }
+			}
+			else_if = {
+				limit = { date > 2009.1.19 NOT = { has_country_flag = ms98_succ_USA_2009 } }
+				set_country_flag = ms98_succ_USA_2001
+				set_country_flag = ms98_succ_USA_2009
+				ms98_consume_deferral_flag = yes
+				set_party_name = { ideology = democratic long_name = USA_democratic_party_long name = USA_democratic_party }
+				add_popularity = { ideology = democratic popularity = 0.03 }
+				if = {
+					limit = { has_character = ms98_USA_barack_obama }
+					add_country_leader_role = {
+						character = ms98_USA_barack_obama
+						promote_leader = yes
+						country_leader = { ideology = ms98_usa_progressive_liberalism expire = "2050.1.1.1" }
+					}
+				}
+				else = {
+					create_country_leader = {
+						name = "ms98_USA_barack_obama"
+						picture = "gfx/leaders/USA/portrait_ms98_USA_barack_obama.png"
+						expire = "2050.1.1"
+						ideology = ms98_usa_progressive_liberalism
+					}
+				}
+				news_event = { id = ms98_succ.4 hours = 1 }
+			}
+			else_if = {
+				limit = { date > 2001.1.19 NOT = { has_country_flag = ms98_succ_USA_2001 } }
+				set_country_flag = ms98_succ_USA_2001
+				ms98_consume_deferral_flag = yes
+				set_party_name = { ideology = democratic long_name = USA_republican_party_long name = USA_republican_party }
+				add_popularity = { ideology = democratic popularity = 0.02 }
+				if = {
+					limit = { has_character = ms98_USA_george_w_bush }
+					add_country_leader_role = {
+						character = ms98_USA_george_w_bush
+						promote_leader = yes
+						country_leader = { ideology = ms98_usa_neoconservatism expire = "2050.1.1.1" }
+					}
+				}
+				else = {
+					create_country_leader = {
+						name = "ms98_USA_george_w_bush"
+						picture = "gfx/leaders/USA/portrait_ms98_USA_george_w_bush.png"
+						expire = "2050.1.1"
+						ideology = ms98_usa_neoconservatism
+					}
+				}
+				news_event = { id = ms98_succ.3 hours = 1 }
+			}
+		}
+	}
+}
+
+# === 3. SOV (Russia) ===
+ms98_check_succession_SOV = {
+	if = {
+		limit = { exists = yes is_subject = no OR = { has_government = democratic has_government = neutrality } }
+		if = {
+			limit = { has_war = yes }
+			if = {
+				limit = {
+					OR = {
+						AND = { date > 1999.12.31 NOT = { has_country_flag = ms98_succ_SOV_2000 } }
+						AND = { date > 2008.5.6 NOT = { has_country_flag = ms98_succ_SOV_2008 } }
+						AND = { date > 2012.5.6 NOT = { has_country_flag = ms98_succ_SOV_2012 } }
+					}
+				}
+				ms98_flag_wartime_deferral = yes
+			}
+		}
+		else = {
+			if = {
+				limit = { date > 2012.5.6 NOT = { has_country_flag = ms98_succ_SOV_2012 } }
+				set_country_flag = ms98_succ_SOV_2000
+				set_country_flag = ms98_succ_SOV_2008
+				set_country_flag = ms98_succ_SOV_2012
+				ms98_consume_deferral_flag = yes
+				set_politics = { ruling_party = neutrality elections_allowed = yes election_frequency = 72 }
+				set_popularities = { neutrality = 62 communism = 16 democratic = 12 fascism = 10 }
+				set_party_name = { ideology = neutrality long_name = SOV_united_russia_party_long name = SOV_united_russia_party }
+				if = {
+					limit = { has_character = ms98_SOV_vladimir_putin }
+					add_country_leader_role = {
+						character = ms98_SOV_vladimir_putin
+						promote_leader = yes
+						country_leader = { ideology = ms98_sov_united_russia expire = "2050.1.1.1" }
+					}
+				}
+				else = {
+					create_country_leader = {
+						name = "ms98_SOV_vladimir_putin"
+						picture = "gfx/leaders/SOV/portrait_ms98_SOV_vladimir_putin.png"
+						expire = "2050.1.1"
+						ideology = ms98_sov_united_russia
+					}
+				}
+				news_event = { id = ms98_succ.8 hours = 1 }
+			}
+			else_if = {
+				limit = { date > 2008.5.6 NOT = { has_country_flag = ms98_succ_SOV_2008 } }
+				set_country_flag = ms98_succ_SOV_2000
+				set_country_flag = ms98_succ_SOV_2008
+				ms98_consume_deferral_flag = yes
+				set_politics = { ruling_party = neutrality elections_allowed = yes election_frequency = 48 }
+				set_popularities = { neutrality = 58 communism = 17 democratic = 15 fascism = 10 }
+				set_party_name = { ideology = neutrality long_name = SOV_united_russia_party_long name = SOV_united_russia_party }
+				if = {
+					limit = { has_character = ms98_SOV_dmitry_medvedev }
+					add_country_leader_role = {
+						character = ms98_SOV_dmitry_medvedev
+						promote_leader = yes
+						country_leader = { ideology = ms98_sov_modernization_conservatism expire = "2050.1.1.1" }
+					}
+				}
+				else = {
+					create_country_leader = {
+						name = "ms98_SOV_dmitry_medvedev"
+						picture = "gfx/leaders/SOV/portrait_ms98_SOV_dmitry_medvedev.png"
+						expire = "2050.1.1"
+						ideology = ms98_sov_modernization_conservatism
+					}
+				}
+				news_event = { id = ms98_succ.7 hours = 1 }
+			}
+			else_if = {
+				limit = { date > 1999.12.31 NOT = { has_country_flag = ms98_succ_SOV_2000 } }
+				set_country_flag = ms98_succ_SOV_2000
+				ms98_consume_deferral_flag = yes
+				set_politics = { ruling_party = neutrality elections_allowed = yes election_frequency = 48 }
+				set_popularities = { neutrality = 54 communism = 22 democratic = 14 fascism = 10 }
+				set_party_name = { ideology = neutrality long_name = SOV_united_russia_party_long name = SOV_united_russia_party }
+				if = {
+					limit = { has_character = ms98_SOV_vladimir_putin }
+					add_country_leader_role = {
+						character = ms98_SOV_vladimir_putin
+						promote_leader = yes
+						country_leader = { ideology = ms98_sov_united_russia expire = "2050.1.1.1" }
+					}
+				}
+				else = {
+					create_country_leader = {
+						name = "ms98_SOV_vladimir_putin"
+						picture = "gfx/leaders/SOV/portrait_ms98_SOV_vladimir_putin.png"
+						expire = "2050.1.1"
+						ideology = ms98_sov_united_russia
+					}
+				}
+				news_event = { id = ms98_succ.6 hours = 1 }
+			}
+		}
+	}
+}
+
+# === 4. ENG ===
+ms98_check_succession_ENG = {
+	if = {
+		limit = { exists = yes is_subject = no has_government = democratic }
+		if = {
+			limit = { has_war = yes }
+			if = {
+				limit = {
+					OR = {
+						AND = { date > 2007.6.26 NOT = { has_country_flag = ms98_succ_ENG_2007 } }
+						AND = { date > 2010.5.10 NOT = { has_country_flag = ms98_succ_ENG_2010 } }
+						AND = { date > 2016.7.12 NOT = { has_country_flag = ms98_succ_ENG_2016 } }
+						AND = { date > 2019.7.23 NOT = { has_country_flag = ms98_succ_ENG_2019 } }
+					}
+				}
+				ms98_flag_wartime_deferral = yes
+			}
+		}
+		else = {
+			if = {
+				limit = { date > 2019.7.23 NOT = { has_country_flag = ms98_succ_ENG_2019 } }
+				set_country_flag = ms98_succ_ENG_2007
+				set_country_flag = ms98_succ_ENG_2010
+				set_country_flag = ms98_succ_ENG_2016
+				set_country_flag = ms98_succ_ENG_2019
+				ms98_consume_deferral_flag = yes
+				set_party_name = { ideology = democratic long_name = ENG_conservative_party_long name = ENG_conservative_party }
+				if = {
+					limit = { has_character = ms98_ENG_boris_johnson }
+					add_country_leader_role = {
+						character = ms98_ENG_boris_johnson
+						promote_leader = yes
+						country_leader = { ideology = ms98_eng_brexit_conservatism expire = "2050.1.1.1" }
+					}
+				}
+				else = {
+					create_country_leader = { name = "ms98_ENG_boris_johnson" picture = "gfx/leaders/ENG/portrait_ms98_ENG_boris_johnson.png" expire = "2050.1.1" ideology = ms98_eng_brexit_conservatism }
+				}
+				news_event = { id = ms98_succ.12 hours = 1 }
+			}
+			else_if = {
+				limit = { date > 2016.7.12 NOT = { has_country_flag = ms98_succ_ENG_2016 } }
+				set_country_flag = ms98_succ_ENG_2007
+				set_country_flag = ms98_succ_ENG_2010
+				set_country_flag = ms98_succ_ENG_2016
+				ms98_consume_deferral_flag = yes
+				set_party_name = { ideology = democratic long_name = ENG_conservative_party_long name = ENG_conservative_party }
+				if = {
+					limit = { has_character = ms98_ENG_theresa_may }
+					add_country_leader_role = {
+						character = ms98_ENG_theresa_may
+						promote_leader = yes
+						country_leader = { ideology = ms98_eng_one_nation_conservatism expire = "2050.1.1.1" }
+					}
+				}
+				else = {
+					create_country_leader = { name = "ms98_ENG_theresa_may" picture = "gfx/leaders/ENG/portrait_ms98_ENG_theresa_may.png" expire = "2050.1.1" ideology = ms98_eng_one_nation_conservatism }
+				}
+				news_event = { id = ms98_succ.11 hours = 1 }
+			}
+			else_if = {
+				limit = { date > 2010.5.10 NOT = { has_country_flag = ms98_succ_ENG_2010 } }
+				set_country_flag = ms98_succ_ENG_2007
+				set_country_flag = ms98_succ_ENG_2010
+				ms98_consume_deferral_flag = yes
+				set_party_name = { ideology = democratic long_name = ENG_conservative_party_long name = ENG_conservative_party }
+				if = {
+					limit = { has_character = ms98_ENG_david_cameron }
+					add_country_leader_role = {
+						character = ms98_ENG_david_cameron
+						promote_leader = yes
+						country_leader = { ideology = ms98_eng_one_nation_conservatism expire = "2050.1.1.1" }
+					}
+				}
+				else = {
+					create_country_leader = { name = "ms98_ENG_david_cameron" picture = "gfx/leaders/ENG/portrait_ms98_ENG_david_cameron.png" expire = "2050.1.1" ideology = ms98_eng_one_nation_conservatism }
+				}
+				news_event = { id = ms98_succ.10 hours = 1 }
+			}
+			else_if = {
+				limit = { date > 2007.6.26 NOT = { has_country_flag = ms98_succ_ENG_2007 } }
+				set_country_flag = ms98_succ_ENG_2007
+				ms98_consume_deferral_flag = yes
+				set_party_name = { ideology = democratic long_name = ENG_democratic_party_long name = ENG_democratic_party }
+				if = {
+					limit = { has_character = ms98_ENG_gordon_brown }
+					add_country_leader_role = {
+						character = ms98_ENG_gordon_brown
+						promote_leader = yes
+						country_leader = { ideology = ms98_eng_new_labour expire = "2050.1.1.1" }
+					}
+				}
+				else = {
+					create_country_leader = { name = "ms98_ENG_gordon_brown" picture = "gfx/leaders/ENG/portrait_ms98_ENG_gordon_brown.png" expire = "2050.1.1" ideology = ms98_eng_new_labour }
+				}
+				news_event = { id = ms98_succ.9 hours = 1 }
+			}
+		}
+	}
+}
+
+# === 5. FRA ===
+ms98_check_succession_FRA = {
+	if = {
+		limit = { exists = yes is_subject = no has_government = democratic }
+		if = {
+			limit = { has_war = yes }
+			if = {
+				limit = {
+					OR = {
+						AND = { date > 2007.5.15 NOT = { has_country_flag = ms98_succ_FRA_2007 } }
+						AND = { date > 2012.5.14 NOT = { has_country_flag = ms98_succ_FRA_2012 } }
+						AND = { date > 2017.5.13 NOT = { has_country_flag = ms98_succ_FRA_2017 } }
+					}
+				}
+				ms98_flag_wartime_deferral = yes
+			}
+		}
+		else = {
+			if = {
+				limit = { date > 2017.5.13 NOT = { has_country_flag = ms98_succ_FRA_2017 } }
+				set_country_flag = ms98_succ_FRA_2007
+				set_country_flag = ms98_succ_FRA_2012
+				set_country_flag = ms98_succ_FRA_2017
+				ms98_consume_deferral_flag = yes
+				set_party_name = { ideology = democratic long_name = FRA_lrem_party_long name = FRA_lrem_party }
+				if = {
+					limit = { has_character = ms98_FRA_emmanuel_macron }
+					add_country_leader_role = {
+						character = ms98_FRA_emmanuel_macron
+						promote_leader = yes
+						country_leader = { ideology = ms98_fra_macronism expire = "2050.1.1.1" }
+					}
+				}
+				else = {
+					create_country_leader = { name = "ms98_FRA_emmanuel_macron" picture = "gfx/leaders/FRA/portrait_ms98_FRA_emmanuel_macron.png" expire = "2050.1.1" ideology = ms98_fra_macronism }
+				}
+				news_event = { id = ms98_succ.15 hours = 1 }
+			}
+			else_if = {
+				limit = { date > 2012.5.14 NOT = { has_country_flag = ms98_succ_FRA_2012 } }
+				set_country_flag = ms98_succ_FRA_2007
+				set_country_flag = ms98_succ_FRA_2012
+				ms98_consume_deferral_flag = yes
+				set_party_name = { ideology = democratic long_name = FRA_ps_party_long name = FRA_ps_party }
+				if = {
+					limit = { has_character = ms98_FRA_francois_hollande }
+					add_country_leader_role = {
+						character = ms98_FRA_francois_hollande
+						promote_leader = yes
+						country_leader = { ideology = ms98_fra_socialist_party expire = "2050.1.1.1" }
+					}
+				}
+				else = {
+					create_country_leader = { name = "ms98_FRA_francois_hollande" picture = "gfx/leaders/FRA/portrait_ms98_FRA_francois_hollande.png" expire = "2050.1.1" ideology = ms98_fra_socialist_party }
+				}
+				news_event = { id = ms98_succ.14 hours = 1 }
+			}
+			else_if = {
+				limit = { date > 2007.5.15 NOT = { has_country_flag = ms98_succ_FRA_2007 } }
+				set_country_flag = ms98_succ_FRA_2007
+				ms98_consume_deferral_flag = yes
+				set_party_name = { ideology = democratic long_name = FRA_ump_party_long name = FRA_ump_party }
+				if = {
+					limit = { has_character = ms98_FRA_nicolas_sarkozy }
+					add_country_leader_role = {
+						character = ms98_FRA_nicolas_sarkozy
+						promote_leader = yes
+						country_leader = { ideology = ms98_fra_ump_conservatism expire = "2050.1.1.1" }
+					}
+				}
+				else = {
+					create_country_leader = { name = "ms98_FRA_nicolas_sarkozy" picture = "gfx/leaders/FRA/portrait_ms98_FRA_nicolas_sarkozy.png" expire = "2050.1.1" ideology = ms98_fra_ump_conservatism }
+				}
+				news_event = { id = ms98_succ.13 hours = 1 }
+			}
+		}
+	}
+}
+
+# === 6. GER ===
+ms98_check_succession_GER = {
+	if = {
+		limit = { exists = yes is_subject = no has_government = democratic }
+		if = {
+			limit = { has_war = yes }
+			if = {
+				limit = {
+					OR = {
+						AND = { date > 1998.10.26 NOT = { has_country_flag = ms98_succ_GER_1998 } }
+						AND = { date > 2005.11.21 NOT = { has_country_flag = ms98_succ_GER_2005 } }
+					}
+				}
+				ms98_flag_wartime_deferral = yes
+			}
+		}
+		else = {
+			if = {
+				limit = { date > 2005.11.21 NOT = { has_country_flag = ms98_succ_GER_2005 } }
+				set_country_flag = ms98_succ_GER_1998
+				set_country_flag = ms98_succ_GER_2005
+				ms98_consume_deferral_flag = yes
+				set_party_name = { ideology = democratic long_name = GER_democratic_party_long name = GER_democratic_party }
+				if = {
+					limit = { has_character = ms98_GER_angela_merkel }
+					add_country_leader_role = {
+						character = ms98_GER_angela_merkel
+						promote_leader = yes
+						country_leader = { ideology = ms98_ger_christian_democracy expire = "2050.1.1.1" }
+					}
+				}
+				else = {
+					create_country_leader = { name = "ms98_GER_angela_merkel" picture = "gfx/leaders/GER/portrait_ms98_GER_angela_merkel.png" expire = "2050.1.1" ideology = ms98_ger_christian_democracy }
+				}
+				news_event = { id = ms98_succ.17 hours = 1 }
+			}
+			else_if = {
+				limit = { date > 1998.10.26 NOT = { has_country_flag = ms98_succ_GER_1998 } }
+				set_country_flag = ms98_succ_GER_1998
+				ms98_consume_deferral_flag = yes
+				set_party_name = { ideology = democratic long_name = GER_spd_party_long name = GER_spd_party }
+				if = {
+					limit = { has_character = ms98_GER_gerhard_schroeder }
+					add_country_leader_role = {
+						character = ms98_GER_gerhard_schroeder
+						promote_leader = yes
+						country_leader = { ideology = ms98_ger_spd_third_way expire = "2050.1.1.1" }
+					}
+				}
+				else = {
+					create_country_leader = { name = "ms98_GER_gerhard_schroeder" picture = "gfx/leaders/GER/portrait_ms98_GER_gerhard_schroeder.png" expire = "2050.1.1" ideology = ms98_ger_spd_third_way }
+				}
+				news_event = { id = ms98_succ.16 hours = 1 }
+			}
+		}
+	}
+}
+
+# === 7. JAP ===
+ms98_check_succession_JAP = {
+	if = {
+		limit = { exists = yes is_subject = no has_government = democratic }
+		if = {
+			limit = { has_war = yes }
+			if = {
+				limit = {
+					OR = {
+						AND = { date > 1998.7.29 NOT = { has_country_flag = ms98_succ_JAP_1998 } }
+						AND = { date > 2001.4.25 NOT = { has_country_flag = ms98_succ_JAP_2001 } }
+						AND = { date > 2006.9.25 NOT = { has_country_flag = ms98_succ_JAP_2006 } }
+						AND = { date > 2009.9.15 NOT = { has_country_flag = ms98_succ_JAP_2009 } }
+						AND = { date > 2012.12.25 NOT = { has_country_flag = ms98_succ_JAP_2012 } }
+					}
+				}
+				ms98_flag_wartime_deferral = yes
+			}
+		}
+		else = {
+			if = {
+				limit = { date > 2012.12.25 NOT = { has_country_flag = ms98_succ_JAP_2012 } }
+				set_country_flag = ms98_succ_JAP_1998
+				set_country_flag = ms98_succ_JAP_2001
+				set_country_flag = ms98_succ_JAP_2006
+				set_country_flag = ms98_succ_JAP_2009
+				set_country_flag = ms98_succ_JAP_2012
+				ms98_consume_deferral_flag = yes
+				set_party_name = { ideology = democratic long_name = JAP_democratic_party_long name = JAP_democratic_party }
+				if = {
+					limit = { has_character = ms98_JAP_shinzo_abe }
+					add_country_leader_role = {
+						character = ms98_JAP_shinzo_abe
+						promote_leader = yes
+						country_leader = { ideology = ms98_jap_abe_conservatism expire = "2050.1.1.1" }
+					}
+				}
+				else = {
+					create_country_leader = { name = "ms98_JAP_shinzo_abe" picture = "gfx/leaders/JAP/portrait_ms98_JAP_shinzo_abe.png" expire = "2050.1.1" ideology = ms98_jap_abe_conservatism }
+				}
+				news_event = { id = ms98_succ.22 hours = 1 }
+			}
+			else_if = {
+				limit = { date > 2009.9.15 NOT = { has_country_flag = ms98_succ_JAP_2009 } }
+				set_country_flag = ms98_succ_JAP_1998
+				set_country_flag = ms98_succ_JAP_2001
+				set_country_flag = ms98_succ_JAP_2006
+				set_country_flag = ms98_succ_JAP_2009
+				ms98_consume_deferral_flag = yes
+				set_party_name = { ideology = democratic long_name = JAP_dpj_party_long name = JAP_dpj_party }
+				if = {
+					limit = { has_character = ms98_JAP_yukio_hatoyama }
+					add_country_leader_role = {
+						character = ms98_JAP_yukio_hatoyama
+						promote_leader = yes
+						country_leader = { ideology = ms98_jap_dpj_centrism expire = "2050.1.1.1" }
+					}
+				}
+				else = {
+					create_country_leader = { name = "ms98_JAP_yukio_hatoyama" picture = "gfx/leaders/JAP/portrait_ms98_JAP_yukio_hatoyama.png" expire = "2050.1.1" ideology = ms98_jap_dpj_centrism }
+				}
+				news_event = { id = ms98_succ.21 hours = 1 }
+			}
+			else_if = {
+				limit = { date > 2006.9.25 NOT = { has_country_flag = ms98_succ_JAP_2006 } }
+				set_country_flag = ms98_succ_JAP_1998
+				set_country_flag = ms98_succ_JAP_2001
+				set_country_flag = ms98_succ_JAP_2006
+				ms98_consume_deferral_flag = yes
+				set_party_name = { ideology = democratic long_name = JAP_democratic_party_long name = JAP_democratic_party }
+				if = {
+					limit = { has_character = ms98_JAP_shinzo_abe }
+					add_country_leader_role = {
+						character = ms98_JAP_shinzo_abe
+						promote_leader = yes
+						country_leader = { ideology = ms98_jap_abe_conservatism expire = "2050.1.1.1" }
+					}
+				}
+				else = {
+					create_country_leader = { name = "ms98_JAP_shinzo_abe" picture = "gfx/leaders/JAP/portrait_ms98_JAP_shinzo_abe.png" expire = "2050.1.1" ideology = ms98_jap_abe_conservatism }
+				}
+				news_event = { id = ms98_succ.20 hours = 1 }
+			}
+			else_if = {
+				limit = { date > 2001.4.25 NOT = { has_country_flag = ms98_succ_JAP_2001 } }
+				set_country_flag = ms98_succ_JAP_1998
+				set_country_flag = ms98_succ_JAP_2001
+				ms98_consume_deferral_flag = yes
+				set_party_name = { ideology = democratic long_name = JAP_democratic_party_long name = JAP_democratic_party }
+				if = {
+					limit = { has_character = ms98_JAP_junichiro_koizumi }
+					add_country_leader_role = {
+						character = ms98_JAP_junichiro_koizumi
+						promote_leader = yes
+						country_leader = { ideology = ms98_jap_koizumi_reform expire = "2050.1.1.1" }
+					}
+				}
+				else = {
+					create_country_leader = { name = "ms98_JAP_junichiro_koizumi" picture = "gfx/leaders/JAP/portrait_ms98_JAP_junichiro_koizumi.png" expire = "2050.1.1" ideology = ms98_jap_koizumi_reform }
+				}
+				news_event = { id = ms98_succ.19 hours = 1 }
+			}
+			else_if = {
+				limit = { date > 1998.7.29 NOT = { has_country_flag = ms98_succ_JAP_1998 } }
+				set_country_flag = ms98_succ_JAP_1998
+				ms98_consume_deferral_flag = yes
+				set_party_name = { ideology = democratic long_name = JAP_democratic_party_long name = JAP_democratic_party }
+				if = {
+					limit = { has_character = ms98_JAP_keizo_obuchi }
+					add_country_leader_role = {
+						character = ms98_JAP_keizo_obuchi
+						promote_leader = yes
+						country_leader = { ideology = ms98_jap_ldp_conservatism expire = "2050.1.1.1" }
+					}
+				}
+				else = {
+					create_country_leader = { name = "ms98_JAP_keizo_obuchi" picture = "gfx/leaders/JAP/portrait_ms98_JAP_keizo_obuchi.png" expire = "2050.1.1" ideology = ms98_jap_ldp_conservatism }
+				}
+				news_event = { id = ms98_succ.18 hours = 1 }
+			}
+		}
+	}
+}
+
+# === 8. KOR ===
+ms98_check_succession_KOR = {
+	if = {
+		limit = { exists = yes is_subject = no has_government = democratic }
+		if = {
+			limit = { has_war = yes }
+			if = {
+				limit = {
+					OR = {
+						AND = { date > 2003.2.24 NOT = { has_country_flag = ms98_succ_KOR_2003 } }
+						AND = { date > 2008.2.24 NOT = { has_country_flag = ms98_succ_KOR_2008 } }
+						AND = { date > 2013.2.24 NOT = { has_country_flag = ms98_succ_KOR_2013 } }
+						AND = { date > 2017.5.9 NOT = { has_country_flag = ms98_succ_KOR_2017 } }
+					}
+				}
+				ms98_flag_wartime_deferral = yes
+			}
+		}
+		else = {
+			if = {
+				limit = { date > 2017.5.9 NOT = { has_country_flag = ms98_succ_KOR_2017 } }
+				set_country_flag = ms98_succ_KOR_2003
+				set_country_flag = ms98_succ_KOR_2008
+				set_country_flag = ms98_succ_KOR_2013
+				set_country_flag = ms98_succ_KOR_2017
+				ms98_consume_deferral_flag = yes
+				set_party_name = { ideology = democratic long_name = KOR_minjoo_party_long name = KOR_minjoo_party }
+				if = {
+					limit = { has_character = ms98_KOR_moon_jae_in }
+					add_country_leader_role = {
+						character = ms98_KOR_moon_jae_in
+						promote_leader = yes
+						country_leader = { ideology = ms98_kor_progressive_liberal expire = "2050.1.1.1" }
+					}
+				}
+				else = {
+					create_country_leader = { name = "ms98_KOR_moon_jae_in" picture = "gfx/leaders/KOR/portrait_ms98_KOR_moon_jae_in.png" expire = "2050.1.1" ideology = ms98_kor_progressive_liberal }
+				}
+				news_event = { id = ms98_succ.26 hours = 1 }
+			}
+			else_if = {
+				limit = { date > 2013.2.24 NOT = { has_country_flag = ms98_succ_KOR_2013 } }
+				set_country_flag = ms98_succ_KOR_2003
+				set_country_flag = ms98_succ_KOR_2008
+				set_country_flag = ms98_succ_KOR_2013
+				ms98_consume_deferral_flag = yes
+				set_party_name = { ideology = democratic long_name = KOR_saenuri_party_long name = KOR_saenuri_party }
+				if = {
+					limit = { has_character = ms98_KOR_park_geun_hye }
+					add_country_leader_role = {
+						character = ms98_KOR_park_geun_hye
+						promote_leader = yes
+						country_leader = { ideology = ms98_kor_conservative_pragmatism expire = "2050.1.1.1" }
+					}
+				}
+				else = {
+					create_country_leader = { name = "ms98_KOR_park_geun_hye" picture = "gfx/leaders/KOR/portrait_ms98_KOR_park_geun_hye.png" expire = "2050.1.1" ideology = ms98_kor_conservative_pragmatism }
+				}
+				news_event = { id = ms98_succ.25 hours = 1 }
+			}
+			else_if = {
+				limit = { date > 2008.2.24 NOT = { has_country_flag = ms98_succ_KOR_2008 } }
+				set_country_flag = ms98_succ_KOR_2003
+				set_country_flag = ms98_succ_KOR_2008
+				ms98_consume_deferral_flag = yes
+				set_party_name = { ideology = democratic long_name = KOR_gnp_party_long name = KOR_gnp_party }
+				if = {
+					limit = { has_character = ms98_KOR_lee_myung_bak }
+					add_country_leader_role = {
+						character = ms98_KOR_lee_myung_bak
+						promote_leader = yes
+						country_leader = { ideology = ms98_kor_conservative_pragmatism expire = "2050.1.1.1" }
+					}
+				}
+				else = {
+					create_country_leader = { name = "ms98_KOR_lee_myung_bak" picture = "gfx/leaders/KOR/portrait_ms98_KOR_lee_myung_bak.png" expire = "2050.1.1" ideology = ms98_kor_conservative_pragmatism }
+				}
+				news_event = { id = ms98_succ.24 hours = 1 }
+			}
+			else_if = {
+				limit = { date > 2003.2.24 NOT = { has_country_flag = ms98_succ_KOR_2003 } }
+				set_country_flag = ms98_succ_KOR_2003
+				ms98_consume_deferral_flag = yes
+				set_party_name = { ideology = democratic long_name = KOR_uri_party_long name = KOR_uri_party }
+				if = {
+					limit = { has_character = ms98_KOR_roh_moo_hyun }
+					add_country_leader_role = {
+						character = ms98_KOR_roh_moo_hyun
+						promote_leader = yes
+						country_leader = { ideology = ms98_kor_progressive_liberal expire = "2050.1.1.1" }
+					}
+				}
+				else = {
+					create_country_leader = { name = "ms98_KOR_roh_moo_hyun" picture = "gfx/leaders/KOR/portrait_ms98_KOR_roh_moo_hyun.png" expire = "2050.1.1" ideology = ms98_kor_progressive_liberal }
+				}
+				news_event = { id = ms98_succ.23 hours = 1 }
+			}
+		}
+	}
+}
+
+# === 9. CHI ===
+ms98_check_succession_CHI = {
+	if = {
+		limit = { exists = yes is_subject = no has_government = democratic }
+		if = {
+			limit = { has_war = yes }
+			if = {
+				limit = {
+					OR = {
+						AND = { date > 2000.5.19 NOT = { has_country_flag = ms98_succ_CHI_2000 } }
+						AND = { date > 2008.5.19 NOT = { has_country_flag = ms98_succ_CHI_2008 } }
+						AND = { date > 2016.5.19 NOT = { has_country_flag = ms98_succ_CHI_2016 } }
+					}
+				}
+				ms98_flag_wartime_deferral = yes
+			}
+		}
+		else = {
+			if = {
+				limit = { date > 2016.5.19 NOT = { has_country_flag = ms98_succ_CHI_2016 } }
+				set_country_flag = ms98_succ_CHI_2000
+				set_country_flag = ms98_succ_CHI_2008
+				set_country_flag = ms98_succ_CHI_2016
+				ms98_consume_deferral_flag = yes
+				set_party_name = { ideology = democratic long_name = CHI_dpp_party_long name = CHI_dpp_party }
+				if = {
+					limit = { has_character = ms98_CHI_tsai_ing_wen }
+					add_country_leader_role = {
+						character = ms98_CHI_tsai_ing_wen
+						promote_leader = yes
+						country_leader = { ideology = ms98_chi_dpp_localism expire = "2050.1.1.1" }
+					}
+				}
+				else = {
+					create_country_leader = { name = "ms98_CHI_tsai_ing_wen" picture = "gfx/leaders/CHI/portrait_ms98_CHI_tsai_ing_wen.png" expire = "2050.1.1" ideology = ms98_chi_dpp_localism }
+				}
+				news_event = { id = ms98_succ.29 hours = 1 }
+			}
+			else_if = {
+				limit = { date > 2008.5.19 NOT = { has_country_flag = ms98_succ_CHI_2008 } }
+				set_country_flag = ms98_succ_CHI_2000
+				set_country_flag = ms98_succ_CHI_2008
+				ms98_consume_deferral_flag = yes
+				set_party_name = { ideology = democratic long_name = CHI_democratic_party_long name = CHI_democratic_party }
+				if = {
+					limit = { has_character = ms98_CHI_ma_ying_jeou }
+					add_country_leader_role = {
+						character = ms98_CHI_ma_ying_jeou
+						promote_leader = yes
+						country_leader = { ideology = ms98_chi_kmt_reform expire = "2050.1.1.1" }
+					}
+				}
+				else = {
+					create_country_leader = { name = "ms98_CHI_ma_ying_jeou" picture = "gfx/leaders/CHI/portrait_ms98_CHI_ma_ying_jeou.png" expire = "2050.1.1" ideology = ms98_chi_kmt_reform }
+				}
+				news_event = { id = ms98_succ.28 hours = 1 }
+			}
+			else_if = {
+				limit = { date > 2000.5.19 NOT = { has_country_flag = ms98_succ_CHI_2000 } }
+				set_country_flag = ms98_succ_CHI_2000
+				ms98_consume_deferral_flag = yes
+				set_party_name = { ideology = democratic long_name = CHI_dpp_party_long name = CHI_dpp_party }
+				if = {
+					limit = { has_character = ms98_CHI_chen_shui_bian }
+					add_country_leader_role = {
+						character = ms98_CHI_chen_shui_bian
+						promote_leader = yes
+						country_leader = { ideology = ms98_chi_dpp_localism expire = "2050.1.1.1" }
+					}
+				}
+				else = {
+					create_country_leader = { name = "ms98_CHI_chen_shui_bian" picture = "gfx/leaders/CHI/portrait_ms98_CHI_chen_shui_bian.png" expire = "2050.1.1" ideology = ms98_chi_dpp_localism }
+				}
+				news_event = { id = ms98_succ.27 hours = 1 }
+			}
+		}
+	}
+}
+
+# === 10. PRK ===
+ms98_check_succession_PRK = {
+	if = {
+		limit = { exists = yes is_subject = no has_government = communism }
+		if = {
+			limit = { has_war = yes }
+			if = {
+				limit = { date > 2011.12.16 NOT = { has_country_flag = ms98_succ_PRK_2011 } }
+				ms98_flag_wartime_deferral = yes
+			}
+		}
+		else = {
+			if = {
+				limit = { date > 2011.12.16 NOT = { has_country_flag = ms98_succ_PRK_2011 } }
+				set_country_flag = ms98_succ_PRK_2011
+				ms98_consume_deferral_flag = yes
+				set_party_name = { ideology = communism long_name = PRK_communism_party_long name = PRK_communism_party }
+				if = {
+					limit = { has_character = ms98_PRK_kim_jong_un }
+					add_country_leader_role = {
+						character = ms98_PRK_kim_jong_un
+						promote_leader = yes
+						country_leader = { ideology = ms98_prk_juche_socialism expire = "2050.1.1.1" }
+					}
+				}
+				else = {
+					create_country_leader = { name = "ms98_PRK_kim_jong_un" picture = "gfx/leaders/PRK/portrait_ms98_PRK_kim_jong_un.png" expire = "2050.1.1" ideology = ms98_prk_juche_socialism }
+				}
+				news_event = { id = ms98_succ.30 hours = 1 }
+			}
+		}
+	}
+}
+
+# === 11. CAN ===
+ms98_check_succession_CAN = {
+	if = {
+		limit = { exists = yes is_subject = no has_government = democratic }
+		if = {
+			limit = { has_war = yes }
+			if = {
+				limit = {
+					OR = {
+						AND = { date > 2006.2.5 NOT = { has_country_flag = ms98_succ_CAN_2006 } }
+						AND = { date > 2015.11.3 NOT = { has_country_flag = ms98_succ_CAN_2015 } }
+					}
+				}
+				ms98_flag_wartime_deferral = yes
+			}
+		}
+		else = {
+			if = {
+				limit = { date > 2015.11.3 NOT = { has_country_flag = ms98_succ_CAN_2015 } }
+				set_country_flag = ms98_succ_CAN_2006
+				set_country_flag = ms98_succ_CAN_2015
+				ms98_consume_deferral_flag = yes
+				set_party_name = { ideology = democratic long_name = CAN_democratic_party_long name = CAN_democratic_party }
+				if = {
+					limit = { has_character = ms98_CAN_justin_trudeau }
+					add_country_leader_role = {
+						character = ms98_CAN_justin_trudeau
+						promote_leader = yes
+						country_leader = { ideology = ms98_can_liberal_centrism expire = "2050.1.1.1" }
+					}
+				}
+				else = {
+					create_country_leader = { name = "ms98_CAN_justin_trudeau" picture = "gfx/leaders/CAN/portrait_ms98_CAN_justin_trudeau.png" expire = "2050.1.1" ideology = ms98_can_liberal_centrism }
+				}
+				news_event = { id = ms98_succ.32 hours = 1 }
+			}
+			else_if = {
+				limit = { date > 2006.2.5 NOT = { has_country_flag = ms98_succ_CAN_2006 } }
+				set_country_flag = ms98_succ_CAN_2006
+				ms98_consume_deferral_flag = yes
+				set_party_name = { ideology = democratic long_name = CAN_conservative_party_long name = CAN_conservative_party }
+				if = {
+					limit = { has_character = ms98_CAN_stephen_harper }
+					add_country_leader_role = {
+						character = ms98_CAN_stephen_harper
+						promote_leader = yes
+						country_leader = { ideology = ms98_can_conservatism expire = "2050.1.1.1" }
+					}
+				}
+				else = {
+					create_country_leader = { name = "ms98_CAN_stephen_harper" picture = "gfx/leaders/CAN/portrait_ms98_CAN_stephen_harper.png" expire = "2050.1.1" ideology = ms98_can_conservatism }
+				}
+				news_event = { id = ms98_succ.31 hours = 1 }
+			}
+		}
+	}
+}
+
+# === 12. AST ===
+ms98_check_succession_AST = {
+	if = {
+		limit = { exists = yes is_subject = no has_government = democratic }
+		if = {
+			limit = { has_war = yes }
+			if = {
+				limit = {
+					OR = {
+						AND = { date > 2007.12.2 NOT = { has_country_flag = ms98_succ_AST_2007 } }
+						AND = { date > 2013.9.17 NOT = { has_country_flag = ms98_succ_AST_2013 } }
+						AND = { date > 2018.8.23 NOT = { has_country_flag = ms98_succ_AST_2018 } }
+					}
+				}
+				ms98_flag_wartime_deferral = yes
+			}
+		}
+		else = {
+			if = {
+				limit = { date > 2018.8.23 NOT = { has_country_flag = ms98_succ_AST_2018 } }
+				set_country_flag = ms98_succ_AST_2007
+				set_country_flag = ms98_succ_AST_2013
+				set_country_flag = ms98_succ_AST_2018
+				ms98_consume_deferral_flag = yes
+				set_party_name = { ideology = democratic long_name = AST_democratic_party_long name = AST_democratic_party }
+				if = {
+					limit = { has_character = ms98_AST_scott_morrison }
+					add_country_leader_role = {
+						character = ms98_AST_scott_morrison
+						promote_leader = yes
+						country_leader = { ideology = ms98_ast_liberal_coalition expire = "2050.1.1.1" }
+					}
+				}
+				else = {
+					create_country_leader = { name = "ms98_AST_scott_morrison" picture = "gfx/leaders/AST/portrait_ms98_AST_scott_morrison.png" expire = "2050.1.1" ideology = ms98_ast_liberal_coalition }
+				}
+				news_event = { id = ms98_succ.35 hours = 1 }
+			}
+			else_if = {
+				limit = { date > 2013.9.17 NOT = { has_country_flag = ms98_succ_AST_2013 } }
+				set_country_flag = ms98_succ_AST_2007
+				set_country_flag = ms98_succ_AST_2013
+				ms98_consume_deferral_flag = yes
+				set_party_name = { ideology = democratic long_name = AST_democratic_party_long name = AST_democratic_party }
+				if = {
+					limit = { has_character = ms98_AST_tony_abbott }
+					add_country_leader_role = {
+						character = ms98_AST_tony_abbott
+						promote_leader = yes
+						country_leader = { ideology = ms98_ast_liberal_coalition expire = "2050.1.1.1" }
+					}
+				}
+				else = {
+					create_country_leader = { name = "ms98_AST_tony_abbott" picture = "gfx/leaders/AST/portrait_ms98_AST_tony_abbott.png" expire = "2050.1.1" ideology = ms98_ast_liberal_coalition }
+				}
+				news_event = { id = ms98_succ.34 hours = 1 }
+			}
+			else_if = {
+				limit = { date > 2007.12.2 NOT = { has_country_flag = ms98_succ_AST_2007 } }
+				set_country_flag = ms98_succ_AST_2007
+				ms98_consume_deferral_flag = yes
+				set_party_name = { ideology = democratic long_name = AST_labor_party_long name = AST_labor_party }
+				if = {
+					limit = { has_character = ms98_AST_kevin_rudd }
+					add_country_leader_role = {
+						character = ms98_AST_kevin_rudd
+						promote_leader = yes
+						country_leader = { ideology = ms98_ast_labor_centrism expire = "2050.1.1.1" }
+					}
+				}
+				else = {
+					create_country_leader = { name = "ms98_AST_kevin_rudd" picture = "gfx/leaders/AST/portrait_ms98_AST_kevin_rudd.png" expire = "2050.1.1" ideology = ms98_ast_labor_centrism }
+				}
+				news_event = { id = ms98_succ.33 hours = 1 }
+			}
+		}
+	}
+}

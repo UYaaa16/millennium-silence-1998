@@ -1,0 +1,87 @@
+on_actions = {
+	on_daily_PRC = {
+		effect = {
+			# === 12 PRC Era Major Events (Historical Date OR Gameplay Milestone Dual Trigger) ===
+			if = { limit = { date > 2002.1.1 NOT = { has_global_flag = ms98_era_1_fired } } set_global_flag = ms98_era_1_fired country_event = { id = ms98_era.1 } }
+			if = { limit = { date > 2003.3.15 NOT = { has_global_flag = ms98_era_2_fired } } set_global_flag = ms98_era_2_fired country_event = { id = ms98_era.2 } }
+			if = { limit = { date > 2003.10.15 NOT = { has_global_flag = ms98_era_3_fired } } set_global_flag = ms98_era_3_fired country_event = { id = ms98_era.3 } }
+			if = { limit = { date > 2004.7.1 NOT = { has_global_flag = ms98_era_4_fired } } set_global_flag = ms98_era_4_fired country_event = { id = ms98_era.4 } }
+			if = { limit = { date > 2008.5.12 NOT = { has_global_flag = ms98_era_5_fired } } set_global_flag = ms98_era_5_fired country_event = { id = ms98_era.5 } }
+			if = { limit = { date > 2008.8.8 NOT = { has_global_flag = ms98_era_6_fired } } set_global_flag = ms98_era_6_fired country_event = { id = ms98_era.6 } }
+			if = { limit = { date > 2008.9.15 NOT = { has_global_flag = ms98_era_7_fired } } set_global_flag = ms98_era_7_fired country_event = { id = ms98_era.7 } }
+			if = { limit = { date > 2009.10.1 NOT = { has_global_flag = ms98_era_8_fired } } set_global_flag = ms98_era_8_fired country_event = { id = ms98_era.8 } }
+			if = {
+				limit = {
+					OR = {
+						date > 2011.1.11
+						has_tech = ms98_air_gen5_plus_fighter
+						has_global_flag = ms98_race_stealth_prc_won
+					}
+					NOT = { has_global_flag = ms98_era_9_fired }
+				}
+				set_global_flag = ms98_era_9_fired
+				country_event = { id = ms98_era.9 }
+			}
+			if = {
+				limit = {
+					OR = {
+						date > 2012.9.25
+						AND = {
+							has_country_flag = ms98_varyag_commissioned
+							date > 2006.1.1
+						}
+						has_global_flag = ms98_race_carrier_prc_won
+					}
+					NOT = { has_global_flag = ms98_era_10_fired }
+				}
+				set_global_flag = ms98_era_10_fired
+				country_event = { id = ms98_era.10 }
+			}
+			if = {
+				limit = {
+					OR = {
+						date > 2013.9.7
+						has_global_flag = ms98_war2_prc_victory
+						AND = {
+							has_global_flag = ms98_cw_prc_won_eurasia
+							has_global_flag = ms98_cw_prc_won_mideast
+						}
+					}
+					NOT = { has_global_flag = ms98_era_11_fired }
+				}
+				set_global_flag = ms98_era_11_fired
+				country_event = { id = ms98_era.11 }
+			}
+			if = { limit = { date > 2019.10.1 NOT = { has_global_flag = ms98_era_12_fired } } set_global_flag = ms98_era_12_fired country_event = { id = ms98_era.12 } }
+
+			# === 12 Global News Events (2002-2020) ===
+			if = { limit = { date > 2002.1.2 NOT = { has_global_flag = ms98_era_news_1_fired } } set_global_flag = ms98_era_news_1_fired news_event = { id = ms98_era_news.1 } }
+			if = { limit = { date > 2003.3.20 NOT = { has_global_flag = ms98_era_news_2_fired } } set_global_flag = ms98_era_news_2_fired news_event = { id = ms98_era_news.2 } }
+			if = { limit = { date > 2004.12.26 NOT = { has_global_flag = ms98_era_news_3_fired } } set_global_flag = ms98_era_news_3_fired news_event = { id = ms98_era_news.3 } }
+			if = {
+				limit = { date > 2006.10.9 NOT = { has_global_flag = ms98_era_news_4_fired } }
+				set_global_flag = ms98_era_news_4_fired
+				if = { limit = { country_exists = PRK } PRK = { add_war_support = 0.05 } }
+				news_event = { id = ms98_era_news.4 }
+			}
+			if = { limit = { date > 2008.8.9 NOT = { has_global_flag = ms98_era_news_5_fired } } set_global_flag = ms98_era_news_5_fired news_event = { id = ms98_era_news.5 } }
+			if = { limit = { date > 2010.8.16 NOT = { has_global_flag = ms98_era_news_6_fired } } set_global_flag = ms98_era_news_6_fired news_event = { id = ms98_era_news.6 } }
+			if = {
+				limit = { date > 2011.3.11 NOT = { has_global_flag = ms98_era_news_7_fired } }
+				set_global_flag = ms98_era_news_7_fired
+				if = { limit = { country_exists = JAP } JAP = { add_timed_idea = { idea = ms98_era_fukushima_shock_idea days = 120 } } }
+				news_event = { id = ms98_era_news.7 }
+			}
+			if = { limit = { date > 2014.3.18 NOT = { has_global_flag = ms98_era_news_8_fired } } set_global_flag = ms98_era_news_8_fired news_event = { id = ms98_era_news.8 } }
+			if = { limit = { date > 2015.9.3 NOT = { has_global_flag = ms98_era_news_9_fired } } set_global_flag = ms98_era_news_9_fired news_event = { id = ms98_era_news.9 } }
+			if = {
+				limit = { date > 2016.6.24 NOT = { has_global_flag = ms98_era_news_10_fired } }
+				set_global_flag = ms98_era_news_10_fired
+				if = { limit = { country_exists = ENG } ENG = { add_timed_idea = { idea = ms98_era_brexit_turmoil_idea days = 120 } } }
+				news_event = { id = ms98_era_news.10 }
+			}
+			if = { limit = { date > 2018.3.22 NOT = { has_global_flag = ms98_era_news_11_fired } } set_global_flag = ms98_era_news_11_fired news_event = { id = ms98_era_news.11 } }
+			if = { limit = { date > 2020.1.23 NOT = { has_global_flag = ms98_era_news_12_fired } } set_global_flag = ms98_era_news_12_fired news_event = { id = ms98_era_news.12 } }
+		}
+	}
+}

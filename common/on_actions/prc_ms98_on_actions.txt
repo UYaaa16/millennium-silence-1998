@@ -201,7 +201,16 @@ on_actions = {
 						rangers_tech = 1
 					}
 				}
+				if = {
+					limit = {
+						NOT = { is_special_project_completed = sp:sp_air_radar }
+					}
+					complete_special_project = {
+						project = sp:sp_air_radar
+					}
+				}
 			}
+			set_global_flag = ms98_radar_sp_synced_v1
 			# 0A. 二线区域与发达国家（32国）均衡 1997-98 现代化起步科技包
 			every_country = {
 				limit = {
@@ -643,6 +652,47 @@ on_actions = {
 				limit = { date > 1999.12.30 NOT = { has_global_flag = ms98_wnews_kremlin_fired } }
 				set_global_flag = ms98_wnews_kremlin_fired
 				news_event = { id = ms98_world.12 }
+			}
+		}
+	}
+
+	on_weekly_PRC = {
+		effect = {
+			# 九八特大抗洪：三阶段洪峰持续冲刷干堤稳固度（首波-3/周、二波-4/周、终波-5/周）
+			if = {
+				limit = { has_country_flag = ms98_flood_98_active }
+				if = {
+					limit = { has_active_mission = ms98_flood_wave_1_wuhan }
+					add_to_variable = { var = ms98_flood_levee value = -3 }
+				}
+				else_if = {
+					limit = { has_active_mission = ms98_flood_wave_2_jiujiang }
+					add_to_variable = { var = ms98_flood_levee value = -4 }
+				}
+				else_if = {
+					limit = { has_active_mission = ms98_flood_wave_3_harbin }
+					add_to_variable = { var = ms98_flood_levee value = -5 }
+				}
+				clamp_variable = { var = ms98_flood_levee min = 0 max = 100 }
+			}
+		}
+	}
+
+	on_daily = {
+		effect = {
+			if = {
+				limit = {
+					NOT = { has_global_flag = ms98_radar_sp_synced_v1 }
+				}
+				set_global_flag = ms98_radar_sp_synced_v1
+				every_country = {
+					limit = {
+						NOT = { is_special_project_completed = sp:sp_air_radar }
+					}
+					complete_special_project = {
+						project = sp:sp_air_radar
+					}
+				}
 			}
 		}
 	}

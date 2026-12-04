@@ -40,12 +40,13 @@ ms98_trigger_war1_prc_victory = {
 		set_global_flag = ms98_war1_ended
 		set_global_flag = ms98_war1_prc_victory
 		set_global_flag = ms98_interwar_active
-		set_global_flag = { flag = ms98_interwar_truce_active days = 2190 value = 1 }
-		set_global_flag = { flag = ms98_interwar_escalation_cooldown days = 2920 value = 1 }
+		set_global_flag = { flag = ms98_interwar_truce_active days = 900 value = 1 }
+		set_global_flag = { flag = ms98_interwar_escalation_cooldown days = 1640 value = 1 }
 		set_global_flag = ms98_interwar_pacing_v2_synced
-		news_event = { id = ms98_interwar_exp.1 days = 1095 }
-		news_event = { id = ms98_interwar_exp.2 days = 1825 }
+		news_event = { id = ms98_interwar_exp.1 days = 450 }
+		news_event = { id = ms98_interwar_exp.2 days = 900 }
 		ms98_act3_cleanup_war1_spirits = yes
+		ms98_cw_init_interwar_coldwar = yes
 
 		every_country = {
 			limit = {
@@ -173,12 +174,13 @@ ms98_trigger_war1_prc_defeat = {
 		set_global_flag = ms98_war1_ended
 		set_global_flag = ms98_war1_prc_defeat
 		set_global_flag = ms98_interwar_active
-		set_global_flag = { flag = ms98_interwar_truce_active days = 2190 value = 1 }
-		set_global_flag = { flag = ms98_interwar_escalation_cooldown days = 2920 value = 1 }
+		set_global_flag = { flag = ms98_interwar_truce_active days = 900 value = 1 }
+		set_global_flag = { flag = ms98_interwar_escalation_cooldown days = 1640 value = 1 }
 		set_global_flag = ms98_interwar_pacing_v2_synced
-		news_event = { id = ms98_interwar_exp.1 days = 1095 }
-		news_event = { id = ms98_interwar_exp.2 days = 1825 }
+		news_event = { id = ms98_interwar_exp.1 days = 450 }
+		news_event = { id = ms98_interwar_exp.2 days = 900 }
 		ms98_act3_cleanup_war1_spirits = yes
+		ms98_cw_init_interwar_coldwar = yes
 
 		every_country = {
 			limit = {
@@ -571,12 +573,24 @@ ms98_launch_war2_showdown = {
 			}
 		}
 
-		# Ensure USA & Pacific allies ready for War 2
+		# Ensure USA & Pacific allies ready for War 2 (respecting Interwar Cold War sphere locks)
 		if = {
 			limit = { USA = { is_faction_leader = yes } }
 			every_country = {
 				limit = {
 					OR = { tag = AST tag = PHI tag = JAP tag = KOR tag = VIN tag = RAJ tag = PAK tag = BAN }
+					NOT = {
+						AND = {
+							OR = { tag = PHI tag = VIN }
+							has_global_flag = ms98_cw_prc_won_asean
+						}
+					}
+					NOT = {
+						AND = {
+							tag = PAK
+							has_global_flag = ms98_cw_prc_won_mideast
+						}
+					}
 					is_in_faction = no
 					is_subject = no
 					NOT = { has_war_with = USA }
@@ -584,6 +598,40 @@ ms98_launch_war2_showdown = {
 				USA = { add_to_faction = PREV }
 			}
 		}
+		if = {
+			limit = {
+				has_global_flag = ms98_cw_prc_won_eurasia
+				country_exists = SOV
+				SOV = {
+					is_in_faction_with = USA
+					NOT = { has_war_with = PRC }
+				}
+			}
+			SOV = { leave_faction = yes }
+		}
+		if = {
+			limit = {
+				has_global_flag = ms98_cw_prc_won_mideast
+				country_exists = PAK
+				PAK = {
+					is_subject = no
+					NOT = { has_war_with = PRC }
+					NOT = { is_in_faction_with = USA }
+				}
+			}
+			if = {
+				limit = { PRC = { is_faction_leader = yes } }
+				PRC = { add_to_faction = PAK }
+			}
+			else = {
+				PRC = {
+					give_guarantee = PAK
+					send_equipment = { equipment = infantry_equipment amount = 1500 target = PAK }
+				}
+				PAK = { add_fuel = 15000 }
+			}
+		}
+		clr_global_flag = ms98_cw_early_war2_lock
 
 		ms98_ensure_nato_expeditionary_templates = yes
 		every_country = {

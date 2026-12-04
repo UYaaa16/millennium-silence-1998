@@ -1,0 +1,556 @@
+add_namespace = ms98_era
+add_namespace = ms98_era_news
+
+# === 1. 2002.1.1 入世制造业大爆发 ===
+country_event = {
+	id = ms98_era.1
+	title = ms98_era.1.t
+	desc = ms98_era.1.d
+	picture = GFX_report_event_ms98_hk_finance
+	is_triggered_only = yes
+
+	option = {
+		name = ms98_era.1.a
+		ai_chance = { factor = 60 }
+		random_owned_controlled_state = {
+			limit = { is_core_of = PRC }
+			add_extra_state_shared_building_slots = 2
+			add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+		}
+		add_political_power = 40
+	}
+
+	option = {
+		name = ms98_era.1.b
+		ai_chance = { factor = 40 }
+		army_experience = 25
+		navy_experience = 25
+		add_stability = 0.03
+	}
+}
+
+# === 2. 2003.3.15 非典公共卫生大考 ===
+country_event = {
+	id = ms98_era.2
+	title = ms98_era.2.t
+	desc = ms98_era.2.d
+	picture = GFX_report_event_ms98_flood98
+	is_triggered_only = yes
+
+	option = {
+		name = ms98_era.2.a
+		ai_chance = { factor = 80 }
+		add_political_power = -25
+		add_stability = 0.04
+		add_timed_idea = { idea = ms98_era_sars_response_idea days = 365 }
+	}
+
+	option = {
+		name = ms98_era.2.b
+		ai_chance = { factor = 20 }
+		add_stability = -0.03
+		add_political_power = 15
+	}
+}
+
+# === 3. 2003.10.15 神舟五号载人航天突破 ===
+country_event = {
+	id = ms98_era.3
+	title = ms98_era.3.t
+	desc = ms98_era.3.d
+	picture = GFX_report_event_ms98_starfire
+	is_triggered_only = yes
+
+	option = {
+		name = ms98_era.3.a
+		ai_chance = { factor = 60 }
+		air_experience = 30
+		add_stability = 0.05
+		add_war_support = 0.05
+	}
+
+	option = {
+		name = ms98_era.3.b
+		ai_chance = { factor = 40 }
+		add_political_power = 45
+		add_stability = 0.05
+	}
+}
+
+# === 4. 青藏铁路工程与全线贯通 ===
+country_event = {
+	id = ms98_era.4
+	title = ms98_era.4.t
+	desc = ms98_era.4.d
+	picture = GFX_report_event_ms98_qinghai_tibet
+	is_triggered_only = yes
+
+	option = {
+		name = ms98_era.4.a
+		set_country_flag = ms98_era_tibet_rail_open
+		if = {
+			limit = { controls_state = 604 }
+			604 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
+		}
+		army_experience = 20
+		add_stability = 0.03
+	}
+}
+
+# === 5. 2008.5.12 汶川大地震全国抢险动员（90 天限时危机链） ===
+country_event = {
+	id = ms98_era.5
+	title = ms98_era.5.t
+	desc = ms98_era.5.d
+	picture = GFX_report_event_ms98_wenchuan
+	is_triggered_only = yes
+
+	immediate = {
+		hidden_effect = {
+			if = {
+				limit = { controls_state = 605 }
+				605 = { damage_building = { type = infrastructure damage = 2 } }
+			}
+			set_variable = { var = ms98_era_wenchuan_relief value = 0 }
+			set_country_flag = ms98_era_wenchuan_active
+			add_ideas = ms98_era_wenchuan_crisis_idea
+		}
+	}
+
+	option = {
+		name = ms98_era.5.a
+		ai_chance = { factor = 85 }
+		add_political_power = -25
+		add_war_support = 0.06
+		army_experience = 25
+		custom_effect_tooltip = ms98_era_wenchuan_open_tt
+	}
+
+	option = {
+		name = ms98_era.5.b
+		ai_chance = { factor = 15 }
+		add_political_power = -10
+		add_stability = 0.02
+		custom_effect_tooltip = ms98_era_wenchuan_open_tt
+	}
+}
+
+# === 6. 2008.8.8 北京奥运盛会（含战时条件叙事） ===
+country_event = {
+	id = ms98_era.6
+	title = ms98_era.6.t
+	desc = {
+		text = ms98_era.6.d_war
+		trigger = { has_war = yes }
+	}
+	desc = {
+		text = ms98_era.6.d
+		trigger = { has_war = no }
+	}
+	picture = GFX_report_event_ms98_beijing2008
+	is_triggered_only = yes
+
+	option = {
+		name = ms98_era.6.a
+		ai_chance = { factor = 60 }
+		if = {
+			limit = { has_war = no }
+			add_stability = 0.08
+			add_political_power = 65
+		}
+		else = {
+			add_war_support = 0.08
+			air_experience = 30
+		}
+	}
+
+	option = {
+		name = ms98_era.6.b
+		ai_chance = { factor = 40 }
+		if = {
+			limit = { controls_state = 608 }
+			608 = {
+				add_building_construction = { type = infrastructure level = 1 instant_build = yes }
+				add_building_construction = { type = anti_air_building level = 1 instant_build = yes }
+			}
+		}
+		add_war_support = 0.05
+	}
+}
+
+# === 7. 2008.9.15 全球金融海啸与四万亿基建 ===
+country_event = {
+	id = ms98_era.7
+	title = ms98_era.7.t
+	desc = ms98_era.7.d
+	picture = GFX_report_event_ms98_gfc_4trillion
+	is_triggered_only = yes
+
+	immediate = {
+		hidden_effect = {
+			every_country = {
+				limit = {
+					OR = { tag = USA tag = ENG tag = FRA tag = GER }
+					exists = yes
+				}
+				add_timed_idea = { idea = ms98_era_gfc_shock_idea days = 180 }
+			}
+		}
+	}
+
+	option = {
+		name = ms98_era.7.a
+		ai_chance = { factor = 80 }
+		add_political_power = -25
+		set_country_flag = ms98_era_4trillion_open
+		add_timed_idea = { idea = ms98_era_4trillion_boom_idea days = 365 }
+		custom_effect_tooltip = ms98_era_4trillion_open_tt
+	}
+
+	option = {
+		name = ms98_era.7.b
+		ai_chance = { factor = 20 }
+		add_political_power = 60
+		add_stability = 0.05
+	}
+}
+
+# === 8. 2009.10.1 建国六十周年大阅兵 ===
+country_event = {
+	id = ms98_era.8
+	title = ms98_era.8.t
+	desc = ms98_era.8.d
+	picture = GFX_report_event_ms98_parade60
+	is_triggered_only = yes
+
+	option = {
+		name = ms98_era.8.a
+		army_experience = 35
+		navy_experience = 35
+		air_experience = 35
+		add_war_support = 0.06
+		add_political_power = 40
+		add_timed_idea = { idea = ms98_era_parade_deterrence_idea days = 180 }
+	}
+}
+
+# === 9. 歼-20隐身战机首飞（支持科技/军备竞赛提前触发） ===
+country_event = {
+	id = ms98_era.9
+	title = ms98_era.9.t
+	desc = ms98_era.9.d
+	picture = GFX_report_event_ms98_j20_flight
+	is_triggered_only = yes
+
+	option = {
+		name = ms98_era.9.a
+		air_experience = 60
+		add_war_support = 0.05
+		add_political_power = 30
+		add_tech_bonus = { name = ms98_era_j20_bonus bonus = 1.0 uses = 1 category = air_equipment }
+		add_timed_idea = { idea = ms98_era_j20_wing_idea days = 365 }
+	}
+}
+
+# === 10. 航母入列（与瓦良格号链动态联动：已成辽宁则直接服役“17 山东舰”） ===
+country_event = {
+	id = ms98_era.10
+	title = {
+		text = ms98_era.10.t_shandong
+		trigger = { has_country_flag = ms98_varyag_commissioned }
+	}
+	title = {
+		text = ms98_era.10.t
+		trigger = { NOT = { has_country_flag = ms98_varyag_commissioned } }
+	}
+	desc = {
+		text = ms98_era.10.d_shandong
+		trigger = { has_country_flag = ms98_varyag_commissioned }
+	}
+	desc = {
+		text = ms98_era.10.d
+		trigger = { NOT = { has_country_flag = ms98_varyag_commissioned } }
+	}
+	picture = GFX_report_event_ms98_liaoning_cv
+	is_triggered_only = yes
+
+	option = {
+		name = ms98_era.10.a
+		if = {
+			limit = { has_country_flag = ms98_varyag_commissioned }
+			if = {
+				limit = { has_dlc = "Man the Guns" }
+				set_technology = { improved_ship_hull_carrier = 1 }
+				create_equipment_variant = {
+					name = "002型 山东级航母"
+					type = ship_hull_carrier_2
+					parent_version = 0
+					modules = {
+						fixed_ship_deck_slot_1 = ship_deck_space
+						fixed_ship_deck_slot_2 = ship_deck_space
+						fixed_ship_anti_air_slot = ship_anti_air_2
+						fixed_ship_radar_slot = ship_radar_1
+						fixed_ship_engine_slot = carrier_ship_engine_2
+						fixed_ship_secondaries_slot = dp_ship_secondaries_2
+						fixed_ship_armor_slot = ship_armor_cruiser_2
+						front_1_custom_slot = ship_deck_space
+						mid_1_custom_slot = ship_armor_carrier_deck
+					}
+				}
+				create_ship = {
+					name = "17 山东舰"
+					type = ship_hull_carrier_2
+					equipment_variant = "002型 山东级航母"
+					creator = PRC
+				}
+			}
+			else = {
+				set_technology = { improved_carrier = 1 }
+				create_equipment_variant = {
+					name = "002型 山东级航母"
+					type = carrier_2
+					upgrades = {
+						ship_deckspace_upgrade = 3
+						carrier_armor_upgrade = 2
+						ship_engine_upgrade = 2
+						ship_anti_air_upgrade = 2
+					}
+				}
+				create_ship = {
+					name = "17 山东舰"
+					type = carrier_2
+					equipment_variant = "002型 山东级航母"
+					creator = PRC
+				}
+			}
+		}
+		else = {
+			set_country_flag = ms98_varyag_commissioned
+			if = {
+				limit = { has_dlc = "Man the Guns" }
+				set_technology = { improved_ship_hull_carrier = 1 }
+				create_equipment_variant = {
+					name = "001型 辽宁级航母"
+					type = ship_hull_carrier_2
+					parent_version = 0
+					modules = {
+						fixed_ship_deck_slot_1 = ship_deck_space
+						fixed_ship_deck_slot_2 = ship_deck_space
+						fixed_ship_anti_air_slot = ship_anti_air_2
+						fixed_ship_radar_slot = ship_radar_1
+						fixed_ship_engine_slot = carrier_ship_engine_2
+						fixed_ship_secondaries_slot = dp_ship_secondaries_2
+						fixed_ship_armor_slot = ship_armor_cruiser_2
+						front_1_custom_slot = ship_deck_space
+						mid_1_custom_slot = ship_armor_carrier_deck
+					}
+				}
+				create_ship = {
+					name = "16 辽宁舰"
+					type = ship_hull_carrier_2
+					equipment_variant = "001型 辽宁级航母"
+					creator = PRC
+				}
+			}
+			else = {
+				set_technology = { improved_carrier = 1 }
+				create_equipment_variant = {
+					name = "001型 辽宁级航母"
+					type = carrier_2
+					upgrades = {
+						ship_deckspace_upgrade = 2
+						carrier_armor_upgrade = 2
+						ship_engine_upgrade = 2
+						ship_anti_air_upgrade = 2
+					}
+				}
+				create_ship = {
+					name = "16 辽宁舰"
+					type = carrier_2
+					equipment_variant = "001型 辽宁级航母"
+					creator = PRC
+				}
+			}
+		}
+		navy_experience = 50
+		add_war_support = 0.05
+		add_political_power = 30
+		add_timed_idea = { idea = ms98_era_dual_carrier_idea days = 365 }
+	}
+}
+
+# === 11. 丝绸之路与海上丝路倡议（解锁一带一路决议工程） ===
+country_event = {
+	id = ms98_era.11
+	title = ms98_era.11.t
+	desc = ms98_era.11.d
+	picture = GFX_report_event_ms98_belt_road
+	is_triggered_only = yes
+
+	option = {
+		name = ms98_era.11.a
+		ai_chance = { factor = 75 }
+		set_country_flag = ms98_era_bri_open
+		add_political_power = 40
+		custom_effect_tooltip = ms98_era_bri_open_tt
+		if = {
+			limit = {
+				has_global_flag = ms98_cw_overhaul_v1_init
+				has_global_flag = ms98_interwar_active
+				NOT = { has_global_flag = ms98_war2_started }
+			}
+			add_to_variable = { var = ms98_cw_inf_eurasia value = 1 }
+			add_to_variable = { var = ms98_cw_inf_mideast value = 1 }
+			custom_effect_tooltip = ms98_era_bri_inf_tt
+			ms98_cw_check_sphere_locks = yes
+		}
+	}
+
+	option = {
+		name = ms98_era.11.b
+		ai_chance = { factor = 25 }
+		add_political_power = 65
+		add_stability = 0.05
+	}
+}
+
+# === 12. 2019.10.1 建国七十周年阅兵与嫦娥四号 ===
+country_event = {
+	id = ms98_era.12
+	title = ms98_era.12.t
+	desc = ms98_era.12.d
+	picture = GFX_report_event_ms98_parade70_change4
+	is_triggered_only = yes
+
+	option = {
+		name = ms98_era.12.a
+		army_experience = 50
+		navy_experience = 50
+		air_experience = 50
+		add_war_support = 0.08
+		add_stability = 0.08
+		add_political_power = 50
+		add_timed_idea = { idea = ms98_era_parade_deterrence_idea days = 365 }
+	}
+}
+
+# === 12 条全球新闻大事件 ===
+news_event = {
+	id = ms98_era_news.1
+	title = ms98_era_news.1.t
+	desc = ms98_era_news.1.d
+	picture = GFX_report_event_ms98_world_euro_launch
+	major = yes
+	is_triggered_only = yes
+	option = { name = ms98_era_news.a }
+}
+
+news_event = {
+	id = ms98_era_news.2
+	title = ms98_era_news.2.t
+	desc = ms98_era_news.2.d
+	picture = GFX_report_event_ms98_world_desert_fox
+	major = yes
+	is_triggered_only = yes
+	option = { name = ms98_era_news.a }
+}
+
+news_event = {
+	id = ms98_era_news.3
+	title = ms98_era_news.3.t
+	desc = ms98_era_news.3.d
+	picture = GFX_report_event_ms98_world_south_asia
+	major = yes
+	is_triggered_only = yes
+	option = { name = ms98_era_news.a }
+}
+
+news_event = {
+	id = ms98_era_news.4
+	title = ms98_era_news.4.t
+	desc = ms98_era_news.4.d
+	picture = GFX_report_event_ms98_news_korea_spark
+	major = yes
+	is_triggered_only = yes
+	option = { name = ms98_era_news.a }
+}
+
+news_event = {
+	id = ms98_era_news.5
+	title = ms98_era_news.5.t
+	desc = ms98_era_news.5.d
+	picture = GFX_report_event_ms98_news_rus_nato
+	major = yes
+	is_triggered_only = yes
+	option = { name = ms98_era_news.a }
+}
+
+news_event = {
+	id = ms98_era_news.6
+	title = ms98_era_news.6.t
+	desc = ms98_era_news.6.d
+	picture = GFX_report_event_ms98_hk_finance
+	major = yes
+	is_triggered_only = yes
+	option = { name = ms98_era_news.a }
+}
+
+news_event = {
+	id = ms98_era_news.7
+	title = ms98_era_news.7.t
+	desc = ms98_era_news.7.d
+	picture = GFX_report_event_ms98_world_nagano
+	major = yes
+	is_triggered_only = yes
+	option = { name = ms98_era_news.a }
+}
+
+news_event = {
+	id = ms98_era_news.8
+	title = ms98_era_news.8.t
+	desc = ms98_era_news.8.d
+	picture = GFX_report_event_ms98_news_rus_nato
+	major = yes
+	is_triggered_only = yes
+	option = { name = ms98_era_news.a }
+}
+
+news_event = {
+	id = ms98_era_news.9
+	title = ms98_era_news.9.t
+	desc = ms98_era_news.9.d
+	picture = GFX_report_event_ms98_parade50
+	major = yes
+	is_triggered_only = yes
+	option = { name = ms98_era_news.a }
+}
+
+news_event = {
+	id = ms98_era_news.10
+	title = ms98_era_news.10.t
+	desc = ms98_era_news.10.d
+	picture = GFX_report_event_ms98_world_euro_launch
+	major = yes
+	is_triggered_only = yes
+	option = { name = ms98_era_news.a }
+}
+
+news_event = {
+	id = ms98_era_news.11
+	title = ms98_era_news.11.t
+	desc = ms98_era_news.11.d
+	picture = GFX_report_event_ms98_hk_finance
+	major = yes
+	is_triggered_only = yes
+	option = { name = ms98_era_news.a }
+}
+
+news_event = {
+	id = ms98_era_news.12
+	title = ms98_era_news.12.t
+	desc = ms98_era_news.12.d
+	picture = GFX_report_event_ms98_news_y2k
+	major = yes
+	is_triggered_only = yes
+	option = { name = ms98_era_news.a }
+}

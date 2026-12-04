@@ -139,10 +139,38 @@ ms98_debug_reset_act3 = {
 	clr_global_flag = ms98_war2_prc_victory
 	clr_global_flag = ms98_d4_shattered
 	clr_global_flag = ms98_postwar_crises_active
+	clr_global_flag = ms98_cw_overhaul_v1_init
+	clr_global_flag = ms98_cw_early_war2_lock
+	clr_global_flag = ms98_cw_tension_100_fired
+	clr_global_flag = ms98_cw_prc_won_eurasia
+	clr_global_flag = ms98_cw_prc_won_asean
+	clr_global_flag = ms98_cw_prc_won_mideast
+	clr_global_flag = ms98_cw_prc_won_globalsouth
+	clr_global_flag = ms98_race_carrier_claimed
+	clr_global_flag = ms98_race_carrier_prc_won
+	clr_global_flag = ms98_race_stealth_claimed
+	clr_global_flag = ms98_race_stealth_prc_won
+	clr_global_flag = ms98_race_hypersonic_claimed
+	clr_global_flag = ms98_race_hypersonic_prc_won
+	clr_global_flag = ms98_race_space_claimed
+	clr_global_flag = ms98_race_space_prc_won
+	set_variable = { var = global.ms98_cw_tension value = 0 }
 	PRC = {
 		clr_country_flag = ms98_postwar_healed_grid
 		clr_country_flag = ms98_postwar_healed_veterans
 		clr_country_flag = ms98_postwar_healed_industry
+		set_variable = { var = ms98_cw_inf_eurasia value = 0 }
+		set_variable = { var = ms98_cw_inf_asean value = 0 }
+		set_variable = { var = ms98_cw_inf_mideast value = 0 }
+		set_variable = { var = ms98_cw_inf_globalsouth value = 0 }
+		clr_country_flag = ms98_cw_himalaya_crisis_open
+		clr_country_flag = ms98_cw_himalaya_resolved
+		clr_country_flag = ms98_cw_tonkin_crisis_open
+		clr_country_flag = ms98_cw_tonkin_resolved
+		clr_country_flag = ms98_cw_pak_crisis_open
+		clr_country_flag = ms98_cw_pak_resolved
+		clr_country_flag = ms98_cw_gulf_crisis_open
+		clr_country_flag = ms98_cw_gulf_resolved
 	}
 	ms98_debug_clear_act3_routes = yes
 	ms98_debug_reunify_china_d4 = yes
@@ -162,6 +190,17 @@ ms98_debug_reset_act3 = {
 		if = { limit = { has_idea = ms98_sov_postwar_recovery_idea } remove_ideas = ms98_sov_postwar_recovery_idea }
 		if = { limit = { has_idea = ms98_prk_postwar_exhaustion_idea } remove_ideas = ms98_prk_postwar_exhaustion_idea }
 		if = { limit = { has_idea = ms98_prk_postwar_recovery_idea } remove_ideas = ms98_prk_postwar_recovery_idea }
+		if = { limit = { has_idea = ms98_race_carrier_winner_idea } remove_ideas = ms98_race_carrier_winner_idea }
+		if = { limit = { has_idea = ms98_race_stealth_winner_idea } remove_ideas = ms98_race_stealth_winner_idea }
+		if = { limit = { has_idea = ms98_race_hypersonic_winner_idea } remove_ideas = ms98_race_hypersonic_winner_idea }
+		if = { limit = { has_idea = ms98_race_space_winner_idea } remove_ideas = ms98_race_space_winner_idea }
+		if = { limit = { has_idea = ms98_cw_eurasia_pact_idea } remove_ideas = ms98_cw_eurasia_pact_idea }
+		if = { limit = { has_idea = ms98_cw_asean_accord_idea } remove_ideas = ms98_cw_asean_accord_idea }
+		if = { limit = { has_idea = ms98_cw_mideast_corridor_idea } remove_ideas = ms98_cw_mideast_corridor_idea }
+		if = { limit = { has_idea = ms98_cw_globalsouth_brics_idea } remove_ideas = ms98_cw_globalsouth_brics_idea }
+		if = { limit = { has_idea = ms98_cw_proxy_combat_lessons_idea } remove_ideas = ms98_cw_proxy_combat_lessons_idea }
+		if = { limit = { has_idea = ms98_cw_usa_oil_squeeze_idea } remove_ideas = ms98_cw_usa_oil_squeeze_idea }
+		if = { limit = { has_idea = ms98_cw_himalaya_triumph_idea } remove_ideas = ms98_cw_himalaya_triumph_idea }
 	}
 	every_country = {
 		limit = {
@@ -230,7 +269,60 @@ ms98_debug_reset_all_acts = {
 		if = { limit = { has_idea = ms98_kor_war_peninsula_shield_idea } remove_ideas = ms98_kor_war_peninsula_shield_idea }
 		if = { limit = { has_idea = ms98_chi_war_island_fortress_idea } remove_ideas = ms98_chi_war_island_fortress_idea }
 		if = { limit = { has_idea = ms98_prk_war_iron_brotherhood_idea } remove_ideas = ms98_prk_war_iron_brotherhood_idea }
+		if = { limit = { has_idea = ms98_tw_a2ad_fleet_deterred_idea } remove_ideas = ms98_tw_a2ad_fleet_deterred_idea }
+		if = { limit = { has_idea = ms98_tw_shore_anti_ship_idea } remove_ideas = ms98_tw_shore_anti_ship_idea }
+		if = { limit = { has_idea = ms98_tw_roro_sealift_idea } remove_ideas = ms98_tw_roro_sealift_idea }
+		if = { limit = { has_idea = ms98_tw_air_corridor_idea } remove_ideas = ms98_tw_air_corridor_idea }
+		if = { limit = { has_idea = ms98_tw_island_isolation_idea } remove_ideas = ms98_tw_island_isolation_idea }
+		if = { limit = { has_idea = ms98_tw_joint_assault_window_idea } remove_ideas = ms98_tw_joint_assault_window_idea }
+		if = { limit = { has_idea = ms98_varyag_blueprints_idea } remove_ideas = ms98_varyag_blueprints_idea }
+		if = { limit = { has_idea = ms98_varyag_liaoning_pride_idea } remove_ideas = ms98_varyag_liaoning_pride_idea }
+		if = { limit = { has_idea = ms98_era_sars_response_idea } remove_ideas = ms98_era_sars_response_idea }
+		if = { limit = { has_idea = ms98_era_gfc_shock_idea } remove_ideas = ms98_era_gfc_shock_idea }
+		if = { limit = { has_idea = ms98_era_4trillion_boom_idea } remove_ideas = ms98_era_4trillion_boom_idea }
+		if = { limit = { has_idea = ms98_era_fukushima_shock_idea } remove_ideas = ms98_era_fukushima_shock_idea }
+		if = { limit = { has_idea = ms98_era_brexit_turmoil_idea } remove_ideas = ms98_era_brexit_turmoil_idea }
 	}
+	PRC = {
+		set_variable = { var = ms98_tw_a2ad_prep value = 0 }
+		clr_country_flag = ms98_tw_a2ad_briefed
+		clr_country_flag = ms98_tw_dec_df_a2ad_done
+		clr_country_flag = ms98_tw_dec_strait_mining_done
+		clr_country_flag = ms98_tw_dec_civilian_roro_done
+		clr_country_flag = ms98_tw_dec_sead_air_corridor_done
+		clr_country_flag = ms98_varyag_chain_started
+		clr_country_flag = ms98_varyag_purchased
+		clr_country_flag = ms98_varyag_departed
+		clr_country_flag = ms98_varyag_bosphorus_blocked
+		clr_country_flag = ms98_varyag_bosphorus_cleared
+		clr_country_flag = ms98_varyag_aegean_saved
+		clr_country_flag = ms98_varyag_arrived_dalian
+		clr_country_flag = ms98_varyag_commissioned
+	}
+	clr_global_flag = ms98_era_1_fired
+	clr_global_flag = ms98_era_2_fired
+	clr_global_flag = ms98_era_3_fired
+	clr_global_flag = ms98_era_4_fired
+	clr_global_flag = ms98_era_5_fired
+	clr_global_flag = ms98_era_6_fired
+	clr_global_flag = ms98_era_7_fired
+	clr_global_flag = ms98_era_8_fired
+	clr_global_flag = ms98_era_9_fired
+	clr_global_flag = ms98_era_10_fired
+	clr_global_flag = ms98_era_11_fired
+	clr_global_flag = ms98_era_12_fired
+	clr_global_flag = ms98_era_news_1_fired
+	clr_global_flag = ms98_era_news_2_fired
+	clr_global_flag = ms98_era_news_3_fired
+	clr_global_flag = ms98_era_news_4_fired
+	clr_global_flag = ms98_era_news_5_fired
+	clr_global_flag = ms98_era_news_6_fired
+	clr_global_flag = ms98_era_news_7_fired
+	clr_global_flag = ms98_era_news_8_fired
+	clr_global_flag = ms98_era_news_9_fired
+	clr_global_flag = ms98_era_news_10_fired
+	clr_global_flag = ms98_era_news_11_fired
+	clr_global_flag = ms98_era_news_12_fired
 	if = {
 		limit = { PRC = { is_faction_leader = yes } }
 		PRC = { dismantle_faction = yes }

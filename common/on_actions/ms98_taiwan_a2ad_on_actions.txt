@@ -1,0 +1,21 @@
+on_actions = {
+	on_daily_PRC = {
+		effect = {
+			if = {
+				limit = {
+					is_ai = no
+					has_war = yes
+					NOT = { controls_state = 524 }
+					524 = {
+						controller = {
+							has_war_with = PRC
+						}
+					}
+					NOT = { has_country_flag = ms98_tw_a2ad_briefed }
+				}
+				set_country_flag = ms98_tw_a2ad_briefed
+				country_event = { id = ms98_tw_a2ad.10 hours = 6 }
+			}
+		}
+	}
+}

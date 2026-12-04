@@ -1,0 +1,172 @@
+add_namespace = ms98_varyag
+add_namespace = ms98_varyag_news
+
+# 1. 1998.3 黑海造船厂拍卖机遇简报
+country_event = {
+	id = ms98_varyag.1
+	title = ms98_varyag.1.t
+	desc = ms98_varyag.1.d
+	picture = GFX_report_event_ms98_yellow_sea
+	is_triggered_only = yes
+
+	option = {
+		name = ms98_varyag.1.a
+		add_political_power = 15
+	}
+}
+
+# 2. 两千万美元竞拍得手，完整航母原始图纸到手
+country_event = {
+	id = ms98_varyag.2
+	title = ms98_varyag.2.t
+	desc = ms98_varyag.2.d
+	picture = GFX_report_event_ms98_hk_finance
+	is_triggered_only = yes
+
+	option = {
+		name = ms98_varyag.2.a
+		add_war_support = 0.02
+	}
+}
+
+# 3. 土耳其重压拦截：黑海海峡风波
+country_event = {
+	id = ms98_varyag.3
+	title = ms98_varyag.3.t
+	desc = ms98_varyag.3.d
+	picture = GFX_report_event_ms98_news_rus_nato
+	is_triggered_only = yes
+
+	option = {
+		name = ms98_varyag.3.a
+		set_country_flag = ms98_varyag_bosphorus_blocked
+	}
+}
+
+# 4. 穿过黑海海峡遭遇爱琴海九级风暴断缆危机
+country_event = {
+	id = ms98_varyag.4
+	title = ms98_varyag.4.t
+	desc = ms98_varyag.4.d
+	picture = GFX_report_event_ms98_flood98
+	is_triggered_only = yes
+
+	option = {
+		name = ms98_varyag.4.a
+		ai_chance = { factor = 60 }
+		add_political_power = -15
+		navy_experience = 15
+		set_country_flag = ms98_varyag_aegean_saved
+	}
+
+	option = {
+		name = ms98_varyag.4.b
+		ai_chance = { factor = 40 }
+		add_command_power = -5
+		navy_experience = 25
+		add_war_support = 0.03
+		set_country_flag = ms98_varyag_aegean_saved
+	}
+}
+
+# 5. 一万五千海里大绕航终抵大连船厂
+country_event = {
+	id = ms98_varyag.5
+	title = ms98_varyag.5.t
+	desc = ms98_varyag.5.d
+	picture = GFX_report_event_ms98_yellow_sea
+	is_triggered_only = yes
+
+	option = {
+		name = ms98_varyag.5.a
+		745 = {
+			add_extra_state_shared_building_slots = 1
+			add_building_construction = { type = dockyard level = 1 instant_build = yes }
+		}
+		add_timed_idea = { idea = ms98_varyag_blueprints_idea days = 365 }
+		add_tech_bonus = {
+			name = ms98_varyag_cv_bonus
+			bonus = 1.0
+			uses = 2
+			category = cv_tech
+		}
+		navy_experience = 40
+		add_stability = 0.05
+	}
+}
+
+# 6. 大连续建完工，001型航母“16 辽宁舰”正式入列
+country_event = {
+	id = ms98_varyag.6
+	title = ms98_varyag.6.t
+	desc = ms98_varyag.6.d
+	picture = GFX_report_event_ms98_parade50
+	is_triggered_only = yes
+
+	option = {
+		name = ms98_varyag.6.a
+		if = {
+			limit = { has_dlc = "Man the Guns" }
+			set_technology = { improved_ship_hull_carrier = 1 }
+			create_equipment_variant = {
+				name = "001型 辽宁级航母"
+				type = ship_hull_carrier_2
+				parent_version = 0
+				modules = {
+					fixed_ship_deck_slot_1 = ship_deck_space
+					fixed_ship_deck_slot_2 = ship_deck_space
+					fixed_ship_anti_air_slot = ship_anti_air_2
+					fixed_ship_radar_slot = ship_radar_1
+					fixed_ship_engine_slot = carrier_ship_engine_2
+					fixed_ship_secondaries_slot = dp_ship_secondaries_2
+					fixed_ship_armor_slot = ship_armor_cruiser_2
+					front_1_custom_slot = ship_deck_space
+					mid_1_custom_slot = ship_armor_carrier_deck
+				}
+			}
+			create_ship = {
+				name = "16 辽宁舰"
+				type = ship_hull_carrier_2
+				equipment_variant = "001型 辽宁级航母"
+				creator = PRC
+			}
+		}
+		else = {
+			set_technology = { improved_carrier = 1 }
+			create_equipment_variant = {
+				name = "001型 辽宁级航母"
+				type = carrier_2
+				upgrades = {
+					ship_deckspace_upgrade = 2
+					carrier_armor_upgrade = 2
+					ship_engine_upgrade = 2
+					ship_anti_air_upgrade = 2
+				}
+			}
+			create_ship = {
+				name = "16 辽宁舰"
+				type = carrier_2
+				equipment_variant = "001型 辽宁级航母"
+				creator = PRC
+			}
+		}
+		add_ideas = ms98_varyag_liaoning_pride_idea
+		navy_experience = 45
+		add_war_support = 0.05
+		news_event = { id = ms98_varyag_news.1 hours = 2 }
+	}
+}
+
+# 全球新闻：中国首艘航母成军
+news_event = {
+	id = ms98_varyag_news.1
+	title = ms98_varyag_news.1.t
+	desc = ms98_varyag_news.1.d
+	picture = GFX_report_event_ms98_yellow_sea
+	major = yes
+	is_triggered_only = yes
+
+	option = {
+		name = ms98_varyag_news.1.a
+	}
+}

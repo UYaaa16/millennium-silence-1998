@@ -1,0 +1,184 @@
+ms98_varyag_project_category = {
+	# 第一阶段：竞拍瓦良格号与全套原始图纸
+	ms98_varyag_dec_purchase = {
+		icon = GFX_decision_generic_operation
+
+		available = {
+			country_exists = UKR
+			NOT = { has_war_with = UKR }
+		}
+
+		visible = {
+			has_country_flag = ms98_varyag_chain_started
+			NOT = { has_country_flag = ms98_varyag_purchased }
+		}
+
+		cost = 30
+		days_remove = 21
+		fire_only_once = yes
+
+		remove_effect = {
+			set_country_flag = ms98_varyag_purchased
+			navy_experience = 25
+			country_event = { id = ms98_varyag.2 }
+		}
+
+		ai_will_do = {
+			factor = 80
+		}
+	}
+
+	# 第二阶段：黑海启航拖带编队出港
+	ms98_varyag_dec_depart_ukraine = {
+		icon = GFX_decision_generic_construction
+
+		available = {
+			NOT = { has_war_with = UKR }
+		}
+
+		visible = {
+			has_country_flag = ms98_varyag_purchased
+			NOT = { has_country_flag = ms98_varyag_departed }
+		}
+
+		cost = 15
+		custom_cost_trigger = {
+			command_power > 9
+		}
+		custom_cost_text = ms98_varyag_cp10_cost
+
+		days_remove = 14
+		fire_only_once = yes
+
+		complete_effect = {
+			hidden_effect = {
+				add_command_power = -10
+			}
+		}
+
+		remove_effect = {
+			set_country_flag = ms98_varyag_departed
+			country_event = { id = ms98_varyag.3 }
+		}
+
+		ai_will_do = {
+			factor = 80
+		}
+	}
+
+	# 第三阶段：博斯普鲁斯海峡外交破局与安全担保
+	ms98_varyag_dec_bosphorus_deal = {
+		icon = GFX_decision_generic_political_discourse
+
+		available = {
+			NOT = { has_war_with = TUR }
+		}
+
+		visible = {
+			has_country_flag = ms98_varyag_bosphorus_blocked
+			NOT = { has_country_flag = ms98_varyag_bosphorus_cleared }
+		}
+
+		cost = 35
+		custom_cost_trigger = {
+			command_power > 14
+		}
+		custom_cost_text = ms98_varyag_cp15_cost
+
+		days_remove = 30
+		fire_only_once = yes
+
+		complete_effect = {
+			hidden_effect = {
+				add_command_power = -15
+			}
+		}
+
+		remove_effect = {
+			set_country_flag = ms98_varyag_bosphorus_cleared
+			country_event = { id = ms98_varyag.4 }
+		}
+
+		ai_will_do = {
+			factor = 80
+		}
+	}
+
+	# 第四阶段：穿直布罗陀—好望角—马六甲 15200 海里大绕航归国
+	ms98_varyag_dec_cape_voyage = {
+		icon = GFX_decision_generic_nationalism
+
+		available = {
+			controls_state = 745
+		}
+
+		visible = {
+			has_country_flag = ms98_varyag_aegean_saved
+			NOT = { has_country_flag = ms98_varyag_arrived_dalian }
+		}
+
+		cost = 20
+		custom_cost_trigger = {
+			command_power > 14
+			has_equipment = { convoy > 9 }
+		}
+		custom_cost_text = ms98_varyag_voyage_cost
+
+		days_remove = 45
+		fire_only_once = yes
+
+		complete_effect = {
+			hidden_effect = {
+				add_command_power = -15
+				add_equipment_to_stockpile = { type = convoy amount = -10 }
+			}
+		}
+
+		remove_effect = {
+			set_country_flag = ms98_varyag_arrived_dalian
+			country_event = { id = ms98_varyag.5 }
+		}
+
+		ai_will_do = {
+			factor = 80
+		}
+	}
+
+	# 第五阶段：大连船坞续建与系统舾装，交付“16 辽宁舰”
+	ms98_varyag_dec_refit_liaoning = {
+		icon = GFX_decision_generic_industry
+
+		available = {
+			controls_state = 745
+		}
+
+		visible = {
+			has_country_flag = ms98_varyag_arrived_dalian
+			NOT = { has_country_flag = ms98_varyag_commissioned }
+		}
+
+		cost = 40
+		custom_cost_trigger = {
+			command_power > 24
+		}
+		custom_cost_text = ms98_varyag_cp25_cost
+
+		days_remove = 90
+		fire_only_once = yes
+
+		complete_effect = {
+			hidden_effect = {
+				add_command_power = -25
+			}
+		}
+
+		remove_effect = {
+			set_country_flag = ms98_varyag_commissioned
+			country_event = { id = ms98_varyag.6 }
+		}
+
+		ai_will_do = {
+			factor = 90
+		}
+	}
+}
