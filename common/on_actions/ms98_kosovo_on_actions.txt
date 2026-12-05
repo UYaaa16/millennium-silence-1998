@@ -1,0 +1,118 @@
+on_actions = {
+	on_weekly = {
+		effect = {
+			# 1998.06.01 科索沃德雷尼察冲突与科索沃解放军起事爆发
+			if = {
+				limit = {
+					date > 1998.5.31
+					NOT = { has_global_flag = ms98_kosovo_crisis_started }
+					YUG = { owns_state = 802 }
+				}
+				set_global_flag = ms98_kosovo_crisis_started
+				set_variable = { global.ms98_kosovo_nato_pressure = 10 }
+				set_variable = { global.ms98_kosovo_yug_resistance = 30 }
+				YUG = {
+					if = {
+						limit = { NOT = { has_idea = ms98_yug_kosovo_insurgency_idea } }
+						add_ideas = ms98_yug_kosovo_insurgency_idea
+					}
+				}
+				news_event = { id = ms98_kosovo.1 }
+				every_country = {
+					limit = {
+						OR = {
+							tag = PRC
+							tag = USA
+							tag = SOV
+							tag = YUG
+						}
+					}
+					activate_mission = ms98_kosovo_phase1_mission
+				}
+			}
+
+			# 1999.01.20 拉查克事件与朗布依埃最后通牒
+			if = {
+				limit = {
+					date > 1999.1.19
+					has_global_flag = ms98_kosovo_crisis_started
+					NOT = { has_global_flag = ms98_kosovo_rambouillet_fired }
+					NOT = { has_global_flag = ms98_kosovo_war_ended }
+					YUG = { owns_state = 802 }
+				}
+				set_global_flag = ms98_kosovo_rambouillet_fired
+				YUG = { country_event = { id = ms98_kosovo.2 } }
+			}
+
+			# 1999.03.24 盟军力量行动：北约发起科索沃空袭并引爆地面战
+			if = {
+				limit = {
+					date > 1999.3.23
+					has_global_flag = ms98_kosovo_rambouillet_failed
+					NOT = { has_global_flag = ms98_kosovo_nato_launch_fired }
+					NOT = { has_global_flag = ms98_kosovo_war_active }
+					NOT = { has_global_flag = ms98_kosovo_war_ended }
+				}
+				set_global_flag = ms98_kosovo_nato_launch_fired
+				USA = { country_event = { id = ms98_kosovo.3 } }
+			}
+
+			# 1999.03.27 布贾诺夫齐防空奇袭：F-117A“织女星31号”被击落
+			if = {
+				limit = {
+					date > 1999.3.26
+					has_global_flag = ms98_kosovo_war_active
+					NOT = { has_global_flag = ms98_kosovo_f117_fired }
+				}
+				set_global_flag = ms98_kosovo_f117_fired
+				news_event = { id = ms98_kosovo.4 }
+				PRC = { country_event = { id = ms98_kosovo.5 days = 2 } }
+				USA = { country_event = { id = ms98_kosovo.6 days = 1 } }
+			}
+
+			# 1999.04.10 科沙雷山口血战
+			if = {
+				limit = {
+					date > 1999.4.9
+					has_global_flag = ms98_kosovo_war_active
+					NOT = { has_global_flag = ms98_kosovo_kosare_fired }
+				}
+				set_global_flag = ms98_kosovo_kosare_fired
+				YUG = { country_event = { id = ms98_kosovo.7 } }
+			}
+
+			# 1999.05.09 炸馆后的中国军委紧急专题会议
+			if = {
+				limit = {
+					date > 1999.5.8
+					has_global_flag = ms98_ev_belgrade_fired
+					NOT = { has_global_flag = ms98_kosovo_prc_lessons_fired }
+				}
+				set_global_flag = ms98_kosovo_prc_lessons_fired
+				PRC = { country_event = { id = ms98_kosovo.8 } }
+			}
+
+			# 每周空袭耗损推进与胜负兜底（限定 YUG 执行，避免按国家重复累加）
+			if = {
+				limit = {
+					tag = YUG
+					has_global_flag = ms98_kosovo_war_active
+				}
+				ms98_kosovo_weekly_air_tick = yes
+				if = {
+					limit = {
+						NOT = { YUG = { controls_state = 107 } }
+					}
+					ms98_kosovo_end_kumanovo = yes
+				}
+				else_if = {
+					limit = {
+						NOT = { country_exists = KOS }
+						check_variable = { global.ms98_kosovo_yug_resistance > global.ms98_kosovo_nato_pressure }
+					}
+					ms98_kosovo_end_yug_defiant = yes
+				}
+			}
+		}
+	}
+}

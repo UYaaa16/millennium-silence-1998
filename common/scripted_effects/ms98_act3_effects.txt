@@ -70,19 +70,11 @@ ms98_trigger_war1_prc_victory = {
 		}
 
 		if = {
-			limit = { 524 = { is_owned_by = CHI } }
+			limit = { 524 = { NOT = { is_owned_by = PRC } } }
 			PRC = {
 				transfer_state = 524
 				add_state_core = 524
 			}
-		}
-		if = {
-			limit = { 408 = { is_owned_by = SOV } }
-			408 = { set_demilitarized_zone = yes }
-		}
-		if = {
-			limit = { 409 = { is_owned_by = SOV } }
-			409 = { set_demilitarized_zone = yes }
 		}
 
 		PRC = {
@@ -91,6 +83,7 @@ ms98_trigger_war1_prc_victory = {
 			add_political_power = 120
 			add_to_variable = { ms98_treasury = 100 }
 			ms98_econ_recalculate = yes
+			ms98_prc_promote_hu_jintao_post_war1 = yes
 		}
 
 		every_country = {
@@ -98,9 +91,181 @@ ms98_trigger_war1_prc_victory = {
 			mark_focus_tree_layout_dirty = yes
 		}
 
-		PRC = { country_event = { id = ms98_act3.1 } }
+		PRC = {
+			country_event = { id = ms98_act3.1 }
+			country_event = { id = ms98_act3.5 days = 1 }
+		}
 		news_event = { id = ms98_act3_news.1 days = 1 }
 		ms98_trigger_global_postwar_crises = yes
+		if = {
+			limit = { country_exists = SOV }
+			SOV = { country_event = { id = ms98_rus_cw.10 days = 20 } }
+		}
+	}
+}
+
+ms98_annex_outer_manchuria_direct = {
+	every_state = {
+		limit = {
+			OR = {
+				state = 408
+				state = 409
+				state = 657
+				state = 561
+				state = 560
+				state = 655
+				state = 537
+			}
+			NOT = { is_owned_by = PRC }
+		}
+		set_demilitarized_zone = no
+		PRC = {
+			transfer_state = PREV
+		}
+	}
+	ms98_sync_chinese_historical_names = yes
+}
+
+ms98_annex_mongolia_direct = {
+	every_state = {
+		limit = {
+			OR = {
+				state = 330
+				state = 817
+				state = 818
+				state = 819
+				state = 820
+			}
+		}
+		set_demilitarized_zone = no
+		if = {
+			limit = { NOT = { is_owned_by = PRC } }
+			PRC = {
+				transfer_state = PREV
+			}
+		}
+		add_compliance = 25
+	}
+}
+
+ms98_create_outer_manchuria_bingtuan = {
+	every_state = {
+		limit = {
+			OR = {
+				state = 408
+				state = 409
+				state = 657
+				state = 561
+				state = 560
+				state = 655
+				state = 537
+			}
+		}
+		set_demilitarized_zone = no
+		add_core_of = FER
+		if = {
+			limit = { NOT = { is_owned_by = FER } }
+			FER = {
+				transfer_state = PREV
+			}
+		}
+	}
+	FER = {
+		if = {
+			limit = { 408 = { is_owned_by = FER } }
+			set_capital = { state = 408 }
+		}
+		set_politics = {
+			ruling_party = communism
+			elections_allowed = no
+		}
+		set_popularities = {
+			communism = 78
+			democratic = 12
+			neutrality = 8
+			fascism = 2
+		}
+		create_country_leader = {
+			name = "ms98_FER_bingtuan_committee"
+			picture = "gfx/leaders/PRC/portrait_ms98_PRC_liang_guanglie.png"
+			expire = "2025.1.1"
+			ideology = marxism
+		}
+		set_cosmetic_tag = MS98_FER_BINGTUAN
+		if = {
+			limit = { NOT = { has_idea = ms98_bingtuan_corps_idea } }
+			add_ideas = ms98_bingtuan_corps_idea
+		}
+	}
+	PRC = {
+		puppet = FER
+		if = {
+			limit = { is_faction_leader = yes }
+			add_to_faction = FER
+		}
+	}
+	ms98_sync_chinese_historical_names = yes
+}
+
+ms98_create_mongolia_bingtuan = {
+	MON = {
+		if = {
+			limit = { is_in_faction = yes }
+			leave_faction = yes
+		}
+	}
+	every_state = {
+		limit = {
+			OR = {
+				state = 330
+				state = 817
+				state = 818
+				state = 819
+				state = 820
+			}
+		}
+		set_demilitarized_zone = no
+		add_core_of = MON
+		if = {
+			limit = { NOT = { is_owned_by = MON } }
+			MON = {
+				transfer_state = PREV
+			}
+		}
+	}
+	MON = {
+		if = {
+			limit = { 330 = { is_owned_by = MON } }
+			set_capital = { state = 330 }
+		}
+		set_politics = {
+			ruling_party = communism
+			elections_allowed = no
+		}
+		set_popularities = {
+			communism = 75
+			democratic = 15
+			neutrality = 8
+			fascism = 2
+		}
+		create_country_leader = {
+			name = "ms98_MON_bingtuan_committee"
+			picture = "gfx/leaders/PRC/portrait_ms98_PRC_li_xinliang.png"
+			expire = "2025.1.1"
+			ideology = marxism
+		}
+		set_cosmetic_tag = MS98_MON_BINGTUAN
+		if = {
+			limit = { NOT = { has_idea = ms98_bingtuan_corps_idea } }
+			add_ideas = ms98_bingtuan_corps_idea
+		}
+	}
+	PRC = {
+		puppet = MON
+		if = {
+			limit = { is_faction_leader = yes }
+			add_to_faction = MON
+		}
 	}
 }
 
@@ -229,9 +394,9 @@ ms98_trigger_war1_prc_defeat = {
 			limit = {
 				OR = {
 					state = 609
-					state = 743
+					state = 597
 					state = 613
-					state = 745
+					state = 716
 					state = 592
 				}
 			}
@@ -244,11 +409,6 @@ ms98_trigger_war1_prc_defeat = {
 				limit = { 714 = { is_owned_by = PRC } }
 				714 = { add_core_of = PRC }
 				SOV = { transfer_state = 714 }
-			}
-			if = {
-				limit = { 761 = { is_owned_by = PRC } }
-				761 = { add_core_of = PRC }
-				SOV = { transfer_state = 761 }
 			}
 		}
 
@@ -325,7 +485,7 @@ ms98_act3_shatter_china_d4 = {
 		every_state = {
 			limit = {
 				is_owned_by = PRC
-				OR = { state = 328 state = 714 state = 715 state = 716 state = 717 state = 745 state = 761 }
+				OR = { state = 328 state = 714 state = 716 }
 			}
 			add_core_of = PRC
 			add_core_of = MAN
@@ -348,7 +508,7 @@ ms98_act3_shatter_china_d4 = {
 		every_state = {
 			limit = {
 				is_owned_by = PRC
-				OR = { state = 326 state = 591 state = 592 state = 593 state = 594 state = 595 state = 596 state = 598 state = 599 state = 613 state = 728 state = 1033 state = 1034 state = 1035 }
+				OR = { state = 326 state = 591 state = 592 state = 595 state = 596 state = 598 state = 599 state = 613 }
 			}
 			add_core_of = PRC
 			add_core_of = GXC
@@ -371,7 +531,7 @@ ms98_act3_shatter_china_d4 = {
 		every_state = {
 			limit = {
 				is_owned_by = PRC
-				OR = { state = 283 state = 287 state = 604 state = 616 state = 617 state = 618 state = 619 state = 753 state = 754 state = 755 state = 756 state = 759 state = 760 state = 1040 state = 1042 state = 1044 state = 1045 }
+				OR = { state = 283 state = 604 state = 616 state = 617 }
 			}
 			add_core_of = PRC
 			add_core_of = XSM
@@ -394,7 +554,7 @@ ms98_act3_shatter_china_d4 = {
 		every_state = {
 			limit = {
 				is_owned_by = PRC
-				OR = { state = 597 state = 608 state = 609 state = 610 state = 611 state = 612 state = 614 state = 615 state = 621 state = 743 state = 746 state = 1038 state = 1039 state = 1043 }
+				OR = { state = 597 state = 608 state = 609 state = 614 state = 615 state = 621 }
 			}
 			add_core_of = PRC
 			add_core_of = SHX
@@ -417,7 +577,7 @@ ms98_act3_shatter_china_d4 = {
 		every_state = {
 			limit = {
 				is_owned_by = PRC
-				OR = { state = 322 state = 601 state = 757 state = 758 }
+				state = 322
 			}
 			add_core_of = PRC
 			add_core_of = TIB
@@ -458,7 +618,7 @@ ms98_act3_shatter_china_d4 = {
 					}
 				}
 			}
-			1041 = {
+			605 = {
 				create_unit = {
 					division = "division_template = \"西南重整红军师\" start_experience_factor = 0.55 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
 					owner = PRC
@@ -551,9 +711,9 @@ ms98_launch_war2_showdown = {
 			limit = {
 				OR = {
 					state = 609
-					state = 743
+					state = 597
 					state = 613
-					state = 745
+					state = 716
 					state = 592
 					state = 408
 					state = 409
@@ -767,7 +927,7 @@ ms98_trigger_war2_final_victory = {
 		# Transfer key liberated territories
 		every_state = {
 			limit = {
-				OR = { state = 524 state = 526 state = 714 state = 761 }
+				OR = { state = 524 state = 526 state = 621 state = 714 }
 				NOT = { is_owned_by = PRC }
 			}
 			PRC = {
@@ -799,6 +959,7 @@ ms98_trigger_war2_final_victory = {
 			}
 			else_if = {
 				limit = { has_country_flag = ms98_route_d2 }
+				ms98_d2_restore_republic_name = yes
 				country_event = { id = ms98_act3.35 }
 			}
 			else_if = {
@@ -944,6 +1105,23 @@ ms98_act3_enter_d2_third_front = {
 				set_capital = { state = 1037 }
 			}
 			set_cosmetic_tag = MS98_PRC_D2_THIRD_FRONT
+			ms98_prc_promote_hu_jintao_post_war1 = yes
+		}
+	}
+}
+
+ms98_d2_restore_republic_name = {
+	PRC = {
+		if = {
+			limit = { has_cosmetic_tag = MS98_PRC_D2_THIRD_FRONT }
+			drop_cosmetic_tag = yes
+		}
+		if = {
+			limit = {
+				has_country_flag = ms98_route_d2
+				608 = { is_owned_and_controlled_by = PRC }
+			}
+			set_capital = { state = 608 }
 		}
 	}
 }

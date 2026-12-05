@@ -26,6 +26,29 @@ country_event = {
 	option = {
 		name = ms98_varyag.2.a
 		add_war_support = 0.02
+		if = {
+			limit = { has_dlc = "Man the Guns" }
+			set_technology = { basic_ship_hull_carrier = 1 }
+			create_equipment_variant = {
+				name = "001工程改装舰"
+				type = ship_hull_carrier_1
+				parent_version = 0
+				modules = {
+					fixed_ship_deck_slot_1 = ship_deck_space
+					fixed_ship_deck_slot_2 = ship_deck_space
+					fixed_ship_anti_air_slot = ship_anti_air_2
+					fixed_ship_radar_slot = ship_radar_1
+					fixed_ship_engine_slot = carrier_ship_engine_2
+					fixed_ship_secondaries_slot = dp_ship_secondaries_2
+					fixed_ship_armor_slot = ship_armor_cruiser_2
+					front_1_custom_slot = ship_anti_air_2
+					mid_1_custom_slot = ship_armor_carrier_deck
+				}
+			}
+		}
+		else = {
+			set_technology = { basic_carrier = 1 }
+		}
 	}
 }
 
@@ -79,7 +102,7 @@ country_event = {
 
 	option = {
 		name = ms98_varyag.5.a
-		745 = {
+		716 = {
 			add_extra_state_shared_building_slots = 1
 			add_building_construction = { type = dockyard level = 1 instant_build = yes }
 		}
@@ -148,6 +171,67 @@ country_event = {
 				type = carrier_2
 				equipment_variant = "001型 辽宁级航母"
 				creator = PRC
+			}
+		}
+		if = {
+			limit = { has_dlc = "By Blood Alone" }
+			if = {
+				limit = { has_tech = improved_small_airframe }
+				create_equipment_variant = {
+					name = "歼-15 原型舰载机"
+					type = cv_small_plane_airframe_2
+					modules = {
+						fixed_main_weapon_slot = aircraft_cannon_1_2x
+						fixed_auxiliary_weapon_slot_1 = heavy_mg_2x
+						fixed_auxiliary_weapon_slot_2 = torpedo_mounting
+						engine_type_slot = engine_2_2x
+						special_type_slot_1 = drop_tanks
+						special_type_slot_2 = radio_navigation_1
+					}
+				}
+				add_equipment_to_stockpile = {
+					type = cv_small_plane_airframe_2
+					variant_name = "歼-15 原型舰载机"
+					amount = 40
+					producer = PRC
+				}
+			}
+			else = {
+				create_equipment_variant = {
+					name = "歼-15 早期验证舰载机"
+					type = cv_small_plane_airframe_1
+					modules = {
+						fixed_main_weapon_slot = aircraft_cannon_1_2x
+						fixed_auxiliary_weapon_slot_1 = heavy_mg_2x
+						engine_type_slot = engine_2_2x
+						special_type_slot_1 = drop_tanks
+						special_type_slot_2 = radio_navigation_1
+					}
+				}
+				add_equipment_to_stockpile = {
+					type = cv_small_plane_airframe_1
+					variant_name = "歼-15 早期验证舰载机"
+					amount = 40
+					producer = PRC
+				}
+			}
+		}
+		else = {
+			if = {
+				limit = { has_tech = fighter2 }
+				set_technology = { cv_fighter2 = 1 }
+				add_equipment_to_stockpile = {
+					type = cv_fighter_equipment_2
+					amount = 40
+					producer = PRC
+				}
+			}
+			else = {
+				add_equipment_to_stockpile = {
+					type = cv_fighter_equipment_1
+					amount = 40
+					producer = PRC
+				}
 			}
 		}
 		add_ideas = ms98_varyag_liaoning_pride_idea

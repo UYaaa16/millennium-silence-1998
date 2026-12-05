@@ -31,11 +31,11 @@ on_actions = {
 						controls_state = 608
 						controls_state = 609
 						controls_state = 716
-						controls_state = 743
+						controls_state = 597
 						controls_state = 613
-						controls_state = 745
 						controls_state = 595
 						controls_state = 592
+						controls_state = 330
 						OR = {
 							controls_state = 524
 							SOV = { has_capitulated = yes }
@@ -219,6 +219,22 @@ on_actions = {
 					mark_focus_tree_layout_dirty = yes
 				}
 			}
+
+			# 9. Auto-restore PRC name after D2 Third Front finishes War 2 (covers vanilla peace conferences & existing saves)
+			if = {
+				limit = {
+					has_cosmetic_tag = MS98_PRC_D2_THIRD_FRONT
+					OR = {
+						has_global_flag = ms98_war2_ended
+						AND = {
+							has_global_flag = ms98_war2_started
+							has_war = no
+							608 = { is_owned_and_controlled_by = PRC }
+						}
+					}
+				}
+				ms98_d2_restore_republic_name = yes
+			}
 		}
 	}
 
@@ -233,6 +249,21 @@ on_actions = {
 					set_country_flag = ms98_fsbj_branch_hidden_sync
 					mark_focus_tree_layout_dirty = yes
 				}
+			}
+			if = {
+				limit = {
+					tag = PRC
+					has_cosmetic_tag = MS98_PRC_D2_THIRD_FRONT
+					OR = {
+						has_global_flag = ms98_war2_ended
+						AND = {
+							has_global_flag = ms98_war2_started
+							has_war = no
+							608 = { is_owned_and_controlled_by = PRC }
+						}
+					}
+				}
+				ms98_d2_restore_republic_name = yes
 			}
 		}
 	}

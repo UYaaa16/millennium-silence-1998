@@ -95,6 +95,9 @@ scripted_gui = {
 			ms98_econ_issue_bond_btn_click = {
 				add_to_variable = { ms98_treasury = 50 }
 				add_to_variable = { ms98_debt = 55 }
+				add_stability = -0.03
+				set_country_flag = { flag = ms98_econ_bond_cd days = 60 value = 1 }
+				set_country_flag = { flag = ms98_econ_recent_bond days = 180 value = 1 }
 				ms98_econ_recalculate = yes
 			}
 
@@ -105,7 +108,11 @@ scripted_gui = {
 					var = ms98_debt
 					min = 0
 				}
-				add_stability = 0.02
+				set_country_flag = { flag = ms98_econ_repay_cd days = 60 value = 1 }
+				if = {
+					limit = { NOT = { has_country_flag = ms98_econ_recent_bond } }
+					add_stability = 0.015
+				}
 				ms98_econ_recalculate = yes
 			}
 		}
@@ -151,11 +158,13 @@ scripted_gui = {
 
 			ms98_econ_issue_bond_btn_click_enabled = {
 				check_variable = { var = ms98_debt_ratio value = 150 compare = less_than }
+				NOT = { has_country_flag = ms98_econ_bond_cd }
 			}
 
 			ms98_econ_repay_debt_btn_click_enabled = {
 				check_variable = { var = ms98_treasury value = 40 compare = greater_than_or_equals }
-				check_variable = { var = ms98_debt value = 10 compare = greater_than_or_equals }
+				check_variable = { var = ms98_debt value = 40 compare = greater_than_or_equals }
+				NOT = { has_country_flag = ms98_econ_repay_cd }
 			}
 		}
 	}

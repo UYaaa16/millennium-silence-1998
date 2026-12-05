@@ -1,0 +1,171 @@
+ms98_territories_integration_category = {
+	ms98_integrate_outer_manchuria = {
+		icon = GFX_decision_generic_nationalism
+		allowed = { original_tag = PRC }
+		visible = {
+			OR = {
+				408 = { is_controlled_by = PRC NOT = { is_core_of = PRC } }
+				409 = { is_controlled_by = PRC NOT = { is_core_of = PRC } }
+				657 = { is_controlled_by = PRC NOT = { is_core_of = PRC } }
+				561 = { is_controlled_by = PRC NOT = { is_core_of = PRC } }
+				560 = { is_controlled_by = PRC NOT = { is_core_of = PRC } }
+				655 = { is_controlled_by = PRC NOT = { is_core_of = PRC } }
+				537 = { is_controlled_by = PRC NOT = { is_core_of = PRC } }
+			}
+		}
+		available = { always = yes }
+		cost = 50
+		days_remove = 45
+		ai_will_do = { factor = 80 }
+		remove_effect = {
+			every_controlled_state = {
+				limit = {
+					OR = {
+						state = 408
+						state = 409
+						state = 657
+						state = 561
+						state = 560
+						state = 655
+						state = 537
+					}
+					NOT = { is_core_of = PRC }
+				}
+				add_core_of = PRC
+				add_building_construction = { type = infrastructure level = 1 instant_build = yes }
+			}
+			ms98_sync_chinese_historical_names = yes
+			add_stability = 0.02
+			custom_effect_tooltip = ms98_integrate_outer_manchuria_tt
+		}
+	}
+
+	ms98_integrate_mongolia = {
+		icon = GFX_decision_generic_nationalism
+		allowed = { original_tag = PRC }
+		visible = {
+			OR = {
+				330 = { is_controlled_by = PRC NOT = { is_core_of = PRC } }
+				817 = { is_controlled_by = PRC NOT = { is_core_of = PRC } }
+				818 = { is_controlled_by = PRC NOT = { is_core_of = PRC } }
+				819 = { is_controlled_by = PRC NOT = { is_core_of = PRC } }
+				820 = { is_controlled_by = PRC NOT = { is_core_of = PRC } }
+			}
+		}
+		available = { always = yes }
+		cost = 50
+		days_remove = 45
+		ai_will_do = { factor = 80 }
+		remove_effect = {
+			every_controlled_state = {
+				limit = {
+					OR = {
+						state = 330
+						state = 817
+						state = 818
+						state = 819
+						state = 820
+					}
+					NOT = { is_core_of = PRC }
+				}
+				add_core_of = PRC
+				add_building_construction = { type = infrastructure level = 1 instant_build = yes }
+			}
+			add_stability = 0.02
+			custom_effect_tooltip = ms98_integrate_mongolia_tt
+		}
+	}
+
+	ms98_integrate_outer_northwest = {
+		icon = GFX_decision_generic_nationalism
+		allowed = { original_tag = PRC }
+		visible = {
+			OR = {
+				329 = { is_controlled_by = PRC NOT = { is_core_of = PRC } }
+				654 = { is_controlled_by = PRC NOT = { is_core_of = PRC } }
+				586 = { is_controlled_by = PRC NOT = { is_core_of = PRC } }
+				589 = { is_controlled_by = PRC NOT = { is_core_of = PRC } }
+				588 = { is_controlled_by = PRC NOT = { is_core_of = PRC } }
+				732 = { is_controlled_by = PRC NOT = { is_core_of = PRC } }
+				1038 = { is_controlled_by = PRC NOT = { is_core_of = PRC } }
+			}
+		}
+		available = { always = yes }
+		cost = 50
+		days_remove = 45
+		ai_will_do = { factor = 80 }
+		remove_effect = {
+			every_controlled_state = {
+				limit = {
+					OR = {
+						state = 329
+						state = 654
+						state = 586
+						state = 589
+						state = 588
+						state = 732
+						state = 1038
+					}
+					NOT = { is_core_of = PRC }
+				}
+				add_core_of = PRC
+				add_building_construction = { type = infrastructure level = 1 instant_build = yes }
+			}
+			ms98_sync_chinese_historical_names = yes
+			add_stability = 0.02
+			custom_effect_tooltip = ms98_integrate_outer_northwest_tt
+		}
+	}
+
+	ms98_integrate_southwest_frontier = {
+		icon = GFX_decision_infiltrate_state
+		allowed = { original_tag = PRC }
+		visible = {
+			OR = {
+				1035 = { is_controlled_by = PRC NOT = { is_core_of = PRC } }
+				1036 = { is_controlled_by = PRC NOT = { is_core_of = PRC } }
+			}
+		}
+		available = { always = yes }
+		cost = 50
+		days_remove = 45
+		ai_will_do = { factor = 80 }
+		remove_effect = {
+			every_controlled_state = {
+				limit = {
+					OR = {
+						state = 1035
+						state = 1036
+					}
+					NOT = { is_core_of = PRC }
+				}
+				add_core_of = PRC
+				add_building_construction = { type = infrastructure level = 1 instant_build = yes }
+			}
+			ms98_sync_chinese_historical_names = yes
+			add_stability = 0.02
+			custom_effect_tooltip = ms98_integrate_southwest_frontier_tt
+		}
+	}
+
+	ms98_integrate_ryukyu = {
+		icon = GFX_decision_generic_operation
+		allowed = { original_tag = PRC }
+		visible = {
+			526 = { is_controlled_by = PRC NOT = { is_core_of = PRC } }
+		}
+		available = { always = yes }
+		cost = 50
+		days_remove = 45
+		ai_will_do = { factor = 70 }
+		remove_effect = {
+			526 = {
+				add_core_of = PRC
+				add_building_construction = { type = infrastructure level = 1 instant_build = yes }
+			}
+			ms98_sync_chinese_historical_names = yes
+			add_stability = 0.01
+			custom_effect_tooltip = ms98_integrate_ryukyu_tt
+		}
+	}
+}

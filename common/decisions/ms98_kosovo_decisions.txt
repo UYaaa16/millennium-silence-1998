@@ -1,0 +1,833 @@
+ms98_kosovo_crisis_category = {
+	# ==================== 三阶段倒计时任务（四国可见） ====================
+	ms98_kosovo_phase1_mission = {
+		icon = generic_political_discourse
+		allowed = {
+			OR = {
+				tag = PRC
+				tag = USA
+				tag = SOV
+				tag = YUG
+			}
+		}
+		available = {
+			OR = {
+				has_global_flag = ms98_kosovo_rambouillet_fired
+				has_global_flag = ms98_kosovo_war_ended
+			}
+		}
+		activation = {
+			always = no
+		}
+		days_mission_timeout = 230
+		is_good = no
+		fire_only_once = yes
+
+		timeout_effect = {
+			if = {
+				limit = {
+					tag = YUG
+					NOT = { has_global_flag = ms98_kosovo_rambouillet_fired }
+					NOT = { has_global_flag = ms98_kosovo_war_ended }
+					YUG = { owns_state = 802 }
+				}
+				set_global_flag = ms98_kosovo_rambouillet_fired
+				YUG = { country_event = { id = ms98_kosovo.2 } }
+			}
+		}
+	}
+
+	ms98_kosovo_phase2_mission = {
+		icon = generic_operation
+		allowed = {
+			OR = {
+				tag = PRC
+				tag = USA
+				tag = SOV
+				tag = YUG
+			}
+		}
+		available = {
+			OR = {
+				has_global_flag = ms98_kosovo_war_active
+				has_global_flag = ms98_kosovo_war_ended
+			}
+		}
+		activation = {
+			always = no
+		}
+		days_mission_timeout = 60
+		is_good = no
+		fire_only_once = yes
+
+		timeout_effect = {
+			if = {
+				limit = {
+					tag = USA
+					has_global_flag = ms98_kosovo_rambouillet_failed
+					NOT = { has_global_flag = ms98_kosovo_nato_launch_fired }
+					NOT = { has_global_flag = ms98_kosovo_war_active }
+					NOT = { has_global_flag = ms98_kosovo_war_ended }
+				}
+				set_global_flag = ms98_kosovo_nato_launch_fired
+				USA = { country_event = { id = ms98_kosovo.3 } }
+			}
+		}
+	}
+
+	ms98_kosovo_78_days_mission = {
+		icon = generic_air
+		allowed = {
+			OR = {
+				tag = PRC
+				tag = USA
+				tag = SOV
+				tag = YUG
+			}
+		}
+		available = {
+			has_global_flag = ms98_kosovo_war_ended
+		}
+		activation = {
+			always = no
+		}
+		days_mission_timeout = 78
+		is_good = no
+		fire_only_once = yes
+
+		timeout_effect = {
+			if = {
+				limit = { tag = YUG }
+				YUG = {
+					country_event = { id = ms98_kosovo.9 }
+				}
+			}
+		}
+	}
+
+	# ==================== 中国决策（战前序幕链 + 战时全览） ====================
+	ms98_kosovo_prc_un_veto = {
+		icon = generic_political_discourse
+		allowed = { tag = PRC }
+		available = {
+			has_global_flag = ms98_kosovo_crisis_started
+		}
+		visible = {
+			tag = PRC
+			NOT = { has_global_flag = ms98_kosovo_war_ended }
+		}
+		cost = 25
+		days_remove = 14
+		fire_only_once = yes
+
+		complete_effect = {
+			set_country_flag = ms98_kosovo_prc_step1_done
+		}
+
+		remove_effect = {
+			add_war_support = 0.03
+			add_to_variable = { var = global.ms98_kosovo_nato_pressure value = -6 }
+			add_to_variable = { var = global.ms98_kosovo_yug_resistance value = 4 }
+			clamp_variable = { var = global.ms98_kosovo_nato_pressure min = 0 max = 100 }
+			clamp_variable = { var = global.ms98_kosovo_yug_resistance min = 0 max = 100 }
+			custom_effect_tooltip = ms98_kosovo_pressure_down_6_tt
+			custom_effect_tooltip = ms98_kosovo_resistance_up_4_tt
+			YUG = { add_opinion_modifier = { target = PRC modifier = medium_increase } }
+			SOV = { add_opinion_modifier = { target = PRC modifier = small_increase } }
+		}
+
+		ai_will_do = {
+			factor = 80
+		}
+	}
+
+	ms98_kosovo_prc_balkan_mediation = {
+		icon = generic_political_discourse
+		allowed = { tag = PRC }
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = ms98_kosovo_prc_step1_tt
+				has_country_flag = ms98_kosovo_prc_step1_done
+			}
+		}
+		visible = {
+			tag = PRC
+			NOT = { has_global_flag = ms98_kosovo_war_ended }
+		}
+		cost = 20
+		days_remove = 21
+		fire_only_once = yes
+
+		remove_effect = {
+			set_country_flag = ms98_kosovo_prc_step2_done
+			add_to_variable = { var = global.ms98_kosovo_nato_pressure value = -5 }
+			add_to_variable = { var = global.ms98_kosovo_yug_resistance value = 5 }
+			clamp_variable = { var = global.ms98_kosovo_nato_pressure min = 0 max = 100 }
+			clamp_variable = { var = global.ms98_kosovo_yug_resistance min = 0 max = 100 }
+			custom_effect_tooltip = ms98_kosovo_resistance_up_5_tt
+			PRC = { country_event = { id = ms98_kosovo.13 } }
+		}
+
+		ai_will_do = {
+			factor = 75
+		}
+	}
+
+	ms98_kosovo_prc_embassy_alert = {
+		icon = generic_army_support
+		allowed = { tag = PRC }
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = ms98_kosovo_prc_step1_tt
+				has_country_flag = ms98_kosovo_prc_step1_done
+			}
+		}
+		visible = {
+			tag = PRC
+			NOT = { has_global_flag = ms98_kosovo_war_ended }
+		}
+		cost = 15
+		days_remove = 21
+		fire_only_once = yes
+
+		remove_effect = {
+			set_country_flag = ms98_kosovo_prc_embassy_prepared
+			army_experience = 10
+			air_experience = 10
+			add_political_power = 25
+		}
+
+		ai_will_do = {
+			factor = 70
+		}
+	}
+
+	ms98_kosovo_prc_prewar_airdef_brief = {
+		icon = generic_research
+		allowed = { tag = PRC }
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = ms98_kosovo_prc_step2_tt
+				has_country_flag = ms98_kosovo_prc_step2_done
+			}
+		}
+		visible = {
+			tag = PRC
+			NOT = { has_global_flag = ms98_kosovo_war_ended }
+		}
+		cost = 20
+		days_remove = 21
+		fire_only_once = yes
+
+		remove_effect = {
+			air_experience = 15
+			add_tech_bonus = {
+				name = ms98_kosovo_prc_prewar_airdef_brief
+				bonus = 0.50
+				uses = 1
+				category = radar_tech
+			}
+			add_to_variable = { var = global.ms98_kosovo_nato_pressure value = -4 }
+			clamp_variable = { var = global.ms98_kosovo_nato_pressure min = 0 max = 100 }
+			custom_effect_tooltip = ms98_kosovo_pressure_down_4_tt
+		}
+
+		ai_will_do = {
+			factor = 70
+		}
+	}
+
+	ms98_kosovo_prc_aid_yug = {
+		icon = generic_army_support
+		allowed = { tag = PRC }
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = ms98_kosovo_war_active_tt
+				has_global_flag = ms98_kosovo_war_active
+			}
+			country_exists = YUG
+			NOT = { has_war_with = YUG }
+		}
+		visible = {
+			tag = PRC
+			NOT = { has_global_flag = ms98_kosovo_war_ended }
+		}
+		cost = 35
+		custom_cost_trigger = {
+			command_power > 14
+		}
+		custom_cost_text = ms98_kosovo_cp15_cost
+		days_remove = 14
+		days_re_enable = 25
+
+		complete_effect = {
+			hidden_effect = { add_command_power = -15 }
+		}
+
+		remove_effect = {
+			set_country_flag = ms98_kosovo_prc_aided_yug
+			army_experience = 15
+			air_experience = 15
+			YUG = {
+				add_equipment_to_stockpile = { type = infantry_equipment amount = 1500 producer = PRC }
+				add_equipment_to_stockpile = { type = anti_air_equipment amount = 120 producer = PRC }
+			}
+			add_to_variable = { var = global.ms98_kosovo_yug_resistance value = 10 }
+			clamp_variable = { var = global.ms98_kosovo_yug_resistance min = 0 max = 100 }
+			custom_effect_tooltip = ms98_kosovo_resistance_up_10_tt
+		}
+
+		ai_will_do = {
+			factor = 40
+		}
+	}
+
+	ms98_kosovo_prc_observe_war = {
+		icon = generic_research
+		allowed = { tag = PRC }
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = ms98_kosovo_war_active_tt
+				has_global_flag = ms98_kosovo_war_active
+			}
+		}
+		visible = {
+			tag = PRC
+			NOT = { has_global_flag = ms98_kosovo_war_ended }
+		}
+		cost = 20
+		days_remove = 21
+		fire_only_once = yes
+
+		remove_effect = {
+			air_experience = 20
+			add_tech_bonus = {
+				name = ms98_kosovo_prc_observe_war
+				bonus = 0.75
+				uses = 1
+				category = radar_tech
+			}
+			add_tech_bonus = {
+				name = ms98_kosovo_prc_observe_war
+				bonus = 0.75
+				uses = 1
+				category = electronics
+			}
+		}
+
+		ai_will_do = {
+			factor = 90
+		}
+	}
+
+	ms98_kosovo_prc_ew_counterstudy = {
+		icon = generic_research
+		allowed = { tag = PRC }
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = ms98_kosovo_war_active_tt
+				has_global_flag = ms98_kosovo_war_active
+			}
+		}
+		visible = {
+			tag = PRC
+			NOT = { has_global_flag = ms98_kosovo_war_ended }
+		}
+		cost = 25
+		days_remove = 21
+		fire_only_once = yes
+
+		remove_effect = {
+			air_experience = 15
+			add_tech_bonus = {
+				name = ms98_kosovo_prc_ew_counterstudy
+				bonus = 0.75
+				uses = 1
+				category = electronics
+			}
+			add_to_variable = { var = global.ms98_kosovo_yug_resistance value = 5 }
+			clamp_variable = { var = global.ms98_kosovo_yug_resistance min = 0 max = 100 }
+			custom_effect_tooltip = ms98_kosovo_resistance_up_5_tt
+		}
+
+		ai_will_do = {
+			factor = 80
+		}
+	}
+
+	ms98_kosovo_prc_f117_program = {
+		icon = generic_air
+		allowed = { tag = PRC }
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = ms98_prc_got_f117_tt
+				has_country_flag = ms98_prc_got_f117
+			}
+		}
+		visible = {
+			tag = PRC
+			has_global_flag = ms98_kosovo_f117_fired
+		}
+		cost = 40
+		days_remove = 21
+		fire_only_once = yes
+
+		remove_effect = {
+			add_tech_bonus = {
+				name = ms98_kosovo_prc_f117_program
+				bonus = 1.0
+				uses = 1
+				category = air_equipment
+			}
+			add_tech_bonus = {
+				name = ms98_kosovo_prc_f117_program
+				bonus = 1.0
+				uses = 1
+				category = radar_tech
+			}
+		}
+
+		ai_will_do = {
+			factor = 95
+		}
+	}
+
+	ms98_kosovo_prc_belgrade_rally = {
+		icon = generic_political_discourse
+		allowed = { tag = PRC }
+		available = {
+			has_global_flag = ms98_ev_belgrade_fired
+		}
+		visible = {
+			tag = PRC
+			has_global_flag = ms98_ev_belgrade_fired
+			NOT = { has_global_flag = ms98_kosovo_war_ended }
+		}
+		cost = 15
+		days_remove = 14
+		fire_only_once = yes
+
+		remove_effect = {
+			add_war_support = 0.04
+			add_political_power = 30
+			add_to_variable = { var = global.ms98_kosovo_nato_pressure value = -8 }
+			add_to_variable = { var = global.ms98_kosovo_yug_resistance value = 6 }
+			clamp_variable = { var = global.ms98_kosovo_nato_pressure min = 0 max = 100 }
+			clamp_variable = { var = global.ms98_kosovo_yug_resistance min = 0 max = 100 }
+			custom_effect_tooltip = ms98_kosovo_pressure_down_8_tt
+			custom_effect_tooltip = ms98_kosovo_resistance_up_6_tt
+		}
+
+		ai_will_do = {
+			factor = 85
+		}
+	}
+
+	# ==================== 美国决策 ====================
+	ms98_kosovo_usa_aviano_buildup = {
+		icon = generic_air
+		allowed = { tag = USA }
+		available = {
+			has_global_flag = ms98_kosovo_crisis_started
+		}
+		visible = {
+			tag = USA
+			NOT = { has_global_flag = ms98_kosovo_war_ended }
+		}
+		cost = 20
+		days_remove = 21
+		fire_only_once = yes
+
+		remove_effect = {
+			air_experience = 15
+			add_to_variable = { var = global.ms98_kosovo_nato_pressure value = 8 }
+			clamp_variable = { var = global.ms98_kosovo_nato_pressure min = 0 max = 100 }
+			custom_effect_tooltip = ms98_kosovo_pressure_up_8_tt
+		}
+
+		ai_will_do = {
+			factor = 70
+		}
+	}
+
+	ms98_kosovo_usa_escalate_air = {
+		icon = generic_air
+		allowed = { tag = USA }
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = ms98_kosovo_war_active_tt
+				has_global_flag = ms98_kosovo_war_active
+			}
+		}
+		visible = {
+			tag = USA
+			NOT = { has_global_flag = ms98_kosovo_war_ended }
+		}
+		cost = 25
+		custom_cost_trigger = {
+			command_power > 14
+		}
+		custom_cost_text = ms98_kosovo_cp15_cost
+		days_remove = 14
+		fire_only_once = yes
+
+		complete_effect = {
+			hidden_effect = { add_command_power = -15 }
+		}
+
+		remove_effect = {
+			set_country_flag = ms98_kosovo_usa_escalated
+			add_named_threat = {
+				threat = 2
+				name = ms98_kosovo_escalation_threat
+			}
+			add_to_variable = { var = global.ms98_kosovo_nato_pressure value = 15 }
+			clamp_variable = { var = global.ms98_kosovo_nato_pressure min = 0 max = 100 }
+			custom_effect_tooltip = ms98_kosovo_pressure_up_15_tt
+		}
+
+		ai_will_do = {
+			factor = 75
+		}
+	}
+
+	ms98_kosovo_usa_arm_kla = {
+		icon = generic_army_support
+		allowed = { tag = USA }
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = ms98_kosovo_war_active_tt
+				has_global_flag = ms98_kosovo_war_active
+			}
+			country_exists = KOS
+		}
+		visible = {
+			tag = USA
+			NOT = { has_global_flag = ms98_kosovo_war_ended }
+		}
+		cost = 20
+		days_remove = 14
+		fire_only_once = yes
+
+		remove_effect = {
+			KOS = {
+				add_equipment_to_stockpile = { type = infantry_equipment amount = 1500 producer = USA }
+				add_equipment_to_stockpile = { type = support_equipment amount = 100 producer = USA }
+			}
+			add_to_variable = { var = global.ms98_kosovo_nato_pressure value = 6 }
+			clamp_variable = { var = global.ms98_kosovo_nato_pressure min = 0 max = 100 }
+			custom_effect_tooltip = ms98_kosovo_pressure_up_6_tt
+		}
+
+		ai_will_do = {
+			factor = 70
+		}
+	}
+
+	ms98_kosovo_usa_ground_plan = {
+		icon = generic_operation
+		allowed = { tag = USA }
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = ms98_kosovo_war_active_tt
+				has_global_flag = ms98_kosovo_war_active
+			}
+			check_variable = { var = global.ms98_kosovo_nato_pressure value = 55 compare = greater_than_or_equals }
+		}
+		visible = {
+			tag = USA
+			NOT = { has_global_flag = ms98_kosovo_war_ended }
+		}
+		cost = 50
+		custom_cost_trigger = {
+			command_power > 24
+		}
+		custom_cost_text = ms98_kosovo_cp25_cost
+		days_remove = 14
+		fire_only_once = yes
+
+		complete_effect = {
+			hidden_effect = { add_command_power = -25 }
+		}
+
+		remove_effect = {
+			add_to_variable = { var = global.ms98_kosovo_nato_pressure value = 20 }
+			clamp_variable = { var = global.ms98_kosovo_nato_pressure min = 0 max = 100 }
+			custom_effect_tooltip = ms98_kosovo_pressure_up_20_tt
+		}
+
+		ai_will_do = {
+			factor = 40
+		}
+	}
+
+	# ==================== 俄罗斯决策 ====================
+	ms98_kosovo_sov_diplomatic_shield = {
+		icon = generic_political_discourse
+		allowed = { tag = SOV }
+		available = {
+			has_global_flag = ms98_kosovo_crisis_started
+		}
+		visible = {
+			tag = SOV
+			NOT = { has_global_flag = ms98_kosovo_war_ended }
+		}
+		cost = 20
+		days_remove = 14
+		fire_only_once = yes
+
+		remove_effect = {
+			add_war_support = 0.03
+			add_to_variable = { var = global.ms98_kosovo_yug_resistance value = 6 }
+			add_to_variable = { var = global.ms98_kosovo_nato_pressure value = -5 }
+			clamp_variable = { var = global.ms98_kosovo_yug_resistance min = 0 max = 100 }
+			clamp_variable = { var = global.ms98_kosovo_nato_pressure min = 0 max = 100 }
+			custom_effect_tooltip = ms98_kosovo_resistance_up_6_tt
+		}
+
+		ai_will_do = {
+			factor = 80
+		}
+	}
+
+	ms98_kosovo_sov_black_sea_recon = {
+		icon = generic_research
+		allowed = { tag = SOV }
+		available = {
+			has_global_flag = ms98_kosovo_crisis_started
+		}
+		visible = {
+			tag = SOV
+			NOT = { has_global_flag = ms98_kosovo_war_ended }
+		}
+		cost = 20
+		days_remove = 21
+		fire_only_once = yes
+
+		remove_effect = {
+			navy_experience = 10
+			air_experience = 10
+			add_to_variable = { var = global.ms98_kosovo_yug_resistance value = 5 }
+			clamp_variable = { var = global.ms98_kosovo_yug_resistance min = 0 max = 100 }
+			custom_effect_tooltip = ms98_kosovo_resistance_up_5_tt
+		}
+
+		ai_will_do = {
+			factor = 70
+		}
+	}
+
+	ms98_kosovo_sov_intel_yug = {
+		icon = generic_military_sphere
+		allowed = { tag = SOV }
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = ms98_kosovo_war_active_tt
+				has_global_flag = ms98_kosovo_war_active
+			}
+			country_exists = YUG
+		}
+		visible = {
+			tag = SOV
+			NOT = { has_global_flag = ms98_kosovo_war_ended }
+		}
+		cost = 30
+		custom_cost_trigger = {
+			command_power > 14
+		}
+		custom_cost_text = ms98_kosovo_cp15_cost
+		days_remove = 14
+		fire_only_once = yes
+
+		complete_effect = {
+			hidden_effect = { add_command_power = -15 }
+		}
+
+		remove_effect = {
+			set_country_flag = ms98_kosovo_sov_aided_yug
+			air_experience = 15
+			YUG = {
+				if = {
+					limit = { NOT = { has_idea = ms98_yug_sam_ambush_idea } }
+					add_timed_idea = { idea = ms98_yug_sam_ambush_idea days = 90 }
+				}
+			}
+			add_to_variable = { var = global.ms98_kosovo_yug_resistance value = 10 }
+			clamp_variable = { var = global.ms98_kosovo_yug_resistance min = 0 max = 100 }
+			custom_effect_tooltip = ms98_kosovo_resistance_up_10_tt
+		}
+
+		ai_will_do = {
+			factor = 45
+		}
+	}
+
+	ms98_kosovo_sov_prepare_pristina = {
+		icon = generic_operation
+		allowed = { tag = SOV }
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = ms98_kosovo_war_active_tt
+				has_global_flag = ms98_kosovo_war_active
+			}
+		}
+		visible = {
+			tag = SOV
+			NOT = { has_global_flag = ms98_kosovo_war_ended }
+		}
+		cost = 25
+		custom_cost_trigger = {
+			command_power > 14
+		}
+		custom_cost_text = ms98_kosovo_cp15_cost
+		days_remove = 14
+		fire_only_once = yes
+
+		complete_effect = {
+			hidden_effect = { add_command_power = -15 }
+		}
+
+		remove_effect = {
+			set_country_flag = ms98_sov_pristina_vanguard_ready
+			army_experience = 20
+			add_war_support = 0.03
+		}
+
+		ai_will_do = {
+			factor = 70
+		}
+	}
+
+	# ==================== 南联盟决策 ====================
+	ms98_kosovo_yug_fortify_kosovo = {
+		icon = generic_construction
+		allowed = { tag = YUG }
+		available = {
+			has_global_flag = ms98_kosovo_crisis_started
+		}
+		visible = {
+			tag = YUG
+			NOT = { has_global_flag = ms98_kosovo_war_ended }
+		}
+		cost = 20
+		days_remove = 21
+		fire_only_once = yes
+
+		remove_effect = {
+			army_experience = 10
+			107 = {
+				add_building_construction = {
+					type = anti_air_building
+					level = 1
+					instant_build = yes
+				}
+			}
+			add_to_variable = { var = global.ms98_kosovo_yug_resistance value = 8 }
+			clamp_variable = { var = global.ms98_kosovo_yug_resistance min = 0 max = 100 }
+			custom_effect_tooltip = ms98_kosovo_resistance_up_8_tt
+		}
+
+		ai_will_do = {
+			factor = 75
+		}
+	}
+
+	ms98_kosovo_yug_decoys = {
+		icon = generic_construction
+		allowed = { tag = YUG }
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = ms98_kosovo_war_active_tt
+				has_global_flag = ms98_kosovo_war_active
+			}
+		}
+		visible = {
+			tag = YUG
+			NOT = { has_global_flag = ms98_kosovo_war_ended }
+		}
+		cost = 20
+		custom_cost_trigger = {
+			command_power > 9
+		}
+		custom_cost_text = ms98_kosovo_cp10_cost
+		days_remove = 14
+		fire_only_once = yes
+
+		complete_effect = {
+			hidden_effect = { add_command_power = -10 }
+		}
+
+		remove_effect = {
+			if = {
+				limit = { NOT = { has_idea = ms98_yug_sam_ambush_idea } }
+				add_timed_idea = { idea = ms98_yug_sam_ambush_idea days = 90 }
+			}
+			add_to_variable = { var = global.ms98_kosovo_yug_resistance value = 12 }
+			add_to_variable = { var = global.ms98_kosovo_nato_pressure value = -6 }
+			clamp_variable = { var = global.ms98_kosovo_yug_resistance min = 0 max = 100 }
+			clamp_variable = { var = global.ms98_kosovo_nato_pressure min = 0 max = 100 }
+			custom_effect_tooltip = ms98_kosovo_resistance_up_12_tt
+		}
+
+		ai_will_do = {
+			factor = 75
+		}
+	}
+
+	ms98_kosovo_yug_mobilize = {
+		icon = generic_army_support
+		allowed = { tag = YUG }
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = ms98_kosovo_war_active_tt
+				has_global_flag = ms98_kosovo_war_active
+			}
+		}
+		visible = {
+			tag = YUG
+			NOT = { has_global_flag = ms98_kosovo_war_ended }
+		}
+		cost = 25
+		days_remove = 14
+		fire_only_once = yes
+
+		remove_effect = {
+			add_manpower = 25000
+			add_equipment_to_stockpile = { type = infantry_equipment amount = 1500 producer = YUG }
+			add_equipment_to_stockpile = { type = anti_air_equipment amount = 60 producer = YUG }
+			add_to_variable = { var = global.ms98_kosovo_yug_resistance value = 8 }
+			clamp_variable = { var = global.ms98_kosovo_yug_resistance min = 0 max = 100 }
+			custom_effect_tooltip = ms98_kosovo_resistance_up_8_tt
+		}
+
+		ai_will_do = {
+			factor = 70
+		}
+	}
+
+	ms98_kosovo_yug_accept_kumanovo = {
+		icon = generic_political_discourse
+		allowed = { tag = YUG }
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = ms98_kosovo_war_active_tt
+				has_global_flag = ms98_kosovo_war_active
+			}
+			check_variable = { var = global.ms98_kosovo_nato_pressure value = 50 compare = greater_than_or_equals }
+		}
+		visible = {
+			tag = YUG
+			NOT = { has_global_flag = ms98_kosovo_war_ended }
+		}
+		cost = 10
+		fire_only_once = yes
+
+		complete_effect = {
+			ms98_kosovo_end_kumanovo = yes
+		}
+
+		ai_will_do = {
+			factor = 5
+		}
+	}
+}

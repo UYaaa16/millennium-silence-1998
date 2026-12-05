@@ -145,12 +145,10 @@ country_event = {
 	}
 }
 
-# 2001.10.18 / Focus - 8. “洪水”来了！（全球全频带阻塞爆发）
+# 2001.10.18 / Focus - 8. “洪水”来了！（TFR 超事件：全球全频带阻塞总爆发）
 country_event = {
 	id = ms98_fsbj.8
-	title = ms98_fsbj.8.t
-	desc = ms98_fsbj.8.d
-	picture = GFX_report_event_ms98_fsbj_solar_flare
+	hidden = yes
 
 	is_triggered_only = yes
 
@@ -159,7 +157,6 @@ country_event = {
 			if = {
 				limit = { NOT = { has_global_flag = ms98_fsbj_solar_blackout_active } }
 				set_global_flag = ms98_fsbj_solar_blackout_active
-				play_song = "ms98_tfr_orbital_colossus"
 				PRC = {
 					if = {
 						limit = { has_idea = ms98_fsbj_ew_blindness_idea }
@@ -202,18 +199,14 @@ country_event = {
 					country_event = { id = ms98_fsbj_lore.23 days = 48 }
 					country_event = { id = ms98_fsbj_lore.24 days = 95 }
 				}
+				news_event = { id = ms98_fsbj_news.3 days = 2 }
+			}
+			play_song = "ms98_tfr_orbital_colossus"
+			every_country = {
+				limit = { is_ai = no }
+				set_country_flag = ms98_se_solar_dive_open
 			}
 		}
-	}
-
-	option = {
-		name = ms98_fsbj.8.a
-		effect_tooltip = {
-			remove_ideas = ms98_fsbj_ew_blindness_idea
-			add_timed_idea = { idea = ms98_fsbj_pla_iron_counteroffensive_idea days = 180 }
-			add_timed_idea = { idea = ms98_fsbj_global_blackout_idea days = 180 }
-		}
-		news_event = { id = ms98_fsbj_news.3 hours = 4 }
 	}
 }
 

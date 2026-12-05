@@ -1,0 +1,522 @@
+ms98_rus_cw_category = {
+	# 统俄党彻底瓦解与俄国内战爆发倒计时（35天）
+	ms98_rus_cw_collapse_mission = {
+		icon = GFX_decision_ms98_rus_cw_countdown
+		allowed = {
+			OR = {
+				tag = PRC
+				tag = USA
+				tag = SOV
+			}
+		}
+		available = {
+			OR = {
+				has_global_flag = ms98_rus_cw_active
+				has_global_flag = ms98_rus_cw_ended
+			}
+		}
+		activation = {
+			always = no
+		}
+		days_mission_timeout = 35
+		is_good = no
+		fire_only_once = yes
+
+		timeout_effect = {
+			if = {
+				limit = {
+					tag = SOV
+					NOT = { has_global_flag = ms98_rus_cw_active }
+					NOT = { has_global_flag = ms98_rus_cw_ended }
+				}
+				SOV = { country_event = { id = ms98_rus_cw.4 } }
+			}
+		}
+	}
+
+	# ==================== 中国前瞻干预与军政介入决议 ====================
+	ms98_rus_cw_prc_back_reds = {
+		icon = GFX_decision_ms98_rus_cw_back_reds
+		allowed = { tag = PRC }
+		available = {
+			has_global_flag = ms98_rus_cw_started
+			NOT = { has_global_flag = ms98_rus_cw_ended }
+		}
+		visible = {
+			tag = PRC
+			NOT = { has_global_flag = ms98_rus_cw_ended }
+		}
+		custom_cost_trigger = {
+			has_political_power > 34
+			command_power > 14
+		}
+		custom_cost_text = ms98_rus_cw_pp35_cp15_cost
+		days_remove = 14
+		fire_only_once = yes
+
+		complete_effect = {
+			hidden_effect = {
+				add_political_power = -35
+				add_command_power = -15
+			}
+		}
+
+		remove_effect = {
+			add_to_variable = { var = global.ms98_rus_cw_red_power value = 20 }
+			clamp_variable = { var = global.ms98_rus_cw_red_power min = 0 max = 100 }
+			custom_effect_tooltip = ms98_rus_cw_red_up_20_tt
+			if = {
+				limit = { has_global_flag = ms98_rus_cw_active }
+				every_country = {
+					limit = {
+						original_tag = SOV
+						has_government = communism
+						exists = yes
+					}
+					add_equipment_to_stockpile = { type = infantry_equipment amount = 3000 producer = PRC }
+				}
+			}
+		}
+
+		ai_will_do = {
+			factor = 55
+		}
+	}
+
+	ms98_rus_cw_prc_exploit_chaos = {
+		icon = GFX_decision_ms98_rus_cw_energy_trade
+		allowed = { tag = PRC }
+		available = {
+			has_global_flag = ms98_rus_cw_started
+			NOT = { has_global_flag = ms98_rus_cw_ended }
+		}
+		visible = {
+			tag = PRC
+			NOT = { has_global_flag = ms98_rus_cw_ended }
+		}
+		cost = 20
+		days_remove = 21
+		fire_only_once = yes
+
+		remove_effect = {
+			add_political_power = 45
+			add_to_variable = { var = ms98_treasury value = 40 }
+			ms98_econ_recalculate = yes
+			add_stability = 0.03
+		}
+
+		ai_will_do = {
+			factor = 70
+		}
+	}
+
+	ms98_rus_cw_prc_guard_border = {
+		icon = GFX_decision_ms98_rus_cw_guard_border
+		allowed = { tag = PRC }
+		available = {
+			has_global_flag = ms98_rus_cw_started
+			NOT = { has_global_flag = ms98_rus_cw_ended }
+		}
+		visible = {
+			tag = PRC
+			NOT = { has_global_flag = ms98_rus_cw_ended }
+		}
+		cost = 25
+		days_remove = 14
+		fire_only_once = yes
+
+		remove_effect = {
+			army_experience = 25
+			add_war_support = 0.04
+			every_owned_state = {
+				limit = {
+					OR = { state = 714 state = 761 state = 408 state = 409 state = 657 }
+				}
+				add_building_construction = {
+					type = infrastructure
+					level = 1
+					instant_build = yes
+				}
+			}
+		}
+
+		ai_will_do = {
+			factor = 75
+		}
+	}
+
+	# 内战爆发后：派遣解放军红星志愿军团
+	ms98_rus_cw_prc_send_volunteers_red = {
+		icon = GFX_decision_ms98_rus_cw_volunteers
+		allowed = { tag = PRC }
+		available = {
+			has_global_flag = ms98_rus_cw_active
+			NOT = { has_global_flag = ms98_rus_cw_ended }
+			any_country = {
+				original_tag = SOV
+				has_government = communism
+				exists = yes
+			}
+		}
+		visible = {
+			tag = PRC
+			has_global_flag = ms98_rus_cw_started
+			NOT = { has_global_flag = ms98_rus_cw_ended }
+			NOT = { has_country_flag = ms98_prc_seize_siberia }
+		}
+		custom_cost_trigger = {
+			has_political_power > 29
+			command_power > 19
+		}
+		custom_cost_text = ms98_rus_cw_pp30_cp20_cost
+		days_remove = 10
+		fire_only_once = yes
+
+		complete_effect = {
+			hidden_effect = {
+				add_political_power = -30
+				add_command_power = -20
+			}
+		}
+
+		remove_effect = {
+			army_experience = 20
+			add_timed_idea = { idea = ms98_prc_rus_cw_volunteers_idea days = 365 }
+			every_country = {
+				limit = {
+					original_tag = SOV
+					has_government = communism
+					exists = yes
+				}
+				add_equipment_to_stockpile = { type = infantry_equipment amount = 2500 producer = PRC }
+				add_equipment_to_stockpile = { type = artillery_equipment amount = 150 producer = PRC }
+				add_equipment_to_stockpile = { type = support_equipment amount = 200 producer = PRC }
+				add_opinion_modifier = { target = PRC modifier = large_increase }
+			}
+		}
+
+		ai_will_do = {
+			factor = 45
+		}
+	}
+
+	# 内战爆发后（可重复）：满洲里重装军火专列
+	ms98_rus_cw_prc_heavy_arms_bridge = {
+		icon = GFX_decision_ms98_rus_cw_arms_train
+		allowed = { tag = PRC }
+		available = {
+			has_global_flag = ms98_rus_cw_active
+			NOT = { has_global_flag = ms98_rus_cw_ended }
+			any_country = {
+				original_tag = SOV
+				has_government = communism
+				exists = yes
+			}
+		}
+		visible = {
+			tag = PRC
+			has_global_flag = ms98_rus_cw_started
+			NOT = { has_global_flag = ms98_rus_cw_ended }
+			NOT = { has_country_flag = ms98_prc_seize_siberia }
+		}
+		custom_cost_trigger = {
+			has_political_power > 24
+			command_power > 9
+		}
+		custom_cost_text = ms98_rus_cw_pp25_cp10_cost
+		days_remove = 14
+		days_re_enable = 60
+
+		complete_effect = {
+			hidden_effect = {
+				add_political_power = -25
+				add_command_power = -10
+			}
+		}
+
+		remove_effect = {
+			army_experience = 15
+			add_to_variable = { var = ms98_treasury value = 20 }
+			ms98_econ_recalculate = yes
+			every_country = {
+				limit = {
+					original_tag = SOV
+					has_government = communism
+					exists = yes
+				}
+				add_equipment_to_stockpile = { type = infantry_equipment amount = 3000 producer = PRC }
+				add_equipment_to_stockpile = { type = artillery_equipment amount = 200 producer = PRC }
+				add_equipment_to_stockpile = { type = motorized_equipment amount = 200 producer = PRC }
+				add_equipment_to_stockpile = { type = support_equipment amount = 250 producer = PRC }
+			}
+		}
+
+		ai_will_do = {
+			factor = 30
+		}
+	}
+
+	# 直接武装介入路线 A：出兵北上，联合红军粉碎黑鹰
+	ms98_rus_cw_prc_direct_intervention_red = {
+		icon = GFX_decision_ms98_rus_cw_intervene_red
+		allowed = { tag = PRC }
+		available = {
+			has_global_flag = ms98_rus_cw_active
+			NOT = { has_global_flag = ms98_rus_cw_ended }
+			any_country = {
+				original_tag = SOV
+				has_government = fascism
+				exists = yes
+				NOT = { has_war_with = PRC }
+			}
+		}
+		visible = {
+			tag = PRC
+			has_global_flag = ms98_rus_cw_started
+			NOT = { has_global_flag = ms98_rus_cw_ended }
+			NOT = { has_country_flag = ms98_prc_cw_direct_chosen }
+		}
+		custom_cost_trigger = {
+			has_political_power > 49
+			command_power > 29
+		}
+		custom_cost_text = ms98_rus_cw_pp50_cp30_cost
+		days_remove = 7
+		fire_only_once = yes
+
+		complete_effect = {
+			set_country_flag = ms98_prc_cw_direct_chosen
+			set_country_flag = ms98_prc_intervened_for_red
+			hidden_effect = {
+				add_political_power = -50
+				add_command_power = -30
+			}
+		}
+
+		remove_effect = {
+			add_timed_idea = { idea = ms98_prc_northern_expedition_idea days = 180 }
+			add_war_support = 0.05
+			every_country = {
+				limit = {
+					original_tag = SOV
+					has_government = communism
+					exists = yes
+				}
+				give_military_access = PRC
+				add_opinion_modifier = { target = PRC modifier = large_increase }
+				PRC = { give_military_access = PREV }
+			}
+			every_country = {
+				limit = {
+					original_tag = SOV
+					has_government = fascism
+					exists = yes
+					NOT = { has_war_with = PRC }
+				}
+				PRC = {
+					declare_war_on = {
+						target = PREV
+						type = topple_government
+					}
+				}
+			}
+			news_event = { id = ms98_rus_cw.11 }
+		}
+
+		ai_will_do = {
+			factor = 15
+		}
+	}
+
+	# 直接武装介入路线 B：北伐西伯利亚，武装清场建立缓冲地带
+	ms98_rus_cw_prc_direct_intervention_seize_siberia = {
+		icon = GFX_decision_ms98_rus_cw_seize_siberia
+		allowed = { tag = PRC }
+		available = {
+			has_global_flag = ms98_rus_cw_active
+			NOT = { has_global_flag = ms98_rus_cw_ended }
+		}
+		visible = {
+			tag = PRC
+			has_global_flag = ms98_rus_cw_started
+			NOT = { has_global_flag = ms98_rus_cw_ended }
+			NOT = { has_country_flag = ms98_prc_cw_direct_chosen }
+		}
+		custom_cost_trigger = {
+			has_political_power > 64
+			command_power > 34
+		}
+		custom_cost_text = ms98_rus_cw_pp65_cp35_cost
+		days_remove = 10
+		fire_only_once = yes
+
+		complete_effect = {
+			set_country_flag = ms98_prc_cw_direct_chosen
+			set_country_flag = ms98_prc_seize_siberia
+			hidden_effect = {
+				add_political_power = -65
+				add_command_power = -35
+			}
+		}
+
+		remove_effect = {
+			add_timed_idea = { idea = ms98_prc_northern_expedition_idea days = 180 }
+			add_war_support = 0.08
+			every_state = {
+				limit = {
+					OR = { state = 329 state = 563 state = 564 state = 566 }
+				}
+				add_claim_by = PRC
+			}
+			every_country = {
+				limit = {
+					original_tag = SOV
+					exists = yes
+					NOT = { has_war_with = PRC }
+				}
+				PRC = {
+					declare_war_on = {
+						target = PREV
+						type = annex_everything
+					}
+				}
+			}
+			news_event = { id = ms98_rus_cw.12 }
+		}
+
+		ai_will_do = {
+			factor = 5
+		}
+	}
+
+	# ==================== 美国干预决议 ====================
+	ms98_rus_cw_usa_back_blacks = {
+		icon = GFX_decision_ms98_rus_cw_usa_blacks
+		allowed = { tag = USA }
+		available = {
+			has_global_flag = ms98_rus_cw_started
+			NOT = { has_global_flag = ms98_rus_cw_ended }
+		}
+		visible = {
+			tag = USA
+			NOT = { has_global_flag = ms98_rus_cw_ended }
+		}
+		custom_cost_trigger = {
+			has_political_power > 34
+			command_power > 14
+		}
+		custom_cost_text = ms98_rus_cw_pp35_cp15_cost
+		days_remove = 14
+		fire_only_once = yes
+
+		complete_effect = {
+			hidden_effect = {
+				add_political_power = -35
+				add_command_power = -15
+			}
+		}
+
+		remove_effect = {
+			add_to_variable = { var = global.ms98_rus_cw_black_power value = 20 }
+			clamp_variable = { var = global.ms98_rus_cw_black_power min = 0 max = 100 }
+			custom_effect_tooltip = ms98_rus_cw_black_up_20_tt
+			if = {
+				limit = { has_global_flag = ms98_rus_cw_active }
+				every_country = {
+					limit = {
+						original_tag = SOV
+						has_government = fascism
+						exists = yes
+					}
+					add_equipment_to_stockpile = { type = infantry_equipment amount = 3000 producer = USA }
+				}
+			}
+		}
+
+		ai_will_do = {
+			factor = 55
+		}
+	}
+
+	ms98_rus_cw_usa_secure_nukes = {
+		icon = GFX_decision_ms98_rus_cw_usa_nukes
+		allowed = { tag = USA }
+		available = {
+			has_global_flag = ms98_rus_cw_started
+			NOT = { has_global_flag = ms98_rus_cw_ended }
+		}
+		visible = {
+			tag = USA
+			NOT = { has_global_flag = ms98_rus_cw_ended }
+		}
+		cost = 25
+		days_remove = 21
+		fire_only_once = yes
+
+		remove_effect = {
+			add_political_power = 50
+			add_stability = 0.03
+		}
+
+		ai_will_do = {
+			factor = 70
+		}
+	}
+
+	# ==================== 俄罗斯国内决议 ====================
+	ms98_rus_cw_sov_rally_red = {
+		icon = GFX_decision_ms98_rus_cw_sov_red
+		allowed = { tag = SOV }
+		available = {
+			has_global_flag = ms98_rus_cw_started
+			NOT = { has_global_flag = ms98_rus_cw_active }
+		}
+		visible = {
+			tag = SOV
+			NOT = { has_global_flag = ms98_rus_cw_active }
+			NOT = { has_global_flag = ms98_rus_cw_ended }
+		}
+		cost = 20
+		days_remove = 10
+		fire_only_once = yes
+
+		remove_effect = {
+			add_popularity = { ideology = communism popularity = 0.10 }
+			add_to_variable = { var = global.ms98_rus_cw_red_power value = 12 }
+			clamp_variable = { var = global.ms98_rus_cw_red_power min = 0 max = 100 }
+			custom_effect_tooltip = ms98_rus_cw_red_up_12_tt
+		}
+
+		ai_will_do = {
+			factor = 45
+		}
+	}
+
+	ms98_rus_cw_sov_rally_black = {
+		icon = GFX_decision_ms98_rus_cw_sov_black
+		allowed = { tag = SOV }
+		available = {
+			has_global_flag = ms98_rus_cw_started
+			NOT = { has_global_flag = ms98_rus_cw_active }
+		}
+		visible = {
+			tag = SOV
+			NOT = { has_global_flag = ms98_rus_cw_active }
+			NOT = { has_global_flag = ms98_rus_cw_ended }
+		}
+		cost = 20
+		days_remove = 10
+		fire_only_once = yes
+
+		remove_effect = {
+			add_popularity = { ideology = fascism popularity = 0.10 }
+			add_to_variable = { var = global.ms98_rus_cw_black_power value = 12 }
+			clamp_variable = { var = global.ms98_rus_cw_black_power min = 0 max = 100 }
+			custom_effect_tooltip = ms98_rus_cw_black_up_12_tt
+		}
+
+		ai_will_do = {
+			factor = 45
+		}
+	}
+}

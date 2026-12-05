@@ -1,0 +1,27 @@
+on_actions = {
+	on_state_control_changed = {
+		effect = {
+			if = {
+				limit = {
+					OR = {
+						tag = PRC
+						tag = CHI
+						FROM = {
+							OR = {
+								tag = PRC
+								tag = CHI
+							}
+						}
+					}
+				}
+				ms98_sync_chinese_historical_names = yes
+			}
+		}
+	}
+
+	on_weekly_PRC = {
+		effect = {
+			ms98_sync_chinese_historical_names = yes
+		}
+	}
+}

@@ -1,0 +1,507 @@
+# ==============================================================================
+# Post-War-1 PRC Victory -> Russian Internal Collapse, Death of United Russia & Civil War
+# ==============================================================================
+
+ms98_rus_cw_begin_collapse = {
+	if = {
+		limit = {
+			NOT = { has_global_flag = ms98_rus_cw_started }
+			country_exists = SOV
+			SOV = { is_subject = no }
+		}
+		set_global_flag = ms98_rus_cw_started
+		set_variable = { global.ms98_rus_cw_red_power = 50 }
+		set_variable = { global.ms98_rus_cw_black_power = 50 }
+
+		SOV = {
+			if = {
+				limit = { is_in_faction = yes }
+				leave_faction = yes
+			}
+			add_stability = -0.25
+			add_war_support = -0.20
+			add_political_power = -120
+			if = {
+				limit = { NOT = { has_idea = ms98_sov_collapse_spiral_idea } }
+				add_ideas = ms98_sov_collapse_spiral_idea
+			}
+			set_popularities = {
+				neutrality = 30
+				communism = 35
+				fascism = 30
+				democratic = 5
+			}
+		}
+
+		news_event = { id = ms98_rus_cw.1 }
+		SOV = {
+			country_event = { id = ms98_rus_cw.2 days = 2 }
+			country_event = { id = ms98_rus_cw.4 days = 35 }
+		}
+
+		every_country = {
+			limit = {
+				OR = {
+					tag = PRC
+					tag = SOV
+					tag = USA
+				}
+			}
+			activate_mission = ms98_rus_cw_collapse_mission
+		}
+	}
+}
+
+ms98_rus_cw_death_of_united_russia = {
+	if = {
+		limit = { NOT = { has_global_flag = ms98_rus_cw_ur_dead } }
+		set_global_flag = ms98_rus_cw_ur_dead
+		SOV = {
+			if = {
+				limit = { has_idea = ms98_sov_collapse_spiral_idea }
+				remove_ideas = ms98_sov_collapse_spiral_idea
+			}
+			if = {
+				limit = { NOT = { has_idea = ms98_sov_death_of_ur_idea } }
+				add_ideas = ms98_sov_death_of_ur_idea
+			}
+			set_popularities = {
+				communism = 50
+				fascism = 50
+				neutrality = 0
+				democratic = 0
+			}
+		}
+		news_event = { id = ms98_rus_cw.3 }
+	}
+}
+
+ms98_rus_cw_ensure_red_guard_tpl = {
+	if = {
+		limit = { NOT = { has_country_flag = ms98_red_guard_tpl_created } }
+		set_country_flag = ms98_red_guard_tpl_created
+		division_template = {
+			name = "红卫近卫突击师"
+			priority = 2
+			regiments = {
+				infantry = { x = 0 y = 0 }
+				infantry = { x = 0 y = 1 }
+				infantry = { x = 0 y = 2 }
+				infantry = { x = 0 y = 3 }
+				infantry = { x = 1 y = 0 }
+				infantry = { x = 1 y = 1 }
+				infantry = { x = 1 y = 2 }
+				artillery_brigade = { x = 2 y = 0 }
+				artillery_brigade = { x = 2 y = 1 }
+			}
+			support = {
+				engineer = { x = 0 y = 0 }
+				recon = { x = 0 y = 1 }
+				artillery = { x = 0 y = 2 }
+			}
+		}
+	}
+}
+
+ms98_rus_cw_launch_red_moscow = {
+	if = {
+		limit = {
+			NOT = { has_global_flag = ms98_rus_cw_active }
+			NOT = { has_global_flag = ms98_rus_cw_ended }
+		}
+		set_global_flag = ms98_rus_cw_active
+		set_global_flag = ms98_rus_cw_ur_dead
+
+		SOV = {
+			if = {
+				limit = { is_in_faction = yes }
+				leave_faction = yes
+			}
+			if = {
+				limit = { has_idea = ms98_sov_collapse_spiral_idea }
+				remove_ideas = ms98_sov_collapse_spiral_idea
+			}
+			if = {
+				limit = { has_idea = ms98_sov_death_of_ur_idea }
+				remove_ideas = ms98_sov_death_of_ur_idea
+			}
+			if = {
+				limit = { NOT = { has_idea = ms98_sov_cw_fervor_idea } }
+				add_ideas = ms98_sov_cw_fervor_idea
+			}
+			if = {
+				limit = { NOT = { has_idea = ms98_sov_red_guard_surge_idea } }
+				add_ideas = ms98_sov_red_guard_surge_idea
+			}
+			add_equipment_to_stockpile = { type = infantry_equipment amount = 12000 }
+			add_equipment_to_stockpile = { type = artillery_equipment amount = 600 }
+			add_equipment_to_stockpile = { type = support_equipment amount = 400 }
+			ms98_rus_cw_ensure_red_guard_tpl = yes
+			capital_scope = {
+				create_unit = {
+					division = "division_template = \"红卫近卫突击师\" start_experience_factor = 0.65 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+					owner = PREV
+					allow_spawning_on_enemy_provs = yes
+					count = 8
+				}
+			}
+			set_politics = {
+				ruling_party = communism
+				elections_allowed = no
+			}
+			set_party_name = {
+				ideology = communism
+				long_name = MS98_SOV_SECOND_COMMUNIST_party_long
+				name = MS98_SOV_SECOND_COMMUNIST_party
+			}
+			set_cosmetic_tag = MS98_SOV_SECOND_COMMUNIST
+			if = {
+				limit = { has_character = ms98_SOV_gennady_zyuganov }
+				if = {
+					limit = { has_country_leader = { character = ms98_SOV_gennady_zyuganov ruling_only = no } }
+					promote_character = ms98_SOV_gennady_zyuganov
+				}
+				else = {
+					add_country_leader_role = {
+						character = ms98_SOV_gennady_zyuganov
+						promote_leader = yes
+						country_leader = {
+							ideology = ms98_revanchist_communism
+							traits = { ms98_lt_sov_red_restorer }
+							expire = "2050.1.1.1"
+						}
+					}
+				}
+			}
+			else = {
+				create_country_leader = {
+					name = "ms98_SOV_gennady_zyuganov"
+					picture = "gfx/leaders/SOV/portrait_ms98_SOV_gennady_zyuganov.png"
+					expire = "2050.1.1.1"
+					ideology = ms98_revanchist_communism
+					traits = { ms98_lt_sov_red_restorer }
+				}
+			}
+			start_civil_war = {
+				ideology = fascism
+				size = 0.48
+				keep_unit_leaders_trigger = { always = no }
+			}
+			mark_focus_tree_layout_dirty = yes
+		}
+
+		random_other_country = {
+			limit = {
+				original_tag = SOV
+				has_war_with = SOV
+			}
+			set_cosmetic_tag = MS98_SOV_BLACK_REGIME
+			set_party_name = {
+				ideology = fascism
+				long_name = MS98_SOV_BLACK_REGIME_party_long
+				name = MS98_SOV_BLACK_REGIME_party
+			}
+			create_country_leader = {
+				name = "ms98_SOV_vladimir_zhirinovsky"
+				picture = "gfx/leaders/SOV/portrait_ms98_SOV_vladimir_zhirinovsky.png"
+				expire = "2050.1.1.1"
+				ideology = ms98_ultranationalism
+				traits = { ms98_lt_sov_black_demagogue }
+			}
+			if = {
+				limit = { NOT = { has_idea = ms98_sov_cw_fervor_idea } }
+				add_ideas = ms98_sov_cw_fervor_idea
+			}
+			add_equipment_to_stockpile = { type = infantry_equipment amount = 8000 }
+			add_equipment_to_stockpile = { type = artillery_equipment amount = 400 }
+			load_focus_tree = { tree = sov_ms98_focus_tree keep_completed = yes }
+			mark_focus_tree_layout_dirty = yes
+		}
+
+		news_event = { id = ms98_rus_cw.5 }
+	}
+}
+
+ms98_rus_cw_launch_black_moscow = {
+	if = {
+		limit = {
+			NOT = { has_global_flag = ms98_rus_cw_active }
+			NOT = { has_global_flag = ms98_rus_cw_ended }
+		}
+		set_global_flag = ms98_rus_cw_active
+		set_global_flag = ms98_rus_cw_ur_dead
+
+		SOV = {
+			if = {
+				limit = { is_in_faction = yes }
+				leave_faction = yes
+			}
+			if = {
+				limit = { has_idea = ms98_sov_collapse_spiral_idea }
+				remove_ideas = ms98_sov_collapse_spiral_idea
+			}
+			if = {
+				limit = { has_idea = ms98_sov_death_of_ur_idea }
+				remove_ideas = ms98_sov_death_of_ur_idea
+			}
+			if = {
+				limit = { NOT = { has_idea = ms98_sov_cw_fervor_idea } }
+				add_ideas = ms98_sov_cw_fervor_idea
+			}
+			set_politics = {
+				ruling_party = fascism
+				elections_allowed = no
+			}
+			set_party_name = {
+				ideology = fascism
+				long_name = MS98_SOV_BLACK_REGIME_party_long
+				name = MS98_SOV_BLACK_REGIME_party
+			}
+			set_cosmetic_tag = MS98_SOV_BLACK_REGIME
+			if = {
+				limit = { has_character = ms98_SOV_vladimir_zhirinovsky }
+				if = {
+					limit = { has_country_leader = { character = ms98_SOV_vladimir_zhirinovsky ruling_only = no } }
+					promote_character = ms98_SOV_vladimir_zhirinovsky
+				}
+				else = {
+					add_country_leader_role = {
+						character = ms98_SOV_vladimir_zhirinovsky
+						promote_leader = yes
+						country_leader = {
+							ideology = ms98_ultranationalism
+							traits = { ms98_lt_sov_black_demagogue }
+							expire = "2050.1.1.1"
+						}
+					}
+				}
+			}
+			else = {
+				create_country_leader = {
+					name = "ms98_SOV_vladimir_zhirinovsky"
+					picture = "gfx/leaders/SOV/portrait_ms98_SOV_vladimir_zhirinovsky.png"
+					expire = "2050.1.1.1"
+					ideology = ms98_ultranationalism
+					traits = { ms98_lt_sov_black_demagogue }
+				}
+			}
+			start_civil_war = {
+				ideology = communism
+				size = 0.55
+				states = { 217 249 251 398 570 572 573 582 651 653 }
+				keep_unit_leaders_trigger = { always = no }
+			}
+			mark_focus_tree_layout_dirty = yes
+		}
+
+		random_other_country = {
+			limit = {
+				original_tag = SOV
+				has_war_with = SOV
+			}
+			set_cosmetic_tag = MS98_SOV_SECOND_COMMUNIST
+			set_party_name = {
+				ideology = communism
+				long_name = MS98_SOV_SECOND_COMMUNIST_party_long
+				name = MS98_SOV_SECOND_COMMUNIST_party
+			}
+			create_country_leader = {
+				name = "ms98_SOV_gennady_zyuganov"
+				picture = "gfx/leaders/SOV/portrait_ms98_SOV_gennady_zyuganov.png"
+				expire = "2050.1.1.1"
+				ideology = ms98_revanchist_communism
+				traits = { ms98_lt_sov_red_restorer }
+			}
+			if = {
+				limit = { NOT = { has_idea = ms98_sov_cw_fervor_idea } }
+				add_ideas = ms98_sov_cw_fervor_idea
+			}
+			if = {
+				limit = { NOT = { has_idea = ms98_sov_red_guard_surge_idea } }
+				add_ideas = ms98_sov_red_guard_surge_idea
+			}
+			add_equipment_to_stockpile = { type = infantry_equipment amount = 18000 }
+			add_equipment_to_stockpile = { type = artillery_equipment amount = 900 }
+			add_equipment_to_stockpile = { type = motorized_equipment amount = 600 }
+			add_equipment_to_stockpile = { type = support_equipment amount = 600 }
+			capital_scope = {
+				add_extra_state_shared_building_slots = 4
+				add_building_construction = { type = arms_factory level = 4 instant_build = yes }
+			}
+			ms98_rus_cw_ensure_red_guard_tpl = yes
+			capital_scope = {
+				create_unit = {
+					division = "division_template = \"红卫近卫突击师\" start_experience_factor = 0.65 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+					owner = PREV
+					allow_spawning_on_enemy_provs = yes
+					count = 12
+				}
+			}
+			load_focus_tree = { tree = sov_ms98_focus_tree keep_completed = yes }
+			mark_focus_tree_layout_dirty = yes
+		}
+
+		news_event = { id = ms98_rus_cw.5 }
+	}
+}
+
+ms98_rus_cw_finalize_winner = {
+	if = {
+		limit = {
+			has_global_flag = ms98_rus_cw_active
+			NOT = { has_global_flag = ms98_rus_cw_ended }
+			any_country = {
+				original_tag = SOV
+				exists = yes
+				has_civil_war = no
+			}
+		}
+		set_global_flag = ms98_rus_cw_ended
+		clr_global_flag = ms98_rus_cw_active
+		PRC = {
+			if = { limit = { has_idea = ms98_prc_rus_cw_volunteers_idea } remove_ideas = ms98_prc_rus_cw_volunteers_idea }
+			if = { limit = { has_idea = ms98_prc_northern_expedition_idea } remove_ideas = ms98_prc_northern_expedition_idea }
+		}
+
+		random_country = {
+			limit = {
+				original_tag = SOV
+				exists = yes
+				has_civil_war = no
+			}
+			save_global_event_target_as = ms98_rus_cw_winner
+			if = { limit = { has_idea = ms98_sov_cw_fervor_idea } remove_ideas = ms98_sov_cw_fervor_idea }
+			if = { limit = { has_idea = ms98_sov_red_guard_surge_idea } remove_ideas = ms98_sov_red_guard_surge_idea }
+			if = { limit = { has_idea = ms98_sov_death_of_ur_idea } remove_ideas = ms98_sov_death_of_ur_idea }
+			if = { limit = { has_idea = ms98_sov_collapse_spiral_idea } remove_ideas = ms98_sov_collapse_spiral_idea }
+			if = {
+				limit = { is_in_faction = yes }
+				leave_faction = yes
+			}
+
+			if = {
+				limit = { has_government = communism }
+				set_global_flag = ms98_rus_cw_red_victory
+				set_country_flag = ms98_rus_cw_red_victor
+				set_cosmetic_tag = MS98_SOV_SECOND_COMMUNIST
+				set_party_name = {
+					ideology = communism
+					long_name = MS98_SOV_SECOND_COMMUNIST_party_long
+					name = MS98_SOV_SECOND_COMMUNIST_party
+				}
+				if = {
+					limit = { has_character = ms98_SOV_gennady_zyuganov }
+					if = {
+						limit = { has_country_leader = { character = ms98_SOV_gennady_zyuganov ruling_only = no } }
+						promote_character = ms98_SOV_gennady_zyuganov
+					}
+					else = {
+						add_country_leader_role = {
+							character = ms98_SOV_gennady_zyuganov
+							promote_leader = yes
+							country_leader = {
+								ideology = ms98_revanchist_communism
+								traits = { ms98_lt_sov_red_restorer }
+								expire = "2050.1.1.1"
+							}
+						}
+					}
+				}
+				else = {
+					create_country_leader = {
+						name = "ms98_SOV_gennady_zyuganov"
+						picture = "gfx/leaders/SOV/portrait_ms98_SOV_gennady_zyuganov.png"
+						expire = "2050.1.1.1"
+						ideology = ms98_revanchist_communism
+						traits = { ms98_lt_sov_red_restorer }
+					}
+				}
+				set_popularities = {
+					communism = 78
+					fascism = 14
+					neutrality = 4
+					democratic = 4
+				}
+				if = {
+					limit = { NOT = { has_idea = ms98_sov_second_communist_idea } }
+					add_ideas = ms98_sov_second_communist_idea
+				}
+				add_stability = 0.15
+				add_war_support = 0.10
+				if = {
+					limit = { NOT = { tag = SOV } }
+					load_focus_tree = { tree = sov_ms98_focus_tree keep_completed = yes }
+				}
+				mark_focus_tree_layout_dirty = yes
+				news_event = { id = ms98_rus_cw.6 }
+				PRC = { country_event = { id = ms98_rus_cw.7 days = 3 } }
+			}
+			else = {
+				set_global_flag = ms98_rus_cw_black_victory
+				set_country_flag = ms98_rus_cw_black_victor
+				set_politics = {
+					ruling_party = fascism
+					elections_allowed = no
+				}
+				set_cosmetic_tag = MS98_SOV_BLACK_REGIME
+				set_party_name = {
+					ideology = fascism
+					long_name = MS98_SOV_BLACK_REGIME_party_long
+					name = MS98_SOV_BLACK_REGIME_party
+				}
+				if = {
+					limit = { has_character = ms98_SOV_vladimir_zhirinovsky }
+					if = {
+						limit = { has_country_leader = { character = ms98_SOV_vladimir_zhirinovsky ruling_only = no } }
+						promote_character = ms98_SOV_vladimir_zhirinovsky
+					}
+					else = {
+						add_country_leader_role = {
+							character = ms98_SOV_vladimir_zhirinovsky
+							promote_leader = yes
+							country_leader = {
+								ideology = ms98_ultranationalism
+								traits = { ms98_lt_sov_black_demagogue }
+								expire = "2050.1.1.1"
+							}
+						}
+					}
+				}
+				else = {
+					create_country_leader = {
+						name = "ms98_SOV_vladimir_zhirinovsky"
+						picture = "gfx/leaders/SOV/portrait_ms98_SOV_vladimir_zhirinovsky.png"
+						expire = "2050.1.1.1"
+						ideology = ms98_ultranationalism
+						traits = { ms98_lt_sov_black_demagogue }
+					}
+				}
+				set_popularities = {
+					fascism = 78
+					communism = 14
+					neutrality = 4
+					democratic = 4
+				}
+				if = {
+					limit = { NOT = { has_idea = ms98_sov_black_regime_idea } }
+					add_ideas = ms98_sov_black_regime_idea
+				}
+				add_stability = 0.10
+				add_war_support = 0.15
+				every_state = {
+					limit = {
+						OR = { state = 408 state = 409 state = 560 state = 561 state = 657 }
+					}
+					add_claim_by = event_target:ms98_rus_cw_winner
+				}
+				if = {
+					limit = { NOT = { tag = SOV } }
+					load_focus_tree = { tree = sov_ms98_focus_tree keep_completed = yes }
+				}
+				mark_focus_tree_layout_dirty = yes
+				news_event = { id = ms98_rus_cw.8 }
+				PRC = { country_event = { id = ms98_rus_cw.9 days = 3 } }
+			}
+		}
+	}
+}

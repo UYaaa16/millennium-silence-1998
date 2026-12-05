@@ -5,14 +5,16 @@ if = {
 	limit = { has_dlc = "Man the Guns" }
 	set_naval_oob = "PRC_1998_naval_mtg"
 }
-else = {
+if = {
+	limit = { NOT = { has_dlc = "Man the Guns" } }
 	set_naval_oob = "PRC_1998_naval_legacy"
 }
 if = {
 	limit = { has_dlc = "By Blood Alone" }
 	set_air_oob = "PRC_1998_air_bba"
 }
-else = {
+if = {
+	limit = { NOT = { has_dlc = "By Blood Alone" } }
 	set_air_oob = "PRC_1998_air_legacy"
 }
 
@@ -109,7 +111,8 @@ if = {
 		photo_reconnaisance = 1
 	}
 }
-else = {
+if = {
+	limit = { NOT = { has_dlc = "La Resistance" } }
 	set_technology = {
 		basic_encryption = 1
 		basic_decryption = 1
@@ -132,7 +135,8 @@ if = {
 		armored_train = 1
 	}
 }
-else = {
+if = {
+	limit = { NOT = { has_dlc = "No Step Back" } }
 	set_technology = {
 		gwtank = 1
 		basic_light_tank = 1
@@ -148,7 +152,6 @@ if = {
 		bba_early_transport_plane = 1
 		iw_small_airframe = 1
 		basic_small_airframe = 1
-		improved_small_airframe = 1
 		iw_medium_airframe = 1
 		basic_medium_airframe = 1
 		iw_large_airframe = 1
@@ -167,14 +170,14 @@ if = {
 		survivability_studies = 1
 	}
 }
-else = {
+if = {
+	limit = { NOT = { has_dlc = "By Blood Alone" } }
 	set_technology = {
 		early_transport_plane = 1
 		early_fighter = 1
 		cv_early_fighter = 1
 		fighter1 = 1
 		cv_fighter1 = 1
-		fighter2 = 1
 		CAS1 = 1
 		cv_CAS1 = 1
 		naval_bomber1 = 1
@@ -196,7 +199,6 @@ if = {
 		basic_ship_hull_cruiser = 1
 		early_ship_hull_heavy = 1
 		basic_ship_hull_heavy = 1
-		basic_ship_hull_carrier = 1
 		early_ship_hull_submarine = 1
 		basic_ship_hull_submarine = 1
 		mtg_transport = 1
@@ -225,7 +227,8 @@ if = {
 		degaussing = 1
 	}
 }
-else = {
+if = {
+	limit = { NOT = { has_dlc = "Man the Guns" } }
 	set_technology = {
 		early_destroyer = 1
 		basic_destroyer = 1
@@ -237,7 +240,6 @@ else = {
 		early_battleship = 1
 		basic_battleship = 1
 		early_carrier = 1
-		basic_carrier = 1
 		early_submarine = 1
 		basic_submarine = 1
 		transport = 1
@@ -427,6 +429,17 @@ if = {
 			special_type_slot_2 = radio_navigation_1
 		}
 	}
+	create_equipment_variant = {
+		name = "歼-8H 舰载验证机"
+		type = cv_small_plane_airframe_1
+		modules = {
+			fixed_main_weapon_slot = aircraft_cannon_1_2x
+			fixed_auxiliary_weapon_slot_1 = heavy_mg_2x
+			engine_type_slot = engine_2_2x
+			special_type_slot_1 = drop_tanks
+			special_type_slot_2 = radio_navigation_1
+		}
+	}
 }
 
 if = {
@@ -512,22 +525,6 @@ if = {
 		}
 	}
 	create_equipment_variant = {
-		name = "001工程改装舰"
-		type = ship_hull_carrier_1
-		parent_version = 0
-		modules = {
-			fixed_ship_deck_slot_1 = ship_deck_space
-			fixed_ship_deck_slot_2 = ship_deck_space
-			fixed_ship_anti_air_slot = ship_anti_air_2
-			fixed_ship_radar_slot = ship_radar_1
-			fixed_ship_engine_slot = carrier_ship_engine_2
-			fixed_ship_secondaries_slot = dp_ship_secondaries_2
-			fixed_ship_armor_slot = ship_armor_cruiser_2
-			front_1_custom_slot = ship_anti_air_2
-			mid_1_custom_slot = ship_armor_carrier_deck
-		}
-	}
-	create_equipment_variant = {
 		name = "035型 明级"
 		type = ship_hull_submarine_1
 		parent_version = 0
@@ -581,3 +578,7 @@ recruit_character = ms98_PRC_d3_shanghai_directorate
 recruit_character = ms98_PRC_d4_far_right_marshal
 # Historical successors (1998-2020)
 recruit_character = ms98_PRC_xi_jinping
+
+complete_special_project = {
+	project = sp:sp_air_radar
+}

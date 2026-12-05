@@ -142,7 +142,6 @@ on_actions = {
 						early_ship_hull_heavy = 1
 						basic_ship_hull_heavy = 1
 						early_ship_hull_carrier = 1
-						basic_ship_hull_carrier = 1
 						early_ship_hull_submarine = 1
 						basic_ship_hull_submarine = 1
 						mtg_transport = 1
@@ -167,6 +166,13 @@ on_actions = {
 						damage_control_1 = 1
 						fire_control_methods_1 = 1
 					}
+					if = {
+						limit = { NOT = { tag = PRC } }
+						set_technology = {
+							popup = no
+							basic_ship_hull_carrier = 1
+						}
+					}
 				}
 				else = {
 					set_technology = {
@@ -181,10 +187,16 @@ on_actions = {
 						early_battleship = 1
 						basic_battleship = 1
 						early_carrier = 1
-						basic_carrier = 1
 						early_submarine = 1
 						basic_submarine = 1
 						transport = 1
+					}
+					if = {
+						limit = { NOT = { tag = PRC } }
+						set_technology = {
+							popup = no
+							basic_carrier = 1
+						}
 					}
 				}
 				if = {
@@ -201,16 +213,7 @@ on_actions = {
 						rangers_tech = 1
 					}
 				}
-				if = {
-					limit = {
-						NOT = { is_special_project_completed = sp:sp_air_radar }
-					}
-					complete_special_project = {
-						project = sp:sp_air_radar
-					}
-				}
 			}
-			set_global_flag = ms98_radar_sp_synced_v1
 			# 0A. 二线区域与发达国家（32国）均衡 1997-98 现代化起步科技包
 			every_country = {
 				limit = {
@@ -413,7 +416,7 @@ on_actions = {
 			}
 
 			# 4. 开局挑战北约难度初始化与选择弹窗
-			ms98_apply_challenge_difficulty_to_nato = yes
+			PRC = { ms98_apply_challenge_difficulty_to_nato = yes }
 			if = {
 				limit = {
 					country_exists = PRC
@@ -674,25 +677,6 @@ on_actions = {
 					add_to_variable = { var = ms98_flood_levee value = -5 }
 				}
 				clamp_variable = { var = ms98_flood_levee min = 0 max = 100 }
-			}
-		}
-	}
-
-	on_daily = {
-		effect = {
-			if = {
-				limit = {
-					NOT = { has_global_flag = ms98_radar_sp_synced_v1 }
-				}
-				set_global_flag = ms98_radar_sp_synced_v1
-				every_country = {
-					limit = {
-						NOT = { is_special_project_completed = sp:sp_air_radar }
-					}
-					complete_special_project = {
-						project = sp:sp_air_radar
-					}
-				}
 			}
 		}
 	}

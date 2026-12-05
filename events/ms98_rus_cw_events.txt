@@ -1,0 +1,229 @@
+add_namespace = ms98_rus_cw
+
+# 10. 隐藏触发事件：一战中国胜后20天引爆俄罗斯崩溃链
+country_event = {
+	id = ms98_rus_cw.10
+	hidden = yes
+	is_triggered_only = yes
+
+	immediate = {
+		ms98_rus_cw_begin_collapse = yes
+	}
+}
+
+# 1. 全球新闻：远东战败引发俄罗斯联邦总崩溃
+news_event = {
+	id = ms98_rus_cw.1
+	title = ms98_rus_cw.1.t
+	desc = ms98_rus_cw.1.d
+	picture = GFX_report_event_ms98_world_rus_default
+	major = yes
+	is_triggered_only = yes
+
+	option = {
+		name = ms98_rus_cw.1.a
+	}
+}
+
+# 2. 俄罗斯事件：中央权威瓦解，红黑两股暗流涌向克里姆林宫
+country_event = {
+	id = ms98_rus_cw.2
+	title = ms98_rus_cw.2.t
+	desc = ms98_rus_cw.2.d
+	picture = GFX_report_event_ms98_world_kremlin_eve
+	is_triggered_only = yes
+
+	option = {
+		name = ms98_rus_cw.2.a
+		ai_chance = { factor = 50 }
+		add_to_variable = { var = global.ms98_rus_cw_red_power value = 15 }
+		clamp_variable = { var = global.ms98_rus_cw_red_power min = 0 max = 100 }
+		custom_effect_tooltip = ms98_rus_cw_red_up_15_tt
+	}
+
+	option = {
+		name = ms98_rus_cw.2.b
+		ai_chance = { factor = 50 }
+		add_to_variable = { var = global.ms98_rus_cw_black_power value = 15 }
+		clamp_variable = { var = global.ms98_rus_cw_black_power min = 0 max = 100 }
+		custom_effect_tooltip = ms98_rus_cw_black_up_15_tt
+	}
+}
+
+# 3. 全球新闻：统俄党的死亡
+news_event = {
+	id = ms98_rus_cw.3
+	title = ms98_rus_cw.3.t
+	desc = ms98_rus_cw.3.d
+	picture = GFX_report_event_ms98_world_kremlin_eve
+	major = yes
+	is_triggered_only = yes
+
+	option = {
+		name = ms98_rus_cw.3.a
+	}
+}
+
+# 4. 俄罗斯决裂事件（崩溃第35天）：统俄党解体，莫斯科倒向红色苏维埃或黑色民族政权
+country_event = {
+	id = ms98_rus_cw.4
+	title = ms98_rus_cw.4.t
+	desc = ms98_rus_cw.4.d
+	picture = GFX_report_event_ms98_news_rus_nato
+	is_triggered_only = yes
+
+	immediate = {
+		ms98_rus_cw_death_of_united_russia = yes
+	}
+
+	option = {
+		name = ms98_rus_cw.4.a
+		ai_chance = {
+			factor = 50
+			modifier = {
+				factor = 3
+				check_variable = { var = global.ms98_rus_cw_red_power value = global.ms98_rus_cw_black_power compare = greater_than }
+			}
+		}
+		ms98_rus_cw_launch_red_moscow = yes
+	}
+
+	option = {
+		name = ms98_rus_cw.4.b
+		ai_chance = {
+			factor = 50
+			modifier = {
+				factor = 3
+				check_variable = { var = global.ms98_rus_cw_black_power value = global.ms98_rus_cw_red_power compare = greater_than }
+			}
+		}
+		ms98_rus_cw_launch_black_moscow = yes
+	}
+}
+
+# 5. 全球新闻：第二次俄罗斯内战爆发——红潮与黑鹰的生死对决
+news_event = {
+	id = ms98_rus_cw.5
+	title = ms98_rus_cw.5.t
+	desc = ms98_rus_cw.5.d
+	picture = GFX_report_event_ms98_news_rus_nato
+	major = yes
+	is_triggered_only = yes
+
+	option = {
+		name = ms98_rus_cw.5.a
+	}
+}
+
+# 6. 全球新闻：红色胜利——第二共产政权（第二苏维埃联盟）掌控莫斯科！
+news_event = {
+	id = ms98_rus_cw.6
+	title = ms98_rus_cw.6.t
+	desc = ms98_rus_cw.6.d
+	picture = GFX_report_event_ms98_parade50
+	major = yes
+	is_triggered_only = yes
+
+	option = {
+		name = ms98_rus_cw.6.a
+	}
+}
+
+# 7. 中国事件：莫斯科红色特使抵京
+country_event = {
+	id = ms98_rus_cw.7
+	title = ms98_rus_cw.7.t
+	desc = ms98_rus_cw.7.d
+	picture = GFX_report_event_ms98_parade50
+	is_triggered_only = yes
+
+	option = {
+		name = ms98_rus_cw.7.a
+		ai_chance = { factor = 80 }
+		diplomatic_relation = {
+			country = event_target:ms98_rus_cw_winner
+			relation = non_aggression_pact
+			active = yes
+		}
+		event_target:ms98_rus_cw_winner = { add_opinion_modifier = { target = PRC modifier = large_increase } }
+		add_opinion_modifier = { target = event_target:ms98_rus_cw_winner modifier = large_increase }
+		add_timed_idea = {
+			idea = ms98_prc_eurasian_red_pact_idea
+			days = 730
+		}
+	}
+
+	option = {
+		name = ms98_rus_cw.7.b
+		ai_chance = { factor = 20 }
+		add_war_support = 0.04
+		add_political_power = 30
+	}
+}
+
+# 8. 全球新闻：黑鹰胜利——第二个民族黑色政府吞并全俄！
+news_event = {
+	id = ms98_rus_cw.8
+	title = ms98_rus_cw.8.t
+	desc = ms98_rus_cw.8.d
+	picture = GFX_report_event_ms98_belgrade
+	major = yes
+	is_triggered_only = yes
+
+	option = {
+		name = ms98_rus_cw.8.a
+	}
+}
+
+# 9. 中国事件：莫斯科黑鹰复仇政权成立，北疆警钟长鸣
+country_event = {
+	id = ms98_rus_cw.9
+	title = ms98_rus_cw.9.t
+	desc = ms98_rus_cw.9.d
+	picture = GFX_report_event_ms98_belgrade
+	is_triggered_only = yes
+
+	option = {
+		name = ms98_rus_cw.9.a
+		ai_chance = { factor = 80 }
+		add_war_support = 0.05
+		army_experience = 25
+		event_target:ms98_rus_cw_winner = { add_opinion_modifier = { target = PRC modifier = large_decrease } }
+		add_opinion_modifier = { target = event_target:ms98_rus_cw_winner modifier = large_decrease }
+	}
+
+	option = {
+		name = ms98_rus_cw.9.b
+		ai_chance = { factor = 20 }
+		add_political_power = 30
+		army_experience = 15
+	}
+}
+
+# 11. 全球新闻：中国志愿军与北方兵团联合第二苏维埃痛击俄黑色军政府
+news_event = {
+	id = ms98_rus_cw.11
+	title = ms98_rus_cw.11.t
+	desc = ms98_rus_cw.11.d
+	picture = GFX_report_event_ms98_news_rus_nato
+	major = yes
+	is_triggered_only = yes
+
+	option = {
+		name = ms98_rus_cw.11.a
+	}
+}
+
+# 12. 全球新闻：解放军大举北上西伯利亚，重塑欧亚北疆格局
+news_event = {
+	id = ms98_rus_cw.12
+	title = ms98_rus_cw.12.t
+	desc = ms98_rus_cw.12.d
+	picture = GFX_report_event_ms98_parade50
+	major = yes
+	is_triggered_only = yes
+
+	option = {
+		name = ms98_rus_cw.12.a
+	}
+}

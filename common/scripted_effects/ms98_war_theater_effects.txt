@@ -234,10 +234,10 @@ ms98_nato_tianjin_main_landing = {
 			}
 			add_timed_idea = {
 				idea = ms98_nato_beachhead_supply_idea
-				days = 45
+				days = 75
 			}
-			add_fuel = 40000
-			add_manpower = 120000
+			add_fuel = 80000
+			add_manpower = 220000
 		}
 		if = {
 			limit = { country_exists = USA }
@@ -269,27 +269,27 @@ ms98_nato_tianjin_main_landing = {
 				province = 10068
 			}
 
-			# Baseline Tianjin Beachhead Force (Standard 12 divs: 8 USA, 2 ENG, 1 FRA, 1 GER)
+			# Baseline Tianjin Beachhead Force (Standard 18 divs: 12 USA, 3 ENG, 1 FRA, 2 GER)
 			create_unit = {
 				division = "division_template = \"北约远征重装装甲师\" start_experience_factor = 0.65 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
 				owner = USA
 				prioritize_location = 10068
 				allow_spawning_on_enemy_provs = yes
-				count = 3
+				count = 5
 			}
 			create_unit = {
 				division = "division_template = \"北约远征机械化师\" start_experience_factor = 0.65 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
 				owner = USA
 				prioritize_location = 4137
 				allow_spawning_on_enemy_provs = yes
-				count = 3
+				count = 4
 			}
 			create_unit = {
 				division = "division_template = \"北约远征两栖突击旅\" start_experience_factor = 0.65 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
 				owner = USA
 				prioritize_location = 12043
 				allow_spawning_on_enemy_provs = yes
-				count = 2
+				count = 3
 			}
 			if = {
 				limit = { country_exists = ENG ENG = { is_in_faction_with = USA has_war_with = PRC } }
@@ -298,7 +298,7 @@ ms98_nato_tianjin_main_landing = {
 					owner = ENG
 					prioritize_location = 10068
 					allow_spawning_on_enemy_provs = yes
-					count = 1
+					count = 2
 				}
 				create_unit = {
 					division = "division_template = \"北约远征两栖突击旅\" start_experience_factor = 0.65 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
@@ -325,11 +325,11 @@ ms98_nato_tianjin_main_landing = {
 					owner = GER
 					prioritize_location = 10068
 					allow_spawning_on_enemy_provs = yes
-					count = 1
+					count = 2
 				}
 			}
 
-			# Hard+ extra echelon (+6 divs => 18 total)
+			# Hard+ extra echelon (+10 divs => 28 total)
 			if = {
 				limit = {
 					OR = {
@@ -343,14 +343,14 @@ ms98_nato_tianjin_main_landing = {
 					owner = USA
 					prioritize_location = 10068
 					allow_spawning_on_enemy_provs = yes
-					count = 1
+					count = 2
 				}
 				create_unit = {
 					division = "division_template = \"北约远征机械化师\" start_experience_factor = 0.65 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
 					owner = USA
 					prioritize_location = 4137
 					allow_spawning_on_enemy_provs = yes
-					count = 1
+					count = 2
 				}
 				if = {
 					limit = { country_exists = ENG ENG = { is_in_faction_with = USA has_war_with = PRC } }
@@ -359,7 +359,7 @@ ms98_nato_tianjin_main_landing = {
 						owner = ENG
 						prioritize_location = 12043
 						allow_spawning_on_enemy_provs = yes
-						count = 1
+						count = 2
 					}
 				}
 				if = {
@@ -386,12 +386,12 @@ ms98_nato_tianjin_main_landing = {
 						owner = GER
 						prioritize_location = 4137
 						allow_spawning_on_enemy_provs = yes
-						count = 1
+						count = 2
 					}
 				}
 			}
 
-			# Very Hard+ extra echelon (+6 divs => 24 total)
+			# Very Hard+ extra echelon (+12 divs => 40 total)
 			if = {
 				limit = {
 					OR = {
@@ -404,21 +404,21 @@ ms98_nato_tianjin_main_landing = {
 					owner = USA
 					prioritize_location = 10068
 					allow_spawning_on_enemy_provs = yes
-					count = 2
+					count = 4
 				}
 				create_unit = {
 					division = "division_template = \"北约远征机械化师\" start_experience_factor = 0.70 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
 					owner = USA
 					prioritize_location = 4137
 					allow_spawning_on_enemy_provs = yes
-					count = 1
+					count = 2
 				}
 				create_unit = {
 					division = "division_template = \"北约远征两栖突击旅\" start_experience_factor = 0.70 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
 					owner = USA
 					prioritize_location = 12043
 					allow_spawning_on_enemy_provs = yes
-					count = 1
+					count = 2
 				}
 				if = {
 					limit = { country_exists = ENG ENG = { is_in_faction_with = USA has_war_with = PRC } }
@@ -427,7 +427,7 @@ ms98_nato_tianjin_main_landing = {
 						owner = ENG
 						prioritize_location = 10068
 						allow_spawning_on_enemy_provs = yes
-						count = 1
+						count = 2
 					}
 				}
 				if = {
@@ -437,12 +437,12 @@ ms98_nato_tianjin_main_landing = {
 						owner = GER
 						prioritize_location = 4137
 						allow_spawning_on_enemy_provs = yes
-						count = 1
+						count = 2
 					}
 				}
 			}
 
-			# Nightmare extra echelon (+6 divs => 30 total)
+			# Nightmare extra echelon (+14 divs => 54 total)
 			if = {
 				limit = { has_global_flag = ms98_diff_nightmare }
 				create_unit = {
@@ -450,14 +450,14 @@ ms98_nato_tianjin_main_landing = {
 					owner = USA
 					prioritize_location = 10068
 					allow_spawning_on_enemy_provs = yes
-					count = 1
+					count = 3
 				}
 				create_unit = {
 					division = "division_template = \"北约远征机械化师\" start_experience_factor = 0.75 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
 					owner = USA
 					prioritize_location = 12043
 					allow_spawning_on_enemy_provs = yes
-					count = 1
+					count = 3
 				}
 				if = {
 					limit = { country_exists = ENG ENG = { is_in_faction_with = USA has_war_with = PRC } }
@@ -466,7 +466,7 @@ ms98_nato_tianjin_main_landing = {
 						owner = ENG
 						prioritize_location = 10068
 						allow_spawning_on_enemy_provs = yes
-						count = 1
+						count = 2
 					}
 				}
 				if = {
@@ -476,14 +476,14 @@ ms98_nato_tianjin_main_landing = {
 						owner = FRA
 						prioritize_location = 4137
 						allow_spawning_on_enemy_provs = yes
-						count = 1
+						count = 2
 					}
 					create_unit = {
 						division = "division_template = \"北约远征机械化师\" start_experience_factor = 0.75 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
 						owner = FRA
 						prioritize_location = 12043
 						allow_spawning_on_enemy_provs = yes
-						count = 1
+						count = 2
 					}
 				}
 				if = {
@@ -493,7 +493,7 @@ ms98_nato_tianjin_main_landing = {
 						owner = GER
 						prioritize_location = 10068
 						allow_spawning_on_enemy_provs = yes
-						count = 1
+						count = 2
 					}
 				}
 			}
@@ -518,14 +518,14 @@ ms98_nato_tianjin_reinforcement_wave = {
 				owner = USA
 				prioritize_location = 10068
 				allow_spawning_on_enemy_provs = yes
-				count = 3
+				count = 5
 			}
 			create_unit = {
 				division = "division_template = \"北约远征机械化师\" start_experience_factor = 0.65 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
 				owner = USA
 				prioritize_location = 10068
 				allow_spawning_on_enemy_provs = yes
-				count = 3
+				count = 5
 			}
 			if = {
 				limit = {
@@ -540,7 +540,7 @@ ms98_nato_tianjin_reinforcement_wave = {
 					owner = USA
 					prioritize_location = 10068
 					allow_spawning_on_enemy_provs = yes
-					count = 2
+					count = 3
 				}
 				if = {
 					limit = { country_exists = ENG ENG = { is_in_faction_with = USA has_war_with = PRC } }
@@ -549,7 +549,7 @@ ms98_nato_tianjin_reinforcement_wave = {
 						owner = ENG
 						prioritize_location = 10068
 						allow_spawning_on_enemy_provs = yes
-						count = 2
+						count = 3
 					}
 				}
 			}
@@ -560,6 +560,13 @@ ms98_nato_tianjin_reinforcement_wave = {
 						has_global_flag = ms98_diff_nightmare
 					}
 				}
+				create_unit = {
+					division = "division_template = \"北约远征机械化师\" start_experience_factor = 0.70 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+					owner = USA
+					prioritize_location = 10068
+					allow_spawning_on_enemy_provs = yes
+					count = 3
+				}
 				if = {
 					limit = { country_exists = FRA FRA = { is_in_faction_with = USA has_war_with = PRC } }
 					create_unit = {
@@ -567,12 +574,19 @@ ms98_nato_tianjin_reinforcement_wave = {
 						owner = FRA
 						prioritize_location = 10068
 						allow_spawning_on_enemy_provs = yes
-						count = 2
+						count = 3
 					}
 				}
 			}
 			if = {
 				limit = { has_global_flag = ms98_diff_nightmare }
+				create_unit = {
+					division = "division_template = \"北约远征重装装甲师\" start_experience_factor = 0.75 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+					owner = USA
+					prioritize_location = 10068
+					allow_spawning_on_enemy_provs = yes
+					count = 4
+				}
 				if = {
 					limit = { country_exists = GER GER = { is_in_faction_with = USA has_war_with = PRC } }
 					create_unit = {
@@ -580,7 +594,7 @@ ms98_nato_tianjin_reinforcement_wave = {
 						owner = GER
 						prioritize_location = 10068
 						allow_spawning_on_enemy_provs = yes
-						count = 2
+						count = 4
 					}
 				}
 			}
@@ -603,10 +617,10 @@ ms98_nato_coastal_landing_wave_qingdao = {
 		ms98_ensure_nato_expeditionary_templates = yes
 		USA = {
 			set_province_controller = 10000
-			add_timed_idea = { idea = ms98_nato_beachhead_supply_idea days = 45 }
+			add_timed_idea = { idea = ms98_nato_beachhead_supply_idea days = 75 }
 			add_fuel = 20000
 		}
-		743 = {
+		597 = {
 			add_building_construction = {
 				type = naval_base
 				level = 2
@@ -618,14 +632,14 @@ ms98_nato_coastal_landing_wave_qingdao = {
 				owner = USA
 				prioritize_location = 10000
 				allow_spawning_on_enemy_provs = yes
-				count = 2
+				count = 3
 			}
 			create_unit = {
 				division = "division_template = \"北约远征机械化师\" start_experience_factor = 0.60 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
 				owner = USA
 				prioritize_location = 10000
 				allow_spawning_on_enemy_provs = yes
-				count = 2
+				count = 3
 			}
 			if = {
 				limit = {
@@ -640,7 +654,7 @@ ms98_nato_coastal_landing_wave_qingdao = {
 					owner = USA
 					prioritize_location = 10000
 					allow_spawning_on_enemy_provs = yes
-					count = 1
+					count = 2
 				}
 			}
 		}
@@ -658,7 +672,7 @@ ms98_nato_coastal_landing_wave_zhejiang = {
 		ms98_ensure_nato_expeditionary_templates = yes
 		USA = {
 			set_province_controller = 9974
-			add_timed_idea = { idea = ms98_nato_beachhead_supply_idea days = 45 }
+			add_timed_idea = { idea = ms98_nato_beachhead_supply_idea days = 75 }
 			add_fuel = 25000
 			add_equipment_to_stockpile = { type = convoy amount = 120 }
 		}
@@ -666,7 +680,7 @@ ms98_nato_coastal_landing_wave_zhejiang = {
 			limit = { country_exists = JAP JAP = { is_in_faction_with = USA has_war_with = PRC } }
 			JAP = {
 				set_province_controller = 1055
-				add_timed_idea = { idea = ms98_nato_beachhead_supply_idea days = 45 }
+				add_timed_idea = { idea = ms98_nato_beachhead_supply_idea days = 75 }
 				add_fuel = 20000
 				add_equipment_to_stockpile = { type = convoy amount = 100 }
 			}
@@ -693,14 +707,14 @@ ms98_nato_coastal_landing_wave_zhejiang = {
 				owner = USA
 				prioritize_location = 9974
 				allow_spawning_on_enemy_provs = yes
-				count = 2
+				count = 3
 			}
 			create_unit = {
 				division = "division_template = \"北约远征机械化师\" start_experience_factor = 0.60 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
 				owner = USA
 				prioritize_location = 9974
 				allow_spawning_on_enemy_provs = yes
-				count = 2
+				count = 3
 			}
 			# Wenzhou (1055) flank echelon
 			if = {
@@ -710,14 +724,14 @@ ms98_nato_coastal_landing_wave_zhejiang = {
 					owner = JAP
 					prioritize_location = 1055
 					allow_spawning_on_enemy_provs = yes
-					count = 2
+					count = 3
 				}
 				create_unit = {
 					division = "division_template = \"北约远征机械化师\" start_experience_factor = 0.60 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
 					owner = JAP
 					prioritize_location = 1055
 					allow_spawning_on_enemy_provs = yes
-					count = 1
+					count = 2
 				}
 			}
 			else = {
@@ -726,7 +740,7 @@ ms98_nato_coastal_landing_wave_zhejiang = {
 					owner = USA
 					prioritize_location = 1055
 					allow_spawning_on_enemy_provs = yes
-					count = 2
+					count = 3
 				}
 			}
 			if = {
@@ -742,7 +756,7 @@ ms98_nato_coastal_landing_wave_zhejiang = {
 					owner = USA
 					prioritize_location = 9974
 					allow_spawning_on_enemy_provs = yes
-					count = 2
+					count = 3
 				}
 			}
 			if = {
@@ -757,7 +771,7 @@ ms98_nato_coastal_landing_wave_zhejiang = {
 					owner = USA
 					prioritize_location = 1055
 					allow_spawning_on_enemy_provs = yes
-					count = 2
+					count = 3
 				}
 			}
 		}
@@ -776,7 +790,7 @@ ms98_nato_coastal_landing_wave_shanghai = {
 			limit = { country_exists = ENG ENG = { is_in_faction_with = USA has_war_with = PRC } }
 			ENG = {
 				set_province_controller = 7014
-				add_timed_idea = { idea = ms98_nato_beachhead_supply_idea days = 50 }
+				add_timed_idea = { idea = ms98_nato_beachhead_supply_idea days = 80 }
 				add_fuel = 25000
 				add_equipment_to_stockpile = { type = convoy amount = 120 }
 			}
@@ -786,14 +800,14 @@ ms98_nato_coastal_landing_wave_shanghai = {
 					owner = ENG
 					prioritize_location = 7014
 					allow_spawning_on_enemy_provs = yes
-					count = 2
+					count = 3
 				}
 				create_unit = {
 					division = "division_template = \"北约远征机械化师\" start_experience_factor = 0.65 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
 					owner = ENG
 					prioritize_location = 7014
 					allow_spawning_on_enemy_provs = yes
-					count = 1
+					count = 2
 				}
 			}
 		}
@@ -801,7 +815,7 @@ ms98_nato_coastal_landing_wave_shanghai = {
 			USA = { set_province_controller = 7014 }
 		}
 		USA = {
-			add_timed_idea = { idea = ms98_nato_beachhead_supply_idea days = 50 }
+			add_timed_idea = { idea = ms98_nato_beachhead_supply_idea days = 80 }
 			add_fuel = 25000
 		}
 		613 = {
@@ -810,14 +824,14 @@ ms98_nato_coastal_landing_wave_shanghai = {
 				owner = USA
 				prioritize_location = 7014
 				allow_spawning_on_enemy_provs = yes
-				count = 2
+				count = 3
 			}
 			create_unit = {
 				division = "division_template = \"北约远征机械化师\" start_experience_factor = 0.65 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
 				owner = USA
 				prioritize_location = 7014
 				allow_spawning_on_enemy_provs = yes
-				count = 2
+				count = 3
 			}
 			if = {
 				limit = {
@@ -832,7 +846,7 @@ ms98_nato_coastal_landing_wave_shanghai = {
 					owner = USA
 					prioritize_location = 7014
 					allow_spawning_on_enemy_provs = yes
-					count = 2
+					count = 3
 				}
 			}
 		}
@@ -849,7 +863,7 @@ ms98_nato_coastal_landing_wave_fuzhou = {
 		ms98_ensure_nato_expeditionary_templates = yes
 		USA = {
 			set_province_controller = 4196
-			add_timed_idea = { idea = ms98_nato_beachhead_supply_idea days = 50 }
+			add_timed_idea = { idea = ms98_nato_beachhead_supply_idea days = 80 }
 			add_fuel = 25000
 			add_equipment_to_stockpile = { type = convoy amount = 120 }
 		}
@@ -857,7 +871,7 @@ ms98_nato_coastal_landing_wave_fuzhou = {
 			limit = { country_exists = FRA FRA = { is_in_faction_with = USA has_war_with = PRC } }
 			FRA = {
 				set_province_controller = 7071
-				add_timed_idea = { idea = ms98_nato_beachhead_supply_idea days = 50 }
+				add_timed_idea = { idea = ms98_nato_beachhead_supply_idea days = 80 }
 				add_fuel = 20000
 				add_equipment_to_stockpile = { type = convoy amount = 100 }
 			}
@@ -884,14 +898,14 @@ ms98_nato_coastal_landing_wave_fuzhou = {
 				owner = USA
 				prioritize_location = 4196
 				allow_spawning_on_enemy_provs = yes
-				count = 2
+				count = 3
 			}
 			create_unit = {
 				division = "division_template = \"北约远征机械化师\" start_experience_factor = 0.65 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
 				owner = USA
 				prioritize_location = 4196
 				allow_spawning_on_enemy_provs = yes
-				count = 2
+				count = 3
 			}
 			# Xiamen (7071)
 			if = {
@@ -901,14 +915,14 @@ ms98_nato_coastal_landing_wave_fuzhou = {
 					owner = FRA
 					prioritize_location = 7071
 					allow_spawning_on_enemy_provs = yes
-					count = 2
+					count = 3
 				}
 				create_unit = {
 					division = "division_template = \"北约远征机械化师\" start_experience_factor = 0.65 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
 					owner = FRA
 					prioritize_location = 7071
 					allow_spawning_on_enemy_provs = yes
-					count = 1
+					count = 2
 				}
 			}
 			else = {
@@ -917,7 +931,7 @@ ms98_nato_coastal_landing_wave_fuzhou = {
 					owner = USA
 					prioritize_location = 7071
 					allow_spawning_on_enemy_provs = yes
-					count = 3
+					count = 4
 				}
 			}
 			if = {
@@ -933,7 +947,7 @@ ms98_nato_coastal_landing_wave_fuzhou = {
 					owner = USA
 					prioritize_location = 4196
 					allow_spawning_on_enemy_provs = yes
-					count = 2
+					count = 3
 				}
 			}
 			if = {
@@ -948,7 +962,7 @@ ms98_nato_coastal_landing_wave_fuzhou = {
 					owner = USA
 					prioritize_location = 7071
 					allow_spawning_on_enemy_provs = yes
-					count = 2
+					count = 3
 				}
 			}
 		}
@@ -971,22 +985,22 @@ ms98_nato_coastal_landing_wave_dalian = {
 		ms98_ensure_nato_expeditionary_templates = yes
 		USA = {
 			set_province_controller = 1150
-			add_timed_idea = { idea = ms98_nato_beachhead_supply_idea days = 45 }
+			add_timed_idea = { idea = ms98_nato_beachhead_supply_idea days = 75 }
 		}
-		745 = {
+		716 = {
 			create_unit = {
 				division = "division_template = \"北约远征两栖突击旅\" start_experience_factor = 0.65 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
 				owner = USA
 				prioritize_location = 1150
 				allow_spawning_on_enemy_provs = yes
-				count = 2
+				count = 3
 			}
 			create_unit = {
 				division = "division_template = \"北约远征机械化师\" start_experience_factor = 0.65 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
 				owner = USA
 				prioritize_location = 1150
 				allow_spawning_on_enemy_provs = yes
-				count = 2
+				count = 3
 			}
 		}
 	}
@@ -1012,7 +1026,7 @@ ms98_nato_coastal_landing_wave_guangzhou = {
 				is_in_faction_with = USA
 				has_war_with = PRC
 			}
-			add_timed_idea = { idea = ms98_nato_beachhead_supply_idea days = 60 }
+			add_timed_idea = { idea = ms98_nato_beachhead_supply_idea days = 90 }
 			add_fuel = 30000
 			add_equipment_to_stockpile = { type = convoy amount = 120 }
 		}
@@ -1027,14 +1041,14 @@ ms98_nato_coastal_landing_wave_guangzhou = {
 					owner = ENG
 					prioritize_location = 10062
 					allow_spawning_on_enemy_provs = yes
-					count = 2
+					count = 3
 				}
 				create_unit = {
 					division = "division_template = \"北约远征重装装甲师\" start_experience_factor = 0.65 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
 					owner = ENG
 					prioritize_location = 10062
 					allow_spawning_on_enemy_provs = yes
-					count = 2
+					count = 3
 				}
 			}
 		}
@@ -1046,14 +1060,14 @@ ms98_nato_coastal_landing_wave_guangzhou = {
 					owner = USA
 					prioritize_location = 10062
 					allow_spawning_on_enemy_provs = yes
-					count = 2
+					count = 3
 				}
 				create_unit = {
 					division = "division_template = \"北约远征机械化师\" start_experience_factor = 0.65 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
 					owner = USA
 					prioritize_location = 10062
 					allow_spawning_on_enemy_provs = yes
-					count = 2
+					count = 3
 				}
 			}
 		}
@@ -1072,21 +1086,21 @@ ms98_nato_coastal_landing_wave_guangzhou = {
 				owner = USA
 				prioritize_location = 1047
 				allow_spawning_on_enemy_provs = yes
-				count = 2
+				count = 3
 			}
 			create_unit = {
 				division = "division_template = \"北约远征机械化师\" start_experience_factor = 0.65 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
 				owner = USA
 				prioritize_location = 1047
 				allow_spawning_on_enemy_provs = yes
-				count = 2
+				count = 3
 			}
 			create_unit = {
 				division = "division_template = \"北约远征两栖突击旅\" start_experience_factor = 0.65 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
 				owner = USA
 				prioritize_location = 1047
 				allow_spawning_on_enemy_provs = yes
-				count = 2
+				count = 3
 			}
 			if = {
 				limit = {
@@ -1101,7 +1115,7 @@ ms98_nato_coastal_landing_wave_guangzhou = {
 					owner = USA
 					prioritize_location = 1047
 					allow_spawning_on_enemy_provs = yes
-					count = 2
+					count = 3
 				}
 			}
 			if = {
@@ -1116,16 +1130,16 @@ ms98_nato_coastal_landing_wave_guangzhou = {
 					owner = USA
 					prioritize_location = 1047
 					allow_spawning_on_enemy_provs = yes
-					count = 2
+					count = 3
 				}
 			}
 		}
 
-		# 3. Shantou / Eastern Guangdong (593 / 9938)
+		# 3. Shantou / Eastern Guangdong (592 / 9938)
 		if = {
 			limit = { country_exists = AST AST = { is_in_faction_with = USA has_war_with = PRC } }
 			AST = { set_province_controller = 9938 }
-			593 = {
+			592 = {
 				add_building_construction = {
 					type = naval_base
 					level = 2
@@ -1137,20 +1151,20 @@ ms98_nato_coastal_landing_wave_guangzhou = {
 					owner = AST
 					prioritize_location = 9938
 					allow_spawning_on_enemy_provs = yes
-					count = 2
+					count = 3
 				}
 				create_unit = {
 					division = "division_template = \"北约远征机械化师\" start_experience_factor = 0.65 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
 					owner = AST
 					prioritize_location = 9938
 					allow_spawning_on_enemy_provs = yes
-					count = 1
+					count = 2
 				}
 			}
 		}
 		else = {
 			USA = { set_province_controller = 9938 }
-			593 = {
+			592 = {
 				add_building_construction = {
 					type = naval_base
 					level = 2
@@ -1162,7 +1176,7 @@ ms98_nato_coastal_landing_wave_guangzhou = {
 					owner = USA
 					prioritize_location = 9938
 					allow_spawning_on_enemy_provs = yes
-					count = 3
+					count = 4
 				}
 			}
 		}
@@ -1181,14 +1195,14 @@ ms98_nato_coastal_landing_wave_hainan_zhanjiang = {
 		ms98_ensure_nato_expeditionary_templates = yes
 		USA = {
 			set_province_controller = 1070
-			add_timed_idea = { idea = ms98_nato_beachhead_supply_idea days = 50 }
+			add_timed_idea = { idea = ms98_nato_beachhead_supply_idea days = 80 }
 			add_fuel = 25000
 		}
 		if = {
 			limit = { country_exists = CAN CAN = { is_in_faction_with = USA has_war_with = PRC } }
 			CAN = {
 				set_province_controller = 11981
-				add_timed_idea = { idea = ms98_nato_beachhead_supply_idea days = 50 }
+				add_timed_idea = { idea = ms98_nato_beachhead_supply_idea days = 80 }
 				add_fuel = 20000
 			}
 		}
@@ -1209,19 +1223,19 @@ ms98_nato_coastal_landing_wave_hainan_zhanjiang = {
 				owner = USA
 				prioritize_location = 1070
 				allow_spawning_on_enemy_provs = yes
-				count = 2
+				count = 3
 			}
 			create_unit = {
 				division = "division_template = \"北约远征机械化师\" start_experience_factor = 0.65 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
 				owner = USA
 				prioritize_location = 1070
 				allow_spawning_on_enemy_provs = yes
-				count = 1
+				count = 2
 			}
 		}
 
-		# Zhanjiang / Leizhou Peninsula (728 / 11981)
-		728 = {
+		# Zhanjiang / Leizhou Peninsula (592 / 11981)
+		592 = {
 			add_building_construction = {
 				type = naval_base
 				level = 2
@@ -1235,14 +1249,14 @@ ms98_nato_coastal_landing_wave_hainan_zhanjiang = {
 					owner = CAN
 					prioritize_location = 11981
 					allow_spawning_on_enemy_provs = yes
-					count = 2
+					count = 3
 				}
 				create_unit = {
 					division = "division_template = \"北约远征机械化师\" start_experience_factor = 0.65 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
 					owner = CAN
 					prioritize_location = 11981
 					allow_spawning_on_enemy_provs = yes
-					count = 1
+					count = 2
 				}
 			}
 			else = {
@@ -1251,14 +1265,14 @@ ms98_nato_coastal_landing_wave_hainan_zhanjiang = {
 					owner = USA
 					prioritize_location = 11981
 					allow_spawning_on_enemy_provs = yes
-					count = 2
+					count = 3
 				}
 				create_unit = {
 					division = "division_template = \"北约远征机械化师\" start_experience_factor = 0.65 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
 					owner = USA
 					prioritize_location = 11981
 					allow_spawning_on_enemy_provs = yes
-					count = 1
+					count = 2
 				}
 			}
 			if = {
@@ -1274,7 +1288,7 @@ ms98_nato_coastal_landing_wave_hainan_zhanjiang = {
 					owner = USA
 					prioritize_location = 11981
 					allow_spawning_on_enemy_provs = yes
-					count = 2
+					count = 3
 				}
 			}
 		}
@@ -1300,14 +1314,14 @@ ms98_nato_south_china_reinforcement_wave = {
 					owner = USA
 					prioritize_location = 1047
 					allow_spawning_on_enemy_provs = yes
-					count = 3
+					count = 4
 				}
 				create_unit = {
 					division = "division_template = \"北约远征机械化师\" start_experience_factor = 0.70 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
 					owner = USA
 					prioritize_location = 1047
 					allow_spawning_on_enemy_provs = yes
-					count = 2
+					count = 3
 				}
 			}
 		}
@@ -1324,7 +1338,7 @@ ms98_nato_south_china_reinforcement_wave = {
 					owner = ENG
 					prioritize_location = 10062
 					allow_spawning_on_enemy_provs = yes
-					count = 2
+					count = 3
 				}
 			}
 		}
@@ -1337,7 +1351,7 @@ ms98_nato_south_china_reinforcement_wave = {
 					owner = USA
 					prioritize_location = 4196
 					allow_spawning_on_enemy_provs = yes
-					count = 2
+					count = 3
 				}
 			}
 		}
@@ -1350,7 +1364,7 @@ ms98_nato_south_china_reinforcement_wave = {
 					owner = USA
 					prioritize_location = 9974
 					allow_spawning_on_enemy_provs = yes
-					count = 2
+					count = 3
 				}
 			}
 		}
@@ -1371,40 +1385,40 @@ ms98_sov_liaoning_offensive_launch = {
 		SOV = {
 			add_timed_idea = {
 				idea = ms98_sov_liaoning_blitz_idea
-				days = 150
+				days = 210
 			}
-			add_manpower = 400000
-			add_fuel = 60000
-			add_equipment_to_stockpile = { type = train_equipment amount = 120 }
-			add_equipment_to_stockpile = { type = motorized_equipment amount = 4000 }
-			add_equipment_to_stockpile = { type = support_equipment amount = 2500 }
-			add_equipment_to_stockpile = { type = artillery_equipment amount = 1800 }
-			add_equipment_to_stockpile = { type = infantry_equipment amount = 35000 }
-			add_equipment_to_stockpile = { type = convoy amount = 150 }
+			add_manpower = 750000
+			add_fuel = 100000
+			add_equipment_to_stockpile = { type = train_equipment amount = 200 }
+			add_equipment_to_stockpile = { type = motorized_equipment amount = 7000 }
+			add_equipment_to_stockpile = { type = support_equipment amount = 4500 }
+			add_equipment_to_stockpile = { type = artillery_equipment amount = 3200 }
+			add_equipment_to_stockpile = { type = infantry_equipment amount = 60000 }
+			add_equipment_to_stockpile = { type = convoy amount = 250 }
 		}
 
-		# Baseline Standard Spearman Spearhead (20 divs across Far East + Transbaikal + Mongolia)
+		# Baseline Standard Spearhead (28 divs across Far East + Transbaikal + Mongolia)
 		408 = {
 			create_unit = {
 				division = "division_template = \"俄军近卫重型坦克师\" start_experience_factor = 0.60 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
 				owner = SOV
 				prioritize_location = 957
 				allow_spawning_on_enemy_provs = yes
-				count = 3
+				count = 4
 			}
 			create_unit = {
 				division = "division_template = \"俄军近卫摩步突击师\" start_experience_factor = 0.60 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
 				owner = SOV
 				prioritize_location = 11750
 				allow_spawning_on_enemy_provs = yes
-				count = 3
+				count = 4
 			}
 			create_unit = {
 				division = "division_template = \"俄军近卫空降突击师\" start_experience_factor = 0.65 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
 				owner = SOV
 				prioritize_location = 957
 				allow_spawning_on_enemy_provs = yes
-				count = 2
+				count = 3
 			}
 		}
 		409 = {
@@ -1413,14 +1427,14 @@ ms98_sov_liaoning_offensive_launch = {
 				owner = SOV
 				prioritize_location = 12189
 				allow_spawning_on_enemy_provs = yes
-				count = 2
+				count = 3
 			}
 			create_unit = {
 				division = "division_template = \"俄军近卫摩步突击师\" start_experience_factor = 0.60 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
 				owner = SOV
 				prioritize_location = 12189
 				allow_spawning_on_enemy_provs = yes
-				count = 2
+				count = 3
 			}
 		}
 		657 = {
@@ -1429,14 +1443,14 @@ ms98_sov_liaoning_offensive_launch = {
 				owner = SOV
 				prioritize_location = 7763
 				allow_spawning_on_enemy_provs = yes
-				count = 2
+				count = 3
 			}
 			create_unit = {
 				division = "division_template = \"俄军近卫摩步突击师\" start_experience_factor = 0.60 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
 				owner = SOV
 				prioritize_location = 7763
 				allow_spawning_on_enemy_provs = yes
-				count = 2
+				count = 3
 			}
 		}
 		563 = {
@@ -1445,7 +1459,7 @@ ms98_sov_liaoning_offensive_launch = {
 				owner = SOV
 				prioritize_location = 4705
 				allow_spawning_on_enemy_provs = yes
-				count = 1
+				count = 2
 			}
 			create_unit = {
 				division = "division_template = \"俄军近卫摩步突击师\" start_experience_factor = 0.60 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
@@ -1468,7 +1482,7 @@ ms98_sov_liaoning_offensive_launch = {
 			}
 		}
 
-		# Hard+ extra Russian shock echelon (+10 divs => 30 total)
+		# Hard+ extra Russian shock echelon (+14 divs => 42 total)
 		if = {
 			limit = {
 				OR = {
@@ -1483,14 +1497,14 @@ ms98_sov_liaoning_offensive_launch = {
 					owner = SOV
 					prioritize_location = 957
 					allow_spawning_on_enemy_provs = yes
-					count = 2
+					count = 3
 				}
 				create_unit = {
 					division = "division_template = \"俄军近卫摩步突击师\" start_experience_factor = 0.65 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
 					owner = SOV
 					prioritize_location = 11750
 					allow_spawning_on_enemy_provs = yes
-					count = 2
+					count = 3
 				}
 			}
 			409 = {
@@ -1499,7 +1513,7 @@ ms98_sov_liaoning_offensive_launch = {
 					owner = SOV
 					prioritize_location = 12189
 					allow_spawning_on_enemy_provs = yes
-					count = 1
+					count = 2
 				}
 				create_unit = {
 					division = "division_template = \"俄军近卫空降突击师\" start_experience_factor = 0.65 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
@@ -1515,7 +1529,7 @@ ms98_sov_liaoning_offensive_launch = {
 					owner = SOV
 					prioritize_location = 7763
 					allow_spawning_on_enemy_provs = yes
-					count = 1
+					count = 2
 				}
 				create_unit = {
 					division = "division_template = \"俄军近卫空降突击师\" start_experience_factor = 0.65 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
@@ -1546,7 +1560,7 @@ ms98_sov_liaoning_offensive_launch = {
 			}
 		}
 
-		# Very Hard+ extra Russian shock echelon (+10 divs => 40 total)
+		# Very Hard+ extra Russian shock echelon (+16 divs => 58 total)
 		if = {
 			limit = {
 				OR = {
@@ -1560,14 +1574,14 @@ ms98_sov_liaoning_offensive_launch = {
 					owner = SOV
 					prioritize_location = 957
 					allow_spawning_on_enemy_provs = yes
-					count = 2
+					count = 3
 				}
 				create_unit = {
 					division = "division_template = \"俄军近卫摩步突击师\" start_experience_factor = 0.70 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
 					owner = SOV
 					prioritize_location = 11750
 					allow_spawning_on_enemy_provs = yes
-					count = 2
+					count = 3
 				}
 			}
 			409 = {
@@ -1576,14 +1590,14 @@ ms98_sov_liaoning_offensive_launch = {
 					owner = SOV
 					prioritize_location = 12189
 					allow_spawning_on_enemy_provs = yes
-					count = 1
+					count = 2
 				}
 				create_unit = {
 					division = "division_template = \"俄军近卫摩步突击师\" start_experience_factor = 0.70 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
 					owner = SOV
 					prioritize_location = 12189
 					allow_spawning_on_enemy_provs = yes
-					count = 1
+					count = 2
 				}
 			}
 			563 = {
@@ -1592,7 +1606,7 @@ ms98_sov_liaoning_offensive_launch = {
 					owner = SOV
 					prioritize_location = 4705
 					allow_spawning_on_enemy_provs = yes
-					count = 2
+					count = 3
 				}
 			}
 			if = {
@@ -1603,7 +1617,7 @@ ms98_sov_liaoning_offensive_launch = {
 						owner = SOV
 						prioritize_location = 4801
 						allow_spawning_on_enemy_provs = yes
-						count = 1
+						count = 2
 					}
 					create_unit = {
 						division = "division_template = \"俄军近卫摩步突击师\" start_experience_factor = 0.70 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
@@ -1616,7 +1630,7 @@ ms98_sov_liaoning_offensive_launch = {
 			}
 		}
 
-		# Nightmare extra Russian shock echelon (+12 divs => 52 total)
+		# Nightmare extra Russian shock echelon (+18 divs => 76 total)
 		if = {
 			limit = { has_global_flag = ms98_diff_nightmare }
 			408 = {
@@ -1625,14 +1639,14 @@ ms98_sov_liaoning_offensive_launch = {
 					owner = SOV
 					prioritize_location = 957
 					allow_spawning_on_enemy_provs = yes
-					count = 3
+					count = 4
 				}
 				create_unit = {
 					division = "division_template = \"俄军近卫摩步突击师\" start_experience_factor = 0.75 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
 					owner = SOV
 					prioritize_location = 11750
 					allow_spawning_on_enemy_provs = yes
-					count = 2
+					count = 4
 				}
 			}
 			409 = {
@@ -1641,7 +1655,7 @@ ms98_sov_liaoning_offensive_launch = {
 					owner = SOV
 					prioritize_location = 12189
 					allow_spawning_on_enemy_provs = yes
-					count = 2
+					count = 3
 				}
 			}
 			657 = {
@@ -1650,7 +1664,7 @@ ms98_sov_liaoning_offensive_launch = {
 					owner = SOV
 					prioritize_location = 7763
 					allow_spawning_on_enemy_provs = yes
-					count = 1
+					count = 2
 				}
 				create_unit = {
 					division = "division_template = \"俄军近卫摩步突击师\" start_experience_factor = 0.75 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
@@ -1666,7 +1680,7 @@ ms98_sov_liaoning_offensive_launch = {
 					owner = SOV
 					prioritize_location = 4705
 					allow_spawning_on_enemy_provs = yes
-					count = 2
+					count = 3
 				}
 			}
 		}
@@ -1687,14 +1701,14 @@ ms98_sov_liaoning_second_echelon = {
 				owner = SOV
 				prioritize_location = 957
 				allow_spawning_on_enemy_provs = yes
-				count = 2
+				count = 3
 			}
 			create_unit = {
 				division = "division_template = \"俄军近卫摩步突击师\" start_experience_factor = 0.65 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
 				owner = SOV
 				prioritize_location = 11750
 				allow_spawning_on_enemy_provs = yes
-				count = 2
+				count = 4
 			}
 		}
 		409 = {
@@ -1703,7 +1717,7 @@ ms98_sov_liaoning_second_echelon = {
 				owner = SOV
 				prioritize_location = 12189
 				allow_spawning_on_enemy_provs = yes
-				count = 2
+				count = 3
 			}
 		}
 		if = {
@@ -1720,7 +1734,7 @@ ms98_sov_liaoning_second_echelon = {
 					owner = SOV
 					prioritize_location = 957
 					allow_spawning_on_enemy_provs = yes
-					count = 2
+					count = 3
 				}
 			}
 			657 = {
@@ -1729,7 +1743,7 @@ ms98_sov_liaoning_second_echelon = {
 					owner = SOV
 					prioritize_location = 7763
 					allow_spawning_on_enemy_provs = yes
-					count = 2
+					count = 3
 				}
 			}
 		}
@@ -1746,7 +1760,7 @@ ms98_sov_liaoning_second_echelon = {
 					owner = SOV
 					prioritize_location = 12189
 					allow_spawning_on_enemy_provs = yes
-					count = 2
+					count = 3
 				}
 			}
 			563 = {
@@ -1755,7 +1769,7 @@ ms98_sov_liaoning_second_echelon = {
 					owner = SOV
 					prioritize_location = 4705
 					allow_spawning_on_enemy_provs = yes
-					count = 2
+					count = 3
 				}
 			}
 		}
@@ -1767,7 +1781,7 @@ ms98_sov_liaoning_second_echelon = {
 					owner = SOV
 					prioritize_location = 957
 					allow_spawning_on_enemy_provs = yes
-					count = 4
+					count = 8
 				}
 			}
 		}

@@ -39,6 +39,57 @@ ms98_consume_deferral_flag = {
 }
 
 # === 1. PRC ===
+ms98_prc_promote_hu_jintao_post_war1 = {
+	if = {
+		limit = {
+			exists = yes
+			is_subject = no
+			has_government = communism
+			NOT = { has_country_flag = ms98_succ_PRC_2002 }
+			NOT = { has_country_flag = ms98_succ_PRC_2012 }
+			NOT = { has_country_flag = ms98_route_d1 }
+			NOT = { has_country_flag = ms98_route_d3 }
+			NOT = { has_country_flag = ms98_route_d4 }
+		}
+		set_country_flag = ms98_succ_PRC_2002
+		clr_country_flag = ms98_has_deferred_succession
+		set_country_flag = { flag = ms98_succ_was_postwar days = 30 value = 1 }
+		if = {
+			limit = { has_idea = ms98_PRC_hu_jintao }
+			remove_ideas = ms98_PRC_hu_jintao
+		}
+		set_party_name = { ideology = communism long_name = PRC_communism_party_long name = PRC_communism_party }
+		if = {
+			limit = { has_character = ms98_PRC_hu_jintao }
+			if = {
+				limit = { has_country_leader = { character = ms98_PRC_hu_jintao ruling_only = no } }
+				promote_character = ms98_PRC_hu_jintao
+			}
+			else = {
+				add_country_leader_role = {
+					character = ms98_PRC_hu_jintao
+					promote_leader = yes
+					country_leader = {
+						ideology = ms98_prc_scientific_outlook
+						expire = "2050.1.1.1"
+						traits = { ms98_lt_prc_scientific_outlook }
+					}
+				}
+			}
+		}
+		else = {
+			create_country_leader = {
+				name = "ms98_PRC_hu_jintao"
+				picture = "gfx/leaders/PRC/portrait_ms98_PRC_hu_jintao.png"
+				expire = "2050.1.1"
+				ideology = ms98_prc_scientific_outlook
+				traits = { ms98_lt_prc_scientific_outlook }
+			}
+		}
+		news_event = { id = ms98_succ.1 days = 2 }
+	}
+}
+
 ms98_check_succession_PRC = {
 	if = {
 		limit = {
@@ -74,7 +125,7 @@ ms98_check_succession_PRC = {
 					add_country_leader_role = {
 						character = ms98_PRC_xi_jinping
 						promote_leader = yes
-						country_leader = { ideology = ms98_prc_new_era_socialism expire = "2050.1.1.1" }
+						country_leader = { ideology = ms98_prc_new_era_socialism expire = "2050.1.1.1" traits = { ms98_lt_prc_new_era_helmsman } }
 					}
 				}
 				else = {
@@ -83,6 +134,7 @@ ms98_check_succession_PRC = {
 						picture = "gfx/leaders/PRC/portrait_ms98_PRC_xi_jinping.png"
 						expire = "2050.1.1"
 						ideology = ms98_prc_new_era_socialism
+						traits = { ms98_lt_prc_new_era_helmsman }
 					}
 				}
 				news_event = { id = ms98_succ.2 hours = 1 }
@@ -91,13 +143,17 @@ ms98_check_succession_PRC = {
 				limit = { date > 2002.11.14 NOT = { has_country_flag = ms98_succ_PRC_2002 } }
 				set_country_flag = ms98_succ_PRC_2002
 				ms98_consume_deferral_flag = yes
+				if = {
+					limit = { has_idea = ms98_PRC_hu_jintao }
+					remove_ideas = ms98_PRC_hu_jintao
+				}
 				set_party_name = { ideology = communism long_name = PRC_communism_party_long name = PRC_communism_party }
 				if = {
 					limit = { has_character = ms98_PRC_hu_jintao }
 					add_country_leader_role = {
 						character = ms98_PRC_hu_jintao
 						promote_leader = yes
-						country_leader = { ideology = ms98_prc_scientific_outlook expire = "2050.1.1.1" }
+						country_leader = { ideology = ms98_prc_scientific_outlook expire = "2050.1.1.1" traits = { ms98_lt_prc_scientific_outlook } }
 					}
 				}
 				else = {
@@ -106,6 +162,7 @@ ms98_check_succession_PRC = {
 						picture = "gfx/leaders/PRC/portrait_ms98_PRC_hu_jintao.png"
 						expire = "2050.1.1"
 						ideology = ms98_prc_scientific_outlook
+						traits = { ms98_lt_prc_scientific_outlook }
 					}
 				}
 				news_event = { id = ms98_succ.1 hours = 1 }
@@ -145,7 +202,7 @@ ms98_check_succession_USA = {
 					add_country_leader_role = {
 						character = ms98_USA_donald_trump
 						promote_leader = yes
-						country_leader = { ideology = ms98_usa_america_first expire = "2050.1.1.1" }
+						country_leader = { ideology = ms98_usa_america_first expire = "2050.1.1.1" traits = { ms98_lt_usa_america_first } }
 					}
 				}
 				else = {
@@ -154,6 +211,7 @@ ms98_check_succession_USA = {
 						picture = "gfx/leaders/USA/portrait_ms98_USA_donald_trump.png"
 						expire = "2050.1.1"
 						ideology = ms98_usa_america_first
+						traits = { ms98_lt_usa_america_first }
 					}
 				}
 				news_event = { id = ms98_succ.5 hours = 1 }
@@ -170,7 +228,7 @@ ms98_check_succession_USA = {
 					add_country_leader_role = {
 						character = ms98_USA_barack_obama
 						promote_leader = yes
-						country_leader = { ideology = ms98_usa_progressive_liberalism expire = "2050.1.1.1" }
+						country_leader = { ideology = ms98_usa_progressive_liberalism expire = "2050.1.1.1" traits = { ms98_lt_usa_progressive_orator } }
 					}
 				}
 				else = {
@@ -179,6 +237,7 @@ ms98_check_succession_USA = {
 						picture = "gfx/leaders/USA/portrait_ms98_USA_barack_obama.png"
 						expire = "2050.1.1"
 						ideology = ms98_usa_progressive_liberalism
+						traits = { ms98_lt_usa_progressive_orator }
 					}
 				}
 				news_event = { id = ms98_succ.4 hours = 1 }
@@ -194,7 +253,7 @@ ms98_check_succession_USA = {
 					add_country_leader_role = {
 						character = ms98_USA_george_w_bush
 						promote_leader = yes
-						country_leader = { ideology = ms98_usa_neoconservatism expire = "2050.1.1.1" }
+						country_leader = { ideology = ms98_usa_neoconservatism expire = "2050.1.1.1" traits = { ms98_lt_usa_neocon_hawk } }
 					}
 				}
 				else = {
@@ -203,6 +262,7 @@ ms98_check_succession_USA = {
 						picture = "gfx/leaders/USA/portrait_ms98_USA_george_w_bush.png"
 						expire = "2050.1.1"
 						ideology = ms98_usa_neoconservatism
+						traits = { ms98_lt_usa_neocon_hawk }
 					}
 				}
 				news_event = { id = ms98_succ.3 hours = 1 }
@@ -214,7 +274,7 @@ ms98_check_succession_USA = {
 # === 3. SOV (Russia) ===
 ms98_check_succession_SOV = {
 	if = {
-		limit = { exists = yes is_subject = no OR = { has_government = democratic has_government = neutrality } }
+		limit = { exists = yes is_subject = no NOT = { has_global_flag = ms98_rus_cw_started } OR = { has_government = democratic has_government = neutrality } }
 		if = {
 			limit = { has_war = yes }
 			if = {
@@ -243,7 +303,7 @@ ms98_check_succession_SOV = {
 					add_country_leader_role = {
 						character = ms98_SOV_vladimir_putin
 						promote_leader = yes
-						country_leader = { ideology = ms98_sov_united_russia expire = "2050.1.1.1" }
+						country_leader = { ideology = ms98_sov_united_russia expire = "2050.1.1.1" traits = { ms98_lt_sov_siloviki_vertical } }
 					}
 				}
 				else = {
@@ -252,6 +312,7 @@ ms98_check_succession_SOV = {
 						picture = "gfx/leaders/SOV/portrait_ms98_SOV_vladimir_putin.png"
 						expire = "2050.1.1"
 						ideology = ms98_sov_united_russia
+						traits = { ms98_lt_sov_siloviki_vertical }
 					}
 				}
 				news_event = { id = ms98_succ.8 hours = 1 }
@@ -269,7 +330,7 @@ ms98_check_succession_SOV = {
 					add_country_leader_role = {
 						character = ms98_SOV_dmitry_medvedev
 						promote_leader = yes
-						country_leader = { ideology = ms98_sov_modernization_conservatism expire = "2050.1.1.1" }
+						country_leader = { ideology = ms98_sov_modernization_conservatism expire = "2050.1.1.1" traits = { ms98_lt_sov_modernization_jurist } }
 					}
 				}
 				else = {
@@ -278,6 +339,7 @@ ms98_check_succession_SOV = {
 						picture = "gfx/leaders/SOV/portrait_ms98_SOV_dmitry_medvedev.png"
 						expire = "2050.1.1"
 						ideology = ms98_sov_modernization_conservatism
+						traits = { ms98_lt_sov_modernization_jurist }
 					}
 				}
 				news_event = { id = ms98_succ.7 hours = 1 }
@@ -294,7 +356,7 @@ ms98_check_succession_SOV = {
 					add_country_leader_role = {
 						character = ms98_SOV_vladimir_putin
 						promote_leader = yes
-						country_leader = { ideology = ms98_sov_united_russia expire = "2050.1.1.1" }
+						country_leader = { ideology = ms98_sov_united_russia expire = "2050.1.1.1" traits = { ms98_lt_sov_siloviki_vertical } }
 					}
 				}
 				else = {
@@ -303,6 +365,7 @@ ms98_check_succession_SOV = {
 						picture = "gfx/leaders/SOV/portrait_ms98_SOV_vladimir_putin.png"
 						expire = "2050.1.1"
 						ideology = ms98_sov_united_russia
+						traits = { ms98_lt_sov_siloviki_vertical }
 					}
 				}
 				news_event = { id = ms98_succ.6 hours = 1 }
@@ -343,7 +406,7 @@ ms98_check_succession_ENG = {
 					add_country_leader_role = {
 						character = ms98_ENG_boris_johnson
 						promote_leader = yes
-						country_leader = { ideology = ms98_eng_brexit_conservatism expire = "2050.1.1.1" }
+						country_leader = { ideology = ms98_eng_brexit_conservatism expire = "2050.1.1.1" traits = { ms98_lt_conservative_coalition_builder } }
 					}
 				}
 				else = {
@@ -363,7 +426,7 @@ ms98_check_succession_ENG = {
 					add_country_leader_role = {
 						character = ms98_ENG_theresa_may
 						promote_leader = yes
-						country_leader = { ideology = ms98_eng_one_nation_conservatism expire = "2050.1.1.1" }
+						country_leader = { ideology = ms98_eng_one_nation_conservatism expire = "2050.1.1.1" traits = { ms98_lt_conservative_coalition_builder } }
 					}
 				}
 				else = {
@@ -382,7 +445,7 @@ ms98_check_succession_ENG = {
 					add_country_leader_role = {
 						character = ms98_ENG_david_cameron
 						promote_leader = yes
-						country_leader = { ideology = ms98_eng_one_nation_conservatism expire = "2050.1.1.1" }
+						country_leader = { ideology = ms98_eng_one_nation_conservatism expire = "2050.1.1.1" traits = { ms98_lt_conservative_coalition_builder } }
 					}
 				}
 				else = {
@@ -400,7 +463,7 @@ ms98_check_succession_ENG = {
 					add_country_leader_role = {
 						character = ms98_ENG_gordon_brown
 						promote_leader = yes
-						country_leader = { ideology = ms98_eng_new_labour expire = "2050.1.1.1" }
+						country_leader = { ideology = ms98_eng_new_labour expire = "2050.1.1.1" traits = { ms98_lt_eng_third_way } }
 					}
 				}
 				else = {
@@ -442,7 +505,7 @@ ms98_check_succession_FRA = {
 					add_country_leader_role = {
 						character = ms98_FRA_emmanuel_macron
 						promote_leader = yes
-						country_leader = { ideology = ms98_fra_macronism expire = "2050.1.1.1" }
+						country_leader = { ideology = ms98_fra_macronism expire = "2050.1.1.1" traits = { ms98_lt_pragmatic_technocrat } }
 					}
 				}
 				else = {
@@ -461,7 +524,7 @@ ms98_check_succession_FRA = {
 					add_country_leader_role = {
 						character = ms98_FRA_francois_hollande
 						promote_leader = yes
-						country_leader = { ideology = ms98_fra_socialist_party expire = "2050.1.1.1" }
+						country_leader = { ideology = ms98_fra_socialist_party expire = "2050.1.1.1" traits = { ms98_lt_reformist_diplomat } }
 					}
 				}
 				else = {
@@ -479,7 +542,7 @@ ms98_check_succession_FRA = {
 					add_country_leader_role = {
 						character = ms98_FRA_nicolas_sarkozy
 						promote_leader = yes
-						country_leader = { ideology = ms98_fra_ump_conservatism expire = "2050.1.1.1" }
+						country_leader = { ideology = ms98_fra_ump_conservatism expire = "2050.1.1.1" traits = { ms98_lt_fra_gaullist_statesman } }
 					}
 				}
 				else = {
@@ -519,7 +582,7 @@ ms98_check_succession_GER = {
 					add_country_leader_role = {
 						character = ms98_GER_angela_merkel
 						promote_leader = yes
-						country_leader = { ideology = ms98_ger_christian_democracy expire = "2050.1.1.1" }
+						country_leader = { ideology = ms98_ger_christian_democracy expire = "2050.1.1.1" traits = { ms98_lt_ger_agenda_reformer } }
 					}
 				}
 				else = {
@@ -537,7 +600,7 @@ ms98_check_succession_GER = {
 					add_country_leader_role = {
 						character = ms98_GER_gerhard_schroeder
 						promote_leader = yes
-						country_leader = { ideology = ms98_ger_spd_third_way expire = "2050.1.1.1" }
+						country_leader = { ideology = ms98_ger_spd_third_way expire = "2050.1.1.1" traits = { ms98_lt_ger_agenda_reformer } }
 					}
 				}
 				else = {
@@ -583,7 +646,7 @@ ms98_check_succession_JAP = {
 					add_country_leader_role = {
 						character = ms98_JAP_shinzo_abe
 						promote_leader = yes
-						country_leader = { ideology = ms98_jap_abe_conservatism expire = "2050.1.1.1" }
+						country_leader = { ideology = ms98_jap_abe_conservatism expire = "2050.1.1.1" traits = { ms98_lt_jap_hawkish_nationalist } }
 					}
 				}
 				else = {
@@ -604,7 +667,7 @@ ms98_check_succession_JAP = {
 					add_country_leader_role = {
 						character = ms98_JAP_yukio_hatoyama
 						promote_leader = yes
-						country_leader = { ideology = ms98_jap_dpj_centrism expire = "2050.1.1.1" }
+						country_leader = { ideology = ms98_jap_dpj_centrism expire = "2050.1.1.1" traits = { ms98_lt_jap_bureaucratic_reformer } }
 					}
 				}
 				else = {
@@ -624,7 +687,7 @@ ms98_check_succession_JAP = {
 					add_country_leader_role = {
 						character = ms98_JAP_shinzo_abe
 						promote_leader = yes
-						country_leader = { ideology = ms98_jap_abe_conservatism expire = "2050.1.1.1" }
+						country_leader = { ideology = ms98_jap_abe_conservatism expire = "2050.1.1.1" traits = { ms98_lt_jap_hawkish_nationalist } }
 					}
 				}
 				else = {
@@ -643,7 +706,7 @@ ms98_check_succession_JAP = {
 					add_country_leader_role = {
 						character = ms98_JAP_junichiro_koizumi
 						promote_leader = yes
-						country_leader = { ideology = ms98_jap_koizumi_reform expire = "2050.1.1.1" }
+						country_leader = { ideology = ms98_jap_koizumi_reform expire = "2050.1.1.1" traits = { ms98_lt_jap_hawkish_nationalist } }
 					}
 				}
 				else = {
@@ -661,7 +724,7 @@ ms98_check_succession_JAP = {
 					add_country_leader_role = {
 						character = ms98_JAP_keizo_obuchi
 						promote_leader = yes
-						country_leader = { ideology = ms98_jap_ldp_conservatism expire = "2050.1.1.1" }
+						country_leader = { ideology = ms98_jap_ldp_conservatism expire = "2050.1.1.1" traits = { ms98_lt_jap_bureaucratic_reformer } }
 					}
 				}
 				else = {
@@ -705,7 +768,7 @@ ms98_check_succession_KOR = {
 					add_country_leader_role = {
 						character = ms98_KOR_moon_jae_in
 						promote_leader = yes
-						country_leader = { ideology = ms98_kor_progressive_liberal expire = "2050.1.1.1" }
+						country_leader = { ideology = ms98_kor_progressive_liberal expire = "2050.1.1.1" traits = { ms98_lt_kor_sunshine_reformer } }
 					}
 				}
 				else = {
@@ -725,7 +788,7 @@ ms98_check_succession_KOR = {
 					add_country_leader_role = {
 						character = ms98_KOR_park_geun_hye
 						promote_leader = yes
-						country_leader = { ideology = ms98_kor_conservative_pragmatism expire = "2050.1.1.1" }
+						country_leader = { ideology = ms98_kor_conservative_pragmatism expire = "2050.1.1.1" traits = { ms98_lt_kor_conservative_ceo } }
 					}
 				}
 				else = {
@@ -744,7 +807,7 @@ ms98_check_succession_KOR = {
 					add_country_leader_role = {
 						character = ms98_KOR_lee_myung_bak
 						promote_leader = yes
-						country_leader = { ideology = ms98_kor_conservative_pragmatism expire = "2050.1.1.1" }
+						country_leader = { ideology = ms98_kor_conservative_pragmatism expire = "2050.1.1.1" traits = { ms98_lt_kor_conservative_ceo } }
 					}
 				}
 				else = {
@@ -762,7 +825,7 @@ ms98_check_succession_KOR = {
 					add_country_leader_role = {
 						character = ms98_KOR_roh_moo_hyun
 						promote_leader = yes
-						country_leader = { ideology = ms98_kor_progressive_liberal expire = "2050.1.1.1" }
+						country_leader = { ideology = ms98_kor_progressive_liberal expire = "2050.1.1.1" traits = { ms98_lt_kor_sunshine_reformer } }
 					}
 				}
 				else = {
@@ -804,7 +867,7 @@ ms98_check_succession_CHI = {
 					add_country_leader_role = {
 						character = ms98_CHI_tsai_ing_wen
 						promote_leader = yes
-						country_leader = { ideology = ms98_chi_dpp_localism expire = "2050.1.1.1" }
+						country_leader = { ideology = ms98_chi_dpp_localism expire = "2050.1.1.1" traits = { ms98_lt_chi_cross_strait_schemer } }
 					}
 				}
 				else = {
@@ -823,7 +886,7 @@ ms98_check_succession_CHI = {
 					add_country_leader_role = {
 						character = ms98_CHI_ma_ying_jeou
 						promote_leader = yes
-						country_leader = { ideology = ms98_chi_kmt_reform expire = "2050.1.1.1" }
+						country_leader = { ideology = ms98_chi_kmt_reform expire = "2050.1.1.1" traits = { ms98_lt_chi_cross_strait_pragmatist } }
 					}
 				}
 				else = {
@@ -841,7 +904,7 @@ ms98_check_succession_CHI = {
 					add_country_leader_role = {
 						character = ms98_CHI_chen_shui_bian
 						promote_leader = yes
-						country_leader = { ideology = ms98_chi_dpp_localism expire = "2050.1.1.1" }
+						country_leader = { ideology = ms98_chi_dpp_localism expire = "2050.1.1.1" traits = { ms98_lt_chi_cross_strait_schemer } }
 					}
 				}
 				else = {
@@ -875,7 +938,7 @@ ms98_check_succession_PRK = {
 					add_country_leader_role = {
 						character = ms98_PRK_kim_jong_un
 						promote_leader = yes
-						country_leader = { ideology = ms98_prk_juche_socialism expire = "2050.1.1.1" }
+						country_leader = { ideology = ms98_prk_juche_socialism expire = "2050.1.1.1" traits = { ms98_lt_prk_songun_marshal } }
 					}
 				}
 				else = {
@@ -915,7 +978,7 @@ ms98_check_succession_CAN = {
 					add_country_leader_role = {
 						character = ms98_CAN_justin_trudeau
 						promote_leader = yes
-						country_leader = { ideology = ms98_can_liberal_centrism expire = "2050.1.1.1" }
+						country_leader = { ideology = ms98_can_liberal_centrism expire = "2050.1.1.1" traits = { ms98_lt_reformist_diplomat } }
 					}
 				}
 				else = {
@@ -933,7 +996,7 @@ ms98_check_succession_CAN = {
 					add_country_leader_role = {
 						character = ms98_CAN_stephen_harper
 						promote_leader = yes
-						country_leader = { ideology = ms98_can_conservatism expire = "2050.1.1.1" }
+						country_leader = { ideology = ms98_can_conservatism expire = "2050.1.1.1" traits = { ms98_lt_conservative_coalition_builder } }
 					}
 				}
 				else = {
@@ -975,7 +1038,7 @@ ms98_check_succession_AST = {
 					add_country_leader_role = {
 						character = ms98_AST_scott_morrison
 						promote_leader = yes
-						country_leader = { ideology = ms98_ast_liberal_coalition expire = "2050.1.1.1" }
+						country_leader = { ideology = ms98_ast_liberal_coalition expire = "2050.1.1.1" traits = { ms98_lt_conservative_coalition_builder } }
 					}
 				}
 				else = {
@@ -994,7 +1057,7 @@ ms98_check_succession_AST = {
 					add_country_leader_role = {
 						character = ms98_AST_tony_abbott
 						promote_leader = yes
-						country_leader = { ideology = ms98_ast_liberal_coalition expire = "2050.1.1.1" }
+						country_leader = { ideology = ms98_ast_liberal_coalition expire = "2050.1.1.1" traits = { ms98_lt_conservative_coalition_builder } }
 					}
 				}
 				else = {
@@ -1012,7 +1075,7 @@ ms98_check_succession_AST = {
 					add_country_leader_role = {
 						character = ms98_AST_kevin_rudd
 						promote_leader = yes
-						country_leader = { ideology = ms98_ast_labor_centrism expire = "2050.1.1.1" }
+						country_leader = { ideology = ms98_ast_labor_centrism expire = "2050.1.1.1" traits = { ms98_lt_pragmatic_technocrat } }
 					}
 				}
 				else = {

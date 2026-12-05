@@ -54,6 +54,50 @@ country_event = {
 }
 
 # ==============================================================================
+# 1B. 第一战胜利后北疆善后抉择（外东北 & 蒙古：直接吞并 vs 生产建设兵团傀儡）
+# ==============================================================================
+country_event = {
+	id = ms98_act3.5
+	title = ms98_act3.5.t
+	desc = ms98_act3.5.d
+	picture = GFX_report_event_ms98_parade50
+
+	is_triggered_only = yes
+
+	# 方案一：全部直接吞并（外东北七州与蒙古五州直接并入版图）
+	option = {
+		name = ms98_act3.5.a
+		ai_chance = { base = 35 }
+		ms98_annex_outer_manchuria_direct = yes
+		ms98_annex_mongolia_direct = yes
+	}
+
+	# 方案二：两地均设立生产建设兵团（屯垦戍边傀儡政权）
+	option = {
+		name = ms98_act3.5.b
+		ai_chance = { base = 35 }
+		ms98_create_outer_manchuria_bingtuan = yes
+		ms98_create_mongolia_bingtuan = yes
+	}
+
+	# 方案三：直辖外东北，在蒙古组建生产建设兵团
+	option = {
+		name = ms98_act3.5.c
+		ai_chance = { base = 15 }
+		ms98_annex_outer_manchuria_direct = yes
+		ms98_create_mongolia_bingtuan = yes
+	}
+
+	# 方案四：在外东北组建生产建设兵团，直接吞并蒙古
+	option = {
+		name = ms98_act3.5.d_opt
+		ai_chance = { base = 15 }
+		ms98_create_outer_manchuria_bingtuan = yes
+		ms98_annex_mongolia_direct = yes
+	}
+}
+
+# ==============================================================================
 # 2. 第一战失利：渤海城下停战之后（方案A：硬门槛防线与三步政局危机链）
 # ==============================================================================
 country_event = {
@@ -381,7 +425,7 @@ country_event = {
 	desc = ms98_act3.35.d
 	picture = GFX_report_event_ms98_flood98
 	is_triggered_only = yes
-	option = { name = ms98_act3.35.a add_political_power = 200 add_stability = 0.15 }
+	option = { name = ms98_act3.35.a ms98_d2_restore_republic_name = yes add_political_power = 200 add_stability = 0.15 }
 }
 
 country_event = {

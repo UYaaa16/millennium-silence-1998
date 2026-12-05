@@ -6,10 +6,10 @@ sp_nuclear_reactor = {
 	project_tags = sp_tag_nuclear_power
 
 	allowed = {
-		always = no
+		
 	}
 	available = { 
-		FROM = { has_tech = atomic_research }
+		FROM = { has_tech = electronic_mechanical_engineering }
 	}
 	
 	resource_cost = {
@@ -280,7 +280,7 @@ sp_commercial_nuclear_reactor = {
 		}
 	}
 	allowed = {
-		always = no
+		has_dlc = "Gotterdammerung"
 	}
 	available = { 
 		FROM = {
@@ -424,7 +424,7 @@ sp_nuclear_engines = {
 		sp_commercial_nuclear_reactor
 	}
 	allowed = {
-		always = no
+		has_dlc = "Gotterdammerung"
 	}
 	available = { 
 		
@@ -479,18 +479,14 @@ sp_nuclear_bomb = {
 		sp_nuclear_reactor
 	}
 	allowed = {
-		always = no
+		
 	}
 	available = { 
-		
+		always = no
 	}
 	
 	ai_will_do = {
-		base = 1
-		modifier = {
-			factor = 25 # Manhattan Project. Everyone else keeps the default coin flip.
-			ROOT = { original_tag = USA }
-		}
+		base = 0
 	}
 	
 	project_output = {
@@ -717,10 +713,13 @@ sp_thermo_nuclear_bomb = {
 		sp_nuclear_bomb
 	}
 	allowed = {
-		always = no
+		has_dlc = "Gotterdammerung"
 	}
 	available = { 
-		
+		always = no
+	}
+	ai_will_do = {
+		base = 0
 	}
 	
 	project_output = {
@@ -820,9 +819,13 @@ sp_nuclear_warheads = {
 		sp_rockets_medium_range_ballistic_missile
 	}
 	allowed = {
-		always = no
+		has_dlc = "Gotterdammerung"
 	}
 	available = {
+		always = no
+	}
+	ai_will_do = {
+		base = 0
 	}
 	
 	project_output = {

@@ -1280,4 +1280,19 @@ ms98_debug_new_systems_category = {
 		}
 		ai_will_do = { factor = 0 }
 	}
+
+	ms98_dbg_trigger_rus_cw = {
+		icon = GFX_decision_generic_prepare_civil_war
+		visible = { is_debug = yes }
+		available = {
+			country_exists = SOV
+			NOT = { has_global_flag = ms98_rus_cw_ended }
+		}
+		cost = 0
+		days_re_enable = 0
+		complete_effect = {
+			ms98_rus_cw_begin_collapse = yes
+		}
+		ai_will_do = { factor = 0 }
+	}
 }
