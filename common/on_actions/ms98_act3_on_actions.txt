@@ -1,6 +1,18 @@
 on_actions = {
 	on_daily_PRC = {
 		effect = {
+			# 0a. Zangnan (1040) PRC Core Sync (ensures active saves also hold PRC core on 1040)
+			if = {
+				limit = { NOT = { has_global_flag = ms98_zangnan_prc_core_sync_v1 } }
+				set_global_flag = ms98_zangnan_prc_core_sync_v1
+				1040 = {
+					if = {
+						limit = { NOT = { is_core_of = PRC } }
+						add_core_of = PRC
+					}
+				}
+			}
+
 			# 0. War 1 Outbreak Failsafe & Active-Save Forced Beachhead Guarantee
 			if = {
 				limit = {
