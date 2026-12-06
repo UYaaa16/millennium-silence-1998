@@ -9,14 +9,16 @@ on_actions = {
 					NOT = { has_global_flag = ms98_cw_overhaul_v1_init }
 				}
 				ms98_cw_init_interwar_coldwar = yes
-				set_global_flag = { flag = ms98_interwar_truce_active days = 900 value = 1 }
-				set_global_flag = { flag = ms98_interwar_escalation_cooldown days = 1640 value = 1 }
+				set_global_flag = { flag = ms98_interwar_truce_active days = 1825 value = 1 }
+				set_global_flag = { flag = ms98_interwar_escalation_cooldown days = 2920 value = 1 }
 			}
 
-			# Auto-flashpoint if Strategic Crisis Tension reaches 100 after truce lock ends
+			# Auto-flashpoint if Strategic Crisis Tension reaches 100 after truce lock ends (Victory route Cold War only)
 			if = {
 				limit = {
 					has_global_flag = ms98_interwar_active
+					has_global_flag = ms98_war1_prc_victory
+					NOT = { has_global_flag = ms98_war1_prc_defeat }
 					NOT = { has_global_flag = ms98_war2_started }
 					NOT = { has_global_flag = ms98_interwar_truce_active }
 					check_variable = { var = global.ms98_cw_tension value = 100 compare = greater_than_or_equals }

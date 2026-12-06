@@ -1,0 +1,451 @@
+# ==============================================================================
+# Millennium Silence 1998 - Post-NATO Global Alliance Realignment System
+# 16 Neutral/Swing Powers across 4 Global Theaters competing for PRC vs USA Blocs
+# Index Mapping:
+#   Europe:        1=FRA, 2=GER, 3=ITA, 4=TUR
+#   Indo-Pacific:  5=RAJ, 6=PAK, 7=INS, 8=VIN
+#   Eurasia & MEA: 9=KAZ, 10=SAU, 11=EGY, 12=SAF
+#   Americas:     13=BRA, 14=ARG, 15=MEX, 16=CAN
+# ==============================================================================
+
+ms98_ga_init_system = {
+	if = {
+		limit = { NOT = { has_global_flag = ms98_ga_unlocked } }
+		set_global_flag = ms98_ga_unlocked
+		set_variable = { global.ms98_ga_selected_idx = 1 }
+		set_variable = { global.ms98_ga_ai_tick = 0 }
+
+		# Initial geopolitical swing scores (-100 = USA, 0 = Neutral, +100 = PRC)
+		set_variable = { global.ms98_ga_score_FRA = 0 }
+		set_variable = { global.ms98_ga_score_GER = -5 }
+		set_variable = { global.ms98_ga_score_ITA = -5 }
+		set_variable = { global.ms98_ga_score_TUR = 5 }
+		set_variable = { global.ms98_ga_score_RAJ = -15 }
+		set_variable = { global.ms98_ga_score_PAK = 35 }
+		set_variable = { global.ms98_ga_score_INS = 5 }
+		set_variable = { global.ms98_ga_score_VIN = 20 }
+		set_variable = { global.ms98_ga_score_KAZ = 30 }
+		set_variable = { global.ms98_ga_score_SAU = -10 }
+		set_variable = { global.ms98_ga_score_EGY = 10 }
+		set_variable = { global.ms98_ga_score_SAF = 15 }
+		set_variable = { global.ms98_ga_score_BRA = 10 }
+		set_variable = { global.ms98_ga_score_ARG = 0 }
+		set_variable = { global.ms98_ga_score_MEX = -25 }
+		set_variable = { global.ms98_ga_score_CAN = -30 }
+
+		# Ensure PRC leads its new coalition
+		if = {
+			limit = {
+				country_exists = PRC
+				PRC = {
+					is_faction_leader = no
+					is_in_faction = no
+					is_subject = no
+				}
+			}
+			PRC = { create_faction = MS98_GA_FACTION_PRC }
+		}
+
+		# Attach scaling coalition dynamic modifiers
+		if = {
+			limit = { country_exists = PRC }
+			PRC = {
+				if = {
+					limit = { NOT = { has_dynamic_modifier = { modifier = ms98_ga_prc_bloc_dm } } }
+					add_dynamic_modifier = { modifier = ms98_ga_prc_bloc_dm }
+				}
+			}
+		}
+		if = {
+			limit = { country_exists = USA }
+			USA = {
+				if = {
+					limit = { NOT = { has_dynamic_modifier = { modifier = ms98_ga_usa_bloc_dm } } }
+					add_dynamic_modifier = { modifier = ms98_ga_usa_bloc_dm }
+				}
+			}
+		}
+
+		ms98_ga_check_all_thresholds = yes
+		ms98_ga_recalculate_all = yes
+
+		if = {
+			limit = { country_exists = PRC }
+			PRC = { country_event = { id = ms98_ga_evt.1 } }
+		}
+		news_event = { id = ms98_ga_news.1 days = 1 }
+	}
+}
+
+ms98_ga_ensure_usa_rival_bloc = {
+	if = {
+		limit = {
+			country_exists = USA
+			USA = {
+				is_faction_leader = no
+				is_in_faction = no
+				is_subject = no
+				NOT = { has_global_flag = ms98_ga_usa_bloc_cooldown }
+			}
+		}
+		USA = { create_faction = MS98_GA_FACTION_USA }
+	}
+}
+
+ms98_ga_ensure_prc_bloc = {
+	if = {
+		limit = {
+			country_exists = PRC
+			PRC = {
+				is_faction_leader = no
+				is_in_faction = no
+				is_subject = no
+			}
+		}
+		PRC = { create_faction = MS98_GA_FACTION_PRC }
+	}
+}
+
+ms98_ga_compute_frame_for = {
+	# Expects global.ms98_ga_score_TAG copied to temp ms98_ga_tmp_s, returns temp ms98_ga_tmp_f
+	set_temp_variable = { ms98_ga_tmp_f = ms98_ga_tmp_s }
+	add_to_temp_variable = { ms98_ga_tmp_f = 100 }
+	divide_temp_variable = { ms98_ga_tmp_f = 10 }
+	add_to_temp_variable = { ms98_ga_tmp_f = 1 }
+	round_variable = ms98_ga_tmp_f
+	clamp_variable = { var = ms98_ga_tmp_f min = 1 max = 21 }
+}
+
+ms98_ga_recalculate_all = {
+	clamp_variable = { var = global.ms98_ga_score_FRA min = -100 max = 100 }
+	clamp_variable = { var = global.ms98_ga_score_GER min = -100 max = 100 }
+	clamp_variable = { var = global.ms98_ga_score_ITA min = -100 max = 100 }
+	clamp_variable = { var = global.ms98_ga_score_TUR min = -100 max = 100 }
+	clamp_variable = { var = global.ms98_ga_score_RAJ min = -100 max = 100 }
+	clamp_variable = { var = global.ms98_ga_score_PAK min = -100 max = 100 }
+	clamp_variable = { var = global.ms98_ga_score_INS min = -100 max = 100 }
+	clamp_variable = { var = global.ms98_ga_score_VIN min = -100 max = 100 }
+	clamp_variable = { var = global.ms98_ga_score_KAZ min = -100 max = 100 }
+	clamp_variable = { var = global.ms98_ga_score_SAU min = -100 max = 100 }
+	clamp_variable = { var = global.ms98_ga_score_EGY min = -100 max = 100 }
+	clamp_variable = { var = global.ms98_ga_score_SAF min = -100 max = 100 }
+	clamp_variable = { var = global.ms98_ga_score_BRA min = -100 max = 100 }
+	clamp_variable = { var = global.ms98_ga_score_ARG min = -100 max = 100 }
+	clamp_variable = { var = global.ms98_ga_score_MEX min = -100 max = 100 }
+	clamp_variable = { var = global.ms98_ga_score_CAN min = -100 max = 100 }
+
+	set_temp_variable = { ms98_ga_tmp_s = global.ms98_ga_score_FRA } ms98_ga_compute_frame_for = yes set_variable = { global.ms98_ga_frame_FRA = ms98_ga_tmp_f }
+	set_temp_variable = { ms98_ga_tmp_s = global.ms98_ga_score_GER } ms98_ga_compute_frame_for = yes set_variable = { global.ms98_ga_frame_GER = ms98_ga_tmp_f }
+	set_temp_variable = { ms98_ga_tmp_s = global.ms98_ga_score_ITA } ms98_ga_compute_frame_for = yes set_variable = { global.ms98_ga_frame_ITA = ms98_ga_tmp_f }
+	set_temp_variable = { ms98_ga_tmp_s = global.ms98_ga_score_TUR } ms98_ga_compute_frame_for = yes set_variable = { global.ms98_ga_frame_TUR = ms98_ga_tmp_f }
+	set_temp_variable = { ms98_ga_tmp_s = global.ms98_ga_score_RAJ } ms98_ga_compute_frame_for = yes set_variable = { global.ms98_ga_frame_RAJ = ms98_ga_tmp_f }
+	set_temp_variable = { ms98_ga_tmp_s = global.ms98_ga_score_PAK } ms98_ga_compute_frame_for = yes set_variable = { global.ms98_ga_frame_PAK = ms98_ga_tmp_f }
+	set_temp_variable = { ms98_ga_tmp_s = global.ms98_ga_score_INS } ms98_ga_compute_frame_for = yes set_variable = { global.ms98_ga_frame_INS = ms98_ga_tmp_f }
+	set_temp_variable = { ms98_ga_tmp_s = global.ms98_ga_score_VIN } ms98_ga_compute_frame_for = yes set_variable = { global.ms98_ga_frame_VIN = ms98_ga_tmp_f }
+	set_temp_variable = { ms98_ga_tmp_s = global.ms98_ga_score_KAZ } ms98_ga_compute_frame_for = yes set_variable = { global.ms98_ga_frame_KAZ = ms98_ga_tmp_f }
+	set_temp_variable = { ms98_ga_tmp_s = global.ms98_ga_score_SAU } ms98_ga_compute_frame_for = yes set_variable = { global.ms98_ga_frame_SAU = ms98_ga_tmp_f }
+	set_temp_variable = { ms98_ga_tmp_s = global.ms98_ga_score_EGY } ms98_ga_compute_frame_for = yes set_variable = { global.ms98_ga_frame_EGY = ms98_ga_tmp_f }
+	set_temp_variable = { ms98_ga_tmp_s = global.ms98_ga_score_SAF } ms98_ga_compute_frame_for = yes set_variable = { global.ms98_ga_frame_SAF = ms98_ga_tmp_f }
+	set_temp_variable = { ms98_ga_tmp_s = global.ms98_ga_score_BRA } ms98_ga_compute_frame_for = yes set_variable = { global.ms98_ga_frame_BRA = ms98_ga_tmp_f }
+	set_temp_variable = { ms98_ga_tmp_s = global.ms98_ga_score_ARG } ms98_ga_compute_frame_for = yes set_variable = { global.ms98_ga_frame_ARG = ms98_ga_tmp_f }
+	set_temp_variable = { ms98_ga_tmp_s = global.ms98_ga_score_MEX } ms98_ga_compute_frame_for = yes set_variable = { global.ms98_ga_frame_MEX = ms98_ga_tmp_f }
+	set_temp_variable = { ms98_ga_tmp_s = global.ms98_ga_score_CAN } ms98_ga_compute_frame_for = yes set_variable = { global.ms98_ga_frame_CAN = ms98_ga_tmp_f }
+
+	set_variable = { global.ms98_ga_prc_allies = 0 }
+	set_variable = { global.ms98_ga_usa_allies = 0 }
+	set_variable = { global.ms98_ga_neutral_count = 0 }
+
+	every_country = {
+		limit = {
+			OR = {
+				tag = FRA tag = GER tag = ITA tag = TUR
+				tag = RAJ tag = PAK tag = INS tag = VIN
+				tag = KAZ tag = SAU tag = EGY tag = SAF
+				tag = BRA tag = ARG tag = MEX tag = CAN
+			}
+		}
+		if = {
+			limit = { is_in_faction_with = PRC }
+			add_to_variable = { global.ms98_ga_prc_allies = 1 }
+		}
+		else_if = {
+			limit = { country_exists = USA is_in_faction_with = USA }
+			add_to_variable = { global.ms98_ga_usa_allies = 1 }
+		}
+		else = {
+			add_to_variable = { global.ms98_ga_neutral_count = 1 }
+		}
+	}
+
+	# Average global score -> global 21-frame bar
+	set_temp_variable = { ms98_ga_sum = global.ms98_ga_score_FRA }
+	add_to_temp_variable = { ms98_ga_sum = global.ms98_ga_score_GER }
+	add_to_temp_variable = { ms98_ga_sum = global.ms98_ga_score_ITA }
+	add_to_temp_variable = { ms98_ga_sum = global.ms98_ga_score_TUR }
+	add_to_temp_variable = { ms98_ga_sum = global.ms98_ga_score_RAJ }
+	add_to_temp_variable = { ms98_ga_sum = global.ms98_ga_score_PAK }
+	add_to_temp_variable = { ms98_ga_sum = global.ms98_ga_score_INS }
+	add_to_temp_variable = { ms98_ga_sum = global.ms98_ga_score_VIN }
+	add_to_temp_variable = { ms98_ga_sum = global.ms98_ga_score_KAZ }
+	add_to_temp_variable = { ms98_ga_sum = global.ms98_ga_score_SAU }
+	add_to_temp_variable = { ms98_ga_sum = global.ms98_ga_score_EGY }
+	add_to_temp_variable = { ms98_ga_sum = global.ms98_ga_score_SAF }
+	add_to_temp_variable = { ms98_ga_sum = global.ms98_ga_score_BRA }
+	add_to_temp_variable = { ms98_ga_sum = global.ms98_ga_score_ARG }
+	add_to_temp_variable = { ms98_ga_sum = global.ms98_ga_score_MEX }
+	add_to_temp_variable = { ms98_ga_sum = global.ms98_ga_score_CAN }
+	divide_temp_variable = { ms98_ga_sum = 16 }
+	set_temp_variable = { ms98_ga_tmp_s = ms98_ga_sum }
+	ms98_ga_compute_frame_for = yes
+	set_variable = { global.ms98_ga_global_frame = ms98_ga_tmp_f }
+
+	# Dynamic coalition scaling modifiers for PRC & USA
+	if = {
+		limit = { country_exists = PRC }
+		PRC = {
+			set_variable = { ms98_ga_dm_pp = global.ms98_ga_prc_allies }
+			multiply_variable = { ms98_ga_dm_pp = 0.015 }
+			set_variable = { ms98_ga_dm_factory = global.ms98_ga_prc_allies }
+			multiply_variable = { ms98_ga_dm_factory = 0.015 }
+			set_variable = { ms98_ga_dm_trade = global.ms98_ga_prc_allies }
+			multiply_variable = { ms98_ga_dm_trade = 0.04 }
+			set_variable = { ms98_ga_dm_research = global.ms98_ga_prc_allies }
+			multiply_variable = { ms98_ga_dm_research = 0.006 }
+		}
+	}
+	if = {
+		limit = { country_exists = USA }
+		USA = {
+			set_variable = { ms98_ga_dm_pp = global.ms98_ga_usa_allies }
+			multiply_variable = { ms98_ga_dm_pp = 0.015 }
+			set_variable = { ms98_ga_dm_factory = global.ms98_ga_usa_allies }
+			multiply_variable = { ms98_ga_dm_factory = 0.015 }
+			set_variable = { ms98_ga_dm_trade = global.ms98_ga_usa_allies }
+			multiply_variable = { ms98_ga_dm_trade = 0.04 }
+			set_variable = { ms98_ga_dm_research = global.ms98_ga_usa_allies }
+			multiply_variable = { ms98_ga_dm_research = 0.006 }
+		}
+	}
+
+	# Milestone dominance news
+	if = {
+		limit = {
+			check_variable = { var = global.ms98_ga_prc_allies value = 10 compare = greater_than_or_equals }
+			NOT = { has_global_flag = ms98_ga_prc_dominance_news }
+		}
+		set_global_flag = ms98_ga_prc_dominance_news
+		news_event = { id = ms98_ga_news.2 }
+	}
+	if = {
+		limit = {
+			check_variable = { var = global.ms98_ga_usa_allies value = 10 compare = greater_than_or_equals }
+			NOT = { has_global_flag = ms98_ga_usa_dominance_news }
+		}
+		set_global_flag = ms98_ga_usa_dominance_news
+		news_event = { id = ms98_ga_news.3 }
+	}
+}
+
+ms98_ga_check_single_tag_threshold = {
+	# Runs inside THIS = swing country scope; expects temp ms98_ga_tag_score
+	if = {
+		limit = {
+			country_exists = THIS
+			is_subject = no
+			is_in_faction = no
+			check_variable = { var = ms98_ga_tag_score value = 75 compare = greater_than_or_equals }
+			country_exists = PRC
+			NOT = { has_war_with = PRC }
+		}
+		ms98_ga_ensure_prc_bloc = yes
+		if = {
+			limit = { PRC = { is_faction_leader = yes } }
+			PRC = { add_to_faction = PREV }
+		}
+	}
+	else_if = {
+		limit = {
+			country_exists = THIS
+			is_subject = no
+			is_in_faction = no
+			check_variable = { var = ms98_ga_tag_score value = -75 compare = less_than_or_equals }
+			country_exists = USA
+			NOT = { has_war_with = USA }
+		}
+		ms98_ga_ensure_usa_rival_bloc = yes
+		if = {
+			limit = { USA = { is_faction_leader = yes } }
+			USA = { add_to_faction = PREV }
+		}
+	}
+}
+
+ms98_ga_check_all_thresholds = {
+	FRA = { set_temp_variable = { ms98_ga_tag_score = global.ms98_ga_score_FRA } ms98_ga_check_single_tag_threshold = yes }
+	GER = { set_temp_variable = { ms98_ga_tag_score = global.ms98_ga_score_GER } ms98_ga_check_single_tag_threshold = yes }
+	ITA = { set_temp_variable = { ms98_ga_tag_score = global.ms98_ga_score_ITA } ms98_ga_check_single_tag_threshold = yes }
+	TUR = { set_temp_variable = { ms98_ga_tag_score = global.ms98_ga_score_TUR } ms98_ga_check_single_tag_threshold = yes }
+	RAJ = { set_temp_variable = { ms98_ga_tag_score = global.ms98_ga_score_RAJ } ms98_ga_check_single_tag_threshold = yes }
+	PAK = { set_temp_variable = { ms98_ga_tag_score = global.ms98_ga_score_PAK } ms98_ga_check_single_tag_threshold = yes }
+	INS = { set_temp_variable = { ms98_ga_tag_score = global.ms98_ga_score_INS } ms98_ga_check_single_tag_threshold = yes }
+	VIN = { set_temp_variable = { ms98_ga_tag_score = global.ms98_ga_score_VIN } ms98_ga_check_single_tag_threshold = yes }
+	KAZ = { set_temp_variable = { ms98_ga_tag_score = global.ms98_ga_score_KAZ } ms98_ga_check_single_tag_threshold = yes }
+	SAU = { set_temp_variable = { ms98_ga_tag_score = global.ms98_ga_score_SAU } ms98_ga_check_single_tag_threshold = yes }
+	EGY = { set_temp_variable = { ms98_ga_tag_score = global.ms98_ga_score_EGY } ms98_ga_check_single_tag_threshold = yes }
+	SAF = { set_temp_variable = { ms98_ga_tag_score = global.ms98_ga_score_SAF } ms98_ga_check_single_tag_threshold = yes }
+	BRA = { set_temp_variable = { ms98_ga_tag_score = global.ms98_ga_score_BRA } ms98_ga_check_single_tag_threshold = yes }
+	ARG = { set_temp_variable = { ms98_ga_tag_score = global.ms98_ga_score_ARG } ms98_ga_check_single_tag_threshold = yes }
+	MEX = { set_temp_variable = { ms98_ga_tag_score = global.ms98_ga_score_MEX } ms98_ga_check_single_tag_threshold = yes }
+	CAN = { set_temp_variable = { ms98_ga_tag_score = global.ms98_ga_score_CAN } ms98_ga_check_single_tag_threshold = yes }
+}
+
+ms98_ga_apply_selected_delta = {
+	# Expects temp ms98_ga_delta (positive = pro-actor; flips negative if actor is USA!)
+	if = {
+		limit = { ROOT = { tag = USA } }
+		multiply_temp_variable = { ms98_ga_delta = -1 }
+	}
+	if = { limit = { check_variable = { var = global.ms98_ga_selected_idx value = 1 compare = equals } } add_to_variable = { global.ms98_ga_score_FRA = ms98_ga_delta } }
+	else_if = { limit = { check_variable = { var = global.ms98_ga_selected_idx value = 2 compare = equals } } add_to_variable = { global.ms98_ga_score_GER = ms98_ga_delta } }
+	else_if = { limit = { check_variable = { var = global.ms98_ga_selected_idx value = 3 compare = equals } } add_to_variable = { global.ms98_ga_score_ITA = ms98_ga_delta } }
+	else_if = { limit = { check_variable = { var = global.ms98_ga_selected_idx value = 4 compare = equals } } add_to_variable = { global.ms98_ga_score_TUR = ms98_ga_delta } }
+	else_if = { limit = { check_variable = { var = global.ms98_ga_selected_idx value = 5 compare = equals } } add_to_variable = { global.ms98_ga_score_RAJ = ms98_ga_delta } }
+	else_if = { limit = { check_variable = { var = global.ms98_ga_selected_idx value = 6 compare = equals } } add_to_variable = { global.ms98_ga_score_PAK = ms98_ga_delta } }
+	else_if = { limit = { check_variable = { var = global.ms98_ga_selected_idx value = 7 compare = equals } } add_to_variable = { global.ms98_ga_score_INS = ms98_ga_delta } }
+	else_if = { limit = { check_variable = { var = global.ms98_ga_selected_idx value = 8 compare = equals } } add_to_variable = { global.ms98_ga_score_VIN = ms98_ga_delta } }
+	else_if = { limit = { check_variable = { var = global.ms98_ga_selected_idx value = 9 compare = equals } } add_to_variable = { global.ms98_ga_score_KAZ = ms98_ga_delta } }
+	else_if = { limit = { check_variable = { var = global.ms98_ga_selected_idx value = 10 compare = equals } } add_to_variable = { global.ms98_ga_score_SAU = ms98_ga_delta } }
+	else_if = { limit = { check_variable = { var = global.ms98_ga_selected_idx value = 11 compare = equals } } add_to_variable = { global.ms98_ga_score_EGY = ms98_ga_delta } }
+	else_if = { limit = { check_variable = { var = global.ms98_ga_selected_idx value = 12 compare = equals } } add_to_variable = { global.ms98_ga_score_SAF = ms98_ga_delta } }
+	else_if = { limit = { check_variable = { var = global.ms98_ga_selected_idx value = 13 compare = equals } } add_to_variable = { global.ms98_ga_score_BRA = ms98_ga_delta } }
+	else_if = { limit = { check_variable = { var = global.ms98_ga_selected_idx value = 14 compare = equals } } add_to_variable = { global.ms98_ga_score_ARG = ms98_ga_delta } }
+	else_if = { limit = { check_variable = { var = global.ms98_ga_selected_idx value = 15 compare = equals } } add_to_variable = { global.ms98_ga_score_MEX = ms98_ga_delta } }
+	else_if = { limit = { check_variable = { var = global.ms98_ga_selected_idx value = 16 compare = equals } } add_to_variable = { global.ms98_ga_score_CAN = ms98_ga_delta } }
+
+	ms98_ga_recalculate_all = yes
+	ms98_ga_check_all_thresholds = yes
+	ms98_ga_recalculate_all = yes
+}
+
+ms98_ga_apply_region_blitz = {
+	set_temp_variable = { ms98_ga_rdelta = 10 }
+	if = {
+		limit = { ROOT = { tag = USA } }
+		set_temp_variable = { ms98_ga_rdelta = -10 }
+	}
+	if = {
+		limit = { check_variable = { var = global.ms98_ga_selected_idx value = 4 compare = less_than_or_equals } }
+		add_to_variable = { global.ms98_ga_score_FRA = ms98_ga_rdelta }
+		add_to_variable = { global.ms98_ga_score_GER = ms98_ga_rdelta }
+		add_to_variable = { global.ms98_ga_score_ITA = ms98_ga_rdelta }
+		add_to_variable = { global.ms98_ga_score_TUR = ms98_ga_rdelta }
+	}
+	else_if = {
+		limit = { check_variable = { var = global.ms98_ga_selected_idx value = 8 compare = less_than_or_equals } }
+		add_to_variable = { global.ms98_ga_score_RAJ = ms98_ga_rdelta }
+		add_to_variable = { global.ms98_ga_score_PAK = ms98_ga_rdelta }
+		add_to_variable = { global.ms98_ga_score_INS = ms98_ga_rdelta }
+		add_to_variable = { global.ms98_ga_score_VIN = ms98_ga_rdelta }
+	}
+	else_if = {
+		limit = { check_variable = { var = global.ms98_ga_selected_idx value = 12 compare = less_than_or_equals } }
+		add_to_variable = { global.ms98_ga_score_KAZ = ms98_ga_rdelta }
+		add_to_variable = { global.ms98_ga_score_SAU = ms98_ga_rdelta }
+		add_to_variable = { global.ms98_ga_score_EGY = ms98_ga_rdelta }
+		add_to_variable = { global.ms98_ga_score_SAF = ms98_ga_rdelta }
+	}
+	else = {
+		add_to_variable = { global.ms98_ga_score_BRA = ms98_ga_rdelta }
+		add_to_variable = { global.ms98_ga_score_ARG = ms98_ga_rdelta }
+		add_to_variable = { global.ms98_ga_score_MEX = ms98_ga_rdelta }
+		add_to_variable = { global.ms98_ga_score_CAN = ms98_ga_rdelta }
+	}
+	ms98_ga_recalculate_all = yes
+	ms98_ga_check_all_thresholds = yes
+	ms98_ga_recalculate_all = yes
+}
+
+ms98_ga_recruit_selected_into_root = {
+	# Runs in target swing country THIS scope; actor is ROOT
+	if = {
+		limit = {
+			country_exists = THIS
+			is_subject = no
+			NOT = { has_war_with = ROOT }
+			NOT = { is_in_faction_with = ROOT }
+		}
+		if = {
+			limit = { is_in_faction = yes }
+			leave_faction = yes
+		}
+		if = {
+			limit = { ROOT = { tag = PRC } }
+			ms98_ga_ensure_prc_bloc = yes
+			if = {
+				limit = { PRC = { is_faction_leader = yes } }
+				PRC = { add_to_faction = PREV }
+			}
+		}
+		else_if = {
+			limit = { ROOT = { tag = USA } }
+			ms98_ga_ensure_usa_rival_bloc = yes
+			if = {
+				limit = { USA = { is_faction_leader = yes } }
+				USA = { add_to_faction = PREV }
+			}
+		}
+	}
+}
+
+ms98_ga_formalize_or_flip_selected = {
+	if = { limit = { check_variable = { var = global.ms98_ga_selected_idx value = 1 compare = equals } } FRA = { ms98_ga_recruit_selected_into_root = yes } }
+	else_if = { limit = { check_variable = { var = global.ms98_ga_selected_idx value = 2 compare = equals } } GER = { ms98_ga_recruit_selected_into_root = yes } }
+	else_if = { limit = { check_variable = { var = global.ms98_ga_selected_idx value = 3 compare = equals } } ITA = { ms98_ga_recruit_selected_into_root = yes } }
+	else_if = { limit = { check_variable = { var = global.ms98_ga_selected_idx value = 4 compare = equals } } TUR = { ms98_ga_recruit_selected_into_root = yes } }
+	else_if = { limit = { check_variable = { var = global.ms98_ga_selected_idx value = 5 compare = equals } } RAJ = { ms98_ga_recruit_selected_into_root = yes } }
+	else_if = { limit = { check_variable = { var = global.ms98_ga_selected_idx value = 6 compare = equals } } PAK = { ms98_ga_recruit_selected_into_root = yes } }
+	else_if = { limit = { check_variable = { var = global.ms98_ga_selected_idx value = 7 compare = equals } } INS = { ms98_ga_recruit_selected_into_root = yes } }
+	else_if = { limit = { check_variable = { var = global.ms98_ga_selected_idx value = 8 compare = equals } } VIN = { ms98_ga_recruit_selected_into_root = yes } }
+	else_if = { limit = { check_variable = { var = global.ms98_ga_selected_idx value = 9 compare = equals } } KAZ = { ms98_ga_recruit_selected_into_root = yes } }
+	else_if = { limit = { check_variable = { var = global.ms98_ga_selected_idx value = 10 compare = equals } } SAU = { ms98_ga_recruit_selected_into_root = yes } }
+	else_if = { limit = { check_variable = { var = global.ms98_ga_selected_idx value = 11 compare = equals } } EGY = { ms98_ga_recruit_selected_into_root = yes } }
+	else_if = { limit = { check_variable = { var = global.ms98_ga_selected_idx value = 12 compare = equals } } SAF = { ms98_ga_recruit_selected_into_root = yes } }
+	else_if = { limit = { check_variable = { var = global.ms98_ga_selected_idx value = 13 compare = equals } } BRA = { ms98_ga_recruit_selected_into_root = yes } }
+	else_if = { limit = { check_variable = { var = global.ms98_ga_selected_idx value = 14 compare = equals } } ARG = { ms98_ga_recruit_selected_into_root = yes } }
+	else_if = { limit = { check_variable = { var = global.ms98_ga_selected_idx value = 15 compare = equals } } MEX = { ms98_ga_recruit_selected_into_root = yes } }
+	else_if = { limit = { check_variable = { var = global.ms98_ga_selected_idx value = 16 compare = equals } } CAN = { ms98_ga_recruit_selected_into_root = yes } }
+	ms98_ga_recalculate_all = yes
+}
+
+ms98_ga_ai_rival_pulse = {
+	# Rival AI actively contests up to 2 neutral/swing countries per bi-weekly cycle
+	set_temp_variable = { ms98_ga_ai_push = -10 }
+	if = {
+		limit = { has_global_flag = ms98_nato_totally_collapsed }
+		set_temp_variable = { ms98_ga_ai_push = -6 }
+	}
+	if = {
+		limit = { USA = { is_ai = no } }
+		set_temp_variable = { ms98_ga_ai_push = 10 }
+	}
+	random_list = {
+		15 = { add_to_variable = { global.ms98_ga_score_FRA = ms98_ga_ai_push } }
+		15 = { add_to_variable = { global.ms98_ga_score_GER = ms98_ga_ai_push } }
+		10 = { add_to_variable = { global.ms98_ga_score_ITA = ms98_ga_ai_push } }
+		10 = { add_to_variable = { global.ms98_ga_score_TUR = ms98_ga_ai_push } }
+		20 = { add_to_variable = { global.ms98_ga_score_RAJ = ms98_ga_ai_push } }
+		15 = { add_to_variable = { global.ms98_ga_score_SAU = ms98_ga_ai_push } }
+		15 = { add_to_variable = { global.ms98_ga_score_BRA = ms98_ga_ai_push } }
+	}
+	random_list = {
+		15 = { add_to_variable = { global.ms98_ga_score_INS = ms98_ga_ai_push } }
+		15 = { add_to_variable = { global.ms98_ga_score_EGY = ms98_ga_ai_push } }
+		15 = { add_to_variable = { global.ms98_ga_score_SAF = ms98_ga_ai_push } }
+		15 = { add_to_variable = { global.ms98_ga_score_ARG = ms98_ga_ai_push } }
+		20 = { add_to_variable = { global.ms98_ga_score_MEX = ms98_ga_ai_push } }
+		20 = { add_to_variable = { global.ms98_ga_score_CAN = ms98_ga_ai_push } }
+	}
+	ms98_ga_recalculate_all = yes
+	ms98_ga_check_all_thresholds = yes
+	ms98_ga_recalculate_all = yes
+}

@@ -528,3 +528,105 @@ country_event = {
 		ms98_run_all_historical_successions = yes
 	}
 }
+
+# ==============================================================================
+# 100. Console Toggle Event (event ms98_debug.100) for Non-Debug Mode
+# ==============================================================================
+country_event = {
+	id = ms98_debug.100
+	title = ms98_debug.100.t
+	desc = ms98_debug.100.d
+	picture = GFX_report_event_ms98_1998_beijing
+
+	is_triggered_only = yes
+
+	option = {
+		name = ms98_debug.100.a
+		ai_chance = { factor = 0 }
+		set_global_flag = ms98_debug_panel_enabled
+	}
+
+	option = {
+		name = ms98_debug.100.b
+		ai_chance = { factor = 0 }
+		clr_global_flag = ms98_debug_panel_enabled
+	}
+
+	option = {
+		name = ms98_debug.100.c
+		ai_chance = { factor = 0 }
+		ms98_debug_transfer_outer_manchuria_to_prc = yes
+		PRC = { transfer_state = 1040 }
+		ms98_sync_chinese_historical_names = yes
+	}
+
+	option = {
+		name = ms98_debug.100.d_opt
+		ai_chance = { factor = 0 }
+	}
+}
+
+# ==============================================================================
+# 101. Border War & Frontline Tester Menu
+# ==============================================================================
+country_event = {
+	id = ms98_debug.101
+	title = ms98_debug.101.t
+	desc = ms98_debug.101.d
+	picture = GFX_report_event_ms98_parade50
+
+	is_triggered_only = yes
+
+	option = {
+		name = ms98_debug.101.a
+		ai_chance = { factor = 0 }
+		if = {
+			limit = {
+				country_exists = RAJ
+				NOT = { PRC = { has_war_with = RAJ } }
+			}
+			PRC = { declare_war_on = { target = RAJ type = annex_everything } }
+		}
+	}
+
+	option = {
+		name = ms98_debug.101.b
+		ai_chance = { factor = 0 }
+		if = {
+			limit = {
+				country_exists = SOV
+				NOT = { PRC = { has_war_with = SOV } }
+			}
+			PRC = { declare_war_on = { target = SOV type = annex_everything } }
+		}
+	}
+
+	option = {
+		name = ms98_debug.101.c
+		ai_chance = { factor = 0 }
+		if = {
+			limit = {
+				country_exists = CHI
+				NOT = { PRC = { has_war_with = CHI } }
+			}
+			PRC = { declare_war_on = { target = CHI type = annex_everything } }
+		}
+	}
+
+	option = {
+		name = ms98_debug.101.d_opt
+		ai_chance = { factor = 0 }
+		every_country = {
+			limit = {
+				NOT = { tag = PRC }
+				has_war_with = PRC
+			}
+			white_peace = PRC
+		}
+	}
+
+	option = {
+		name = ms98_debug.101.e
+		ai_chance = { factor = 0 }
+	}
+}

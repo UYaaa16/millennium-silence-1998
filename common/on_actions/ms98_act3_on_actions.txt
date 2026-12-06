@@ -1,6 +1,45 @@
 on_actions = {
 	on_daily_PRC = {
 		effect = {
+			# 0. War 1 Outbreak Failsafe & Active-Save Forced Beachhead Guarantee
+			if = {
+				limit = {
+					USA = { has_war_with = PRC }
+					NOT = { has_global_flag = ms98_war1_ended }
+					NOT = { has_global_flag = ms98_war2_started }
+					NOT = { has_global_flag = ms98_tianjin_landing_fired }
+				}
+				set_global_flag = ms98_fsbj_war_started
+				set_global_flag = ms98_forced_beachhead_fix_v1
+				ms98_apply_challenge_difficulty_to_nato = yes
+				ms98_nato_tianjin_main_landing = yes
+				if = {
+					limit = { NOT = { has_global_flag = ms98_fsbj_war_ops_scheduled } }
+					set_global_flag = ms98_fsbj_war_ops_scheduled
+					PRC = {
+						country_event = { id = ms98_fsbj_ops.10 days = 7 }
+						country_event = { id = ms98_fsbj_ops.18 days = 10 }
+						country_event = { id = ms98_fsbj_ops.11 days = 14 }
+						country_event = { id = ms98_fsbj_ops.13 days = 18 }
+						country_event = { id = ms98_fsbj_ops.14 days = 25 }
+						country_event = { id = ms98_fsbj_ops.19 days = 28 }
+						country_event = { id = ms98_fsbj_ops.15 days = 32 }
+						country_event = { id = ms98_fsbj_ops.20 days = 38 }
+					}
+				}
+			}
+			if = {
+				limit = {
+					USA = { has_war_with = PRC }
+					NOT = { has_global_flag = ms98_war1_ended }
+					NOT = { has_global_flag = ms98_war2_started }
+					has_global_flag = ms98_tianjin_landing_fired
+					NOT = { has_global_flag = ms98_forced_beachhead_fix_v1 }
+				}
+				set_global_flag = ms98_forced_beachhead_fix_v1
+				ms98_nato_force_beachhead_sync = yes
+			}
+
 			# 1. War 1 Defeat Interception (prevents vanilla Game Over and enters Act III Defeat Routes)
 			if = {
 				limit = {
@@ -209,11 +248,13 @@ on_actions = {
 				limit = {
 					has_global_flag = ms98_interwar_active
 					NOT = { has_global_flag = ms98_war2_started }
-					NOT = { has_global_flag = ms98_interwar_pacing_v2_synced }
+					NOT = { has_global_flag = ms98_interwar_pacing_v3_synced }
 				}
 				set_global_flag = ms98_interwar_pacing_v2_synced
-				set_global_flag = { flag = ms98_interwar_truce_active days = 900 value = 1 }
-				set_global_flag = { flag = ms98_interwar_escalation_cooldown days = 1640 value = 1 }
+				set_global_flag = ms98_interwar_pacing_v3_synced
+				set_global_flag = { flag = ms98_interwar_truce_active days = 1825 value = 1 }
+				set_global_flag = { flag = ms98_interwar_escalation_cooldown days = 2920 value = 1 }
+				set_global_flag = { flag = ms98_cw_early_war2_lock days = 1275 value = 1 }
 				every_country = {
 					limit = { OR = { tag = PRC tag = USA tag = SOV tag = ENG tag = FRA tag = GER tag = JAP tag = KOR tag = CHI tag = PRK } }
 					mark_focus_tree_layout_dirty = yes

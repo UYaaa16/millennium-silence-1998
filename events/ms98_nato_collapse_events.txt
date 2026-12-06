@@ -1,0 +1,295 @@
+add_namespace = ms98_nato_col
+add_namespace = ms98_nato_col_news
+
+# ==============================================================================
+# Stage 1 Events: Triggered after War 1 PRC Victory (10, 20, 30 days)
+# ==============================================================================
+
+# Day 10 News: Brussels Emergency Summit Fractures
+news_event = {
+	id = ms98_nato_col_news.1
+	title = ms98_nato_col_news.1.t
+	desc = ms98_nato_col_news.1.d
+	picture = GFX_report_event_ms98_world_nato_east
+
+	major = yes
+	is_triggered_only = yes
+
+	option = {
+		name = ms98_nato_col_news.1.a
+	}
+}
+
+# Day 20 (USA): Paris & Berlin Lead Mass European Exit from NATO
+country_event = {
+	id = ms98_nato_col.1
+	title = ms98_nato_col.1.t
+	desc = ms98_nato_col.1.d
+	picture = GFX_report_event_ms98_world_euro_launch
+
+	is_triggered_only = yes
+
+	immediate = {
+		hidden_effect = {
+			ms98_nato_stage1_euro_exodus = yes
+		}
+	}
+
+	option = {
+		name = ms98_nato_col.1.a
+		effect_tooltip = {
+			custom_effect_tooltip = ms98_nato_col_s1_exodus_tt
+		}
+	}
+}
+
+# Day 20 (PRC): Beijing Observes European NATO Collapse
+country_event = {
+	id = ms98_nato_col.2
+	title = ms98_nato_col.2.t
+	desc = ms98_nato_col.2.d
+	picture = GFX_report_event_ms98_world_nato_east
+
+	is_triggered_only = yes
+
+	immediate = {
+		hidden_effect = {
+			if = {
+				limit = { NOT = { has_global_flag = ms98_nato_fractured } }
+				ms98_nato_stage1_euro_exodus = yes
+			}
+		}
+	}
+
+	option = {
+		name = ms98_nato_col.2.a
+		add_political_power = 40
+	}
+}
+
+# Day 30 (USA): NATO Hollowed Out & Washington Under Siege
+country_event = {
+	id = ms98_nato_col.3
+	title = ms98_nato_col.3.t
+	desc = ms98_nato_col.3.d
+	picture = GFX_report_event_ms98_hk_finance
+
+	is_triggered_only = yes
+
+	immediate = {
+		hidden_effect = {
+			ms98_nato_stage1_30day_climax = yes
+		}
+	}
+
+	option = {
+		name = ms98_nato_col.3.a
+		effect_tooltip = {
+			add_timed_idea = {
+				idea = ms98_usa_nato_collapse_shock_idea
+				days = 1095
+			}
+		}
+	}
+}
+
+# Day 30 (PRC): The Atlantic Alliance Cracks (1 Month After Victory)
+country_event = {
+	id = ms98_nato_col.4
+	title = ms98_nato_col.4.t
+	desc = ms98_nato_col.4.d
+	picture = GFX_report_event_ms98_1998_beijing
+
+	is_triggered_only = yes
+
+	immediate = {
+		hidden_effect = {
+			if = {
+				limit = { NOT = { has_global_flag = ms98_nato_stage1_collapsed } }
+				ms98_nato_stage1_30day_climax = yes
+			}
+		}
+	}
+
+	option = {
+		name = ms98_nato_col.4.a
+		add_political_power = 80
+		add_stability = 0.05
+		add_war_support = 0.05
+	}
+}
+
+# Day 30 News: NATO in Shambles 30 Days After China's Victory
+news_event = {
+	id = ms98_nato_col_news.2
+	title = ms98_nato_col_news.2.t
+	desc = ms98_nato_col_news.2.d
+	picture = GFX_report_event_ms98_world_rus_default
+
+	major = yes
+	is_triggered_only = yes
+
+	option = {
+		name = ms98_nato_col_news.2.a
+	}
+}
+
+# ==============================================================================
+# Stage 2 Events: Triggered after War 2 PRC Victory (14 & 30 days)
+# ==============================================================================
+
+# Day 14 (USA): Washington Constitutional Crisis & Mass Protests
+country_event = {
+	id = ms98_nato_col.10
+	title = ms98_nato_col.10.t
+	desc = ms98_nato_col.10.d
+	picture = GFX_report_event_ms98_hk_finance
+
+	is_triggered_only = yes
+
+	option = {
+		name = ms98_nato_col.10.a
+		add_stability = -0.10
+		add_war_support = -0.12
+		add_political_power = -100
+	}
+}
+
+# Day 14 News: Capitol Besieged as Dollar Crashes
+news_event = {
+	id = ms98_nato_col_news.3
+	title = ms98_nato_col_news.3.t
+	desc = ms98_nato_col_news.3.d
+	picture = GFX_report_event_ms98_hk_finance
+
+	major = yes
+	is_triggered_only = yes
+
+	option = {
+		name = ms98_nato_col_news.3.a
+	}
+}
+
+# Day 30 (USA): Final Dissolution of NATO & US Regime Upheaval
+country_event = {
+	id = ms98_nato_col.11
+	title = ms98_nato_col.11.t
+	desc = ms98_nato_col.11.d
+	picture = GFX_report_event_ms98_world_rus_default
+
+	is_triggered_only = yes
+
+	immediate = {
+		hidden_effect = {
+			ms98_nato_stage2_total_dissolution = yes
+		}
+	}
+
+	# Option A: Federal Salvation Committee (Neutrality Emergency Junta)
+	option = {
+		name = ms98_nato_col.11.a
+		ai_chance = { base = 45 }
+		set_politics = {
+			ruling_party = neutrality
+			elections_allowed = no
+		}
+		set_popularities = {
+			neutrality = 48
+			democratic = 24
+			fascism = 16
+			communism = 12
+		}
+		set_party_name = {
+			ideology = neutrality
+			long_name = USA_col_neutrality_party_long
+			name = USA_col_neutrality_party
+		}
+	}
+
+	# Option B: America First Directorate (Far-Right Takeover)
+	option = {
+		name = ms98_nato_col.11.b
+		ai_chance = { base = 30 }
+		set_politics = {
+			ruling_party = fascism
+			elections_allowed = no
+		}
+		set_popularities = {
+			fascism = 46
+			neutrality = 24
+			democratic = 18
+			communism = 12
+		}
+		set_party_name = {
+			ideology = fascism
+			long_name = USA_col_fascism_party_long
+			name = USA_col_fascism_party
+		}
+	}
+
+	# Option C: People's Labor Coalition (Radical Left Revolution)
+	option = {
+		name = ms98_nato_col.11.c
+		ai_chance = { base = 25 }
+		set_politics = {
+			ruling_party = communism
+			elections_allowed = no
+		}
+		set_popularities = {
+			communism = 46
+			democratic = 24
+			neutrality = 18
+			fascism = 12
+		}
+		set_party_name = {
+			ideology = communism
+			long_name = USA_col_communism_party_long
+			name = USA_col_communism_party
+		}
+	}
+}
+
+# Day 30 (PRC): End of the North Atlantic Hegemony
+country_event = {
+	id = ms98_nato_col.12
+	title = ms98_nato_col.12.t
+	desc = ms98_nato_col.12.d
+	picture = GFX_report_event_ms98_parade50
+
+	is_triggered_only = yes
+
+	immediate = {
+		hidden_effect = {
+			if = {
+				limit = { NOT = { has_global_flag = ms98_nato_totally_collapsed } }
+				ms98_nato_stage2_total_dissolution = yes
+			}
+		}
+	}
+
+	option = {
+		name = ms98_nato_col.12.a
+		if = {
+			limit = { NOT = { has_idea = ms98_prc_multipolar_architect_idea } }
+			add_ideas = ms98_prc_multipolar_architect_idea
+		}
+		add_political_power = 150
+		add_stability = 0.08
+		add_war_support = 0.05
+	}
+}
+
+# Day 30 News: North Atlantic Treaty Formally Dissolved
+news_event = {
+	id = ms98_nato_col_news.4
+	title = ms98_nato_col_news.4.t
+	desc = ms98_nato_col_news.4.d
+	picture = GFX_report_event_ms98_parade50
+
+	major = yes
+	is_triggered_only = yes
+
+	option = {
+		name = ms98_nato_col_news.4.a
+	}
+}

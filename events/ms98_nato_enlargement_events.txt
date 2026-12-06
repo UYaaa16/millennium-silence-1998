@@ -64,7 +64,14 @@ news_event = {
 news_event = {
 	id = ms98_nato_exp.5
 	title = ms98_nato_exp.5.t
-	desc = ms98_nato_exp.5.d
+	desc = {
+		text = ms98_nato_exp.5.d_sov_already
+		trigger = { has_global_flag = ms98_sov_joined_nato_2000 }
+	}
+	desc = {
+		text = ms98_nato_exp.5.d
+		trigger = { NOT = { has_global_flag = ms98_sov_joined_nato_2000 } }
+	}
 	picture = GFX_report_event_ms98_news_rus_nato
 
 	major = yes

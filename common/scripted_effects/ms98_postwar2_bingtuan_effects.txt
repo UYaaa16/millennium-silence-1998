@@ -1,0 +1,427 @@
+# ==============================================================================
+# Millennium Silence 1998 - Post-War-2 Global Construction Corps & Protectorates
+# ==============================================================================
+
+ms98_pw2_refresh_corps_network = {
+	PRC = {
+		if = {
+			limit = { check_variable = { var = global.ms98_pw2_corps_count value = 5 compare = greater_than_or_equals } }
+			if = {
+				limit = { has_idea = ms98_pw2_global_corps_network_idea }
+				remove_ideas = ms98_pw2_global_corps_network_idea
+			}
+			if = {
+				limit = { NOT = { has_idea = ms98_pw2_global_corps_network_t2_idea } }
+				add_ideas = ms98_pw2_global_corps_network_t2_idea
+			}
+		}
+		else_if = {
+			limit = { check_variable = { var = global.ms98_pw2_corps_count value = 2 compare = greater_than_or_equals } }
+			if = {
+				limit = {
+					NOT = { has_idea = ms98_pw2_global_corps_network_idea }
+					NOT = { has_idea = ms98_pw2_global_corps_network_t2_idea }
+				}
+				add_ideas = ms98_pw2_global_corps_network_idea
+			}
+		}
+	}
+}
+
+# 1. 东瀛和平改造总署 (JAP)
+ms98_pw2_create_jap_protectorate = {
+	if = { limit = { NOT = { has_global_flag = ms98_pw2_jap_corps_done } }
+		set_global_flag = ms98_pw2_jap_corps_done
+		JAP = {
+			if = { limit = { has_war_with = PRC } white_peace = PRC }
+			if = { limit = { is_in_faction = yes } leave_faction = yes }
+			if = { limit = { is_subject = yes } PRC = { end_puppet = PREV } }
+		}
+		every_state = {
+			limit = {
+				OR = { state = 282 state = 528 state = 529 state = 530 state = 531 state = 532 state = 533 state = 534 state = 535 state = 536 state = 1018 state = 1019 state = 1020 }
+			}
+			set_demilitarized_zone = no
+			add_core_of = JAP
+			if = { limit = { NOT = { is_owned_by = JAP } } JAP = { transfer_state = PREV } }
+		}
+		JAP = {
+			if = { limit = { 282 = { is_owned_by = JAP } } set_capital = { state = 282 } }
+			set_politics = { ruling_party = communism elections_allowed = no }
+			set_popularities = { communism = 72 democratic = 18 neutrality = 8 fascism = 2 }
+			create_country_leader = {
+				name = "ms98_pw2_jap_committee"
+				picture = "gfx/leaders/PRC/portrait_ms98_PRC_chi_haotian.png"
+				expire = "2025.1.1"
+				ideology = marxism
+			}
+			set_cosmetic_tag = MS98_JAP_PROTECTORATE
+			set_country_flag = ms98_is_pw2_bingtuan_subject
+			if = { limit = { NOT = { has_idea = ms98_pw2_industrial_protectorate_idea } } add_ideas = ms98_pw2_industrial_protectorate_idea }
+		}
+		PRC = {
+			puppet = JAP
+			if = { limit = { is_faction_leader = yes } add_to_faction = JAP }
+		}
+		add_to_variable = { var = global.ms98_pw2_corps_count value = 1 }
+		ms98_pw2_refresh_corps_network = yes
+	}
+}
+
+# 2. 西太平洋岛链生产建设兵团 (GUM)
+ms98_pw2_create_pac_bingtuan = {
+	if = { limit = { NOT = { has_global_flag = ms98_pw2_pac_corps_done } }
+		set_global_flag = ms98_pw2_pac_corps_done
+		GUM = {
+			if = { limit = { has_war_with = PRC } white_peace = PRC }
+			if = { limit = { is_in_faction = yes } leave_faction = yes }
+		}
+		every_state = {
+			limit = {
+				OR = { state = 638 state = 646 state = 632 state = 631 state = 645 state = 648 }
+			}
+			set_demilitarized_zone = no
+			add_core_of = GUM
+			if = { limit = { NOT = { is_owned_by = GUM } } GUM = { transfer_state = PREV } }
+		}
+		GUM = {
+			if = { limit = { 638 = { is_owned_by = GUM } } set_capital = { state = 638 } }
+			set_politics = { ruling_party = communism elections_allowed = no }
+			set_popularities = { communism = 78 democratic = 12 neutrality = 8 fascism = 2 }
+			create_country_leader = {
+				name = "ms98_pw2_pac_committee"
+				picture = "gfx/leaders/PRC/portrait_ms98_PRC_wu_shengli.png"
+				expire = "2025.1.1"
+				ideology = marxism
+			}
+			set_cosmetic_tag = MS98_PAC_BINGTUAN
+			set_country_flag = ms98_is_pw2_bingtuan_subject
+			if = { limit = { NOT = { has_idea = ms98_pw2_maritime_bingtuan_idea } } add_ideas = ms98_pw2_maritime_bingtuan_idea }
+		}
+		PRC = {
+			puppet = GUM
+			if = { limit = { is_faction_leader = yes } add_to_faction = GUM }
+		}
+		add_to_variable = { var = global.ms98_pw2_corps_count value = 1 }
+		ms98_pw2_refresh_corps_network = yes
+	}
+}
+
+# 3. 檀香山远洋生产建设兵团 (HAW)
+ms98_pw2_create_haw_bingtuan = {
+	if = { limit = { NOT = { has_global_flag = ms98_pw2_haw_corps_done } }
+		set_global_flag = ms98_pw2_haw_corps_done
+		HAW = {
+			if = { limit = { has_war_with = PRC } white_peace = PRC }
+			if = { limit = { is_in_faction = yes } leave_faction = yes }
+		}
+		every_state = {
+			limit = {
+				OR = { state = 629 state = 630 state = 727 state = 642 }
+			}
+			set_demilitarized_zone = no
+			add_core_of = HAW
+			if = { limit = { NOT = { is_owned_by = HAW } } HAW = { transfer_state = PREV } }
+		}
+		HAW = {
+			if = { limit = { 629 = { is_owned_by = HAW } } set_capital = { state = 629 } }
+			set_politics = { ruling_party = communism elections_allowed = no }
+			set_popularities = { communism = 76 democratic = 14 neutrality = 8 fascism = 2 }
+			create_country_leader = {
+				name = "ms98_pw2_haw_committee"
+				picture = "gfx/leaders/PRC/portrait_ms98_PRC_liu_huaqing.png"
+				expire = "2025.1.1"
+				ideology = marxism
+			}
+			set_cosmetic_tag = MS98_HAW_BINGTUAN
+			set_country_flag = ms98_is_pw2_bingtuan_subject
+			if = { limit = { NOT = { has_idea = ms98_pw2_maritime_bingtuan_idea } } add_ideas = ms98_pw2_maritime_bingtuan_idea }
+		}
+		PRC = {
+			puppet = HAW
+			if = { limit = { is_faction_leader = yes } add_to_faction = HAW }
+		}
+		add_to_variable = { var = global.ms98_pw2_corps_count value = 1 }
+		ms98_pw2_refresh_corps_network = yes
+	}
+}
+
+# 4. 西伯利亚能源生产建设兵团 (YAK)
+ms98_pw2_create_sib_bingtuan = {
+	if = { limit = { NOT = { has_global_flag = ms98_pw2_sib_corps_done } }
+		set_global_flag = ms98_pw2_sib_corps_done
+		YAK = {
+			if = { limit = { has_war_with = PRC } white_peace = PRC }
+			if = { limit = { is_in_faction = yes } leave_faction = yes }
+		}
+		every_state = {
+			limit = {
+				OR = { state = 562 state = 563 state = 564 state = 565 state = 566 state = 567 state = 574 state = 575 state = 576 state = 637 state = 644 state = 822 state = 874 state = 875 state = 876 state = 877 state = 878 }
+			}
+			set_demilitarized_zone = no
+			add_core_of = YAK
+			if = { limit = { NOT = { is_owned_by = YAK } } YAK = { transfer_state = PREV } }
+		}
+		YAK = {
+			if = { limit = { 574 = { is_owned_by = YAK } } set_capital = { state = 574 } }
+			set_politics = { ruling_party = communism elections_allowed = no }
+			set_popularities = { communism = 78 democratic = 12 neutrality = 8 fascism = 2 }
+			create_country_leader = {
+				name = "ms98_pw2_sib_committee"
+				picture = "gfx/leaders/PRC/portrait_ms98_PRC_chen_bingde.png"
+				expire = "2025.1.1"
+				ideology = marxism
+			}
+			set_cosmetic_tag = MS98_SIB_BINGTUAN
+			set_country_flag = ms98_is_pw2_bingtuan_subject
+			if = { limit = { NOT = { has_idea = ms98_pw2_frontier_bingtuan_idea } } add_ideas = ms98_pw2_frontier_bingtuan_idea }
+		}
+		PRC = {
+			puppet = YAK
+			if = { limit = { is_faction_leader = yes } add_to_faction = YAK }
+		}
+		add_to_variable = { var = global.ms98_pw2_corps_count value = 1 }
+		ms98_pw2_refresh_corps_network = yes
+	}
+}
+
+# 5. 中亚丝路生产建设兵团 (KAZ)
+ms98_pw2_create_cas_bingtuan = {
+	if = { limit = { NOT = { has_global_flag = ms98_pw2_cas_corps_done } }
+		set_global_flag = ms98_pw2_cas_corps_done
+		KAZ = {
+			if = { limit = { has_war_with = PRC } white_peace = PRC }
+			if = { limit = { is_in_faction = yes } leave_faction = yes }
+		}
+		every_state = {
+			limit = {
+				OR = { state = 402 state = 404 state = 406 state = 407 state = 583 state = 586 state = 587 state = 588 state = 589 state = 590 state = 881 state = 882 }
+			}
+			set_demilitarized_zone = no
+			add_core_of = KAZ
+			if = { limit = { NOT = { is_owned_by = KAZ } } KAZ = { transfer_state = PREV } }
+		}
+		KAZ = {
+			if = { limit = { 590 = { is_owned_by = KAZ } } set_capital = { state = 590 } }
+			set_politics = { ruling_party = communism elections_allowed = no }
+			set_popularities = { communism = 74 democratic = 14 neutrality = 10 fascism = 2 }
+			create_country_leader = {
+				name = "ms98_pw2_cas_committee"
+				picture = "gfx/leaders/PRC/portrait_ms98_PRC_guo_boxiong.png"
+				expire = "2025.1.1"
+				ideology = marxism
+			}
+			set_cosmetic_tag = MS98_CAS_BINGTUAN
+			set_country_flag = ms98_is_pw2_bingtuan_subject
+			if = { limit = { NOT = { has_idea = ms98_pw2_frontier_bingtuan_idea } } add_ideas = ms98_pw2_frontier_bingtuan_idea }
+		}
+		PRC = {
+			puppet = KAZ
+			if = { limit = { is_faction_leader = yes } add_to_faction = KAZ }
+		}
+		add_to_variable = { var = global.ms98_pw2_corps_count value = 1 }
+		ms98_pw2_refresh_corps_network = yes
+	}
+}
+
+# 6. 南海—吕宋生产建设兵团 (PHI)
+ms98_pw2_create_phi_bingtuan = {
+	if = { limit = { NOT = { has_global_flag = ms98_pw2_phi_corps_done } }
+		set_global_flag = ms98_pw2_phi_corps_done
+		PHI = {
+			if = { limit = { has_war_with = PRC } white_peace = PRC }
+			if = { limit = { is_in_faction = yes } leave_faction = yes }
+		}
+		every_state = {
+			limit = {
+				OR = { state = 327 state = 623 state = 624 state = 625 state = 626 state = 627 state = 628 state = 1025 state = 1026 state = 1027 }
+			}
+			set_demilitarized_zone = no
+			add_core_of = PHI
+			if = { limit = { NOT = { is_owned_by = PHI } } PHI = { transfer_state = PREV } }
+		}
+		PHI = {
+			if = { limit = { 327 = { is_owned_by = PHI } } set_capital = { state = 327 } }
+			set_politics = { ruling_party = communism elections_allowed = no }
+			set_popularities = { communism = 74 democratic = 16 neutrality = 8 fascism = 2 }
+			create_country_leader = {
+				name = "ms98_pw2_phi_committee"
+				picture = "gfx/leaders/PRC/portrait_ms98_PRC_chang_wanquan.png"
+				expire = "2025.1.1"
+				ideology = marxism
+			}
+			set_cosmetic_tag = MS98_PHI_BINGTUAN
+			set_country_flag = ms98_is_pw2_bingtuan_subject
+			if = { limit = { NOT = { has_idea = ms98_pw2_maritime_bingtuan_idea } } add_ideas = ms98_pw2_maritime_bingtuan_idea }
+		}
+		PRC = {
+			puppet = PHI
+			if = { limit = { is_faction_leader = yes } add_to_faction = PHI }
+		}
+		add_to_variable = { var = global.ms98_pw2_corps_count value = 1 }
+		ms98_pw2_refresh_corps_network = yes
+	}
+}
+
+# 7. 南洋马六甲联合开发总署 (MAL)
+ms98_pw2_create_mal_protectorate = {
+	if = { limit = { NOT = { has_global_flag = ms98_pw2_mal_corps_done } }
+		set_global_flag = ms98_pw2_mal_corps_done
+		MAL = {
+			if = { limit = { has_war_with = PRC } white_peace = PRC }
+			if = { limit = { is_in_faction = yes } leave_faction = yes }
+		}
+		every_state = {
+			limit = {
+				OR = { state = 333 state = 336 state = 717 state = 728 state = 743 state = 745 state = 746 state = 747 state = 748 state = 1024 }
+			}
+			set_demilitarized_zone = no
+			add_core_of = MAL
+			if = { limit = { NOT = { is_owned_by = MAL } } MAL = { transfer_state = PREV } }
+		}
+		if = {
+			limit = { 1021 = { OR = { is_owned_by = PRC is_owned_by = MAL } } }
+			1021 = {
+				add_core_of = MAL
+				if = { limit = { NOT = { is_owned_by = MAL } } MAL = { transfer_state = PREV } }
+			}
+		}
+		MAL = {
+			if = { limit = { 336 = { is_owned_by = MAL } } set_capital = { state = 336 } }
+			set_politics = { ruling_party = communism elections_allowed = no }
+			set_popularities = { communism = 72 democratic = 18 neutrality = 8 fascism = 2 }
+			create_country_leader = {
+				name = "ms98_pw2_mal_committee"
+				picture = "gfx/leaders/PRC/portrait_ms98_PRC_liao_xilong.png"
+				expire = "2025.1.1"
+				ideology = marxism
+			}
+			set_cosmetic_tag = MS98_MAL_PROTECTORATE
+			set_country_flag = ms98_is_pw2_bingtuan_subject
+			if = { limit = { NOT = { has_idea = ms98_pw2_industrial_protectorate_idea } } add_ideas = ms98_pw2_industrial_protectorate_idea }
+		}
+		PRC = {
+			puppet = MAL
+			if = { limit = { is_faction_leader = yes } add_to_faction = MAL }
+		}
+		add_to_variable = { var = global.ms98_pw2_corps_count value = 1 }
+		ms98_pw2_refresh_corps_network = yes
+	}
+}
+
+# 8. 大洋洲矿业生产建设兵团 (AST)
+ms98_pw2_create_ast_bingtuan = {
+	if = { limit = { NOT = { has_global_flag = ms98_pw2_ast_corps_done } }
+		set_global_flag = ms98_pw2_ast_corps_done
+		AST = {
+			if = { limit = { has_war_with = PRC } white_peace = PRC }
+			if = { limit = { is_in_faction = yes } leave_faction = yes }
+		}
+		every_state = {
+			limit = {
+				OR = { state = 285 state = 517 state = 518 state = 519 state = 520 state = 521 state = 522 state = 674 state = 711 state = 712 state = 757 state = 758 state = 870 state = 871 state = 872 state = 873 }
+			}
+			set_demilitarized_zone = no
+			add_core_of = AST
+			if = { limit = { NOT = { is_owned_by = AST } } AST = { transfer_state = PREV } }
+		}
+		AST = {
+			if = { limit = { 285 = { is_owned_by = AST } } set_capital = { state = 285 } }
+			set_politics = { ruling_party = communism elections_allowed = no }
+			set_popularities = { communism = 72 democratic = 18 neutrality = 8 fascism = 2 }
+			create_country_leader = {
+				name = "ms98_pw2_ast_committee"
+				picture = "gfx/leaders/PRC/portrait_ms98_PRC_cao_gangchuan.png"
+				expire = "2025.1.1"
+				ideology = marxism
+			}
+			set_cosmetic_tag = MS98_AST_BINGTUAN
+			set_country_flag = ms98_is_pw2_bingtuan_subject
+			if = { limit = { NOT = { has_idea = ms98_pw2_frontier_bingtuan_idea } } add_ideas = ms98_pw2_frontier_bingtuan_idea }
+		}
+		PRC = {
+			puppet = AST
+			if = { limit = { is_faction_leader = yes } add_to_faction = AST }
+		}
+		add_to_variable = { var = global.ms98_pw2_corps_count value = 1 }
+		ms98_pw2_refresh_corps_network = yes
+	}
+}
+
+# 9. 白令—阿拉斯加极地建设兵团 (ALT)
+ms98_pw2_create_ala_bingtuan = {
+	if = { limit = { NOT = { has_global_flag = ms98_pw2_ala_corps_done } }
+		set_global_flag = ms98_pw2_ala_corps_done
+		ALT = {
+			if = { limit = { has_war_with = PRC } white_peace = PRC }
+			if = { limit = { is_in_faction = yes } leave_faction = yes }
+		}
+		every_state = {
+			limit = {
+				OR = { state = 463 state = 650 }
+			}
+			set_demilitarized_zone = no
+			add_core_of = ALT
+			if = { limit = { NOT = { is_owned_by = ALT } } ALT = { transfer_state = PREV } }
+		}
+		ALT = {
+			if = { limit = { 463 = { is_owned_by = ALT } } set_capital = { state = 463 } }
+			set_politics = { ruling_party = communism elections_allowed = no }
+			set_popularities = { communism = 75 democratic = 15 neutrality = 8 fascism = 2 }
+			create_country_leader = {
+				name = "ms98_pw2_ala_committee"
+				picture = "gfx/leaders/PRC/portrait_ms98_PRC_qian_guoliang.png"
+				expire = "2025.1.1"
+				ideology = marxism
+			}
+			set_cosmetic_tag = MS98_ALA_BINGTUAN
+			set_country_flag = ms98_is_pw2_bingtuan_subject
+			if = { limit = { NOT = { has_idea = ms98_pw2_frontier_bingtuan_idea } } add_ideas = ms98_pw2_frontier_bingtuan_idea }
+		}
+		PRC = {
+			puppet = ALT
+			if = { limit = { is_faction_leader = yes } add_to_faction = ALT }
+		}
+		add_to_variable = { var = global.ms98_pw2_corps_count value = 1 }
+		ms98_pw2_refresh_corps_network = yes
+	}
+}
+
+# 10. 北美太平洋沿岸和平重建总署 (USB)
+ms98_pw2_create_pac_usa_protectorate = {
+	if = { limit = { NOT = { has_global_flag = ms98_pw2_pac_usa_corps_done } }
+		set_global_flag = ms98_pw2_pac_usa_corps_done
+		USB = {
+			if = { limit = { has_war_with = PRC } white_peace = PRC }
+			if = { limit = { is_in_faction = yes } leave_faction = yes }
+		}
+		every_state = {
+			limit = {
+				OR = { state = 378 state = 379 state = 385 state = 386 }
+			}
+			set_demilitarized_zone = no
+			add_core_of = USB
+			if = { limit = { NOT = { is_owned_by = USB } } USB = { transfer_state = PREV } }
+		}
+		USB = {
+			if = { limit = { 378 = { is_owned_by = USB } } set_capital = { state = 378 } }
+			set_politics = { ruling_party = communism elections_allowed = no }
+			set_popularities = { communism = 72 democratic = 18 neutrality = 8 fascism = 2 }
+			create_country_leader = {
+				name = "ms98_pw2_pac_usa_committee"
+				picture = "gfx/leaders/PRC/portrait_ms98_PRC_zhang_wannian.png"
+				expire = "2025.1.1"
+				ideology = marxism
+			}
+			set_cosmetic_tag = MS98_PAC_USA_PROTECTORATE
+			set_country_flag = ms98_is_pw2_bingtuan_subject
+			if = { limit = { NOT = { has_idea = ms98_pw2_industrial_protectorate_idea } } add_ideas = ms98_pw2_industrial_protectorate_idea }
+		}
+		PRC = {
+			puppet = USB
+			if = { limit = { is_faction_leader = yes } add_to_faction = USB }
+		}
+		add_to_variable = { var = global.ms98_pw2_corps_count value = 1 }
+		ms98_pw2_refresh_corps_network = yes
+	}
+}

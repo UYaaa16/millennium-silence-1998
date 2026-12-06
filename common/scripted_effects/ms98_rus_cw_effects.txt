@@ -201,6 +201,12 @@ ms98_rus_cw_launch_red_moscow = {
 				long_name = MS98_SOV_BLACK_REGIME_party_long
 				name = MS98_SOV_BLACK_REGIME_party
 			}
+			set_popularities = {
+				fascism = 100
+				communism = 0
+				neutrality = 0
+				democratic = 0
+			}
 			create_country_leader = {
 				name = "ms98_SOV_vladimir_zhirinovsky"
 				picture = "gfx/leaders/SOV/portrait_ms98_SOV_vladimir_zhirinovsky.png"
@@ -262,7 +268,10 @@ ms98_rus_cw_launch_black_moscow = {
 				limit = { has_character = ms98_SOV_vladimir_zhirinovsky }
 				if = {
 					limit = { has_country_leader = { character = ms98_SOV_vladimir_zhirinovsky ruling_only = no } }
-					promote_character = ms98_SOV_vladimir_zhirinovsky
+					promote_character = {
+						character = ms98_SOV_vladimir_zhirinovsky
+						ideology = ms98_ultranationalism
+					}
 				}
 				else = {
 					add_country_leader_role = {
@@ -290,6 +299,12 @@ ms98_rus_cw_launch_black_moscow = {
 				size = 0.55
 				states = { 217 249 251 398 570 572 573 582 651 653 }
 				keep_unit_leaders_trigger = { always = no }
+			}
+			set_popularities = {
+				fascism = 100
+				communism = 0
+				neutrality = 0
+				democratic = 0
 			}
 			mark_focus_tree_layout_dirty = yes
 		}
@@ -453,7 +468,10 @@ ms98_rus_cw_finalize_winner = {
 					limit = { has_character = ms98_SOV_vladimir_zhirinovsky }
 					if = {
 						limit = { has_country_leader = { character = ms98_SOV_vladimir_zhirinovsky ruling_only = no } }
-						promote_character = ms98_SOV_vladimir_zhirinovsky
+						promote_character = {
+						character = ms98_SOV_vladimir_zhirinovsky
+						ideology = ms98_ultranationalism
+					}
 					}
 					else = {
 						add_country_leader_role = {
@@ -477,8 +495,8 @@ ms98_rus_cw_finalize_winner = {
 					}
 				}
 				set_popularities = {
-					fascism = 78
-					communism = 14
+					fascism = 92
+					communism = 0
 					neutrality = 4
 					democratic = 4
 				}

@@ -1,4 +1,8 @@
 # Millennium Silence 1998 — Modern Chinese Defense Conglomerates (replaces 1936 PRC_organization.txt)
+
+# =========================================================
+# 装甲与坦克工业 (ARMOR & MBT)
+# =========================================================
 ms98_PRC_norinco_org = {
 	include = generic_medium_tank_organization
 	name = ms98_PRC_norinco_org
@@ -13,10 +17,21 @@ ms98_PRC_factory_617_org = {
 	icon = GFX_idea_ms98_mio_617
 	allowed = { original_tag = PRC }
 	available = { always = yes }
+	equipment_type = {
+		mio_cat_eq_all_medium_tank
+		mio_cat_eq_all_heavy_tank
+	}
+	research_categories = {
+		mio_cat_tech_medium_armor_and_modules
+		mio_cat_tech_heavy_armor_and_modules
+	}
 }
 
+# =========================================================
+# 船舶与核潜艇工业 (NAVAL & SHIPBUILDING)
+# =========================================================
 ms98_PRC_cssc_jiangnan_org = {
-	include = generic_escort_ship_organization
+	include = generic_task_force_ship_organization
 	name = ms98_PRC_cssc_jiangnan_org
 	icon = GFX_idea_ms98_mio_cssc
 	allowed = { original_tag = PRC }
@@ -24,7 +39,7 @@ ms98_PRC_cssc_jiangnan_org = {
 }
 
 ms98_PRC_dsic_dalian_org = {
-	include = generic_task_force_ship_organization
+	include = generic_battle_line_ship_organization
 	name = ms98_PRC_dsic_dalian_org
 	icon = GFX_idea_ms98_mio_dsic
 	allowed = { original_tag = PRC }
@@ -39,8 +54,11 @@ ms98_PRC_bohai_sub_org = {
 	available = { always = yes }
 }
 
+# =========================================================
+# 航空与直升机工业 (AVIATION & HELICOPTER)
+# =========================================================
 ms98_PRC_cac_chengdu_org = {
-	include = generic_light_aircraft_organization
+	include = generic_high_agility_fighter_aircraft_organization
 	name = ms98_PRC_cac_chengdu_org
 	icon = GFX_idea_ms98_mio_cac
 	allowed = { original_tag = PRC }
@@ -63,26 +81,883 @@ ms98_PRC_xac_xian_org = {
 	available = { always = yes }
 }
 
-ms98_PRC_casic_org = {
-	include = generic_artillery_organization
-	name = ms98_PRC_casic_org
-	icon = GFX_idea_ms98_mio_casic
+ms98_PRC_avicheli_org = {
+	include = generic_helicopter_organization
+	name = ms98_PRC_avicheli_org
+	icon = GFX_idea_ms98_mio_avicheli
 	allowed = { original_tag = PRC }
 	available = { always = yes }
 }
 
+# =========================================================
+# 轻武器与单兵装备 (INFANTRY WEAPONS — QBZ-95 等)
+# =========================================================
 ms98_PRC_csgc_org = {
 	include = generic_infantry_equipment_organization
 	name = ms98_PRC_csgc_org
 	icon = GFX_idea_ms98_mio_csgc
+	equipment_type = { infantry_equipment }
+	research_categories = { infantry_weapons }
 	allowed = { original_tag = PRC }
 	available = { always = yes }
+}
+
+# =========================================================
+# 军用电子与合成旅支援装备 (CETC — 现代合成旅支援装备)
+# =========================================================
+ms98_PRC_cetc_org = {
+	name = ms98_PRC_cetc_org
+	icon = GFX_idea_ms98_mio_cetc
+	allowed = { original_tag = PRC }
+	available = { always = yes }
+
+	equipment_type = { support_equipment }
+	research_categories = { support_tech electronics }
+
+	tree_header_text = {
+		text = mio_header_support
+		x = 1
+	}
+	tree_header_text = {
+		text = mio_header_design_and_production
+		x = 6
+	}
+
+	initial_trait = {
+		name = ms98_mio_initial_trait_cetc
+		organization_modifier = {
+			military_industrial_organization_research_bonus = 0.08
+		}
+		production_bonus = {
+			production_cost_factor = -0.03
+		}
+	}
+
+	trait = {
+		token = ms98_mio_cetc_c4isr_nodes
+		name = ms98_mio_cetc_c4isr_nodes
+		icon = GFX_generic_mio_department_icon_support_materials
+		position = { x=1 y=0 }
+		equipment_bonus = {
+			reliability = 0.05
+		}
+	}
+
+	trait = {
+		token = ms98_mio_cetc_modular_field_kits
+		name = ms98_mio_cetc_modular_field_kits
+		icon = GFX_generic_mio_department_icon_support_production
+		position = { x=5 y=0 }
+		production_bonus = {
+			production_efficiency_cap_factor = 0.06
+		}
+	}
+
+	trait = {
+		token = ms98_mio_cetc_composite_casing
+		name = ms98_mio_cetc_composite_casing
+		icon = GFX_generic_mio_trait_icon_resources
+		position = { x=7 y=0 }
+		production_bonus = {
+			production_resource_need_factor = -0.15
+		}
+	}
+
+	trait = {
+		token = ms98_mio_cetc_digital_diagnostics
+		name = ms98_mio_cetc_digital_diagnostics
+		icon = GFX_generic_mio_trait_icon_reliability
+		position = { x=0 y=1 }
+		relative_position_id = ms98_mio_cetc_c4isr_nodes
+		all_parents = { ms98_mio_cetc_c4isr_nodes }
+		equipment_bonus = {
+			reliability = 0.08
+			build_cost_ic = -0.03
+		}
+	}
+
+	trait = {
+		token = ms98_mio_cetc_automated_smt_lines
+		name = ms98_mio_cetc_automated_smt_lines
+		icon = GFX_generic_mio_department_icon_support_line_efficiency
+		position = { x=1 y=1 }
+		relative_position_id = ms98_mio_cetc_modular_field_kits
+		any_parent = { ms98_mio_cetc_modular_field_kits ms98_mio_cetc_composite_casing }
+		production_bonus = {
+			production_efficiency_gain_factor = 0.10
+			production_capacity_factor = 0.06
+		}
+	}
+
+	trait = {
+		token = ms98_mio_cetc_joint_network_standard
+		name = ms98_mio_cetc_joint_network_standard
+		icon = GFX_generic_mio_trait_icon_build_cost_ic
+		position = { x=3 y=2 }
+		any_parent = { ms98_mio_cetc_digital_diagnostics ms98_mio_cetc_automated_smt_lines }
+		organization_modifier = {
+			military_industrial_organization_research_bonus = 0.05
+			military_industrial_organization_funds_gain = 0.10
+		}
+		production_bonus = {
+			production_cost_factor = -0.05
+		}
+	}
+}
+
+# =========================================================
+# 自行榴弹炮与身管火炮 (哈尔滨第一机械集团 — PLZ-89 等)
+# =========================================================
+ms98_PRC_ha1ji_org = {
+	name = ms98_PRC_ha1ji_org
+	icon = GFX_idea_ms98_mio_ha1ji
+	allowed = { original_tag = PRC }
+	available = { always = yes }
+
+	equipment_type = { artillery_equipment }
+	research_categories = { mio_cat_artillery artillery }
+
+	tree_header_text = {
+		text = mio_header_mechanical_design
+		x = 1
+	}
+	tree_header_text = {
+		text = mio_header_armament_and_ammunition
+		x = 6
+	}
+
+	initial_trait = {
+		name = ms98_mio_initial_trait_ha1ji
+		organization_modifier = {
+			military_industrial_organization_research_bonus = 0.05
+		}
+		equipment_bonus = {
+			soft_attack = 0.05
+		}
+	}
+
+	trait = {
+		token = ms98_mio_ha1ji_tracked_chassis
+		name = ms98_mio_ha1ji_tracked_chassis
+		icon = GFX_generic_mio_trait_icon_breakthrough
+		position = { x=0 y=0 }
+		mutually_exclusive = { ms98_mio_ha1ji_hydraulic_recoil }
+		equipment_bonus = {
+			breakthrough = 0.08
+			maximum_speed = 0.05
+		}
+	}
+
+	trait = {
+		token = ms98_mio_ha1ji_hydraulic_recoil
+		name = ms98_mio_ha1ji_hydraulic_recoil
+		icon = GFX_generic_mio_trait_icon_defense
+		position = { x=2 y=0 }
+		mutually_exclusive = { ms98_mio_ha1ji_tracked_chassis }
+		equipment_bonus = {
+			defense = 0.08
+			reliability = 0.05
+		}
+	}
+
+	trait = {
+		token = ms98_mio_ha1ji_semi_auto_loader
+		name = ms98_mio_ha1ji_semi_auto_loader
+		icon = GFX_generic_mio_department_icon_artillery
+		position = { x=6 y=0 }
+		equipment_bonus = {
+			soft_attack = 0.08
+		}
+	}
+
+	trait = {
+		token = ms98_mio_ha1ji_chrome_lined_barrel
+		name = ms98_mio_ha1ji_chrome_lined_barrel
+		icon = GFX_generic_mio_trait_icon_reliability
+		position = { x=1 y=1 }
+		any_parent = { ms98_mio_ha1ji_tracked_chassis ms98_mio_ha1ji_hydraulic_recoil }
+		equipment_bonus = {
+			reliability = 0.08
+			build_cost_ic = -0.03
+		}
+	}
+
+	trait = {
+		token = ms98_mio_ha1ji_digital_fcs
+		name = ms98_mio_ha1ji_digital_fcs
+		icon = GFX_generic_mio_trait_icon_soft_attack
+		position = { x=0 y=1 }
+		relative_position_id = ms98_mio_ha1ji_semi_auto_loader
+		all_parents = { ms98_mio_ha1ji_semi_auto_loader }
+		equipment_bonus = {
+			soft_attack = 0.08
+			breakthrough = 0.05
+		}
+	}
+
+	trait = {
+		token = ms98_mio_ha1ji_modular_spg_line
+		name = ms98_mio_ha1ji_modular_spg_line
+		icon = GFX_generic_mio_trait_icon_efficiency_cap
+		position = { x=3 y=2 }
+		any_parent = { ms98_mio_ha1ji_chrome_lined_barrel ms98_mio_ha1ji_digital_fcs }
+		production_bonus = {
+			production_cost_factor = -0.06
+			production_efficiency_cap_factor = 0.06
+		}
+	}
+}
+
+# =========================================================
+# 野战防空与战术导弹 (中国航天科工集团 CASIC — HQ-7 等)
+# =========================================================
+ms98_PRC_casic_org = {
+	name = ms98_PRC_casic_org
+	icon = GFX_idea_ms98_mio_casic
+	allowed = { original_tag = PRC }
+	available = { always = yes }
+
+	equipment_type = { anti_air_equipment }
+	research_categories = { cat_anti_air electronics }
+
+	tree_header_text = {
+		text = mio_header_design_and_production
+		x = 1
+	}
+	tree_header_text = {
+		text = mio_header_armament_and_ammunition
+		x = 6
+	}
+
+	initial_trait = {
+		name = ms98_mio_initial_trait_casic
+		organization_modifier = {
+			military_industrial_organization_research_bonus = 0.06
+		}
+		equipment_bonus = {
+			air_attack = 0.05
+		}
+		production_bonus = {
+			production_cost_factor = -0.03
+		}
+	}
+
+	trait = {
+		token = ms98_mio_casic_search_radar
+		name = ms98_mio_casic_search_radar
+		icon = GFX_generic_mio_department_icon_anti_air
+		position = { x=1 y=0 }
+		equipment_bonus = {
+			air_attack = 0.08
+		}
+	}
+
+	trait = {
+		token = ms98_mio_casic_solid_propellant
+		name = ms98_mio_casic_solid_propellant
+		icon = GFX_generic_mio_trait_icon_anti_air_attack
+		position = { x=6 y=0 }
+		equipment_bonus = {
+			air_attack = 0.06
+			reliability = 0.04
+		}
+	}
+
+	trait = {
+		token = ms98_mio_casic_eccm_datalink
+		name = ms98_mio_casic_eccm_datalink
+		icon = GFX_generic_mio_trait_icon_detection
+		position = { x=0 y=1 }
+		relative_position_id = ms98_mio_casic_search_radar
+		all_parents = { ms98_mio_casic_search_radar }
+		equipment_bonus = {
+			air_attack = 0.08
+			defense = 0.05
+		}
+	}
+
+	trait = {
+		token = ms98_mio_casic_cold_launch_canister
+		name = ms98_mio_casic_cold_launch_canister
+		icon = GFX_generic_mio_department_icon_anti_air_production
+		position = { x=-1 y=1 }
+		relative_position_id = ms98_mio_casic_solid_propellant
+		all_parents = { ms98_mio_casic_solid_propellant }
+		equipment_bonus = {
+			reliability = 0.06
+		}
+		production_bonus = {
+			production_efficiency_cap_factor = 0.06
+		}
+	}
+
+	trait = {
+		token = ms98_mio_casic_multi_target_seeker
+		name = ms98_mio_casic_multi_target_seeker
+		icon = GFX_generic_mio_trait_icon_hard_attack
+		position = { x=1 y=1 }
+		relative_position_id = ms98_mio_casic_solid_propellant
+		all_parents = { ms98_mio_casic_solid_propellant }
+		equipment_bonus = {
+			air_attack = 0.10
+		}
+	}
+
+	trait = {
+		token = ms98_mio_casic_integrated_sam_net
+		name = ms98_mio_casic_integrated_sam_net
+		icon = GFX_generic_mio_trait_icon_build_cost_ic
+		position = { x=3 y=2 }
+		any_parent = { ms98_mio_casic_eccm_datalink ms98_mio_casic_cold_launch_canister ms98_mio_casic_multi_target_seeker }
+		production_bonus = {
+			production_cost_factor = -0.06
+			production_efficiency_gain_factor = 0.08
+		}
+	}
+}
+
+# =========================================================
+# 反坦克导弹武器系统 (兵器工业203所 — HJ-8 等)
+# =========================================================
+ms98_PRC_norinco_atgm_org = {
+	name = ms98_PRC_norinco_atgm_org
+	icon = GFX_idea_ms98_mio_atgm
+	allowed = { original_tag = PRC }
+	available = { always = yes }
+
+	equipment_type = { anti_tank_equipment }
+	research_categories = { cat_anti_tank }
+
+	tree_header_text = {
+		text = mio_header_mechanical_design
+		x = 1
+	}
+	tree_header_text = {
+		text = mio_header_armament_and_ammunition
+		x = 6
+	}
+
+	initial_trait = {
+		name = ms98_mio_initial_trait_atgm
+		organization_modifier = {
+			military_industrial_organization_research_bonus = 0.05
+		}
+		equipment_bonus = {
+			ap_attack = 0.05
+			hard_attack = 0.05
+		}
+	}
+
+	trait = {
+		token = ms98_mio_atgm_saclos_guidance
+		name = ms98_mio_atgm_saclos_guidance
+		icon = GFX_generic_mio_department_icon_anti_tank
+		position = { x=1 y=0 }
+		equipment_bonus = {
+			hard_attack = 0.08
+		}
+	}
+
+	trait = {
+		token = ms98_mio_atgm_tandem_heat
+		name = ms98_mio_atgm_tandem_heat
+		icon = GFX_generic_mio_trait_icon_ap_attack
+		position = { x=6 y=0 }
+		equipment_bonus = {
+			ap_attack = 0.10
+		}
+	}
+
+	trait = {
+		token = ms98_mio_atgm_thermal_sight
+		name = ms98_mio_atgm_thermal_sight
+		icon = GFX_generic_mio_trait_icon_detection
+		position = { x=0 y=1 }
+		relative_position_id = ms98_mio_atgm_saclos_guidance
+		all_parents = { ms98_mio_atgm_saclos_guidance }
+		equipment_bonus = {
+			defense = 0.06
+			hard_attack = 0.06
+		}
+	}
+
+	trait = {
+		token = ms98_mio_atgm_top_attack_profile
+		name = ms98_mio_atgm_top_attack_profile
+		icon = GFX_generic_mio_trait_icon_hard_attack
+		position = { x=-1 y=1 }
+		relative_position_id = ms98_mio_atgm_tandem_heat
+		all_parents = { ms98_mio_atgm_tandem_heat }
+		equipment_bonus = {
+			ap_attack = 0.08
+			hard_attack = 0.08
+		}
+	}
+
+	trait = {
+		token = ms98_mio_atgm_lightweight_tripod
+		name = ms98_mio_atgm_lightweight_tripod
+		icon = GFX_generic_mio_trait_icon_reliability
+		position = { x=1 y=1 }
+		relative_position_id = ms98_mio_atgm_tandem_heat
+		all_parents = { ms98_mio_atgm_tandem_heat }
+		equipment_bonus = {
+			reliability = 0.06
+			build_cost_ic = -0.05
+		}
+	}
+
+	trait = {
+		token = ms98_mio_atgm_automated_wire_winding
+		name = ms98_mio_atgm_automated_wire_winding
+		icon = GFX_generic_mio_trait_icon_production_capacity
+		position = { x=3 y=2 }
+		any_parent = { ms98_mio_atgm_thermal_sight ms98_mio_atgm_top_attack_profile ms98_mio_atgm_lightweight_tripod }
+		production_bonus = {
+			production_cost_factor = -0.06
+			production_efficiency_cap_factor = 0.05
+		}
+	}
+}
+
+# =========================================================
+# 火箭炮与远程弹药 (晋西工业集团 — PHL-81 / PHL-03 等)
+# =========================================================
+ms98_PRC_norinco_mlrs_org = {
+	name = ms98_PRC_norinco_mlrs_org
+	icon = GFX_idea_ms98_mio_mlrs
+	allowed = { original_tag = PRC }
+	available = { always = yes }
+
+	equipment_type = { rocket_artillery_equipment }
+	research_categories = { rocketry artillery }
+
+	tree_header_text = {
+		text = mio_header_mechanical_design
+		x = 1
+	}
+	tree_header_text = {
+		text = mio_header_armament_and_ammunition
+		x = 6
+	}
+
+	initial_trait = {
+		name = ms98_mio_initial_trait_mlrs
+		organization_modifier = {
+			military_industrial_organization_research_bonus = 0.05
+		}
+		equipment_bonus = {
+			soft_attack = 0.05
+			breakthrough = 0.05
+		}
+	}
+
+	trait = {
+		token = ms98_mio_mlrs_modular_pod
+		name = ms98_mio_mlrs_modular_pod
+		icon = GFX_generic_mio_department_icon_facilities
+		position = { x=1 y=0 }
+		equipment_bonus = {
+			breakthrough = 0.08
+			reliability = 0.04
+		}
+	}
+
+	trait = {
+		token = ms98_mio_mlrs_composite_propellant
+		name = ms98_mio_mlrs_composite_propellant
+		icon = GFX_generic_mio_trait_icon_soft_attack
+		position = { x=6 y=0 }
+		equipment_bonus = {
+			soft_attack = 0.08
+		}
+	}
+
+	trait = {
+		token = ms98_mio_mlrs_automated_elevation
+		name = ms98_mio_mlrs_automated_elevation
+		icon = GFX_generic_mio_trait_icon_efficiency_gain
+		position = { x=0 y=1 }
+		relative_position_id = ms98_mio_mlrs_modular_pod
+		all_parents = { ms98_mio_mlrs_modular_pod }
+		equipment_bonus = {
+			breakthrough = 0.06
+			build_cost_ic = -0.04
+		}
+	}
+
+	trait = {
+		token = ms98_mio_mlrs_precision_fins
+		name = ms98_mio_mlrs_precision_fins
+		icon = GFX_generic_mio_trait_icon_breakthrough
+		position = { x=-1 y=1 }
+		relative_position_id = ms98_mio_mlrs_composite_propellant
+		all_parents = { ms98_mio_mlrs_composite_propellant }
+		equipment_bonus = {
+			soft_attack = 0.06
+			hard_attack = 0.06
+		}
+	}
+
+	trait = {
+		token = ms98_mio_mlrs_salvo_warhead
+		name = ms98_mio_mlrs_salvo_warhead
+		icon = GFX_generic_mio_department_icon_artillery
+		position = { x=1 y=1 }
+		relative_position_id = ms98_mio_mlrs_composite_propellant
+		all_parents = { ms98_mio_mlrs_composite_propellant }
+		equipment_bonus = {
+			soft_attack = 0.10
+		}
+	}
+
+	trait = {
+		token = ms98_mio_mlrs_mass_rocket_plant
+		name = ms98_mio_mlrs_mass_rocket_plant
+		icon = GFX_generic_mio_trait_icon_production_capacity
+		position = { x=3 y=2 }
+		any_parent = { ms98_mio_mlrs_automated_elevation ms98_mio_mlrs_precision_fins ms98_mio_mlrs_salvo_warhead }
+		production_bonus = {
+			production_cost_factor = -0.07
+			production_capacity_factor = 0.06
+		}
+	}
+}
+
+# =========================================================
+# 军用高机动与重卡车辆 (东风 / 一汽解放)
+# =========================================================
+ms98_PRC_dongfeng_org = {
+	name = ms98_PRC_dongfeng_org
+	icon = GFX_idea_ms98_mio_dongfeng
+	allowed = { original_tag = PRC }
+	available = { always = yes }
+
+	equipment_type = { motorized_equipment motorized_rocket_equipment }
+	research_categories = { motorized_equipment }
+
+	tree_header_text = {
+		text = mio_header_motorized
+		x = 1
+	}
+	tree_header_text = {
+		text = mio_header_design_and_production
+		x = 6
+	}
+
+	initial_trait = {
+		name = ms98_mio_initial_trait_dongfeng
+		organization_modifier = {
+			military_industrial_organization_research_bonus = 0.05
+		}
+		equipment_bonus = {
+			maximum_speed = 0.05
+		}
+	}
+
+	trait = {
+		token = ms98_mio_dongfeng_all_terrain_4x4
+		name = ms98_mio_dongfeng_all_terrain_4x4
+		icon = GFX_generic_mio_trait_icon_maximum_speed
+		position = { x=1 y=0 }
+		equipment_bonus = {
+			maximum_speed = 0.08
+			reliability = 0.04
+		}
+	}
+
+	trait = {
+		token = ms98_mio_dongfeng_heavy_axle
+		name = ms98_mio_dongfeng_heavy_axle
+		icon = GFX_generic_mio_department_icon_motorized_production
+		position = { x=6 y=0 }
+		equipment_bonus = {
+			reliability = 0.06
+			breakthrough = 0.04
+		}
+	}
+
+	trait = {
+		token = ms98_mio_dongfeng_runflat_tires
+		name = ms98_mio_dongfeng_runflat_tires
+		icon = GFX_generic_mio_trait_icon_reliability
+		position = { x=0 y=1 }
+		relative_position_id = ms98_mio_dongfeng_all_terrain_4x4
+		all_parents = { ms98_mio_dongfeng_all_terrain_4x4 }
+		equipment_bonus = {
+			hardness = 0.05
+			defense = 0.05
+		}
+	}
+
+	trait = {
+		token = ms98_mio_dongfeng_common_rail_diesel
+		name = ms98_mio_dongfeng_common_rail_diesel
+		icon = GFX_generic_mio_trait_icon_fuel_consumption
+		position = { x=-1 y=1 }
+		relative_position_id = ms98_mio_dongfeng_heavy_axle
+		all_parents = { ms98_mio_dongfeng_heavy_axle }
+		equipment_bonus = {
+			fuel_consumption = -0.10
+			maximum_speed = 0.04
+		}
+	}
+
+	trait = {
+		token = ms98_mio_dongfeng_shiyan_assembly
+		name = ms98_mio_dongfeng_shiyan_assembly
+		icon = GFX_generic_mio_trait_icon_efficiency_cap
+		position = { x=1 y=1 }
+		relative_position_id = ms98_mio_dongfeng_heavy_axle
+		all_parents = { ms98_mio_dongfeng_heavy_axle }
+		production_bonus = {
+			production_efficiency_cap_factor = 0.06
+			production_efficiency_gain_factor = 0.06
+		}
+	}
+
+	trait = {
+		token = ms98_mio_dongfeng_modular_cab_line
+		name = ms98_mio_dongfeng_modular_cab_line
+		icon = GFX_generic_mio_trait_icon_build_cost_ic
+		position = { x=3 y=2 }
+		any_parent = { ms98_mio_dongfeng_runflat_tires ms98_mio_dongfeng_common_rail_diesel ms98_mio_dongfeng_shiyan_assembly }
+		production_bonus = {
+			production_cost_factor = -0.07
+		}
+	}
 }
 
 ms98_PRC_faw_org = {
 	include = generic_motorized_mechanized_organization
 	name = ms98_PRC_faw_org
 	icon = GFX_idea_ms98_mio_faw
+	equipment_type = { motorized_equipment motorized_rocket_equipment }
+	research_categories = { motorized_equipment }
 	allowed = { original_tag = PRC }
 	available = { always = yes }
+}
+
+# =========================================================
+# 轮式装甲步战车制造 (重庆铁马工业集团 — ZSL-92 等)
+# =========================================================
+ms98_PRC_tiema_org = {
+	name = ms98_PRC_tiema_org
+	icon = GFX_idea_ms98_mio_tiema
+	allowed = { original_tag = PRC }
+	available = { always = yes }
+
+	equipment_type = { mechanized_equipment }
+	research_categories = { cat_mechanized_equipment }
+
+	tree_header_text = {
+		text = mio_header_mechanized
+		x = 1
+	}
+	tree_header_text = {
+		text = mio_header_design_and_production
+		x = 6
+	}
+
+	initial_trait = {
+		name = ms98_mio_initial_trait_tiema
+		organization_modifier = {
+			military_industrial_organization_research_bonus = 0.05
+		}
+		equipment_bonus = {
+			armor_value = 0.05
+			hardness = 0.03
+		}
+	}
+
+	trait = {
+		token = ms98_mio_tiema_6x6_independent_susp
+		name = ms98_mio_tiema_6x6_independent_susp
+		icon = GFX_generic_mio_department_icon_mechanized_hull
+		position = { x=1 y=0 }
+		equipment_bonus = {
+			maximum_speed = 0.06
+			breakthrough = 0.05
+		}
+	}
+
+	trait = {
+		token = ms98_mio_tiema_sloped_armor_hull
+		name = ms98_mio_tiema_sloped_armor_hull
+		icon = GFX_generic_mio_trait_icon_armor_value
+		position = { x=6 y=0 }
+		equipment_bonus = {
+			armor_value = 0.10
+			defense = 0.05
+		}
+	}
+
+	trait = {
+		token = ms98_mio_tiema_amphibious_jet
+		name = ms98_mio_tiema_amphibious_jet
+		icon = GFX_generic_mio_trait_icon_reliability
+		position = { x=0 y=1 }
+		relative_position_id = ms98_mio_tiema_6x6_independent_susp
+		all_parents = { ms98_mio_tiema_6x6_independent_susp }
+		equipment_bonus = {
+			reliability = 0.08
+			fuel_consumption = -0.05
+		}
+	}
+
+	trait = {
+		token = ms98_mio_tiema_autocannon_turret
+		name = ms98_mio_tiema_autocannon_turret
+		icon = GFX_generic_mio_trait_icon_soft_attack
+		position = { x=-1 y=1 }
+		relative_position_id = ms98_mio_tiema_sloped_armor_hull
+		all_parents = { ms98_mio_tiema_sloped_armor_hull }
+		equipment_bonus = {
+			soft_attack = 0.08
+			ap_attack = 0.06
+		}
+	}
+
+	trait = {
+		token = ms98_mio_tiema_chongqing_welding
+		name = ms98_mio_tiema_chongqing_welding
+		icon = GFX_generic_mio_department_icon_mechanized_production
+		position = { x=1 y=1 }
+		relative_position_id = ms98_mio_tiema_sloped_armor_hull
+		all_parents = { ms98_mio_tiema_sloped_armor_hull }
+		production_bonus = {
+			production_efficiency_cap_factor = 0.06
+			production_efficiency_gain_factor = 0.06
+		}
+	}
+
+	trait = {
+		token = ms98_mio_tiema_modular_ifv_family
+		name = ms98_mio_tiema_modular_ifv_family
+		icon = GFX_generic_mio_trait_icon_build_cost_ic
+		position = { x=3 y=2 }
+		any_parent = { ms98_mio_tiema_amphibious_jet ms98_mio_tiema_autocannon_turret ms98_mio_tiema_chongqing_welding }
+		production_bonus = {
+			production_cost_factor = -0.06
+			production_capacity_factor = 0.05
+		}
+	}
+}
+
+# =========================================================
+# 轨道交通与军用列车 (中国南车/中车 CRRC — 民用与战时列车)
+# =========================================================
+ms98_PRC_crrc_org = {
+	include = generic_train_organization
+	name = ms98_PRC_crrc_org
+	icon = GFX_idea_ms98_mio_crrc
+	equipment_type = { train_equipment railway_gun_equipment }
+	research_categories = { train_tech }
+	allowed = { original_tag = PRC }
+	available = { always = yes }
+}
+
+# =========================================================
+# 战术无人机研发制造 (西工大爱生技术集团 — WZ-5 / ASN-206 等)
+# =========================================================
+ms98_PRC_asn_uav_org = {
+	name = ms98_PRC_asn_uav_org
+	icon = GFX_idea_ms98_mio_asn
+	allowed = { original_tag = PRC }
+	available = { always = yes }
+
+	equipment_type = { ms98_uav_equipment }
+	research_categories = { cat_scout_plane air_equipment electronics }
+
+	tree_header_text = {
+		text = mio_header_design_and_production
+		x = 1
+	}
+	tree_header_text = {
+		text = mio_header_support
+		x = 6
+	}
+
+	initial_trait = {
+		name = ms98_mio_initial_trait_asn_uav
+		organization_modifier = {
+			military_industrial_organization_research_bonus = 0.08
+		}
+		equipment_bonus = {
+			reliability = 0.04
+		}
+	}
+
+	trait = {
+		token = ms98_mio_asn_composite_airframe
+		name = ms98_mio_asn_composite_airframe
+		icon = GFX_generic_mio_department_icon_plane_light_line_efficiency
+		position = { x=1 y=0 }
+		equipment_bonus = {
+			reliability = 0.06
+			build_cost_ic = -0.03
+		}
+	}
+
+	trait = {
+		token = ms98_mio_asn_eo_ir_pod
+		name = ms98_mio_asn_eo_ir_pod
+		icon = GFX_generic_mio_trait_icon_detection
+		position = { x=6 y=0 }
+		organization_modifier = {
+			military_industrial_organization_research_bonus = 0.05
+		}
+		equipment_bonus = {
+			reliability = 0.04
+		}
+	}
+
+	trait = {
+		token = ms98_mio_asn_jato_launch_rail
+		name = ms98_mio_asn_jato_launch_rail
+		icon = GFX_generic_mio_trait_icon_reliability
+		position = { x=0 y=1 }
+		relative_position_id = ms98_mio_asn_composite_airframe
+		all_parents = { ms98_mio_asn_composite_airframe }
+		equipment_bonus = {
+			reliability = 0.08
+		}
+	}
+
+	trait = {
+		token = ms98_mio_asn_los_telemetry
+		name = ms98_mio_asn_los_telemetry
+		icon = GFX_generic_mio_department_icon_air_transport_technology
+		position = { x=0 y=1 }
+		relative_position_id = ms98_mio_asn_eo_ir_pod
+		all_parents = { ms98_mio_asn_eo_ir_pod }
+		organization_modifier = {
+			military_industrial_organization_research_bonus = 0.06
+			military_industrial_organization_funds_gain = 0.10
+		}
+	}
+
+	trait = {
+		token = ms98_mio_asn_low_cost_batch
+		name = ms98_mio_asn_low_cost_batch
+		icon = GFX_generic_mio_trait_icon_efficiency_cap
+		position = { x=3 y=1 }
+		any_parent = { ms98_mio_asn_composite_airframe ms98_mio_asn_eo_ir_pod }
+		production_bonus = {
+			production_efficiency_cap_factor = 0.06
+			production_efficiency_gain_factor = 0.08
+		}
+	}
+
+	trait = {
+		token = ms98_mio_asn_xian_uav_cluster
+		name = ms98_mio_asn_xian_uav_cluster
+		icon = GFX_generic_mio_trait_icon_build_cost_ic
+		position = { x=3 y=2 }
+		any_parent = { ms98_mio_asn_jato_launch_rail ms98_mio_asn_los_telemetry ms98_mio_asn_low_cost_batch }
+		production_bonus = {
+			production_cost_factor = -0.08
+			production_capacity_factor = 0.06
+		}
+	}
 }

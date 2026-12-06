@@ -3658,7 +3658,6 @@ focus_tree = {
 		id = PRC_ms98_d2_mountain_arsenal_state
 		icon = GFX_ms98_focus_prc_d2_mountain_arsenal
 		prerequisite = { focus = PRC_ms98_d2_swarm_uav_and_militia }
-		mutually_exclusive = { focus = PRC_ms98_d2_digital_peoples_militia }
 		x = 14
 		y = 15
 		cost = 5
@@ -3703,7 +3702,6 @@ focus_tree = {
 		id = PRC_ms98_d2_digital_peoples_militia
 		icon = GFX_ms98_focus_prc_d2_digital_militia
 		prerequisite = { focus = PRC_ms98_d2_inland_rail_lifelines }
-		mutually_exclusive = { focus = PRC_ms98_d2_mountain_arsenal_state }
 		x = 26
 		y = 15
 		cost = 5
@@ -5420,6 +5418,1707 @@ focus_tree = {
 		completion_reward = {
 			add_ideas = ms98_prc_interwar_superpower_grid_idea
 			add_political_power = 120
+			add_stability = 0.08
+		}
+	}
+
+	# ==========================================================
+	# EXPANSION I: PRE-WAR-1 HISTORICAL FOUNDATION (1998-2000)
+	# ==========================================================
+	focus = {
+		id = PRC_ms98_pre_housing_reform
+		icon = GFX_ms98_focus_social_security
+		prerequisite = { focus = PRC_ms98_macau_return_prep }
+		x = 0
+		y = 5
+		cost = 5
+		ai_will_do = { factor = 80 }
+		available = { always = yes }
+		bypass = {  }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_STABILITY }
+		completion_reward = {
+			random_owned_controlled_state = {
+				limit = { is_core_of = PRC }
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+			}
+			add_stability = 0.04
+		}
+	}
+
+	focus = {
+		id = PRC_ms98_pre_985_university_project
+		icon = GFX_ms98_focus_edu_1999
+		prerequisite = { focus = PRC_ms98_macau_return_prep }
+		x = 2
+		y = 5
+		cost = 5
+		ai_will_do = { factor = 85 }
+		available = { always = yes }
+		bypass = {  }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_RESEARCH FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			add_political_power = 60
+			add_tech_bonus = { name = prc_985_tech bonus = 0.75 uses = 2 category = electronics category = industry }
+		}
+	}
+
+	focus = {
+		id = PRC_ms98_pre_rural_tax_reform
+		icon = GFX_ms98_focus_rule_of_law
+		prerequisite = { focus = PRC_ms98_macau_return_prep }
+		x = 4
+		y = 5
+		cost = 5
+		ai_will_do = { factor = 80 }
+		available = { always = yes }
+		bypass = {  }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_STABILITY FOCUS_FILTER_MANPOWER }
+		completion_reward = {
+			add_stability = 0.05
+			add_manpower = 150000
+			add_political_power = 40
+		}
+	}
+
+	focus = {
+		id = PRC_ms98_pre_millennium_consensus
+		icon = GFX_ms98_focus_state_council
+		prerequisite = { focus = PRC_ms98_pre_housing_reform }
+		prerequisite = { focus = PRC_ms98_pre_985_university_project }
+		prerequisite = { focus = PRC_ms98_pre_rural_tax_reform }
+		x = 2
+		y = 6
+		cost = 5
+		ai_will_do = { factor = 90 }
+		available = { always = yes }
+		bypass = {  }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY FOCUS_FILTER_RESEARCH }
+		completion_reward = {
+			add_ideas = prc_ms98_millennium_consensus_idea
+		}
+	}
+
+	focus = {
+		id = PRC_ms98_pre_west_east_gas
+		icon = GFX_ms98_focus_west_dev
+		prerequisite = { focus = PRC_ms98_domestic_supply_chain }
+		x = 8
+		y = 7
+		cost = 5
+		ai_will_do = { factor = 85 }
+		available = { always = yes }
+		bypass = {  }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			add_fuel = 50000
+			if = {
+				limit = { controls_state = 617 }
+				617 = {
+					add_building_construction = { type = infrastructure level = 2 instant_build = yes }
+					add_extra_state_shared_building_slots = 1
+					add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+				}
+			}
+			else = {
+				random_owned_controlled_state = {
+					limit = { is_core_of = PRC }
+					add_building_construction = { type = infrastructure level = 2 instant_build = yes }
+					add_extra_state_shared_building_slots = 1
+					add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = PRC_ms98_pre_qinghai_tibet_survey
+		icon = GFX_ms98_focus_energy_corridor
+		prerequisite = { focus = PRC_ms98_domestic_supply_chain focus = PRC_ms98_energy_rail_corridor }
+		x = 10
+		y = 7
+		cost = 5
+		ai_will_do = { factor = 80 }
+		available = { always = yes }
+		bypass = {  }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			if = {
+				limit = { controls_state = 605 }
+				605 = { add_building_construction = { type = infrastructure level = 2 instant_build = yes } }
+			}
+			if = {
+				limit = { controls_state = 744 }
+				744 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
+			}
+			add_political_power = 40
+		}
+	}
+
+	focus = {
+		id = PRC_ms98_pre_pudong_shenzhen_hub
+		icon = GFX_ms98_focus_soe_market
+		prerequisite = { focus = PRC_ms98_energy_rail_corridor }
+		x = 12
+		y = 7
+		cost = 5
+		ai_will_do = { factor = 90 }
+		available = { always = yes }
+		bypass = {  }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			if = {
+				limit = { controls_state = 613 }
+				613 = {
+					add_extra_state_shared_building_slots = 2
+					add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+				}
+			}
+			if = {
+				limit = { controls_state = 592 }
+				592 = {
+					add_extra_state_shared_building_slots = 2
+					add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = PRC_ms98_pre_new_century_industrial_base
+		icon = GFX_ms98_focus_domestic_chain
+		prerequisite = { focus = PRC_ms98_pre_west_east_gas }
+		prerequisite = { focus = PRC_ms98_pre_pudong_shenzhen_hub }
+		x = 10
+		y = 8
+		cost = 5
+		ai_will_do = { factor = 95 }
+		available = { always = yes }
+		bypass = {  }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			add_ideas = prc_ms98_new_century_industrial_base_idea
+		}
+	}
+
+	focus = {
+		id = PRC_ms98_pre_east_sea_amphibious_corps
+		icon = GFX_ms98_focus_antiship
+		prerequisite = { focus = PRC_ms98_northern_border_alert }
+		x = 17
+		y = 6
+		cost = 5
+		ai_will_do = { factor = 85 }
+		available = { always = yes }
+		bypass = {  }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_NAVY_XP FOCUS_FILTER_RESEARCH }
+		completion_reward = {
+			navy_experience = 35
+			add_tech_bonus = { name = prc_amphib_bonus bonus = 0.75 uses = 1 category = marine_tech }
+			random_owned_controlled_state = {
+				limit = { is_coastal = yes is_core_of = PRC }
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = dockyard level = 1 instant_build = yes }
+			}
+		}
+	}
+
+	focus = {
+		id = PRC_ms98_pre_second_artillery_hardening
+		icon = GFX_ms98_focus_doc_a2ad
+		prerequisite = { focus = PRC_ms98_northern_border_alert }
+		x = 21
+		y = 6
+		cost = 5
+		ai_will_do = { factor = 85 }
+		available = { always = yes }
+		bypass = {  }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_ARMY_XP FOCUS_FILTER_RESEARCH }
+		completion_reward = {
+			army_experience = 35
+			add_war_support = 0.04
+			add_tech_bonus = { name = prc_art_rocket bonus = 0.75 uses = 1 category = rocketry }
+		}
+	}
+
+	focus = {
+		id = PRC_ms98_pre_project_921_shenzhou
+		icon = GFX_ms98_focus_physics_863
+		prerequisite = { focus = PRC_ms98_full_spectrum_doctrine_seed }
+		x = 27
+		y = 6
+		cost = 5
+		ai_will_do = { factor = 85 }
+		available = { always = yes }
+		bypass = {  }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_RESEARCH FOCUS_FILTER_STABILITY }
+		completion_reward = {
+			add_stability = 0.04
+			add_political_power = 50
+			add_tech_bonus = { name = prc_921_space bonus = 0.75 uses = 1 category = rocketry category = computing_tech }
+		}
+	}
+
+	focus = {
+		id = PRC_ms98_pre_beidou_1_constellation
+		icon = GFX_ms98_focus_em_pulse
+		prerequisite = { focus = PRC_ms98_full_spectrum_doctrine_seed }
+		x = 29
+		y = 6
+		cost = 5
+		ai_will_do = { factor = 85 }
+		available = { always = yes }
+		bypass = {  }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_RESEARCH FOCUS_FILTER_ARMY_XP }
+		completion_reward = {
+			army_experience = 20
+			air_experience = 20
+			add_tech_bonus = { name = prc_beidou_1 bonus = 0.75 uses = 1 category = electronics }
+		}
+	}
+
+	focus = {
+		id = PRC_ms98_pre_863_supercomputer_leap
+		icon = GFX_ms98_focus_internet_culture
+		prerequisite = { focus = PRC_ms98_pre_project_921_shenzhou }
+		prerequisite = { focus = PRC_ms98_pre_beidou_1_constellation }
+		x = 28
+		y = 7
+		cost = 5
+		ai_will_do = { factor = 90 }
+		available = { always = yes }
+		bypass = {  }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		completion_reward = {
+			add_tech_bonus = { name = prc_863_cpu bonus = 1.0 uses = 2 category = computing_tech category = electronics }
+			add_political_power = 40
+		}
+	}
+
+	focus = {
+		id = PRC_ms98_pre_shanghai_five_mechanism
+		icon = GFX_ms98_focus_north_encircle
+		prerequisite = { focus = PRC_ms98_millennium_dawn_summit }
+		x = 32
+		y = 5
+		cost = 5
+		ai_will_do = { factor = 80 }
+		available = { always = yes }
+		bypass = {  }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_ARMY_XP }
+		completion_reward = {
+			army_experience = 25
+			add_stability = 0.03
+			SOV = { add_opinion_modifier = { target = PRC modifier = huge_increase } }
+			if = {
+				limit = { country_exists = KAZ }
+				KAZ = { add_opinion_modifier = { target = PRC modifier = large_increase } }
+			}
+		}
+	}
+
+	focus = {
+		id = PRC_ms98_pre_asean_good_neighbor
+		icon = GFX_ms98_focus_afc_firewall
+		prerequisite = { focus = PRC_ms98_millennium_dawn_summit }
+		x = 36
+		y = 5
+		cost = 5
+		ai_will_do = { factor = 80 }
+		available = { always = yes }
+		bypass = {  }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			add_political_power = 65
+			if = { limit = { country_exists = VIN } VIN = { add_opinion_modifier = { target = PRC modifier = large_increase } } }
+			if = { limit = { country_exists = INS } INS = { add_opinion_modifier = { target = PRC modifier = large_increase } } }
+		}
+	}
+
+	focus = {
+		id = PRC_ms98_pre_multipolar_charter_1999
+		icon = GFX_ms98_focus_dawn_2000
+		prerequisite = { focus = PRC_ms98_pre_shanghai_five_mechanism }
+		prerequisite = { focus = PRC_ms98_pre_asean_good_neighbor }
+		x = 34
+		y = 6
+		cost = 5
+		ai_will_do = { factor = 90 }
+		available = { always = yes }
+		bypass = {  }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_WAR_SUPPORT }
+		completion_reward = {
+			add_political_power = 100
+			add_war_support = 0.05
+			add_stability = 0.04
+		}
+	}
+
+	# ==========================================================
+	# EXPANSION II: POST-WAR-1 PLA GENERATIONAL LEAP (x=0..6, y=12..17)
+	# ==========================================================
+	focus = {
+		id = PRC_ms98_iw_mil_generational_leap
+		icon = GFX_ms98_focus_full_spectrum
+		allow_branch = {
+			has_global_flag = ms98_war1_ended
+		}
+		x = 3
+		y = 12
+		cost = 5
+		ai_will_do = { factor = 95 }
+		available = { always = yes }
+		bypass = {  }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_ARMY_XP FOCUS_FILTER_NAVY_XP FOCUS_FILTER_AIR_XP }
+		completion_reward = {
+			army_experience = 40
+			navy_experience = 40
+			air_experience = 40
+			add_command_power = 35
+		}
+	}
+
+	focus = {
+		id = PRC_ms98_iw_mil_j10_j11b_fleet
+		icon = GFX_ms98_focus_j11_air
+		prerequisite = { focus = PRC_ms98_iw_mil_generational_leap }
+		x = 0
+		y = 13
+		cost = 5
+		ai_will_do = { factor = 90 }
+		available = { always = yes }
+		bypass = {  }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_AIR_XP FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			add_tech_bonus = { name = prc_iw_j10 bonus = 1.0 uses = 2 category = light_fighter category = air_equipment }
+			random_owned_controlled_state = {
+				limit = { is_core_of = PRC }
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+			}
+		}
+	}
+
+	focus = {
+		id = PRC_ms98_iw_mil_052c_aegis_fleet
+		icon = GFX_ms98_focus_yandi_dock
+		prerequisite = { focus = PRC_ms98_iw_mil_generational_leap }
+		x = 2
+		y = 13
+		cost = 5
+		ai_will_do = { factor = 90 }
+		available = { always = yes }
+		bypass = {  }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_NAVY_XP FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			add_tech_bonus = { name = prc_iw_052c bonus = 1.0 uses = 2 category = dd_tech category = naval_equipment }
+			random_owned_controlled_state = {
+				limit = { is_coastal = yes is_core_of = PRC }
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = dockyard level = 2 instant_build = yes }
+			}
+		}
+	}
+
+	focus = {
+		id = PRC_ms98_iw_mil_type99_heavy_corps
+		icon = GFX_ms98_focus_armor_99
+		prerequisite = { focus = PRC_ms98_iw_mil_generational_leap }
+		x = 4
+		y = 13
+		cost = 5
+		ai_will_do = { factor = 90 }
+		available = { always = yes }
+		bypass = {  }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_ARMY_XP FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			add_tech_bonus = { name = prc_iw_type99 bonus = 1.0 uses = 2 category = armor }
+			random_owned_controlled_state = {
+				limit = { is_core_of = PRC }
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = arms_factory level = 2 instant_build = yes }
+			}
+		}
+	}
+
+	focus = {
+		id = PRC_ms98_iw_mil_df21_precision_corps
+		icon = GFX_ms98_focus_antiship
+		prerequisite = { focus = PRC_ms98_iw_mil_generational_leap }
+		x = 6
+		y = 13
+		cost = 5
+		ai_will_do = { factor = 90 }
+		available = { always = yes }
+		bypass = {  }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_ARMY_XP FOCUS_FILTER_RESEARCH }
+		completion_reward = {
+			army_experience = 30
+			add_war_support = 0.04
+			add_tech_bonus = { name = prc_iw_df21 bonus = 1.0 uses = 2 category = rocketry }
+		}
+	}
+
+	focus = {
+		id = PRC_ms98_iw_mil_kj2000_awacs
+		icon = GFX_ms98_focus_air_defense
+		prerequisite = { focus = PRC_ms98_iw_mil_j10_j11b_fleet }
+		x = 0
+		y = 14
+		cost = 5
+		ai_will_do = { factor = 85 }
+		available = { always = yes }
+		bypass = {  }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_AIR_XP FOCUS_FILTER_RESEARCH }
+		completion_reward = {
+			air_experience = 40
+			add_doctrine_cost_reduction = { name = prc_iw_awacs_doc cost_reduction = 0.50 uses = 2 category = air_doctrine }
+			add_tech_bonus = { name = prc_iw_awacs_tech bonus = 0.75 uses = 1 category = electronics }
+		}
+	}
+
+	focus = {
+		id = PRC_ms98_iw_mil_varyag_carrier_refit
+		icon = GFX_ms98_focus_prc_fsbj_sea_denial
+		prerequisite = { focus = PRC_ms98_iw_mil_052c_aegis_fleet }
+		x = 2
+		y = 14
+		cost = 6
+		ai_will_do = { factor = 95 }
+		available = { always = yes }
+		bypass = {  }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_NAVY_XP FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			navy_experience = 60
+			add_tech_bonus = { name = prc_iw_carrier bonus = 1.0 uses = 2 category = cv_tech category = naval_air }
+			if = {
+				limit = { controls_state = 716 }
+				716 = {
+					add_extra_state_shared_building_slots = 2
+					add_building_construction = { type = dockyard level = 2 instant_build = yes }
+				}
+			}
+			else = {
+				random_owned_controlled_state = {
+					limit = { is_coastal = yes is_core_of = PRC }
+					add_extra_state_shared_building_slots = 2
+					add_building_construction = { type = dockyard level = 2 instant_build = yes }
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = PRC_ms98_iw_mil_zbd04_amphibious
+		icon = GFX_ms98_focus_prc_fsbj_steel_wall
+		prerequisite = { focus = PRC_ms98_iw_mil_type99_heavy_corps }
+		x = 4
+		y = 14
+		cost = 5
+		ai_will_do = { factor = 85 }
+		available = { always = yes }
+		bypass = {  }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_ARMY_XP FOCUS_FILTER_RESEARCH }
+		completion_reward = {
+			army_experience = 35
+			add_tech_bonus = { name = prc_iw_zbd04 bonus = 0.75 uses = 2 category = armor category = marine_tech }
+		}
+	}
+
+	focus = {
+		id = PRC_ms98_iw_mil_beidou_2_global_net
+		icon = GFX_ms98_focus_ew_corps
+		prerequisite = { focus = PRC_ms98_iw_mil_df21_precision_corps }
+		x = 6
+		y = 14
+		cost = 5
+		ai_will_do = { factor = 90 }
+		available = { always = yes }
+		bypass = {  }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_RESEARCH FOCUS_FILTER_ARMY_XP }
+		completion_reward = {
+			add_ideas = prc_ms98_iw_beidou_c4isr_idea
+		}
+	}
+
+	focus = {
+		id = PRC_ms98_iw_mil_joint_theater_c4isr
+		icon = GFX_ms98_focus_doc_info
+		prerequisite = { focus = PRC_ms98_iw_mil_kj2000_awacs }
+		prerequisite = { focus = PRC_ms98_iw_mil_varyag_carrier_refit }
+		x = 1
+		y = 15
+		cost = 6
+		ai_will_do = { factor = 95 }
+		available = { always = yes }
+		bypass = {  }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_ARMY_XP FOCUS_FILTER_NAVY_XP FOCUS_FILTER_AIR_XP }
+		completion_reward = {
+			army_experience = 30
+			navy_experience = 30
+			air_experience = 30
+			add_doctrine_cost_reduction = { name = prc_iw_joint_land cost_reduction = 0.50 uses = 1 category = land_doctrine }
+			add_doctrine_cost_reduction = { name = prc_iw_joint_naval cost_reduction = 0.50 uses = 1 category = naval_doctrine }
+		}
+	}
+
+	focus = {
+		id = PRC_ms98_iw_mil_nuclear_triad_094
+		icon = GFX_ms98_focus_prc_fsbj_war_industry
+		prerequisite = { focus = PRC_ms98_iw_mil_zbd04_amphibious }
+		prerequisite = { focus = PRC_ms98_iw_mil_beidou_2_global_net }
+		x = 5
+		y = 15
+		cost = 6
+		ai_will_do = { factor = 90 }
+		available = { always = yes }
+		bypass = {  }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_NAVY_XP FOCUS_FILTER_RESEARCH FOCUS_FILTER_WAR_SUPPORT }
+		completion_reward = {
+			navy_experience = 40
+			add_war_support = 0.05
+			add_tech_bonus = { name = prc_iw_094 bonus = 1.0 uses = 2 category = ss_tech category = nuclear }
+		}
+	}
+
+	focus = {
+		id = PRC_ms98_iw_mil_cyber_space_corps
+		icon = GFX_ms98_focus_prc_fsbj_optical
+		prerequisite = { focus = PRC_ms98_iw_mil_joint_theater_c4isr }
+		x = 1
+		y = 16
+		cost = 5
+		ai_will_do = { factor = 85 }
+		available = { always = yes }
+		bypass = {  }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		completion_reward = {
+			add_tech_bonus = { name = prc_iw_cyber bonus = 0.75 uses = 2 category = electronics category = computing_tech }
+			add_command_power = 40
+		}
+	}
+
+	focus = {
+		id = PRC_ms98_iw_mil_military_civil_fusion
+		icon = GFX_ms98_focus_prc_iw_arsenal
+		prerequisite = { focus = PRC_ms98_iw_mil_nuclear_triad_094 }
+		x = 5
+		y = 16
+		cost = 5
+		ai_will_do = { factor = 95 }
+		available = { always = yes }
+		bypass = {  }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			add_ideas = prc_ms98_iw_military_civil_fusion_idea
+			random_owned_controlled_state = {
+				limit = { is_core_of = PRC }
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = arms_factory level = 2 instant_build = yes }
+			}
+		}
+	}
+
+	focus = {
+		id = PRC_ms98_iw_mil_iron_great_wall_2005
+		icon = GFX_ms98_focus_prc_fsbj_dawn
+		prerequisite = { focus = PRC_ms98_iw_mil_cyber_space_corps }
+		prerequisite = { focus = PRC_ms98_iw_mil_military_civil_fusion }
+		x = 3
+		y = 17
+		cost = 7
+		ai_will_do = { factor = 100 }
+		available = { always = yes }
+		bypass = {  }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_ARMY_XP FOCUS_FILTER_NAVY_XP FOCUS_FILTER_AIR_XP }
+		completion_reward = {
+			add_ideas = prc_ms98_iw_iron_great_wall_idea
+			add_war_support = 0.06
+		}
+	}
+
+	# ==========================================================
+	# EXPANSION III: POST-WAR-1 DOMESTIC & XIAOKANG LEAP (x=8..12, y=12..16)
+	# ==========================================================
+	focus = {
+		id = PRC_ms98_iw_dom_postwar_charter
+		icon = GFX_ms98_focus_prc_iw_relief
+		allow_branch = {
+			has_global_flag = ms98_war1_ended
+		}
+		x = 10
+		y = 12
+		cost = 5
+		ai_will_do = { factor = 90 }
+		available = { always = yes }
+		bypass = {  }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
+		completion_reward = {
+			add_stability = 0.05
+			add_political_power = 80
+		}
+	}
+
+	focus = {
+		id = PRC_ms98_iw_dom_demobilization_jobs
+		icon = GFX_ms98_focus_prc_iw_veterans
+		prerequisite = { focus = PRC_ms98_iw_dom_postwar_charter }
+		x = 8
+		y = 13
+		cost = 5
+		ai_will_do = { factor = 85 }
+		available = { always = yes }
+		bypass = {  }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_STABILITY }
+		completion_reward = {
+			add_stability = 0.05
+			random_owned_controlled_state = {
+				limit = { is_core_of = PRC }
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
+			}
+		}
+	}
+
+	focus = {
+		id = PRC_ms98_iw_dom_coastal_repair_fund
+		icon = GFX_ms98_focus_prc_iw_fiscal
+		prerequisite = { focus = PRC_ms98_iw_dom_postwar_charter }
+		x = 10
+		y = 13
+		cost = 5
+		ai_will_do = { factor = 85 }
+		available = { always = yes }
+		bypass = {  }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			random_owned_controlled_state = {
+				limit = { is_coastal = yes is_core_of = PRC }
+				add_building_construction = { type = infrastructure level = 2 instant_build = yes }
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+			}
+			add_political_power = 50
+		}
+	}
+
+	focus = {
+		id = PRC_ms98_iw_dom_rural_medical_coop
+		icon = GFX_ms98_focus_edu_med
+		prerequisite = { focus = PRC_ms98_iw_dom_postwar_charter }
+		x = 12
+		y = 13
+		cost = 5
+		ai_will_do = { factor = 85 }
+		available = { always = yes }
+		bypass = {  }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_STABILITY FOCUS_FILTER_MANPOWER }
+		completion_reward = {
+			add_stability = 0.06
+			add_manpower = 200000
+			add_political_power = 40
+		}
+	}
+
+	focus = {
+		id = PRC_ms98_iw_dom_yangtze_pearl_mega
+		icon = GFX_ms98_focus_macau_return
+		prerequisite = { focus = PRC_ms98_iw_dom_demobilization_jobs }
+		x = 8
+		y = 14
+		cost = 6
+		ai_will_do = { factor = 90 }
+		available = { always = yes }
+		bypass = {  }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			random_owned_controlled_state = {
+				limit = { is_core_of = PRC }
+				add_extra_state_shared_building_slots = 3
+				add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
+			}
+			random_owned_controlled_state = {
+				limit = { is_core_of = PRC }
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+			}
+		}
+	}
+
+	focus = {
+		id = PRC_ms98_iw_dom_shenzhou_manned_pride
+		icon = GFX_ms98_focus_yandi_prog
+		prerequisite = { focus = PRC_ms98_iw_dom_coastal_repair_fund }
+		x = 10
+		y = 14
+		cost = 5
+		ai_will_do = { factor = 90 }
+		available = { always = yes }
+		bypass = {  }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_STABILITY FOCUS_FILTER_RESEARCH FOCUS_FILTER_WAR_SUPPORT }
+		completion_reward = {
+			add_stability = 0.05
+			add_war_support = 0.05
+			add_tech_bonus = { name = prc_iw_shenzhou bonus = 0.75 uses = 1 category = rocketry }
+		}
+	}
+
+	focus = {
+		id = PRC_ms98_iw_dom_west_power_transmission
+		icon = GFX_ms98_focus_tgd_accel
+		prerequisite = { focus = PRC_ms98_iw_dom_rural_medical_coop }
+		x = 12
+		y = 14
+		cost = 5
+		ai_will_do = { factor = 85 }
+		available = { always = yes }
+		bypass = {  }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			if = {
+				limit = { controls_state = 605 }
+				605 = {
+					add_building_construction = { type = infrastructure level = 2 instant_build = yes }
+					add_extra_state_shared_building_slots = 2
+					add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+				}
+			}
+			else = {
+				random_owned_controlled_state = {
+					limit = { is_core_of = PRC }
+					add_building_construction = { type = infrastructure level = 2 instant_build = yes }
+				}
+			}
+			add_political_power = 40
+		}
+	}
+
+	focus = {
+		id = PRC_ms98_iw_dom_national_broadband_era
+		icon = GFX_ms98_focus_internet_culture
+		prerequisite = { focus = PRC_ms98_iw_dom_yangtze_pearl_mega }
+		prerequisite = { focus = PRC_ms98_iw_dom_shenzhou_manned_pride }
+		x = 9
+		y = 15
+		cost = 5
+		ai_will_do = { factor = 90 }
+		available = { always = yes }
+		bypass = {  }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_RESEARCH FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			add_tech_bonus = { name = prc_iw_broadband bonus = 0.75 uses = 2 category = computing_tech category = industry }
+			random_owned_controlled_state = {
+				limit = { is_core_of = PRC }
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+			}
+		}
+	}
+
+	focus = {
+		id = PRC_ms98_iw_dom_anti_corruption_clean
+		icon = GFX_ms98_focus_rule_of_law
+		prerequisite = { focus = PRC_ms98_iw_dom_shenzhou_manned_pride }
+		prerequisite = { focus = PRC_ms98_iw_dom_west_power_transmission }
+		x = 11
+		y = 15
+		cost = 5
+		ai_will_do = { factor = 90 }
+		available = { always = yes }
+		bypass = {  }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
+		completion_reward = {
+			add_political_power = 120
+			add_stability = 0.06
+		}
+	}
+
+	focus = {
+		id = PRC_ms98_iw_dom_xiaokang_milestone
+		icon = GFX_ms98_focus_prc_iw_phoenix
+		prerequisite = { focus = PRC_ms98_iw_dom_national_broadband_era }
+		prerequisite = { focus = PRC_ms98_iw_dom_anti_corruption_clean }
+		x = 10
+		y = 16
+		cost = 6
+		ai_will_do = { factor = 100 }
+		available = { always = yes }
+		bypass = {  }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_STABILITY FOCUS_FILTER_INDUSTRY FOCUS_FILTER_RESEARCH }
+		completion_reward = {
+			add_ideas = prc_ms98_iw_xiaokang_milestone_idea
+		}
+	}
+
+	# ==========================================================
+	# EXPANSION IV: POST-NATO GLOBAL ALLIANCE STRATEGY (x=39..45, y=12..17)
+	# ==========================================================
+	focus = {
+		id = PRC_ms98_iw_dip_postwar_grand_strategy
+		icon = GFX_ms98_focus_parade_50
+		allow_branch = {
+			has_global_flag = ms98_war1_ended
+		}
+		x = 42
+		y = 12
+		cost = 5
+		ai_will_do = { factor = 95 }
+		available = { always = yes }
+		bypass = {  }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_WAR_SUPPORT }
+		completion_reward = {
+			add_political_power = 90
+			add_war_support = 0.04
+			ms98_fe_ga_prc_leaders_plus_4 = yes
+		}
+	}
+
+	focus = {
+		id = PRC_ms98_iw_dip_europe_decouple
+		icon = GFX_ms98_focus_fra_multipolar_tricolor
+		prerequisite = { focus = PRC_ms98_iw_dip_postwar_grand_strategy }
+		x = 39
+		y = 13
+		cost = 5
+		ai_will_do = { factor = 90 }
+		available = { always = yes }
+		bypass = {  }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			add_political_power = 60
+			if = { limit = { country_exists = FRA } FRA = { add_opinion_modifier = { target = PRC modifier = large_increase } } }
+			if = { limit = { country_exists = GER } GER = { add_opinion_modifier = { target = PRC modifier = large_increase } } }
+			if = { limit = { country_exists = ITA } ITA = { add_opinion_modifier = { target = PRC modifier = large_increase } } }
+			if = { limit = { country_exists = TUR } TUR = { add_opinion_modifier = { target = PRC modifier = large_increase } } }
+			ms98_fe_ga_prc_europe_plus_14 = yes
+		}
+	}
+
+	focus = {
+		id = PRC_ms98_iw_dip_indo_pacific_accord
+		icon = GFX_ms98_focus_kor_miracle_on_the_han_reborn
+		prerequisite = { focus = PRC_ms98_iw_dip_postwar_grand_strategy }
+		x = 41
+		y = 13
+		cost = 5
+		ai_will_do = { factor = 90 }
+		available = { always = yes }
+		bypass = {  }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			add_political_power = 60
+			if = { limit = { country_exists = PAK } PAK = { add_opinion_modifier = { target = PRC modifier = large_increase } } }
+			if = { limit = { country_exists = INS } INS = { add_opinion_modifier = { target = PRC modifier = large_increase } } }
+			if = { limit = { country_exists = VIN } VIN = { add_opinion_modifier = { target = PRC modifier = large_increase } } }
+			ms98_fe_ga_prc_indopac_plus_14 = yes
+		}
+	}
+
+	focus = {
+		id = PRC_ms98_iw_dip_eurasia_energy_belt
+		icon = GFX_ms98_focus_sov_iw_rail
+		prerequisite = { focus = PRC_ms98_iw_dip_postwar_grand_strategy }
+		x = 43
+		y = 13
+		cost = 5
+		ai_will_do = { factor = 90 }
+		available = { always = yes }
+		bypass = {  }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			add_fuel = 60000
+			if = { limit = { country_exists = KAZ } KAZ = { add_opinion_modifier = { target = PRC modifier = large_increase } } }
+			if = { limit = { country_exists = SAU } SAU = { add_opinion_modifier = { target = PRC modifier = large_increase } } }
+			ms98_fe_ga_prc_eurasia_plus_14 = yes
+		}
+	}
+
+	focus = {
+		id = PRC_ms98_iw_dip_americas_south_bridge
+		icon = GFX_ms98_focus_wto_pivot
+		prerequisite = { focus = PRC_ms98_iw_dip_postwar_grand_strategy }
+		x = 45
+		y = 13
+		cost = 5
+		ai_will_do = { factor = 90 }
+		available = { always = yes }
+		bypass = {  }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			add_political_power = 60
+			if = { limit = { country_exists = BRA } BRA = { add_opinion_modifier = { target = PRC modifier = large_increase } } }
+			if = { limit = { country_exists = ARG } ARG = { add_opinion_modifier = { target = PRC modifier = large_increase } } }
+			ms98_fe_ga_prc_americas_plus_14 = yes
+		}
+	}
+
+	focus = {
+		id = PRC_ms98_iw_dip_sco_formal_charter
+		icon = GFX_ms98_focus_sov_siberia_rail_revival
+		prerequisite = { focus = PRC_ms98_iw_dip_europe_decouple focus = PRC_ms98_iw_dip_indo_pacific_accord }
+		x = 40
+		y = 14
+		cost = 5
+		ai_will_do = { factor = 85 }
+		available = { always = yes }
+		bypass = {  }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_ARMY_XP FOCUS_FILTER_STABILITY }
+		completion_reward = {
+			army_experience = 25
+			add_stability = 0.04
+			if = {
+				limit = { has_global_flag = ms98_cw_overhaul_v1_init }
+				add_to_variable = { var = ms98_cw_inf_eurasia value = 1 }
+				clamp_variable = { var = ms98_cw_inf_eurasia min = 0 max = 3 }
+			}
+		}
+	}
+
+	focus = {
+		id = PRC_ms98_iw_dip_rmb_trade_settlement
+		icon = GFX_ms98_focus_hk_defense
+		prerequisite = { focus = PRC_ms98_iw_dip_indo_pacific_accord focus = PRC_ms98_iw_dip_eurasia_energy_belt }
+		x = 42
+		y = 14
+		cost = 5
+		ai_will_do = { factor = 90 }
+		available = { always = yes }
+		bypass = {  }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			add_political_power = 80
+			random_owned_controlled_state = {
+				limit = { is_core_of = PRC }
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
+			}
+		}
+	}
+
+	focus = {
+		id = PRC_ms98_iw_dip_african_renaissance_aid
+		icon = GFX_ms98_focus_energy_corridor
+		prerequisite = { focus = PRC_ms98_iw_dip_eurasia_energy_belt focus = PRC_ms98_iw_dip_americas_south_bridge }
+		x = 44
+		y = 14
+		cost = 5
+		ai_will_do = { factor = 85 }
+		available = { always = yes }
+		bypass = {  }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			add_political_power = 50
+			add_fuel = 30000
+			ms98_fe_ga_prc_africa_plus_10 = yes
+		}
+	}
+
+	focus = {
+		id = PRC_ms98_iw_dip_belt_road_precursor
+		icon = GFX_ms98_focus_prc_iw_grid_rail
+		prerequisite = { focus = PRC_ms98_iw_dip_sco_formal_charter }
+		x = 40
+		y = 15
+		cost = 6
+		ai_will_do = { factor = 90 }
+		available = { always = yes }
+		bypass = {  }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			random_owned_controlled_state = {
+				limit = { is_core_of = PRC }
+				add_building_construction = { type = infrastructure level = 2 instant_build = yes }
+			}
+			ms98_fe_ga_prc_bri_plus_8 = yes
+		}
+	}
+
+	focus = {
+		id = PRC_ms98_iw_dip_global_media_voice
+		icon = GFX_ms98_focus_internet_culture
+		prerequisite = { focus = PRC_ms98_iw_dip_rmb_trade_settlement }
+		x = 42
+		y = 15
+		cost = 5
+		ai_will_do = { factor = 90 }
+		available = { always = yes }
+		bypass = {  }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_WAR_SUPPORT }
+		completion_reward = {
+			add_war_support = 0.05
+			add_political_power = 60
+			hidden_effect = {
+				set_temp_variable = { ms98_fe_delta = 6 }
+				ms98_fe_ga_shift_all_by_temp = yes
+			}
+			custom_effect_tooltip = ms98_fe_ga_all_plus_6_tt
+		}
+	}
+
+	focus = {
+		id = PRC_ms98_iw_dip_maritime_chokepoints
+		icon = GFX_ms98_focus_antiship
+		prerequisite = { focus = PRC_ms98_iw_dip_african_renaissance_aid }
+		x = 44
+		y = 15
+		cost = 5
+		ai_will_do = { factor = 85 }
+		available = { always = yes }
+		bypass = {  }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_NAVY_XP FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			navy_experience = 40
+			random_owned_controlled_state = {
+				limit = { is_coastal = yes is_core_of = PRC }
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = dockyard level = 2 instant_build = yes }
+			}
+			ms98_fe_ga_prc_chokepoints_plus_8 = yes
+		}
+	}
+
+	focus = {
+		id = PRC_ms98_iw_dip_counter_us_remobilization
+		icon = GFX_ms98_focus_prc_d1_shadow_intel
+		prerequisite = { focus = PRC_ms98_iw_dip_belt_road_precursor }
+		prerequisite = { focus = PRC_ms98_iw_dip_global_media_voice }
+		x = 41
+		y = 16
+		cost = 6
+		ai_will_do = { factor = 95 }
+		available = { always = yes }
+		bypass = {  }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			add_political_power = 90
+			hidden_effect = {
+				set_temp_variable = { ms98_fe_delta = 8 }
+				ms98_fe_ga_shift_all_by_temp = yes
+			}
+			custom_effect_tooltip = ms98_fe_ga_all_plus_8_tt
+		}
+	}
+
+	focus = {
+		id = PRC_ms98_iw_dip_new_bretton_woods
+		icon = GFX_ms98_focus_afc_firewall
+		prerequisite = { focus = PRC_ms98_iw_dip_global_media_voice }
+		prerequisite = { focus = PRC_ms98_iw_dip_maritime_chokepoints }
+		x = 43
+		y = 16
+		cost = 6
+		ai_will_do = { factor = 95 }
+		available = { always = yes }
+		bypass = {  }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_STABILITY }
+		completion_reward = {
+			add_stability = 0.05
+			add_political_power = 80
+			random_owned_controlled_state = {
+				limit = { is_core_of = PRC }
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
+			}
+		}
+	}
+
+	focus = {
+		id = PRC_ms98_iw_dip_new_world_architecture
+		icon = GFX_ms98_focus_dawn_2000
+		prerequisite = { focus = PRC_ms98_iw_dip_counter_us_remobilization }
+		prerequisite = { focus = PRC_ms98_iw_dip_new_bretton_woods }
+		x = 42
+		y = 17
+		cost = 7
+		ai_will_do = { factor = 100 }
+		available = { always = yes }
+		bypass = {  }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_WAR_SUPPORT }
+		completion_reward = {
+			add_ideas = prc_ms98_iw_new_world_architecture_idea
+			hidden_effect = {
+				set_temp_variable = { ms98_fe_delta = 10 }
+				ms98_fe_ga_shift_all_by_temp = yes
+			}
+			custom_effect_tooltip = ms98_fe_ga_all_plus_10_tt
+		}
+	}
+
+	# ==========================================================
+	# EXPANSION V: EXTENDED SHARED INTERWAR MODERNIZATION (x=30..36, y=19..21)
+	# ==========================================================
+	focus = {
+		id = PRC_ms98_interwar_civil_aviation_c919
+		icon = GFX_ms98_focus_j11_air
+		prerequisite = { focus = PRC_ms98_interwar_new_century_superpower }
+		x = 30
+		y = 19
+		cost = 5
+		ai_will_do = { factor = 90 }
+		available = { always = yes }
+		bypass = {  }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_RESEARCH }
+		completion_reward = {
+			add_tech_bonus = { name = prc_iw_c919 bonus = 0.75 uses = 2 category = air_equipment }
+			random_owned_controlled_state = {
+				limit = { is_core_of = PRC }
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
+			}
+		}
+	}
+
+	focus = {
+		id = PRC_ms98_interwar_deep_sea_oil_drilling
+		icon = GFX_ms98_focus_yandi_dock
+		prerequisite = { focus = PRC_ms98_interwar_new_century_superpower }
+		x = 33
+		y = 19
+		cost = 5
+		ai_will_do = { factor = 90 }
+		available = { always = yes }
+		bypass = {  }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_NAVY_XP }
+		completion_reward = {
+			add_fuel = 60000
+			navy_experience = 30
+			random_owned_controlled_state = {
+				limit = { is_coastal = yes is_core_of = PRC }
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = dockyard level = 2 instant_build = yes }
+			}
+		}
+	}
+
+	focus = {
+		id = PRC_ms98_interwar_clean_nuclear_grid
+		icon = GFX_ms98_focus_fusion_civil
+		prerequisite = { focus = PRC_ms98_interwar_new_century_superpower }
+		x = 36
+		y = 19
+		cost = 5
+		ai_will_do = { factor = 90 }
+		available = { always = yes }
+		bypass = {  }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_RESEARCH }
+		completion_reward = {
+			add_tech_bonus = { name = prc_iw_nuc_grid bonus = 0.75 uses = 2 category = nuclear }
+			random_owned_controlled_state = {
+				limit = { is_core_of = PRC }
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
+			}
+		}
+	}
+
+	focus = {
+		id = PRC_ms98_interwar_high_speed_rail_net
+		icon = GFX_ms98_focus_prc_iw_grid_rail
+		prerequisite = { focus = PRC_ms98_interwar_civil_aviation_c919 }
+		prerequisite = { focus = PRC_ms98_interwar_deep_sea_oil_drilling }
+		x = 31
+		y = 20
+		cost = 6
+		ai_will_do = { factor = 95 }
+		available = { always = yes }
+		bypass = {  }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_ARMY_XP }
+		completion_reward = {
+			army_experience = 25
+			if = { limit = { controls_state = 608 } 608 = { add_building_construction = { type = infrastructure level = 2 instant_build = yes } } }
+			if = { limit = { controls_state = 613 } 613 = { add_building_construction = { type = infrastructure level = 2 instant_build = yes } } }
+			if = { limit = { controls_state = 592 } 592 = { add_building_construction = { type = infrastructure level = 2 instant_build = yes } } }
+			if = { limit = { controls_state = 605 } 605 = { add_building_construction = { type = infrastructure level = 2 instant_build = yes } } }
+		}
+	}
+
+	focus = {
+		id = PRC_ms98_interwar_semiconductor_sovereignty
+		icon = GFX_ms98_focus_physics_863
+		prerequisite = { focus = PRC_ms98_interwar_deep_sea_oil_drilling }
+		prerequisite = { focus = PRC_ms98_interwar_clean_nuclear_grid }
+		x = 35
+		y = 20
+		cost = 6
+		ai_will_do = { factor = 95 }
+		available = { always = yes }
+		bypass = {  }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_RESEARCH FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			add_tech_bonus = { name = prc_iw_chips bonus = 1.0 uses = 2 category = electronics category = computing_tech }
+			random_owned_controlled_state = {
+				limit = { is_core_of = PRC }
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+			}
+		}
+	}
+
+	focus = {
+		id = PRC_ms98_interwar_decade_of_transformation
+		icon = GFX_ms98_focus_macro_fusion
+		prerequisite = { focus = PRC_ms98_interwar_high_speed_rail_net }
+		prerequisite = { focus = PRC_ms98_interwar_semiconductor_sovereignty }
+		x = 33
+		y = 21
+		cost = 7
+		ai_will_do = { factor = 100 }
+		available = { always = yes }
+		bypass = {  }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_RESEARCH }
+		completion_reward = {
+			add_ideas = prc_ms98_iw_decade_of_transformation_idea
+		}
+	}
+
+	# ==========================================================
+	# EXPANSION VI: POST-WAR-2 ENDGAME ERA (x=14..26, y=30..34)
+	# ==========================================================
+	focus = {
+		id = PRC_ms98_postwar2_pax_sinica_charter
+		icon = GFX_ms98_focus_parade_50
+		allow_branch = {
+			has_global_flag = ms98_war2_ended
+		}
+		x = 20
+		y = 30
+		cost = 5
+		ai_will_do = { factor = 100 }
+		available = { always = yes }
+		bypass = {  }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
+		completion_reward = {
+			add_ideas = prc_ms98_postwar2_pax_sinica_idea
+			add_political_power = 120
+		}
+	}
+
+	focus = {
+		id = PRC_ms98_postwar2_pacific_peace_architecture
+		icon = GFX_ms98_focus_yandi_dock
+		prerequisite = { focus = PRC_ms98_postwar2_pax_sinica_charter }
+		x = 14
+		y = 31
+		cost = 5
+		ai_will_do = { factor = 90 }
+		available = { always = yes }
+		bypass = {  }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_NAVY_XP FOCUS_FILTER_STABILITY }
+		completion_reward = {
+			navy_experience = 50
+			add_stability = 0.05
+			random_owned_controlled_state = {
+				limit = { is_coastal = yes is_core_of = PRC }
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = dockyard level = 2 instant_build = yes }
+			}
+		}
+	}
+
+	focus = {
+		id = PRC_ms98_postwar2_global_reconstruction_bank
+		icon = GFX_ms98_focus_prc_iw_fiscal
+		prerequisite = { focus = PRC_ms98_postwar2_pax_sinica_charter }
+		x = 18
+		y = 31
+		cost = 5
+		ai_will_do = { factor = 90 }
+		available = { always = yes }
+		bypass = {  }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			add_political_power = 100
+			random_owned_controlled_state = {
+				limit = { is_core_of = PRC }
+				add_extra_state_shared_building_slots = 3
+				add_building_construction = { type = industrial_complex level = 3 instant_build = yes }
+			}
+		}
+	}
+
+	focus = {
+		id = PRC_ms98_postwar2_chang_e_lunar_program
+		icon = GFX_ms98_focus_yandi_prog
+		prerequisite = { focus = PRC_ms98_postwar2_pax_sinica_charter }
+		x = 22
+		y = 31
+		cost = 5
+		ai_will_do = { factor = 90 }
+		available = { always = yes }
+		bypass = {  }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_RESEARCH FOCUS_FILTER_STABILITY }
+		completion_reward = {
+			add_stability = 0.06
+			add_tech_bonus = { name = prc_pw2_lunar bonus = 1.0 uses = 2 category = rocketry category = computing_tech }
+		}
+	}
+
+	focus = {
+		id = PRC_ms98_postwar2_veteran_glory_monument
+		icon = GFX_ms98_focus_prc_iw_veterans
+		prerequisite = { focus = PRC_ms98_postwar2_pax_sinica_charter }
+		x = 26
+		y = 31
+		cost = 5
+		ai_will_do = { factor = 90 }
+		available = { always = yes }
+		bypass = {  }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_STABILITY FOCUS_FILTER_WAR_SUPPORT FOCUS_FILTER_MANPOWER }
+		completion_reward = {
+			add_stability = 0.08
+			add_war_support = 0.06
+			add_manpower = 250000
+		}
+	}
+
+	focus = {
+		id = PRC_ms98_postwar2_eurasian_high_speed_ring
+		icon = GFX_ms98_focus_sov_iw_rail
+		prerequisite = { focus = PRC_ms98_postwar2_pacific_peace_architecture focus = PRC_ms98_postwar2_global_reconstruction_bank }
+		x = 15
+		y = 32
+		cost = 5
+		ai_will_do = { factor = 90 }
+		available = { always = yes }
+		bypass = {  }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			random_owned_controlled_state = {
+				limit = { is_core_of = PRC }
+				add_building_construction = { type = infrastructure level = 3 instant_build = yes }
+			}
+			add_fuel = 60000
+		}
+	}
+
+	focus = {
+		id = PRC_ms98_postwar2_rmb_world_anchor
+		icon = GFX_ms98_focus_hk_defense
+		prerequisite = { focus = PRC_ms98_postwar2_global_reconstruction_bank }
+		x = 19
+		y = 32
+		cost = 5
+		ai_will_do = { factor = 90 }
+		available = { always = yes }
+		bypass = {  }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			add_political_power = 90
+			random_owned_controlled_state = {
+				limit = { is_core_of = PRC }
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
+			}
+		}
+	}
+
+	focus = {
+		id = PRC_ms98_postwar2_fusion_quantum_frontier
+		icon = GFX_ms98_focus_macro_fusion
+		prerequisite = { focus = PRC_ms98_postwar2_chang_e_lunar_program }
+		x = 21
+		y = 32
+		cost = 6
+		ai_will_do = { factor = 95 }
+		available = { always = yes }
+		bypass = {  }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		completion_reward = {
+			add_tech_bonus = { name = prc_pw2_fusion bonus = 1.0 uses = 2 category = nuclear category = electronics }
+		}
+	}
+
+	focus = {
+		id = PRC_ms98_postwar2_global_maritime_commons
+		icon = GFX_ms98_focus_antiship
+		prerequisite = { focus = PRC_ms98_postwar2_chang_e_lunar_program focus = PRC_ms98_postwar2_veteran_glory_monument }
+		x = 25
+		y = 32
+		cost = 5
+		ai_will_do = { factor = 90 }
+		available = { always = yes }
+		bypass = {  }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_NAVY_XP FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			navy_experience = 60
+			random_owned_controlled_state = {
+				limit = { is_coastal = yes is_core_of = PRC }
+				add_extra_state_shared_building_slots = 3
+				add_building_construction = { type = dockyard level = 3 instant_build = yes }
+			}
+		}
+	}
+
+	focus = {
+		id = PRC_ms98_postwar2_multipolar_un_reform
+		icon = GFX_ms98_focus_state_council
+		prerequisite = { focus = PRC_ms98_postwar2_eurasian_high_speed_ring }
+		prerequisite = { focus = PRC_ms98_postwar2_rmb_world_anchor }
+		x = 17
+		y = 33
+		cost = 6
+		ai_will_do = { factor = 95 }
+		available = { always = yes }
+		bypass = {  }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
+		completion_reward = {
+			add_political_power = 200
+			add_stability = 0.08
+		}
+	}
+
+	focus = {
+		id = PRC_ms98_postwar2_green_industrial_century
+		icon = GFX_ms98_focus_fusion_civil
+		prerequisite = { focus = PRC_ms98_postwar2_fusion_quantum_frontier }
+		prerequisite = { focus = PRC_ms98_postwar2_global_maritime_commons }
+		x = 23
+		y = 33
+		cost = 6
+		ai_will_do = { factor = 95 }
+		available = { always = yes }
+		bypass = {  }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			random_owned_controlled_state = {
+				limit = { is_core_of = PRC }
+				add_extra_state_shared_building_slots = 3
+				add_building_construction = { type = industrial_complex level = 3 instant_build = yes }
+			}
+		}
+	}
+
+	focus = {
+		id = PRC_ms98_postwar2_millennium_silence_broken
+		icon = GFX_ms98_focus_dawn_2000
+		prerequisite = { focus = PRC_ms98_postwar2_multipolar_un_reform }
+		prerequisite = { focus = PRC_ms98_postwar2_green_industrial_century }
+		x = 20
+		y = 34
+		cost = 7
+		ai_will_do = { factor = 100 }
+		available = { always = yes }
+		bypass = {  }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_INDUSTRY FOCUS_FILTER_RESEARCH }
+		completion_reward = {
+			add_ideas = prc_ms98_postwar2_millennium_dawn_idea
+			add_political_power = 150
 			add_stability = 0.08
 		}
 	}

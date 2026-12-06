@@ -135,6 +135,15 @@ ms98_debug_reset_act3 = {
 	clr_global_flag = ms98_war2_prc_victory
 	clr_global_flag = ms98_d4_shattered
 	clr_global_flag = ms98_postwar_crises_active
+	clr_global_flag = ms98_nato_collapse_s1_scheduled
+	clr_global_flag = ms98_nato_collapse_s2_scheduled
+	clr_global_flag = ms98_nato_fractured
+	clr_global_flag = ms98_nato_stage1_collapsed
+	clr_global_flag = ms98_nato_totally_collapsed
+	clr_global_flag = ms98_ga_unlocked
+	clr_global_flag = ms98_ga_usa_bloc_cooldown
+	clr_global_flag = ms98_ga_prc_dominance_news
+	clr_global_flag = ms98_ga_usa_dominance_news
 	clr_global_flag = ms98_cw_overhaul_v1_init
 	clr_global_flag = ms98_cw_early_war2_lock
 	clr_global_flag = ms98_cw_tension_100_fired
@@ -178,6 +187,14 @@ ms98_debug_reset_act3 = {
 		if = { limit = { has_idea = ms98_prc_postwar_recovery_idea } remove_ideas = ms98_prc_postwar_recovery_idea }
 		if = { limit = { has_idea = ms98_usa_postwar_turmoil_idea } remove_ideas = ms98_usa_postwar_turmoil_idea }
 		if = { limit = { has_idea = ms98_usa_postwar_recovery_idea } remove_ideas = ms98_usa_postwar_recovery_idea }
+		if = { limit = { has_idea = ms98_nato_col_euro_turmoil_idea } remove_ideas = ms98_nato_col_euro_turmoil_idea }
+		if = { limit = { has_idea = ms98_usa_nato_collapse_shock_idea } remove_ideas = ms98_usa_nato_collapse_shock_idea }
+		if = { limit = { has_idea = ms98_nato_rump_crisis_idea } remove_ideas = ms98_nato_rump_crisis_idea }
+		if = { limit = { has_idea = ms98_usa_hegemony_shattered_idea } remove_ideas = ms98_usa_hegemony_shattered_idea }
+		if = { limit = { has_idea = ms98_prc_multipolar_architect_idea } remove_ideas = ms98_prc_multipolar_architect_idea }
+		clr_country_flag = ms98_ga_gui_open
+		if = { limit = { has_dynamic_modifier = { modifier = ms98_ga_prc_bloc_dm } } remove_dynamic_modifier = { modifier = ms98_ga_prc_bloc_dm } }
+		if = { limit = { has_dynamic_modifier = { modifier = ms98_ga_usa_bloc_dm } } remove_dynamic_modifier = { modifier = ms98_ga_usa_bloc_dm } }
 		if = { limit = { has_idea = ms98_nato_eu_postwar_fracture_idea } remove_ideas = ms98_nato_eu_postwar_fracture_idea }
 		if = { limit = { has_idea = ms98_nato_eu_postwar_recovery_idea } remove_ideas = ms98_nato_eu_postwar_recovery_idea }
 		if = { limit = { has_idea = ms98_pacific_allies_shock_idea } remove_ideas = ms98_pacific_allies_shock_idea }
@@ -456,4 +473,206 @@ ms98_debug_complete_active_route = {
 			if = { limit = { NOT = { has_completed_focus = PRC_ms98_d4_phoenix_from_ashes } } complete_national_focus = PRC_ms98_d4_phoenix_from_ashes }
 		}
 	}
+}
+
+# ==============================================================================
+# Map & Frontier Territories Debug Helpers
+# ==============================================================================
+
+ms98_debug_transfer_outer_manchuria_to_prc = {
+	PRC = {
+		transfer_state = 408
+		transfer_state = 409
+		transfer_state = 657
+		transfer_state = 561
+		transfer_state = 560
+		transfer_state = 655
+		transfer_state = 537
+	}
+	ms98_sync_chinese_historical_names = yes
+}
+
+ms98_debug_transfer_all_frontiers_to_prc = {
+	PRC = {
+		# 外东北（7 州）
+		transfer_state = 408
+		transfer_state = 409
+		transfer_state = 657
+		transfer_state = 561
+		transfer_state = 560
+		transfer_state = 655
+		transfer_state = 537
+		# 西南边疆（3 州）
+		transfer_state = 1040
+		transfer_state = 1035
+		transfer_state = 1036
+		# 外西北（7 州）
+		transfer_state = 329
+		transfer_state = 654
+		transfer_state = 586
+		transfer_state = 589
+		transfer_state = 588
+		transfer_state = 732
+		transfer_state = 1038
+		# 蒙古（5 州）
+		transfer_state = 330
+		transfer_state = 817
+		transfer_state = 818
+		transfer_state = 819
+		transfer_state = 820
+		# 台澎金马 / 琉球 / 澳门（3 州）
+		transfer_state = 524
+		transfer_state = 526
+		transfer_state = 729
+	}
+	ms98_sync_chinese_historical_names = yes
+}
+
+ms98_debug_core_controlled_frontiers_prc = {
+	every_state = {
+		limit = {
+			is_controlled_by = PRC
+			NOT = { is_core_of = PRC }
+			OR = {
+				state = 408
+				state = 409
+				state = 657
+				state = 561
+				state = 560
+				state = 655
+				state = 537
+				state = 1035
+				state = 1036
+				state = 329
+				state = 654
+				state = 586
+				state = 589
+				state = 588
+				state = 732
+				state = 1038
+				state = 330
+				state = 817
+				state = 818
+				state = 819
+				state = 820
+				state = 526
+			}
+		}
+		add_core_of = PRC
+	}
+	ms98_sync_chinese_historical_names = yes
+}
+
+ms98_debug_restore_frontiers_1998 = {
+	every_state = {
+		limit = {
+			is_core_of = PRC
+			OR = {
+				state = 408
+				state = 409
+				state = 657
+				state = 561
+				state = 560
+				state = 655
+				state = 537
+				state = 1035
+				state = 1036
+				state = 329
+				state = 654
+				state = 586
+				state = 589
+				state = 588
+				state = 732
+				state = 1038
+				state = 330
+				state = 817
+				state = 818
+				state = 819
+				state = 820
+				state = 526
+			}
+		}
+		remove_core_of = PRC
+	}
+	if = {
+		limit = { country_exists = SOV }
+		SOV = {
+			transfer_state = 408
+			transfer_state = 409
+			transfer_state = 657
+			transfer_state = 561
+			transfer_state = 560
+			transfer_state = 655
+			transfer_state = 537
+			transfer_state = 329
+			transfer_state = 654
+		}
+	}
+	if = {
+		limit = { country_exists = RAJ }
+		RAJ = {
+			transfer_state = 1035
+		}
+	}
+	if = {
+		limit = { country_exists = PRC }
+		PRC = {
+			transfer_state = 1040
+		}
+	}
+	if = {
+		limit = { country_exists = BRM }
+		BRM = {
+			transfer_state = 1036
+		}
+	}
+	if = {
+		limit = { country_exists = KAZ }
+		KAZ = {
+			transfer_state = 586
+			transfer_state = 589
+			transfer_state = 588
+		}
+	}
+	if = {
+		limit = { country_exists = KYR }
+		KYR = {
+			transfer_state = 732
+		}
+	}
+	if = {
+		limit = { country_exists = TAJ }
+		TAJ = {
+			transfer_state = 1038
+		}
+	}
+	if = {
+		limit = { country_exists = MON }
+		MON = {
+			transfer_state = 330
+			transfer_state = 817
+			transfer_state = 818
+			transfer_state = 819
+			transfer_state = 820
+		}
+	}
+	if = {
+		limit = { country_exists = CHI }
+		CHI = {
+			transfer_state = 524
+		}
+	}
+	if = {
+		limit = { country_exists = JAP }
+		JAP = {
+			transfer_state = 526
+		}
+	}
+	if = {
+		limit = { country_exists = POR }
+		POR = {
+			transfer_state = 729
+		}
+	}
+	ms98_sync_chinese_historical_names = yes
 }

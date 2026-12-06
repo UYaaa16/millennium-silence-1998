@@ -859,4 +859,230 @@ focus_tree = {
 			add_political_power = 120
 		}
 	}
+
+	# ==========================================================
+	# EXPANSION: POST-WAR-1 / POST-NATO EUROPEAN STRATEGIC AUTONOMY (x=19..23, y=12..16)
+	# ==========================================================
+	focus = {
+		id = FRA_ms98_p3_gaullist_renaissance
+		icon = GFX_ms98_focus_fra_gaullist_autonomy
+		allow_branch = {
+			has_global_flag = ms98_war1_ended
+		}
+		x = 21
+		y = 12
+		cost = 5
+		ai_will_do = { factor = 95 }
+		available = { always = yes }
+		bypass = {  }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
+		completion_reward = {
+			add_political_power = 80
+			add_stability = 0.04
+		}
+	}
+
+	focus = {
+		id = FRA_ms98_p3_european_defense_pillar
+		icon = GFX_ms98_focus_fra_common_security_charter
+		prerequisite = { focus = FRA_ms98_p3_gaullist_renaissance }
+		mutually_exclusive = { focus = FRA_ms98_p3_pragmatic_eurasian_opening }
+		x = 19
+		y = 13
+		cost = 5
+		ai_will_do = { factor = 85 }
+		available = { always = yes }
+		bypass = {  }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_ARMY_XP }
+		completion_reward = {
+			if = {
+				limit = { has_idea = ms98_nato_col_euro_turmoil_idea }
+				remove_ideas = ms98_nato_col_euro_turmoil_idea
+			}
+			army_experience = 30
+			add_stability = 0.06
+		}
+	}
+
+	focus = {
+		id = FRA_ms98_p3_pragmatic_eurasian_opening
+		icon = GFX_ms98_focus_fra_multipolar_tricolor
+		prerequisite = { focus = FRA_ms98_p3_gaullist_renaissance }
+		mutually_exclusive = { focus = FRA_ms98_p3_european_defense_pillar }
+		x = 23
+		y = 13
+		cost = 5
+		ai_will_do = { factor = 85 }
+		available = { always = yes }
+		bypass = {  }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
+		completion_reward = {
+			if = {
+				limit = { has_idea = ms98_nato_col_euro_turmoil_idea }
+				remove_ideas = ms98_nato_col_euro_turmoil_idea
+			}
+			add_stability = 0.05
+			PRC = { add_opinion_modifier = { target = FRA modifier = large_increase } }
+			hidden_effect = {
+				if = {
+					limit = { has_global_flag = ms98_ga_active }
+					add_to_variable = { var = global.ms98_ga_score_FRA value = 12 }
+					ms98_fe_ga_clamp_and_refresh = yes
+				}
+			}
+			custom_effect_tooltip = ms98_fe_ga_fra_plus_12_tt
+		}
+	}
+
+	focus = {
+		id = FRA_ms98_p3_rafale_f3_mass_line
+		icon = GFX_ms98_focus_fra_rafale_omnirole_wing
+		prerequisite = { focus = FRA_ms98_p3_european_defense_pillar }
+		x = 19
+		y = 14
+		cost = 5
+		ai_will_do = { factor = 90 }
+		available = { always = yes }
+		bypass = {  }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_AIR_XP FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			air_experience = 40
+			add_tech_bonus = { name = fra_p3_rafale bonus = 0.75 uses = 2 category = light_fighter category = air_equipment }
+			random_owned_controlled_state = {
+				limit = { is_core_of = FRA }
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+			}
+		}
+	}
+
+	focus = {
+		id = FRA_ms98_p3_force_de_frappe_modernize
+		icon = GFX_ms98_focus_fra_elysee_defense_mandate
+		prerequisite = { focus = FRA_ms98_p3_european_defense_pillar focus = FRA_ms98_p3_pragmatic_eurasian_opening }
+		x = 21
+		y = 14
+		cost = 5
+		ai_will_do = { factor = 90 }
+		available = { always = yes }
+		bypass = {  }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_RESEARCH FOCUS_FILTER_WAR_SUPPORT }
+		completion_reward = {
+			add_war_support = 0.05
+			add_tech_bonus = { name = fra_p3_frappe bonus = 1.0 uses = 2 category = nuclear category = ss_tech }
+		}
+	}
+
+	focus = {
+		id = FRA_ms98_p3_nuclear_energy_sovereignty
+		icon = GFX_ms98_focus_fra_tgv_and_energy_grid
+		prerequisite = { focus = FRA_ms98_p3_pragmatic_eurasian_opening }
+		x = 23
+		y = 14
+		cost = 5
+		ai_will_do = { factor = 90 }
+		available = { always = yes }
+		bypass = {  }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			add_ideas = fra_ms98_p3_nuclear_sovereignty_idea
+		}
+	}
+
+	focus = {
+		id = FRA_ms98_p3_foreign_legion_rapid_corps
+		icon = GFX_ms98_focus_fra_leclerc_and_projection
+		prerequisite = { focus = FRA_ms98_p3_rafale_f3_mass_line focus = FRA_ms98_p3_force_de_frappe_modernize }
+		x = 19
+		y = 15
+		cost = 5
+		ai_will_do = { factor = 85 }
+		available = { always = yes }
+		bypass = {  }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		completion_reward = {
+			army_experience = 40
+			add_doctrine_cost_reduction = { name = fra_p3_doc cost_reduction = 0.50 uses = 2 category = land_doctrine }
+		}
+	}
+
+	focus = {
+		id = FRA_ms98_p3_ariane_european_space
+		icon = GFX_ms98_focus_fra_state_aerospace_consolidation
+		prerequisite = { focus = FRA_ms98_p3_force_de_frappe_modernize }
+		x = 21
+		y = 15
+		cost = 5
+		ai_will_do = { factor = 90 }
+		available = { always = yes }
+		bypass = {  }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		completion_reward = {
+			add_tech_bonus = { name = fra_p3_ariane bonus = 0.75 uses = 2 category = rocketry category = electronics }
+		}
+	}
+
+	focus = {
+		id = FRA_ms98_p3_francophonie_mediterranean
+		icon = GFX_ms98_focus_fra_francophone_security_net
+		prerequisite = { focus = FRA_ms98_p3_nuclear_energy_sovereignty focus = FRA_ms98_p3_force_de_frappe_modernize }
+		x = 23
+		y = 15
+		cost = 5
+		ai_will_do = { factor = 85 }
+		available = { always = yes }
+		bypass = {  }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_NAVY_XP }
+		completion_reward = {
+			add_political_power = 70
+			navy_experience = 30
+		}
+	}
+
+	focus = {
+		id = FRA_ms98_p3_sovereign_tricolor_century
+		icon = GFX_ms98_focus_fra_iw_restored
+		prerequisite = { focus = FRA_ms98_p3_ariane_european_space }
+		prerequisite = { focus = FRA_ms98_p3_foreign_legion_rapid_corps focus = FRA_ms98_p3_francophonie_mediterranean }
+		x = 21
+		y = 16
+		cost = 6
+		ai_will_do = { factor = 100 }
+		available = { always = yes }
+		bypass = {  }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY FOCUS_FILTER_RESEARCH }
+		completion_reward = {
+			add_ideas = fra_ms98_p3_sovereign_tricolor_idea
+		}
+	}
 }

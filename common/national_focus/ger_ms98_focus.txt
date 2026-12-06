@@ -853,4 +853,249 @@ focus_tree = {
 			add_political_power = 120
 		}
 	}
+
+	# ==========================================================
+	# EXPANSION: POST-WAR-1 / POST-NATO GERMANY & EUROPEAN ENGINE (x=19..23, y=12..16)
+	# ==========================================================
+	focus = {
+		id = GER_ms98_p3_berlin_post_nato_crossroads
+		icon = GFX_ms98_focus_ger_berlin_republic_dawn
+		allow_branch = {
+			has_global_flag = ms98_war1_ended
+		}
+		x = 21
+		y = 12
+		cost = 5
+		ai_will_do = { factor = 95 }
+		available = { always = yes }
+		bypass = {  }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
+		completion_reward = {
+			add_political_power = 80
+			add_stability = 0.04
+		}
+	}
+
+	focus = {
+		id = GER_ms98_p3_new_ostpolitik_eurasia
+		icon = GFX_ms98_focus_ger_normality_foreign_policy
+		prerequisite = { focus = GER_ms98_p3_berlin_post_nato_crossroads }
+		mutually_exclusive = { focus = GER_ms98_p3_continental_defense_fortress }
+		x = 19
+		y = 13
+		cost = 5
+		ai_will_do = { factor = 85 }
+		available = { always = yes }
+		bypass = {  }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			if = {
+				limit = { has_idea = ms98_nato_col_euro_turmoil_idea }
+				remove_ideas = ms98_nato_col_euro_turmoil_idea
+			}
+			add_ideas = ger_ms98_p3_eurasian_corridor_idea
+			hidden_effect = {
+				if = {
+					limit = { has_global_flag = ms98_ga_active }
+					add_to_variable = { var = global.ms98_ga_score_GER value = 12 }
+					ms98_fe_ga_clamp_and_refresh = yes
+				}
+			}
+			custom_effect_tooltip = ms98_fe_ga_ger_plus_12_tt
+		}
+	}
+
+	focus = {
+		id = GER_ms98_p3_continental_defense_fortress
+		icon = GFX_ms98_focus_ger_berlin_chancellery_order
+		prerequisite = { focus = GER_ms98_p3_berlin_post_nato_crossroads }
+		mutually_exclusive = { focus = GER_ms98_p3_new_ostpolitik_eurasia }
+		x = 23
+		y = 13
+		cost = 5
+		ai_will_do = { factor = 85 }
+		available = { always = yes }
+		bypass = {  }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_ARMY_XP FOCUS_FILTER_WAR_SUPPORT }
+		completion_reward = {
+			if = {
+				limit = { has_idea = ms98_nato_col_euro_turmoil_idea }
+				remove_ideas = ms98_nato_col_euro_turmoil_idea
+			}
+			army_experience = 35
+			add_war_support = 0.05
+			hidden_effect = {
+				if = {
+					limit = { has_global_flag = ms98_ga_active }
+					add_to_variable = { var = global.ms98_ga_score_GER value = -10 }
+					ms98_fe_ga_clamp_and_refresh = yes
+				}
+			}
+			custom_effect_tooltip = ms98_fe_ga_ger_minus_10_tt
+		}
+	}
+
+	focus = {
+		id = GER_ms98_p3_agenda_2010_industrial
+		icon = GFX_ms98_focus_ger_schroder_red_green_agenda
+		prerequisite = { focus = GER_ms98_p3_new_ostpolitik_eurasia }
+		x = 19
+		y = 14
+		cost = 5
+		ai_will_do = { factor = 90 }
+		available = { always = yes }
+		bypass = {  }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			random_owned_controlled_state = {
+				limit = { is_core_of = GER }
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
+			}
+		}
+	}
+
+	focus = {
+		id = GER_ms98_p3_rheinmetall_panzer_surge
+		icon = GFX_ms98_focus_ger_leopard2_a5_panzerkorps
+		prerequisite = { focus = GER_ms98_p3_new_ostpolitik_eurasia focus = GER_ms98_p3_continental_defense_fortress }
+		x = 21
+		y = 14
+		cost = 5
+		ai_will_do = { factor = 90 }
+		available = { always = yes }
+		bypass = {  }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_ARMY_XP FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			army_experience = 35
+			add_tech_bonus = { name = ger_p3_armor bonus = 0.75 uses = 2 category = armor }
+			random_owned_controlled_state = {
+				limit = { is_core_of = GER }
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+			}
+		}
+	}
+
+	focus = {
+		id = GER_ms98_p3_baltic_type212_navy
+		icon = GFX_ms98_focus_ger_baltic_nordic_naval_guard
+		prerequisite = { focus = GER_ms98_p3_continental_defense_fortress }
+		x = 23
+		y = 14
+		cost = 5
+		ai_will_do = { factor = 85 }
+		available = { always = yes }
+		bypass = {  }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_NAVY_XP FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			navy_experience = 35
+			add_tech_bonus = { name = ger_p3_212 bonus = 0.75 uses = 1 category = ss_tech }
+			random_owned_controlled_state = {
+				limit = { is_coastal = yes is_core_of = GER }
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = dockyard level = 2 instant_build = yes }
+			}
+		}
+	}
+
+	focus = {
+		id = GER_ms98_p3_euro_corps_franco_german
+		icon = GFX_ms98_focus_ger_eu_rapid_corps_leadership
+		prerequisite = { focus = GER_ms98_p3_agenda_2010_industrial focus = GER_ms98_p3_rheinmetall_panzer_surge }
+		x = 19
+		y = 15
+		cost = 5
+		ai_will_do = { factor = 90 }
+		available = { always = yes }
+		bypass = {  }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		completion_reward = {
+			army_experience = 35
+			add_doctrine_cost_reduction = { name = ger_p3_doc cost_reduction = 0.50 uses = 2 category = land_doctrine }
+		}
+	}
+
+	focus = {
+		id = GER_ms98_p3_mittelstand_precision_tech
+		icon = GFX_ms98_focus_ger_mittelstand_innovation_surge
+		prerequisite = { focus = GER_ms98_p3_rheinmetall_panzer_surge }
+		x = 21
+		y = 15
+		cost = 5
+		ai_will_do = { factor = 90 }
+		available = { always = yes }
+		bypass = {  }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		completion_reward = {
+			add_tech_bonus = { name = ger_p3_tech bonus = 0.75 uses = 2 category = industry category = electronics }
+		}
+	}
+
+	focus = {
+		id = GER_ms98_p3_nordic_alpine_energy_net
+		icon = GFX_ms98_focus_ger_ruhr_baden_high_tech
+		prerequisite = { focus = GER_ms98_p3_baltic_type212_navy focus = GER_ms98_p3_rheinmetall_panzer_surge }
+		x = 23
+		y = 15
+		cost = 5
+		ai_will_do = { factor = 85 }
+		available = { always = yes }
+		bypass = {  }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			add_fuel = 50000
+			random_owned_controlled_state = {
+				limit = { is_core_of = GER }
+				add_building_construction = { type = infrastructure level = 2 instant_build = yes }
+			}
+		}
+	}
+
+	focus = {
+		id = GER_ms98_p3_heart_of_new_europe
+		icon = GFX_ms98_focus_ger_iw_engine
+		prerequisite = { focus = GER_ms98_p3_mittelstand_precision_tech }
+		prerequisite = { focus = GER_ms98_p3_euro_corps_franco_german focus = GER_ms98_p3_nordic_alpine_energy_net }
+		x = 21
+		y = 16
+		cost = 6
+		ai_will_do = { factor = 100 }
+		available = { always = yes }
+		bypass = {  }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_RESEARCH FOCUS_FILTER_STABILITY }
+		completion_reward = {
+			add_ideas = ger_ms98_p3_heart_of_europe_idea
+		}
+	}
 }

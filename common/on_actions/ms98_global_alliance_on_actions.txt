@@ -1,0 +1,17 @@
+on_actions = {
+	on_weekly_PRC = {
+		effect = {
+			if = {
+				limit = { has_global_flag = ms98_ga_unlocked }
+				ms98_ga_ensure_usa_rival_bloc = yes
+				ms98_ga_recalculate_all = yes
+				add_to_variable = { global.ms98_ga_ai_tick = 1 }
+				if = {
+					limit = { check_variable = { var = global.ms98_ga_ai_tick value = 2 compare = greater_than_or_equals } }
+					set_variable = { global.ms98_ga_ai_tick = 0 }
+					ms98_ga_ai_rival_pulse = yes
+				}
+			}
+		}
+	}
+}

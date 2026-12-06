@@ -1,0 +1,181 @@
+scripted_gui = {
+	ms98_ga_topbar_btn_gui = {
+		context_type = player_context
+		parent_window_name = "topbar"
+		window_name = "ms98_ga_topbar_btn_window"
+
+		visible = {
+			has_global_flag = ms98_ga_unlocked
+			OR = {
+				tag = PRC
+				tag = USA
+				is_ai = no
+			}
+		}
+
+		effects = {
+			ms98_ga_topbar_toggle_btn_click = {
+				ms98_ga_recalculate_all = yes
+				if = {
+					limit = { has_country_flag = ms98_ga_gui_open }
+					clr_country_flag = ms98_ga_gui_open
+				}
+				else = {
+					set_country_flag = ms98_ga_gui_open
+				}
+			}
+		}
+	}
+
+	ms98_global_alliance_main_gui = {
+		context_type = player_context
+		window_name = "ms98_global_alliance_main_window"
+
+		visible = {
+			has_global_flag = ms98_ga_unlocked
+			has_country_flag = ms98_ga_gui_open
+		}
+
+		effects = {
+			ms98_ga_close_btn_click = {
+				clr_country_flag = ms98_ga_gui_open
+			}
+
+			ms98_ga_card_FRA_btn_click = { set_variable = { global.ms98_ga_selected_idx = 1 } }
+			ms98_ga_card_GER_btn_click = { set_variable = { global.ms98_ga_selected_idx = 2 } }
+			ms98_ga_card_ITA_btn_click = { set_variable = { global.ms98_ga_selected_idx = 3 } }
+			ms98_ga_card_TUR_btn_click = { set_variable = { global.ms98_ga_selected_idx = 4 } }
+			ms98_ga_card_RAJ_btn_click = { set_variable = { global.ms98_ga_selected_idx = 5 } }
+			ms98_ga_card_PAK_btn_click = { set_variable = { global.ms98_ga_selected_idx = 6 } }
+			ms98_ga_card_INS_btn_click = { set_variable = { global.ms98_ga_selected_idx = 7 } }
+			ms98_ga_card_VIN_btn_click = { set_variable = { global.ms98_ga_selected_idx = 8 } }
+			ms98_ga_card_KAZ_btn_click = { set_variable = { global.ms98_ga_selected_idx = 9 } }
+			ms98_ga_card_SAU_btn_click = { set_variable = { global.ms98_ga_selected_idx = 10 } }
+			ms98_ga_card_EGY_btn_click = { set_variable = { global.ms98_ga_selected_idx = 11 } }
+			ms98_ga_card_SAF_btn_click = { set_variable = { global.ms98_ga_selected_idx = 12 } }
+			ms98_ga_card_BRA_btn_click = { set_variable = { global.ms98_ga_selected_idx = 13 } }
+			ms98_ga_card_ARG_btn_click = { set_variable = { global.ms98_ga_selected_idx = 14 } }
+			ms98_ga_card_MEX_btn_click = { set_variable = { global.ms98_ga_selected_idx = 15 } }
+			ms98_ga_card_CAN_btn_click = { set_variable = { global.ms98_ga_selected_idx = 16 } }
+
+			ms98_ga_act_econ_btn_click = {
+				add_to_variable = { ms98_treasury = -30 }
+				ms98_econ_recalculate = yes
+				set_country_flag = { flag = ms98_ga_econ_cd days = 20 value = 1 }
+				set_temp_variable = { ms98_ga_delta = 14 }
+				ms98_ga_apply_selected_delta = yes
+			}
+
+			ms98_ga_act_arms_btn_click = {
+				add_command_power = -15
+				army_experience = -10
+				set_country_flag = { flag = ms98_ga_arms_cd days = 20 value = 1 }
+				set_temp_variable = { ms98_ga_delta = 12 }
+				ms98_ga_apply_selected_delta = yes
+			}
+
+			ms98_ga_act_diplo_btn_click = {
+				add_political_power = -30
+				set_country_flag = { flag = ms98_ga_diplo_cd days = 20 value = 1 }
+				set_temp_variable = { ms98_ga_delta = 18 }
+				ms98_ga_apply_selected_delta = yes
+			}
+
+			ms98_ga_act_intel_btn_click = {
+				add_political_power = -20
+				add_command_power = -15
+				set_country_flag = { flag = ms98_ga_intel_cd days = 25 value = 1 }
+				set_temp_variable = { ms98_ga_delta = 15 }
+				ms98_ga_apply_selected_delta = yes
+			}
+
+			ms98_ga_act_blitz_btn_click = {
+				add_political_power = -50
+				add_to_variable = { ms98_treasury = -35 }
+				ms98_econ_recalculate = yes
+				set_country_flag = { flag = ms98_ga_blitz_cd days = 45 value = 1 }
+				ms98_ga_apply_region_blitz = yes
+			}
+
+			ms98_ga_act_recruit_btn_click = {
+				add_political_power = -40
+				set_country_flag = { flag = ms98_ga_recruit_cd days = 15 value = 1 }
+				ms98_ga_formalize_or_flip_selected = yes
+			}
+		}
+
+		triggers = {
+			ms98_ga_sel_FRA_icon_visible = { check_variable = { var = global.ms98_ga_selected_idx value = 1 compare = equals } }
+			ms98_ga_sel_GER_icon_visible = { check_variable = { var = global.ms98_ga_selected_idx value = 2 compare = equals } }
+			ms98_ga_sel_ITA_icon_visible = { check_variable = { var = global.ms98_ga_selected_idx value = 3 compare = equals } }
+			ms98_ga_sel_TUR_icon_visible = { check_variable = { var = global.ms98_ga_selected_idx value = 4 compare = equals } }
+			ms98_ga_sel_RAJ_icon_visible = { check_variable = { var = global.ms98_ga_selected_idx value = 5 compare = equals } }
+			ms98_ga_sel_PAK_icon_visible = { check_variable = { var = global.ms98_ga_selected_idx value = 6 compare = equals } }
+			ms98_ga_sel_INS_icon_visible = { check_variable = { var = global.ms98_ga_selected_idx value = 7 compare = equals } }
+			ms98_ga_sel_VIN_icon_visible = { check_variable = { var = global.ms98_ga_selected_idx value = 8 compare = equals } }
+			ms98_ga_sel_KAZ_icon_visible = { check_variable = { var = global.ms98_ga_selected_idx value = 9 compare = equals } }
+			ms98_ga_sel_SAU_icon_visible = { check_variable = { var = global.ms98_ga_selected_idx value = 10 compare = equals } }
+			ms98_ga_sel_EGY_icon_visible = { check_variable = { var = global.ms98_ga_selected_idx value = 11 compare = equals } }
+			ms98_ga_sel_SAF_icon_visible = { check_variable = { var = global.ms98_ga_selected_idx value = 12 compare = equals } }
+			ms98_ga_sel_BRA_icon_visible = { check_variable = { var = global.ms98_ga_selected_idx value = 13 compare = equals } }
+			ms98_ga_sel_ARG_icon_visible = { check_variable = { var = global.ms98_ga_selected_idx value = 14 compare = equals } }
+			ms98_ga_sel_MEX_icon_visible = { check_variable = { var = global.ms98_ga_selected_idx value = 15 compare = equals } }
+			ms98_ga_sel_CAN_icon_visible = { check_variable = { var = global.ms98_ga_selected_idx value = 16 compare = equals } }
+
+			ms98_ga_act_econ_btn_click_enabled = {
+				OR = { tag = PRC tag = USA }
+				check_variable = { var = ms98_treasury value = 30 compare = greater_than_or_equals }
+				NOT = { has_country_flag = ms98_ga_econ_cd }
+			}
+			ms98_ga_act_arms_btn_click_enabled = {
+				OR = { tag = PRC tag = USA }
+				command_power > 14
+				has_army_experience > 9
+				NOT = { has_country_flag = ms98_ga_arms_cd }
+			}
+			ms98_ga_act_diplo_btn_click_enabled = {
+				OR = { tag = PRC tag = USA }
+				has_political_power > 29
+				NOT = { has_country_flag = ms98_ga_diplo_cd }
+			}
+			ms98_ga_act_intel_btn_click_enabled = {
+				OR = { tag = PRC tag = USA }
+				has_political_power > 19
+				command_power > 14
+				NOT = { has_country_flag = ms98_ga_intel_cd }
+			}
+			ms98_ga_act_blitz_btn_click_enabled = {
+				OR = { tag = PRC tag = USA }
+				has_political_power > 49
+				check_variable = { var = ms98_treasury value = 35 compare = greater_than_or_equals }
+				NOT = { has_country_flag = ms98_ga_blitz_cd }
+			}
+			ms98_ga_act_recruit_btn_click_enabled = {
+				OR = { tag = PRC tag = USA }
+				has_political_power > 39
+				NOT = { has_country_flag = ms98_ga_recruit_cd }
+				ms98_ga_can_recruit_selected = yes
+			}
+		}
+
+		properties = {
+			ms98_ga_global_bar = { frame = global.ms98_ga_global_frame }
+			ms98_ga_bar_FRA = { frame = global.ms98_ga_frame_FRA }
+			ms98_ga_bar_GER = { frame = global.ms98_ga_frame_GER }
+			ms98_ga_bar_ITA = { frame = global.ms98_ga_frame_ITA }
+			ms98_ga_bar_TUR = { frame = global.ms98_ga_frame_TUR }
+			ms98_ga_bar_RAJ = { frame = global.ms98_ga_frame_RAJ }
+			ms98_ga_bar_PAK = { frame = global.ms98_ga_frame_PAK }
+			ms98_ga_bar_INS = { frame = global.ms98_ga_frame_INS }
+			ms98_ga_bar_VIN = { frame = global.ms98_ga_frame_VIN }
+			ms98_ga_bar_KAZ = { frame = global.ms98_ga_frame_KAZ }
+			ms98_ga_bar_SAU = { frame = global.ms98_ga_frame_SAU }
+			ms98_ga_bar_EGY = { frame = global.ms98_ga_frame_EGY }
+			ms98_ga_bar_SAF = { frame = global.ms98_ga_frame_SAF }
+			ms98_ga_bar_BRA = { frame = global.ms98_ga_frame_BRA }
+			ms98_ga_bar_ARG = { frame = global.ms98_ga_frame_ARG }
+			ms98_ga_bar_MEX = { frame = global.ms98_ga_frame_MEX }
+			ms98_ga_bar_CAN = { frame = global.ms98_ga_frame_CAN }
+		}
+	}
+}

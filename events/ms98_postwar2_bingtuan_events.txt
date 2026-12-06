@@ -1,0 +1,19 @@
+add_namespace = ms98_pw2_corps
+
+country_event = {
+	id = ms98_pw2_corps.1
+	title = ms98_pw2_corps.1.t
+	desc = ms98_pw2_corps.1.d
+	picture = GFX_report_event_ms98_parade50
+
+	is_triggered_only = yes
+
+	option = {
+		name = ms98_pw2_corps.1.a
+		if = {
+			limit = { NOT = { has_variable = global.ms98_pw2_corps_count } }
+			set_variable = { var = global.ms98_pw2_corps_count value = 0 }
+		}
+		custom_effect_tooltip = ms98_pw2_corps_unlocked_tt
+	}
+}

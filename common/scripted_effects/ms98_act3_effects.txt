@@ -28,6 +28,14 @@ ms98_act3_cleanup_war1_spirits = {
 			limit = { has_idea = ms98_sov_liaoning_blitz_idea }
 			remove_ideas = ms98_sov_liaoning_blitz_idea
 		}
+		if = {
+			limit = { has_idea = ms98_fsbj_8for1_tactics_idea }
+			remove_ideas = ms98_fsbj_8for1_tactics_idea
+		}
+		if = {
+			limit = { has_idea = ms98_fsbj_8for1_nato_attrition_idea }
+			remove_ideas = ms98_fsbj_8for1_nato_attrition_idea
+		}
 	}
 }
 
@@ -39,12 +47,23 @@ ms98_trigger_war1_prc_victory = {
 		}
 		set_global_flag = ms98_war1_ended
 		set_global_flag = ms98_war1_prc_victory
+		if = {
+			limit = {
+				439 = {
+					OR = {
+						is_controlled_by = PRC
+						controller = { is_in_faction_with = PRC }
+					}
+				}
+			}
+			set_global_flag = ms98_war1_prc_took_delhi
+		}
 		set_global_flag = ms98_interwar_active
-		set_global_flag = { flag = ms98_interwar_truce_active days = 900 value = 1 }
-		set_global_flag = { flag = ms98_interwar_escalation_cooldown days = 1640 value = 1 }
-		set_global_flag = ms98_interwar_pacing_v2_synced
-		news_event = { id = ms98_interwar_exp.1 days = 450 }
-		news_event = { id = ms98_interwar_exp.2 days = 900 }
+		set_global_flag = { flag = ms98_interwar_truce_active days = 1825 value = 1 }
+		set_global_flag = { flag = ms98_interwar_escalation_cooldown days = 2920 value = 1 }
+		set_global_flag = ms98_interwar_pacing_v3_synced
+		news_event = { id = ms98_interwar_exp.1 days = 730 }
+		news_event = { id = ms98_interwar_exp.2 days = 1825 }
 		ms98_act3_cleanup_war1_spirits = yes
 		ms98_cw_init_interwar_coldwar = yes
 
@@ -66,6 +85,52 @@ ms98_trigger_war1_prc_victory = {
 					has_war_with = PRK
 				}
 				white_peace = PRK
+			}
+		}
+		else = {
+			every_state = {
+				limit = {
+					is_core_of = PRK
+					OR = {
+						is_owned_by = KOR
+						is_owned_by = USA
+						is_owned_by = JAP
+					}
+				}
+				PRK = { transfer_state = PREV }
+			}
+		}
+
+		if = {
+			limit = {
+				country_exists = PRK
+			}
+			every_state = {
+				limit = {
+					OR = {
+						is_owned_by = KOR
+						is_core_of = KOR
+					}
+				}
+				add_core_of = PRK
+			}
+			if = {
+				limit = { country_exists = KOR }
+				PRK = {
+					annex_country = {
+						target = KOR
+						transfer_troops = no
+					}
+				}
+			}
+			else = {
+				every_state = {
+					limit = {
+						is_core_of = KOR
+						NOT = { is_owned_by = PRK }
+					}
+					PRK = { transfer_state = PREV }
+				}
 			}
 		}
 
@@ -101,6 +166,17 @@ ms98_trigger_war1_prc_victory = {
 			limit = { country_exists = SOV }
 			SOV = { country_event = { id = ms98_rus_cw.10 days = 20 } }
 		}
+		ms98_schedule_nato_collapse_stage1 = yes
+		if = {
+			limit = { has_global_flag = ms98_war1_prc_took_delhi }
+			ms98_create_north_india_bingtuan = yes
+			PRC = { country_event = { id = ms98_act3.60 days = 2 } }
+		}
+		else_if = {
+			limit = { country_exists = RAJ }
+			ms98_demilitarize_north_india = yes
+			PRC = { country_event = { id = ms98_act3.61 days = 2 } }
+		}
 	}
 }
 
@@ -124,6 +200,106 @@ ms98_annex_outer_manchuria_direct = {
 		}
 	}
 	ms98_sync_chinese_historical_names = yes
+}
+
+ms98_create_north_india_bingtuan = {
+	if = {
+		limit = { NOT = { has_global_flag = ms98_ind_bingtuan_done } }
+		set_global_flag = ms98_ind_bingtuan_done
+		clr_global_flag = ms98_north_india_dmz_active
+		if = {
+			limit = {
+				country_exists = RAJ
+				429 = { is_owned_by = RAJ }
+			}
+			RAJ = { set_capital = { state = 429 } }
+		}
+		KAS = {
+			if = { limit = { has_war_with = PRC } white_peace = PRC }
+			if = { limit = { is_in_faction = yes } leave_faction = yes }
+		}
+		every_state = {
+			limit = {
+				OR = {
+					state = 439
+					state = 441
+					state = 986
+					state = 438
+					state = 435
+					state = 431
+					state = 985
+					state = 432
+					state = 990
+					state = 433
+					state = 991
+				}
+			}
+			set_demilitarized_zone = no
+			add_core_of = KAS
+			if = {
+				limit = { NOT = { is_owned_by = KAS } }
+				KAS = { transfer_state = PREV }
+			}
+		}
+		if = {
+			limit = { 1035 = { NOT = { is_owned_by = PRC } } }
+			1035 = {
+				set_demilitarized_zone = no
+				add_core_of = KAS
+				if = {
+					limit = { NOT = { is_owned_by = KAS } }
+					KAS = { transfer_state = PREV }
+				}
+			}
+		}
+		KAS = {
+			if = { limit = { 439 = { is_owned_by = KAS } } set_capital = { state = 439 } }
+			set_politics = { ruling_party = communism elections_allowed = no }
+			set_popularities = { communism = 76 democratic = 14 neutrality = 8 fascism = 2 }
+			create_country_leader = {
+				name = "ms98_IND_bingtuan_committee"
+				picture = "gfx/leaders/PRC/portrait_ms98_PRC_fu_quanyou.png"
+				expire = "2025.1.1"
+				ideology = marxism
+			}
+			set_cosmetic_tag = MS98_IND_BINGTUAN
+			set_country_flag = ms98_is_pw2_bingtuan_subject
+			if = {
+				limit = { NOT = { has_idea = ms98_bingtuan_corps_idea } }
+				add_ideas = ms98_bingtuan_corps_idea
+			}
+		}
+		PRC = {
+			puppet = KAS
+			if = { limit = { is_faction_leader = yes } add_to_faction = KAS }
+		}
+		add_to_variable = { var = global.ms98_pw2_corps_count value = 1 }
+		ms98_pw2_refresh_corps_network = yes
+	}
+}
+
+ms98_demilitarize_north_india = {
+	set_global_flag = ms98_north_india_dmz_active
+	every_state = {
+		limit = {
+			OR = {
+				state = 439
+				state = 441
+				state = 986
+				state = 438
+				state = 435
+				state = 431
+				state = 985
+				state = 432
+				state = 990
+				state = 433
+				state = 991
+				state = 1035
+			}
+			is_owned_by = RAJ
+		}
+		set_demilitarized_zone = yes
+	}
 }
 
 ms98_annex_mongolia_direct = {
@@ -207,6 +383,106 @@ ms98_create_outer_manchuria_bingtuan = {
 	ms98_sync_chinese_historical_names = yes
 }
 
+ms98_create_north_india_bingtuan = {
+	if = {
+		limit = { NOT = { has_global_flag = ms98_ind_bingtuan_done } }
+		set_global_flag = ms98_ind_bingtuan_done
+		clr_global_flag = ms98_north_india_dmz_active
+		if = {
+			limit = {
+				country_exists = RAJ
+				429 = { is_owned_by = RAJ }
+			}
+			RAJ = { set_capital = { state = 429 } }
+		}
+		KAS = {
+			if = { limit = { has_war_with = PRC } white_peace = PRC }
+			if = { limit = { is_in_faction = yes } leave_faction = yes }
+		}
+		every_state = {
+			limit = {
+				OR = {
+					state = 439
+					state = 441
+					state = 986
+					state = 438
+					state = 435
+					state = 431
+					state = 985
+					state = 432
+					state = 990
+					state = 433
+					state = 991
+				}
+			}
+			set_demilitarized_zone = no
+			add_core_of = KAS
+			if = {
+				limit = { NOT = { is_owned_by = KAS } }
+				KAS = { transfer_state = PREV }
+			}
+		}
+		if = {
+			limit = { 1035 = { NOT = { is_owned_by = PRC } } }
+			1035 = {
+				set_demilitarized_zone = no
+				add_core_of = KAS
+				if = {
+					limit = { NOT = { is_owned_by = KAS } }
+					KAS = { transfer_state = PREV }
+				}
+			}
+		}
+		KAS = {
+			if = { limit = { 439 = { is_owned_by = KAS } } set_capital = { state = 439 } }
+			set_politics = { ruling_party = communism elections_allowed = no }
+			set_popularities = { communism = 76 democratic = 14 neutrality = 8 fascism = 2 }
+			create_country_leader = {
+				name = "ms98_IND_bingtuan_committee"
+				picture = "gfx/leaders/PRC/portrait_ms98_PRC_fu_quanyou.png"
+				expire = "2025.1.1"
+				ideology = marxism
+			}
+			set_cosmetic_tag = MS98_IND_BINGTUAN
+			set_country_flag = ms98_is_pw2_bingtuan_subject
+			if = {
+				limit = { NOT = { has_idea = ms98_bingtuan_corps_idea } }
+				add_ideas = ms98_bingtuan_corps_idea
+			}
+		}
+		PRC = {
+			puppet = KAS
+			if = { limit = { is_faction_leader = yes } add_to_faction = KAS }
+		}
+		add_to_variable = { var = global.ms98_pw2_corps_count value = 1 }
+		ms98_pw2_refresh_corps_network = yes
+	}
+}
+
+ms98_demilitarize_north_india = {
+	set_global_flag = ms98_north_india_dmz_active
+	every_state = {
+		limit = {
+			OR = {
+				state = 439
+				state = 441
+				state = 986
+				state = 438
+				state = 435
+				state = 431
+				state = 985
+				state = 432
+				state = 990
+				state = 433
+				state = 991
+				state = 1035
+			}
+			is_owned_by = RAJ
+		}
+		set_demilitarized_zone = yes
+	}
+}
+
 ms98_create_mongolia_bingtuan = {
 	MON = {
 		if = {
@@ -255,6 +531,13 @@ ms98_create_mongolia_bingtuan = {
 			ideology = marxism
 		}
 		set_cosmetic_tag = MS98_MON_BINGTUAN
+		remove_ideas = {
+			ms98_nato_challenge_standard_idea
+			ms98_nato_challenge_hard_idea
+			ms98_nato_challenge_very_hard_idea
+			ms98_nato_challenge_nightmare_idea
+			ms98_nato_beachhead_supply_idea
+		}
 		if = {
 			limit = { NOT = { has_idea = ms98_bingtuan_corps_idea } }
 			add_ideas = ms98_bingtuan_corps_idea
@@ -339,11 +622,11 @@ ms98_trigger_war1_prc_defeat = {
 		set_global_flag = ms98_war1_ended
 		set_global_flag = ms98_war1_prc_defeat
 		set_global_flag = ms98_interwar_active
-		set_global_flag = { flag = ms98_interwar_truce_active days = 900 value = 1 }
-		set_global_flag = { flag = ms98_interwar_escalation_cooldown days = 1640 value = 1 }
-		set_global_flag = ms98_interwar_pacing_v2_synced
-		news_event = { id = ms98_interwar_exp.1 days = 450 }
-		news_event = { id = ms98_interwar_exp.2 days = 900 }
+		set_global_flag = { flag = ms98_interwar_truce_active days = 1825 value = 1 }
+		set_global_flag = { flag = ms98_interwar_escalation_cooldown days = 2920 value = 1 }
+		set_global_flag = ms98_interwar_pacing_v3_synced
+		news_event = { id = ms98_interwar_exp.1 days = 730 }
+		news_event = { id = ms98_interwar_exp.2 days = 1825 }
 		ms98_act3_cleanup_war1_spirits = yes
 		ms98_cw_init_interwar_coldwar = yes
 
@@ -367,7 +650,6 @@ ms98_trigger_war1_prc_defeat = {
 				white_peace = PRK
 			}
 		}
-
 		if = {
 			limit = {
 				country_exists = KOR
@@ -473,6 +755,11 @@ ms98_act3_shatter_china_d4 = {
 		}
 		set_global_flag = ms98_d4_shattered
 		PRC = {
+			hidden_effect = {
+				delete_unit = {
+					disband = no
+				}
+			}
 			set_capital = { state = 1037 }
 			add_manpower = 150000
 			if = {
@@ -481,118 +768,121 @@ ms98_act3_shatter_china_d4 = {
 			}
 		}
 
-		# 1. MAN (MS98_D4_MAN): Northeast Military-Civilian Administration
-		every_state = {
-			limit = {
-				is_owned_by = PRC
-				OR = { state = 328 state = 714 state = 716 }
+		custom_effect_tooltip = ms98_d4_shatter_regions_tt
+		hidden_effect = {
+			# 1. MAN (MS98_D4_MAN): Northeast Military-Civilian Administration
+			every_state = {
+				limit = {
+					is_owned_by = PRC
+					OR = { state = 328 state = 714 state = 716 }
+				}
+				add_core_of = PRC
+				add_core_of = MAN
+				MAN = { transfer_state = PREV }
 			}
-			add_core_of = PRC
-			add_core_of = MAN
-			MAN = { transfer_state = PREV }
-		}
-		if = {
-			limit = { country_exists = MAN }
-			MAN = {
-				set_capital = { state = 716 }
-				set_cosmetic_tag = MS98_D4_MAN
-				set_politics = { ruling_party = neutrality elections_allowed = no }
-				if = { limit = { has_character = ms98_d4_MAN_leader } promote_character = ms98_d4_MAN_leader }
-				add_manpower = 120000
-				add_equipment_to_stockpile = { type = infantry_equipment amount = 12000 }
-				ms98_act3_spawn_warlord_garrison = yes
+			if = {
+				limit = { country_exists = MAN }
+				MAN = {
+					set_capital = { state = 716 }
+					set_cosmetic_tag = MS98_D4_MAN
+					set_politics = { ruling_party = neutrality elections_allowed = no }
+					if = { limit = { has_character = ms98_d4_MAN_leader } promote_character = ms98_d4_MAN_leader }
+					add_manpower = 120000
+					add_equipment_to_stockpile = { type = infantry_equipment amount = 12000 }
+					ms98_act3_spawn_warlord_garrison = yes
+				}
 			}
-		}
 
-		# 2. GXC (MS98_D4_GXC): Southeast Coastal Free Trade League
-		every_state = {
-			limit = {
-				is_owned_by = PRC
-				OR = { state = 326 state = 591 state = 592 state = 595 state = 596 state = 598 state = 599 state = 613 }
+			# 2. GXC (MS98_D4_GXC): Southeast Coastal Free Trade League
+			every_state = {
+				limit = {
+					is_owned_by = PRC
+					OR = { state = 326 state = 591 state = 592 state = 595 state = 596 state = 598 state = 599 state = 613 state = 729 }
+				}
+				add_core_of = PRC
+				add_core_of = GXC
+				GXC = { transfer_state = PREV }
 			}
-			add_core_of = PRC
-			add_core_of = GXC
-			GXC = { transfer_state = PREV }
-		}
-		if = {
-			limit = { country_exists = GXC }
-			GXC = {
-				set_capital = { state = 613 }
-				set_cosmetic_tag = MS98_D4_GXC
-				set_politics = { ruling_party = democratic elections_allowed = yes }
-				if = { limit = { has_character = ms98_d4_GXC_leader } promote_character = ms98_d4_GXC_leader }
-				add_manpower = 160000
-				add_equipment_to_stockpile = { type = infantry_equipment amount = 15000 }
-				ms98_act3_spawn_warlord_garrison = yes
+			if = {
+				limit = { country_exists = GXC }
+				GXC = {
+					set_capital = { state = 613 }
+					set_cosmetic_tag = MS98_D4_GXC
+					set_politics = { ruling_party = democratic elections_allowed = yes }
+					if = { limit = { has_character = ms98_d4_GXC_leader } promote_character = ms98_d4_GXC_leader }
+					add_manpower = 160000
+					add_equipment_to_stockpile = { type = infantry_equipment amount = 15000 }
+					ms98_act3_spawn_warlord_garrison = yes
+				}
 			}
-		}
 
-		# 3. XSM (MS98_D4_XSM): Northwest Strategic Defense Corps
-		every_state = {
-			limit = {
-				is_owned_by = PRC
-				OR = { state = 283 state = 604 state = 616 state = 617 }
+			# 3. XSM (MS98_D4_XSM): Northwest Strategic Defense Corps
+			every_state = {
+				limit = {
+					is_owned_by = PRC
+					OR = { state = 283 state = 604 state = 616 state = 617 }
+				}
+				add_core_of = PRC
+				add_core_of = XSM
+				XSM = { transfer_state = PREV }
 			}
-			add_core_of = PRC
-			add_core_of = XSM
-			XSM = { transfer_state = PREV }
-		}
-		if = {
-			limit = { country_exists = XSM }
-			XSM = {
-				set_capital = { state = 283 }
-				set_cosmetic_tag = MS98_D4_XSM
-				set_politics = { ruling_party = neutrality elections_allowed = no }
-				if = { limit = { has_character = ms98_d4_XSM_leader } promote_character = ms98_d4_XSM_leader }
-				add_manpower = 120000
-				add_equipment_to_stockpile = { type = infantry_equipment amount = 12000 }
-				ms98_act3_spawn_warlord_garrison = yes
+			if = {
+				limit = { country_exists = XSM }
+				XSM = {
+					set_capital = { state = 283 }
+					set_cosmetic_tag = MS98_D4_XSM
+					set_politics = { ruling_party = neutrality elections_allowed = no }
+					if = { limit = { has_character = ms98_d4_XSM_leader } promote_character = ms98_d4_XSM_leader }
+					add_manpower = 120000
+					add_equipment_to_stockpile = { type = infantry_equipment amount = 12000 }
+					ms98_act3_spawn_warlord_garrison = yes
+				}
 			}
-		}
 
-		# 4. SHX (MS98_D4_SHX): North China Provisional Authority
-		every_state = {
-			limit = {
-				is_owned_by = PRC
-				OR = { state = 597 state = 608 state = 609 state = 614 state = 615 state = 621 }
+			# 4. SHX (MS98_D4_SHX): North China Provisional Authority
+			every_state = {
+				limit = {
+					is_owned_by = PRC
+					OR = { state = 597 state = 608 state = 609 state = 614 state = 615 state = 621 }
+				}
+				add_core_of = PRC
+				add_core_of = SHX
+				SHX = { transfer_state = PREV }
 			}
-			add_core_of = PRC
-			add_core_of = SHX
-			SHX = { transfer_state = PREV }
-		}
-		if = {
-			limit = { country_exists = SHX }
-			SHX = {
-				set_capital = { state = 608 }
-				set_cosmetic_tag = MS98_D4_SHX
-				set_politics = { ruling_party = neutrality elections_allowed = no }
-				if = { limit = { has_character = ms98_d4_SHX_leader } promote_character = ms98_d4_SHX_leader }
-				add_manpower = 160000
-				add_equipment_to_stockpile = { type = infantry_equipment amount = 15000 }
-				ms98_act3_spawn_warlord_garrison = yes
+			if = {
+				limit = { country_exists = SHX }
+				SHX = {
+					set_capital = { state = 608 }
+					set_cosmetic_tag = MS98_D4_SHX
+					set_politics = { ruling_party = neutrality elections_allowed = no }
+					if = { limit = { has_character = ms98_d4_SHX_leader } promote_character = ms98_d4_SHX_leader }
+					add_manpower = 160000
+					add_equipment_to_stockpile = { type = infantry_equipment amount = 15000 }
+					ms98_act3_spawn_warlord_garrison = yes
+				}
 			}
-		}
 
-		# 5. TIB (MS98_D4_TIB): Tibetan Plateau Autonomous Authority
-		every_state = {
-			limit = {
-				is_owned_by = PRC
-				state = 322
+			# 5. TIB (MS98_D4_TIB): Tibetan Plateau Autonomous Authority
+			every_state = {
+				limit = {
+					is_owned_by = PRC
+					OR = { state = 322 state = 1040 }
+				}
+				add_core_of = PRC
+				add_core_of = TIB
+				TIB = { transfer_state = PREV }
 			}
-			add_core_of = PRC
-			add_core_of = TIB
-			TIB = { transfer_state = PREV }
-		}
-		if = {
-			limit = { country_exists = TIB }
-			TIB = {
-				set_capital = { state = 322 }
-				set_cosmetic_tag = MS98_D4_TIB
-				set_politics = { ruling_party = neutrality elections_allowed = no }
-				if = { limit = { has_character = ms98_d4_TIB_leader } promote_character = ms98_d4_TIB_leader }
-				add_manpower = 80000
-				add_equipment_to_stockpile = { type = infantry_equipment amount = 10000 }
-				ms98_act3_spawn_warlord_garrison = yes
+			if = {
+				limit = { country_exists = TIB }
+				TIB = {
+					set_capital = { state = 322 }
+					set_cosmetic_tag = MS98_D4_TIB
+					set_politics = { ruling_party = neutrality elections_allowed = no }
+					if = { limit = { has_character = ms98_d4_TIB_leader } promote_character = ms98_d4_TIB_leader }
+					add_manpower = 80000
+					add_equipment_to_stockpile = { type = infantry_equipment amount = 10000 }
+					ms98_act3_spawn_warlord_garrison = yes
+				}
 			}
 		}
 
@@ -618,17 +908,25 @@ ms98_act3_shatter_china_d4 = {
 					}
 				}
 			}
-			605 = {
-				create_unit = {
-					division = "division_template = \"西南重整红军师\" start_experience_factor = 0.55 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
-					owner = PRC
-					prioritize_location = 4925
-					allow_spawning_on_enemy_provs = yes
-					count = 8
+			custom_effect_tooltip = ms98_d4_spawn_red_army_tt
+			hidden_effect = {
+				605 = {
+					create_unit = {
+						division = "division_template = \"西南重整红军师\" start_experience_factor = 0.55 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+						owner = PRC
+						prioritize_location = 4925
+						allow_spawning_on_enemy_provs = yes
+						count = 8
+					}
 				}
 			}
 			if = {
 				limit = { NOT = { has_power_balance = { id = PRC_d4_power_balance } } }
+				set_party_name = {
+					ideology = democratic
+					long_name = PRC_d4_dem_left_party_long
+					name = PRC_d4_dem_left_party
+				}
 				set_politics = {
 					ruling_party = democratic
 					elections_allowed = yes
@@ -656,11 +954,6 @@ ms98_act3_shatter_china_d4 = {
 						ideology = ms98_democratic_left
 						traits = { ms98_trait_wen_jiabao }
 					}
-				}
-				set_party_name = {
-					ideology = democratic
-					long_name = PRC_d4_dem_left_party_long
-					name = PRC_d4_dem_left_party
 				}
 				set_cosmetic_tag = MS98_PRC_D4_DEM_LEFT
 				set_power_balance = {
@@ -707,6 +1000,7 @@ ms98_launch_war2_showdown = {
 		}
 
 		# Lift all coastal and frontier DMZs
+		clr_global_flag = ms98_north_india_dmz_active
 		every_state = {
 			limit = {
 				OR = {
@@ -717,6 +1011,18 @@ ms98_launch_war2_showdown = {
 					state = 592
 					state = 408
 					state = 409
+					state = 439
+					state = 441
+					state = 986
+					state = 438
+					state = 435
+					state = 431
+					state = 985
+					state = 432
+					state = 990
+					state = 433
+					state = 991
+					state = 1035
 				}
 			}
 			set_demilitarized_zone = no
@@ -923,7 +1229,6 @@ ms98_trigger_war2_final_victory = {
 				white_peace = PRK
 			}
 		}
-
 		# Transfer key liberated territories
 		every_state = {
 			limit = {
@@ -971,6 +1276,15 @@ ms98_trigger_war2_final_victory = {
 			}
 		}
 		news_event = { id = ms98_act3_news.6 days = 1 }
+		ms98_schedule_nato_collapse_stage2 = yes
+		PRC = {
+			set_variable = { var = global.ms98_pw2_corps_count value = 0 }
+			country_event = { id = ms98_pw2_corps.1 days = 3 }
+		}
+		every_country = {
+			limit = { OR = { tag = PRC tag = USA tag = SOV tag = ENG tag = FRA tag = GER tag = JAP tag = KOR tag = CHI tag = PRK } }
+			mark_focus_tree_layout_dirty = yes
+		}
 	}
 }
 
@@ -1049,7 +1363,7 @@ ms98_d1_spawn_black_shield_legions = {
 			limit = { NOT = { has_country_flag = ms98_d1_legion_template_ready } }
 			set_country_flag = ms98_d1_legion_template_ready
 			division_template = {
-				name = "黑盾暗影重装师"
+				name = "玄甲暗影重装师"
 				regiments = {
 					medium_armor = { x = 0 y = 0 }
 					medium_armor = { x = 0 y = 1 }
@@ -1073,7 +1387,7 @@ ms98_d1_spawn_black_shield_legions = {
 			limit = { 744 = { is_controlled_by = PRC } }
 			744 = {
 				create_unit = {
-					division = "division_template = \"黑盾暗影重装师\" start_experience_factor = 0.70 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+					division = "division_template = \"玄甲暗影重装师\" start_experience_factor = 0.70 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
 					owner = PRC
 					allow_spawning_on_enemy_provs = yes
 					count = 6
@@ -1083,7 +1397,7 @@ ms98_d1_spawn_black_shield_legions = {
 		else = {
 			capital_scope = {
 				create_unit = {
-					division = "division_template = \"黑盾暗影重装师\" start_experience_factor = 0.70 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+					division = "division_template = \"玄甲暗影重装师\" start_experience_factor = 0.70 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
 					owner = PRC
 					allow_spawning_on_enemy_provs = yes
 					count = 6

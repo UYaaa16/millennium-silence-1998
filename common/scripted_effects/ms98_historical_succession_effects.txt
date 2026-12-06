@@ -281,8 +281,8 @@ ms98_check_succession_SOV = {
 				limit = {
 					OR = {
 						AND = { date > 1999.12.31 NOT = { has_country_flag = ms98_succ_SOV_2000 } }
-						AND = { date > 2008.5.6 NOT = { has_country_flag = ms98_succ_SOV_2008 } }
-						AND = { date > 2012.5.6 NOT = { has_country_flag = ms98_succ_SOV_2012 } }
+						AND = { date > 2008.5.6 NOT = { has_country_flag = ms98_succ_SOV_2008 } NOT = { has_country_flag = ms98_sov_2000_zhirinovsky_won } }
+						AND = { date > 2012.5.6 NOT = { has_country_flag = ms98_succ_SOV_2012 } NOT = { has_country_flag = ms98_sov_2000_zhirinovsky_won } }
 					}
 				}
 				ms98_flag_wartime_deferral = yes
@@ -290,7 +290,7 @@ ms98_check_succession_SOV = {
 		}
 		else = {
 			if = {
-				limit = { date > 2012.5.6 NOT = { has_country_flag = ms98_succ_SOV_2012 } }
+				limit = { date > 2012.5.6 NOT = { has_country_flag = ms98_succ_SOV_2012 } NOT = { has_country_flag = ms98_sov_2000_zhirinovsky_won } }
 				set_country_flag = ms98_succ_SOV_2000
 				set_country_flag = ms98_succ_SOV_2008
 				set_country_flag = ms98_succ_SOV_2012
@@ -318,11 +318,11 @@ ms98_check_succession_SOV = {
 				news_event = { id = ms98_succ.8 hours = 1 }
 			}
 			else_if = {
-				limit = { date > 2008.5.6 NOT = { has_country_flag = ms98_succ_SOV_2008 } }
+				limit = { date > 2008.5.6 NOT = { has_country_flag = ms98_succ_SOV_2008 } NOT = { has_country_flag = ms98_sov_2000_zhirinovsky_won } }
 				set_country_flag = ms98_succ_SOV_2000
 				set_country_flag = ms98_succ_SOV_2008
 				ms98_consume_deferral_flag = yes
-				set_politics = { ruling_party = neutrality elections_allowed = yes election_frequency = 48 }
+				set_politics = { ruling_party = neutrality last_election = "1996.7.3" elections_allowed = yes election_frequency = 48 }
 				set_popularities = { neutrality = 58 communism = 17 democratic = 15 fascism = 10 }
 				set_party_name = { ideology = neutrality long_name = SOV_united_russia_party_long name = SOV_united_russia_party }
 				if = {
@@ -348,7 +348,7 @@ ms98_check_succession_SOV = {
 				limit = { date > 1999.12.31 NOT = { has_country_flag = ms98_succ_SOV_2000 } }
 				set_country_flag = ms98_succ_SOV_2000
 				ms98_consume_deferral_flag = yes
-				set_politics = { ruling_party = neutrality elections_allowed = yes election_frequency = 48 }
+				set_politics = { ruling_party = neutrality last_election = "1996.7.3" elections_allowed = yes election_frequency = 48 }
 				set_popularities = { neutrality = 54 communism = 22 democratic = 14 fascism = 10 }
 				set_party_name = { ideology = neutrality long_name = SOV_united_russia_party_long name = SOV_united_russia_party }
 				if = {

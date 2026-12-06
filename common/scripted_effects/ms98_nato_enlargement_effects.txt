@@ -594,3 +594,91 @@ ms98_fsbj_declare_nato_war = {
 		}
 	}
 }
+
+# ==============================================================================
+# 2000.07 Russian Presidential Election: Zhirinovsky Democratic Right -> NATO
+# ==============================================================================
+ms98_sov_2000_zhirinovsky_inauguration = {
+	set_global_flag = ms98_sov_2000_zhirinovsky_elected
+	SOV = {
+		set_country_flag = ms98_sov_2000_zhirinovsky_won
+		set_country_flag = ms98_succ_SOV_2000
+		set_politics = {
+			ruling_party = democratic
+			last_election = "2000.7.3"
+			election_frequency = 48
+			elections_allowed = yes
+		}
+		set_popularities = {
+			democratic = 52
+			neutrality = 20
+			communism = 18
+			fascism = 10
+		}
+		set_party_name = {
+			ideology = democratic
+			long_name = SOV_democratic_right_party_long
+			name = SOV_democratic_right_party
+		}
+		if = {
+			limit = { has_character = ms98_SOV_vladimir_zhirinovsky }
+			add_country_leader_role = {
+				character = ms98_SOV_vladimir_zhirinovsky
+				promote_leader = yes
+				country_leader = {
+					ideology = ms98_sov_democratic_right
+					traits = { ms98_lt_sov_democratic_right_populist }
+					expire = "2050.1.1.1"
+				}
+			}
+		}
+		else = {
+			create_country_leader = {
+				name = "ms98_SOV_vladimir_zhirinovsky"
+				picture = "gfx/leaders/SOV/portrait_ms98_SOV_vladimir_zhirinovsky.png"
+				expire = "2050.1.1.1"
+				ideology = ms98_sov_democratic_right
+				traits = { ms98_lt_sov_democratic_right_populist }
+			}
+		}
+		add_political_power = 50
+		add_war_support = 0.04
+		country_event = { id = ms98_rus_elec.3 days = 21 }
+	}
+	news_event = { id = ms98_rus_elec.2 hours = 2 }
+}
+
+ms98_sov_zhirinovsky_join_nato = {
+	if = {
+		limit = {
+			NOT = { has_global_flag = ms98_sov_joined_nato_2000 }
+			country_exists = SOV
+			country_exists = USA
+			USA = { is_faction_leader = yes }
+			SOV = {
+				is_in_faction = no
+				is_subject = no
+				NOT = { has_war_with = USA }
+			}
+		}
+		set_global_flag = ms98_sov_joined_nato_2000
+		USA = { add_to_faction = SOV }
+		SOV = {
+			add_opinion_modifier = { target = USA modifier = large_increase }
+			add_war_support = 0.05
+		}
+		USA = {
+			add_opinion_modifier = { target = SOV modifier = large_increase }
+		}
+		if = {
+			limit = { country_exists = PRC }
+			PRC = { add_war_support = 0.05 }
+		}
+		add_named_threat = {
+			threat = 4
+			name = ms98_sov_nato_accession_threat
+		}
+		ms98_apply_challenge_difficulty_to_nato = yes
+		news_event = { id = ms98_rus_elec.4 hours = 2 }
+	}
+}

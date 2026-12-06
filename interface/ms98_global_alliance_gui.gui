@@ -1,0 +1,352 @@
+guiTypes = {
+	# Topbar HUD Toggle Button (upper right)
+	containerWindowType = {
+		name = "ms98_ga_topbar_btn_window"
+		position = { x = -196 y = 86 }
+		size = { width = 184 height = 34 }
+		orientation = upper_right
+
+		buttonType = {
+			name = "ms98_ga_topbar_toggle_btn"
+			position = { x = 0 y = 0 }
+			spriteType = "GFX_ms98_ga_topbar_btn"
+			buttonFont = "hoi_16mbs"
+			buttonText = "MS98_GA_TOPBAR_BTN"
+			pdx_tooltip = "MS98_GA_TOPBAR_TT"
+			clicksound = click_default
+		}
+	}
+
+	# Super GUI Main Panel (1140x700 Centered Strategic Map Board)
+	containerWindowType = {
+		name = "ms98_global_alliance_main_window"
+		position = { x = 0 y = 0 }
+		size = { width = 1140 height = 700 }
+		orientation = center
+		origo = center
+		moveable = yes
+		click_to_front = yes
+		fade_time = 200
+		fade_type = linear
+
+		background = {
+			name = "Background"
+			quadTextureSprite = "GFX_ms98_ga_main_bg"
+		}
+
+		instantTextBoxType = {
+			name = "ms98_ga_header_title"
+			position = { x = 22 y = 14 }
+			font = "hoi_24header"
+			text = "MS98_GA_MAIN_TITLE"
+			maxWidth = 1040
+			maxHeight = 34
+			format = left
+		}
+
+		buttonType = {
+			name = "ms98_ga_close_btn"
+			position = { x = 1094 y = 12 }
+			spriteType = "GFX_closebutton"
+			shortcut = "ESCAPE"
+			pdx_tooltip = "MS98_GA_CLOSE_TT"
+			clicksound = click_close
+		}
+
+		# === Global Balance Dashboard ===
+		iconType = {
+			name = "ms98_ga_prc_emblem_icon"
+			position = { x = 24 y = 74 }
+			spriteType = "GFX_ms98_ga_prc_emblem"
+		}
+
+		instantTextBoxType = {
+			name = "ms98_ga_prc_bloc_label"
+			position = { x = 98 y = 76 }
+			font = "hoi_18mbs"
+			text = "MS98_GA_PRC_BLOC_LABEL"
+			maxWidth = 280
+			maxHeight = 26
+			format = left
+		}
+
+		instantTextBoxType = {
+			name = "ms98_ga_prc_allies_label"
+			position = { x = 98 y = 104 }
+			font = "hoi_16mbs"
+			text = "MS98_GA_PRC_ALLIES_COUNT"
+			maxWidth = 280
+			maxHeight = 24
+			format = left
+		}
+
+		instantTextBoxType = {
+			name = "ms98_ga_global_balance_title"
+			position = { x = 385 y = 68 }
+			font = "hoi_16mbs"
+			text = "MS98_GA_GLOBAL_BALANCE_TITLE"
+			maxWidth = 370
+			maxHeight = 22
+			format = center
+		}
+
+		iconType = {
+			name = "ms98_ga_global_bar"
+			position = { x = 390 y = 94 }
+			spriteType = "GFX_ms98_ga_global_bar"
+			pdx_tooltip = "MS98_GA_GLOBAL_BAR_TT"
+		}
+
+		instantTextBoxType = {
+			name = "ms98_ga_global_legend"
+			position = { x = 385 y = 124 }
+			font = "hoi_16mbs"
+			text = "MS98_GA_GLOBAL_LEGEND"
+			maxWidth = 370
+			maxHeight = 20
+			format = center
+		}
+
+		iconType = {
+			name = "ms98_ga_usa_emblem_icon"
+			position = { x = 1052 y = 74 }
+			spriteType = "GFX_ms98_ga_usa_emblem"
+		}
+
+		instantTextBoxType = {
+			name = "ms98_ga_usa_bloc_label"
+			position = { x = 762 y = 76 }
+			font = "hoi_18mbs"
+			text = "MS98_GA_USA_BLOC_LABEL"
+			maxWidth = 280
+			maxHeight = 26
+			format = right
+		}
+
+		instantTextBoxType = {
+			name = "ms98_ga_usa_allies_label"
+			position = { x = 762 y = 104 }
+			font = "hoi_16mbs"
+			text = "MS98_GA_USA_ALLIES_COUNT"
+			maxWidth = 280
+			maxHeight = 24
+			format = right
+		}
+
+		# === 4 Theater Headers ===
+		instantTextBoxType = { name = "ms98_ga_th_eu" position = { x = 26 y = 158 } font = "hoi_18mbs" text = "MS98_GA_THEATER_EU" maxWidth = 250 maxHeight = 24 format = left }
+		instantTextBoxType = { name = "ms98_ga_th_ap" position = { x = 305 y = 158 } font = "hoi_18mbs" text = "MS98_GA_THEATER_AP" maxWidth = 250 maxHeight = 24 format = left }
+		instantTextBoxType = { name = "ms98_ga_th_ea" position = { x = 584 y = 158 } font = "hoi_18mbs" text = "MS98_GA_THEATER_EA" maxWidth = 250 maxHeight = 24 format = left }
+		instantTextBoxType = { name = "ms98_ga_th_am" position = { x = 863 y = 158 } font = "hoi_18mbs" text = "MS98_GA_THEATER_AM" maxWidth = 250 maxHeight = 24 format = left }
+
+		# === Column 1: Europe (FRA, GER, ITA, TUR) at x=20 ===
+		buttonType = { name = "ms98_ga_card_FRA_btn" position = { x = 20 y = 186 } spriteType = "GFX_ms98_ga_card_bg" clicksound = click_default }
+		iconType = { name = "ms98_ga_sel_FRA_icon" position = { x = 20 y = 186 } spriteType = "GFX_ms98_ga_card_sel" alwaystransparent = yes }
+		instantTextBoxType = { name = "ms98_ga_name_FRA" position = { x = 30 y = 192 } font = "hoi_18mbs" text = "MS98_GA_NAME_FRA" maxWidth = 170 maxHeight = 22 format = left alwaystransparent = yes }
+		instantTextBoxType = { name = "ms98_ga_score_FRA" position = { x = 204 y = 192 } font = "hoi_18mbs" text = "[?global.ms98_ga_score_FRA|+=0]" maxWidth = 68 maxHeight = 22 format = right alwaystransparent = yes }
+		instantTextBoxType = { name = "ms98_ga_status_FRA" position = { x = 30 y = 216 } font = "hoi_16mbs" text = "[MS98_GA_STATUS_FRA]" maxWidth = 240 maxHeight = 20 format = left alwaystransparent = yes }
+		iconType = { name = "ms98_ga_bar_FRA" position = { x = 41 y = 238 } spriteType = "GFX_ms98_ga_swing_bar" alwaystransparent = yes }
+
+		buttonType = { name = "ms98_ga_card_GER_btn" position = { x = 20 y = 272 } spriteType = "GFX_ms98_ga_card_bg" clicksound = click_default }
+		iconType = { name = "ms98_ga_sel_GER_icon" position = { x = 20 y = 272 } spriteType = "GFX_ms98_ga_card_sel" alwaystransparent = yes }
+		instantTextBoxType = { name = "ms98_ga_name_GER" position = { x = 30 y = 278 } font = "hoi_18mbs" text = "MS98_GA_NAME_GER" maxWidth = 170 maxHeight = 22 format = left alwaystransparent = yes }
+		instantTextBoxType = { name = "ms98_ga_score_GER" position = { x = 204 y = 278 } font = "hoi_18mbs" text = "[?global.ms98_ga_score_GER|+=0]" maxWidth = 68 maxHeight = 22 format = right alwaystransparent = yes }
+		instantTextBoxType = { name = "ms98_ga_status_GER" position = { x = 30 y = 302 } font = "hoi_16mbs" text = "[MS98_GA_STATUS_GER]" maxWidth = 240 maxHeight = 20 format = left alwaystransparent = yes }
+		iconType = { name = "ms98_ga_bar_GER" position = { x = 41 y = 324 } spriteType = "GFX_ms98_ga_swing_bar" alwaystransparent = yes }
+
+		buttonType = { name = "ms98_ga_card_ITA_btn" position = { x = 20 y = 358 } spriteType = "GFX_ms98_ga_card_bg" clicksound = click_default }
+		iconType = { name = "ms98_ga_sel_ITA_icon" position = { x = 20 y = 358 } spriteType = "GFX_ms98_ga_card_sel" alwaystransparent = yes }
+		instantTextBoxType = { name = "ms98_ga_name_ITA" position = { x = 30 y = 364 } font = "hoi_18mbs" text = "MS98_GA_NAME_ITA" maxWidth = 170 maxHeight = 22 format = left alwaystransparent = yes }
+		instantTextBoxType = { name = "ms98_ga_score_ITA" position = { x = 204 y = 364 } font = "hoi_18mbs" text = "[?global.ms98_ga_score_ITA|+=0]" maxWidth = 68 maxHeight = 22 format = right alwaystransparent = yes }
+		instantTextBoxType = { name = "ms98_ga_status_ITA" position = { x = 30 y = 388 } font = "hoi_16mbs" text = "[MS98_GA_STATUS_ITA]" maxWidth = 240 maxHeight = 20 format = left alwaystransparent = yes }
+		iconType = { name = "ms98_ga_bar_ITA" position = { x = 41 y = 410 } spriteType = "GFX_ms98_ga_swing_bar" alwaystransparent = yes }
+
+		buttonType = { name = "ms98_ga_card_TUR_btn" position = { x = 20 y = 444 } spriteType = "GFX_ms98_ga_card_bg" clicksound = click_default }
+		iconType = { name = "ms98_ga_sel_TUR_icon" position = { x = 20 y = 444 } spriteType = "GFX_ms98_ga_card_sel" alwaystransparent = yes }
+		instantTextBoxType = { name = "ms98_ga_name_TUR" position = { x = 30 y = 450 } font = "hoi_18mbs" text = "MS98_GA_NAME_TUR" maxWidth = 170 maxHeight = 22 format = left alwaystransparent = yes }
+		instantTextBoxType = { name = "ms98_ga_score_TUR" position = { x = 204 y = 450 } font = "hoi_18mbs" text = "[?global.ms98_ga_score_TUR|+=0]" maxWidth = 68 maxHeight = 22 format = right alwaystransparent = yes }
+		instantTextBoxType = { name = "ms98_ga_status_TUR" position = { x = 30 y = 474 } font = "hoi_16mbs" text = "[MS98_GA_STATUS_TUR]" maxWidth = 240 maxHeight = 20 format = left alwaystransparent = yes }
+		iconType = { name = "ms98_ga_bar_TUR" position = { x = 41 y = 496 } spriteType = "GFX_ms98_ga_swing_bar" alwaystransparent = yes }
+
+		# === Column 2: Indo-Pacific (RAJ, PAK, INS, VIN) at x=299 ===
+		buttonType = { name = "ms98_ga_card_RAJ_btn" position = { x = 299 y = 186 } spriteType = "GFX_ms98_ga_card_bg" clicksound = click_default }
+		iconType = { name = "ms98_ga_sel_RAJ_icon" position = { x = 299 y = 186 } spriteType = "GFX_ms98_ga_card_sel" alwaystransparent = yes }
+		instantTextBoxType = { name = "ms98_ga_name_RAJ" position = { x = 309 y = 192 } font = "hoi_18mbs" text = "MS98_GA_NAME_RAJ" maxWidth = 170 maxHeight = 22 format = left alwaystransparent = yes }
+		instantTextBoxType = { name = "ms98_ga_score_RAJ" position = { x = 483 y = 192 } font = "hoi_18mbs" text = "[?global.ms98_ga_score_RAJ|+=0]" maxWidth = 68 maxHeight = 22 format = right alwaystransparent = yes }
+		instantTextBoxType = { name = "ms98_ga_status_RAJ" position = { x = 309 y = 216 } font = "hoi_16mbs" text = "[MS98_GA_STATUS_RAJ]" maxWidth = 240 maxHeight = 20 format = left alwaystransparent = yes }
+		iconType = { name = "ms98_ga_bar_RAJ" position = { x = 320 y = 238 } spriteType = "GFX_ms98_ga_swing_bar" alwaystransparent = yes }
+
+		buttonType = { name = "ms98_ga_card_PAK_btn" position = { x = 299 y = 272 } spriteType = "GFX_ms98_ga_card_bg" clicksound = click_default }
+		iconType = { name = "ms98_ga_sel_PAK_icon" position = { x = 299 y = 272 } spriteType = "GFX_ms98_ga_card_sel" alwaystransparent = yes }
+		instantTextBoxType = { name = "ms98_ga_name_PAK" position = { x = 309 y = 278 } font = "hoi_18mbs" text = "MS98_GA_NAME_PAK" maxWidth = 170 maxHeight = 22 format = left alwaystransparent = yes }
+		instantTextBoxType = { name = "ms98_ga_score_PAK" position = { x = 483 y = 278 } font = "hoi_18mbs" text = "[?global.ms98_ga_score_PAK|+=0]" maxWidth = 68 maxHeight = 22 format = right alwaystransparent = yes }
+		instantTextBoxType = { name = "ms98_ga_status_PAK" position = { x = 309 y = 302 } font = "hoi_16mbs" text = "[MS98_GA_STATUS_PAK]" maxWidth = 240 maxHeight = 20 format = left alwaystransparent = yes }
+		iconType = { name = "ms98_ga_bar_PAK" position = { x = 320 y = 324 } spriteType = "GFX_ms98_ga_swing_bar" alwaystransparent = yes }
+
+		buttonType = { name = "ms98_ga_card_INS_btn" position = { x = 299 y = 358 } spriteType = "GFX_ms98_ga_card_bg" clicksound = click_default }
+		iconType = { name = "ms98_ga_sel_INS_icon" position = { x = 299 y = 358 } spriteType = "GFX_ms98_ga_card_sel" alwaystransparent = yes }
+		instantTextBoxType = { name = "ms98_ga_name_INS" position = { x = 309 y = 364 } font = "hoi_18mbs" text = "MS98_GA_NAME_INS" maxWidth = 170 maxHeight = 22 format = left alwaystransparent = yes }
+		instantTextBoxType = { name = "ms98_ga_score_INS" position = { x = 483 y = 364 } font = "hoi_18mbs" text = "[?global.ms98_ga_score_INS|+=0]" maxWidth = 68 maxHeight = 22 format = right alwaystransparent = yes }
+		instantTextBoxType = { name = "ms98_ga_status_INS" position = { x = 309 y = 388 } font = "hoi_16mbs" text = "[MS98_GA_STATUS_INS]" maxWidth = 240 maxHeight = 20 format = left alwaystransparent = yes }
+		iconType = { name = "ms98_ga_bar_INS" position = { x = 320 y = 410 } spriteType = "GFX_ms98_ga_swing_bar" alwaystransparent = yes }
+
+		buttonType = { name = "ms98_ga_card_VIN_btn" position = { x = 299 y = 444 } spriteType = "GFX_ms98_ga_card_bg" clicksound = click_default }
+		iconType = { name = "ms98_ga_sel_VIN_icon" position = { x = 299 y = 444 } spriteType = "GFX_ms98_ga_card_sel" alwaystransparent = yes }
+		instantTextBoxType = { name = "ms98_ga_name_VIN" position = { x = 309 y = 450 } font = "hoi_18mbs" text = "MS98_GA_NAME_VIN" maxWidth = 170 maxHeight = 22 format = left alwaystransparent = yes }
+		instantTextBoxType = { name = "ms98_ga_score_VIN" position = { x = 483 y = 450 } font = "hoi_18mbs" text = "[?global.ms98_ga_score_VIN|+=0]" maxWidth = 68 maxHeight = 22 format = right alwaystransparent = yes }
+		instantTextBoxType = { name = "ms98_ga_status_VIN" position = { x = 309 y = 474 } font = "hoi_16mbs" text = "[MS98_GA_STATUS_VIN]" maxWidth = 240 maxHeight = 20 format = left alwaystransparent = yes }
+		iconType = { name = "ms98_ga_bar_VIN" position = { x = 320 y = 496 } spriteType = "GFX_ms98_ga_swing_bar" alwaystransparent = yes }
+
+		# === Column 3: Eurasia & MEA (KAZ, SAU, EGY, SAF) at x=578 ===
+		buttonType = { name = "ms98_ga_card_KAZ_btn" position = { x = 578 y = 186 } spriteType = "GFX_ms98_ga_card_bg" clicksound = click_default }
+		iconType = { name = "ms98_ga_sel_KAZ_icon" position = { x = 578 y = 186 } spriteType = "GFX_ms98_ga_card_sel" alwaystransparent = yes }
+		instantTextBoxType = { name = "ms98_ga_name_KAZ" position = { x = 588 y = 192 } font = "hoi_18mbs" text = "MS98_GA_NAME_KAZ" maxWidth = 170 maxHeight = 22 format = left alwaystransparent = yes }
+		instantTextBoxType = { name = "ms98_ga_score_KAZ" position = { x = 762 y = 192 } font = "hoi_18mbs" text = "[?global.ms98_ga_score_KAZ|+=0]" maxWidth = 68 maxHeight = 22 format = right alwaystransparent = yes }
+		instantTextBoxType = { name = "ms98_ga_status_KAZ" position = { x = 588 y = 216 } font = "hoi_16mbs" text = "[MS98_GA_STATUS_KAZ]" maxWidth = 240 maxHeight = 20 format = left alwaystransparent = yes }
+		iconType = { name = "ms98_ga_bar_KAZ" position = { x = 599 y = 238 } spriteType = "GFX_ms98_ga_swing_bar" alwaystransparent = yes }
+
+		buttonType = { name = "ms98_ga_card_SAU_btn" position = { x = 578 y = 272 } spriteType = "GFX_ms98_ga_card_bg" clicksound = click_default }
+		iconType = { name = "ms98_ga_sel_SAU_icon" position = { x = 578 y = 272 } spriteType = "GFX_ms98_ga_card_sel" alwaystransparent = yes }
+		instantTextBoxType = { name = "ms98_ga_name_SAU" position = { x = 588 y = 278 } font = "hoi_18mbs" text = "MS98_GA_NAME_SAU" maxWidth = 170 maxHeight = 22 format = left alwaystransparent = yes }
+		instantTextBoxType = { name = "ms98_ga_score_SAU" position = { x = 762 y = 278 } font = "hoi_18mbs" text = "[?global.ms98_ga_score_SAU|+=0]" maxWidth = 68 maxHeight = 22 format = right alwaystransparent = yes }
+		instantTextBoxType = { name = "ms98_ga_status_SAU" position = { x = 588 y = 302 } font = "hoi_16mbs" text = "[MS98_GA_STATUS_SAU]" maxWidth = 240 maxHeight = 20 format = left alwaystransparent = yes }
+		iconType = { name = "ms98_ga_bar_SAU" position = { x = 599 y = 324 } spriteType = "GFX_ms98_ga_swing_bar" alwaystransparent = yes }
+
+		buttonType = { name = "ms98_ga_card_EGY_btn" position = { x = 578 y = 358 } spriteType = "GFX_ms98_ga_card_bg" clicksound = click_default }
+		iconType = { name = "ms98_ga_sel_EGY_icon" position = { x = 578 y = 358 } spriteType = "GFX_ms98_ga_card_sel" alwaystransparent = yes }
+		instantTextBoxType = { name = "ms98_ga_name_EGY" position = { x = 588 y = 364 } font = "hoi_18mbs" text = "MS98_GA_NAME_EGY" maxWidth = 170 maxHeight = 22 format = left alwaystransparent = yes }
+		instantTextBoxType = { name = "ms98_ga_score_EGY" position = { x = 762 y = 364 } font = "hoi_18mbs" text = "[?global.ms98_ga_score_EGY|+=0]" maxWidth = 68 maxHeight = 22 format = right alwaystransparent = yes }
+		instantTextBoxType = { name = "ms98_ga_status_EGY" position = { x = 588 y = 388 } font = "hoi_16mbs" text = "[MS98_GA_STATUS_EGY]" maxWidth = 240 maxHeight = 20 format = left alwaystransparent = yes }
+		iconType = { name = "ms98_ga_bar_EGY" position = { x = 599 y = 410 } spriteType = "GFX_ms98_ga_swing_bar" alwaystransparent = yes }
+
+		buttonType = { name = "ms98_ga_card_SAF_btn" position = { x = 578 y = 444 } spriteType = "GFX_ms98_ga_card_bg" clicksound = click_default }
+		iconType = { name = "ms98_ga_sel_SAF_icon" position = { x = 578 y = 444 } spriteType = "GFX_ms98_ga_card_sel" alwaystransparent = yes }
+		instantTextBoxType = { name = "ms98_ga_name_SAF" position = { x = 588 y = 450 } font = "hoi_18mbs" text = "MS98_GA_NAME_SAF" maxWidth = 170 maxHeight = 22 format = left alwaystransparent = yes }
+		instantTextBoxType = { name = "ms98_ga_score_SAF" position = { x = 762 y = 450 } font = "hoi_18mbs" text = "[?global.ms98_ga_score_SAF|+=0]" maxWidth = 68 maxHeight = 22 format = right alwaystransparent = yes }
+		instantTextBoxType = { name = "ms98_ga_status_SAF" position = { x = 588 y = 474 } font = "hoi_16mbs" text = "[MS98_GA_STATUS_SAF]" maxWidth = 240 maxHeight = 20 format = left alwaystransparent = yes }
+		iconType = { name = "ms98_ga_bar_SAF" position = { x = 599 y = 496 } spriteType = "GFX_ms98_ga_swing_bar" alwaystransparent = yes }
+
+		# === Column 4: Americas (BRA, ARG, MEX, CAN) at x=857 ===
+		buttonType = { name = "ms98_ga_card_BRA_btn" position = { x = 857 y = 186 } spriteType = "GFX_ms98_ga_card_bg" clicksound = click_default }
+		iconType = { name = "ms98_ga_sel_BRA_icon" position = { x = 857 y = 186 } spriteType = "GFX_ms98_ga_card_sel" alwaystransparent = yes }
+		instantTextBoxType = { name = "ms98_ga_name_BRA" position = { x = 867 y = 192 } font = "hoi_18mbs" text = "MS98_GA_NAME_BRA" maxWidth = 170 maxHeight = 22 format = left alwaystransparent = yes }
+		instantTextBoxType = { name = "ms98_ga_score_BRA" position = { x = 1041 y = 192 } font = "hoi_18mbs" text = "[?global.ms98_ga_score_BRA|+=0]" maxWidth = 68 maxHeight = 22 format = right alwaystransparent = yes }
+		instantTextBoxType = { name = "ms98_ga_status_BRA" position = { x = 867 y = 216 } font = "hoi_16mbs" text = "[MS98_GA_STATUS_BRA]" maxWidth = 240 maxHeight = 20 format = left alwaystransparent = yes }
+		iconType = { name = "ms98_ga_bar_BRA" position = { x = 878 y = 238 } spriteType = "GFX_ms98_ga_swing_bar" alwaystransparent = yes }
+
+		buttonType = { name = "ms98_ga_card_ARG_btn" position = { x = 857 y = 272 } spriteType = "GFX_ms98_ga_card_bg" clicksound = click_default }
+		iconType = { name = "ms98_ga_sel_ARG_icon" position = { x = 857 y = 272 } spriteType = "GFX_ms98_ga_card_sel" alwaystransparent = yes }
+		instantTextBoxType = { name = "ms98_ga_name_ARG" position = { x = 867 y = 278 } font = "hoi_18mbs" text = "MS98_GA_NAME_ARG" maxWidth = 170 maxHeight = 22 format = left alwaystransparent = yes }
+		instantTextBoxType = { name = "ms98_ga_score_ARG" position = { x = 1041 y = 278 } font = "hoi_18mbs" text = "[?global.ms98_ga_score_ARG|+=0]" maxWidth = 68 maxHeight = 22 format = right alwaystransparent = yes }
+		instantTextBoxType = { name = "ms98_ga_status_ARG" position = { x = 867 y = 302 } font = "hoi_16mbs" text = "[MS98_GA_STATUS_ARG]" maxWidth = 240 maxHeight = 20 format = left alwaystransparent = yes }
+		iconType = { name = "ms98_ga_bar_ARG" position = { x = 878 y = 324 } spriteType = "GFX_ms98_ga_swing_bar" alwaystransparent = yes }
+
+		buttonType = { name = "ms98_ga_card_MEX_btn" position = { x = 857 y = 358 } spriteType = "GFX_ms98_ga_card_bg" clicksound = click_default }
+		iconType = { name = "ms98_ga_sel_MEX_icon" position = { x = 857 y = 358 } spriteType = "GFX_ms98_ga_card_sel" alwaystransparent = yes }
+		instantTextBoxType = { name = "ms98_ga_name_MEX" position = { x = 867 y = 364 } font = "hoi_18mbs" text = "MS98_GA_NAME_MEX" maxWidth = 170 maxHeight = 22 format = left alwaystransparent = yes }
+		instantTextBoxType = { name = "ms98_ga_score_MEX" position = { x = 1041 y = 364 } font = "hoi_18mbs" text = "[?global.ms98_ga_score_MEX|+=0]" maxWidth = 68 maxHeight = 22 format = right alwaystransparent = yes }
+		instantTextBoxType = { name = "ms98_ga_status_MEX" position = { x = 867 y = 388 } font = "hoi_16mbs" text = "[MS98_GA_STATUS_MEX]" maxWidth = 240 maxHeight = 20 format = left alwaystransparent = yes }
+		iconType = { name = "ms98_ga_bar_MEX" position = { x = 878 y = 410 } spriteType = "GFX_ms98_ga_swing_bar" alwaystransparent = yes }
+
+		buttonType = { name = "ms98_ga_card_CAN_btn" position = { x = 857 y = 444 } spriteType = "GFX_ms98_ga_card_bg" clicksound = click_default }
+		iconType = { name = "ms98_ga_sel_CAN_icon" position = { x = 857 y = 444 } spriteType = "GFX_ms98_ga_card_sel" alwaystransparent = yes }
+		instantTextBoxType = { name = "ms98_ga_name_CAN" position = { x = 867 y = 450 } font = "hoi_18mbs" text = "MS98_GA_NAME_CAN" maxWidth = 170 maxHeight = 22 format = left alwaystransparent = yes }
+		instantTextBoxType = { name = "ms98_ga_score_CAN" position = { x = 1041 y = 450 } font = "hoi_18mbs" text = "[?global.ms98_ga_score_CAN|+=0]" maxWidth = 68 maxHeight = 22 format = right alwaystransparent = yes }
+		instantTextBoxType = { name = "ms98_ga_status_CAN" position = { x = 867 y = 474 } font = "hoi_16mbs" text = "[MS98_GA_STATUS_CAN]" maxWidth = 240 maxHeight = 20 format = left alwaystransparent = yes }
+		iconType = { name = "ms98_ga_bar_CAN" position = { x = 878 y = 496 } spriteType = "GFX_ms98_ga_swing_bar" alwaystransparent = yes }
+
+		# === Bottom Command Deck (Briefing Left + 6 Actions Right) ===
+		instantTextBoxType = {
+			name = "ms98_ga_sel_name_txt"
+			position = { x = 28 y = 556 }
+			font = "hoi_18mbs"
+			text = "[MS98_GA_SELECTED_NAME]"
+			maxWidth = 332
+			maxHeight = 24
+			format = left
+		}
+		instantTextBoxType = {
+			name = "ms98_ga_sel_theater_txt"
+			position = { x = 28 y = 584 }
+			font = "hoi_16mbs"
+			text = "[MS98_GA_SELECTED_THEATER]"
+			maxWidth = 332
+			maxHeight = 22
+			format = left
+		}
+		instantTextBoxType = {
+			name = "ms98_ga_sel_status_txt"
+			position = { x = 28 y = 608 }
+			font = "hoi_16mbs"
+			text = "[MS98_GA_SELECTED_STATUS]"
+			maxWidth = 332
+			maxHeight = 24
+			format = left
+		}
+		instantTextBoxType = {
+			name = "ms98_ga_sel_bonus_txt"
+			position = { x = 28 y = 636 }
+			font = "hoi_16mbs"
+			text = "MS98_GA_COALITION_BUFF_LINE"
+			maxWidth = 332
+			maxHeight = 42
+			format = left
+		}
+
+		# 6 Strategic Operation Buttons (2x3 grid)
+		buttonType = {
+			name = "ms98_ga_act_econ_btn"
+			position = { x = 392 y = 558 }
+			spriteType = "GFX_ms98_ga_action_btn"
+			buttonFont = "hoi_16mbs"
+			buttonText = "MS98_GA_ACT_ECON_BTN"
+			pdx_tooltip = "MS98_GA_ACT_ECON_TT"
+			clicksound = click_default
+		}
+		buttonType = {
+			name = "ms98_ga_act_arms_btn"
+			position = { x = 636 y = 558 }
+			spriteType = "GFX_ms98_ga_action_btn"
+			buttonFont = "hoi_16mbs"
+			buttonText = "MS98_GA_ACT_ARMS_BTN"
+			pdx_tooltip = "MS98_GA_ACT_ARMS_TT"
+			clicksound = click_default
+		}
+		buttonType = {
+			name = "ms98_ga_act_diplo_btn"
+			position = { x = 880 y = 558 }
+			spriteType = "GFX_ms98_ga_action_btn"
+			buttonFont = "hoi_16mbs"
+			buttonText = "MS98_GA_ACT_DIPLO_BTN"
+			pdx_tooltip = "MS98_GA_ACT_DIPLO_TT"
+			clicksound = click_default
+		}
+		buttonType = {
+			name = "ms98_ga_act_intel_btn"
+			position = { x = 392 y = 622 }
+			spriteType = "GFX_ms98_ga_action_btn"
+			buttonFont = "hoi_16mbs"
+			buttonText = "MS98_GA_ACT_INTEL_BTN"
+			pdx_tooltip = "MS98_GA_ACT_INTEL_TT"
+			clicksound = click_default
+		}
+		buttonType = {
+			name = "ms98_ga_act_blitz_btn"
+			position = { x = 636 y = 622 }
+			spriteType = "GFX_ms98_ga_action_btn"
+			buttonFont = "hoi_16mbs"
+			buttonText = "MS98_GA_ACT_BLITZ_BTN"
+			pdx_tooltip = "MS98_GA_ACT_BLITZ_TT"
+			clicksound = click_default
+		}
+		buttonType = {
+			name = "ms98_ga_act_recruit_btn"
+			position = { x = 880 y = 622 }
+			spriteType = "GFX_ms98_ga_action_btn"
+			buttonFont = "hoi_16mbs"
+			buttonText = "MS98_GA_ACT_RECRUIT_BTN"
+			pdx_tooltip = "MS98_GA_ACT_RECRUIT_TT"
+			clicksound = click_default
+		}
+	}
+}

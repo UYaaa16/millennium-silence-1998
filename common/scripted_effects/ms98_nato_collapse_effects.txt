@@ -1,0 +1,414 @@
+# ==============================================================================
+# Millennium Silence 1998 - Two-Stage NATO Collapse System
+# Stage 1: Triggered after War 1 PRC Victory (climax within 30 days)
+# Stage 2: Triggered after War 2 PRC Victory (total dissolution within 30 days)
+# ==============================================================================
+
+ms98_schedule_nato_collapse_stage1 = {
+	if = {
+		limit = {
+			NOT = { has_global_flag = ms98_nato_collapse_s1_scheduled }
+			NOT = { has_global_flag = ms98_nato_totally_collapsed }
+		}
+		set_global_flag = ms98_nato_collapse_s1_scheduled
+		news_event = { id = ms98_nato_col_news.1 days = 10 }
+		if = {
+			limit = { country_exists = USA }
+			USA = {
+				country_event = { id = ms98_nato_col.1 days = 20 }
+				country_event = { id = ms98_nato_col.3 days = 30 }
+			}
+		}
+		else_if = {
+			limit = { country_exists = PRC }
+			PRC = {
+				country_event = { id = ms98_nato_col.2 days = 20 }
+				country_event = { id = ms98_nato_col.4 days = 30 }
+			}
+		}
+	}
+}
+
+ms98_nato_stage1_euro_exodus = {
+	if = {
+		limit = { NOT = { has_global_flag = ms98_nato_fractured } }
+		set_global_flag = ms98_nato_fractured
+
+		every_country = {
+			limit = {
+				is_in_faction_with = USA
+				NOT = { tag = USA }
+				NOT = { tag = CAN }
+				NOT = { tag = ENG }
+				NOT = { tag = JAP }
+				NOT = { tag = KOR }
+				NOT = { tag = AST }
+				NOT = { tag = PHI }
+				NOT = { tag = CHI }
+				NOT = { tag = PRC }
+			}
+			leave_faction = yes
+			add_timed_idea = {
+				idea = ms98_nato_col_euro_turmoil_idea
+				days = 1095
+			}
+			add_stability = -0.18
+			add_war_support = -0.25
+			add_political_power = -80
+			if = {
+				limit = { country_exists = USA }
+				USA = {
+					diplomatic_relation = {
+						country = PREV
+						relation = guarantee
+						active = no
+					}
+				}
+			}
+		}
+
+		# Major European powers suffer government crises & ideological polarization
+		if = {
+			limit = { country_exists = FRA }
+			FRA = {
+				add_stability = -0.08
+				set_popularities = {
+					neutrality = 46
+					communism = 26
+					democratic = 20
+					fascism = 8
+				}
+				if = {
+					limit = { is_ai = yes }
+					set_politics = {
+						ruling_party = neutrality
+						elections_allowed = no
+					}
+					set_party_name = {
+						ideology = neutrality
+						long_name = FRA_col_sovereign_party_long
+						name = FRA_col_sovereign_party
+					}
+				}
+			}
+		}
+		if = {
+			limit = { country_exists = GER }
+			GER = {
+				add_stability = -0.10
+				set_popularities = {
+					democratic = 36
+					communism = 30
+					fascism = 24
+					neutrality = 10
+				}
+			}
+		}
+		if = {
+			limit = { country_exists = ITA }
+			ITA = {
+				add_stability = -0.10
+				set_popularities = {
+					communism = 38
+					democratic = 28
+					fascism = 22
+					neutrality = 12
+				}
+			}
+		}
+		if = {
+			limit = { country_exists = GRE }
+			GRE = {
+				add_stability = -0.10
+				set_popularities = {
+					communism = 48
+					democratic = 30
+					neutrality = 14
+					fascism = 8
+				}
+				if = {
+					limit = { is_ai = yes }
+					set_politics = {
+						ruling_party = communism
+						elections_allowed = no
+					}
+				}
+			}
+		}
+		if = {
+			limit = { country_exists = TUR }
+			TUR = {
+				add_stability = -0.10
+				set_popularities = {
+					neutrality = 54
+					democratic = 24
+					fascism = 14
+					communism = 8
+				}
+				if = {
+					limit = { is_ai = yes }
+					set_politics = {
+						ruling_party = neutrality
+						elections_allowed = no
+					}
+					set_party_name = {
+						ideology = neutrality
+						long_name = TUR_col_emergency_party_long
+						name = TUR_col_emergency_party
+					}
+				}
+			}
+		}
+
+		if = {
+			limit = { country_exists = PRC }
+			PRC = { country_event = { id = ms98_nato_col.2 } }
+		}
+	}
+}
+
+ms98_nato_stage1_30day_climax = {
+	if = {
+		limit = { NOT = { has_global_flag = ms98_nato_stage1_collapsed } }
+		ms98_nato_stage1_euro_exodus = yes
+		set_global_flag = ms98_nato_stage1_collapsed
+
+		if = {
+			limit = { country_exists = USA }
+			USA = {
+				add_timed_idea = {
+					idea = ms98_usa_nato_collapse_shock_idea
+					days = 1095
+				}
+				add_stability = -0.15
+				add_war_support = -0.20
+				add_political_power = -120
+				add_to_variable = { ms98_debt = 320 }
+				ms98_econ_recalculate = yes
+				add_popularity = { ideology = neutrality popularity = 0.12 }
+				add_popularity = { ideology = fascism popularity = 0.10 }
+				add_popularity = { ideology = communism popularity = 0.08 }
+			}
+		}
+
+		if = {
+			limit = { country_exists = ENG }
+			ENG = {
+				add_timed_idea = {
+					idea = ms98_nato_rump_crisis_idea
+					days = 900
+				}
+				add_stability = -0.16
+				add_war_support = -0.20
+				add_political_power = -80
+			}
+		}
+
+		if = {
+			limit = { country_exists = CAN }
+			CAN = {
+				add_timed_idea = {
+					idea = ms98_nato_rump_crisis_idea
+					days = 900
+				}
+				add_stability = -0.16
+				add_war_support = -0.20
+				add_political_power = -80
+			}
+		}
+
+		if = {
+			limit = { country_exists = PRC }
+			PRC = { country_event = { id = ms98_nato_col.4 } }
+		}
+		news_event = { id = ms98_nato_col_news.2 }
+		if = {
+			limit = { has_global_flag = ms98_war1_prc_victory }
+			ms98_ga_init_system = yes
+		}
+	}
+}
+
+ms98_schedule_nato_collapse_stage2 = {
+	if = {
+		limit = { NOT = { has_global_flag = ms98_nato_collapse_s2_scheduled } }
+		set_global_flag = ms98_nato_collapse_s2_scheduled
+		news_event = { id = ms98_nato_col_news.3 days = 14 }
+		if = {
+			limit = { country_exists = USA }
+			USA = {
+				country_event = { id = ms98_nato_col.10 days = 14 }
+				country_event = { id = ms98_nato_col.11 days = 30 }
+			}
+		}
+		else_if = {
+			limit = { country_exists = PRC }
+			PRC = { country_event = { id = ms98_nato_col.12 days = 30 } }
+		}
+	}
+}
+
+ms98_nato_stage2_total_dissolution = {
+	if = {
+		limit = { NOT = { has_global_flag = ms98_nato_totally_collapsed } }
+		set_global_flag = ms98_nato_fractured
+		set_global_flag = ms98_nato_stage1_collapsed
+		set_global_flag = ms98_nato_totally_collapsed
+
+		# Strip all remaining allies from US-led faction & dismantle NATO completely
+		if = {
+			limit = { country_exists = USA }
+			every_country = {
+				limit = {
+					NOT = { tag = USA }
+					is_in_faction_with = USA
+				}
+				leave_faction = yes
+			}
+			if = {
+				limit = { USA = { is_faction_leader = yes } }
+				USA = { dismantle_faction = yes }
+			}
+		}
+		if = {
+			limit = {
+				country_exists = ENG
+				ENG = {
+					is_faction_leader = yes
+					NOT = { is_in_faction_with = PRC }
+				}
+			}
+			ENG = { dismantle_faction = yes }
+		}
+		if = {
+			limit = {
+				country_exists = CAN
+				CAN = {
+					is_faction_leader = yes
+					NOT = { is_in_faction_with = PRC }
+				}
+			}
+			CAN = { dismantle_faction = yes }
+		}
+
+		if = {
+			limit = { country_exists = USA }
+			USA = {
+				if = {
+					limit = { has_idea = ms98_usa_nato_collapse_shock_idea }
+					remove_ideas = ms98_usa_nato_collapse_shock_idea
+				}
+				if = {
+					limit = { NOT = { has_idea = ms98_usa_hegemony_shattered_idea } }
+					add_ideas = ms98_usa_hegemony_shattered_idea
+				}
+				add_stability = -0.28
+				add_war_support = -0.35
+				add_political_power = -200
+				add_to_variable = { ms98_debt = 700 }
+				ms98_econ_recalculate = yes
+			}
+		}
+
+		if = {
+			limit = { country_exists = ENG }
+			ENG = {
+				add_stability = -0.25
+				add_war_support = -0.30
+				if = {
+					limit = { NOT = { has_idea = ms98_nato_col_euro_turmoil_idea } }
+					add_timed_idea = {
+						idea = ms98_nato_col_euro_turmoil_idea
+						days = 1095
+					}
+				}
+				if = {
+					limit = { is_ai = yes }
+					set_politics = {
+						ruling_party = communism
+						elections_allowed = no
+					}
+					set_popularities = {
+						communism = 48
+						democratic = 26
+						neutrality = 18
+						fascism = 8
+					}
+					set_party_name = {
+						ideology = communism
+						long_name = ENG_col_left_party_long
+						name = ENG_col_left_party
+					}
+				}
+			}
+		}
+
+		if = {
+			limit = { country_exists = CAN }
+			CAN = {
+				add_stability = -0.22
+				add_war_support = -0.28
+				if = {
+					limit = { NOT = { has_idea = ms98_nato_col_euro_turmoil_idea } }
+					add_timed_idea = {
+						idea = ms98_nato_col_euro_turmoil_idea
+						days = 1095
+					}
+				}
+				if = {
+					limit = { is_ai = yes }
+					set_politics = {
+						ruling_party = neutrality
+						elections_allowed = no
+					}
+					set_popularities = {
+						neutrality = 50
+						democratic = 28
+						communism = 14
+						fascism = 8
+					}
+					set_party_name = {
+						ideology = neutrality
+						long_name = CAN_col_emergency_party_long
+						name = CAN_col_emergency_party
+					}
+				}
+			}
+		}
+
+		every_country = {
+			limit = {
+				OR = {
+					tag = FRA tag = GER tag = ITA tag = POL tag = SPR
+					tag = TUR tag = GRE tag = JAP tag = AST
+				}
+			}
+			add_stability = -0.10
+			add_war_support = -0.15
+			if = {
+				limit = { NOT = { has_idea = ms98_nato_col_euro_turmoil_idea } }
+				add_timed_idea = {
+					idea = ms98_nato_col_euro_turmoil_idea
+					days = 730
+				}
+			}
+		}
+
+		if = {
+			limit = { country_exists = PRC }
+			PRC = { country_event = { id = ms98_nato_col.12 } }
+		}
+		news_event = { id = ms98_nato_col_news.4 }
+		set_global_flag = { flag = ms98_ga_usa_bloc_cooldown days = 7 value = 1 }
+		if = {
+			limit = {
+				OR = {
+					has_global_flag = ms98_war1_prc_victory
+					has_global_flag = ms98_war2_prc_victory
+				}
+			}
+			ms98_ga_init_system = yes
+			ms98_ga_recalculate_all = yes
+		}
+	}
+}

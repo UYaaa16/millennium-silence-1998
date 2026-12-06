@@ -16,6 +16,8 @@ on_actions = {
 					limit = {
 						date > 1998.10.14
 						NOT = { has_global_flag = ms98_nato_wave1_fired }
+						NOT = { has_global_flag = ms98_nato_fractured }
+						NOT = { has_global_flag = ms98_nato_totally_collapsed }
 					}
 					ms98_nato_enlargement_wave_1 = yes
 				}
@@ -24,6 +26,8 @@ on_actions = {
 					limit = {
 						date > 1999.10.19
 						NOT = { has_global_flag = ms98_nato_wave3_fired }
+						NOT = { has_global_flag = ms98_nato_fractured }
+						NOT = { has_global_flag = ms98_nato_totally_collapsed }
 					}
 					ms98_nato_enlargement_wave_3 = yes
 				}
@@ -32,14 +36,32 @@ on_actions = {
 					limit = {
 						date > 2000.6.14
 						NOT = { has_global_flag = ms98_nato_wave4_fired }
+						NOT = { has_global_flag = ms98_nato_fractured }
+						NOT = { has_global_flag = ms98_nato_totally_collapsed }
 					}
 					ms98_nato_enlargement_wave_4 = yes
+				}
+				# 2000.07.03 - Russian Presidential Election: Zhirinovsky's Democratic Right Wins & Pivots to NATO
+				if = {
+					limit = {
+						date > 2000.7.2
+						NOT = { has_global_flag = ms98_rus_elec_2000_fired }
+						NOT = { has_global_flag = ms98_rus_cw_started }
+						NOT = { has_global_flag = ms98_nato_fractured }
+						NOT = { has_global_flag = ms98_nato_totally_collapsed }
+						country_exists = SOV
+						SOV = { is_subject = no }
+					}
+					set_global_flag = ms98_rus_elec_2000_fired
+					SOV = { country_event = { id = ms98_rus_elec.1 } }
 				}
 				# Wave 5: 2000.11.20 - Black Sea & Balkan Enlargement (ROM, BUL, ALB, MAC, BOS)
 				if = {
 					limit = {
 						date > 2000.11.19
 						NOT = { has_global_flag = ms98_nato_wave5_fired }
+						NOT = { has_global_flag = ms98_nato_fractured }
+						NOT = { has_global_flag = ms98_nato_totally_collapsed }
 					}
 					ms98_nato_enlargement_wave_5 = yes
 				}
@@ -48,6 +70,8 @@ on_actions = {
 					limit = {
 						date > 2001.1.4
 						NOT = { has_global_flag = ms98_nato_wave6_fired }
+						NOT = { has_global_flag = ms98_nato_fractured }
+						NOT = { has_global_flag = ms98_nato_totally_collapsed }
 					}
 					ms98_nato_enlargement_wave_6 = yes
 				}

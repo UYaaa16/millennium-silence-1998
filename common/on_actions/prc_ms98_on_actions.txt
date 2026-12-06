@@ -638,7 +638,12 @@ on_actions = {
 				news_event = { id = ms98_world.8 }
 			}
 			if = {
-				limit = { date > 1999.3.11 NOT = { has_global_flag = ms98_wnews_nato_east_fired } }
+				limit = {
+					date > 1999.3.11
+					NOT = { has_global_flag = ms98_wnews_nato_east_fired }
+					NOT = { has_global_flag = ms98_nato_fractured }
+					NOT = { has_global_flag = ms98_nato_totally_collapsed }
+				}
 				ms98_nato_enlargement_wave_2 = yes
 			}
 			if = {

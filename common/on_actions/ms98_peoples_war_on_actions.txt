@@ -1,0 +1,31 @@
+on_actions = {
+	on_daily_PRC = {
+		effect = {
+			if = {
+				limit = {
+					NOT = { has_country_flag = ms98_prc_first_war_started }
+					NOT = { has_global_flag = ms98_war1_ended }
+					has_war = yes
+				}
+				set_country_flag = ms98_prc_first_war_started
+				set_variable = { var = ms98_prc_pw_war_days value = 0 }
+			}
+			if = {
+				limit = {
+					has_country_flag = ms98_prc_first_war_started
+					NOT = { has_country_flag = ms98_prc_first_war_finished }
+				}
+				if = {
+					limit = {
+						has_war = yes
+						NOT = { has_global_flag = ms98_war1_ended }
+					}
+					add_to_variable = { var = ms98_prc_pw_war_days value = 1 }
+				}
+				else = {
+					set_country_flag = ms98_prc_first_war_finished
+				}
+			}
+		}
+	}
+}

@@ -1,4 +1,26 @@
 political_actions = {
+	ms98_open_global_alliance_panel_dec = {
+		icon = GFX_decision_generic_political_discourse
+		visible = {
+			is_ai = no
+			has_global_flag = ms98_ga_unlocked
+		}
+		available = { always = yes }
+		cost = 0
+		days_re_enable = 0
+		complete_effect = {
+			ms98_ga_recalculate_all = yes
+			if = {
+				limit = { has_country_flag = ms98_ga_gui_open }
+				clr_country_flag = ms98_ga_gui_open
+			}
+			else = {
+				set_country_flag = ms98_ga_gui_open
+			}
+		}
+		ai_will_do = { factor = 0 }
+	}
+
 	ms98_act3_claim_war1_victory = {
 		icon = GFX_decision_generic_nationalism
 

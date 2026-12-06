@@ -1,13 +1,246 @@
 # ==============================================================================
-# Millennium Silence 1998 - Modular 3-Category Debug Control Center
+# Millennium Silence 1998 - Modular Debug Control Center
 # ==============================================================================
+
+ms98_debug_map_category = {
+	ms98_dbg_map_take_outer_manchuria = {
+		icon = GFX_decision_generic_nationalism
+		visible = {
+			is_ai = no
+			OR = {
+				is_debug = yes
+				has_global_flag = ms98_debug_panel_enabled
+			}
+		}
+		available = { always = yes }
+		cost = 0
+		days_re_enable = 0
+		complete_effect = {
+			ms98_debug_transfer_outer_manchuria_to_prc = yes
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	ms98_dbg_map_take_zangnan = {
+		icon = GFX_decision_infiltrate_state
+		visible = {
+			is_ai = no
+			OR = {
+				is_debug = yes
+				has_global_flag = ms98_debug_panel_enabled
+			}
+		}
+		available = { always = yes }
+		cost = 0
+		days_re_enable = 0
+		complete_effect = {
+			PRC = {
+				transfer_state = 1040
+			}
+			ms98_sync_chinese_historical_names = yes
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	ms98_dbg_map_take_southwest_frontier = {
+		icon = GFX_decision_infiltrate_state
+		visible = {
+			is_ai = no
+			OR = {
+				is_debug = yes
+				has_global_flag = ms98_debug_panel_enabled
+			}
+		}
+		available = { always = yes }
+		cost = 0
+		days_re_enable = 0
+		complete_effect = {
+			PRC = {
+				transfer_state = 1040
+				transfer_state = 1035
+				transfer_state = 1036
+			}
+			ms98_sync_chinese_historical_names = yes
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	ms98_dbg_map_take_outer_northwest = {
+		icon = GFX_decision_generic_operation
+		visible = {
+			is_ai = no
+			OR = {
+				is_debug = yes
+				has_global_flag = ms98_debug_panel_enabled
+			}
+		}
+		available = { always = yes }
+		cost = 0
+		days_re_enable = 0
+		complete_effect = {
+			PRC = {
+				transfer_state = 329
+				transfer_state = 654
+				transfer_state = 586
+				transfer_state = 589
+				transfer_state = 588
+				transfer_state = 732
+				transfer_state = 1038
+			}
+			ms98_sync_chinese_historical_names = yes
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	ms98_dbg_map_take_mongolia = {
+		icon = GFX_decision_generic_operation
+		visible = {
+			is_ai = no
+			OR = {
+				is_debug = yes
+				has_global_flag = ms98_debug_panel_enabled
+			}
+		}
+		available = { always = yes }
+		cost = 0
+		days_re_enable = 0
+		complete_effect = {
+			PRC = {
+				transfer_state = 330
+				transfer_state = 817
+				transfer_state = 818
+				transfer_state = 819
+				transfer_state = 820
+			}
+			ms98_sync_chinese_historical_names = yes
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	ms98_dbg_map_take_islands = {
+		icon = GFX_decision_generic_nationalism
+		visible = {
+			is_ai = no
+			OR = {
+				is_debug = yes
+				has_global_flag = ms98_debug_panel_enabled
+			}
+		}
+		available = { always = yes }
+		cost = 0
+		days_re_enable = 0
+		complete_effect = {
+			PRC = {
+				transfer_state = 524
+				transfer_state = 729
+				transfer_state = 526
+			}
+			ms98_sync_chinese_historical_names = yes
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	ms98_dbg_map_take_all_frontiers = {
+		icon = GFX_decision_generic_nationalism
+		visible = {
+			is_ai = no
+			OR = {
+				is_debug = yes
+				has_global_flag = ms98_debug_panel_enabled
+			}
+		}
+		available = { always = yes }
+		cost = 0
+		days_re_enable = 0
+		complete_effect = {
+			ms98_debug_transfer_all_frontiers_to_prc = yes
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	ms98_dbg_map_core_all_controlled = {
+		icon = GFX_decision_generic_welfare
+		visible = {
+			is_ai = no
+			OR = {
+				is_debug = yes
+				has_global_flag = ms98_debug_panel_enabled
+			}
+		}
+		available = { always = yes }
+		cost = 0
+		days_re_enable = 0
+		complete_effect = {
+			ms98_debug_core_controlled_frontiers_prc = yes
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	ms98_dbg_map_sync_names = {
+		icon = GFX_decision_generic_political_discourse
+		visible = {
+			is_ai = no
+			OR = {
+				is_debug = yes
+				has_global_flag = ms98_debug_panel_enabled
+			}
+		}
+		available = { always = yes }
+		cost = 0
+		days_re_enable = 0
+		complete_effect = {
+			ms98_sync_chinese_historical_names = yes
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	ms98_dbg_map_restore_1998 = {
+		icon = GFX_decision_generic_fortification
+		visible = {
+			is_ai = no
+			OR = {
+				is_debug = yes
+				has_global_flag = ms98_debug_panel_enabled
+			}
+		}
+		available = { always = yes }
+		cost = 0
+		days_re_enable = 0
+		complete_effect = {
+			ms98_debug_restore_frontiers_1998 = yes
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	ms98_dbg_map_border_war_menu = {
+		icon = GFX_decision_generic_prepare_civil_war
+		visible = {
+			is_ai = no
+			OR = {
+				is_debug = yes
+				has_global_flag = ms98_debug_panel_enabled
+			}
+		}
+		available = { always = yes }
+		cost = 0
+		days_re_enable = 0
+		complete_effect = {
+			PRC = { country_event = { id = ms98_debug.101 } }
+		}
+		ai_will_do = { factor = 0 }
+	}
+}
 
 ms98_debug_sandbox_category = {
 	ms98_dbg_sandbox_boost = {
 		icon = GFX_decision_generic_welfare
 
 		visible = {
-			is_debug = yes
+			is_ai = no
+			OR = {
+				is_debug = yes
+				has_global_flag = ms98_debug_panel_enabled
+			}
 		}
 
 		available = {
@@ -37,7 +270,11 @@ ms98_debug_sandbox_category = {
 		icon = GFX_decision_generic_army_support
 
 		visible = {
-			is_debug = yes
+			is_ai = no
+			OR = {
+				is_debug = yes
+				has_global_flag = ms98_debug_panel_enabled
+			}
 		}
 
 		available = {
@@ -69,7 +306,11 @@ ms98_debug_sandbox_category = {
 		icon = GFX_decision_generic_industry
 
 		visible = {
-			is_debug = yes
+			is_ai = no
+			OR = {
+				is_debug = yes
+				has_global_flag = ms98_debug_panel_enabled
+			}
 		}
 
 		available = {
@@ -94,7 +335,11 @@ ms98_debug_sandbox_category = {
 		icon = GFX_decision_generic_construction
 
 		visible = {
-			is_debug = yes
+			is_ai = no
+			OR = {
+				is_debug = yes
+				has_global_flag = ms98_debug_panel_enabled
+			}
 		}
 
 		available = {
@@ -119,7 +364,11 @@ ms98_debug_sandbox_category = {
 		icon = GFX_decision_generic_prepare_civil_war
 
 		visible = {
-			is_debug = yes
+			is_ai = no
+			OR = {
+				is_debug = yes
+				has_global_flag = ms98_debug_panel_enabled
+			}
 		}
 
 		available = {
@@ -142,7 +391,11 @@ ms98_debug_sandbox_category = {
 		icon = GFX_decision_generic_nationalism
 
 		visible = {
-			is_debug = yes
+			is_ai = no
+			OR = {
+				is_debug = yes
+				has_global_flag = ms98_debug_panel_enabled
+			}
 		}
 
 		available = {
@@ -169,7 +422,11 @@ ms98_debug_sandbox_category = {
 		icon = GFX_decision_generic_fortification
 
 		visible = {
-			is_debug = yes
+			is_ai = no
+			OR = {
+				is_debug = yes
+				has_global_flag = ms98_debug_panel_enabled
+			}
 		}
 
 		available = {
@@ -190,7 +447,11 @@ ms98_debug_sandbox_category = {
 		icon = GFX_decision_generic_research
 
 		visible = {
-			is_debug = yes
+			is_ai = no
+			OR = {
+				is_debug = yes
+				has_global_flag = ms98_debug_panel_enabled
+			}
 		}
 
 		available = {
@@ -220,7 +481,11 @@ ms98_debug_sandbox_category = {
 		icon = GFX_decision_generic_air
 
 		visible = {
-			is_debug = yes
+			is_ai = no
+			OR = {
+				is_debug = yes
+				has_global_flag = ms98_debug_panel_enabled
+			}
 		}
 
 		available = {
@@ -248,7 +513,11 @@ ms98_debug_sandbox_category = {
 		icon = GFX_decision_generic_operation
 
 		visible = {
-			is_debug = yes
+			is_ai = no
+			OR = {
+				is_debug = yes
+				has_global_flag = ms98_debug_panel_enabled
+			}
 		}
 
 		available = {
@@ -274,7 +543,11 @@ ms98_debug_category = {
 		icon = GFX_decision_generic_nationalism
 
 		visible = {
-			is_debug = yes
+			is_ai = no
+			OR = {
+				is_debug = yes
+				has_global_flag = ms98_debug_panel_enabled
+			}
 		}
 
 		available = {
@@ -300,7 +573,11 @@ ms98_debug_category = {
 		icon = GFX_decision_generic_nationalism
 
 		visible = {
-			is_debug = yes
+			is_ai = no
+			OR = {
+				is_debug = yes
+				has_global_flag = ms98_debug_panel_enabled
+			}
 		}
 
 		available = {
@@ -327,7 +604,11 @@ ms98_debug_category = {
 		icon = GFX_decision_generic_prepare_civil_war
 
 		visible = {
-			is_debug = yes
+			is_ai = no
+			OR = {
+				is_debug = yes
+				has_global_flag = ms98_debug_panel_enabled
+			}
 		}
 
 		available = {
@@ -371,7 +652,11 @@ ms98_debug_category = {
 		icon = GFX_decision_generic_prepare_civil_war
 
 		visible = {
-			is_debug = yes
+			is_ai = no
+			OR = {
+				is_debug = yes
+				has_global_flag = ms98_debug_panel_enabled
+			}
 		}
 
 		available = {
@@ -393,11 +678,42 @@ ms98_debug_category = {
 		ai_will_do = { factor = 0 }
 	}
 
+	ms98_dbg_sov_2000_zhirinovsky_nato = {
+		icon = GFX_decision_generic_political_discourse
+
+		visible = {
+			is_ai = no
+			OR = {
+				is_debug = yes
+				has_global_flag = ms98_debug_panel_enabled
+			}
+		}
+
+		available = {
+			always = yes
+		}
+
+		cost = 0
+		days_re_enable = 0
+
+		complete_effect = {
+			set_global_flag = ms98_rus_elec_2000_fired
+			ms98_sov_2000_zhirinovsky_inauguration = yes
+			ms98_sov_zhirinovsky_join_nato = yes
+		}
+
+		ai_will_do = { factor = 0 }
+	}
+
 	ms98_dbg_nato_reset = {
 		icon = GFX_decision_generic_industry
 
 		visible = {
-			is_debug = yes
+			is_ai = no
+			OR = {
+				is_debug = yes
+				has_global_flag = ms98_debug_panel_enabled
+			}
 		}
 
 		available = {
@@ -415,6 +731,10 @@ ms98_debug_category = {
 			clr_global_flag = ms98_nato_wave4_fired
 			clr_global_flag = ms98_nato_wave5_fired
 			clr_global_flag = ms98_nato_wave6_fired
+			clr_global_flag = ms98_rus_elec_2000_fired
+			clr_global_flag = ms98_sov_2000_zhirinovsky_elected
+			clr_global_flag = ms98_sov_joined_nato_2000
+			SOV = { clr_country_flag = ms98_sov_2000_zhirinovsky_won }
 			every_country = {
 				limit = {
 					is_in_faction_with = USA
@@ -459,7 +779,11 @@ ms98_debug_category = {
 		icon = GFX_decision_generic_prepare_civil_war
 
 		visible = {
-			is_debug = yes
+			is_ai = no
+			OR = {
+				is_debug = yes
+				has_global_flag = ms98_debug_panel_enabled
+			}
 		}
 
 		available = {
@@ -491,7 +815,11 @@ ms98_debug_category = {
 		icon = GFX_decision_generic_air
 
 		visible = {
-			is_debug = yes
+			is_ai = no
+			OR = {
+				is_debug = yes
+				has_global_flag = ms98_debug_panel_enabled
+			}
 		}
 
 		available = {
@@ -514,7 +842,11 @@ ms98_debug_category = {
 		icon = GFX_decision_generic_prepare_civil_war
 
 		visible = {
-			is_debug = yes
+			is_ai = no
+			OR = {
+				is_debug = yes
+				has_global_flag = ms98_debug_panel_enabled
+			}
 		}
 
 		available = {
@@ -537,7 +869,11 @@ ms98_debug_category = {
 		icon = GFX_decision_generic_industry
 
 		visible = {
-			is_debug = yes
+			is_ai = no
+			OR = {
+				is_debug = yes
+				has_global_flag = ms98_debug_panel_enabled
+			}
 		}
 
 		available = {
@@ -569,9 +905,13 @@ ms98_debug_category = {
 				clr_country_flag = ms98_fsbj_optical_sights_done
 				clr_country_flag = ms98_fsbj_ground_jamming_failed
 				clr_country_flag = ms98_fsbj_yandi_dive_authorized
+				clr_country_flag = ms98_fsbj_8for1_active
+				clr_country_flag = ms98_fsbj_8for1_first_kill_fired
 			}
 			every_country = {
 				if = { limit = { has_idea = ms98_fsbj_ew_blindness_idea } remove_ideas = ms98_fsbj_ew_blindness_idea }
+				if = { limit = { has_idea = ms98_fsbj_8for1_tactics_idea } remove_ideas = ms98_fsbj_8for1_tactics_idea }
+				if = { limit = { has_idea = ms98_fsbj_8for1_nato_attrition_idea } remove_ideas = ms98_fsbj_8for1_nato_attrition_idea }
 				if = { limit = { has_idea = ms98_fsbj_nato_c4isr_dominance } remove_ideas = ms98_fsbj_nato_c4isr_dominance }
 				if = { limit = { has_idea = ms98_fsbj_nato_blinded_idea } remove_ideas = ms98_fsbj_nato_blinded_idea }
 				if = { limit = { has_idea = ms98_fsbj_global_blackout_idea } remove_ideas = ms98_fsbj_global_blackout_idea }
@@ -607,7 +947,11 @@ ms98_debug_category = {
 		icon = GFX_decision_generic_research
 
 		visible = {
-			is_debug = yes
+			is_ai = no
+			OR = {
+				is_debug = yes
+				has_global_flag = ms98_debug_panel_enabled
+			}
 		}
 
 		available = {
@@ -638,7 +982,11 @@ ms98_debug_act3_category = {
 		icon = GFX_decision_generic_nationalism
 
 		visible = {
-			is_debug = yes
+			is_ai = no
+			OR = {
+				is_debug = yes
+				has_global_flag = ms98_debug_panel_enabled
+			}
 		}
 
 		available = {
@@ -662,7 +1010,11 @@ ms98_debug_act3_category = {
 		icon = GFX_decision_generic_prepare_civil_war
 
 		visible = {
-			is_debug = yes
+			is_ai = no
+			OR = {
+				is_debug = yes
+				has_global_flag = ms98_debug_panel_enabled
+			}
 		}
 
 		available = {
@@ -686,7 +1038,11 @@ ms98_debug_act3_category = {
 		icon = GFX_decision_generic_research
 
 		visible = {
-			is_debug = yes
+			is_ai = no
+			OR = {
+				is_debug = yes
+				has_global_flag = ms98_debug_panel_enabled
+			}
 		}
 
 		available = {
@@ -709,7 +1065,11 @@ ms98_debug_act3_category = {
 		icon = GFX_decision_generic_prepare_civil_war
 
 		visible = {
-			is_debug = yes
+			is_ai = no
+			OR = {
+				is_debug = yes
+				has_global_flag = ms98_debug_panel_enabled
+			}
 		}
 
 		available = {
@@ -731,7 +1091,11 @@ ms98_debug_act3_category = {
 		icon = GFX_decision_generic_nationalism
 
 		visible = {
-			is_debug = yes
+			is_ai = no
+			OR = {
+				is_debug = yes
+				has_global_flag = ms98_debug_panel_enabled
+			}
 		}
 
 		available = {
@@ -752,7 +1116,11 @@ ms98_debug_act3_category = {
 		icon = GFX_decision_generic_army_support
 
 		visible = {
-			is_debug = yes
+			is_ai = no
+			OR = {
+				is_debug = yes
+				has_global_flag = ms98_debug_panel_enabled
+			}
 		}
 
 		available = {
@@ -778,7 +1146,11 @@ ms98_debug_act3_category = {
 		icon = GFX_decision_generic_nationalism
 
 		visible = {
-			is_debug = yes
+			is_ai = no
+			OR = {
+				is_debug = yes
+				has_global_flag = ms98_debug_panel_enabled
+			}
 		}
 
 		available = {
@@ -801,7 +1173,11 @@ ms98_debug_act3_category = {
 		icon = GFX_decision_generic_industry
 
 		visible = {
-			is_debug = yes
+			is_ai = no
+			OR = {
+				is_debug = yes
+				has_global_flag = ms98_debug_panel_enabled
+			}
 		}
 
 		available = {
@@ -822,7 +1198,11 @@ ms98_debug_act3_category = {
 		icon = GFX_decision_generic_prepare_civil_war
 
 		visible = {
-			is_debug = yes
+			is_ai = no
+			OR = {
+				is_debug = yes
+				has_global_flag = ms98_debug_panel_enabled
+			}
 		}
 
 		available = {
@@ -844,7 +1224,11 @@ ms98_debug_act3_category = {
 		icon = GFX_decision_generic_research
 
 		visible = {
-			is_debug = yes
+			is_ai = no
+			OR = {
+				is_debug = yes
+				has_global_flag = ms98_debug_panel_enabled
+			}
 		}
 
 		available = {
@@ -870,7 +1254,13 @@ ms98_debug_act3_category = {
 ms98_debug_routes_category = {
 	ms98_dbg_route_v1 = {
 		icon = GFX_decision_generic_air
-		visible = { is_debug = yes }
+		visible = {
+			is_ai = no
+			OR = {
+				is_debug = yes
+				has_global_flag = ms98_debug_panel_enabled
+			}
+		}
 		available = { always = yes }
 		cost = 0
 		days_re_enable = 0
@@ -896,7 +1286,13 @@ ms98_debug_routes_category = {
 
 	ms98_dbg_route_v2 = {
 		icon = GFX_decision_generic_research
-		visible = { is_debug = yes }
+		visible = {
+			is_ai = no
+			OR = {
+				is_debug = yes
+				has_global_flag = ms98_debug_panel_enabled
+			}
+		}
 		available = { always = yes }
 		cost = 0
 		days_re_enable = 0
@@ -922,7 +1318,13 @@ ms98_debug_routes_category = {
 
 	ms98_dbg_route_v3 = {
 		icon = GFX_decision_generic_industry
-		visible = { is_debug = yes }
+		visible = {
+			is_ai = no
+			OR = {
+				is_debug = yes
+				has_global_flag = ms98_debug_panel_enabled
+			}
+		}
 		available = { always = yes }
 		cost = 0
 		days_re_enable = 0
@@ -948,7 +1350,13 @@ ms98_debug_routes_category = {
 
 	ms98_dbg_route_v4 = {
 		icon = GFX_decision_generic_prepare_civil_war
-		visible = { is_debug = yes }
+		visible = {
+			is_ai = no
+			OR = {
+				is_debug = yes
+				has_global_flag = ms98_debug_panel_enabled
+			}
+		}
 		available = { always = yes }
 		cost = 0
 		days_re_enable = 0
@@ -974,7 +1382,13 @@ ms98_debug_routes_category = {
 
 	ms98_dbg_route_d1 = {
 		icon = GFX_decision_generic_fortification
-		visible = { is_debug = yes }
+		visible = {
+			is_ai = no
+			OR = {
+				is_debug = yes
+				has_global_flag = ms98_debug_panel_enabled
+			}
+		}
 		available = { always = yes }
 		cost = 0
 		days_re_enable = 0
@@ -1002,7 +1416,13 @@ ms98_debug_routes_category = {
 
 	ms98_dbg_route_d2 = {
 		icon = GFX_decision_generic_army_support
-		visible = { is_debug = yes }
+		visible = {
+			is_ai = no
+			OR = {
+				is_debug = yes
+				has_global_flag = ms98_debug_panel_enabled
+			}
+		}
 		available = { always = yes }
 		cost = 0
 		days_re_enable = 0
@@ -1029,7 +1449,13 @@ ms98_debug_routes_category = {
 
 	ms98_dbg_route_d3 = {
 		icon = GFX_decision_generic_construction
-		visible = { is_debug = yes }
+		visible = {
+			is_ai = no
+			OR = {
+				is_debug = yes
+				has_global_flag = ms98_debug_panel_enabled
+			}
+		}
 		available = { always = yes }
 		cost = 0
 		days_re_enable = 0
@@ -1056,7 +1482,13 @@ ms98_debug_routes_category = {
 
 	ms98_dbg_route_d4 = {
 		icon = GFX_decision_generic_nationalism
-		visible = { is_debug = yes }
+		visible = {
+			is_ai = no
+			OR = {
+				is_debug = yes
+				has_global_flag = ms98_debug_panel_enabled
+			}
+		}
 		available = { always = yes }
 		cost = 0
 		days_re_enable = 0
@@ -1085,7 +1517,13 @@ ms98_debug_routes_category = {
 
 	ms98_dbg_complete_active_route_focuses = {
 		icon = GFX_decision_generic_welfare
-		visible = { is_debug = yes }
+		visible = {
+			is_ai = no
+			OR = {
+				is_debug = yes
+				has_global_flag = ms98_debug_panel_enabled
+			}
+		}
 		available = { always = yes }
 		cost = 0
 		days_re_enable = 0
@@ -1097,7 +1535,13 @@ ms98_debug_routes_category = {
 
 	ms98_dbg_test_defeat_crisis_chain = {
 		icon = GFX_decision_generic_prepare_civil_war
-		visible = { is_debug = yes }
+		visible = {
+			is_ai = no
+			OR = {
+				is_debug = yes
+				has_global_flag = ms98_debug_panel_enabled
+			}
+		}
 		available = { always = yes }
 		cost = 0
 		days_re_enable = 0
@@ -1112,7 +1556,13 @@ ms98_debug_routes_category = {
 ms98_debug_new_systems_category = {
 	ms98_dbg_tw_a2ad_ready = {
 		icon = GFX_decision_generic_operation
-		visible = { is_debug = yes }
+		visible = {
+			is_ai = no
+			OR = {
+				is_debug = yes
+				has_global_flag = ms98_debug_panel_enabled
+			}
+		}
 		available = { always = yes }
 		cost = 0
 		days_re_enable = 0
@@ -1135,7 +1585,13 @@ ms98_debug_new_systems_category = {
 
 	ms98_dbg_varyag_start = {
 		icon = GFX_decision_generic_construction
-		visible = { is_debug = yes }
+		visible = {
+			is_ai = no
+			OR = {
+				is_debug = yes
+				has_global_flag = ms98_debug_panel_enabled
+			}
+		}
 		available = { always = yes }
 		cost = 0
 		days_re_enable = 0
@@ -1157,7 +1613,13 @@ ms98_debug_new_systems_category = {
 
 	ms98_dbg_varyag_instant_liaoning = {
 		icon = GFX_decision_generic_industry
-		visible = { is_debug = yes }
+		visible = {
+			is_ai = no
+			OR = {
+				is_debug = yes
+				has_global_flag = ms98_debug_panel_enabled
+			}
+		}
 		available = { always = yes }
 		cost = 0
 		days_re_enable = 0
@@ -1178,12 +1640,20 @@ ms98_debug_new_systems_category = {
 
 	ms98_dbg_cw_init_all = {
 		icon = GFX_decision_generic_nationalism
-		visible = { is_debug = yes }
+		visible = {
+			is_ai = no
+			OR = {
+				is_debug = yes
+				has_global_flag = ms98_debug_panel_enabled
+			}
+		}
 		available = { always = yes }
 		cost = 0
 		days_re_enable = 0
 		complete_effect = {
 			set_global_flag = ms98_war1_ended
+			set_global_flag = ms98_war1_prc_victory
+			clr_global_flag = ms98_war1_prc_defeat
 			set_global_flag = ms98_interwar_active
 			clr_global_flag = ms98_war2_started
 			ms98_cw_init_interwar_coldwar = yes
@@ -1204,7 +1674,13 @@ ms98_debug_new_systems_category = {
 
 	ms98_dbg_cw_tension_80 = {
 		icon = GFX_decision_generic_army_support
-		visible = { is_debug = yes }
+		visible = {
+			is_ai = no
+			OR = {
+				is_debug = yes
+				has_global_flag = ms98_debug_panel_enabled
+			}
+		}
 		available = { always = yes }
 		cost = 0
 		days_re_enable = 0
@@ -1217,7 +1693,13 @@ ms98_debug_new_systems_category = {
 
 	ms98_dbg_cw_win_all_spheres = {
 		icon = GFX_decision_generic_political_discourse
-		visible = { is_debug = yes }
+		visible = {
+			is_ai = no
+			OR = {
+				is_debug = yes
+				has_global_flag = ms98_debug_panel_enabled
+			}
+		}
 		available = { always = yes }
 		cost = 0
 		days_re_enable = 0
@@ -1235,7 +1717,13 @@ ms98_debug_new_systems_category = {
 
 	ms98_dbg_cw_race_menu = {
 		icon = GFX_decision_generic_research
-		visible = { is_debug = yes }
+		visible = {
+			is_ai = no
+			OR = {
+				is_debug = yes
+				has_global_flag = ms98_debug_panel_enabled
+			}
+		}
 		available = { always = yes }
 		cost = 0
 		days_re_enable = 0
@@ -1247,7 +1735,13 @@ ms98_debug_new_systems_category = {
 
 	ms98_dbg_era2002_menu = {
 		icon = GFX_decision_generic_welfare
-		visible = { is_debug = yes }
+		visible = {
+			is_ai = no
+			OR = {
+				is_debug = yes
+				has_global_flag = ms98_debug_panel_enabled
+			}
+		}
 		available = { always = yes }
 		cost = 0
 		days_re_enable = 0
@@ -1259,7 +1753,13 @@ ms98_debug_new_systems_category = {
 
 	ms98_dbg_succ_run_check = {
 		icon = GFX_decision_generic_nationalism
-		visible = { is_debug = yes }
+		visible = {
+			is_ai = no
+			OR = {
+				is_debug = yes
+				has_global_flag = ms98_debug_panel_enabled
+			}
+		}
 		available = { always = yes }
 		cost = 0
 		days_re_enable = 0
@@ -1271,7 +1771,13 @@ ms98_debug_new_systems_category = {
 
 	ms98_dbg_succ_preview_menu = {
 		icon = GFX_decision_generic_political_discourse
-		visible = { is_debug = yes }
+		visible = {
+			is_ai = no
+			OR = {
+				is_debug = yes
+				has_global_flag = ms98_debug_panel_enabled
+			}
+		}
 		available = { always = yes }
 		cost = 0
 		days_re_enable = 0
@@ -1283,7 +1789,13 @@ ms98_debug_new_systems_category = {
 
 	ms98_dbg_trigger_rus_cw = {
 		icon = GFX_decision_generic_prepare_civil_war
-		visible = { is_debug = yes }
+		visible = {
+			is_ai = no
+			OR = {
+				is_debug = yes
+				has_global_flag = ms98_debug_panel_enabled
+			}
+		}
 		available = {
 			country_exists = SOV
 			NOT = { has_global_flag = ms98_rus_cw_ended }
@@ -1292,6 +1804,392 @@ ms98_debug_new_systems_category = {
 		days_re_enable = 0
 		complete_effect = {
 			ms98_rus_cw_begin_collapse = yes
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	ms98_debug_nato_collapse_stage1 = {
+		icon = GFX_decision_generic_political_discourse
+		visible = {
+			is_ai = no
+			OR = {
+				is_debug = yes
+				has_global_flag = ms98_debug_panel_enabled
+			}
+		}
+		available = { always = yes }
+		cost = 0
+		days_re_enable = 0
+		complete_effect = {
+			ms98_nato_stage1_30day_climax = yes
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	ms98_debug_nato_collapse_stage2 = {
+		icon = GFX_decision_generic_nationalism
+		visible = {
+			is_ai = no
+			OR = {
+				is_debug = yes
+				has_global_flag = ms98_debug_panel_enabled
+			}
+		}
+		available = { always = yes }
+		cost = 0
+		days_re_enable = 0
+		complete_effect = {
+			if = {
+				limit = { country_exists = USA }
+				USA = { country_event = { id = ms98_nato_col.11 } }
+			}
+			else = {
+				ms98_nato_stage2_total_dissolution = yes
+			}
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	ms98_debug_unlock_global_alliance_gui = {
+		icon = GFX_decision_generic_political_discourse
+		visible = {
+			is_ai = no
+			OR = {
+				is_debug = yes
+				has_global_flag = ms98_debug_panel_enabled
+			}
+		}
+		available = { always = yes }
+		cost = 0
+		days_re_enable = 0
+		complete_effect = {
+			ms98_ga_init_system = yes
+			set_country_flag = ms98_ga_gui_open
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	ms98_dbg_fe_unlock_all_postwar1 = {
+		icon = GFX_decision_generic_political_discourse
+		visible = {
+			is_ai = no
+			OR = {
+				is_debug = yes
+				has_global_flag = ms98_debug_panel_enabled
+			}
+		}
+		available = { always = yes }
+		cost = 0
+		days_re_enable = 0
+		complete_effect = {
+			set_global_flag = ms98_war1_ended
+			set_global_flag = ms98_war1_prc_victory
+			set_global_flag = ms98_interwar_active
+			set_global_flag = { flag = ms98_interwar_truce_active days = 1825 value = 1 }
+			set_global_flag = { flag = ms98_interwar_escalation_cooldown days = 2920 value = 1 }
+			set_global_flag = { flag = ms98_cw_early_war2_lock days = 1275 value = 1 }
+			every_country = {
+				limit = { OR = { tag = PRC tag = USA tag = ENG tag = FRA tag = GER } }
+				mark_focus_tree_layout_dirty = yes
+			}
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	ms98_dbg_fe_unlock_postwar2_endgame = {
+		icon = GFX_decision_generic_nationalism
+		visible = {
+			is_ai = no
+			OR = {
+				is_debug = yes
+				has_global_flag = ms98_debug_panel_enabled
+			}
+		}
+		available = { always = yes }
+		cost = 0
+		days_re_enable = 0
+		complete_effect = {
+			set_global_flag = ms98_war1_ended
+			set_global_flag = ms98_war2_started
+			set_global_flag = ms98_war2_ended
+			set_global_flag = ms98_war2_prc_victory
+			every_country = {
+				limit = { OR = { tag = PRC tag = USA tag = ENG tag = FRA tag = GER } }
+				mark_focus_tree_layout_dirty = yes
+			}
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	ms98_dbg_fe_unlock_postnato_combo = {
+		icon = GFX_decision_generic_operation
+		visible = {
+			is_ai = no
+			OR = {
+				is_debug = yes
+				has_global_flag = ms98_debug_panel_enabled
+			}
+		}
+		available = { always = yes }
+		cost = 0
+		days_re_enable = 0
+		complete_effect = {
+			set_global_flag = ms98_war1_ended
+			set_global_flag = ms98_war1_prc_victory
+			set_global_flag = ms98_interwar_active
+			ms98_nato_stage1_30day_climax = yes
+			ms98_ga_init_system = yes
+			set_country_flag = ms98_ga_gui_open
+			every_country = {
+				limit = { OR = { tag = PRC tag = USA tag = ENG tag = FRA tag = GER } }
+				mark_focus_tree_layout_dirty = yes
+			}
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	ms98_dbg_fe_complete_prc_prewar = {
+		icon = GFX_decision_generic_industry
+		visible = {
+			is_ai = no
+			tag = PRC
+			OR = {
+				is_debug = yes
+				has_global_flag = ms98_debug_panel_enabled
+			}
+		}
+		available = { always = yes }
+		cost = 0
+		days_re_enable = 0
+		complete_effect = {
+			if = { limit = { NOT = { has_completed_focus = PRC_ms98_macau_return_prep } } complete_national_focus = PRC_ms98_macau_return_prep }
+			if = { limit = { NOT = { has_completed_focus = PRC_ms98_domestic_supply_chain } } complete_national_focus = PRC_ms98_domestic_supply_chain }
+			if = { limit = { NOT = { has_completed_focus = PRC_ms98_energy_rail_corridor } } complete_national_focus = PRC_ms98_energy_rail_corridor }
+			if = { limit = { NOT = { has_completed_focus = PRC_ms98_northern_border_alert } } complete_national_focus = PRC_ms98_northern_border_alert }
+			if = { limit = { NOT = { has_completed_focus = PRC_ms98_full_spectrum_doctrine_seed } } complete_national_focus = PRC_ms98_full_spectrum_doctrine_seed }
+			if = { limit = { NOT = { has_completed_focus = PRC_ms98_millennium_dawn_summit } } complete_national_focus = PRC_ms98_millennium_dawn_summit }
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	ms98_dbg_fe_complete_shared_interwar_prereq = {
+		icon = GFX_decision_generic_construction
+		visible = {
+			is_ai = no
+			OR = { tag = PRC tag = USA }
+			OR = {
+				is_debug = yes
+				has_global_flag = ms98_debug_panel_enabled
+			}
+		}
+		available = { always = yes }
+		cost = 0
+		days_re_enable = 0
+		complete_effect = {
+			set_global_flag = ms98_war1_ended
+			if = {
+				limit = {
+					tag = PRC
+					NOT = { has_completed_focus = PRC_ms98_interwar_new_century_superpower }
+				}
+				complete_national_focus = PRC_ms98_interwar_new_century_superpower
+			}
+			if = {
+				limit = {
+					tag = USA
+					NOT = { has_completed_focus = USA_ms98_interwar_arsenal_of_new_decade }
+				}
+				complete_national_focus = USA_ms98_interwar_arsenal_of_new_decade
+			}
+			mark_focus_tree_layout_dirty = yes
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	ms98_dbg_fe_test_war2_timers = {
+		icon = GFX_decision_generic_decision
+		visible = {
+			is_ai = no
+			OR = {
+				is_debug = yes
+				has_global_flag = ms98_debug_panel_enabled
+			}
+		}
+		available = { always = yes }
+		cost = 0
+		days_re_enable = 0
+		complete_effect = {
+			set_global_flag = ms98_war1_ended
+			set_global_flag = ms98_war1_prc_victory
+			set_global_flag = ms98_interwar_active
+			ms98_cw_init_interwar_coldwar = yes
+			set_global_flag = { flag = ms98_interwar_truce_active days = 1825 value = 1 }
+			set_global_flag = { flag = ms98_interwar_escalation_cooldown days = 2920 value = 1 }
+			set_global_flag = { flag = ms98_cw_early_war2_lock days = 1275 value = 1 }
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	ms98_dbg_fe_tag_switch_nato_preview = {
+		icon = GFX_decision_generic_political_discourse
+		visible = {
+			is_ai = no
+			OR = {
+				is_debug = yes
+				has_global_flag = ms98_debug_panel_enabled
+			}
+		}
+		available = { always = yes }
+		cost = 0
+		days_re_enable = 0
+		complete_effect = {
+			set_global_flag = ms98_war1_ended
+			if = {
+				limit = { tag = PRC country_exists = USA }
+				USA = {
+					mark_focus_tree_layout_dirty = yes
+					change_tag_from = ROOT
+				}
+			}
+			else_if = {
+				limit = { tag = USA country_exists = ENG }
+				ENG = {
+					mark_focus_tree_layout_dirty = yes
+					change_tag_from = ROOT
+				}
+			}
+			else_if = {
+				limit = { tag = ENG country_exists = FRA }
+				FRA = {
+					mark_focus_tree_layout_dirty = yes
+					change_tag_from = ROOT
+				}
+			}
+			else_if = {
+				limit = { tag = FRA country_exists = GER }
+				GER = {
+					mark_focus_tree_layout_dirty = yes
+					change_tag_from = ROOT
+				}
+			}
+			else_if = {
+				limit = { country_exists = PRC }
+				PRC = {
+					mark_focus_tree_layout_dirty = yes
+					change_tag_from = ROOT
+				}
+			}
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	ms98_dbg_test_8for1_tactic = {
+		icon = GFX_decision_generic_air
+		visible = {
+			is_ai = no
+			tag = PRC
+			OR = {
+				is_debug = yes
+				has_global_flag = ms98_debug_panel_enabled
+			}
+		}
+		available = { always = yes }
+		cost = 0
+		days_re_enable = 0
+		complete_effect = {
+			set_global_flag = ms98_fsbj_act2_started
+			set_country_flag = ms98_fsbj_crisis_unlocked
+			set_country_flag = ms98_fsbj_8for1_active
+			add_command_power = 50
+			add_fuel = 20000
+			if = {
+				limit = { has_dlc = "By Blood Alone" }
+				add_equipment_to_stockpile = { type = small_plane_airframe_1 amount = 100 producer = PRC }
+			}
+			else = {
+				add_equipment_to_stockpile = { type = fighter_equipment_1 amount = 100 producer = PRC }
+			}
+			if = {
+				limit = { NOT = { has_idea = ms98_fsbj_8for1_tactics_idea } }
+				country_event = { id = ms98_fsbj_lore.25 }
+			}
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	ms98_dbg_pw2_bingtuan_sandbox = {
+		icon = GFX_decision_generic_construction
+		visible = {
+			is_ai = no
+			tag = PRC
+			OR = {
+				is_debug = yes
+				has_global_flag = ms98_debug_panel_enabled
+			}
+		}
+		available = { always = yes }
+		cost = 0
+		days_re_enable = 0
+		complete_effect = {
+			set_global_flag = ms98_war1_ended
+			set_global_flag = ms98_war1_prc_victory
+			set_global_flag = ms98_war2_started
+			set_global_flag = ms98_war2_ended
+			set_global_flag = ms98_war2_prc_victory
+			if = {
+				limit = { NOT = { has_variable = global.ms98_pw2_corps_count } }
+				set_variable = { var = global.ms98_pw2_corps_count value = 0 }
+			}
+			add_political_power = 500
+			add_command_power = 100
+			country_event = { id = ms98_pw2_corps.1 }
+			mark_focus_tree_layout_dirty = yes
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	ms98_dbg_test_war1_india_bingtuan = {
+		icon = GFX_decision_generic_construction
+		visible = {
+			is_ai = no
+			tag = PRC
+			OR = {
+				is_debug = yes
+				has_global_flag = ms98_debug_panel_enabled
+			}
+		}
+		available = { always = yes }
+		cost = 0
+		days_re_enable = 0
+		complete_effect = {
+			set_global_flag = ms98_war1_ended
+			set_global_flag = ms98_war1_prc_victory
+			set_global_flag = ms98_war1_prc_took_delhi
+			ms98_create_north_india_bingtuan = yes
+			country_event = { id = ms98_act3.60 }
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	ms98_dbg_test_war1_india_dmz = {
+		icon = GFX_decision_generic_operation
+		visible = {
+			is_ai = no
+			tag = PRC
+			OR = {
+				is_debug = yes
+				has_global_flag = ms98_debug_panel_enabled
+			}
+		}
+		available = { always = yes }
+		cost = 0
+		days_re_enable = 0
+		complete_effect = {
+			set_global_flag = ms98_war1_ended
+			set_global_flag = ms98_war1_prc_victory
+			clr_global_flag = ms98_war1_prc_took_delhi
+			ms98_demilitarize_north_india = yes
+			country_event = { id = ms98_act3.61 }
 		}
 		ai_will_do = { factor = 0 }
 	}

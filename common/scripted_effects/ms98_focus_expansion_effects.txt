@@ -1,0 +1,194 @@
+# Scripted helpers for Focus Expansion integration with the Post-NATO Global Alliance GUI
+
+ms98_fe_ga_clamp_and_refresh = {
+	clamp_variable = { var = global.ms98_ga_score_FRA min = -100 max = 100 }
+	clamp_variable = { var = global.ms98_ga_score_GER min = -100 max = 100 }
+	clamp_variable = { var = global.ms98_ga_score_ITA min = -100 max = 100 }
+	clamp_variable = { var = global.ms98_ga_score_TUR min = -100 max = 100 }
+	clamp_variable = { var = global.ms98_ga_score_RAJ min = -100 max = 100 }
+	clamp_variable = { var = global.ms98_ga_score_PAK min = -100 max = 100 }
+	clamp_variable = { var = global.ms98_ga_score_INS min = -100 max = 100 }
+	clamp_variable = { var = global.ms98_ga_score_VIN min = -100 max = 100 }
+	clamp_variable = { var = global.ms98_ga_score_KAZ min = -100 max = 100 }
+	clamp_variable = { var = global.ms98_ga_score_SAU min = -100 max = 100 }
+	clamp_variable = { var = global.ms98_ga_score_EGY min = -100 max = 100 }
+	clamp_variable = { var = global.ms98_ga_score_SAF min = -100 max = 100 }
+	clamp_variable = { var = global.ms98_ga_score_BRA min = -100 max = 100 }
+	clamp_variable = { var = global.ms98_ga_score_ARG min = -100 max = 100 }
+	clamp_variable = { var = global.ms98_ga_score_MEX min = -100 max = 100 }
+	clamp_variable = { var = global.ms98_ga_score_CAN min = -100 max = 100 }
+	ms98_ga_recalculate_all = yes
+	ms98_ga_check_all_thresholds = yes
+}
+
+# Parameterized global shift using temp var ms98_fe_delta (set before calling)
+ms98_fe_ga_shift_all_by_temp = {
+	if = {
+		limit = { has_global_flag = ms98_ga_active }
+		add_to_variable = { var = global.ms98_ga_score_FRA value = ms98_fe_delta }
+		add_to_variable = { var = global.ms98_ga_score_GER value = ms98_fe_delta }
+		add_to_variable = { var = global.ms98_ga_score_ITA value = ms98_fe_delta }
+		add_to_variable = { var = global.ms98_ga_score_TUR value = ms98_fe_delta }
+		add_to_variable = { var = global.ms98_ga_score_RAJ value = ms98_fe_delta }
+		add_to_variable = { var = global.ms98_ga_score_PAK value = ms98_fe_delta }
+		add_to_variable = { var = global.ms98_ga_score_INS value = ms98_fe_delta }
+		add_to_variable = { var = global.ms98_ga_score_VIN value = ms98_fe_delta }
+		add_to_variable = { var = global.ms98_ga_score_KAZ value = ms98_fe_delta }
+		add_to_variable = { var = global.ms98_ga_score_SAU value = ms98_fe_delta }
+		add_to_variable = { var = global.ms98_ga_score_EGY value = ms98_fe_delta }
+		add_to_variable = { var = global.ms98_ga_score_SAF value = ms98_fe_delta }
+		add_to_variable = { var = global.ms98_ga_score_BRA value = ms98_fe_delta }
+		add_to_variable = { var = global.ms98_ga_score_ARG value = ms98_fe_delta }
+		add_to_variable = { var = global.ms98_ga_score_MEX value = ms98_fe_delta }
+		add_to_variable = { var = global.ms98_ga_score_CAN value = ms98_fe_delta }
+		ms98_fe_ga_clamp_and_refresh = yes
+	}
+}
+
+ms98_fe_ga_prc_leaders_plus_4 = {
+	if = {
+		limit = { has_global_flag = ms98_ga_active }
+		add_to_variable = { var = global.ms98_ga_score_FRA value = 4 }
+		add_to_variable = { var = global.ms98_ga_score_RAJ value = 4 }
+		add_to_variable = { var = global.ms98_ga_score_KAZ value = 4 }
+		add_to_variable = { var = global.ms98_ga_score_BRA value = 4 }
+		ms98_fe_ga_clamp_and_refresh = yes
+	}
+	custom_effect_tooltip = ms98_fe_ga_prc_leaders_plus_4_tt
+}
+
+ms98_fe_ga_prc_europe_plus_14 = {
+	if = {
+		limit = { has_global_flag = ms98_ga_active }
+		add_to_variable = { var = global.ms98_ga_score_FRA value = 14 }
+		add_to_variable = { var = global.ms98_ga_score_GER value = 14 }
+		add_to_variable = { var = global.ms98_ga_score_ITA value = 14 }
+		add_to_variable = { var = global.ms98_ga_score_TUR value = 14 }
+		ms98_fe_ga_clamp_and_refresh = yes
+	}
+	custom_effect_tooltip = ms98_fe_ga_prc_europe_plus_14_tt
+}
+
+ms98_fe_ga_prc_indopac_plus_14 = {
+	if = {
+		limit = { has_global_flag = ms98_ga_active }
+		add_to_variable = { var = global.ms98_ga_score_RAJ value = 14 }
+		add_to_variable = { var = global.ms98_ga_score_PAK value = 14 }
+		add_to_variable = { var = global.ms98_ga_score_INS value = 14 }
+		add_to_variable = { var = global.ms98_ga_score_VIN value = 14 }
+		ms98_fe_ga_clamp_and_refresh = yes
+	}
+	custom_effect_tooltip = ms98_fe_ga_prc_indopac_plus_14_tt
+}
+
+ms98_fe_ga_prc_eurasia_plus_14 = {
+	if = {
+		limit = { has_global_flag = ms98_ga_active }
+		add_to_variable = { var = global.ms98_ga_score_KAZ value = 14 }
+		add_to_variable = { var = global.ms98_ga_score_SAU value = 14 }
+		add_to_variable = { var = global.ms98_ga_score_EGY value = 14 }
+		add_to_variable = { var = global.ms98_ga_score_SAF value = 14 }
+		ms98_fe_ga_clamp_and_refresh = yes
+	}
+	custom_effect_tooltip = ms98_fe_ga_prc_eurasia_plus_14_tt
+}
+
+ms98_fe_ga_prc_americas_plus_14 = {
+	if = {
+		limit = { has_global_flag = ms98_ga_active }
+		add_to_variable = { var = global.ms98_ga_score_BRA value = 14 }
+		add_to_variable = { var = global.ms98_ga_score_ARG value = 14 }
+		add_to_variable = { var = global.ms98_ga_score_MEX value = 14 }
+		add_to_variable = { var = global.ms98_ga_score_CAN value = 14 }
+		ms98_fe_ga_clamp_and_refresh = yes
+	}
+	custom_effect_tooltip = ms98_fe_ga_prc_americas_plus_14_tt
+}
+
+ms98_fe_ga_prc_africa_plus_10 = {
+	if = {
+		limit = { has_global_flag = ms98_ga_active }
+		add_to_variable = { var = global.ms98_ga_score_SAF value = 10 }
+		add_to_variable = { var = global.ms98_ga_score_EGY value = 10 }
+		ms98_fe_ga_clamp_and_refresh = yes
+	}
+	custom_effect_tooltip = ms98_fe_ga_prc_africa_plus_10_tt
+}
+
+ms98_fe_ga_prc_bri_plus_8 = {
+	if = {
+		limit = { has_global_flag = ms98_ga_active }
+		add_to_variable = { var = global.ms98_ga_score_KAZ value = 8 }
+		add_to_variable = { var = global.ms98_ga_score_TUR value = 8 }
+		add_to_variable = { var = global.ms98_ga_score_GER value = 8 }
+		ms98_fe_ga_clamp_and_refresh = yes
+	}
+	custom_effect_tooltip = ms98_fe_ga_prc_bri_plus_8_tt
+}
+
+ms98_fe_ga_prc_chokepoints_plus_8 = {
+	if = {
+		limit = { has_global_flag = ms98_ga_active }
+		add_to_variable = { var = global.ms98_ga_score_INS value = 8 }
+		add_to_variable = { var = global.ms98_ga_score_PAK value = 8 }
+		add_to_variable = { var = global.ms98_ga_score_EGY value = 8 }
+		ms98_fe_ga_clamp_and_refresh = yes
+	}
+	custom_effect_tooltip = ms98_fe_ga_prc_chokepoints_plus_8_tt
+}
+
+ms98_fe_ga_usa_europe_minus_14 = {
+	if = {
+		limit = { has_global_flag = ms98_ga_active }
+		add_to_variable = { var = global.ms98_ga_score_FRA value = -14 }
+		add_to_variable = { var = global.ms98_ga_score_GER value = -14 }
+		add_to_variable = { var = global.ms98_ga_score_ITA value = -14 }
+		add_to_variable = { var = global.ms98_ga_score_TUR value = -14 }
+		ms98_fe_ga_clamp_and_refresh = yes
+	}
+	custom_effect_tooltip = ms98_fe_ga_usa_europe_minus_14_tt
+}
+
+ms98_fe_ga_usa_anglo_minus_12 = {
+	if = {
+		limit = { has_global_flag = ms98_ga_active }
+		add_to_variable = { var = global.ms98_ga_score_CAN value = -12 }
+		add_to_variable = { var = global.ms98_ga_score_INS value = -12 }
+		add_to_variable = { var = global.ms98_ga_score_RAJ value = -12 }
+		ms98_fe_ga_clamp_and_refresh = yes
+	}
+	custom_effect_tooltip = ms98_fe_ga_usa_anglo_minus_12_tt
+}
+
+ms98_fe_ga_usa_americas_minus_14 = {
+	if = {
+		limit = { has_global_flag = ms98_ga_active }
+		add_to_variable = { var = global.ms98_ga_score_BRA value = -14 }
+		add_to_variable = { var = global.ms98_ga_score_ARG value = -14 }
+		add_to_variable = { var = global.ms98_ga_score_MEX value = -14 }
+		ms98_fe_ga_clamp_and_refresh = yes
+	}
+	custom_effect_tooltip = ms98_fe_ga_usa_americas_minus_14_tt
+}
+
+ms98_fe_ga_usa_petrodollar_minus_12 = {
+	if = {
+		limit = { has_global_flag = ms98_ga_active }
+		add_to_variable = { var = global.ms98_ga_score_SAU value = -12 }
+		add_to_variable = { var = global.ms98_ga_score_EGY value = -12 }
+		add_to_variable = { var = global.ms98_ga_score_SAF value = -12 }
+		ms98_fe_ga_clamp_and_refresh = yes
+	}
+	custom_effect_tooltip = ms98_fe_ga_usa_petrodollar_minus_12_tt
+}
+
+ms98_fe_ga_usa_quad_minus_12 = {
+	if = {
+		limit = { has_global_flag = ms98_ga_active }
+		add_to_variable = { var = global.ms98_ga_score_RAJ value = -12 }
+		add_to_variable = { var = global.ms98_ga_score_INS value = -12 }
+		add_to_variable = { var = global.ms98_ga_score_VIN value = -12 }
+		ms98_fe_ga_clamp_and_refresh = yes
+	}
+	custom_effect_tooltip = ms98_fe_ga_usa_quad_minus_12_tt
+}

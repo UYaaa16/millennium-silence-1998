@@ -1,0 +1,21 @@
+ms98_peoples_war_category = {
+	icon = GFX_decision_category_ms98_peoples_war
+	scripted_gui = ms98_peoples_war_ui
+	priority = 97
+
+	allowed = {
+		original_tag = PRC
+	}
+	visible = {
+		OR = {
+			has_global_flag = ms98_diff_hard
+			has_global_flag = ms98_diff_very_hard
+			has_global_flag = ms98_diff_nightmare
+		}
+		has_war = yes
+		has_country_flag = ms98_prc_first_war_started
+		NOT = { has_country_flag = ms98_prc_first_war_finished }
+		NOT = { has_global_flag = ms98_war1_ended }
+		check_variable = { var = ms98_prc_pw_war_days value = 30 compare = greater_than_or_equals }
+	}
+}

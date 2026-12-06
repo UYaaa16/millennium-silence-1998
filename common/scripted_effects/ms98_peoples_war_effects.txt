@@ -1,0 +1,263 @@
+ms98_ensure_old_type59_variant = {
+	if = {
+		limit = {
+			has_dlc = "No Step Back"
+			NOT = { has_country_flag = ms98_pw_old_59_variant_created }
+		}
+		set_country_flag = ms98_pw_old_59_variant_created
+		create_equipment_variant = {
+			name = "59式老式坦克"
+			type = medium_tank_chassis_0
+			parent_version = 0
+			obsolete = yes
+			modules = {
+				turret_type_slot = tank_medium_three_man_tank_turret
+				main_armament_slot = tank_medium_cannon
+				suspension_type_slot = tank_torsion_bar_suspension
+				armor_type_slot = tank_cast_armor
+				engine_type_slot = tank_diesel_engine
+				special_type_slot_1 = tank_radio_1
+			}
+			upgrades = {
+				tank_nsb_engine_upgrade = 1
+				tank_nsb_armor_upgrade = 1
+			}
+		}
+	}
+}
+
+ms98_pw_spawn_10_inland_infantry = {
+	if = {
+		limit = {
+			NOT = { has_template = "人民战争动员步兵师" }
+		}
+		division_template = {
+			name = "人民战争动员步兵师"
+			is_locked = no
+			regiments = {
+				infantry = { x = 0 y = 0 }
+				infantry = { x = 0 y = 1 }
+				infantry = { x = 0 y = 2 }
+				infantry = { x = 1 y = 0 }
+				infantry = { x = 1 y = 1 }
+				infantry = { x = 1 y = 2 }
+				infantry = { x = 2 y = 0 }
+				infantry = { x = 2 y = 1 }
+				infantry = { x = 2 y = 2 }
+			}
+			support = {
+				artillery = { x = 0 y = 0 }
+				logistics_company = { x = 0 y = 1 }
+			}
+		}
+	}
+
+	every_owned_state = {
+		clr_state_flag = ms98_pw_picked_inland
+	}
+
+	# 第 1 个内陆核心地块（生成 4 师）
+	if = {
+		limit = {
+			any_owned_state = {
+				is_controlled_by = PRC
+				is_core_of = PRC
+				is_coastal = no
+				NOT = { has_state_flag = ms98_pw_picked_inland }
+			}
+		}
+		random_owned_controlled_state = {
+			limit = {
+				is_core_of = PRC
+				is_coastal = no
+				NOT = { has_state_flag = ms98_pw_picked_inland }
+			}
+			set_state_flag = ms98_pw_picked_inland
+			create_unit = {
+				division = "name = \"人民战争动员步兵师\" division_template = \"人民战争动员步兵师\" start_experience_factor = 0.2 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+				owner = PRC
+				allow_spawning_on_enemy_provs = no
+				count = 4
+			}
+		}
+	}
+	else = {
+		random_owned_controlled_state = {
+			create_unit = {
+				division = "name = \"人民战争动员步兵师\" division_template = \"人民战争动员步兵师\" start_experience_factor = 0.2 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+				owner = PRC
+				allow_spawning_on_enemy_provs = no
+				count = 4
+			}
+		}
+	}
+
+	# 第 2 个内陆核心地块（生成 3 师）
+	if = {
+		limit = {
+			any_owned_state = {
+				is_controlled_by = PRC
+				is_core_of = PRC
+				is_coastal = no
+				NOT = { has_state_flag = ms98_pw_picked_inland }
+			}
+		}
+		random_owned_controlled_state = {
+			limit = {
+				is_core_of = PRC
+				is_coastal = no
+				NOT = { has_state_flag = ms98_pw_picked_inland }
+			}
+			set_state_flag = ms98_pw_picked_inland
+			create_unit = {
+				division = "name = \"人民战争动员步兵师\" division_template = \"人民战争动员步兵师\" start_experience_factor = 0.2 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+				owner = PRC
+				allow_spawning_on_enemy_provs = no
+				count = 3
+			}
+		}
+	}
+	else = {
+		random_owned_controlled_state = {
+			create_unit = {
+				division = "name = \"人民战争动员步兵师\" division_template = \"人民战争动员步兵师\" start_experience_factor = 0.2 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+				owner = PRC
+				allow_spawning_on_enemy_provs = no
+				count = 3
+			}
+		}
+	}
+
+	# 第 3 个内陆核心地块（生成 3 师）
+	if = {
+		limit = {
+			any_owned_state = {
+				is_controlled_by = PRC
+				is_core_of = PRC
+				is_coastal = no
+				NOT = { has_state_flag = ms98_pw_picked_inland }
+			}
+		}
+		random_owned_controlled_state = {
+			limit = {
+				is_core_of = PRC
+				is_coastal = no
+				NOT = { has_state_flag = ms98_pw_picked_inland }
+			}
+			set_state_flag = ms98_pw_picked_inland
+			create_unit = {
+				division = "name = \"人民战争动员步兵师\" division_template = \"人民战争动员步兵师\" start_experience_factor = 0.2 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+				owner = PRC
+				allow_spawning_on_enemy_provs = no
+				count = 3
+			}
+		}
+	}
+	else = {
+		random_owned_controlled_state = {
+			create_unit = {
+				division = "name = \"人民战争动员步兵师\" division_template = \"人民战争动员步兵师\" start_experience_factor = 0.2 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+				owner = PRC
+				allow_spawning_on_enemy_provs = no
+				count = 3
+			}
+		}
+	}
+
+	every_owned_state = {
+		clr_state_flag = ms98_pw_picked_inland
+	}
+}
+
+ms98_pw_create_one_59_armor_unit_in_state = {
+	if = {
+		limit = {
+			PRC = { has_dlc = "No Step Back" }
+		}
+		create_unit = {
+			division = "name = \"人民紧急武装装甲师\" division_template = \"人民紧急武装装甲军\" force_equipment_variants = { medium_tank_chassis_0 = { owner = \"PRC\" version_name = \"59式老式坦克\" } } start_experience_factor = 0.25 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+			owner = PRC
+			allow_spawning_on_enemy_provs = no
+			count = 1
+		}
+	}
+	else = {
+		create_unit = {
+			division = "name = \"人民紧急武装装甲师\" division_template = \"人民紧急武装装甲军\" force_equipment_variants = { medium_tank_equipment_1 = { owner = \"PRC\" } } start_experience_factor = 0.25 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+			owner = PRC
+			allow_spawning_on_enemy_provs = no
+			count = 1
+		}
+	}
+}
+
+ms98_pw_spawn_one_frontline_armor_div = {
+	if = {
+		limit = {
+			any_controlled_state = {
+				OR = {
+					NOT = { is_fully_controlled_by = PRC }
+					any_neighbor_state = {
+						controller = { has_war_with = PRC }
+					}
+				}
+			}
+		}
+		random_controlled_state = {
+			limit = {
+				OR = {
+					NOT = { is_fully_controlled_by = PRC }
+					any_neighbor_state = {
+						controller = { has_war_with = PRC }
+					}
+				}
+			}
+			ms98_pw_create_one_59_armor_unit_in_state = yes
+		}
+	}
+	else = {
+		random_owned_controlled_state = {
+			limit = { is_core_of = PRC }
+			ms98_pw_create_one_59_armor_unit_in_state = yes
+		}
+	}
+}
+
+ms98_pw_spawn_10_frontline_armor = {
+	ms98_ensure_old_type59_variant = yes
+
+	if = {
+		limit = {
+			NOT = { has_template = "人民紧急武装装甲军" }
+		}
+		division_template = {
+			name = "人民紧急武装装甲军"
+			is_locked = no
+			regiments = {
+				medium_armor = { x = 0 y = 0 }
+				medium_armor = { x = 0 y = 1 }
+				medium_armor = { x = 0 y = 2 }
+				infantry = { x = 1 y = 0 }
+				infantry = { x = 1 y = 1 }
+				infantry = { x = 1 y = 2 }
+				infantry = { x = 2 y = 0 }
+				infantry = { x = 2 y = 1 }
+				infantry = { x = 2 y = 2 }
+			}
+			support = {
+				logistics_company = { x = 0 y = 0 }
+			}
+		}
+	}
+
+	ms98_pw_spawn_one_frontline_armor_div = yes
+	ms98_pw_spawn_one_frontline_armor_div = yes
+	ms98_pw_spawn_one_frontline_armor_div = yes
+	ms98_pw_spawn_one_frontline_armor_div = yes
+	ms98_pw_spawn_one_frontline_armor_div = yes
+	ms98_pw_spawn_one_frontline_armor_div = yes
+	ms98_pw_spawn_one_frontline_armor_div = yes
+	ms98_pw_spawn_one_frontline_armor_div = yes
+	ms98_pw_spawn_one_frontline_armor_div = yes
+	ms98_pw_spawn_one_frontline_armor_div = yes
+}
