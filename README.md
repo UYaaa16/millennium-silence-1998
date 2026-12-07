@@ -1,5 +1,7 @@
 # 千禧静默：1998（Millennium Silence: 1998）
 
+[![License: CC BY-NC-SA 4.0](https://img.shields.io/badge/License-CC_BY--NC--SA_4.0-lightgrey.svg)](https://creativecommons.org/licenses/by-nc-sa/4.0/)
+
 > **Hearts of Iron IV (`1.20.*`) 大型近现代架空历史剧本 Mod · 第一幕（1998–2000.03）实装完成**
 
 ---
@@ -38,3 +40,15 @@
 
 将本模组文件夹与 `.mod` 描述文件置于：
 `Documents/Paradox Interactive/Hearts of Iron IV/mod/`，在 Paradox 启动器中勾选 **`千禧静默：1998`**（支持游戏版本 `1.20.*`，已通过静态校验零错误）。
+
+---
+
+## 开源协议与授权说明 / License
+
+本模组原创内容采用 **[知识共享 署名-非商业性使用-相同方式共享 4.0 国际许可协议 (CC BY-NC-SA 4.0)](./LICENSE)** 开源发布：
+
+- **署名 (BY)**：搬运、整合或制作子模组（Submod）需明确署名原作者 **`fxg (UYaaa16)`** 并保留本仓库链接与修改说明。
+- **非商业性使用 (NC)**：禁止用于任何商业用途、付费销售、有偿代下载或商业推广。
+- **相同方式共享 (SA)**：基于本项目二创、重构或派生的公开作品必须继续使用 **CC BY-NC-SA 4.0** 协议发布。
+
+更多细则与贡献规范请查阅：[NOTICE.md](./NOTICE.md) · [CONTRIBUTING.md](./CONTRIBUTING.md) · [LICENSE](./LICENSE)。
