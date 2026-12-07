@@ -3,30 +3,96 @@ capital = 527
 oob = "PRK_1998"
 
 set_research_slots = 4
-set_stability = 0.58
-set_war_support = 0.85
+set_stability = 0.62
+set_war_support = 0.88
 set_convoys = 80
+set_country_flag = ms98_prk_1998_oob_v2
+add_manpower = 400000
 
 set_technology = {
+	ms98_pla_mod_radio = 1
+	ms98_pla_mod_improved_radio = 1
+	ms98_pla_mod_interwar_antiair = 1
+	ms98_pla_mod_interwar_antiair_or_interwar_antitank = 1
 	infantry_weapons = 1
 	infantry_weapons1 = 1
 	infantry_weapons2 = 1
+	improved_infantry_weapons = 1
+	support_weapons = 1
+	support_weapons2 = 1
 	tech_support = 1
 	tech_engineers = 1
 	tech_recon = 1
 	tech_signal_company = 1
+	tech_mountaineers = 1
+	tech_logistics_company = 1
+	tech_maintenance_company = 1
 	tech_trucks = 1
+	motorised_infantry = 1
+	mechanised_infantry = 1
 	gw_artillery = 1
 	interwar_artillery = 1
+	artillery1 = 1
+	rocket_artillery = 1
 	interwar_antiair = 1
+	antiair1 = 1
 	interwar_antitank = 1
+	antitank1 = 1
 	electronic_mechanical_engineering = 1
 	radio = 1
 	improved_radio = 1
 	basic_machine_tools = 1
 	construction1 = 1
 	basic_train = 1
+	basic_fortification_tech = 1
+	land_fort_tech_1 = 1
+	coastal_fort_tech_1 = 1
 }
+
+if = {
+	limit = { has_dlc = "No Step Back" }
+	set_technology = {
+		gwtank_chassis = 1
+		basic_medium_tank_chassis = 1
+		armor_tech_1 = 1
+		engine_tech_1 = 1
+	}
+	create_equipment_variant = {
+		name = "天马虎 主战坦克"
+		type = medium_tank_chassis_1
+		allow_without_tech = yes
+		parent_version = 0
+		modules = {
+			turret_type_slot = tank_medium_three_man_tank_turret
+			main_armament_slot = tank_medium_cannon
+			suspension_type_slot = tank_torsion_bar_suspension
+			armor_type_slot = tank_welded_armor
+			engine_type_slot = tank_diesel_engine
+			special_type_slot_1 = tank_radio_1
+			special_type_slot_2 = sloped_armor
+			special_type_slot_3 = smoke_launchers
+		}
+		upgrades = {
+			tank_nsb_engine_upgrade = 4
+			tank_nsb_armor_upgrade = 4
+		}
+	}
+}
+if = {
+	limit = { NOT = { has_dlc = "No Step Back" } }
+	set_technology = {
+		gwtank = 1
+		basic_medium_tank = 1
+	}
+}
+
+add_equipment_to_stockpile = { type = infantry_equipment_2 amount = 25000 producer = PRK }
+add_equipment_to_stockpile = { type = artillery_equipment_2 amount = 2500 producer = PRK }
+add_equipment_to_stockpile = { type = rocket_artillery_equipment_1 amount = 1200 producer = PRK }
+add_equipment_to_stockpile = { type = anti_air_equipment_2 amount = 1200 producer = PRK }
+add_equipment_to_stockpile = { type = anti_tank_equipment_2 amount = 1200 producer = PRK }
+add_equipment_to_stockpile = { type = support_equipment_1 amount = 2000 producer = PRK }
+add_equipment_to_stockpile = { type = motorized_equipment_1 amount = 1500 producer = PRK }
 
 set_politics = {
 	ruling_party = communism

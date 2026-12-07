@@ -26,4 +26,142 @@ on_actions = {
 			}
 		}
 	}
+
+	on_daily_PRC = {
+		effect = {
+			# Route A interception: limited coalition war ends automatically once Black Russia breaks
+			if = {
+				limit = {
+					has_global_flag = ms98_rus_cw_active
+					NOT = { has_global_flag = ms98_rus_cw_ended }
+					NOT = { has_global_flag = ms98_war2_started }
+					PRC = {
+						has_country_flag = ms98_prc_intervened_for_red
+						NOT = { has_country_flag = ms98_rus_cw_red_intervention_settled }
+					}
+					any_country = {
+						original_tag = SOV
+						has_government = fascism
+						exists = yes
+						has_war_with = PRC
+						OR = {
+							surrender_progress > 0.65
+							AND = {
+								surrender_progress > 0.45
+								219 = { NOT = { is_controlled_by = PREV } }
+								195 = { NOT = { is_controlled_by = PREV } }
+							}
+						}
+					}
+				}
+				ms98_rus_cw_settle_red_intervention = yes
+			}
+
+			# Route B interception: limited Siberian campaign stops cleanly after securing border states or hitting nuclear redline
+			if = {
+				limit = {
+					NOT = { has_global_flag = ms98_war2_started }
+					PRC = {
+						has_country_flag = ms98_prc_seize_siberia
+						NOT = { has_country_flag = ms98_rus_cw_siberia_settled }
+					}
+					any_country = {
+						original_tag = SOV
+						exists = yes
+						has_war_with = PRC
+					}
+				}
+				if = {
+					limit = {
+						329 = { OR = { is_controlled_by = PRC controller = { is_subject_of = PRC } controller = { is_in_faction_with = PRC } } }
+						563 = { OR = { is_controlled_by = PRC controller = { is_subject_of = PRC } controller = { is_in_faction_with = PRC } } }
+						564 = { OR = { is_controlled_by = PRC controller = { is_subject_of = PRC } controller = { is_in_faction_with = PRC } } }
+						566 = { OR = { is_controlled_by = PRC controller = { is_subject_of = PRC } controller = { is_in_faction_with = PRC } } }
+					}
+					ms98_rus_cw_settle_siberia_intervention = yes
+				}
+				else_if = {
+					limit = {
+						OR = {
+							any_country = {
+								original_tag = SOV
+								exists = yes
+								has_war_with = PRC
+								surrender_progress > 0.45
+							}
+							any_state = {
+								OR = {
+									state = 570
+									state = 571
+									state = 572
+									state = 573
+									state = 219
+									state = 217
+									state = 195
+								}
+								OR = {
+									is_controlled_by = PRC
+									controller = { is_subject_of = PRC }
+									controller = { is_in_faction_with = PRC }
+								}
+							}
+						}
+					}
+					PRC = { set_country_flag = ms98_rus_cw_siberia_redline_hit }
+					ms98_rus_cw_settle_siberia_intervention = yes
+				}
+			}
+
+			# Continuous post-peace / save-compatible guard: never allow full annexation or puppeting of Russia during CW intervention
+			if = {
+				limit = {
+					NOT = { has_global_flag = ms98_war2_started }
+					PRC = { has_country_flag = ms98_prc_cw_direct_chosen }
+					NOT = {
+						any_country = {
+							original_tag = SOV
+							exists = yes
+							has_war_with = PRC
+						}
+					}
+				}
+				ms98_rus_cw_enforce_no_full_annex = yes
+			}
+		}
+	}
+
+	on_capitulation = {
+		effect = {
+			if = {
+				limit = {
+					NOT = { has_global_flag = ms98_war2_started }
+					ROOT = { original_tag = SOV }
+					PRC = {
+						has_war_with = ROOT
+						has_country_flag = ms98_prc_cw_direct_chosen
+					}
+				}
+				if = {
+					limit = { PRC = { has_country_flag = ms98_prc_intervened_for_red } }
+					ms98_rus_cw_settle_red_intervention = yes
+				}
+				else_if = {
+					limit = { PRC = { has_country_flag = ms98_prc_seize_siberia } }
+					ms98_rus_cw_settle_siberia_intervention = yes
+				}
+			}
+		}
+	}
+
+	on_peaceconference_ended = {
+		effect = {
+			if = {
+				limit = {
+					NOT = { has_global_flag = ms98_war2_started }
+					PRC = { has_country_flag = ms98_prc_cw_direct_chosen }
+				}
+				ms98_rus_cw_enforce_no_full_annex = yes
+			}
+		}
+	}
 }

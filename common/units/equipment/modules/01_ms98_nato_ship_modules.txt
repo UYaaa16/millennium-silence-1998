@@ -1,0 +1,703 @@
+equipment_modules = {
+	limit = {
+		has_dlc = "Man the Guns"
+	}
+
+	nato_ship_mk45_5in = {
+		abbreviation = "nsm45"
+		category = ship_light_battery
+		parent = ship_light_battery_3
+		sfx = sfx_ui_sd_module_turret
+		
+		add_stats = {
+			lg_attack = 3.4
+			build_cost_ic = 245	
+		}
+		#build_cost_resources = {
+			#steel = 1
+		#}
+		multiply_stats = {
+			naval_speed = -0.04
+		}
+		add_average_stats = {
+			lg_armor_piercing = 3.5
+		}
+		
+		can_convert_from = {
+			module_category = ship_light_battery
+			convert_cost_ic = 190
+		}
+			
+		can_convert_from = {
+			module = ship_light_battery_3
+			convert_cost_ic = 120
+		}
+		critical_parts = { damaged_light_guns }
+	}
+
+	nato_ship_oto76_sr = {
+		abbreviation = "nso76"
+		category = ship_light_medium_battery
+		gui_category = ship_medium_battery
+		parent = ship_light_medium_battery_1
+		sfx = sfx_ui_sd_module_turret
+
+		add_stats = {	
+			lg_attack = 5
+			build_cost_ic = 490
+		}
+		multiply_stats = {
+			naval_speed = -0.04
+		}
+		add_average_stats = {
+			lg_armor_piercing = 7.0
+			max_strength = 20
+		}
+
+		forbid_module_categories = {
+		     ship_medium_battery
+		}
+
+		can_convert_from = {
+			module_category = ship_medium_battery
+			convert_cost_ic = 400
+			#convert_cost_resources = {
+			#	steel = 1
+			#}
+		}
+		can_convert_from = {
+			module = ship_light_medium_battery_1
+			convert_cost_ic = 300
+		}
+		critical_parts = { damaged_light_guns }
+	}
+
+	nato_ship_phalanx_ciws = {
+		abbreviation = "nsphx"
+		category = ship_dp_secondaries
+		gui_category = ship_secondaries
+		parent = dp_ship_secondaries_2
+		gfx = dp_secondary_battery_3
+		sfx = sfx_ui_sd_module_turret
+		add_stats = {
+			lg_attack = 3.5
+			anti_air_attack = 5.5
+			build_cost_ic = 420
+		}
+
+		multiply_stats = {
+			naval_speed = -0.03
+		}
+		
+		add_average_stats = {
+			lg_armor_piercing = 7
+		}
+		
+		can_convert_from = {
+			module_category = ship_secondaries
+			convert_cost_ic = 180
+		}
+
+		can_convert_from = {
+			module_category = ship_dp_secondaries
+			convert_cost_ic = 180
+		}
+		critical_parts = { damaged_secondaries }
+	}
+
+	nato_ship_searam_ciws = {
+		abbreviation = "nsram"
+		category = ship_dp_secondaries
+		gui_category = ship_secondaries
+		parent = nato_ship_phalanx_ciws
+		gfx = dp_secondary_battery_4
+		sfx = sfx_ui_sd_module_turret
+		add_stats = {
+			lg_attack = 4.5
+			anti_air_attack = 5.5
+			build_cost_ic = 505
+		}
+
+		multiply_stats = {
+			naval_speed = -0.03
+		}
+		
+		add_average_stats = {
+			lg_armor_piercing = 7
+		}
+		
+		can_convert_from = {
+			module_category = ship_secondaries
+			convert_cost_ic = 200
+		}
+
+		can_convert_from = {
+			module_category = ship_dp_secondaries
+			convert_cost_ic = 200
+		}
+		critical_parts = { damaged_secondaries }
+	}
+
+	nato_ship_helios_laser = {
+		abbreviation = "nshel"
+		category = ship_anti_air
+		gfx = ms98_ship_laser_ciws_1
+		parent = nato_ship_sm2_aegis
+		sfx = sfx_ui_sd_module_turret
+		add_equipment_type = anti_air
+
+		add_stats = {
+			anti_air_attack = 8.5
+			build_cost_ic = 405
+		}
+		multiply_stats = {
+			naval_speed = -0.005
+		}
+		can_convert_from = {
+			module_category = ship_anti_air
+			convert_cost_ic = 140
+		}
+	}
+
+	nato_ship_rim7_sparrow = {
+		abbreviation = "nsrm7"
+		category = ship_anti_air
+		parent = ship_anti_air_1
+		sfx = sfx_ui_sd_module_turret
+		add_equipment_type = anti_air
+		
+		add_stats = {
+			anti_air_attack = 4.5
+			build_cost_ic = 155
+		}
+		
+		multiply_stats = {
+			naval_speed = -0.005
+		}
+
+		can_convert_from = {
+			module_category = ship_anti_air
+			convert_cost_ic = 90
+		}
+
+		can_convert_from = {
+			module = ship_anti_air_1
+			convert_cost_ic = 60
+		}
+	}
+
+	nato_ship_essm_sam = {
+		abbreviation = "nsesm"
+		category = ship_anti_air
+		parent = nato_ship_rim7_sparrow
+		sfx = sfx_ui_sd_module_turret
+		add_equipment_type = anti_air
+		add_stats = {
+			anti_air_attack = 6
+			build_cost_ic = 195
+		}
+		
+		multiply_stats = {
+			naval_speed = -0.005
+		}
+
+		can_convert_from = {
+			module_category = ship_anti_air
+			convert_cost_ic = 90
+		}
+
+		can_convert_from = {
+			module = nato_ship_rim7_sparrow
+			convert_cost_ic = 60
+		}
+	}
+
+	nato_ship_sm2_aegis = {
+		abbreviation = "nssm2"
+		category = ship_anti_air
+		parent = nato_ship_essm_sam
+		sfx = sfx_ui_sd_module_turret
+
+		add_equipment_type = anti_air
+		add_stats = {
+			anti_air_attack = 8.5
+			build_cost_ic = 240
+		}
+		
+		multiply_stats = {
+			naval_speed = -0.005
+		}
+
+		can_convert_from = {
+			module_category = ship_anti_air
+			convert_cost_ic = 120
+		}
+
+		can_convert_from = {
+			module = nato_ship_essm_sam
+			convert_cost_ic = 50
+		}
+	}
+
+	nato_ship_harpoon_box_1 = {
+		abbreviation = "nshp1"
+		category = ship_medium_battery
+		sfx = sfx_ui_sd_module_turret
+		add_equipment_type = capital_ship
+		add_stats = {
+			hg_attack = 7.0
+			build_cost_ic = 870
+		}
+		multiply_stats = {
+			naval_speed = -0.03
+		}
+		add_average_stats = {
+			hg_armor_piercing = 22
+		}
+		#build_cost_resources = {
+			#steel = 1
+		#}
+
+		forbid_module_categories = {
+		    ship_light_medium_battery
+		    dp_light_battery
+		    ship_light_battery  
+		}
+
+		can_convert_from = {
+			module_category = ship_light_battery
+			convert_cost_ic = 400
+		}
+		can_convert_from = {
+			module_category = ship_medium_battery
+			convert_cost_ic = 400
+		}
+		critical_parts = { damaged_heavy_guns }
+	}
+
+	nato_ship_harpoon_box_2 = {
+		abbreviation = "nshp2"
+		category = ship_medium_battery
+		parent = nato_ship_harpoon_box_1
+		sfx = sfx_ui_sd_module_turret
+
+		add_equipment_type = capital_ship
+		add_stats = {
+			hg_attack = 9.5
+			build_cost_ic = 950
+		}
+		multiply_stats = {
+			naval_speed = -0.04
+		}
+		add_average_stats = {
+			hg_armor_piercing = 27
+		}
+		#build_cost_resources = {
+			#steel = 1
+		#}
+
+		forbid_module_categories = {
+		    ship_light_medium_battery
+		    dp_light_battery
+		    ship_light_battery  
+		}
+
+		can_convert_from = {
+			module_category = ship_medium_battery
+			convert_cost_ic = 400
+		}
+		can_convert_from = {
+			module = nato_ship_harpoon_box_1
+			convert_cost_ic = 300
+		}
+		critical_parts = { damaged_heavy_guns }
+	}
+
+	nato_ship_tomahawk_heavy = {
+		abbreviation = "nstmk"
+		category = ship_heavy_battery
+		parent = ship_heavy_battery_3
+		sfx = sfx_ui_sd_module_turret
+		add_equipment_type = capital_ship
+		
+		add_stats = {
+			
+			hg_attack = 29
+			build_cost_ic = 2590
+			
+		}
+		multiply_stats = {
+			naval_speed = -0.08
+		}
+		add_average_stats = {
+			hg_armor_piercing = 48
+		}
+		#build_cost_resources = {
+			#steel = 1
+			#chromium = 1
+		#}
+		can_convert_from = {
+			module_category = ship_heavy_battery
+			convert_cost_ic = 1450
+		}
+		
+		can_convert_from = {
+			module = ship_heavy_battery_3
+			convert_cost_ic = 800
+		}
+		critical_parts = { damaged_heavy_guns }
+	}
+
+	nato_ship_mk41_vls_64 = {
+		abbreviation = "nsv64"
+		category = dp_light_battery
+		gfx = ms98_ship_vls_light_1
+		parent = dp_light_battery_4
+		sfx = sfx_ui_sd_module_turret
+
+		add_stats = {
+			lg_attack = 6.5
+			anti_air_attack = 6.5
+			torpedo_attack = 4.0
+			build_cost_ic = 505
+		}
+		multiply_stats = {
+			naval_speed = -0.015
+		}
+		add_average_stats = {
+			lg_armor_piercing = 6.0
+		}
+		can_convert_from = {
+			module_category = dp_light_battery
+			convert_cost_ic = 220
+		}
+		critical_parts = { damaged_light_guns }
+	}
+
+	nato_ship_mk41_vls_128 = {
+		abbreviation = "nsv12"
+		category = ship_medium_battery
+		gfx = ms98_ship_vls_cruiser_1
+		parent = ship_medium_battery_4
+		sfx = sfx_ui_sd_module_turret
+		add_equipment_type = capital_ship
+
+		add_stats = {
+			hg_attack = 17.0
+			lg_attack = 8.0
+			anti_air_attack = 6.5
+			build_cost_ic = 1290
+		}
+		multiply_stats = {
+			naval_speed = -0.025
+		}
+		add_average_stats = {
+			hg_armor_piercing = 42
+		}
+		can_convert_from = {
+			module_category = ship_medium_battery
+			convert_cost_ic = 420
+		}
+		critical_parts = { damaged_heavy_guns }
+	}
+
+	nato_ship_cps_hypersonic = {
+		abbreviation = "nscps"
+		category = ship_heavy_battery
+		gfx = ms98_ship_vls_yj21
+		parent = nato_ship_tomahawk_heavy
+		sfx = sfx_ui_sd_module_turret
+		add_equipment_type = capital_ship
+
+		add_stats = {
+			hg_attack = 34
+			build_cost_ic = 2870
+		}
+		multiply_stats = {
+			naval_speed = -0.04
+		}
+		add_average_stats = {
+			hg_armor_piercing = 58
+		}
+		can_convert_from = {
+			module_category = ship_heavy_battery
+			convert_cost_ic = 1100
+		}
+		critical_parts = { damaged_heavy_guns }
+	}
+
+	nato_sub_vls_tomahawk = {
+		abbreviation = "nsvpm"
+		category = ship_rocket
+		gfx = ms98_sub_vls_yj18
+		parent = sub_missile_launcher
+		add_equipment_type = missile_launcher
+		allow_equipment_type = { missile ballistic_missile }
+
+		add_stats = {
+			torpedo_attack = 22
+			hg_attack = 12
+			build_cost_ic = 2310
+		}
+		multiply_stats = {
+			sub_visibility = 0.05
+		}
+		dismantle_cost_ic = 700
+	}
+
+	nato_ship_an_spy1d = {
+		abbreviation = "nspy1"
+		category = ship_radar
+		sfx = sfx_ui_sd_module_sonar
+		parent = ship_radar_2
+		multiply_stats = {
+			anti_air_attack = 0.12
+		}
+		add_stats = {
+			naval_light_gun_hit_chance_factor = 0.05
+			naval_heavy_gun_hit_chance_factor = 0.05
+			surface_detection = 20
+			sub_detection = 4
+			build_cost_ic = 225
+		}
+		can_convert_from = {
+			module = ship_radar_2
+			convert_cost_ic = 50
+		}
+		can_convert_from = {
+			module_category = ship_radar
+			convert_cost_ic = 80
+		}
+		critical_parts = { shortcircuited_radar_3 }
+	}
+
+	nato_ship_an_spy6 = {
+		abbreviation = "nspy6"
+		category = ship_radar
+		sfx = sfx_ui_sd_module_sonar
+		parent = nato_ship_an_spy1d
+		multiply_stats = {
+			anti_air_attack = 0.18
+		}
+		add_stats = {
+			naval_light_gun_hit_chance_factor = 0.1
+			naval_heavy_gun_hit_chance_factor = 0.1
+			build_cost_ic = 265
+			surface_detection = 28
+			sub_detection = 4
+		}
+		can_convert_from = {
+			module = nato_ship_an_spy1d
+			convert_cost_ic = 50
+		}
+		can_convert_from = {
+			module_category = ship_radar
+			convert_cost_ic = 110
+		}
+		critical_parts = { shortcircuited_radar_4 }
+	}
+
+	nato_ship_radar_dualband = {
+		abbreviation = "nsdbr"
+		category = ship_radar
+		gfx = ms98_ship_radar_dualband
+		parent = nato_ship_an_spy6
+		sfx = sfx_ui_sd_module_sonar
+
+		multiply_stats = {
+			anti_air_attack = 0.24
+		}
+		add_stats = {
+			naval_light_gun_hit_chance_factor = 0.14
+			naval_heavy_gun_hit_chance_factor = 0.14
+			build_cost_ic = 390
+			surface_detection = 34
+			sub_detection = 6
+		}
+		can_convert_from = {
+			module_category = ship_radar
+			convert_cost_ic = 160
+		}
+		critical_parts = { shortcircuited_radar_4 }
+	}
+
+	nato_ship_mk32_torp = {
+		abbreviation = "nsm32"
+		category = ship_torpedo
+		parent = ship_torpedo_1
+		
+		sfx = sfx_ui_sd_module_turret
+
+		add_stats = {
+			torpedo_attack = 15
+			naval_torpedo_hit_chance_factor = 0.01
+			build_cost_ic = 170
+			sub_attack = 8
+		}
+		multiply_stats = {
+			naval_speed = -0.02		
+		}
+		build_cost_resources = {
+			steel = 0
+		}
+		 
+		dismantle_cost_ic = 60
+		dismantle_cost_resources = {
+			steel = 0
+		}
+
+		can_convert_from = {
+			module_category = ship_torpedo
+			convert_cost_ic = 60
+			convert_cost_resources = {
+				steel = 0
+			}
+		}
+		critical_parts = { damaged_torpedoes jammed_torpedo }
+	}
+
+	nato_ship_mk46_torp = {
+		abbreviation = "nsm46"
+		category = ship_torpedo
+		parent = nato_ship_mk32_torp
+		
+		sfx = sfx_ui_sd_module_turret
+
+		add_stats = {
+			torpedo_attack = 18
+			build_cost_ic = 210
+			naval_torpedo_hit_chance_factor = 0.015
+			sub_attack = 12
+		}
+		multiply_stats = {
+			naval_speed = -0.03			
+		}
+		dismantle_cost_ic = 60
+
+		can_convert_from = {
+			module_category = ship_torpedo
+			convert_cost_ic = 60
+		}
+		critical_parts = { damaged_torpedoes jammed_torpedo }
+	}
+
+	nato_ship_mk54_torp = {
+		abbreviation = "nsm54"
+		category = ship_torpedo
+		parent = nato_ship_mk46_torp
+		
+		sfx = sfx_ui_sd_module_turret
+
+		add_stats = {
+			torpedo_attack = 22
+			build_cost_ic = 250
+			naval_torpedo_hit_chance_factor = 0.02
+			sub_attack = 16
+		}
+		multiply_stats = {
+			naval_speed = -0.04			
+		}
+		dismantle_cost_ic = 60
+
+		can_convert_from = {
+			module_category = ship_torpedo
+			convert_cost_ic = 60
+		}
+		critical_parts = { damaged_torpedoes jammed_torpedo }
+	}
+
+	nato_ship_vla_asroc = {
+		abbreviation = "nsvla"
+		category = ship_torpedo
+		gfx = ms98_ship_torpedo_surface_5
+		parent = nato_ship_mk54_torp
+		sfx = sfx_ui_sd_module_turret
+
+		add_stats = {
+			torpedo_attack = 24
+			sub_detection = 6
+			build_cost_ic = 310
+			naval_torpedo_hit_chance_factor = 0.03
+			sub_attack = 22
+		}
+		multiply_stats = {
+			naval_speed = -0.02
+		}
+		can_convert_from = {
+			module_category = ship_torpedo
+			convert_cost_ic = 90
+		}
+		critical_parts = { damaged_torpedoes jammed_torpedo }
+	}
+
+	nato_ship_mk48_sub = {
+		abbreviation = "ns48a"
+		category = ship_torpedo_sub
+		parent = ship_torpedo_sub_1
+		
+		sfx = sfx_ui_sd_module_turret
+
+		add_stats = {
+			torpedo_attack = 22
+			build_cost_ic = 140
+			naval_torpedo_hit_chance_factor = 0.005
+		}
+
+		multiply_stats = {
+			naval_speed = -0.02			
+		}
+		
+		build_cost_resources = {
+			steel = 0
+		}
+		can_convert_from = {
+			module_category = ship_torpedo_sub
+			convert_cost_ic = 60
+		}
+		critical_parts = { damaged_torpedoes jammed_torpedo }
+	}
+
+	nato_ship_mk48_adcap = {
+		abbreviation = "ns48b"
+		category = ship_torpedo_sub
+		parent = nato_ship_mk48_sub
+		
+		sfx = sfx_ui_sd_module_turret
+
+		add_stats = {
+			torpedo_attack = 28
+			build_cost_ic = 170
+			naval_torpedo_hit_chance_factor = 0.01
+		}
+
+		multiply_stats = {
+			naval_speed = -0.03			
+		}
+
+		can_convert_from = {
+			module_category = ship_torpedo_sub
+			convert_cost_ic = 60
+		}
+		critical_parts = { damaged_torpedoes jammed_torpedo }
+	}
+
+	nato_carrier_a1b_engine = {
+		abbreviation = "nsa1b"
+		category = carrier_ship_engine
+		gfx = ms98_carrier_ship_engine_5
+		parent = carrier_ship_engine_4
+		sfx = sfx_ui_sd_module_engine
+
+		add_stats = {
+			fuel_consumption = 30
+		}
+		multiply_stats = {
+			naval_speed = 0.33
+			build_cost_ic = 0.20
+		}
+		can_convert_from = {
+			module_category = carrier_ship_engine
+			convert_cost_ic = 2600
+		}
+	}
+}

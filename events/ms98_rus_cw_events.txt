@@ -30,7 +30,7 @@ country_event = {
 	id = ms98_rus_cw.2
 	title = ms98_rus_cw.2.t
 	desc = ms98_rus_cw.2.d
-	picture = GFX_report_event_ms98_world_kremlin_eve
+	picture = GFX_report_event_ms98_reportfit_world_kremlin_eve
 	is_triggered_only = yes
 
 	option = {
@@ -69,7 +69,7 @@ country_event = {
 	id = ms98_rus_cw.4
 	title = ms98_rus_cw.4.t
 	desc = ms98_rus_cw.4.d
-	picture = GFX_report_event_ms98_news_rus_nato
+	picture = GFX_report_event_ms98_reportfit_news_rus_nato
 	is_triggered_only = yes
 
 	immediate = {
@@ -120,7 +120,7 @@ news_event = {
 	id = ms98_rus_cw.6
 	title = ms98_rus_cw.6.t
 	desc = ms98_rus_cw.6.d
-	picture = GFX_report_event_ms98_parade50
+	picture = GFX_report_event_ms98_newsfit_parade50
 	major = yes
 	is_triggered_only = yes
 
@@ -166,7 +166,7 @@ news_event = {
 	id = ms98_rus_cw.8
 	title = ms98_rus_cw.8.t
 	desc = ms98_rus_cw.8.d
-	picture = GFX_report_event_ms98_belgrade
+	picture = GFX_report_event_ms98_newsfit_belgrade
 	major = yes
 	is_triggered_only = yes
 
@@ -219,11 +219,173 @@ news_event = {
 	id = ms98_rus_cw.12
 	title = ms98_rus_cw.12.t
 	desc = ms98_rus_cw.12.d
-	picture = GFX_report_event_ms98_parade50
+	picture = GFX_report_event_ms98_newsfit_parade50
 	major = yes
 	is_triggered_only = yes
 
 	option = {
 		name = ms98_rus_cw.12.a
+	}
+}
+
+# 13. 中国事件：援红平叛限定停火协议（不可全吞俄罗斯）
+country_event = {
+	id = ms98_rus_cw.13
+	title = ms98_rus_cw.13.t
+	desc = ms98_rus_cw.13.d
+	picture = GFX_report_event_ms98_parade50
+	is_triggered_only = yes
+
+	option = {
+		name = ms98_rus_cw.13.a
+		ai_chance = { factor = 85 }
+		if = {
+			limit = { event_target:ms98_rus_cw_winner = { exists = yes } }
+			diplomatic_relation = {
+				country = event_target:ms98_rus_cw_winner
+				relation = non_aggression_pact
+				active = yes
+			}
+			event_target:ms98_rus_cw_winner = { add_opinion_modifier = { target = PRC modifier = large_increase } }
+			add_opinion_modifier = { target = event_target:ms98_rus_cw_winner modifier = large_increase }
+		}
+		if = {
+			limit = { NOT = { has_idea = ms98_prc_eurasian_red_pact_idea } }
+			add_timed_idea = {
+				idea = ms98_prc_eurasian_red_pact_idea
+				days = 730
+			}
+		}
+		add_to_variable = { var = ms98_treasury value = 60 }
+		ms98_econ_recalculate = yes
+		army_experience = 40
+		add_stability = 0.05
+	}
+
+	option = {
+		name = ms98_rus_cw.13.b
+		ai_chance = { factor = 15 }
+		set_country_flag = ms98_prc_red_took_tuva
+		329 = {
+			set_demilitarized_zone = no
+			PRC = { transfer_state = PREV }
+		}
+		army_experience = 30
+		add_to_variable = { var = ms98_treasury value = 30 }
+		ms98_econ_recalculate = yes
+		if = {
+			limit = { event_target:ms98_rus_cw_winner = { exists = yes } }
+			diplomatic_relation = {
+				country = event_target:ms98_rus_cw_winner
+				relation = non_aggression_pact
+				active = yes
+			}
+			event_target:ms98_rus_cw_winner = { add_opinion_modifier = { target = PRC modifier = medium_decrease } }
+		}
+	}
+}
+
+# 14. 中国事件：西伯利亚有限干预停火（止步贝加尔湖，不可全吞俄罗斯）
+country_event = {
+	id = ms98_rus_cw.14
+	title = ms98_rus_cw.14.t
+	desc = ms98_rus_cw.14.d
+	picture = GFX_report_event_ms98_newsfit_parade50
+	is_triggered_only = yes
+
+	option = {
+		name = ms98_rus_cw.14.a
+		ai_chance = { factor = 80 }
+		if = {
+			limit = {
+				OR = {
+					has_country_flag = ms98_prc_took_sib_329
+					AND = {
+						NOT = { has_country_flag = ms98_prc_took_sib_329 }
+						NOT = { has_country_flag = ms98_prc_took_sib_563 }
+						NOT = { has_country_flag = ms98_prc_took_sib_564 }
+						NOT = { has_country_flag = ms98_prc_took_sib_566 }
+					}
+				}
+				329 = { owner = { original_tag = SOV } }
+			}
+			329 = { set_demilitarized_zone = no PRC = { transfer_state = PREV } }
+		}
+		if = {
+			limit = {
+				OR = {
+					has_country_flag = ms98_prc_took_sib_563
+					AND = {
+						NOT = { has_country_flag = ms98_prc_took_sib_329 }
+						NOT = { has_country_flag = ms98_prc_took_sib_563 }
+						NOT = { has_country_flag = ms98_prc_took_sib_564 }
+						NOT = { has_country_flag = ms98_prc_took_sib_566 }
+					}
+				}
+				563 = { owner = { original_tag = SOV } }
+			}
+			563 = { set_demilitarized_zone = no PRC = { transfer_state = PREV } }
+		}
+		if = {
+			limit = {
+				has_country_flag = ms98_prc_took_sib_564
+				564 = { owner = { original_tag = SOV } }
+			}
+			564 = { set_demilitarized_zone = no PRC = { transfer_state = PREV } }
+		}
+		if = {
+			limit = {
+				has_country_flag = ms98_prc_took_sib_566
+				566 = { owner = { original_tag = SOV } }
+			}
+			566 = { set_demilitarized_zone = no PRC = { transfer_state = PREV } }
+		}
+		army_experience = 35
+		add_to_variable = { var = ms98_treasury value = 50 }
+		ms98_econ_recalculate = yes
+		every_country = {
+			limit = { original_tag = SOV exists = yes }
+			add_opinion_modifier = { target = PRC modifier = large_decrease }
+		}
+	}
+
+	option = {
+		name = ms98_rus_cw.14.b
+		ai_chance = { factor = 20 }
+		if = {
+			limit = {
+				OR = {
+					has_country_flag = ms98_prc_took_sib_329
+					AND = {
+						NOT = { has_country_flag = ms98_prc_took_sib_329 }
+						NOT = { has_country_flag = ms98_prc_took_sib_563 }
+						NOT = { has_country_flag = ms98_prc_took_sib_564 }
+						NOT = { has_country_flag = ms98_prc_took_sib_566 }
+					}
+				}
+				329 = { owner = { original_tag = SOV } }
+			}
+			329 = { set_demilitarized_zone = no PRC = { transfer_state = PREV } }
+		}
+		if = {
+			limit = {
+				OR = {
+					has_country_flag = ms98_prc_took_sib_563
+					AND = {
+						NOT = { has_country_flag = ms98_prc_took_sib_329 }
+						NOT = { has_country_flag = ms98_prc_took_sib_563 }
+						NOT = { has_country_flag = ms98_prc_took_sib_564 }
+						NOT = { has_country_flag = ms98_prc_took_sib_566 }
+					}
+				}
+				563 = { owner = { original_tag = SOV } }
+			}
+			563 = { set_demilitarized_zone = no PRC = { transfer_state = PREV } }
+		}
+		564 = { set_demilitarized_zone = yes }
+		566 = { set_demilitarized_zone = yes }
+		add_threat = -5
+		add_stability = 0.04
+		add_political_power = 60
 	}
 }

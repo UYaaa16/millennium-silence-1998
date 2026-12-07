@@ -1,0 +1,74 @@
+# Dynamic AA map entity controller for Millennium Silence 1998
+# Replaces static engine-frozen AA building props with live idle/attack animated entities.
+
+ms98_sync_country_aa_entities = {
+	save_event_target_as = ms98_aa_ctrl
+	every_controlled_state = {
+		limit = {
+			OR = {
+				anti_air_building > 0
+				has_variable = ms98_aa_ent_id
+			}
+		}
+		if = {
+			limit = {
+				anti_air_building < 1
+			}
+			if = {
+				limit = { has_variable = ms98_aa_ent_id }
+				destroy_entity = ms98_aa_ent_id
+				clear_variable = ms98_aa_ent_id
+			}
+			clr_state_flag = ms98_aa_mode_attack
+			clr_state_flag = ms98_aa_mode_idle
+		}
+		else_if = {
+			limit = {
+				anti_air_building > 0
+				event_target:ms98_aa_ctrl = {
+					has_war = yes
+					any_enemy_country = {
+						has_deployed_air_force_size = { size > 0 }
+					}
+				}
+				days_since_last_strategic_bombing < 4
+			}
+			if = {
+				limit = {
+					NOT = { has_state_flag = ms98_aa_mode_attack }
+				}
+				if = {
+					limit = { has_variable = ms98_aa_ent_id }
+					destroy_entity = ms98_aa_ent_id
+				}
+				create_entity = {
+					entity = ms98_aa_attack_entity
+					var = ms98_aa_ent_id
+					state = THIS
+					scale = 1.0
+				}
+				set_state_flag = ms98_aa_mode_attack
+				clr_state_flag = ms98_aa_mode_idle
+			}
+		}
+		else = {
+			if = {
+				limit = {
+					NOT = { has_state_flag = ms98_aa_mode_idle }
+				}
+				if = {
+					limit = { has_variable = ms98_aa_ent_id }
+					destroy_entity = ms98_aa_ent_id
+				}
+				create_entity = {
+					entity = ms98_aa_idle_entity
+					var = ms98_aa_ent_id
+					state = THIS
+					scale = 1.0
+				}
+				set_state_flag = ms98_aa_mode_idle
+				clr_state_flag = ms98_aa_mode_attack
+			}
+		}
+	}
+}

@@ -187,7 +187,6 @@ ms98_annex_outer_manchuria_direct = {
 				state = 408
 				state = 409
 				state = 657
-				state = 561
 				state = 560
 				state = 655
 				state = 537
@@ -230,8 +229,6 @@ ms98_create_north_india_bingtuan = {
 					state = 985
 					state = 432
 					state = 990
-					state = 433
-					state = 991
 				}
 			}
 			set_demilitarized_zone = no
@@ -249,6 +246,22 @@ ms98_create_north_india_bingtuan = {
 				if = {
 					limit = { NOT = { is_owned_by = KAS } }
 					KAS = { transfer_state = PREV }
+				}
+			}
+		}
+		if = {
+			limit = { country_exists = RAJ }
+			every_state = {
+				limit = {
+					OR = {
+						state = 433
+						state = 991
+					}
+				}
+				remove_core_of = KAS
+				if = {
+					limit = { is_owned_by = KAS }
+					RAJ = { transfer_state = PREV }
 				}
 			}
 		}
@@ -292,8 +305,6 @@ ms98_demilitarize_north_india = {
 				state = 985
 				state = 432
 				state = 990
-				state = 433
-				state = 991
 				state = 1035
 			}
 			is_owned_by = RAJ
@@ -331,7 +342,6 @@ ms98_create_outer_manchuria_bingtuan = {
 				state = 408
 				state = 409
 				state = 657
-				state = 561
 				state = 560
 				state = 655
 				state = 537
@@ -381,106 +391,6 @@ ms98_create_outer_manchuria_bingtuan = {
 		}
 	}
 	ms98_sync_chinese_historical_names = yes
-}
-
-ms98_create_north_india_bingtuan = {
-	if = {
-		limit = { NOT = { has_global_flag = ms98_ind_bingtuan_done } }
-		set_global_flag = ms98_ind_bingtuan_done
-		clr_global_flag = ms98_north_india_dmz_active
-		if = {
-			limit = {
-				country_exists = RAJ
-				429 = { is_owned_by = RAJ }
-			}
-			RAJ = { set_capital = { state = 429 } }
-		}
-		KAS = {
-			if = { limit = { has_war_with = PRC } white_peace = PRC }
-			if = { limit = { is_in_faction = yes } leave_faction = yes }
-		}
-		every_state = {
-			limit = {
-				OR = {
-					state = 439
-					state = 441
-					state = 986
-					state = 438
-					state = 435
-					state = 431
-					state = 985
-					state = 432
-					state = 990
-					state = 433
-					state = 991
-				}
-			}
-			set_demilitarized_zone = no
-			add_core_of = KAS
-			if = {
-				limit = { NOT = { is_owned_by = KAS } }
-				KAS = { transfer_state = PREV }
-			}
-		}
-		if = {
-			limit = { 1035 = { NOT = { is_owned_by = PRC } } }
-			1035 = {
-				set_demilitarized_zone = no
-				add_core_of = KAS
-				if = {
-					limit = { NOT = { is_owned_by = KAS } }
-					KAS = { transfer_state = PREV }
-				}
-			}
-		}
-		KAS = {
-			if = { limit = { 439 = { is_owned_by = KAS } } set_capital = { state = 439 } }
-			set_politics = { ruling_party = communism elections_allowed = no }
-			set_popularities = { communism = 76 democratic = 14 neutrality = 8 fascism = 2 }
-			create_country_leader = {
-				name = "ms98_IND_bingtuan_committee"
-				picture = "gfx/leaders/PRC/portrait_ms98_PRC_fu_quanyou.png"
-				expire = "2025.1.1"
-				ideology = marxism
-			}
-			set_cosmetic_tag = MS98_IND_BINGTUAN
-			set_country_flag = ms98_is_pw2_bingtuan_subject
-			if = {
-				limit = { NOT = { has_idea = ms98_bingtuan_corps_idea } }
-				add_ideas = ms98_bingtuan_corps_idea
-			}
-		}
-		PRC = {
-			puppet = KAS
-			if = { limit = { is_faction_leader = yes } add_to_faction = KAS }
-		}
-		add_to_variable = { var = global.ms98_pw2_corps_count value = 1 }
-		ms98_pw2_refresh_corps_network = yes
-	}
-}
-
-ms98_demilitarize_north_india = {
-	set_global_flag = ms98_north_india_dmz_active
-	every_state = {
-		limit = {
-			OR = {
-				state = 439
-				state = 441
-				state = 986
-				state = 438
-				state = 435
-				state = 431
-				state = 985
-				state = 432
-				state = 990
-				state = 433
-				state = 991
-				state = 1035
-			}
-			is_owned_by = RAJ
-		}
-		set_demilitarized_zone = yes
-	}
 }
 
 ms98_create_mongolia_bingtuan = {
@@ -866,7 +776,7 @@ ms98_act3_shatter_china_d4 = {
 			every_state = {
 				limit = {
 					is_owned_by = PRC
-					OR = { state = 322 state = 1040 }
+					OR = { state = 322 state = 561 }
 				}
 				add_core_of = PRC
 				add_core_of = TIB
@@ -978,6 +888,8 @@ ms98_launch_war2_showdown = {
 			NOT = { has_global_flag = ms98_war2_started }
 		}
 		set_global_flag = ms98_war2_started
+		ms98_ga_apply_war2_europe_aid = yes
+		ms98_ga_apply_war2_americas_aid = yes
 		PRC = {
 			set_country_flag = { flag = ms98_war_bgm_cooldown days = 14 value = 1 }
 		}
@@ -1277,6 +1189,7 @@ ms98_trigger_war2_final_victory = {
 		}
 		news_event = { id = ms98_act3_news.6 days = 1 }
 		ms98_schedule_nato_collapse_stage2 = yes
+		ms98_ga_shutdown_postwar2 = yes
 		PRC = {
 			set_variable = { var = global.ms98_pw2_corps_count value = 0 }
 			country_event = { id = ms98_pw2_corps.1 days = 3 }

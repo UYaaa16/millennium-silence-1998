@@ -1,0 +1,265 @@
+# NATO AI Aircraft Design Templates (using dedicated nato_* modules)
+
+nato_ms98_fighter = {
+	category = air
+
+	blocked_for = {}
+
+	available_for = {
+		USA CAN ENG FRA GER ITA BEL HOL LUX DEN NOR ICE POR SPR GRE TUR
+	}
+
+	roles = {
+		air_fighter
+	}
+
+	priority = {
+		factor = 5000
+		modifier = {
+			has_war = yes
+			factor = 2
+		}
+	}
+
+	nato_gen4_fighter = {
+		priority = {
+			factor = 300
+			modifier = {
+				has_tech = advanced_small_airframe
+				factor = 0
+			}
+		}
+
+		target_variant = {
+			match_value = 3000
+			type = small_plane_airframe_2
+			modules = {
+				fixed_main_weapon_slot = nato_aim120c_4x
+				fixed_auxiliary_weapon_slot_1 = nato_aim9x_2x
+				engine_type_slot = nato_f110_2x
+				special_type_slot_1 = nato_an_apg68_radar
+				special_type_slot_2 = nato_gps_ins_nav
+			}
+		}
+
+		allowed_modules = {
+			nato_aim120c_4x
+			nato_aim120c_2x
+			nato_m61_vulcan_2x
+			nato_aim9x_2x
+			nato_aim9m_2x
+			nato_f110_2x
+			nato_f100_2x
+			nato_an_apg68_radar
+			nato_gps_ins_nav
+			drop_tanks
+		}
+	}
+
+	nato_gen4p5_fighter = {
+		priority = {
+			factor = 600
+			modifier = {
+				has_tech = modern_small_airframe
+				factor = 0
+			}
+		}
+
+		target_variant = {
+			match_value = 4000
+			type = small_plane_airframe_3
+			modules = {
+				fixed_main_weapon_slot = nato_aim120d_1x
+				fixed_auxiliary_weapon_slot_1 = nato_aim9x_4x
+				engine_type_slot = nato_f414_2x
+				special_type_slot_1 = nato_an_apg81_aesa
+				special_type_slot_2 = nato_link16_datalink
+			}
+		}
+
+		allowed_modules = {
+			nato_aim120d_1x
+			nato_meteor_aam_rack
+			nato_aim120c_4x
+			nato_aim9x_4x
+			nato_aim9x_2x
+			nato_f414_2x
+			nato_f110_2x
+			nato_an_apg81_aesa
+			nato_an_apg77_aesa
+			nato_link16_datalink
+			nato_caret_stealth_intake
+		}
+	}
+
+	nato_gen5_fighter = {
+		priority = {
+			factor = 1200
+		}
+
+		target_variant = {
+			match_value = 6000
+			type = small_plane_airframe_4
+			modules = {
+				fixed_main_weapon_slot = nato_aim260_2x
+				fixed_auxiliary_weapon_slot_1 = nato_aim9x_4x
+				engine_type_slot = nato_f119_2x
+				special_type_slot_1 = nato_an_apg77_aesa
+				special_type_slot_2 = non_strategic_materials_small
+			}
+		}
+
+		allowed_modules = {
+			nato_aim260_2x
+			nato_aim120d_1x
+			nato_meteor_aam_rack
+			nato_aim9x_4x
+			nato_f119_2x
+			nato_f414_2x
+			nato_an_apg77_aesa
+			nato_an_apg81_aesa
+			nato_an_aaq40_eots
+			nato_link16_datalink
+			non_strategic_materials_small
+		}
+	}
+}
+
+nato_ms98_cas = {
+	category = air
+
+	blocked_for = {}
+
+	available_for = {
+		USA CAN ENG FRA GER ITA BEL HOL LUX DEN NOR ICE POR SPR GRE TUR
+	}
+
+	roles = {
+		air_cas
+	}
+
+	priority = {
+		factor = 4500
+	}
+
+	nato_cas_modern = {
+		priority = {
+			factor = 500
+		}
+
+		target_variant = {
+			match_value = 3500
+			type = small_plane_cas_airframe_2
+			modules = {
+				fixed_main_weapon_slot = nato_gbu31_jdam
+				fixed_auxiliary_weapon_slot_1 = nato_agm114_hellfire
+				engine_type_slot = nato_f110_2x
+				special_type_slot_1 = nato_sniper_xr_pod
+				special_type_slot_2 = nato_gps_ins_nav
+			}
+		}
+
+		allowed_modules = {
+			nato_gbu31_jdam
+			nato_agm114_hellfire
+			bomb_locks
+			nato_f110_2x
+			nato_f100_2x
+			nato_sniper_xr_pod
+			nato_gps_ins_nav
+		}
+	}
+}
+
+nato_ms98_tac_bomber = {
+	category = air
+
+	blocked_for = {}
+
+	available_for = {
+		USA CAN ENG FRA GER ITA BEL HOL LUX DEN NOR ICE POR SPR GRE TUR
+	}
+
+	roles = {
+		air_tactical_bomber
+	}
+
+	priority = {
+		factor = 4000
+	}
+
+	nato_tac_modern = {
+		priority = {
+			factor = 500
+		}
+
+		target_variant = {
+			match_value = 3500
+			type = medium_plane_airframe_2
+			modules = {
+				fixed_main_weapon_slot = medium_bomb_bay
+				fixed_auxiliary_weapon_slot_1 = nato_agm84h_slamer
+				engine_type_slot = nato_f110_2x
+				special_type_slot_1 = nato_sniper_xr_pod
+				special_type_slot_2 = nato_gps_ins_nav
+			}
+		}
+
+		allowed_modules = {
+			medium_bomb_bay
+			nato_agm158_jassm_bay
+			nato_agm84h_slamer
+			nato_agm84_harpoon
+			nato_f110_2x
+			nato_f119_2x
+			nato_sniper_xr_pod
+			nato_gps_ins_nav
+			nato_link16_datalink
+		}
+	}
+}
+
+nato_ms98_strat_bomber = {
+	category = air
+
+	blocked_for = {}
+
+	available_for = {
+		USA CAN ENG FRA GER ITA BEL HOL LUX DEN NOR ICE POR SPR GRE TUR
+	}
+
+	roles = {
+		air_strategic_bomber
+	}
+
+	priority = {
+		factor = 4000
+	}
+
+	nato_strat_modern = {
+		priority = {
+			factor = 500
+		}
+
+		target_variant = {
+			match_value = 3500
+			type = large_plane_airframe_2
+			modules = {
+				fixed_main_weapon_slot = nato_agm158_jassm_bay
+				fixed_auxiliary_weapon_slot_1 = nato_agm86_alcm
+				engine_type_slot = nato_f110_4x
+				special_type_slot_1 = non_strategic_materials_large
+				special_type_slot_2 = nato_gps_ins_nav
+			}
+		}
+
+		allowed_modules = {
+			nato_agm158_jassm_bay
+			nato_agm86_alcm
+			nato_f110_4x
+			nato_f119_4x
+			non_strategic_materials_large
+			nato_gps_ins_nav
+		}
+	}
+}

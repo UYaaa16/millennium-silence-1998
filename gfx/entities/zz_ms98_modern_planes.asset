@@ -51,32 +51,7 @@ entity = {
 	scale = 0.195
 }
 
-entity = {
-	name = "ms98_pla_j36_entity"
-	pdxmesh = "ms98_pla_j36_mesh"
-	state = { name = "fire" animation = "idle"
-		event = { time = 0 node = "gun1" particle = "plane_mg_muzzle_particle" keep_particle = yes sound = { soundeffect = "airplane_ger_jet_fire" } }
-		event = { time = 0 node = "gun2" particle = "plane_mg_muzzle_particle" keep_particle = yes }
-	}
-	state = { name = "bomb" animation = "idle"
-		event = { time = 0 node = "bomb" particle = "bomb_particle" keep_particle = yes sound = { soundeffect = "airplane_bomb" } }
-	}
-	state = { name = "firebomb" animation = "idle"
-		event = { time = 0 node = "bomb" particle = "napalm_particle" keep_particle = yes sound = { soundeffect = "airplane_bomb" } }
-	}
-	state = { name = "idle" animation = "idle"
-		event = { trigger_once = yes sound = { soundeffect = "supersonic_jet_fly" } }
-	}
-	state = { name = "crash" animation = "idle"
-		event = { time = 0 node = "engine1" particle = "explosion_particle" keep_particle = yes sound = { soundeffect = "airplane_crash" } }
-		event = { time = 0 node = "engine2" particle = "explosion_particle" keep_particle = yes sound = { soundeffect = "airplane_crash" } }
-		event = { time = 0 node = "engine3" particle = "explosion_particle" keep_particle = yes sound = { soundeffect = "airplane_crash" } }
-	}
-	state = { name = "explode" animation = "idle"
-		event = { time = 0 particle = "vehicle_explode_effect" keep_particle = yes }
-	}
-	scale = 0.195
-}
+entity = { clone = "ms98_pla_j20_entity" name = "ms98_pla_j36_entity" pdxmesh = "ms98_pla_j36_mesh" scale = 0.195 }
 
 entity = { clone = "ms98_pla_j7e_entity"  name = "ms98_pla_j8ii_entity" pdxmesh = "ms98_pla_j8ii_mesh" }
 entity = { clone = "ms98_pla_j7e_entity"  name = "ms98_pla_j10a_entity" pdxmesh = "ms98_pla_j10a_mesh" }
@@ -122,7 +97,7 @@ entity = { clone = "ms98_pla_h6k_entity" name = "ms98_pla_h6n_entity"    pdxmesh
 entity = { clone = "ms98_pla_h6k_entity" name = "ms98_pla_kj500_entity"  pdxmesh = "ms98_pla_kj500_mesh"  scale = 0.140 }
 entity = { clone = "ms98_pla_h6k_entity" name = "ms98_pla_kj2000_entity" pdxmesh = "ms98_pla_kj2000_mesh" scale = 0.115 }
 entity = { clone = "ms98_pla_h6k_entity" name = "ms98_pla_h20_entity"    pdxmesh = "ms98_pla_h20_mesh"    scale = 0.115 }
-entity = { clone = "ms98_pla_j36_entity" name = "ms98_pla_md22_entity"   pdxmesh = "ms98_pla_md22_mesh"   scale = 0.175 }
+entity = { clone = "ms98_pla_h6k_entity" name = "ms98_pla_md22_entity"   pdxmesh = "ms98_pla_md22_mesh"   scale = 0.175 }
 entity = { clone = "ms98_pla_h6k_entity" name = "ms98_pla_y8_entity"     pdxmesh = "ms98_pla_y8_mesh"     scale = 0.140 }
 entity = { clone = "ms98_pla_h6k_entity" name = "ms98_pla_il76_entity"   pdxmesh = "ms98_pla_il76_mesh"   scale = 0.115 }
 entity = { clone = "ms98_pla_h6k_entity" name = "ms98_pla_y20_entity"    pdxmesh = "ms98_pla_y20_mesh"    scale = 0.115 }
@@ -301,5 +276,11 @@ entity = { clone = "ms98_pla_kj2000_entity"  name = "SOV_ms98_lp_3_entity" }
 entity = { clone = "ms98_rus_tu160_entity"   name = "SOV_ms98_lp_4_entity" }
 entity = { clone = "ms98_rus_tu160_entity"   name = "SOV_ms98_lp_5_entity" }
 entity = { clone = "ms98_rus_tu160_entity"   name = "SOV_ms98_lp_6_entity" }
+
+# Maritime Patrol Plane Entity Fallback Aliases
+entity = { clone = "ms98_pla_h6k_entity"     name = "maritime_patrol_plane_entity" }
+entity = { clone = "ms98_pla_y8_entity"      name = "PRC_maritime_patrol_plane_entity" }
+entity = { clone = "ms98_pla_y8_entity"      name = "CHI_maritime_patrol_plane_entity" }
+entity = { clone = "ms98_rus_tu160_entity"   name = "SOV_maritime_patrol_plane_entity" }
 
 

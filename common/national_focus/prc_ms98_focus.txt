@@ -10,7 +10,7 @@ focus_tree = {
 	}
 
 	default = no
-	continuous_focus_position = { x = 50 y = 1650 }
+	continuous_focus_position = { x = 0 y = 0 }
 
 	# ==========================================================‍‌‌‌​​‌​​‌​‌‌‌‌​‌‌​​‌‌‌​​‌‌‌​‌​​​‌​​​​​​​‌​​​​‌​‌​‌‌​​‌‌​​‌‌‌‌​​​​‌‌​​‌‌‌‍
 	# 第一支柱：内政法治与世纪庆典 (x = 0..4)
@@ -476,6 +476,33 @@ focus_tree = {
 					instant_build = yes
 				}
 			}
+			if = {
+				limit = { controls_state = 744 }
+				744 = {
+					add_building_construction = { type = supply_node level = 1 instant_build = yes province = 20088 }
+					add_building_construction = { type = supply_node level = 1 instant_build = yes province = 20092 }
+				}
+				build_railway = { level = 3 build_only_on_allied = yes fallback = yes start_province = 7301 target_province = 20088 }
+				build_railway = { level = 2 build_only_on_allied = yes fallback = yes start_province = 7301 target_province = 20092 }
+			}
+			if = {
+				limit = { controls_state = 283 }
+				283 = {
+					add_building_construction = { type = supply_node level = 1 instant_build = yes province = 17102 }
+				}
+			}
+			if = {
+				limit = { controls_state = 744 controls_state = 283 }
+				build_railway = { level = 3 build_only_on_allied = yes fallback = yes start_province = 20088 target_province = 2022 }
+			}
+			if = {
+				limit = { controls_state = 744 controls_state = 605 }
+				build_railway = { level = 3 build_only_on_allied = yes fallback = yes start_province = 20088 target_province = 4925 }
+			}
+			if = {
+				limit = { controls_state = 744 controls_state = 621 }
+				build_railway = { level = 2 build_only_on_allied = yes fallback = yes start_province = 20092 target_province = 19446 }
+			}
 		}
 	}
 
@@ -555,6 +582,29 @@ focus_tree = {
 					level = 2
 					instant_build = yes
 				}
+			}
+			if = {
+				limit = { controls_state = 283 }
+				283 = {
+					add_building_construction = { type = supply_node level = 1 instant_build = yes province = 2028 }
+				}
+				build_railway = { level = 4 build_only_on_allied = yes fallback = yes start_province = 2022 target_province = 7971 }
+			}
+			if = {
+				limit = { controls_state = 283 controls_state = 617 }
+				build_railway = { level = 4 build_only_on_allied = yes fallback = yes start_province = 7971 target_province = 4704 }
+			}
+			if = {
+				limit = { controls_state = 617 }
+				617 = {
+					add_building_construction = { type = supply_node level = 1 instant_build = yes province = 19251 }
+					add_building_construction = { type = supply_node level = 1 instant_build = yes province = 12601 }
+					add_building_construction = { type = supply_node level = 1 instant_build = yes province = 4823 }
+				}
+				build_railway = { level = 4 build_only_on_allied = yes fallback = yes start_province = 4704 target_province = 4709 }
+				build_railway = { level = 3 build_only_on_allied = yes fallback = yes start_province = 4709 target_province = 12601 }
+				build_railway = { level = 2 build_only_on_allied = yes fallback = yes start_province = 4709 target_province = 4823 }
+				build_railway = { level = 3 build_only_on_allied = yes fallback = yes start_province = 4709 target_province = 19251 }
 			}
 		}
 	}
@@ -1464,6 +1514,34 @@ focus_tree = {
 			}
 			716 = { add_building_construction = { type = infrastructure level = 2 instant_build = yes } }
 			328 = { add_building_construction = { type = infrastructure level = 2 instant_build = yes } }
+			if = {
+				limit = { controls_state = 621 }
+				621 = {
+					add_building_construction = { type = supply_node level = 1 instant_build = yes province = 19446 }
+					add_building_construction = { type = supply_node level = 1 instant_build = yes province = 13150 }
+				}
+				build_railway = { level = 4 build_only_on_allied = yes fallback = yes start_province = 7631 target_province = 19446 }
+			}
+			if = {
+				limit = { controls_state = 608 controls_state = 621 }
+				build_railway = { level = 4 build_only_on_allied = yes fallback = yes start_province = 9843 target_province = 7631 }
+			}
+			if = {
+				limit = { controls_state = 608 controls_state = 716 }
+				build_railway = { level = 4 build_only_on_allied = yes fallback = yes start_province = 9843 target_province = 11771 }
+			}
+			if = {
+				limit = { controls_state = 716 controls_state = 328 }
+				build_railway = { level = 4 build_only_on_allied = yes fallback = yes start_province = 11771 target_province = 4572 }
+			}
+			if = {
+				limit = { controls_state = 328 controls_state = 714 }
+				build_railway = { level = 4 build_only_on_allied = yes fallback = yes start_province = 4572 target_province = 10433 }
+			}
+			if = {
+				limit = { controls_state = 714 controls_state = 621 }
+				build_railway = { level = 3 build_only_on_allied = yes fallback = yes start_province = 10433 target_province = 13150 }
+			}
 		}
 	}
 
@@ -1604,11 +1682,12 @@ focus_tree = {
 		cancel_if_invalid = yes
 		continue_if_invalid = no
 		available_if_capitulated = no
-		search_filters = { FOCUS_FILTER_POLITICAL }
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_INDUSTRY }
 		completion_reward = {
 			add_to_variable = { ms98_treasury = 80 }
 			ms98_econ_recalculate = yes
-			random_owned_controlled_state = { limit = { is_core_of = PRC } add_extra_state_shared_building_slots = 3 add_building_construction = { type = industrial_complex level = 3 instant_build = yes } }
+			random_owned_controlled_state = { limit = { is_core_of = PRC } add_extra_state_shared_building_slots = 2 add_building_construction = { type = industrial_complex level = 2 instant_build = yes } }
+			random_owned_controlled_state = { limit = { is_core_of = PRC } add_extra_state_shared_building_slots = 2 add_building_construction = { type = industrial_complex level = 2 instant_build = yes } }
 		}
 	}
 
@@ -1645,7 +1724,7 @@ focus_tree = {
 		cancel_if_invalid = yes
 		continue_if_invalid = no
 		available_if_capitulated = no
-		search_filters = { FOCUS_FILTER_POLITICAL }
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_INDUSTRY }
 		completion_reward = {
 			random_owned_controlled_state = { limit = { is_core_of = PRC is_coastal = yes } add_extra_state_shared_building_slots = 4 add_building_construction = { type = dockyard level = 4 instant_build = yes } }
 			add_tech_bonus = { name = ms98_v1_carrier_tech bonus = 1.0 uses = 2 category = naval_equipment }
@@ -2041,7 +2120,7 @@ focus_tree = {
 		available_if_capitulated = no
 		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_RESEARCH }
 		completion_reward = {
-			random_owned_controlled_state = { add_extra_state_shared_building_slots = 3 add_building_construction = { type = industrial_complex level = 2 instant_build = yes } }
+			random_owned_controlled_state = { limit = { is_core_of = PRC } add_extra_state_shared_building_slots = 3 add_building_construction = { type = industrial_complex level = 3 instant_build = yes } }
 			add_tech_bonus = { name = v2_materials bonus = 1.0 uses = 2 category = electronics }
 		}
 	}
@@ -2081,10 +2160,11 @@ focus_tree = {
 		cancel_if_invalid = yes
 		continue_if_invalid = no
 		available_if_capitulated = no
-		search_filters = { FOCUS_FILTER_POLITICAL }
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_INDUSTRY }
 		completion_reward = {
 			add_tech_bonus = { name = ms98_v2_air_tech bonus = 1.5 uses = 2 category = light_fighter }
-			random_owned_controlled_state = { limit = { is_core_of = PRC } add_extra_state_shared_building_slots = 3 add_building_construction = { type = arms_factory level = 3 instant_build = yes } }
+			random_owned_controlled_state = { limit = { is_core_of = PRC } add_extra_state_shared_building_slots = 2 add_building_construction = { type = arms_factory level = 2 instant_build = yes } }
+			random_owned_controlled_state = { limit = { is_core_of = PRC } add_extra_state_shared_building_slots = 2 add_building_construction = { type = arms_factory level = 2 instant_build = yes } }
 		}
 	}
 
@@ -2364,9 +2444,10 @@ focus_tree = {
 		cancel_if_invalid = yes
 		continue_if_invalid = no
 		available_if_capitulated = no
-		search_filters = { FOCUS_FILTER_POLITICAL }
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_INDUSTRY }
 		completion_reward = {
-			random_owned_controlled_state = { limit = { is_core_of = PRC } add_extra_state_shared_building_slots = 4 add_building_construction = { type = industrial_complex level = 4 instant_build = yes } }
+			random_owned_controlled_state = { limit = { is_core_of = PRC } add_extra_state_shared_building_slots = 3 add_building_construction = { type = industrial_complex level = 3 instant_build = yes } }
+			random_owned_controlled_state = { limit = { is_core_of = PRC } add_extra_state_shared_building_slots = 2 add_building_construction = { type = industrial_complex level = 2 instant_build = yes } }
 			add_to_variable = { ms98_treasury = 60 }
 			ms98_econ_recalculate = yes
 		}
@@ -2427,9 +2508,10 @@ focus_tree = {
 		cancel_if_invalid = yes
 		continue_if_invalid = no
 		available_if_capitulated = no
-		search_filters = { FOCUS_FILTER_POLITICAL }
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_INDUSTRY }
 		completion_reward = {
-			random_owned_controlled_state = { limit = { is_core_of = PRC } add_extra_state_shared_building_slots = 4 add_building_construction = { type = arms_factory level = 4 instant_build = yes } }
+			random_owned_controlled_state = { limit = { is_core_of = PRC } add_extra_state_shared_building_slots = 3 add_building_construction = { type = arms_factory level = 3 instant_build = yes } }
+			random_owned_controlled_state = { limit = { is_core_of = PRC } add_extra_state_shared_building_slots = 2 add_building_construction = { type = arms_factory level = 2 instant_build = yes } }
 		}
 	}
 
@@ -2471,6 +2553,15 @@ focus_tree = {
 		completion_reward = {
 			random_owned_controlled_state = { add_building_construction = { type = infrastructure level = 3 instant_build = yes } add_extra_state_shared_building_slots = 2 add_building_construction = { type = industrial_complex level = 2 instant_build = yes } }
 			add_equipment_to_stockpile = { type = train_equipment amount = 120 producer = PRC }
+			if = {
+				limit = { controls_state = 283 controls_state = 617 }
+				build_railway = { level = 5 build_only_on_allied = yes fallback = yes start_province = 2022 target_province = 4709 }
+			}
+			if = {
+				limit = { controls_state = 617 }
+				build_railway = { level = 4 build_only_on_allied = yes fallback = yes start_province = 4709 target_province = 12601 }
+				build_railway = { level = 4 build_only_on_allied = yes fallback = yes start_province = 4709 target_province = 2015 }
+			}
 		}
 	}
 
@@ -3648,6 +3739,28 @@ focus_tree = {
 				limit = { 1037 = { is_controlled_by = PRC } }
 				1037 = { add_building_construction = { type = infrastructure level = 2 instant_build = yes } }
 			}
+			if = {
+				limit = { controls_state = 744 }
+				744 = { add_building_construction = { type = supply_node level = 1 instant_build = yes province = 2006 } }
+				build_railway = { level = 4 build_only_on_allied = yes fallback = yes start_province = 20088 target_province = 2006 }
+			}
+			if = {
+				limit = { controls_state = 605 }
+				605 = { add_building_construction = { type = supply_node level = 1 instant_build = yes province = 18448 } }
+				build_railway = { level = 4 build_only_on_allied = yes fallback = yes start_province = 4925 target_province = 18448 }
+			}
+			if = {
+				limit = { controls_state = 744 controls_state = 605 }
+				build_railway = { level = 4 build_only_on_allied = yes fallback = yes start_province = 2006 target_province = 4925 }
+			}
+			if = {
+				limit = { controls_state = 605 controls_state = 325 }
+				build_railway = { level = 4 build_only_on_allied = yes fallback = yes start_province = 18448 target_province = 1319 }
+			}
+			if = {
+				limit = { controls_state = 1037 controls_state = 603 }
+				build_railway = { level = 4 build_only_on_allied = yes fallback = yes start_province = 6999 target_province = 4504 }
+			}
 			custom_effect_tooltip = ms98_d2_cells_gain_tt
 			add_to_variable = { ms98_d2_red_cells_strength = 15 }
 			clamp_variable = { var = ms98_d2_red_cells_strength min = 0 max = 100 }
@@ -4800,11 +4913,16 @@ focus_tree = {
 		cancel_if_invalid = yes
 		continue_if_invalid = no
 		available_if_capitulated = no
-		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_WAR_SUPPORT }
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_WAR_SUPPORT FOCUS_FILTER_INDUSTRY }
 		completion_reward = {
 			add_ideas = ms98_prc_war2_grand_mobilization_idea
 			add_political_power = 100
 			add_command_power = 40
+			random_owned_controlled_state = {
+				limit = { is_core_of = PRC }
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = arms_factory level = 2 instant_build = yes }
+			}
 		}
 	}
 
@@ -4902,14 +5020,19 @@ focus_tree = {
 		cancel_if_invalid = yes
 		continue_if_invalid = no
 		available_if_capitulated = no
-		search_filters = { FOCUS_FILTER_WAR_SUPPORT FOCUS_FILTER_NAVY_XP }
+		search_filters = { FOCUS_FILTER_WAR_SUPPORT FOCUS_FILTER_NAVY_XP FOCUS_FILTER_INDUSTRY }
 		completion_reward = {
 			navy_experience = 60
 			add_war_support = 0.08
 			random_owned_controlled_state = {
-				limit = { is_coastal = yes }
-				add_extra_state_shared_building_slots = 3
-				add_building_construction = { type = dockyard level = 3 instant_build = yes }
+				limit = { is_coastal = yes is_core_of = PRC }
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = dockyard level = 2 instant_build = yes }
+			}
+			random_owned_controlled_state = {
+				limit = { is_coastal = yes is_core_of = PRC }
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = dockyard level = 2 instant_build = yes }
 			}
 		}
 	}
@@ -5031,8 +5154,14 @@ focus_tree = {
 		search_filters = { FOCUS_FILTER_INDUSTRY }
 		completion_reward = {
 			random_owned_controlled_state = {
-				add_extra_state_shared_building_slots = 4
-				add_building_construction = { type = arms_factory level = 4 instant_build = yes }
+				limit = { is_core_of = PRC }
+				add_extra_state_shared_building_slots = 3
+				add_building_construction = { type = arms_factory level = 3 instant_build = yes }
+			}
+			random_owned_controlled_state = {
+				limit = { is_core_of = PRC }
+				add_extra_state_shared_building_slots = 3
+				add_building_construction = { type = arms_factory level = 3 instant_build = yes }
 			}
 			add_equipment_to_stockpile = { type = infantry_equipment amount = 15000 }
 		}
@@ -5095,6 +5224,21 @@ focus_tree = {
 		completion_reward = {
 			random_owned_controlled_state = { add_building_construction = { type = infrastructure level = 2 instant_build = yes } }
 			add_equipment_to_stockpile = { type = motorized_equipment amount = 1000 }
+			add_equipment_to_stockpile = { type = train_equipment amount = 120 producer = PRC }
+			if = {
+				limit = { controls_state = 617 }
+				build_railway = { level = 4 build_only_on_allied = yes fallback = yes start_province = 4709 target_province = 19251 }
+				build_railway = { level = 4 build_only_on_allied = yes fallback = yes start_province = 19251 target_province = 2015 }
+				build_railway = { level = 4 build_only_on_allied = yes fallback = yes start_province = 4709 target_province = 12601 }
+			}
+			if = {
+				limit = { controls_state = 605 controls_state = 325 }
+				build_railway = { level = 4 build_only_on_allied = yes fallback = yes start_province = 4925 target_province = 1319 }
+			}
+			if = {
+				limit = { controls_state = 322 }
+				build_railway = { level = 3 build_only_on_allied = yes fallback = yes start_province = 5033 target_province = 17215 }
+			}
 		}
 	}
 
@@ -5209,9 +5353,35 @@ focus_tree = {
 			set_country_flag = ms98_postwar_healed_grid
 			ms98_prc_check_postwar_healing = yes
 			random_owned_controlled_state = {
-				add_extra_state_shared_building_slots = 2
-				add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
+				limit = { is_core_of = PRC }
+				add_extra_state_shared_building_slots = 3
+				add_building_construction = { type = industrial_complex level = 3 instant_build = yes }
 				add_building_construction = { type = infrastructure level = 2 instant_build = yes }
+			}
+			add_equipment_to_stockpile = { type = train_equipment amount = 100 producer = PRC }
+			if = {
+				limit = { controls_state = 620 }
+				620 = { add_building_construction = { type = supply_node level = 1 instant_build = yes province = 19370 } }
+			}
+			if = {
+				limit = { controls_state = 608 controls_state = 620 }
+				build_railway = { level = 4 build_only_on_allied = yes fallback = yes start_province = 9843 target_province = 4619 }
+			}
+			if = {
+				limit = { controls_state = 620 controls_state = 592 }
+				build_railway = { level = 4 build_only_on_allied = yes fallback = yes start_province = 4619 target_province = 1047 }
+			}
+			if = {
+				limit = { controls_state = 608 controls_state = 613 }
+				build_railway = { level = 4 build_only_on_allied = yes fallback = yes start_province = 9843 target_province = 7014 }
+			}
+			if = {
+				limit = { controls_state = 607 controls_state = 744 }
+				build_railway = { level = 4 build_only_on_allied = yes fallback = yes start_province = 9958 target_province = 7301 }
+			}
+			if = {
+				limit = { controls_state = 744 controls_state = 283 }
+				build_railway = { level = 4 build_only_on_allied = yes fallback = yes start_province = 7301 target_province = 2022 }
 			}
 		}
 	}
@@ -5281,13 +5451,19 @@ focus_tree = {
 			set_country_flag = ms98_postwar_healed_industry
 			ms98_prc_check_postwar_healing = yes
 			random_owned_controlled_state = {
-				add_extra_state_shared_building_slots = 3
-				add_building_construction = { type = arms_factory level = 3 instant_build = yes }
+				limit = { is_core_of = PRC }
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = arms_factory level = 2 instant_build = yes }
 			}
 			random_owned_controlled_state = {
-				limit = { is_coastal = yes }
+				limit = { is_core_of = PRC }
 				add_extra_state_shared_building_slots = 2
-				add_building_construction = { type = dockyard level = 2 instant_build = yes }
+				add_building_construction = { type = arms_factory level = 2 instant_build = yes }
+			}
+			random_owned_controlled_state = {
+				limit = { is_coastal = yes is_core_of = PRC }
+				add_extra_state_shared_building_slots = 3
+				add_building_construction = { type = dockyard level = 3 instant_build = yes }
 			}
 			add_tech_bonus = { name = PRC_interwar_heli_armor bonus = 0.75 uses = 2 category = armor category = helicopter_tech }
 		}
@@ -5333,7 +5509,31 @@ focus_tree = {
 		search_filters = { FOCUS_FILTER_INDUSTRY }
 		completion_reward = {
 			every_owned_state = { limit = { is_core_of = PRC } add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
-			random_owned_controlled_state = { add_extra_state_shared_building_slots = 2 add_building_construction = { type = industrial_complex level = 2 instant_build = yes } }
+			random_owned_controlled_state = { limit = { is_core_of = PRC } add_extra_state_shared_building_slots = 3 add_building_construction = { type = industrial_complex level = 3 instant_build = yes } }
+			if = {
+				limit = { controls_state = 744 controls_state = 283 }
+				build_railway = { level = 5 build_only_on_allied = yes fallback = yes start_province = 7301 target_province = 2022 }
+			}
+			if = {
+				limit = { controls_state = 283 controls_state = 617 }
+				build_railway = { level = 5 build_only_on_allied = yes fallback = yes start_province = 2022 target_province = 4709 }
+			}
+			if = {
+				limit = { controls_state = 604 }
+				build_railway = { level = 4 build_only_on_allied = yes fallback = yes start_province = 12732 target_province = 7940 }
+			}
+			if = {
+				limit = { controls_state = 604 controls_state = 322 }
+				build_railway = { level = 4 build_only_on_allied = yes fallback = yes start_province = 7940 target_province = 5033 }
+			}
+			if = {
+				limit = { controls_state = 605 controls_state = 322 }
+				build_railway = { level = 3 build_only_on_allied = yes fallback = yes start_province = 4925 target_province = 17162 }
+			}
+			if = {
+				limit = { controls_state = 322 }
+				build_railway = { level = 3 build_only_on_allied = yes fallback = yes start_province = 17162 target_province = 5033 }
+			}
 		}
 	}
 
@@ -5350,10 +5550,15 @@ focus_tree = {
 		cancel_if_invalid = yes
 		continue_if_invalid = no
 		available_if_capitulated = no
-		search_filters = { FOCUS_FILTER_RESEARCH }
+		search_filters = { FOCUS_FILTER_RESEARCH FOCUS_FILTER_INDUSTRY }
 		completion_reward = {
 			add_tech_bonus = { name = prc_iw_chip bonus = 1.0 uses = 2 category = electronics }
 			add_tech_bonus = { name = prc_iw_comp bonus = 0.75 uses = 1 category = computing_tech }
+			random_owned_controlled_state = {
+				limit = { is_core_of = PRC }
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
+			}
 		}
 	}
 
@@ -5373,7 +5578,17 @@ focus_tree = {
 		search_filters = { FOCUS_FILTER_INDUSTRY }
 		completion_reward = {
 			add_fuel = 80000
-			random_owned_controlled_state = { add_extra_state_shared_building_slots = 2 add_building_construction = { type = synthetic_refinery level = 1 instant_build = yes } add_building_construction = { type = fuel_silo level = 1 instant_build = yes } }
+			random_owned_controlled_state = {
+				limit = { is_core_of = PRC }
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = synthetic_refinery level = 1 instant_build = yes }
+				add_building_construction = { type = fuel_silo level = 1 instant_build = yes }
+			}
+			random_owned_controlled_state = {
+				limit = { is_core_of = PRC }
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
+			}
 		}
 	}
 
@@ -5419,6 +5634,16 @@ focus_tree = {
 			add_ideas = ms98_prc_interwar_superpower_grid_idea
 			add_political_power = 120
 			add_stability = 0.08
+			random_owned_controlled_state = {
+				limit = { is_core_of = PRC }
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
+			}
+			random_owned_controlled_state = {
+				limit = { is_core_of = PRC }
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+			}
 		}
 	}
 
@@ -5533,7 +5758,11 @@ focus_tree = {
 					add_building_construction = { type = infrastructure level = 2 instant_build = yes }
 					add_extra_state_shared_building_slots = 1
 					add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+					add_building_construction = { type = supply_node level = 1 instant_build = yes province = 19198 }
 				}
+				build_railway = { level = 3 build_only_on_allied = yes fallback = yes start_province = 19251 target_province = 19198 }
+				build_railway = { level = 3 build_only_on_allied = yes fallback = yes start_province = 19198 target_province = 2015 }
+				build_railway = { level = 2 build_only_on_allied = yes fallback = yes start_province = 2015 target_province = 4973 }
 			}
 			else = {
 				random_owned_controlled_state = {
@@ -5542,6 +5771,14 @@ focus_tree = {
 					add_extra_state_shared_building_slots = 1
 					add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
 				}
+			}
+			if = {
+				limit = { controls_state = 283 controls_state = 616 }
+				build_railway = { level = 3 build_only_on_allied = yes fallback = yes start_province = 2022 target_province = 8127 }
+			}
+			if = {
+				limit = { controls_state = 616 controls_state = 621 }
+				build_railway = { level = 3 build_only_on_allied = yes fallback = yes start_province = 8127 target_province = 7631 }
 			}
 		}
 	}
@@ -5568,6 +5805,49 @@ focus_tree = {
 			if = {
 				limit = { controls_state = 744 }
 				744 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
+			}
+			if = {
+				limit = { controls_state = 604 }
+				604 = {
+					add_building_construction = { type = infrastructure level = 2 instant_build = yes }
+					add_building_construction = { type = supply_node level = 1 instant_build = yes province = 7940 }
+				}
+				build_railway = { level = 3 build_only_on_allied = yes fallback = yes start_province = 12732 target_province = 7940 }
+			}
+			if = {
+				limit = { controls_state = 322 }
+				322 = {
+					add_building_construction = { type = infrastructure level = 2 instant_build = yes }
+					add_building_construction = { type = supply_node level = 1 instant_build = yes province = 17162 }
+					add_building_construction = { type = supply_node level = 1 instant_build = yes province = 17215 }
+				}
+				build_railway = { level = 2 build_only_on_allied = yes fallback = yes start_province = 5033 target_province = 17215 }
+				build_railway = { level = 2 build_only_on_allied = yes fallback = yes start_province = 5033 target_province = 17162 }
+			}
+			if = {
+				limit = { controls_state = 604 controls_state = 322 }
+				build_railway = { level = 3 build_only_on_allied = yes fallback = yes start_province = 7940 target_province = 5033 }
+			}
+			if = {
+				limit = { controls_state = 322 controls_state = 605 }
+				build_railway = { level = 2 build_only_on_allied = yes fallback = yes start_province = 17162 target_province = 4925 }
+			}
+			if = {
+				limit = { controls_state = 561 }
+				561 = {
+					add_building_construction = { type = supply_node level = 1 instant_build = yes province = 20593 }
+				}
+			}
+			if = {
+				limit = { controls_state = 322 controls_state = 561 }
+				build_railway = { level = 2 build_only_on_allied = yes fallback = yes start_province = 5033 target_province = 20593 }
+			}
+			if = {
+				limit = { controls_state = 325 }
+				325 = {
+					add_building_construction = { type = supply_node level = 1 instant_build = yes province = 7965 }
+				}
+				build_railway = { level = 2 build_only_on_allied = yes fallback = yes start_province = 1319 target_province = 7965 }
 			}
 			add_political_power = 40
 		}
@@ -5622,6 +5902,21 @@ focus_tree = {
 		search_filters = { FOCUS_FILTER_INDUSTRY }
 		completion_reward = {
 			add_ideas = prc_ms98_new_century_industrial_base_idea
+			if = {
+				limit = { controls_state = 322 }
+				322 = {
+					add_building_construction = { type = supply_node level = 1 instant_build = yes province = 1961 }
+				}
+				build_railway = { level = 2 build_only_on_allied = yes fallback = yes start_province = 1961 target_province = 17215 }
+			}
+			if = {
+				limit = { controls_state = 617 controls_state = 322 }
+				build_railway = { level = 2 build_only_on_allied = yes fallback = yes start_province = 4973 target_province = 1961 }
+			}
+			if = {
+				limit = { controls_state = 604 controls_state = 617 }
+				build_railway = { level = 2 build_only_on_allied = yes fallback = yes start_province = 7940 target_province = 19251 }
+			}
 		}
 	}
 
@@ -5847,8 +6142,8 @@ focus_tree = {
 			add_tech_bonus = { name = prc_iw_j10 bonus = 1.0 uses = 2 category = light_fighter category = air_equipment }
 			random_owned_controlled_state = {
 				limit = { is_core_of = PRC }
-				add_extra_state_shared_building_slots = 1
-				add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = arms_factory level = 2 instant_build = yes }
 			}
 		}
 	}
@@ -5871,8 +6166,8 @@ focus_tree = {
 			add_tech_bonus = { name = prc_iw_052c bonus = 1.0 uses = 2 category = dd_tech category = naval_equipment }
 			random_owned_controlled_state = {
 				limit = { is_coastal = yes is_core_of = PRC }
-				add_extra_state_shared_building_slots = 2
-				add_building_construction = { type = dockyard level = 2 instant_build = yes }
+				add_extra_state_shared_building_slots = 3
+				add_building_construction = { type = dockyard level = 3 instant_build = yes }
 			}
 		}
 	}
@@ -5895,8 +6190,8 @@ focus_tree = {
 			add_tech_bonus = { name = prc_iw_type99 bonus = 1.0 uses = 2 category = armor }
 			random_owned_controlled_state = {
 				limit = { is_core_of = PRC }
-				add_extra_state_shared_building_slots = 2
-				add_building_construction = { type = arms_factory level = 2 instant_build = yes }
+				add_extra_state_shared_building_slots = 3
+				add_building_construction = { type = arms_factory level = 3 instant_build = yes }
 			}
 		}
 	}
@@ -5963,15 +6258,15 @@ focus_tree = {
 			if = {
 				limit = { controls_state = 716 }
 				716 = {
-					add_extra_state_shared_building_slots = 2
-					add_building_construction = { type = dockyard level = 2 instant_build = yes }
+					add_extra_state_shared_building_slots = 3
+					add_building_construction = { type = dockyard level = 3 instant_build = yes }
 				}
 			}
 			else = {
 				random_owned_controlled_state = {
 					limit = { is_coastal = yes is_core_of = PRC }
-					add_extra_state_shared_building_slots = 2
-					add_building_construction = { type = dockyard level = 2 instant_build = yes }
+					add_extra_state_shared_building_slots = 3
+					add_building_construction = { type = dockyard level = 3 instant_build = yes }
 				}
 			}
 		}
@@ -6100,8 +6395,8 @@ focus_tree = {
 			add_ideas = prc_ms98_iw_military_civil_fusion_idea
 			random_owned_controlled_state = {
 				limit = { is_core_of = PRC }
-				add_extra_state_shared_building_slots = 2
-				add_building_construction = { type = arms_factory level = 2 instant_build = yes }
+				add_extra_state_shared_building_slots = 3
+				add_building_construction = { type = arms_factory level = 3 instant_build = yes }
 			}
 		}
 	}
@@ -6194,8 +6489,9 @@ focus_tree = {
 			random_owned_controlled_state = {
 				limit = { is_coastal = yes is_core_of = PRC }
 				add_building_construction = { type = infrastructure level = 2 instant_build = yes }
-				add_extra_state_shared_building_slots = 2
-				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+				add_extra_state_shared_building_slots = 3
+				add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
+				add_building_construction = { type = dockyard level = 1 instant_build = yes }
 			}
 			add_political_power = 50
 		}
@@ -6240,12 +6536,12 @@ focus_tree = {
 			random_owned_controlled_state = {
 				limit = { is_core_of = PRC }
 				add_extra_state_shared_building_slots = 3
-				add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
+				add_building_construction = { type = industrial_complex level = 3 instant_build = yes }
 			}
 			random_owned_controlled_state = {
 				limit = { is_core_of = PRC }
 				add_extra_state_shared_building_slots = 2
-				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+				add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
 			}
 		}
 	}
@@ -6290,14 +6586,16 @@ focus_tree = {
 				limit = { controls_state = 605 }
 				605 = {
 					add_building_construction = { type = infrastructure level = 2 instant_build = yes }
-					add_extra_state_shared_building_slots = 2
-					add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+					add_extra_state_shared_building_slots = 3
+					add_building_construction = { type = industrial_complex level = 3 instant_build = yes }
 				}
 			}
 			else = {
 				random_owned_controlled_state = {
 					limit = { is_core_of = PRC }
 					add_building_construction = { type = infrastructure level = 2 instant_build = yes }
+					add_extra_state_shared_building_slots = 3
+					add_building_construction = { type = industrial_complex level = 3 instant_build = yes }
 				}
 			}
 			add_political_power = 40
@@ -6323,8 +6621,8 @@ focus_tree = {
 			add_tech_bonus = { name = prc_iw_broadband bonus = 0.75 uses = 2 category = computing_tech category = industry }
 			random_owned_controlled_state = {
 				limit = { is_core_of = PRC }
-				add_extra_state_shared_building_slots = 1
-				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
 			}
 		}
 	}
@@ -6367,6 +6665,11 @@ focus_tree = {
 		search_filters = { FOCUS_FILTER_STABILITY FOCUS_FILTER_INDUSTRY FOCUS_FILTER_RESEARCH }
 		completion_reward = {
 			add_ideas = prc_ms98_iw_xiaokang_milestone_idea
+			random_owned_controlled_state = {
+				limit = { is_core_of = PRC }
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
+			}
 		}
 	}
 
@@ -6576,6 +6879,15 @@ focus_tree = {
 				limit = { is_core_of = PRC }
 				add_building_construction = { type = infrastructure level = 2 instant_build = yes }
 			}
+			if = {
+				limit = { controls_state = 283 controls_state = 617 }
+				build_railway = { level = 4 build_only_on_allied = yes fallback = yes start_province = 2022 target_province = 4709 }
+			}
+			if = {
+				limit = { controls_state = 617 }
+				build_railway = { level = 4 build_only_on_allied = yes fallback = yes start_province = 4709 target_province = 12601 }
+				build_railway = { level = 4 build_only_on_allied = yes fallback = yes start_province = 4709 target_province = 2015 }
+			}
 			ms98_fe_ga_prc_bri_plus_8 = yes
 		}
 	}
@@ -6727,8 +7039,8 @@ focus_tree = {
 			add_tech_bonus = { name = prc_iw_c919 bonus = 0.75 uses = 2 category = air_equipment }
 			random_owned_controlled_state = {
 				limit = { is_core_of = PRC }
-				add_extra_state_shared_building_slots = 2
-				add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
+				add_extra_state_shared_building_slots = 3
+				add_building_construction = { type = industrial_complex level = 3 instant_build = yes }
 			}
 		}
 	}
@@ -6752,8 +7064,13 @@ focus_tree = {
 			navy_experience = 30
 			random_owned_controlled_state = {
 				limit = { is_coastal = yes is_core_of = PRC }
-				add_extra_state_shared_building_slots = 2
-				add_building_construction = { type = dockyard level = 2 instant_build = yes }
+				add_extra_state_shared_building_slots = 3
+				add_building_construction = { type = dockyard level = 3 instant_build = yes }
+			}
+			random_owned_controlled_state = {
+				limit = { is_core_of = PRC }
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = synthetic_refinery level = 1 instant_build = yes }
 			}
 		}
 	}
@@ -6776,8 +7093,8 @@ focus_tree = {
 			add_tech_bonus = { name = prc_iw_nuc_grid bonus = 0.75 uses = 2 category = nuclear }
 			random_owned_controlled_state = {
 				limit = { is_core_of = PRC }
-				add_extra_state_shared_building_slots = 2
-				add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
+				add_extra_state_shared_building_slots = 3
+				add_building_construction = { type = industrial_complex level = 3 instant_build = yes }
 			}
 		}
 	}
@@ -6803,6 +7120,35 @@ focus_tree = {
 			if = { limit = { controls_state = 613 } 613 = { add_building_construction = { type = infrastructure level = 2 instant_build = yes } } }
 			if = { limit = { controls_state = 592 } 592 = { add_building_construction = { type = infrastructure level = 2 instant_build = yes } } }
 			if = { limit = { controls_state = 605 } 605 = { add_building_construction = { type = infrastructure level = 2 instant_build = yes } } }
+			random_owned_controlled_state = {
+				limit = { is_core_of = PRC }
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
+			}
+			if = {
+				limit = { controls_state = 608 controls_state = 613 }
+				build_railway = { level = 5 build_only_on_allied = yes fallback = yes start_province = 9843 target_province = 7014 }
+			}
+			if = {
+				limit = { controls_state = 608 controls_state = 620 }
+				build_railway = { level = 5 build_only_on_allied = yes fallback = yes start_province = 9843 target_province = 4619 }
+			}
+			if = {
+				limit = { controls_state = 620 controls_state = 592 }
+				build_railway = { level = 5 build_only_on_allied = yes fallback = yes start_province = 4619 target_province = 1047 }
+			}
+			if = {
+				limit = { controls_state = 613 controls_state = 620 }
+				build_railway = { level = 5 build_only_on_allied = yes fallback = yes start_province = 7014 target_province = 4619 }
+			}
+			if = {
+				limit = { controls_state = 620 controls_state = 1037 }
+				build_railway = { level = 5 build_only_on_allied = yes fallback = yes start_province = 4619 target_province = 6999 }
+			}
+			if = {
+				limit = { controls_state = 1037 controls_state = 605 }
+				build_railway = { level = 5 build_only_on_allied = yes fallback = yes start_province = 6999 target_province = 4925 }
+			}
 		}
 	}
 
@@ -6825,8 +7171,8 @@ focus_tree = {
 			add_tech_bonus = { name = prc_iw_chips bonus = 1.0 uses = 2 category = electronics category = computing_tech }
 			random_owned_controlled_state = {
 				limit = { is_core_of = PRC }
-				add_extra_state_shared_building_slots = 1
-				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
 			}
 		}
 	}
@@ -6848,6 +7194,16 @@ focus_tree = {
 		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_RESEARCH }
 		completion_reward = {
 			add_ideas = prc_ms98_iw_decade_of_transformation_idea
+			random_owned_controlled_state = {
+				limit = { is_core_of = PRC }
+				add_extra_state_shared_building_slots = 3
+				add_building_construction = { type = industrial_complex level = 3 instant_build = yes }
+			}
+			random_owned_controlled_state = {
+				limit = { is_core_of = PRC }
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = arms_factory level = 2 instant_build = yes }
+			}
 		}
 	}
 
@@ -6919,8 +7275,13 @@ focus_tree = {
 			add_political_power = 100
 			random_owned_controlled_state = {
 				limit = { is_core_of = PRC }
-				add_extra_state_shared_building_slots = 3
-				add_building_construction = { type = industrial_complex level = 3 instant_build = yes }
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
+			}
+			random_owned_controlled_state = {
+				limit = { is_core_of = PRC }
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
 			}
 		}
 	}
@@ -6984,8 +7345,19 @@ focus_tree = {
 			random_owned_controlled_state = {
 				limit = { is_core_of = PRC }
 				add_building_construction = { type = infrastructure level = 3 instant_build = yes }
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
 			}
 			add_fuel = 60000
+			if = {
+				limit = { controls_state = 283 controls_state = 617 }
+				build_railway = { level = 5 build_only_on_allied = yes fallback = yes start_province = 2022 target_province = 4709 }
+			}
+			if = {
+				limit = { controls_state = 617 }
+				build_railway = { level = 5 build_only_on_allied = yes fallback = yes start_province = 4709 target_province = 12601 }
+				build_railway = { level = 5 build_only_on_allied = yes fallback = yes start_province = 4709 target_province = 2015 }
+			}
 		}
 	}
 
@@ -7007,8 +7379,8 @@ focus_tree = {
 			add_political_power = 90
 			random_owned_controlled_state = {
 				limit = { is_core_of = PRC }
-				add_extra_state_shared_building_slots = 2
-				add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
+				add_extra_state_shared_building_slots = 3
+				add_building_construction = { type = industrial_complex level = 3 instant_build = yes }
 			}
 		}
 	}
@@ -7050,8 +7422,13 @@ focus_tree = {
 			navy_experience = 60
 			random_owned_controlled_state = {
 				limit = { is_coastal = yes is_core_of = PRC }
-				add_extra_state_shared_building_slots = 3
-				add_building_construction = { type = dockyard level = 3 instant_build = yes }
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = dockyard level = 2 instant_build = yes }
+			}
+			random_owned_controlled_state = {
+				limit = { is_coastal = yes is_core_of = PRC }
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = dockyard level = 2 instant_build = yes }
 			}
 		}
 	}
@@ -7095,8 +7472,13 @@ focus_tree = {
 		completion_reward = {
 			random_owned_controlled_state = {
 				limit = { is_core_of = PRC }
-				add_extra_state_shared_building_slots = 3
-				add_building_construction = { type = industrial_complex level = 3 instant_build = yes }
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
+			}
+			random_owned_controlled_state = {
+				limit = { is_core_of = PRC }
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
 			}
 		}
 	}

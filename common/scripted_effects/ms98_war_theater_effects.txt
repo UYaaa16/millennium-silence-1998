@@ -172,6 +172,100 @@ ms98_sync_challenge_f22_stockpiles = {
 	}
 }
 
+ms98_sync_usa_challenge_navy = {
+	if = {
+		limit = {
+			country_exists = USA
+			USA = {
+				NOT = { is_in_faction_with = PRC }
+				NOT = { is_subject_of = PRC }
+			}
+		}
+		set_temp_variable = { ms98_usa_navy_target_tier = 0 }
+		if = {
+			limit = { has_global_flag = ms98_diff_nightmare }
+			set_temp_variable = { ms98_usa_navy_target_tier = 4 }
+		}
+		else_if = {
+			limit = { has_global_flag = ms98_diff_very_hard }
+			set_temp_variable = { ms98_usa_navy_target_tier = 3 }
+		}
+		else_if = {
+			limit = { has_global_flag = ms98_diff_hard }
+			set_temp_variable = { ms98_usa_navy_target_tier = 2 }
+		}
+		USA = {
+			if = {
+				limit = { NOT = { has_variable = ms98_usa_diff_navy_tier } }
+				set_variable = { ms98_usa_diff_navy_tier = 0 }
+			}
+			if = {
+				limit = {
+					NOT = { check_variable = { ms98_usa_navy_target_tier < 2 } }
+					check_variable = { ms98_usa_diff_navy_tier < 2 }
+				}
+				if = {
+					limit = { has_dlc = "Man the Guns" }
+					load_oob = "USA_diff_navy_t2_mtg"
+				}
+				else = {
+					load_oob = "USA_diff_navy_t2_legacy"
+				}
+				if = {
+					limit = { has_dlc = "By Blood Alone" }
+					add_equipment_to_stockpile = { type = cv_small_plane_airframe_2 amount = 240 producer = USA variant_name = "F/A-18C 大黄蜂" }
+				}
+				else = {
+					add_equipment_to_stockpile = { type = cv_fighter_equipment_2 amount = 240 producer = USA }
+				}
+				set_variable = { ms98_usa_diff_navy_tier = 2 }
+			}
+			if = {
+				limit = {
+					NOT = { check_variable = { ms98_usa_navy_target_tier < 3 } }
+					check_variable = { ms98_usa_diff_navy_tier < 3 }
+				}
+				if = {
+					limit = { has_dlc = "Man the Guns" }
+					load_oob = "USA_diff_navy_t3_mtg"
+				}
+				else = {
+					load_oob = "USA_diff_navy_t3_legacy"
+				}
+				if = {
+					limit = { has_dlc = "By Blood Alone" }
+					add_equipment_to_stockpile = { type = cv_small_plane_airframe_2 amount = 360 producer = USA variant_name = "F/A-18C 大黄蜂" }
+				}
+				else = {
+					add_equipment_to_stockpile = { type = cv_fighter_equipment_2 amount = 360 producer = USA }
+				}
+				set_variable = { ms98_usa_diff_navy_tier = 3 }
+			}
+			if = {
+				limit = {
+					NOT = { check_variable = { ms98_usa_navy_target_tier < 4 } }
+					check_variable = { ms98_usa_diff_navy_tier < 4 }
+				}
+				if = {
+					limit = { has_dlc = "Man the Guns" }
+					load_oob = "USA_diff_navy_t4_mtg"
+				}
+				else = {
+					load_oob = "USA_diff_navy_t4_legacy"
+				}
+				if = {
+					limit = { has_dlc = "By Blood Alone" }
+					add_equipment_to_stockpile = { type = cv_small_plane_airframe_2 amount = 840 producer = USA variant_name = "F/A-18C 大黄蜂" }
+				}
+				else = {
+					add_equipment_to_stockpile = { type = cv_fighter_equipment_2 amount = 840 producer = USA }
+				}
+				set_variable = { ms98_usa_diff_navy_tier = 4 }
+			}
+		}
+	}
+}
+
 ms98_apply_challenge_difficulty_to_nato = {
 	ms98_clear_challenge_difficulty_ideas = yes
 	if = {
@@ -211,6 +305,7 @@ ms98_apply_challenge_difficulty_to_nato = {
 	}
 	hidden_effect = {
 		ms98_sync_challenge_f22_stockpiles = yes
+		ms98_sync_usa_challenge_navy = yes
 		ms98_sync_regional_difficulty_forces = yes
 	}
 }

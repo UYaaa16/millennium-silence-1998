@@ -479,7 +479,7 @@ sp_nuclear_bomb = {
 		sp_nuclear_reactor
 	}
 	allowed = {
-		
+		always = no
 	}
 	available = { 
 		always = no
@@ -491,24 +491,6 @@ sp_nuclear_bomb = {
 	
 	project_output = {
 		country_effects = {
-			add_nuclear_bombs = 1
-			custom_effect_tooltip = sp_nuclear_bomb_tt
-			hidden_effect = {
-				set_technology = {
-					nukes = 1
-					popup = no
-				}
-				if = {
-					limit = {
-						not = {
-							has_variable = global.first_country_sp_nuclear_bomb
-						}
-					}
-					set_variable = {
-						global.first_country_sp_nuclear_bomb = ROOT
-					}
-				}
-			}
 		}
 
 		scientist_effects = { #The limit to only apply the effect if is_character = USA_robert_oppenheimer throws error and doesn't work.
@@ -562,8 +544,6 @@ sp_nuclear_bomb = {
 				
 				iteration_output = {
 					country_effects = {
-						add_nuclear_bombs = 1
-						set_country_flag = early_nuclear_raid_unlock
 					}
 				}
 			}
@@ -713,7 +693,7 @@ sp_thermo_nuclear_bomb = {
 		sp_nuclear_bomb
 	}
 	allowed = {
-		has_dlc = "Gotterdammerung"
+		always = no
 	}
 	available = { 
 		always = no
@@ -724,13 +704,6 @@ sp_thermo_nuclear_bomb = {
 	
 	project_output = {
 		country_effects = {
-			custom_effect_tooltip = sp_thermo_nuclear_bomb_tt
-			hidden_effect = {
-				set_technology = {
-					thermonuclear_bombs = 1
-					popup = no
-				}
-			}
 		}
 	}
 	
@@ -819,7 +792,7 @@ sp_nuclear_warheads = {
 		sp_rockets_medium_range_ballistic_missile
 	}
 	allowed = {
-		has_dlc = "Gotterdammerung"
+		always = no
 	}
 	available = {
 		always = no

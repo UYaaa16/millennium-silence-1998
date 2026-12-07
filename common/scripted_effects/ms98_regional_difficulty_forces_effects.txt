@@ -2691,6 +2691,230 @@ ms98_reg_sync_RAJ = {
 }
 
 # ==============================================================================
+# 7. NORTH KOREA (PRK) DEFENSIVE COUNTER-BALANCE
+# ==============================================================================
+ms98_reg_ensure_templates_PRK = {
+	ms98_reg_unlock_standard_land_techs = yes
+	set_technology = {
+		popup = no
+		improved_infantry_weapons = 1
+		support_weapons = 1
+		tech_mountaineers = 1
+		interwar_antiair = 1
+		antiair1 = 1
+		interwar_antitank = 1
+		antitank1 = 1
+		artillery1 = 1
+		rocket_artillery = 1
+	}
+	if = {
+		limit = { NOT = { has_country_flag = ms98_prk_reg_templates_ready } }
+		set_country_flag = ms98_prk_reg_templates_ready
+		division_template = {
+			name = "人民军步兵师"
+			regiments = {
+				infantry = { x = 0 y = 0 }
+				infantry = { x = 0 y = 1 }
+				infantry = { x = 0 y = 2 }
+				infantry = { x = 1 y = 0 }
+				infantry = { x = 1 y = 1 }
+				infantry = { x = 1 y = 2 }
+				infantry = { x = 2 y = 0 }
+				infantry = { x = 2 y = 1 }
+				infantry = { x = 2 y = 2 }
+				artillery_brigade = { x = 3 y = 0 }
+				artillery_brigade = { x = 3 y = 1 }
+				anti_tank_brigade = { x = 3 y = 2 }
+			}
+			support = {
+				engineer = { x = 0 y = 0 }
+				artillery = { x = 0 y = 1 }
+				anti_air = { x = 0 y = 2 }
+				anti_tank = { x = 0 y = 3 }
+				recon = { x = 0 y = 4 }
+			}
+		}
+		division_template = {
+			name = "人民军山地要塞旅"
+			regiments = {
+				mountaineers = { x = 0 y = 0 }
+				mountaineers = { x = 0 y = 1 }
+				mountaineers = { x = 0 y = 2 }
+				mountaineers = { x = 1 y = 0 }
+				mountaineers = { x = 1 y = 1 }
+				mountaineers = { x = 1 y = 2 }
+				mountaineers = { x = 2 y = 0 }
+				mountaineers = { x = 2 y = 1 }
+				artillery_brigade = { x = 3 y = 0 }
+				artillery_brigade = { x = 3 y = 1 }
+				rocket_artillery_brigade = { x = 3 y = 2 }
+			}
+			support = {
+				engineer = { x = 0 y = 0 }
+				artillery = { x = 0 y = 1 }
+				anti_air = { x = 0 y = 2 }
+				logistics_company = { x = 0 y = 3 }
+			}
+		}
+	}
+}
+
+ms98_reg_sync_PRK = {
+	if = {
+		limit = {
+			country_exists = PRK
+			PRK = {
+				NOT = { has_war_with = PRC }
+				NOT = { is_in_faction_with = USA }
+			}
+		}
+		ms98_reg_compute_target_tier = yes
+		PRK = {
+			ms98_reg_ensure_templates_PRK = yes
+			if = {
+				limit = { NOT = { has_variable = ms98_prk_diff_tier } }
+				set_variable = { ms98_prk_diff_tier = 1 }
+			}
+			# Active-save catch-up if save started before PRK 30-division OOB upgrade
+			if = {
+				limit = { NOT = { has_country_flag = ms98_prk_1998_oob_v2 } }
+				set_country_flag = ms98_prk_1998_oob_v2
+				add_manpower = 300000
+				add_equipment_to_stockpile = { type = infantry_equipment_2 amount = 20000 producer = PRK }
+				add_equipment_to_stockpile = { type = artillery_equipment_2 amount = 2000 producer = PRK }
+				add_equipment_to_stockpile = { type = rocket_artillery_equipment_1 amount = 800 producer = PRK }
+				add_equipment_to_stockpile = { type = anti_air_equipment_2 amount = 800 producer = PRK }
+				add_equipment_to_stockpile = { type = anti_tank_equipment_2 amount = 800 producer = PRK }
+				add_equipment_to_stockpile = { type = support_equipment_1 amount = 1500 producer = PRK }
+				if = {
+					limit = { 527 = { is_controlled_by = PRK } }
+					527 = {
+						create_unit = {
+							division = "division_template = \"人民军步兵师\" start_experience_factor = 0.45 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+							owner = PRK
+							count = 8
+						}
+						create_unit = {
+							division = "division_template = \"人民军山地要塞旅\" start_experience_factor = 0.45 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+							owner = PRK
+							count = 4
+						}
+					}
+				}
+				if = {
+					limit = { 1028 = { is_controlled_by = PRK } }
+					1028 = {
+						create_unit = {
+							division = "division_template = \"人民军步兵师\" start_experience_factor = 0.45 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+							owner = PRK
+							count = 3
+						}
+						create_unit = {
+							division = "division_template = \"人民军山地要塞旅\" start_experience_factor = 0.45 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+							owner = PRK
+							count = 3
+						}
+					}
+				}
+			}
+			# T2 Hard: +8 defensive divisions
+			if = {
+				limit = {
+					check_variable = { ms98_reg_target_tier > 1 }
+					check_variable = { ms98_prk_diff_tier < 2 }
+				}
+				add_manpower = 120000
+				add_equipment_to_stockpile = { type = infantry_equipment_2 amount = 12000 producer = PRK }
+				add_equipment_to_stockpile = { type = artillery_equipment_2 amount = 1200 producer = PRK }
+				if = {
+					limit = { 527 = { is_controlled_by = PRK } }
+					527 = {
+						create_unit = {
+							division = "division_template = \"人民军步兵师\" start_experience_factor = 0.50 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+							owner = PRK
+							count = 5
+						}
+					}
+				}
+				if = {
+					limit = { 1028 = { is_controlled_by = PRK } }
+					1028 = {
+						create_unit = {
+							division = "division_template = \"人民军山地要塞旅\" start_experience_factor = 0.50 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+							owner = PRK
+							count = 3
+						}
+					}
+				}
+				set_variable = { ms98_prk_diff_tier = 2 }
+			}
+			# T3 Very Hard: +6 more (cum +14)
+			if = {
+				limit = {
+					check_variable = { ms98_reg_target_tier > 2 }
+					check_variable = { ms98_prk_diff_tier < 3 }
+				}
+				add_manpower = 100000
+				add_equipment_to_stockpile = { type = infantry_equipment_2 amount = 10000 producer = PRK }
+				add_equipment_to_stockpile = { type = artillery_equipment_2 amount = 1000 producer = PRK }
+				if = {
+					limit = { 527 = { is_controlled_by = PRK } }
+					527 = {
+						create_unit = {
+							division = "division_template = \"人民军步兵师\" start_experience_factor = 0.50 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+							owner = PRK
+							count = 4
+						}
+					}
+				}
+				if = {
+					limit = { 1028 = { is_controlled_by = PRK } }
+					1028 = {
+						create_unit = {
+							division = "division_template = \"人民军山地要塞旅\" start_experience_factor = 0.50 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+							owner = PRK
+							count = 2
+						}
+					}
+				}
+				set_variable = { ms98_prk_diff_tier = 3 }
+			}
+			# T4 Nightmare: +8 more (cum +22, total 52 KPA divs)
+			if = {
+				limit = {
+					check_variable = { ms98_reg_target_tier > 3 }
+					check_variable = { ms98_prk_diff_tier < 4 }
+				}
+				add_manpower = 150000
+				add_equipment_to_stockpile = { type = infantry_equipment_2 amount = 15000 producer = PRK }
+				add_equipment_to_stockpile = { type = artillery_equipment_2 amount = 1500 producer = PRK }
+				if = {
+					limit = { 527 = { is_controlled_by = PRK } }
+					527 = {
+						create_unit = {
+							division = "division_template = \"人民军步兵师\" start_experience_factor = 0.55 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+							owner = PRK
+							count = 5
+						}
+					}
+				}
+				if = {
+					limit = { 1028 = { is_controlled_by = PRK } }
+					1028 = {
+						create_unit = {
+							division = "division_template = \"人民军山地要塞旅\" start_experience_factor = 0.55 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+							owner = PRK
+							count = 3
+						}
+					}
+				}
+				set_variable = { ms98_prk_diff_tier = 4 }
+			}
+		}
+	}
+}
+
+# ==============================================================================
 # MAIN ENTRYPOINT
 # ==============================================================================
 ms98_sync_regional_difficulty_forces = {
@@ -2700,4 +2924,5 @@ ms98_sync_regional_difficulty_forces = {
 	ms98_reg_sync_VIN = yes
 	ms98_reg_sync_PAK = yes
 	ms98_reg_sync_RAJ = yes
+	ms98_reg_sync_PRK = yes
 }

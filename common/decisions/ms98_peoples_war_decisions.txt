@@ -3,11 +3,7 @@ ms98_peoples_war_category = {
 		icon = GFX_decision_ms98_pw_party
 
 		visible = {
-			OR = {
-				has_global_flag = ms98_diff_hard
-				has_global_flag = ms98_diff_very_hard
-				has_global_flag = ms98_diff_nightmare
-			}
+			has_global_flag = ms98_diff_hard
 			has_war = yes
 			has_country_flag = ms98_prc_first_war_started
 			NOT = { has_country_flag = ms98_prc_first_war_finished }
@@ -45,11 +41,7 @@ ms98_peoples_war_category = {
 		icon = GFX_decision_ms98_pw_civilians
 
 		visible = {
-			OR = {
-				has_global_flag = ms98_diff_hard
-				has_global_flag = ms98_diff_very_hard
-				has_global_flag = ms98_diff_nightmare
-			}
+			has_global_flag = ms98_diff_hard
 			has_war = yes
 			has_country_flag = ms98_prc_first_war_started
 			NOT = { has_country_flag = ms98_prc_first_war_finished }
@@ -87,11 +79,7 @@ ms98_peoples_war_category = {
 		icon = GFX_decision_ms98_pw_civil_servants
 
 		visible = {
-			OR = {
-				has_global_flag = ms98_diff_hard
-				has_global_flag = ms98_diff_very_hard
-				has_global_flag = ms98_diff_nightmare
-			}
+			has_global_flag = ms98_diff_hard
 			has_war = yes
 			has_country_flag = ms98_prc_first_war_started
 			NOT = { has_country_flag = ms98_prc_first_war_finished }
@@ -129,11 +117,7 @@ ms98_peoples_war_category = {
 		icon = GFX_decision_ms98_pw_old_equipment
 
 		visible = {
-			OR = {
-				has_global_flag = ms98_diff_hard
-				has_global_flag = ms98_diff_very_hard
-				has_global_flag = ms98_diff_nightmare
-			}
+			has_global_flag = ms98_diff_hard
 			has_war = yes
 			has_country_flag = ms98_prc_first_war_started
 			NOT = { has_country_flag = ms98_prc_first_war_finished }
@@ -187,11 +171,7 @@ ms98_peoples_war_category = {
 		icon = GFX_decision_ms98_pw_armored_corps
 
 		visible = {
-			OR = {
-				has_global_flag = ms98_diff_hard
-				has_global_flag = ms98_diff_very_hard
-				has_global_flag = ms98_diff_nightmare
-			}
+			has_global_flag = ms98_diff_hard
 			has_war = yes
 			has_country_flag = ms98_prc_first_war_started
 			NOT = { has_country_flag = ms98_prc_first_war_finished }
@@ -214,6 +194,275 @@ ms98_peoples_war_category = {
 		fire_only_once = yes
 
 		complete_effect = {
+			custom_effect_tooltip = ms98_pw_spawn_10_armor_tt
+			hidden_effect = {
+				ms98_pw_spawn_10_frontline_armor = yes
+			}
+		}
+
+		ai_will_do = {
+			factor = 0
+		}
+	}
+
+	# =========================================================
+	# 极难 (ms98_diff_very_hard) 与 噩梦 (ms98_diff_nightmare) 无限循环人民战争决议
+	# =========================================================
+	ms98_pw_mobilize_party_members_loop = {
+		icon = GFX_decision_ms98_pw_party
+
+		visible = {
+			OR = {
+				has_global_flag = ms98_diff_very_hard
+				has_global_flag = ms98_diff_nightmare
+			}
+			has_war = yes
+			has_country_flag = ms98_prc_first_war_started
+			NOT = { has_country_flag = ms98_prc_first_war_finished }
+			NOT = { has_global_flag = ms98_war1_ended }
+			check_variable = { var = ms98_prc_pw_war_days value = 30 compare = greater_than_or_equals }
+		}
+
+		available = {
+			has_war = yes
+			has_country_flag = ms98_prc_first_war_started
+			NOT = { has_country_flag = ms98_prc_first_war_finished }
+			NOT = { has_global_flag = ms98_war1_ended }
+			custom_trigger_tooltip = {
+				tooltip = ms98_pw_war_30d_tt
+				check_variable = { var = ms98_prc_pw_war_days value = 30 compare = greater_than_or_equals }
+			}
+		}
+
+		cancel_trigger = {
+			OR = {
+				has_war = no
+				has_country_flag = ms98_prc_first_war_finished
+				has_global_flag = ms98_war1_ended
+			}
+		}
+
+		cost = 35
+		days_remove = 25
+		fire_only_once = no
+
+		remove_effect = {
+			custom_effect_tooltip = ms98_pw_spawn_10_inf_tt
+			hidden_effect = {
+				ms98_pw_spawn_10_inland_infantry = yes
+			}
+		}
+
+		ai_will_do = {
+			factor = 0
+		}
+	}
+
+	ms98_pw_mobilize_civilians_loop = {
+		icon = GFX_decision_ms98_pw_civilians
+
+		visible = {
+			OR = {
+				has_global_flag = ms98_diff_very_hard
+				has_global_flag = ms98_diff_nightmare
+			}
+			has_war = yes
+			has_country_flag = ms98_prc_first_war_started
+			NOT = { has_country_flag = ms98_prc_first_war_finished }
+			NOT = { has_global_flag = ms98_war1_ended }
+			check_variable = { var = ms98_prc_pw_war_days value = 30 compare = greater_than_or_equals }
+		}
+
+		available = {
+			has_war = yes
+			has_country_flag = ms98_prc_first_war_started
+			NOT = { has_country_flag = ms98_prc_first_war_finished }
+			NOT = { has_global_flag = ms98_war1_ended }
+			custom_trigger_tooltip = {
+				tooltip = ms98_pw_war_30d_tt
+				check_variable = { var = ms98_prc_pw_war_days value = 30 compare = greater_than_or_equals }
+			}
+		}
+
+		cancel_trigger = {
+			OR = {
+				has_war = no
+				has_country_flag = ms98_prc_first_war_finished
+				has_global_flag = ms98_war1_ended
+			}
+		}
+
+		cost = 35
+		days_remove = 25
+		fire_only_once = no
+
+		remove_effect = {
+			custom_effect_tooltip = ms98_pw_spawn_10_inf_tt
+			hidden_effect = {
+				ms98_pw_spawn_10_inland_infantry = yes
+			}
+		}
+
+		ai_will_do = {
+			factor = 0
+		}
+	}
+
+	ms98_pw_mobilize_civil_servants_loop = {
+		icon = GFX_decision_ms98_pw_civil_servants
+
+		visible = {
+			OR = {
+				has_global_flag = ms98_diff_very_hard
+				has_global_flag = ms98_diff_nightmare
+			}
+			has_war = yes
+			has_country_flag = ms98_prc_first_war_started
+			NOT = { has_country_flag = ms98_prc_first_war_finished }
+			NOT = { has_global_flag = ms98_war1_ended }
+			check_variable = { var = ms98_prc_pw_war_days value = 30 compare = greater_than_or_equals }
+		}
+
+		available = {
+			has_war = yes
+			has_country_flag = ms98_prc_first_war_started
+			NOT = { has_country_flag = ms98_prc_first_war_finished }
+			NOT = { has_global_flag = ms98_war1_ended }
+			custom_trigger_tooltip = {
+				tooltip = ms98_pw_war_30d_tt
+				check_variable = { var = ms98_prc_pw_war_days value = 30 compare = greater_than_or_equals }
+			}
+		}
+
+		cancel_trigger = {
+			OR = {
+				has_war = no
+				has_country_flag = ms98_prc_first_war_finished
+				has_global_flag = ms98_war1_ended
+			}
+		}
+
+		cost = 40
+		days_remove = 30
+		fire_only_once = no
+
+		remove_effect = {
+			custom_effect_tooltip = ms98_pw_spawn_10_inf_tt
+			hidden_effect = {
+				ms98_pw_spawn_10_inland_infantry = yes
+			}
+		}
+
+		ai_will_do = {
+			factor = 0
+		}
+	}
+
+	ms98_pw_mobilize_old_equipment_loop = {
+		icon = GFX_decision_ms98_pw_old_equipment
+
+		visible = {
+			OR = {
+				has_global_flag = ms98_diff_very_hard
+				has_global_flag = ms98_diff_nightmare
+			}
+			has_war = yes
+			has_country_flag = ms98_prc_first_war_started
+			NOT = { has_country_flag = ms98_prc_first_war_finished }
+			NOT = { has_global_flag = ms98_war1_ended }
+			check_variable = { var = ms98_prc_pw_war_days value = 30 compare = greater_than_or_equals }
+		}
+
+		available = {
+			has_war = yes
+			has_country_flag = ms98_prc_first_war_started
+			NOT = { has_country_flag = ms98_prc_first_war_finished }
+			NOT = { has_global_flag = ms98_war1_ended }
+			custom_trigger_tooltip = {
+				tooltip = ms98_pw_war_30d_tt
+				check_variable = { var = ms98_prc_pw_war_days value = 30 compare = greater_than_or_equals }
+			}
+		}
+
+		cancel_trigger = {
+			OR = {
+				has_war = no
+				has_country_flag = ms98_prc_first_war_finished
+				has_global_flag = ms98_war1_ended
+			}
+		}
+
+		cost = 50
+		days_remove = 35
+		fire_only_once = no
+
+		remove_effect = {
+			custom_effect_tooltip = ms98_pw_old_59_stockpile_tt
+			hidden_effect = {
+				ms98_ensure_old_type59_variant = yes
+				if = {
+					limit = { has_dlc = "No Step Back" }
+					add_equipment_to_stockpile = {
+						type = medium_tank_chassis_0
+						amount = 1500
+						producer = PRC
+						variant_name = "59式老式坦克"
+					}
+				}
+				else = {
+					add_equipment_to_stockpile = {
+						type = medium_tank_equipment_1
+						amount = 1500
+						producer = PRC
+					}
+				}
+			}
+		}
+
+		ai_will_do = {
+			factor = 0
+		}
+	}
+
+	ms98_pw_emergency_armored_corps_loop = {
+		icon = GFX_decision_ms98_pw_armored_corps
+
+		visible = {
+			OR = {
+				has_global_flag = ms98_diff_very_hard
+				has_global_flag = ms98_diff_nightmare
+			}
+			has_war = yes
+			has_country_flag = ms98_prc_first_war_started
+			NOT = { has_country_flag = ms98_prc_first_war_finished }
+			NOT = { has_global_flag = ms98_war1_ended }
+			check_variable = { var = ms98_prc_pw_war_days value = 30 compare = greater_than_or_equals }
+		}
+
+		available = {
+			has_war = yes
+			has_country_flag = ms98_prc_first_war_started
+			NOT = { has_country_flag = ms98_prc_first_war_finished }
+			NOT = { has_global_flag = ms98_war1_ended }
+			custom_trigger_tooltip = {
+				tooltip = ms98_pw_war_30d_tt
+				check_variable = { var = ms98_prc_pw_war_days value = 30 compare = greater_than_or_equals }
+			}
+		}
+
+		cancel_trigger = {
+			OR = {
+				has_war = no
+				has_country_flag = ms98_prc_first_war_finished
+				has_global_flag = ms98_war1_ended
+			}
+		}
+
+		cost = 75
+		days_remove = 45
+		fire_only_once = no
+
+		remove_effect = {
 			custom_effect_tooltip = ms98_pw_spawn_10_armor_tt
 			hidden_effect = {
 				ms98_pw_spawn_10_frontline_armor = yes

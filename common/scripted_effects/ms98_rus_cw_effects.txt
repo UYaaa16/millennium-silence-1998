@@ -449,7 +449,15 @@ ms98_rus_cw_finalize_winner = {
 				}
 				mark_focus_tree_layout_dirty = yes
 				news_event = { id = ms98_rus_cw.6 }
-				PRC = { country_event = { id = ms98_rus_cw.7 days = 3 } }
+				if = {
+					limit = {
+						PRC = {
+							NOT = { has_country_flag = ms98_rus_cw_red_intervention_settled }
+							NOT = { has_country_flag = ms98_prc_seize_siberia }
+						}
+					}
+					PRC = { country_event = { id = ms98_rus_cw.7 days = 3 } }
+				}
 			}
 			else = {
 				set_global_flag = ms98_rus_cw_black_victory
@@ -508,7 +516,7 @@ ms98_rus_cw_finalize_winner = {
 				add_war_support = 0.15
 				every_state = {
 					limit = {
-						OR = { state = 408 state = 409 state = 560 state = 561 state = 657 }
+						OR = { state = 408 state = 409 state = 560 state = 657 }
 					}
 					add_claim_by = event_target:ms98_rus_cw_winner
 				}
@@ -521,5 +529,333 @@ ms98_rus_cw_finalize_winner = {
 				PRC = { country_event = { id = ms98_rus_cw.9 days = 3 } }
 			}
 		}
+	}
+}
+
+# ==============================================================================
+# Limited-Intervention Settlements & Anti-Full-Annexation Safeguards
+# ==============================================================================
+
+ms98_rus_cw_enforce_no_full_annex = {
+	if = {
+		limit = {
+			PRC = { has_country_flag = ms98_prc_cw_direct_chosen }
+			NOT = { has_global_flag = ms98_war2_started }
+		}
+		every_country = {
+			limit = {
+				original_tag = SOV
+				exists = yes
+			}
+			if = {
+				limit = {
+					is_subject = yes
+					OR = {
+						is_subject_of = PRC
+						overlord = { is_in_faction_with = PRC }
+						overlord = { is_subject_of = PRC }
+					}
+				}
+				overlord = { end_puppet = PREV }
+			}
+			if = {
+				limit = {
+					is_in_faction = yes
+					is_in_faction_with = PRC
+				}
+				leave_faction = yes
+			}
+		}
+
+		if = {
+			limit = {
+				any_state = {
+					is_core_of = SOV
+					NOT = { is_core_of = PRC }
+					NOT = { is_core_of = PRK }
+					NOT = { is_core_of = MON }
+					NOT = { state = 408 state = 409 state = 537 state = 560 state = 655 state = 657 }
+					OR = {
+						NOT = { PRC = { has_country_flag = ms98_prc_seize_siberia } }
+						AND = {
+							NOT = { state = 329 }
+							NOT = { state = 563 }
+							NOT = { state = 564 }
+							NOT = { state = 566 }
+						}
+					}
+					OR = {
+						NOT = { PRC = { has_country_flag = ms98_prc_red_took_tuva } }
+						NOT = { state = 329 }
+					}
+					owner = {
+						OR = {
+							tag = PRC
+							is_subject_of = PRC
+							is_in_faction_with = PRC
+						}
+					}
+				}
+			}
+			if = {
+				limit = {
+					any_country = {
+						original_tag = SOV
+						exists = yes
+					}
+				}
+				random_country = {
+					limit = {
+						original_tag = SOV
+						exists = yes
+					}
+					save_global_event_target_as = ms98_rus_cw_return_target
+				}
+				every_state = {
+					limit = {
+						is_core_of = SOV
+						NOT = { is_core_of = PRC }
+						NOT = { is_core_of = PRK }
+						NOT = { is_core_of = MON }
+						NOT = { state = 408 state = 409 state = 537 state = 560 state = 655 state = 657 }
+						OR = {
+							NOT = { PRC = { has_country_flag = ms98_prc_seize_siberia } }
+							AND = {
+								NOT = { state = 329 }
+								NOT = { state = 563 }
+								NOT = { state = 564 }
+								NOT = { state = 566 }
+							}
+						}
+						OR = {
+							NOT = { PRC = { has_country_flag = ms98_prc_red_took_tuva } }
+							NOT = { state = 329 }
+						}
+						owner = {
+							OR = {
+								tag = PRC
+								is_subject_of = PRC
+								is_in_faction_with = PRC
+							}
+						}
+					}
+					event_target:ms98_rus_cw_return_target = { transfer_state = PREV }
+				}
+			}
+			else = {
+				every_state = {
+					limit = {
+						is_core_of = SOV
+						NOT = { is_core_of = PRC }
+						NOT = { is_core_of = PRK }
+						NOT = { is_core_of = MON }
+						NOT = { state = 408 state = 409 state = 537 state = 560 state = 655 state = 657 }
+						OR = {
+							NOT = { PRC = { has_country_flag = ms98_prc_seize_siberia } }
+							AND = {
+								NOT = { state = 329 }
+								NOT = { state = 563 }
+								NOT = { state = 564 }
+								NOT = { state = 566 }
+							}
+						}
+						OR = {
+							NOT = { PRC = { has_country_flag = ms98_prc_red_took_tuva } }
+							NOT = { state = 329 }
+						}
+						owner = {
+							OR = {
+								tag = PRC
+								is_subject_of = PRC
+								is_in_faction_with = PRC
+							}
+						}
+					}
+					SOV = { transfer_state = PREV }
+				}
+				if = {
+					limit = { country_exists = SOV }
+					SOV = {
+						if = {
+							limit = { 219 = { is_owned_by = SOV } }
+							set_capital = { state = 219 }
+						}
+						if = {
+							limit = { PRC = { has_country_flag = ms98_prc_intervened_for_red } }
+							set_politics = { ruling_party = communism elections_allowed = no }
+						}
+						else = {
+							set_politics = { ruling_party = fascism elections_allowed = no }
+						}
+					}
+					ms98_rus_cw_finalize_winner = yes
+				}
+			}
+		}
+	}
+}
+
+ms98_rus_cw_settle_red_intervention = {
+	if = {
+		limit = {
+			PRC = {
+				has_country_flag = ms98_prc_intervened_for_red
+				NOT = { has_country_flag = ms98_rus_cw_red_intervention_settled }
+			}
+		}
+		PRC = {
+			set_country_flag = ms98_rus_cw_red_intervention_settled
+			if = {
+				limit = { has_idea = ms98_prc_northern_expedition_idea }
+				remove_ideas = ms98_prc_northern_expedition_idea
+			}
+		}
+
+		every_country = {
+			limit = {
+				OR = {
+					tag = PRC
+					is_subject_of = PRC
+					is_in_faction_with = PRC
+				}
+			}
+			every_country = {
+				limit = {
+					original_tag = SOV
+					exists = yes
+					has_war_with = PREV
+				}
+				white_peace = PREV
+			}
+		}
+
+		if = {
+			limit = {
+				any_country = {
+					original_tag = SOV
+					has_government = communism
+					exists = yes
+				}
+			}
+			random_country = {
+				limit = {
+					original_tag = SOV
+					has_government = communism
+					exists = yes
+				}
+				save_global_event_target_as = ms98_rus_cw_red_ally
+			}
+			every_country = {
+				limit = {
+					original_tag = SOV
+					NOT = { tag = event_target:ms98_rus_cw_red_ally }
+					exists = yes
+				}
+				event_target:ms98_rus_cw_red_ally = {
+					annex_country = { target = PREV transfer_troops = no }
+				}
+			}
+		}
+
+		ms98_rus_cw_enforce_no_full_annex = yes
+		ms98_rus_cw_finalize_winner = yes
+
+		if = {
+			limit = {
+				any_country = {
+					original_tag = SOV
+					has_government = communism
+					exists = yes
+				}
+			}
+			PRC = { country_event = { id = ms98_rus_cw.13 days = 1 } }
+		}
+	}
+}
+
+ms98_rus_cw_settle_siberia_intervention = {
+	if = {
+		limit = {
+			PRC = {
+				has_country_flag = ms98_prc_seize_siberia
+				NOT = { has_country_flag = ms98_rus_cw_siberia_settled }
+			}
+		}
+		PRC = {
+			set_country_flag = ms98_rus_cw_siberia_settled
+			if = {
+				limit = {
+					329 = {
+						OR = {
+							is_controlled_by = PRC
+							controller = { is_subject_of = PRC }
+							controller = { is_in_faction_with = PRC }
+						}
+					}
+				}
+				set_country_flag = ms98_prc_took_sib_329
+			}
+			if = {
+				limit = {
+					563 = {
+						OR = {
+							is_controlled_by = PRC
+							controller = { is_subject_of = PRC }
+							controller = { is_in_faction_with = PRC }
+						}
+					}
+				}
+				set_country_flag = ms98_prc_took_sib_563
+			}
+			if = {
+				limit = {
+					564 = {
+						OR = {
+							is_controlled_by = PRC
+							controller = { is_subject_of = PRC }
+							controller = { is_in_faction_with = PRC }
+						}
+					}
+				}
+				set_country_flag = ms98_prc_took_sib_564
+			}
+			if = {
+				limit = {
+					566 = {
+						OR = {
+							is_controlled_by = PRC
+							controller = { is_subject_of = PRC }
+							controller = { is_in_faction_with = PRC }
+						}
+					}
+				}
+				set_country_flag = ms98_prc_took_sib_566
+			}
+			if = {
+				limit = { has_idea = ms98_prc_northern_expedition_idea }
+				remove_ideas = ms98_prc_northern_expedition_idea
+			}
+		}
+
+		every_country = {
+			limit = {
+				OR = {
+					tag = PRC
+					is_subject_of = PRC
+					is_in_faction_with = PRC
+				}
+			}
+			every_country = {
+				limit = {
+					original_tag = SOV
+					exists = yes
+					has_war_with = PREV
+				}
+				white_peace = PREV
+			}
+		}
+
+		ms98_rus_cw_enforce_no_full_annex = yes
+		PRC = { country_event = { id = ms98_rus_cw.14 days = 1 } }
 	}
 }

@@ -180,7 +180,6 @@ technologies = {
 
 		enable_equipment_modules = {
 			tank_medium_howitzer
-			tank_medium_cannon
 			lc_medium_cannon_turret #Module for Land Cruiser
 			lc_assault_gun #Module for Land Cruiser
 		}
@@ -237,6 +236,10 @@ technologies = {
 				factor = 5
 				date > "1998.1.6"
 			}
+		}
+		on_research_complete = {
+			custom_effect_tooltip = ms98_mod_unlock_artillery1_tt
+			hidden_effect = { ms98_sync_faction_weapon_modules = yes }
 		}
 	}
 
@@ -389,9 +392,6 @@ technologies = {
 			soft_attack = 0.15
 		}
 
-		enable_equipment_modules = {
-			tank_medium_cannon_2
-		}
 
 		path = {
 			leads_to_tech = artillery5
@@ -435,6 +435,10 @@ technologies = {
 				factor = 5
 				date > "2001.1.6"
 			}
+		}
+		on_research_complete = {
+			custom_effect_tooltip = ms98_mod_unlock_artillery4_tt
+			hidden_effect = { ms98_sync_faction_weapon_modules = yes }
 		}
 	}
 
@@ -742,10 +746,7 @@ technologies = {
 		}
 
 		enable_equipment_modules = {
-			ship_anti_air_2
-			tank_auto_cannon
 			tank_anti_air_cannon
-			tank_heavy_cannon
 			lc_light_anti_air_battery #Module for Land Cruiser
 		}
 
@@ -814,6 +815,10 @@ technologies = {
 			mio_cat_all_artillery_equipment
 		}
 		special_project_specialization = { specialization_land specialization_air }
+		on_research_complete = {
+			custom_effect_tooltip = ms98_mod_unlock_interwar_antiair_tt
+			hidden_effect = { ms98_sync_faction_weapon_modules = yes }
+		}
 	}
 
 	antiair1 = {
@@ -903,8 +908,6 @@ technologies = {
 		static_anti_air_damage_factor = 0.08
 
 		enable_equipment_modules = {
-			ship_anti_air_3
-			tank_auto_cannon_2
 			tank_anti_air_cannon_2
 			lc_heavy_anti_air_battery #Module for Land Cruiser
 		}
@@ -955,6 +958,10 @@ technologies = {
 			mio_cat_all_artillery_equipment
 		}
 		special_project_specialization = { specialization_land specialization_air }
+		on_research_complete = {
+			custom_effect_tooltip = ms98_mod_unlock_antiair2_tt
+			hidden_effect = { ms98_sync_faction_weapon_modules = yes }
+		}
 	}
 
 	antiair3 = {
@@ -980,9 +987,6 @@ technologies = {
 		}
 		category_self_propelled_anti_air_regimental_support = {
 			air_attack = 0.05
-		}
-		enable_equipment_modules = {
-			tank_heavy_cannon_2
 		}
 
 		tech_air_damage_factor = -0.02
@@ -1028,6 +1032,10 @@ technologies = {
 			mio_cat_all_artillery_equipment
 		}
 		special_project_specialization = { specialization_land specialization_air }
+		on_research_complete = {
+			custom_effect_tooltip = ms98_mod_unlock_antiair3_tt
+			hidden_effect = { ms98_sync_faction_weapon_modules = yes }
+		}
 	}
 
 	antiair4 = {
@@ -1114,8 +1122,6 @@ technologies = {
 		static_anti_air_damage_factor = 0.08
 
 		enable_equipment_modules = {
-			ship_anti_air_4
-			tank_heavy_cannon_3
 			tank_anti_air_cannon_3
 			auto_loader
 			lc_heavy_anti_air_platform #Module for Land Cruiser
@@ -1162,6 +1168,10 @@ technologies = {
 			mio_cat_all_artillery_equipment
 		}
 		special_project_specialization = { specialization_land specialization_air }
+		on_research_complete = {
+			custom_effect_tooltip = ms98_mod_unlock_antiair5_tt
+			hidden_effect = { ms98_sync_faction_weapon_modules = yes }
+		}
 	}
 
 	interwar_antitank = {
@@ -1174,7 +1184,6 @@ technologies = {
 		}		
 		enable_equipment_modules = {
 			tank_high_velocity_cannon
-			tank_heavy_cannon
 			tank_buster_1
 			lc_high_velocity_cannon_turret #Module for Land Cruiser
 		}
@@ -1185,6 +1194,8 @@ technologies = {
 
 		#Pfot
 		on_research_complete = {
+			custom_effect_tooltip = ms98_mod_unlock_interwar_antitank_tt
+			hidden_effect = { ms98_sync_faction_weapon_modules = yes }
 			if = {
 				limit = {
 					has_dlc = "Peace For Our Time"
@@ -1301,7 +1312,6 @@ technologies = {
 		}
 
 		enable_equipment_modules = {
-			tank_medium_cannon
 			squeezebore_adaptor
 		}
 		path = {
@@ -1362,6 +1372,10 @@ technologies = {
 			mio_cat_all_artillery_equipment
 		}
 		special_project_specialization = { specialization_land }
+		on_research_complete = {
+			custom_effect_tooltip = ms98_mod_unlock_antitank1_tt
+			hidden_effect = { ms98_sync_faction_weapon_modules = yes }
+		}
 	}
 
 	antitank2 = {
@@ -1379,10 +1393,6 @@ technologies = {
 		ms98_atgm_brigade = {
 			hard_attack = 0.15
 			ap_attack = 0.10
-		}
-		enable_equipment_modules = {
-			tank_heavy_cannon_2
-			tank_buster_2
 		}
 		path = {
 			leads_to_tech = antitank3
@@ -1451,12 +1461,13 @@ technologies = {
 			mio_cat_all_artillery_equipment
 		}
 		special_project_specialization = { specialization_land }
+		on_research_complete = {
+			custom_effect_tooltip = ms98_mod_unlock_antitank2_tt
+			hidden_effect = { ms98_sync_faction_weapon_modules = yes }
+		}
 	}
 
 	antitank3 = {
-		enable_equipment_modules = {
-			tank_medium_cannon_2
-		}
 		
 		category_anti_tank = {
 			hard_attack = 0.18
@@ -1545,6 +1556,10 @@ technologies = {
 					}
 				}
 			}
+		}
+		on_research_complete = {
+			custom_effect_tooltip = ms98_mod_unlock_antitank3_tt
+			hidden_effect = { ms98_sync_faction_weapon_modules = yes }
 		}
 	}
 
@@ -1642,7 +1657,6 @@ technologies = {
 		}	
 		enable_equipment_modules = {
 			tank_high_velocity_cannon_3
-			tank_heavy_cannon_3
 			auto_loader
 			lc_heavy_high_velocity_cannons #Module for Land Cruiser
 		}
@@ -1710,6 +1724,10 @@ technologies = {
 			mio_cat_all_artillery_equipment
 		}
 		special_project_specialization = { specialization_land }
+		on_research_complete = {
+			custom_effect_tooltip = ms98_mod_unlock_antitank5_tt
+			hidden_effect = { ms98_sync_faction_weapon_modules = yes }
+		}
 	}
 
 	SWE_bofors_antitank_gun = {

@@ -160,6 +160,8 @@ ms98_nato_stage1_euro_exodus = {
 			}
 		}
 
+		ms98_sync_nato_collapse_leaders = yes
+
 		if = {
 			limit = { country_exists = PRC }
 			PRC = { country_event = { id = ms98_nato_col.2 } }
@@ -376,6 +378,8 @@ ms98_nato_stage2_total_dissolution = {
 			}
 		}
 
+		ms98_sync_nato_collapse_leaders = yes
+
 		every_country = {
 			limit = {
 				OR = {
@@ -399,16 +403,332 @@ ms98_nato_stage2_total_dissolution = {
 			PRC = { country_event = { id = ms98_nato_col.12 } }
 		}
 		news_event = { id = ms98_nato_col_news.4 }
-		set_global_flag = { flag = ms98_ga_usa_bloc_cooldown days = 7 value = 1 }
+		ms98_ga_shutdown_postwar2 = yes
+	}
+}
+
+ms98_usa_install_collapse_leader = {
+	set_country_flag = ms98_usa_col_leader_synced
+	if = {
+		limit = { has_government = neutrality }
 		if = {
-			limit = {
-				OR = {
-					has_global_flag = ms98_war1_prc_victory
-					has_global_flag = ms98_war2_prc_victory
+			limit = { has_character = ms98_USA_hugh_shelton }
+			if = {
+				limit = { has_country_leader = { character = ms98_USA_hugh_shelton ruling_only = no } }
+				promote_character = {
+					character = ms98_USA_hugh_shelton
+					ideology = oligarchism
 				}
 			}
-			ms98_ga_init_system = yes
-			ms98_ga_recalculate_all = yes
+			else = {
+				add_country_leader_role = {
+					character = ms98_USA_hugh_shelton
+					promote_leader = yes
+					country_leader = {
+						ideology = oligarchism
+						expire = "2050.1.1.1"
+						traits = { ms98_lt_usa_emergency_junta }
+					}
+				}
+			}
+		}
+		else = {
+			create_country_leader = {
+				name = "ms98_USA_hugh_shelton"
+				picture = "gfx/leaders/USA/portrait_ms98_USA_hugh_shelton.png"
+				expire = "2050.1.1"
+				ideology = oligarchism
+				traits = { ms98_lt_usa_emergency_junta }
+			}
+		}
+	}
+	else_if = {
+		limit = { has_government = fascism }
+		if = {
+			limit = { has_character = ms98_USA_donald_trump }
+			if = {
+				limit = { has_country_leader = { character = ms98_USA_donald_trump ruling_only = no } }
+				promote_character = {
+					character = ms98_USA_donald_trump
+					ideology = ms98_ultranationalism
+				}
+			}
+			else = {
+				add_country_leader_role = {
+					character = ms98_USA_donald_trump
+					promote_leader = yes
+					country_leader = {
+						ideology = ms98_ultranationalism
+						expire = "2050.1.1.1"
+						traits = { ms98_lt_usa_america_first }
+					}
+				}
+			}
+		}
+		else = {
+			create_country_leader = {
+				name = "ms98_USA_donald_trump"
+				picture = "gfx/leaders/USA/portrait_ms98_USA_donald_trump.png"
+				expire = "2050.1.1"
+				ideology = ms98_ultranationalism
+				traits = { ms98_lt_usa_america_first }
+			}
+		}
+	}
+	else_if = {
+		limit = { has_government = communism }
+		if = {
+			limit = { has_character = ms98_USA_bernie_sanders }
+			if = {
+				limit = { has_country_leader = { character = ms98_USA_bernie_sanders ruling_only = no } }
+				promote_character = {
+					character = ms98_USA_bernie_sanders
+					ideology = marxism
+				}
+			}
+			else = {
+				add_country_leader_role = {
+					character = ms98_USA_bernie_sanders
+					promote_leader = yes
+					country_leader = {
+						ideology = marxism
+						expire = "2050.1.1.1"
+						traits = { ms98_lt_usa_progressive_orator }
+					}
+				}
+			}
+		}
+		else = {
+			create_country_leader = {
+				name = "ms98_USA_bernie_sanders"
+				picture = "gfx/leaders/USA/portrait_ms98_USA_bernie_sanders.png"
+				expire = "2050.1.1"
+				ideology = marxism
+				traits = { ms98_lt_usa_progressive_orator }
+			}
+		}
+	}
+}
+
+ms98_sync_nato_collapse_leaders = {
+	if = {
+		limit = {
+			country_exists = USA
+			has_global_flag = ms98_nato_totally_collapsed
+			USA = {
+				NOT = { has_government = democratic }
+				NOT = { has_country_flag = ms98_usa_col_leader_synced }
+			}
+		}
+		USA = { ms98_usa_install_collapse_leader = yes }
+	}
+	if = {
+		limit = {
+			country_exists = FRA
+			has_global_flag = ms98_nato_fractured
+			FRA = {
+				has_government = neutrality
+				NOT = { has_country_flag = ms98_fra_col_leader_synced }
+			}
+		}
+		FRA = {
+			set_country_flag = ms98_fra_col_leader_synced
+			if = {
+				limit = { has_character = ms98_FRA_jean_pierre_kelche }
+				if = {
+					limit = { has_country_leader = { character = ms98_FRA_jean_pierre_kelche ruling_only = no } }
+					promote_character = {
+						character = ms98_FRA_jean_pierre_kelche
+						ideology = oligarchism
+					}
+				}
+				else = {
+					add_country_leader_role = {
+						character = ms98_FRA_jean_pierre_kelche
+						promote_leader = yes
+						country_leader = {
+							ideology = oligarchism
+							expire = "2050.1.1.1"
+							traits = { ms98_lt_fra_gaullist_statesman }
+						}
+					}
+				}
+			}
+			else = {
+				create_country_leader = {
+					name = "ms98_FRA_jean_pierre_kelche"
+					picture = "gfx/leaders/FRA/portrait_ms98_FRA_jean_pierre_kelche.png"
+					expire = "2050.1.1"
+					ideology = oligarchism
+					traits = { ms98_lt_fra_gaullist_statesman }
+				}
+			}
+		}
+	}
+	if = {
+		limit = {
+			country_exists = TUR
+			has_global_flag = ms98_nato_fractured
+			TUR = {
+				has_government = neutrality
+				NOT = { has_country_flag = ms98_tur_col_leader_synced }
+			}
+		}
+		TUR = {
+			set_country_flag = ms98_tur_col_leader_synced
+			if = {
+				limit = { has_character = ms98_TUR_mesut_yilmaz }
+				if = {
+					limit = { has_country_leader = { character = ms98_TUR_mesut_yilmaz ruling_only = no } }
+					promote_character = {
+						character = ms98_TUR_mesut_yilmaz
+						ideology = oligarchism
+					}
+				}
+				else = {
+					add_country_leader_role = {
+						character = ms98_TUR_mesut_yilmaz
+						promote_leader = yes
+						country_leader = {
+							ideology = oligarchism
+							expire = "2050.1.1.1"
+						}
+					}
+				}
+			}
+			else = {
+				create_country_leader = {
+					name = "ms98_TUR_mesut_yilmaz"
+					picture = "gfx/leaders/TUR/portrait_ms98_TUR_mesut_yilmaz.png"
+					expire = "2050.1.1"
+					ideology = oligarchism
+				}
+			}
+		}
+	}
+	if = {
+		limit = {
+			country_exists = GRE
+			has_global_flag = ms98_nato_fractured
+			GRE = {
+				has_government = communism
+				NOT = { has_country_flag = ms98_gre_col_leader_synced }
+			}
+		}
+		GRE = {
+			set_country_flag = ms98_gre_col_leader_synced
+			if = {
+				limit = { has_character = ms98_GRE_costas_simitis }
+				if = {
+					limit = { has_country_leader = { character = ms98_GRE_costas_simitis ruling_only = no } }
+					promote_character = {
+						character = ms98_GRE_costas_simitis
+						ideology = marxism
+					}
+				}
+				else = {
+					add_country_leader_role = {
+						character = ms98_GRE_costas_simitis
+						promote_leader = yes
+						country_leader = {
+							ideology = marxism
+							expire = "2050.1.1.1"
+						}
+					}
+				}
+			}
+			else = {
+				create_country_leader = {
+					name = "ms98_GRE_costas_simitis"
+					picture = "gfx/leaders/GRE/portrait_ms98_GRE_costas_simitis.png"
+					expire = "2050.1.1"
+					ideology = marxism
+				}
+			}
+		}
+	}
+	if = {
+		limit = {
+			country_exists = ENG
+			has_global_flag = ms98_nato_totally_collapsed
+			ENG = {
+				has_government = communism
+				NOT = { has_country_flag = ms98_eng_col_leader_synced }
+			}
+		}
+		ENG = {
+			set_country_flag = ms98_eng_col_leader_synced
+			if = {
+				limit = { has_character = ms98_ENG_gordon_brown }
+				if = {
+					limit = { has_country_leader = { character = ms98_ENG_gordon_brown ruling_only = no } }
+					promote_character = {
+						character = ms98_ENG_gordon_brown
+						ideology = marxism
+					}
+				}
+				else = {
+					add_country_leader_role = {
+						character = ms98_ENG_gordon_brown
+						promote_leader = yes
+						country_leader = {
+							ideology = marxism
+							expire = "2050.1.1.1"
+							traits = { ms98_lt_eng_third_way }
+						}
+					}
+				}
+			}
+			else = {
+				create_country_leader = {
+					name = "ms98_ENG_gordon_brown"
+					picture = "gfx/leaders/ENG/portrait_ms98_ENG_gordon_brown.png"
+					expire = "2050.1.1"
+					ideology = marxism
+					traits = { ms98_lt_eng_third_way }
+				}
+			}
+		}
+	}
+	if = {
+		limit = {
+			country_exists = CAN
+			has_global_flag = ms98_nato_totally_collapsed
+			CAN = {
+				has_government = neutrality
+				NOT = { has_country_flag = ms98_can_col_leader_synced }
+			}
+		}
+		CAN = {
+			set_country_flag = ms98_can_col_leader_synced
+			if = {
+				limit = { has_character = ms98_CAN_jean_chretien }
+				if = {
+					limit = { has_country_leader = { character = ms98_CAN_jean_chretien ruling_only = no } }
+					promote_character = {
+						character = ms98_CAN_jean_chretien
+						ideology = centrism
+					}
+				}
+				else = {
+					add_country_leader_role = {
+						character = ms98_CAN_jean_chretien
+						promote_leader = yes
+						country_leader = {
+							ideology = centrism
+							expire = "2050.1.1.1"
+						}
+					}
+				}
+			}
+			else = {
+				create_country_leader = {
+					name = "ms98_CAN_jean_chretien"
+					picture = "gfx/leaders/CAN/portrait_ms98_CAN_jean_chretien.png"
+					expire = "2050.1.1"
+					ideology = centrism
+				}
+			}
 		}
 	}
 }

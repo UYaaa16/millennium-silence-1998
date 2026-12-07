@@ -144,6 +144,24 @@ ms98_debug_reset_act3 = {
 	clr_global_flag = ms98_ga_usa_bloc_cooldown
 	clr_global_flag = ms98_ga_prc_dominance_news
 	clr_global_flag = ms98_ga_usa_dominance_news
+	clr_global_flag = ms98_ga_war2_eu_aid_applied
+	clr_global_flag = ms98_ga_eu_prc_pact_FRA
+	clr_global_flag = ms98_ga_eu_prc_pact_GER
+	clr_global_flag = ms98_ga_eu_prc_pact_ITA
+	clr_global_flag = ms98_ga_eu_prc_pact_TUR
+	clr_global_flag = ms98_ga_eu_usa_pact_FRA
+	clr_global_flag = ms98_ga_eu_usa_pact_GER
+	clr_global_flag = ms98_ga_eu_usa_pact_ITA
+	clr_global_flag = ms98_ga_eu_usa_pact_TUR
+	clr_global_flag = ms98_ga_war2_am_aid_applied
+	clr_global_flag = ms98_ga_am_neutral_pact_BRA
+	clr_global_flag = ms98_ga_am_neutral_pact_ARG
+	clr_global_flag = ms98_ga_am_neutral_pact_MEX
+	clr_global_flag = ms98_ga_am_neutral_pact_CAN
+	clr_global_flag = ms98_ga_am_usa_pact_BRA
+	clr_global_flag = ms98_ga_am_usa_pact_ARG
+	clr_global_flag = ms98_ga_am_usa_pact_MEX
+	clr_global_flag = ms98_ga_am_usa_pact_CAN
 	clr_global_flag = ms98_cw_overhaul_v1_init
 	clr_global_flag = ms98_cw_early_war2_lock
 	clr_global_flag = ms98_cw_tension_100_fired
@@ -195,6 +213,10 @@ ms98_debug_reset_act3 = {
 		clr_country_flag = ms98_ga_gui_open
 		if = { limit = { has_dynamic_modifier = { modifier = ms98_ga_prc_bloc_dm } } remove_dynamic_modifier = { modifier = ms98_ga_prc_bloc_dm } }
 		if = { limit = { has_dynamic_modifier = { modifier = ms98_ga_usa_bloc_dm } } remove_dynamic_modifier = { modifier = ms98_ga_usa_bloc_dm } }
+		if = { limit = { has_dynamic_modifier = { modifier = ms98_ga_eu_aid_prc_dm } } remove_dynamic_modifier = { modifier = ms98_ga_eu_aid_prc_dm } }
+		if = { limit = { has_dynamic_modifier = { modifier = ms98_ga_eu_aid_usa_dm } } remove_dynamic_modifier = { modifier = ms98_ga_eu_aid_usa_dm } }
+		if = { limit = { has_dynamic_modifier = { modifier = ms98_ga_am_aid_prc_dm } } remove_dynamic_modifier = { modifier = ms98_ga_am_aid_prc_dm } }
+		if = { limit = { has_dynamic_modifier = { modifier = ms98_ga_am_aid_usa_dm } } remove_dynamic_modifier = { modifier = ms98_ga_am_aid_usa_dm } }
 		if = { limit = { has_idea = ms98_nato_eu_postwar_fracture_idea } remove_ideas = ms98_nato_eu_postwar_fracture_idea }
 		if = { limit = { has_idea = ms98_nato_eu_postwar_recovery_idea } remove_ideas = ms98_nato_eu_postwar_recovery_idea }
 		if = { limit = { has_idea = ms98_pacific_allies_shock_idea } remove_ideas = ms98_pacific_allies_shock_idea }
@@ -484,7 +506,6 @@ ms98_debug_transfer_outer_manchuria_to_prc = {
 		transfer_state = 408
 		transfer_state = 409
 		transfer_state = 657
-		transfer_state = 561
 		transfer_state = 560
 		transfer_state = 655
 		transfer_state = 537
@@ -494,16 +515,15 @@ ms98_debug_transfer_outer_manchuria_to_prc = {
 
 ms98_debug_transfer_all_frontiers_to_prc = {
 	PRC = {
-		# 外东北（7 州）
+		# 外东北（6 州）
 		transfer_state = 408
 		transfer_state = 409
 		transfer_state = 657
-		transfer_state = 561
 		transfer_state = 560
 		transfer_state = 655
 		transfer_state = 537
 		# 西南边疆（3 州）
-		transfer_state = 1040
+		transfer_state = 561
 		transfer_state = 1035
 		transfer_state = 1036
 		# 外西北（7 州）
@@ -537,7 +557,6 @@ ms98_debug_core_controlled_frontiers_prc = {
 				state = 408
 				state = 409
 				state = 657
-				state = 561
 				state = 560
 				state = 655
 				state = 537
@@ -571,7 +590,6 @@ ms98_debug_restore_frontiers_1998 = {
 				state = 408
 				state = 409
 				state = 657
-				state = 561
 				state = 560
 				state = 655
 				state = 537
@@ -600,7 +618,6 @@ ms98_debug_restore_frontiers_1998 = {
 			transfer_state = 408
 			transfer_state = 409
 			transfer_state = 657
-			transfer_state = 561
 			transfer_state = 560
 			transfer_state = 655
 			transfer_state = 537
@@ -617,7 +634,7 @@ ms98_debug_restore_frontiers_1998 = {
 	if = {
 		limit = { country_exists = PRC }
 		PRC = {
-			transfer_state = 1040
+			transfer_state = 561
 		}
 	}
 	if = {

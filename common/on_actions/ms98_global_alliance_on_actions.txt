@@ -2,6 +2,17 @@ on_actions = {
 	on_weekly_PRC = {
 		effect = {
 			if = {
+				limit = {
+					OR = {
+						has_global_flag = ms98_war2_ended
+						has_global_flag = ms98_war2_prc_victory
+						has_global_flag = ms98_nato_totally_collapsed
+						has_global_flag = ms98_pw2_pac_usa_corps_done
+					}
+				}
+				ms98_ga_shutdown_postwar2 = yes
+			}
+			else_if = {
 				limit = { has_global_flag = ms98_ga_unlocked }
 				ms98_ga_ensure_usa_rival_bloc = yes
 				ms98_ga_recalculate_all = yes

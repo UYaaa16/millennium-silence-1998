@@ -23,6 +23,37 @@ set_research_slots = 5
 set_stability = 0.78
 set_war_support = 0.52
 set_technology = {
+	ms98_nato_mod_aa_lmg = 1
+	ms98_nato_mod_aa_hmg = 1
+	ms98_nato_mod_aa_cannon_1 = 1
+	ms98_nato_mod_heavy_bombs = 1
+	ms98_nato_mod_early_bombs = 1
+	ms98_nato_mod_air_torpedoe_1 = 1
+	ms98_nato_mod_air_torpedoe_2 = 1
+	ms98_nato_mod_photo_reconnaisance = 1
+	ms98_nato_mod_mechanical_computing = 1
+	ms98_nato_mod_radio = 1
+	ms98_nato_mod_improved_radio = 1
+	ms98_nato_mod_engines_2 = 1
+	ms98_nato_mod_engines_3 = 1
+	ms98_nato_mod_basic_light_battery = 1
+	ms98_nato_mod_advanced_light_battery = 1
+	ms98_nato_mod_improved_dp_light_battery = 1
+	ms98_nato_mod_interwar_antiair = 1
+	ms98_nato_mod_antiair2 = 1
+	ms98_nato_mod_antiair5 = 1
+	ms98_nato_mod_phased_array = 1
+	ms98_nato_mod_basic_battery = 1
+	ms98_nato_mod_basic_heavy_battery = 1
+	ms98_nato_mod_advanced_heavy_battery = 1
+	ms98_nato_mod_ms98_nav_052d_aegis_or_ms98_nav_vls_universal = 1
+	ms98_nato_mod_ms98_nav_055_cruiser_or_ms98_nav_vls_universal = 1
+	ms98_nato_mod_improved_ship_torpedo_launcher = 1
+	ms98_nato_mod_advanced_ship_torpedo_launcher = 1
+	ms98_nato_mod_modern_ship_torpedo_launcher = 1
+	ms98_nato_mod_antitank1_or_artillery1 = 1
+	ms98_nato_mod_interwar_antiair_or_interwar_antitank = 1
+	ms98_nato_mod_gwtank_chassis = 1
 	# 1998 现代化开局科技体系
 	infantry_weapons = 1
 	infantry_weapons1 = 1
@@ -228,6 +259,7 @@ if = {
 		basic_ship_hull_heavy = 1
 		improved_ship_hull_heavy = 1
 		basic_ship_hull_carrier = 1
+		improved_ship_hull_carrier = 1
 		early_ship_hull_submarine = 1
 		basic_ship_hull_submarine = 1
 		improved_ship_hull_submarine = 1
@@ -245,14 +277,18 @@ if = {
 		improved_ship_torpedo_launcher = 1
 		basic_depth_charges = 1
 		improved_depth_charges = 1
+		advanced_depth_charges = 1
 		sonar = 1
 		improved_sonar = 1
 		smoke_generator = 1
 		basic_naval_mines = 1
 		submarine_mine_laying = 1
 		improved_naval_mines = 1
+		basic_submarine_snorkel = 1
+		improved_submarine_snorkel = 1
 		basic_cruiser_armor_scheme = 1
 		basic_heavy_armor_scheme = 1
+		improved_heavy_armor_scheme = 1
 		damage_control_1 = 1
 		fire_control_methods_1 = 1
 		degaussing = 1
@@ -309,8 +345,8 @@ if = {
 		type = medium_tank_chassis_2
 		parent_version = 0
 		modules = {
-			turret_type_slot = tank_medium_three_man_tank_turret
-			main_armament_slot = tank_medium_cannon
+			turret_type_slot = nato_tank_turret_120_mbt
+			main_armament_slot = nato_tank_l7_105mm
 			suspension_type_slot = tank_torsion_bar_suspension
 			armor_type_slot = tank_welded_armor
 			engine_type_slot = tank_diesel_engine
@@ -329,8 +365,8 @@ if = {
 		type = medium_tank_chassis_1
 		parent_version = 0
 		modules = {
-			turret_type_slot = tank_medium_three_man_tank_turret
-			main_armament_slot = tank_medium_cannon
+			turret_type_slot = nato_tank_turret_120_mbt
+			main_armament_slot = nato_tank_l7_105mm
 			suspension_type_slot = tank_torsion_bar_suspension
 			armor_type_slot = tank_welded_armor
 			engine_type_slot = tank_diesel_engine
@@ -349,8 +385,8 @@ if = {
 		type = medium_tank_chassis_0
 		parent_version = 0
 		modules = {
-			turret_type_slot = tank_medium_three_man_tank_turret
-			main_armament_slot = tank_medium_cannon
+			turret_type_slot = nato_tank_turret_120_mbt
+			main_armament_slot = nato_tank_l7_105mm
 			suspension_type_slot = tank_torsion_bar_suspension
 			armor_type_slot = tank_welded_armor
 			engine_type_slot = tank_diesel_engine
@@ -391,22 +427,22 @@ if = {
 		name = "F-15C 鹰"
 		type = small_plane_airframe_2
 		modules = {
-			fixed_main_weapon_slot = aircraft_cannon_1_2x
-			fixed_auxiliary_weapon_slot_1 = heavy_mg_2x
-			engine_type_slot = engine_2_2x
+			fixed_main_weapon_slot = nato_m61_vulcan_2x
+			fixed_auxiliary_weapon_slot_1 = nato_aim9x_2x
+			engine_type_slot = nato_f100_2x
 			special_type_slot_1 = drop_tanks
-			special_type_slot_2 = radio_navigation_1
+			special_type_slot_2 = nato_gps_ins_nav
 		}
 	}
 	create_equipment_variant = {
 		name = "F-16C 战隼"
 		type = small_plane_airframe_1
 		modules = {
-			fixed_main_weapon_slot = aircraft_cannon_1_2x
-			fixed_auxiliary_weapon_slot_1 = heavy_mg_2x
-			engine_type_slot = engine_2_2x
+			fixed_main_weapon_slot = nato_m61_vulcan_2x
+			fixed_auxiliary_weapon_slot_1 = nato_aim9x_2x
+			engine_type_slot = nato_f100_2x
 			special_type_slot_1 = drop_tanks
-			special_type_slot_2 = radio_navigation_1
+			special_type_slot_2 = nato_gps_ins_nav
 		}
 	}
 	create_equipment_variant = {
@@ -415,7 +451,7 @@ if = {
 		modules = {
 			fixed_main_weapon_slot = bomb_locks
 			fixed_auxiliary_weapon_slot_1 = rocket_rails
-			engine_type_slot = engine_2_1x
+			engine_type_slot = nato_f100_1x
 			special_type_slot_1 = armor_plate_small
 			special_type_slot_2 = self_sealing_fuel_tanks_small
 		}
@@ -425,9 +461,9 @@ if = {
 		type = medium_plane_airframe_2
 		modules = {
 			fixed_main_weapon_slot = medium_bomb_bay
-			fixed_auxiliary_weapon_slot_1 = torpedo_mounting
+			fixed_auxiliary_weapon_slot_1 = nato_agm84_harpoon
 			fixed_auxiliary_weapon_slot_2 = armor_piercing_bomb_locks
-			engine_type_slot = engine_2_2x
+			engine_type_slot = nato_f100_2x
 			special_type_slot_1 = fuel_tanks_medium
 			special_type_slot_2 = self_sealing_fuel_tanks_medium
 		}
@@ -436,44 +472,44 @@ if = {
 		name = "F/A-18C 大黄蜂"
 		type = cv_small_plane_airframe_2
 		modules = {
-			fixed_main_weapon_slot = aircraft_cannon_1_2x
-			fixed_auxiliary_weapon_slot_1 = heavy_mg_2x
-			engine_type_slot = engine_2_2x
+			fixed_main_weapon_slot = nato_m61_vulcan_2x
+			fixed_auxiliary_weapon_slot_1 = nato_aim9x_2x
+			engine_type_slot = nato_f100_2x
 			special_type_slot_1 = drop_tanks
-			special_type_slot_2 = radio_navigation_1
+			special_type_slot_2 = nato_gps_ins_nav
 		}
 	}
 	create_equipment_variant = {
 		name = "F-14D 雄猫"
 		type = cv_small_plane_airframe_1
 		modules = {
-			fixed_main_weapon_slot = aircraft_cannon_1_2x
-			fixed_auxiliary_weapon_slot_1 = heavy_mg_2x
-			engine_type_slot = engine_2_2x
+			fixed_main_weapon_slot = nato_m61_vulcan_2x
+			fixed_auxiliary_weapon_slot_1 = nato_aim9x_2x
+			engine_type_slot = nato_f100_2x
 			special_type_slot_1 = drop_tanks
-			special_type_slot_2 = radio_navigation_1
+			special_type_slot_2 = nato_gps_ins_nav
 		}
 	}
 	create_equipment_variant = {
 		name = "B-52H 同温层堡垒"
 		type = large_plane_airframe_1
 		modules = {
-			fixed_main_weapon_slot = large_bomb_bay
-			fixed_auxiliary_weapon_slot_1 = torpedo_mounting
-			engine_type_slot = engine_2_4x
+			fixed_main_weapon_slot = nato_agm158_jassm_bay
+			fixed_auxiliary_weapon_slot_1 = nato_agm84_harpoon
+			engine_type_slot = nato_f100_4x
 			special_type_slot_1 = self_sealing_fuel_tanks_large
-			special_type_slot_2 = radio_navigation_1
+			special_type_slot_2 = nato_gps_ins_nav
 		}
 	}
 	create_equipment_variant = {
 		name = "B-1B 枪骑兵"
 		type = large_plane_airframe_2
 		modules = {
-			fixed_main_weapon_slot = large_bomb_bay
-			fixed_auxiliary_weapon_slot_1 = torpedo_mounting
-			engine_type_slot = engine_2_4x
+			fixed_main_weapon_slot = nato_agm158_jassm_bay
+			fixed_auxiliary_weapon_slot_1 = nato_agm84_harpoon
+			engine_type_slot = nato_f100_4x
 			special_type_slot_1 = self_sealing_fuel_tanks_large
-			special_type_slot_2 = radio_navigation_1
+			special_type_slot_2 = nato_gps_ins_nav
 		}
 	}
 }
@@ -483,107 +519,119 @@ if = {
 		name = "阿利·伯克级 I型"
 		type = ship_hull_light_3
 		parent_version = 0
+		allow_without_tech = yes
 		modules = {
-			fixed_ship_battery_slot = dp_light_battery_2
-			fixed_ship_anti_air_slot = ship_anti_air_2
-			fixed_ship_fire_control_system_slot = ship_fire_control_system_1
-			fixed_ship_radar_slot = ship_radar_1
-			fixed_ship_torpedo_slot = ship_torpedo_2
-			fixed_ship_engine_slot = light_ship_engine_2
-			mid_1_custom_slot = ship_depth_charge_2
-			rear_1_custom_slot = ship_airplane_launcher_1
+			fixed_ship_battery_slot = nato_ship_mk41_vls_64
+			fixed_ship_anti_air_slot = nato_ship_sm2_aegis
+			fixed_ship_fire_control_system_slot = ship_fire_control_system_2
+			fixed_ship_radar_slot = nato_ship_an_spy1d
+			fixed_ship_torpedo_slot = nato_ship_mk54_torp
+			fixed_ship_engine_slot = light_ship_engine_3
+			front_1_custom_slot = nato_ship_mk41_vls_64
+			mid_1_custom_slot = nato_ship_mk54_torp
+			rear_1_custom_slot = ship_depth_charge_3
 		}
 	}
 	create_equipment_variant = {
 		name = "斯普鲁恩斯级"
 		type = ship_hull_light_2
 		parent_version = 0
+		allow_without_tech = yes
 		modules = {
-			fixed_ship_battery_slot = dp_light_battery_2
-			fixed_ship_anti_air_slot = ship_anti_air_2
-			fixed_ship_fire_control_system_slot = ship_fire_control_system_1
-			fixed_ship_radar_slot = ship_radar_1
-			fixed_ship_torpedo_slot = ship_torpedo_2
-			fixed_ship_engine_slot = light_ship_engine_2
-			mid_1_custom_slot = ship_depth_charge_2
-			rear_1_custom_slot = ship_airplane_launcher_1
+			fixed_ship_battery_slot = nato_ship_mk41_vls_64
+			fixed_ship_anti_air_slot = nato_ship_sm2_aegis
+			fixed_ship_fire_control_system_slot = ship_fire_control_system_2
+			fixed_ship_radar_slot = nato_ship_an_spy1d
+			fixed_ship_torpedo_slot = nato_ship_mk46_torp
+			fixed_ship_engine_slot = light_ship_engine_3
+			mid_1_custom_slot = nato_ship_mk41_vls_64
+			rear_1_custom_slot = ship_depth_charge_3
 		}
 	}
 	create_equipment_variant = {
 		name = "佩里级 护卫舰"
 		type = ship_hull_light_1
 		parent_version = 0
+		allow_without_tech = yes
 		modules = {
-			fixed_ship_battery_slot = dp_light_battery_1
-			fixed_ship_anti_air_slot = ship_anti_air_1
-			fixed_ship_fire_control_system_slot = ship_fire_control_system_1
-			fixed_ship_radar_slot = ship_radar_1
-			fixed_ship_torpedo_slot = ship_torpedo_1
-			fixed_ship_engine_slot = light_ship_engine_1
-			mid_1_custom_slot = ship_depth_charge_2
-			rear_1_custom_slot = ship_airplane_launcher_1
+			fixed_ship_battery_slot = nato_ship_mk45_5in
+			fixed_ship_anti_air_slot = nato_ship_essm_sam
+			fixed_ship_fire_control_system_slot = ship_fire_control_system_2
+			fixed_ship_radar_slot = nato_ship_an_spy1d
+			fixed_ship_torpedo_slot = nato_ship_mk46_torp
+			fixed_ship_engine_slot = light_ship_engine_3
+			mid_1_custom_slot = ship_depth_charge_3
+			rear_1_custom_slot = ship_airplane_launcher_2
 		}
 	}
 	create_equipment_variant = {
 		name = "提康德罗加级"
 		type = ship_hull_cruiser_3
 		parent_version = 0
+		allow_without_tech = yes
 		modules = {
-			fixed_ship_battery_slot = ship_medium_battery_2
-			fixed_ship_anti_air_slot = ship_anti_air_2
-			fixed_ship_fire_control_system_slot = ship_fire_control_system_1
-			fixed_ship_radar_slot = ship_radar_1
-			fixed_ship_engine_slot = cruiser_ship_engine_2
-			fixed_ship_secondaries_slot = dp_ship_secondaries_2
-			fixed_ship_armor_slot = ship_armor_cruiser_2
-			front_1_custom_slot = dp_light_battery_2
-			mid_1_custom_slot = ship_medium_battery_2
-			mid_2_custom_slot = ship_anti_air_2
-			rear_1_custom_slot = ship_airplane_launcher_2
+			fixed_ship_battery_slot = nato_ship_mk41_vls_128
+			fixed_ship_anti_air_slot = nato_ship_sm2_aegis
+			fixed_ship_fire_control_system_slot = ship_fire_control_system_2
+			fixed_ship_radar_slot = nato_ship_an_spy1d
+			fixed_ship_engine_slot = cruiser_ship_engine_3
+			fixed_ship_secondaries_slot = nato_ship_phalanx_ciws
+			fixed_ship_armor_slot = ship_armor_cruiser_3
+			front_1_custom_slot = nato_ship_mk41_vls_128
+			mid_1_custom_slot = nato_ship_mk41_vls_64
+			mid_2_custom_slot = nato_ship_phalanx_ciws
+			rear_1_custom_slot = nato_ship_sm2_aegis
+			rear_2_custom_slot = ship_airplane_launcher_2
 		}
 	}
 	create_equipment_variant = {
 		name = "黄蜂级 两栖攻击舰"
 		type = ship_hull_heavy_2
 		parent_version = 0
+		allow_without_tech = yes
 		modules = {
-			fixed_ship_battery_slot = ship_heavy_battery_2
-			fixed_ship_anti_air_slot = ship_anti_air_2
-			fixed_ship_fire_control_system_slot = ship_fire_control_system_1
-			fixed_ship_radar_slot = ship_radar_1
-			fixed_ship_engine_slot = heavy_ship_engine_2
-			fixed_ship_secondaries_slot = dp_ship_secondaries_2
-			fixed_ship_armor_slot = ship_armor_bb_2
-			front_1_custom_slot = ship_anti_air_2
-			mid_1_custom_slot = dp_ship_secondaries_2
+			fixed_ship_battery_slot = nato_ship_tomahawk_heavy
+			fixed_ship_anti_air_slot = nato_ship_sm2_aegis
+			fixed_ship_fire_control_system_slot = ship_fire_control_system_2
+			fixed_ship_radar_slot = nato_ship_an_spy1d
+			fixed_ship_engine_slot = heavy_ship_engine_3
+			fixed_ship_secondaries_slot = nato_ship_phalanx_ciws
+			fixed_ship_armor_slot = ship_armor_bb_3
+			front_1_custom_slot = nato_ship_tomahawk_heavy
+			mid_1_custom_slot = nato_ship_phalanx_ciws
 			mid_2_custom_slot = ship_airplane_launcher_2
-			rear_1_custom_slot = ship_airplane_launcher_1
+			rear_1_custom_slot = nato_ship_sm2_aegis
 		}
 	}
 	create_equipment_variant = {
 		name = "尼米兹级 核动力航母"
-		type = ship_hull_carrier_1
+		type = ship_hull_carrier_2
 		parent_version = 0
+		allow_without_tech = yes
 		modules = {
-			fixed_ship_deck_slot_1 = ship_deck_space
-			fixed_ship_deck_slot_2 = ship_deck_space
-			fixed_ship_anti_air_slot = ship_anti_air_2
-			fixed_ship_radar_slot = ship_radar_1
-			fixed_ship_engine_slot = carrier_ship_engine_2
-			fixed_ship_secondaries_slot = dp_ship_secondaries_2
-			fixed_ship_armor_slot = ship_armor_cruiser_2
-			front_1_custom_slot = ship_deck_space
-			mid_1_custom_slot = ship_armor_carrier_deck
+			fixed_ship_deck_slot_1 = ms98_ship_deck_steam_cat
+			fixed_ship_deck_slot_2 = ms98_ship_deck_steam_cat
+			fixed_ship_anti_air_slot = nato_ship_sm2_aegis
+			fixed_ship_radar_slot = nato_ship_an_spy1d
+			fixed_ship_engine_slot = carrier_ship_engine_3
+			fixed_ship_secondaries_slot = nato_ship_phalanx_ciws
+			fixed_ship_armor_slot = ship_armor_cruiser_3
+			front_1_custom_slot = ms98_ship_deck_steam_cat
+			mid_1_custom_slot = ms98_ship_deck_steam_cat
+			mid_2_custom_slot = ship_armor_carrier_deck
 		}
 	}
 	create_equipment_variant = {
 		name = "洛杉矶级 核潜艇"
 		type = ship_hull_submarine_3
 		parent_version = 0
+		allow_without_tech = yes
 		modules = {
-			fixed_ship_torpedo_slot = ship_torpedo_sub_2
-			fixed_ship_engine_slot = sub_ship_engine_2
-			rear_1_custom_slot = ship_torpedo_sub_2
+			fixed_ship_torpedo_slot = nato_ship_mk48_adcap
+			fixed_ship_engine_slot = sub_ship_engine_3
+			front_1_custom_slot = nato_ship_mk48_adcap
+			mid_1_custom_slot = ship_sub_snorkel_2
+			rear_1_custom_slot = nato_ship_mk48_adcap
 		}
 	}
 }
@@ -595,8 +643,8 @@ if = {
 		type = medium_tank_chassis_2
 		parent_version = 0
 		modules = {
-			turret_type_slot = tank_medium_three_man_tank_turret
-			main_armament_slot = tank_medium_cannon
+			turret_type_slot = nato_tank_turret_120_mbt
+			main_armament_slot = nato_tank_l7_105mm
 			suspension_type_slot = tank_torsion_bar_suspension
 			armor_type_slot = tank_welded_armor
 			engine_type_slot = tank_diesel_engine
@@ -615,8 +663,8 @@ if = {
 		type = medium_tank_chassis_1
 		parent_version = 0
 		modules = {
-			turret_type_slot = tank_medium_three_man_tank_turret
-			main_armament_slot = tank_medium_cannon
+			turret_type_slot = nato_tank_turret_120_mbt
+			main_armament_slot = nato_tank_l7_105mm
 			suspension_type_slot = tank_torsion_bar_suspension
 			armor_type_slot = tank_welded_armor
 			engine_type_slot = tank_diesel_engine
@@ -635,8 +683,8 @@ if = {
 		type = medium_tank_chassis_0
 		parent_version = 0
 		modules = {
-			turret_type_slot = tank_medium_three_man_tank_turret
-			main_armament_slot = tank_medium_cannon
+			turret_type_slot = nato_tank_turret_120_mbt
+			main_armament_slot = nato_tank_l7_105mm
 			suspension_type_slot = tank_torsion_bar_suspension
 			armor_type_slot = tank_welded_armor
 			engine_type_slot = tank_diesel_engine
@@ -677,22 +725,22 @@ if = {
 		name = "F-15C 鹰"
 		type = small_plane_airframe_2
 		modules = {
-			fixed_main_weapon_slot = aircraft_cannon_1_2x
-			fixed_auxiliary_weapon_slot_1 = heavy_mg_2x
-			engine_type_slot = engine_2_2x
+			fixed_main_weapon_slot = nato_m61_vulcan_2x
+			fixed_auxiliary_weapon_slot_1 = nato_aim9x_2x
+			engine_type_slot = nato_f100_2x
 			special_type_slot_1 = drop_tanks
-			special_type_slot_2 = radio_navigation_1
+			special_type_slot_2 = nato_gps_ins_nav
 		}
 	}
 	create_equipment_variant = {
 		name = "F-16C 战隼"
 		type = small_plane_airframe_1
 		modules = {
-			fixed_main_weapon_slot = aircraft_cannon_1_2x
-			fixed_auxiliary_weapon_slot_1 = heavy_mg_2x
-			engine_type_slot = engine_2_2x
+			fixed_main_weapon_slot = nato_m61_vulcan_2x
+			fixed_auxiliary_weapon_slot_1 = nato_aim9x_2x
+			engine_type_slot = nato_f100_2x
 			special_type_slot_1 = drop_tanks
-			special_type_slot_2 = radio_navigation_1
+			special_type_slot_2 = nato_gps_ins_nav
 		}
 	}
 	create_equipment_variant = {
@@ -701,7 +749,7 @@ if = {
 		modules = {
 			fixed_main_weapon_slot = bomb_locks
 			fixed_auxiliary_weapon_slot_1 = rocket_rails
-			engine_type_slot = engine_2_1x
+			engine_type_slot = nato_f100_1x
 			special_type_slot_1 = armor_plate_small
 			special_type_slot_2 = self_sealing_fuel_tanks_small
 		}
@@ -711,9 +759,9 @@ if = {
 		type = medium_plane_airframe_2
 		modules = {
 			fixed_main_weapon_slot = medium_bomb_bay
-			fixed_auxiliary_weapon_slot_1 = torpedo_mounting
+			fixed_auxiliary_weapon_slot_1 = nato_agm84_harpoon
 			fixed_auxiliary_weapon_slot_2 = armor_piercing_bomb_locks
-			engine_type_slot = engine_2_2x
+			engine_type_slot = nato_f100_2x
 			special_type_slot_1 = fuel_tanks_medium
 			special_type_slot_2 = self_sealing_fuel_tanks_medium
 		}
@@ -722,158 +770,47 @@ if = {
 		name = "F/A-18C 大黄蜂"
 		type = cv_small_plane_airframe_2
 		modules = {
-			fixed_main_weapon_slot = aircraft_cannon_1_2x
-			fixed_auxiliary_weapon_slot_1 = heavy_mg_2x
-			engine_type_slot = engine_2_2x
+			fixed_main_weapon_slot = nato_m61_vulcan_2x
+			fixed_auxiliary_weapon_slot_1 = nato_aim9x_2x
+			engine_type_slot = nato_f100_2x
 			special_type_slot_1 = drop_tanks
-			special_type_slot_2 = radio_navigation_1
+			special_type_slot_2 = nato_gps_ins_nav
 		}
 	}
 	create_equipment_variant = {
 		name = "F-14D 雄猫"
 		type = cv_small_plane_airframe_1
 		modules = {
-			fixed_main_weapon_slot = aircraft_cannon_1_2x
-			fixed_auxiliary_weapon_slot_1 = heavy_mg_2x
-			engine_type_slot = engine_2_2x
+			fixed_main_weapon_slot = nato_m61_vulcan_2x
+			fixed_auxiliary_weapon_slot_1 = nato_aim9x_2x
+			engine_type_slot = nato_f100_2x
 			special_type_slot_1 = drop_tanks
-			special_type_slot_2 = radio_navigation_1
+			special_type_slot_2 = nato_gps_ins_nav
 		}
 	}
 	create_equipment_variant = {
 		name = "B-52H 同温层堡垒"
 		type = large_plane_airframe_1
 		modules = {
-			fixed_main_weapon_slot = large_bomb_bay
-			fixed_auxiliary_weapon_slot_1 = torpedo_mounting
-			engine_type_slot = engine_2_4x
+			fixed_main_weapon_slot = nato_agm158_jassm_bay
+			fixed_auxiliary_weapon_slot_1 = nato_agm84_harpoon
+			engine_type_slot = nato_f100_4x
 			special_type_slot_1 = self_sealing_fuel_tanks_large
-			special_type_slot_2 = radio_navigation_1
+			special_type_slot_2 = nato_gps_ins_nav
 		}
 	}
 	create_equipment_variant = {
 		name = "B-1B 枪骑兵"
 		type = large_plane_airframe_2
 		modules = {
-			fixed_main_weapon_slot = large_bomb_bay
-			fixed_auxiliary_weapon_slot_1 = torpedo_mounting
-			engine_type_slot = engine_2_4x
+			fixed_main_weapon_slot = nato_agm158_jassm_bay
+			fixed_auxiliary_weapon_slot_1 = nato_agm84_harpoon
+			engine_type_slot = nato_f100_4x
 			special_type_slot_1 = self_sealing_fuel_tanks_large
-			special_type_slot_2 = radio_navigation_1
+			special_type_slot_2 = nato_gps_ins_nav
 		}
 	}
 }
-if = {
-	limit = { has_dlc = "Man the Guns" }
-	create_equipment_variant = {
-		name = "阿利·伯克级 I型"
-		type = ship_hull_light_3
-		parent_version = 0
-		modules = {
-			fixed_ship_battery_slot = dp_light_battery_2
-			fixed_ship_anti_air_slot = ship_anti_air_2
-			fixed_ship_fire_control_system_slot = ship_fire_control_system_1
-			fixed_ship_radar_slot = ship_radar_1
-			fixed_ship_torpedo_slot = ship_torpedo_2
-			fixed_ship_engine_slot = light_ship_engine_2
-			mid_1_custom_slot = ship_depth_charge_2
-			rear_1_custom_slot = ship_airplane_launcher_1
-		}
-	}
-	create_equipment_variant = {
-		name = "斯普鲁恩斯级"
-		type = ship_hull_light_2
-		parent_version = 0
-		modules = {
-			fixed_ship_battery_slot = dp_light_battery_2
-			fixed_ship_anti_air_slot = ship_anti_air_2
-			fixed_ship_fire_control_system_slot = ship_fire_control_system_1
-			fixed_ship_radar_slot = ship_radar_1
-			fixed_ship_torpedo_slot = ship_torpedo_2
-			fixed_ship_engine_slot = light_ship_engine_2
-			mid_1_custom_slot = ship_depth_charge_2
-			rear_1_custom_slot = ship_airplane_launcher_1
-		}
-	}
-	create_equipment_variant = {
-		name = "佩里级 护卫舰"
-		type = ship_hull_light_1
-		parent_version = 0
-		modules = {
-			fixed_ship_battery_slot = dp_light_battery_1
-			fixed_ship_anti_air_slot = ship_anti_air_1
-			fixed_ship_fire_control_system_slot = ship_fire_control_system_1
-			fixed_ship_radar_slot = ship_radar_1
-			fixed_ship_torpedo_slot = ship_torpedo_1
-			fixed_ship_engine_slot = light_ship_engine_1
-			mid_1_custom_slot = ship_depth_charge_2
-			rear_1_custom_slot = ship_airplane_launcher_1
-		}
-	}
-	create_equipment_variant = {
-		name = "提康德罗加级"
-		type = ship_hull_cruiser_3
-		parent_version = 0
-		modules = {
-			fixed_ship_battery_slot = ship_medium_battery_2
-			fixed_ship_anti_air_slot = ship_anti_air_2
-			fixed_ship_fire_control_system_slot = ship_fire_control_system_1
-			fixed_ship_radar_slot = ship_radar_1
-			fixed_ship_engine_slot = cruiser_ship_engine_2
-			fixed_ship_secondaries_slot = dp_ship_secondaries_2
-			fixed_ship_armor_slot = ship_armor_cruiser_2
-			front_1_custom_slot = dp_light_battery_2
-			mid_1_custom_slot = ship_medium_battery_2
-			mid_2_custom_slot = ship_anti_air_2
-			rear_1_custom_slot = ship_airplane_launcher_2
-		}
-	}
-	create_equipment_variant = {
-		name = "黄蜂级 两栖攻击舰"
-		type = ship_hull_heavy_2
-		parent_version = 0
-		modules = {
-			fixed_ship_battery_slot = ship_heavy_battery_2
-			fixed_ship_anti_air_slot = ship_anti_air_2
-			fixed_ship_fire_control_system_slot = ship_fire_control_system_1
-			fixed_ship_radar_slot = ship_radar_1
-			fixed_ship_engine_slot = heavy_ship_engine_2
-			fixed_ship_secondaries_slot = dp_ship_secondaries_2
-			fixed_ship_armor_slot = ship_armor_bb_2
-			front_1_custom_slot = ship_anti_air_2
-			mid_1_custom_slot = dp_ship_secondaries_2
-			mid_2_custom_slot = ship_airplane_launcher_2
-			rear_1_custom_slot = ship_airplane_launcher_1
-		}
-	}
-	create_equipment_variant = {
-		name = "尼米兹级 核动力航母"
-		type = ship_hull_carrier_1
-		parent_version = 0
-		modules = {
-			fixed_ship_deck_slot_1 = ship_deck_space
-			fixed_ship_deck_slot_2 = ship_deck_space
-			fixed_ship_anti_air_slot = ship_anti_air_2
-			fixed_ship_radar_slot = ship_radar_1
-			fixed_ship_engine_slot = carrier_ship_engine_2
-			fixed_ship_secondaries_slot = dp_ship_secondaries_2
-			fixed_ship_armor_slot = ship_armor_cruiser_2
-			front_1_custom_slot = ship_deck_space
-			mid_1_custom_slot = ship_armor_carrier_deck
-		}
-	}
-	create_equipment_variant = {
-		name = "洛杉矶级 核潜艇"
-		type = ship_hull_submarine_3
-		parent_version = 0
-		modules = {
-			fixed_ship_torpedo_slot = ship_torpedo_sub_2
-			fixed_ship_engine_slot = sub_ship_engine_2
-			rear_1_custom_slot = ship_torpedo_sub_2
-		}
-	}
-}
-
 ### MS98 NATO 1998 STARTING VARIANTS ###
 if = {
 	limit = { has_dlc = "No Step Back" }
@@ -882,8 +819,8 @@ if = {
 		type = medium_tank_chassis_2
 		parent_version = 0
 		modules = {
-			turret_type_slot = tank_medium_three_man_tank_turret
-			main_armament_slot = tank_medium_cannon
+			turret_type_slot = nato_tank_turret_120_mbt
+			main_armament_slot = nato_tank_l7_105mm
 			suspension_type_slot = tank_torsion_bar_suspension
 			armor_type_slot = tank_welded_armor
 			engine_type_slot = tank_diesel_engine
@@ -902,8 +839,8 @@ if = {
 		type = medium_tank_chassis_1
 		parent_version = 0
 		modules = {
-			turret_type_slot = tank_medium_three_man_tank_turret
-			main_armament_slot = tank_medium_cannon
+			turret_type_slot = nato_tank_turret_120_mbt
+			main_armament_slot = nato_tank_l7_105mm
 			suspension_type_slot = tank_torsion_bar_suspension
 			armor_type_slot = tank_welded_armor
 			engine_type_slot = tank_diesel_engine
@@ -922,8 +859,8 @@ if = {
 		type = medium_tank_chassis_0
 		parent_version = 0
 		modules = {
-			turret_type_slot = tank_medium_three_man_tank_turret
-			main_armament_slot = tank_medium_cannon
+			turret_type_slot = nato_tank_turret_120_mbt
+			main_armament_slot = nato_tank_l7_105mm
 			suspension_type_slot = tank_torsion_bar_suspension
 			armor_type_slot = tank_welded_armor
 			engine_type_slot = tank_diesel_engine
@@ -964,22 +901,22 @@ if = {
 		name = "F-15C 鹰"
 		type = small_plane_airframe_2
 		modules = {
-			fixed_main_weapon_slot = aircraft_cannon_1_2x
-			fixed_auxiliary_weapon_slot_1 = heavy_mg_2x
-			engine_type_slot = engine_2_2x
+			fixed_main_weapon_slot = nato_m61_vulcan_2x
+			fixed_auxiliary_weapon_slot_1 = nato_aim9x_2x
+			engine_type_slot = nato_f100_2x
 			special_type_slot_1 = drop_tanks
-			special_type_slot_2 = radio_navigation_1
+			special_type_slot_2 = nato_gps_ins_nav
 		}
 	}
 	create_equipment_variant = {
 		name = "F-16C 战隼"
 		type = small_plane_airframe_1
 		modules = {
-			fixed_main_weapon_slot = aircraft_cannon_1_2x
-			fixed_auxiliary_weapon_slot_1 = heavy_mg_2x
-			engine_type_slot = engine_2_2x
+			fixed_main_weapon_slot = nato_m61_vulcan_2x
+			fixed_auxiliary_weapon_slot_1 = nato_aim9x_2x
+			engine_type_slot = nato_f100_2x
 			special_type_slot_1 = drop_tanks
-			special_type_slot_2 = radio_navigation_1
+			special_type_slot_2 = nato_gps_ins_nav
 		}
 	}
 	create_equipment_variant = {
@@ -988,7 +925,7 @@ if = {
 		modules = {
 			fixed_main_weapon_slot = bomb_locks
 			fixed_auxiliary_weapon_slot_1 = rocket_rails
-			engine_type_slot = engine_2_1x
+			engine_type_slot = nato_f100_1x
 			special_type_slot_1 = armor_plate_small
 			special_type_slot_2 = self_sealing_fuel_tanks_small
 		}
@@ -998,9 +935,9 @@ if = {
 		type = medium_plane_airframe_2
 		modules = {
 			fixed_main_weapon_slot = medium_bomb_bay
-			fixed_auxiliary_weapon_slot_1 = torpedo_mounting
+			fixed_auxiliary_weapon_slot_1 = nato_agm84_harpoon
 			fixed_auxiliary_weapon_slot_2 = armor_piercing_bomb_locks
-			engine_type_slot = engine_2_2x
+			engine_type_slot = nato_f100_2x
 			special_type_slot_1 = fuel_tanks_medium
 			special_type_slot_2 = self_sealing_fuel_tanks_medium
 		}
@@ -1009,158 +946,47 @@ if = {
 		name = "F/A-18C 大黄蜂"
 		type = cv_small_plane_airframe_2
 		modules = {
-			fixed_main_weapon_slot = aircraft_cannon_1_2x
-			fixed_auxiliary_weapon_slot_1 = heavy_mg_2x
-			engine_type_slot = engine_2_2x
+			fixed_main_weapon_slot = nato_m61_vulcan_2x
+			fixed_auxiliary_weapon_slot_1 = nato_aim9x_2x
+			engine_type_slot = nato_f100_2x
 			special_type_slot_1 = drop_tanks
-			special_type_slot_2 = radio_navigation_1
+			special_type_slot_2 = nato_gps_ins_nav
 		}
 	}
 	create_equipment_variant = {
 		name = "F-14D 雄猫"
 		type = cv_small_plane_airframe_1
 		modules = {
-			fixed_main_weapon_slot = aircraft_cannon_1_2x
-			fixed_auxiliary_weapon_slot_1 = heavy_mg_2x
-			engine_type_slot = engine_2_2x
+			fixed_main_weapon_slot = nato_m61_vulcan_2x
+			fixed_auxiliary_weapon_slot_1 = nato_aim9x_2x
+			engine_type_slot = nato_f100_2x
 			special_type_slot_1 = drop_tanks
-			special_type_slot_2 = radio_navigation_1
+			special_type_slot_2 = nato_gps_ins_nav
 		}
 	}
 	create_equipment_variant = {
 		name = "B-52H 同温层堡垒"
 		type = large_plane_airframe_1
 		modules = {
-			fixed_main_weapon_slot = large_bomb_bay
-			fixed_auxiliary_weapon_slot_1 = torpedo_mounting
-			engine_type_slot = engine_2_4x
+			fixed_main_weapon_slot = nato_agm158_jassm_bay
+			fixed_auxiliary_weapon_slot_1 = nato_agm84_harpoon
+			engine_type_slot = nato_f100_4x
 			special_type_slot_1 = self_sealing_fuel_tanks_large
-			special_type_slot_2 = radio_navigation_1
+			special_type_slot_2 = nato_gps_ins_nav
 		}
 	}
 	create_equipment_variant = {
 		name = "B-1B 枪骑兵"
 		type = large_plane_airframe_2
 		modules = {
-			fixed_main_weapon_slot = large_bomb_bay
-			fixed_auxiliary_weapon_slot_1 = torpedo_mounting
-			engine_type_slot = engine_2_4x
+			fixed_main_weapon_slot = nato_agm158_jassm_bay
+			fixed_auxiliary_weapon_slot_1 = nato_agm84_harpoon
+			engine_type_slot = nato_f100_4x
 			special_type_slot_1 = self_sealing_fuel_tanks_large
-			special_type_slot_2 = radio_navigation_1
+			special_type_slot_2 = nato_gps_ins_nav
 		}
 	}
 }
-if = {
-	limit = { has_dlc = "Man the Guns" }
-	create_equipment_variant = {
-		name = "阿利·伯克级 I型"
-		type = ship_hull_light_3
-		parent_version = 0
-		modules = {
-			fixed_ship_battery_slot = dp_light_battery_2
-			fixed_ship_anti_air_slot = ship_anti_air_2
-			fixed_ship_fire_control_system_slot = ship_fire_control_system_1
-			fixed_ship_radar_slot = ship_radar_1
-			fixed_ship_torpedo_slot = ship_torpedo_2
-			fixed_ship_engine_slot = light_ship_engine_2
-			mid_1_custom_slot = ship_depth_charge_2
-			rear_1_custom_slot = ship_airplane_launcher_1
-		}
-	}
-	create_equipment_variant = {
-		name = "斯普鲁恩斯级"
-		type = ship_hull_light_2
-		parent_version = 0
-		modules = {
-			fixed_ship_battery_slot = dp_light_battery_2
-			fixed_ship_anti_air_slot = ship_anti_air_2
-			fixed_ship_fire_control_system_slot = ship_fire_control_system_1
-			fixed_ship_radar_slot = ship_radar_1
-			fixed_ship_torpedo_slot = ship_torpedo_2
-			fixed_ship_engine_slot = light_ship_engine_2
-			mid_1_custom_slot = ship_depth_charge_2
-			rear_1_custom_slot = ship_airplane_launcher_1
-		}
-	}
-	create_equipment_variant = {
-		name = "佩里级 护卫舰"
-		type = ship_hull_light_1
-		parent_version = 0
-		modules = {
-			fixed_ship_battery_slot = dp_light_battery_1
-			fixed_ship_anti_air_slot = ship_anti_air_1
-			fixed_ship_fire_control_system_slot = ship_fire_control_system_1
-			fixed_ship_radar_slot = ship_radar_1
-			fixed_ship_torpedo_slot = ship_torpedo_1
-			fixed_ship_engine_slot = light_ship_engine_1
-			mid_1_custom_slot = ship_depth_charge_2
-			rear_1_custom_slot = ship_airplane_launcher_1
-		}
-	}
-	create_equipment_variant = {
-		name = "提康德罗加级"
-		type = ship_hull_cruiser_3
-		parent_version = 0
-		modules = {
-			fixed_ship_battery_slot = ship_medium_battery_2
-			fixed_ship_anti_air_slot = ship_anti_air_2
-			fixed_ship_fire_control_system_slot = ship_fire_control_system_1
-			fixed_ship_radar_slot = ship_radar_1
-			fixed_ship_engine_slot = cruiser_ship_engine_2
-			fixed_ship_secondaries_slot = dp_ship_secondaries_2
-			fixed_ship_armor_slot = ship_armor_cruiser_2
-			front_1_custom_slot = dp_light_battery_2
-			mid_1_custom_slot = ship_medium_battery_2
-			mid_2_custom_slot = ship_anti_air_2
-			rear_1_custom_slot = ship_airplane_launcher_2
-		}
-	}
-	create_equipment_variant = {
-		name = "黄蜂级 两栖攻击舰"
-		type = ship_hull_heavy_2
-		parent_version = 0
-		modules = {
-			fixed_ship_battery_slot = ship_heavy_battery_2
-			fixed_ship_anti_air_slot = ship_anti_air_2
-			fixed_ship_fire_control_system_slot = ship_fire_control_system_1
-			fixed_ship_radar_slot = ship_radar_1
-			fixed_ship_engine_slot = heavy_ship_engine_2
-			fixed_ship_secondaries_slot = dp_ship_secondaries_2
-			fixed_ship_armor_slot = ship_armor_bb_2
-			front_1_custom_slot = ship_anti_air_2
-			mid_1_custom_slot = dp_ship_secondaries_2
-			mid_2_custom_slot = ship_airplane_launcher_2
-			rear_1_custom_slot = ship_airplane_launcher_1
-		}
-	}
-	create_equipment_variant = {
-		name = "尼米兹级 核动力航母"
-		type = ship_hull_carrier_1
-		parent_version = 0
-		modules = {
-			fixed_ship_deck_slot_1 = ship_deck_space
-			fixed_ship_deck_slot_2 = ship_deck_space
-			fixed_ship_anti_air_slot = ship_anti_air_2
-			fixed_ship_radar_slot = ship_radar_1
-			fixed_ship_engine_slot = carrier_ship_engine_2
-			fixed_ship_secondaries_slot = dp_ship_secondaries_2
-			fixed_ship_armor_slot = ship_armor_cruiser_2
-			front_1_custom_slot = ship_deck_space
-			mid_1_custom_slot = ship_armor_carrier_deck
-		}
-	}
-	create_equipment_variant = {
-		name = "洛杉矶级 核潜艇"
-		type = ship_hull_submarine_3
-		parent_version = 0
-		modules = {
-			fixed_ship_torpedo_slot = ship_torpedo_sub_2
-			fixed_ship_engine_slot = sub_ship_engine_2
-			rear_1_custom_slot = ship_torpedo_sub_2
-		}
-	}
-}
-
 create_faction_from_template = faction_template_ms98_nato
 add_to_faction = USA
 add_to_faction = CAN
@@ -1182,6 +1008,7 @@ add_to_faction = TUR
 recruit_character = ms98_USA_george_w_bush
 recruit_character = ms98_USA_barack_obama
 recruit_character = ms98_USA_donald_trump
+recruit_character = ms98_USA_bernie_sanders
 
 complete_special_project = {
 	project = sp:sp_air_radar

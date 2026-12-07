@@ -352,17 +352,14 @@ technologies = {
 			cv_small_plane_naval_bomber_airframe_3
 			cv_small_plane_suicide_airframe_3
 		}
-		enable_equipment_modules = {
-			ms98_pl15e_aam_rack
-			ms98_klj7a_aesa_radar
-			ms98_dsi_stealth_intake
-		}
 		
 		path = {
 			leads_to_tech = modern_small_airframe
 			research_cost_coeff = 1
 		}
 		on_research_complete = {
+			custom_effect_tooltip = ms98_mod_unlock_advanced_small_airframe_tt
+			hidden_effect = { ms98_sync_faction_weapon_modules = yes }
 			custom_effect_tooltip = {
 				localization_key = SP_UNLOCK_PROJECT
 				PROJECT = sp_air_axial_jet_engine	
@@ -1156,7 +1153,6 @@ technologies = {
 					bomb_locks
 					small_bomb_bay
 					medium_bomb_bay
-					large_bomb_bay
 		}
 			
 		research_cost = 1
@@ -1206,16 +1202,19 @@ technologies = {
 				factor = 5
 			}
 		}
+		on_research_complete = {
+			custom_effect_tooltip = ms98_mod_unlock_early_bombs_tt
+			hidden_effect = { ms98_sync_faction_weapon_modules = yes }
+		}
 	}
 
 
 
 	heavy_bombs = {
-		enable_equipment_modules = {
-			heavy_bomb_locks
-		}
 
-		on_research_complete = { 
+		on_research_complete = {
+			custom_effect_tooltip = ms98_mod_unlock_heavy_bombs_tt
+			hidden_effect = { ms98_sync_faction_weapon_modules = yes } 
 			custom_effect_tooltip = {
 				localization_key = SP_UNLOCK_PROJECT
 				PROJECT = sp_air_bouncing_bomb
@@ -1303,9 +1302,6 @@ technologies = {
 	}
 
 	photo_reconnaisance = {
-		enable_equipment_modules = {
-			recon_camera
-		}
 		
 		research_cost = 1
 		start_year = 1991
@@ -1337,12 +1333,13 @@ technologies = {
 				factor = 3
 			}
 		}
+		on_research_complete = {
+			custom_effect_tooltip = ms98_mod_unlock_photo_reconnaisance_tt
+			hidden_effect = { ms98_sync_faction_weapon_modules = yes }
+		}
 	}
 
 	air_torpedoe_1 = {
-		enable_equipment_modules = {
-			torpedo_mounting
-		}
 			
 		research_cost = 1
 		start_year = 1994
@@ -1384,12 +1381,13 @@ technologies = {
 				factor = 5
 			}
 		}
+		on_research_complete = {
+			custom_effect_tooltip = ms98_mod_unlock_air_torpedoe_1_tt
+			hidden_effect = { ms98_sync_faction_weapon_modules = yes }
+		}
 	}
 
 	air_torpedoe_2 = {
-		enable_equipment_modules = {
-			torpedo_mounting_2
-		}
 			
 		research_cost = 1
 		start_year = 1998
@@ -1431,12 +1429,13 @@ technologies = {
 				factor = 5
 			}
 		}
+		on_research_complete = {
+			custom_effect_tooltip = ms98_mod_unlock_air_torpedoe_2_tt
+			hidden_effect = { ms98_sync_faction_weapon_modules = yes }
+		}
 	}
 
 	air_torpedoe_3 = {
-		enable_equipment_modules = {
-			torpedo_mounting_3
-		}
 			
 		research_cost = 1
 		start_year = 2001
@@ -1478,13 +1477,15 @@ technologies = {
 				factor = 5
 			}
 		}
+		on_research_complete = {
+			custom_effect_tooltip = ms98_mod_unlock_air_torpedoe_3_tt
+			hidden_effect = { ms98_sync_faction_weapon_modules = yes }
+		}
 	}
 
 	aa_lmg = {
 
 		enable_equipment_modules = {
-			light_mg_2x
-			light_mg_4x
 			lmg_defense_turret
 			lmg_defense_turret_2x
 		}
@@ -1537,6 +1538,10 @@ technologies = {
 				}
 				factor = 5
 			}
+		}
+		on_research_complete = {
+			custom_effect_tooltip = ms98_mod_unlock_aa_lmg_tt
+			hidden_effect = { ms98_sync_faction_weapon_modules = yes }
 		}
 	}
 
@@ -1602,8 +1607,6 @@ technologies = {
 	aa_hmg = {
 
 		enable_equipment_modules = {
-			heavy_mg_2x
-			heavy_mg_4x
 			hmg_defense_turret
 			hmg_defense_turret_2x
 		}
@@ -1649,14 +1652,14 @@ technologies = {
 				factor = 3
 			}
 		}
+		on_research_complete = {
+			custom_effect_tooltip = ms98_mod_unlock_aa_hmg_tt
+			hidden_effect = { ms98_sync_faction_weapon_modules = yes }
+		}
 	}
 
 	aa_cannon_1 = {
 
-		enable_equipment_modules = {
-			aircraft_cannon_1_1x
-			aircraft_cannon_1_2x
-		}
 		
 		research_cost = 1
 		start_year = 1998
@@ -1705,14 +1708,14 @@ technologies = {
 				factor = 3
 			}
 		}
+		on_research_complete = {
+			custom_effect_tooltip = ms98_mod_unlock_aa_cannon_1_tt
+			hidden_effect = { ms98_sync_faction_weapon_modules = yes }
+		}
 	}
 
 	aa_cannon_2 = {
 
-		enable_equipment_modules = {
-			aircraft_cannon_2_1x
-			aircraft_cannon_2_2x
-		}
 
 		path = {
 			leads_to_tech = aa_cannon_3
@@ -1761,13 +1764,15 @@ technologies = {
 				factor = 3
 			}
 		}
+		on_research_complete = {
+			custom_effect_tooltip = ms98_mod_unlock_aa_cannon_2_tt
+			hidden_effect = { ms98_sync_faction_weapon_modules = yes }
+		}
 	}
 
 	aa_cannon_3 = {
 
 		enable_equipment_modules = {
-			large_aircraft_cannon_1x
-			large_aircraft_cannon_2x
 			cannon_defense_turret
 			cannon_defense_turret_2x
 		}
@@ -1818,6 +1823,10 @@ technologies = {
 				}
 				factor = 3
 			}
+		}
+		on_research_complete = {
+			custom_effect_tooltip = ms98_mod_unlock_aa_cannon_3_tt
+			hidden_effect = { ms98_sync_faction_weapon_modules = yes }
 		}
 	}
 
@@ -1906,14 +1915,9 @@ technologies = {
 
 	engines_2 = {
 
-		enable_equipment_modules = {
-			engine_2_1x
-			engine_2_2x
-			engine_2_3x
-			engine_2_4x
-			engine_2_6x	
-		}
 		on_research_complete = {
+			custom_effect_tooltip = ms98_mod_unlock_engines_2_tt
+			hidden_effect = { ms98_sync_faction_weapon_modules = yes }
 			custom_effect_tooltip = {
 				localization_key = SP_UNLOCK_PROJECT
 				PROJECT = sp_air_jet_engine	
@@ -1976,14 +1980,9 @@ technologies = {
 
 	engines_3 = {
 
-		enable_equipment_modules = {
-			engine_3_1x
-			engine_3_2x
-			engine_3_3x
-			engine_3_4x
-			engine_3_6x	
-		}
 		on_research_complete = {
+			custom_effect_tooltip = ms98_mod_unlock_engines_3_tt
+			hidden_effect = { ms98_sync_faction_weapon_modules = yes }
 			custom_effect_tooltip = {
 				localization_key = SP_UNLOCK_PROJECT
 				PROJECT = sp_air_axial_jet_engine	
@@ -2053,13 +2052,6 @@ technologies = {
 
 	engines_4 = {
 
-		enable_equipment_modules = {
-			engine_4_1x
-			engine_4_2x
-			engine_4_3x
-			engine_4_4x
-			engine_4_6x	
-		}
 		
 		research_cost = 1.5
 		start_year = 2001
@@ -2113,6 +2105,10 @@ technologies = {
 				date > "2006.1.1"
 				factor = 3
 			}
+		}
+		on_research_complete = {
+			custom_effect_tooltip = ms98_mod_unlock_engines_4_tt
+			hidden_effect = { ms98_sync_faction_weapon_modules = yes }
 		}
 	}
 
@@ -2224,9 +2220,6 @@ technologies = {
 
 	suicide_charge = {
 
-		enable_equipment_modules = {
-			fixed_explosive_charge
-		}
 				
 		research_cost = 1.5 #Carrier Variant
 		start_year = 2001
@@ -2245,6 +2238,10 @@ technologies = {
 			factor = 0
 		}
 		################
+		on_research_complete = {
+			custom_effect_tooltip = ms98_mod_unlock_suicide_charge_tt
+			hidden_effect = { ms98_sync_faction_weapon_modules = yes }
+		}
 	}
 
 
@@ -2670,7 +2667,11 @@ technologies = {
 	ms98_air_gen5_plus_fighter = {
 		enable_equipments = {
 			small_plane_airframe_5
+			small_plane_cas_airframe_5
+			small_plane_naval_bomber_airframe_5
 			cv_small_plane_airframe_5
+			cv_small_plane_cas_airframe_5
+			cv_small_plane_naval_bomber_airframe_5
 		}
 		research_cost = 2.5
 		start_year = 2007
@@ -2710,6 +2711,8 @@ technologies = {
 	ms98_air_gen5_plus_strike = {
 		enable_equipments = {
 			medium_plane_airframe_5
+			medium_plane_fighter_airframe_5
+			medium_plane_scout_plane_airframe_5
 		}
 		research_cost = 2.5
 		start_year = 2007
@@ -2745,6 +2748,7 @@ technologies = {
 	ms98_air_gen5_plus_bomber = {
 		enable_equipments = {
 			large_plane_airframe_5
+			large_plane_maritime_patrol_plane_airframe_5
 		}
 		research_cost = 2.5
 		start_year = 2007
@@ -2770,6 +2774,7 @@ technologies = {
 		categories = {
 			heavy_air
 			cat_strategic_bomber
+			cat_maritime_patrol
 			air_equipment
 			mio_cat_all_heavy_aircraft_and_modules
 		}
@@ -3011,10 +3016,11 @@ technologies = {
 	ms98_air_gen6_fighter_2010 = {
 		enable_equipments = {
 			small_plane_airframe_6
+			small_plane_cas_airframe_6
+			small_plane_naval_bomber_airframe_6
 			cv_small_plane_airframe_6
-		}
-		enable_equipment_modules = {
-			ms98_jet_engine_gen6_3x
+			cv_small_plane_cas_airframe_6
+			cv_small_plane_naval_bomber_airframe_6
 		}
 		research_cost = 2.5
 		start_year = 2010
@@ -3047,11 +3053,17 @@ technologies = {
 		ai_will_do = {
 			base = 2
 		}
+		on_research_complete = {
+			custom_effect_tooltip = ms98_mod_unlock_ms98_air_gen6_fighter_2010_tt
+			hidden_effect = { ms98_sync_faction_weapon_modules = yes }
+		}
 	}
 
 	ms98_air_gen6_strike_2010 = {
 		enable_equipments = {
 			medium_plane_airframe_6
+			medium_plane_fighter_airframe_6
+			medium_plane_scout_plane_airframe_6
 		}
 		research_cost = 2.5
 		start_year = 2010
@@ -3092,6 +3104,7 @@ technologies = {
 	ms98_air_gen6_bomber_2010 = {
 		enable_equipments = {
 			large_plane_airframe_6
+			large_plane_maritime_patrol_plane_airframe_6
 		}
 		research_cost = 2.5
 		start_year = 2010
@@ -3113,6 +3126,7 @@ technologies = {
 		categories = {
 			heavy_air
 			cat_strategic_bomber
+			cat_maritime_patrol
 			air_equipment
 			mio_cat_all_heavy_aircraft_and_modules
 		}

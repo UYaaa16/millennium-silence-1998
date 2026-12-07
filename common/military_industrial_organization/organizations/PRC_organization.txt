@@ -1,29 +1,675 @@
-# Millennium Silence 1998 — Modern Chinese Defense Conglomerates (replaces 1936 PRC_organization.txt)
+# Millennium Silence 1998 — Modern Chinese Defense Conglomerates (22 Bespoke MIO Trees)
 
 # =========================================================
 # 装甲与坦克工业 (ARMOR & MBT)
 # =========================================================
 ms98_PRC_norinco_org = {
-	include = generic_medium_tank_organization
 	name = ms98_PRC_norinco_org
 	icon = GFX_idea_ms98_mio_norinco
 	allowed = { original_tag = PRC }
 	available = { always = yes }
-}
 
+	equipment_type = { mio_cat_eq_all_medium_tank }
+	research_categories = { mio_cat_tech_medium_armor_and_modules }
+
+	tree_header_text = {
+		text = ms98_mio_header_norinco_armor
+		x = 1
+	}
+	tree_header_text = {
+		text = ms98_mio_header_norinco_prod
+		x = 5
+	}
+	tree_header_text = {
+		text = ms98_mio_header_norinco_firepower
+		x = 8
+	}
+
+	initial_trait = {
+		name = ms98_mio_initial_trait_norinco
+		organization_modifier = {
+			military_industrial_organization_research_bonus = 0.08
+		}
+		production_bonus = {
+			production_efficiency_cap_factor = 0.04
+		}
+		equipment_bonus = {
+			soft_attack = 0.04
+			reliability = 0.04
+		}
+	}
+
+	trait = {
+		token = ms98_mio_norinco_sloped_composite
+		name = ms98_mio_norinco_sloped_composite
+		icon = GFX_generic_mio_department_icon_tank_medium_tank_armor
+		position = { x=1 y=0 }
+		equipment_bonus = {
+			armor_value = 0.06
+			defense = 0.05
+		}
+	}
+
+	trait = {
+		token = ms98_mio_norinco_torsion_bar_powerpack
+		name = ms98_mio_norinco_torsion_bar_powerpack
+		icon = GFX_generic_mio_trait_icon_maximum_speed
+		position = { x=0 y=1 }
+		relative_position_id = ms98_mio_norinco_sloped_composite
+		all_parents = { ms98_mio_norinco_sloped_composite }
+		equipment_bonus = {
+			maximum_speed = 0.06
+			reliability = 0.05
+		}
+	}
+
+	trait = {
+		token = ms98_mio_norinco_ztz96a_era_shield
+		name = ms98_mio_norinco_ztz96a_era_shield
+		icon = GFX_generic_mio_trait_icon_armor_value
+		position = { x=-1 y=1 }
+		relative_position_id = ms98_mio_norinco_torsion_bar_powerpack
+		all_parents = { ms98_mio_norinco_torsion_bar_powerpack }
+		mutually_exclusive = { ms98_mio_norinco_vt4_modular_mobility }
+		equipment_bonus = {
+			armor_value = 0.1
+			defense = 0.06
+		}
+	}
+
+	trait = {
+		token = ms98_mio_norinco_vt4_modular_mobility
+		name = ms98_mio_norinco_vt4_modular_mobility
+		icon = GFX_generic_mio_department_icon_tank_medium_tank_engine
+		position = { x=1 y=1 }
+		relative_position_id = ms98_mio_norinco_torsion_bar_powerpack
+		all_parents = { ms98_mio_norinco_torsion_bar_powerpack }
+		mutually_exclusive = { ms98_mio_norinco_ztz96a_era_shield }
+		equipment_bonus = {
+			maximum_speed = 0.08
+			breakthrough = 0.06
+		}
+	}
+
+	trait = {
+		token = ms98_mio_norinco_nbc_wet_stowage
+		name = ms98_mio_norinco_nbc_wet_stowage
+		icon = GFX_generic_mio_trait_icon_reliability
+		position = { x=0 y=2 }
+		relative_position_id = ms98_mio_norinco_torsion_bar_powerpack
+		any_parent = { ms98_mio_norinco_ztz96a_era_shield ms98_mio_norinco_vt4_modular_mobility }
+		equipment_bonus = {
+			reliability = 0.06
+			defense = 0.05
+		}
+	}
+
+	trait = {
+		token = ms98_mio_norinco_standardized_hull_jig
+		name = ms98_mio_norinco_standardized_hull_jig
+		icon = GFX_generic_mio_department_icon_tank_medium_tank_quality
+		position = { x=5 y=0 }
+		production_bonus = {
+			production_efficiency_gain_factor = 0.05
+		}
+		equipment_bonus = {
+			reliability = 0.04
+		}
+	}
+
+	trait = {
+		token = ms98_mio_norinco_chassis_component_common
+		name = ms98_mio_norinco_chassis_component_common
+		icon = GFX_generic_mio_trait_icon_efficiency_gain
+		position = { x=-1 y=1 }
+		relative_position_id = ms98_mio_norinco_standardized_hull_jig
+		any_parent = { ms98_mio_norinco_sloped_composite ms98_mio_norinco_standardized_hull_jig }
+		production_bonus = {
+			production_efficiency_gain_factor = 0.06
+			production_efficiency_cap_factor = 0.04
+		}
+	}
+
+	trait = {
+		token = ms98_mio_norinco_special_armor_smelting
+		name = ms98_mio_norinco_special_armor_smelting
+		icon = GFX_generic_mio_department_icon_tank_medium_tank_materials
+		position = { x=1 y=1 }
+		relative_position_id = ms98_mio_norinco_standardized_hull_jig
+		all_parents = { ms98_mio_norinco_standardized_hull_jig }
+		production_bonus = {
+			production_resource_need_factor = -0.08
+		}
+		equipment_bonus = {
+			armor_value = 0.04
+		}
+	}
+
+	trait = {
+		token = ms98_mio_norinco_digital_assembly_bay
+		name = ms98_mio_norinco_digital_assembly_bay
+		icon = GFX_generic_mio_department_icon_tank_medium_tank_production
+		position = { x=0 y=2 }
+		relative_position_id = ms98_mio_norinco_standardized_hull_jig
+		any_parent = { ms98_mio_norinco_chassis_component_common ms98_mio_norinco_special_armor_smelting }
+		organization_modifier = {
+			military_industrial_organization_design_team_assign_cost = -0.25
+		}
+		production_bonus = {
+			production_cost_factor = -0.06
+			production_capacity_factor = 0.06
+		}
+	}
+
+	trait = {
+		token = ms98_mio_norinco_war_mobilization_tank_hub
+		name = ms98_mio_norinco_war_mobilization_tank_hub
+		icon = GFX_generic_mio_department_icon_tank_medium_tank_line_efficiency
+		position = { x=0 y=1 }
+		relative_position_id = ms98_mio_norinco_digital_assembly_bay
+		all_parents = { ms98_mio_norinco_digital_assembly_bay }
+		organization_modifier = {
+			military_industrial_organization_funds_gain = 0.1
+		}
+		production_bonus = {
+			production_efficiency_cap_factor = 0.06
+			production_capacity_factor = 0.06
+		}
+	}
+
+	trait = {
+		token = ms98_mio_norinco_zpt98_125mm_smoothbore
+		name = ms98_mio_norinco_zpt98_125mm_smoothbore
+		icon = GFX_generic_mio_department_icon_tank_medium_tank_weapons
+		position = { x=8 y=0 }
+		equipment_bonus = {
+			soft_attack = 0.05
+			hard_attack = 0.08
+			ap_attack = 0.1
+		}
+	}
+
+	trait = {
+		token = ms98_mio_norinco_lower_reflect_stabilized_fcs
+		name = ms98_mio_norinco_lower_reflect_stabilized_fcs
+		icon = GFX_generic_mio_trait_icon_breakthrough
+		position = { x=-1 y=2 }
+		relative_position_id = ms98_mio_norinco_zpt98_125mm_smoothbore
+		all_parents = { ms98_mio_norinco_zpt98_125mm_smoothbore }
+		mutually_exclusive = { ms98_mio_norinco_gl125_gun_launched_atgm }
+		equipment_bonus = {
+			breakthrough = 0.08
+			soft_attack = 0.05
+		}
+	}
+
+	trait = {
+		token = ms98_mio_norinco_gl125_gun_launched_atgm
+		name = ms98_mio_norinco_gl125_gun_launched_atgm
+		icon = GFX_generic_mio_trait_icon_hard_attack
+		position = { x=1 y=2 }
+		relative_position_id = ms98_mio_norinco_zpt98_125mm_smoothbore
+		all_parents = { ms98_mio_norinco_zpt98_125mm_smoothbore }
+		mutually_exclusive = { ms98_mio_norinco_lower_reflect_stabilized_fcs }
+		equipment_bonus = {
+			hard_attack = 0.1
+			ap_attack = 0.12
+		}
+	}
+
+	trait = {
+		token = ms98_mio_norinco_bta4_du_apfsds
+		name = ms98_mio_norinco_bta4_du_apfsds
+		icon = GFX_generic_mio_trait_icon_ap_attack
+		position = { x=0 y=3 }
+		relative_position_id = ms98_mio_norinco_zpt98_125mm_smoothbore
+		any_parent = { ms98_mio_norinco_lower_reflect_stabilized_fcs ms98_mio_norinco_gl125_gun_launched_atgm }
+		equipment_bonus = {
+			ap_attack = 0.12
+			hard_attack = 0.08
+		}
+	}
+}
 ms98_PRC_factory_617_org = {
-	include = generic_heavy_tank_organization
 	name = ms98_PRC_factory_617_org
 	icon = GFX_idea_ms98_mio_617
 	allowed = { original_tag = PRC }
 	available = { always = yes }
-	equipment_type = {
-		mio_cat_eq_all_medium_tank
-		mio_cat_eq_all_heavy_tank
+
+	equipment_type = { mio_cat_eq_all_medium_tank mio_cat_eq_all_heavy_tank }
+	research_categories = { mio_cat_tech_medium_armor_and_modules mio_cat_tech_heavy_armor_and_modules }
+
+	tree_header_text = {
+		text = ms98_mio_header_617_armor
+		x = 1
 	}
-	research_categories = {
-		mio_cat_tech_medium_armor_and_modules
-		mio_cat_tech_heavy_armor_and_modules
+	tree_header_text = {
+		text = ms98_mio_header_617_prod
+		x = 5
+	}
+	tree_header_text = {
+		text = ms98_mio_header_617_firepower
+		x = 8
+	}
+
+	initial_trait = {
+		name = ms98_mio_initial_trait_617
+		organization_modifier = {
+			military_industrial_organization_research_bonus = 0.08
+		}
+		equipment_bonus = {
+			armor_value = 0.06
+			hard_attack = 0.05
+		}
+	}
+
+	trait = {
+		token = ms98_mio_617_heavy_composite_turret
+		name = ms98_mio_617_heavy_composite_turret
+		icon = GFX_generic_mio_department_icon_tank_heavy_tank_armor
+		position = { x=1 y=0 }
+		equipment_bonus = {
+			armor_value = 0.1
+			defense = 0.06
+		}
+	}
+
+	trait = {
+		token = ms98_mio_617_ch1000_transmission
+		name = ms98_mio_617_ch1000_transmission
+		icon = GFX_generic_mio_department_icon_tank_heavy_tank_engine
+		position = { x=0 y=1 }
+		relative_position_id = ms98_mio_617_heavy_composite_turret
+		all_parents = { ms98_mio_617_heavy_composite_turret }
+		equipment_bonus = {
+			reliability = 0.05
+			breakthrough = 0.05
+		}
+	}
+
+	trait = {
+		token = ms98_mio_617_fy4_heavy_era
+		name = ms98_mio_617_fy4_heavy_era
+		icon = GFX_generic_mio_trait_icon_armor_value
+		position = { x=-1 y=1 }
+		relative_position_id = ms98_mio_617_ch1000_transmission
+		all_parents = { ms98_mio_617_ch1000_transmission }
+		mutually_exclusive = { ms98_mio_617_150hb_1500hp_pack }
+		equipment_bonus = {
+			armor_value = 0.12
+			defense = 0.08
+		}
+	}
+
+	trait = {
+		token = ms98_mio_617_150hb_1500hp_pack
+		name = ms98_mio_617_150hb_1500hp_pack
+		icon = GFX_generic_mio_trait_icon_maximum_speed
+		position = { x=1 y=1 }
+		relative_position_id = ms98_mio_617_ch1000_transmission
+		all_parents = { ms98_mio_617_ch1000_transmission }
+		mutually_exclusive = { ms98_mio_617_fy4_heavy_era }
+		equipment_bonus = {
+			maximum_speed = 0.1
+			breakthrough = 0.08
+		}
+	}
+
+	trait = {
+		token = ms98_mio_617_battlefield_info_bus
+		name = ms98_mio_617_battlefield_info_bus
+		icon = GFX_generic_mio_department_icon_tank_heavy_tank_technology
+		position = { x=0 y=2 }
+		relative_position_id = ms98_mio_617_ch1000_transmission
+		any_parent = { ms98_mio_617_fy4_heavy_era ms98_mio_617_150hb_1500hp_pack }
+		equipment_bonus = {
+			breakthrough = 0.06
+			defense = 0.06
+		}
+	}
+
+	trait = {
+		token = ms98_mio_617_heavy_hull_machining
+		name = ms98_mio_617_heavy_hull_machining
+		icon = GFX_generic_mio_department_icon_tank_heavy_tank_quality
+		position = { x=5 y=0 }
+		equipment_bonus = {
+			reliability = 0.05
+		}
+	}
+
+	trait = {
+		token = ms98_mio_617_tungsten_ceramic_foundry
+		name = ms98_mio_617_tungsten_ceramic_foundry
+		icon = GFX_generic_mio_department_icon_tank_heavy_tank_materials
+		position = { x=-1 y=1 }
+		relative_position_id = ms98_mio_617_heavy_hull_machining
+		any_parent = { ms98_mio_617_heavy_composite_turret ms98_mio_617_heavy_hull_machining }
+		production_bonus = {
+			production_resource_need_factor = -0.08
+		}
+		equipment_bonus = {
+			armor_value = 0.05
+		}
+	}
+
+	trait = {
+		token = ms98_mio_617_modular_turret_line
+		name = ms98_mio_617_modular_turret_line
+		icon = GFX_generic_mio_trait_icon_efficiency_gain
+		position = { x=1 y=1 }
+		relative_position_id = ms98_mio_617_heavy_hull_machining
+		all_parents = { ms98_mio_617_heavy_hull_machining }
+		production_bonus = {
+			production_efficiency_gain_factor = 0.06
+		}
+	}
+
+	trait = {
+		token = ms98_mio_617_baotou_heavy_pulsed_line
+		name = ms98_mio_617_baotou_heavy_pulsed_line
+		icon = GFX_generic_mio_department_icon_tank_heavy_tank_production
+		position = { x=0 y=2 }
+		relative_position_id = ms98_mio_617_heavy_hull_machining
+		any_parent = { ms98_mio_617_tungsten_ceramic_foundry ms98_mio_617_modular_turret_line }
+		organization_modifier = {
+			military_industrial_organization_design_team_assign_cost = -0.25
+		}
+		production_bonus = {
+			production_cost_factor = -0.06
+			production_capacity_factor = 0.05
+		}
+	}
+
+	trait = {
+		token = ms98_mio_617_heavy_depot_overhaul
+		name = ms98_mio_617_heavy_depot_overhaul
+		icon = GFX_generic_mio_department_icon_tank_heavy_tank_line_efficiency
+		position = { x=0 y=1 }
+		relative_position_id = ms98_mio_617_baotou_heavy_pulsed_line
+		all_parents = { ms98_mio_617_baotou_heavy_pulsed_line }
+		production_bonus = {
+			production_efficiency_cap_factor = 0.08
+			production_capacity_factor = 0.05
+		}
+		equipment_bonus = {
+			reliability = 0.04
+		}
+	}
+
+	trait = {
+		token = ms98_mio_617_l50_125mm_high_pressure
+		name = ms98_mio_617_l50_125mm_high_pressure
+		icon = GFX_generic_mio_department_icon_tank_heavy_tank_weapons
+		position = { x=8 y=0 }
+		equipment_bonus = {
+			hard_attack = 0.08
+			ap_attack = 0.12
+			soft_attack = 0.04
+		}
+	}
+
+	trait = {
+		token = ms98_mio_617_hunter_killer_thermal
+		name = ms98_mio_617_hunter_killer_thermal
+		icon = GFX_generic_mio_trait_icon_breakthrough
+		position = { x=-1 y=2 }
+		relative_position_id = ms98_mio_617_l50_125mm_high_pressure
+		all_parents = { ms98_mio_617_l50_125mm_high_pressure }
+		mutually_exclusive = { ms98_mio_617_active_laser_dazzler }
+		equipment_bonus = {
+			breakthrough = 0.1
+			soft_attack = 0.06
+		}
+	}
+
+	trait = {
+		token = ms98_mio_617_active_laser_dazzler
+		name = ms98_mio_617_active_laser_dazzler
+		icon = GFX_generic_mio_trait_icon_defense
+		position = { x=1 y=2 }
+		relative_position_id = ms98_mio_617_l50_125mm_high_pressure
+		all_parents = { ms98_mio_617_l50_125mm_high_pressure }
+		mutually_exclusive = { ms98_mio_617_hunter_killer_thermal }
+		equipment_bonus = {
+			defense = 0.08
+			reliability = 0.05
+			hard_attack = 0.05
+		}
+	}
+
+	trait = {
+		token = ms98_mio_617_dtc10_apfsds
+		name = ms98_mio_617_dtc10_apfsds
+		icon = GFX_generic_mio_trait_icon_ap_attack
+		position = { x=0 y=3 }
+		relative_position_id = ms98_mio_617_l50_125mm_high_pressure
+		any_parent = { ms98_mio_617_hunter_killer_thermal ms98_mio_617_active_laser_dazzler }
+		equipment_bonus = {
+			ap_attack = 0.15
+			hard_attack = 0.12
+		}
+	}
+}
+ms98_PRC_jianglu_light_tank_org = {
+	name = ms98_PRC_jianglu_light_tank_org
+	icon = GFX_idea_ms98_mio_light_tank
+	allowed = { original_tag = PRC }
+	available = { always = yes }
+
+	equipment_type = { mio_cat_eq_all_light_tank }
+	research_categories = { mio_cat_tech_light_armor_and_modules }
+
+	tree_header_text = {
+		text = ms98_mio_header_light_mobility
+		x = 1
+	}
+	tree_header_text = {
+		text = ms98_mio_header_light_prod
+		x = 5
+	}
+	tree_header_text = {
+		text = ms98_mio_header_light_firepower
+		x = 8
+	}
+
+	initial_trait = {
+		name = ms98_mio_initial_trait_jianglu
+		organization_modifier = {
+			military_industrial_organization_research_bonus = 0.08
+		}
+		equipment_bonus = {
+			maximum_speed = 0.08
+			reliability = 0.04
+		}
+	}
+
+	trait = {
+		token = ms98_mio_light_hydropneumatic_susp
+		name = ms98_mio_light_hydropneumatic_susp
+		icon = GFX_generic_mio_department_icon_tank_light_tank_engine
+		position = { x=1 y=0 }
+		equipment_bonus = {
+			maximum_speed = 0.08
+			reliability = 0.05
+		}
+	}
+
+	trait = {
+		token = ms98_mio_light_aluminum_titanium_hull
+		name = ms98_mio_light_aluminum_titanium_hull
+		icon = GFX_generic_mio_department_icon_tank_light_tank_armor
+		position = { x=0 y=1 }
+		relative_position_id = ms98_mio_light_hydropneumatic_susp
+		all_parents = { ms98_mio_light_hydropneumatic_susp }
+		equipment_bonus = {
+			armor_value = 0.08
+			maximum_speed = 0.04
+		}
+	}
+
+	trait = {
+		token = ms98_mio_light_ztq15_dual_turbo
+		name = ms98_mio_light_ztq15_dual_turbo
+		icon = GFX_generic_mio_trait_icon_maximum_speed
+		position = { x=-1 y=1 }
+		relative_position_id = ms98_mio_light_aluminum_titanium_hull
+		all_parents = { ms98_mio_light_aluminum_titanium_hull }
+		mutually_exclusive = { ms98_mio_light_ztd05_planing_waterjet }
+		equipment_bonus = {
+			maximum_speed = 0.12
+			breakthrough = 0.06
+		}
+	}
+
+	trait = {
+		token = ms98_mio_light_ztd05_planing_waterjet
+		name = ms98_mio_light_ztd05_planing_waterjet
+		icon = GFX_generic_mio_trait_icon_breakthrough
+		position = { x=1 y=1 }
+		relative_position_id = ms98_mio_light_aluminum_titanium_hull
+		all_parents = { ms98_mio_light_aluminum_titanium_hull }
+		mutually_exclusive = { ms98_mio_light_ztq15_dual_turbo }
+		equipment_bonus = {
+			breakthrough = 0.1
+			defense = 0.06
+		}
+	}
+
+	trait = {
+		token = ms98_mio_light_airlift_deployable
+		name = ms98_mio_light_airlift_deployable
+		icon = GFX_generic_mio_trait_icon_reliability
+		position = { x=0 y=2 }
+		relative_position_id = ms98_mio_light_aluminum_titanium_hull
+		any_parent = { ms98_mio_light_ztq15_dual_turbo ms98_mio_light_ztd05_planing_waterjet }
+		equipment_bonus = {
+			reliability = 0.08
+			fuel_consumption = -0.06
+		}
+	}
+
+	trait = {
+		token = ms98_mio_light_light_alloy_welding
+		name = ms98_mio_light_light_alloy_welding
+		icon = GFX_generic_mio_department_icon_tank_light_tank_quality
+		position = { x=5 y=0 }
+		equipment_bonus = {
+			reliability = 0.05
+		}
+	}
+
+	trait = {
+		token = ms98_mio_light_standardized_light_turret
+		name = ms98_mio_light_standardized_light_turret
+		icon = GFX_generic_mio_trait_icon_efficiency_gain
+		position = { x=-1 y=1 }
+		relative_position_id = ms98_mio_light_light_alloy_welding
+		any_parent = { ms98_mio_light_hydropneumatic_susp ms98_mio_light_light_alloy_welding }
+		production_bonus = {
+			production_efficiency_gain_factor = 0.06
+			production_efficiency_cap_factor = 0.05
+		}
+	}
+
+	trait = {
+		token = ms98_mio_light_light_composite_tile
+		name = ms98_mio_light_light_composite_tile
+		icon = GFX_generic_mio_department_icon_tank_light_tank_materials
+		position = { x=1 y=1 }
+		relative_position_id = ms98_mio_light_light_alloy_welding
+		all_parents = { ms98_mio_light_light_alloy_welding }
+		production_bonus = {
+			production_resource_need_factor = -0.08
+		}
+		equipment_bonus = {
+			armor_value = 0.06
+		}
+	}
+
+	trait = {
+		token = ms98_mio_light_jianglu_flexible_line
+		name = ms98_mio_light_jianglu_flexible_line
+		icon = GFX_generic_mio_department_icon_tank_light_tank_production
+		position = { x=0 y=2 }
+		relative_position_id = ms98_mio_light_light_alloy_welding
+		any_parent = { ms98_mio_light_standardized_light_turret ms98_mio_light_light_composite_tile }
+		organization_modifier = {
+			military_industrial_organization_design_team_assign_cost = -0.25
+		}
+		production_bonus = {
+			production_cost_factor = -0.07
+			production_capacity_factor = 0.06
+		}
+	}
+
+	trait = {
+		token = ms98_mio_light_expeditionary_mass_build
+		name = ms98_mio_light_expeditionary_mass_build
+		icon = GFX_generic_mio_department_icon_tank_light_tank_line_efficiency
+		position = { x=0 y=1 }
+		relative_position_id = ms98_mio_light_jianglu_flexible_line
+		all_parents = { ms98_mio_light_jianglu_flexible_line }
+		organization_modifier = {
+			military_industrial_organization_funds_gain = 0.1
+		}
+		production_bonus = {
+			production_efficiency_cap_factor = 0.08
+			production_capacity_factor = 0.06
+		}
+	}
+
+	trait = {
+		token = ms98_mio_light_105mm_high_pressure_gun
+		name = ms98_mio_light_105mm_high_pressure_gun
+		icon = GFX_generic_mio_department_icon_tank_light_tank_weapons
+		position = { x=8 y=0 }
+		equipment_bonus = {
+			soft_attack = 0.06
+			hard_attack = 0.08
+			ap_attack = 0.1
+		}
+	}
+
+	trait = {
+		token = ms98_mio_light_bustle_autoloader_he
+		name = ms98_mio_light_bustle_autoloader_he
+		icon = GFX_generic_mio_trait_icon_soft_attack
+		position = { x=-1 y=2 }
+		relative_position_id = ms98_mio_light_105mm_high_pressure_gun
+		all_parents = { ms98_mio_light_105mm_high_pressure_gun }
+		mutually_exclusive = { ms98_mio_light_105mm_gun_atgm_apfsds }
+		equipment_bonus = {
+			soft_attack = 0.1
+			breakthrough = 0.06
+		}
+	}
+
+	trait = {
+		token = ms98_mio_light_105mm_gun_atgm_apfsds
+		name = ms98_mio_light_105mm_gun_atgm_apfsds
+		icon = GFX_generic_mio_trait_icon_ap_attack
+		position = { x=1 y=2 }
+		relative_position_id = ms98_mio_light_105mm_high_pressure_gun
+		all_parents = { ms98_mio_light_105mm_high_pressure_gun }
+		mutually_exclusive = { ms98_mio_light_bustle_autoloader_he }
+		equipment_bonus = {
+			hard_attack = 0.12
+			ap_attack = 0.14
+		}
+	}
+
+	trait = {
+		token = ms98_mio_light_rcws_panoramic_sight
+		name = ms98_mio_light_rcws_panoramic_sight
+		icon = GFX_generic_mio_department_icon_tank_light_tank_technology
+		position = { x=0 y=3 }
+		relative_position_id = ms98_mio_light_105mm_high_pressure_gun
+		any_parent = { ms98_mio_light_bustle_autoloader_he ms98_mio_light_105mm_gun_atgm_apfsds }
+		equipment_bonus = {
+			breakthrough = 0.06
+			defense = 0.08
+		}
 	}
 }
 
@@ -31,79 +677,1752 @@ ms98_PRC_factory_617_org = {
 # 船舶与核潜艇工业 (NAVAL & SHIPBUILDING)
 # =========================================================
 ms98_PRC_cssc_jiangnan_org = {
-	include = generic_task_force_ship_organization
 	name = ms98_PRC_cssc_jiangnan_org
 	icon = GFX_idea_ms98_mio_cssc
 	allowed = { original_tag = PRC }
 	available = { always = yes }
-}
 
+	equipment_type = { mio_cat_eq_all_carrier mio_cat_eq_all_cruiser mio_cat_eq_all_destroyer }
+	research_categories = { mio_cat_tech_all_carrier_and_modules mio_cat_tech_all_cruiser_and_modules mio_cat_tech_all_destroyer_and_modules }
+
+	tree_header_text = {
+		text = ms98_mio_header_cssc_hull
+		x = 1
+	}
+	tree_header_text = {
+		text = ms98_mio_header_cssc_yard
+		x = 5
+	}
+	tree_header_text = {
+		text = ms98_mio_header_cssc_aegis
+		x = 8
+	}
+
+	initial_trait = {
+		name = ms98_mio_initial_trait_cssc
+		organization_modifier = {
+			military_industrial_organization_research_bonus = 0.08
+		}
+		equipment_bonus = {
+			anti_air_attack = 0.05
+			naval_speed = 0.04
+		}
+	}
+
+	trait = {
+		token = ms98_mio_cssc_stealth_flared_hull
+		name = ms98_mio_cssc_stealth_flared_hull
+		icon = GFX_generic_mio_department_icon_ship_screen_ship_armor
+		position = { x=1 y=0 }
+		equipment_bonus = {
+			max_strength = 0.06
+			armor_value = 0.06
+		}
+	}
+
+	trait = {
+		token = ms98_mio_cssc_qc280_gas_turbine
+		name = ms98_mio_cssc_qc280_gas_turbine
+		icon = GFX_generic_mio_department_icon_ship_screen_ship_engine
+		position = { x=0 y=1 }
+		relative_position_id = ms98_mio_cssc_stealth_flared_hull
+		all_parents = { ms98_mio_cssc_stealth_flared_hull }
+		equipment_bonus = {
+			naval_speed = 0.08
+			naval_range = 0.06
+		}
+	}
+
+	trait = {
+		token = ms98_mio_cssc_integrated_electric_drive
+		name = ms98_mio_cssc_integrated_electric_drive
+		icon = GFX_generic_mio_trait_icon_naval_speed
+		position = { x=-1 y=1 }
+		relative_position_id = ms98_mio_cssc_qc280_gas_turbine
+		all_parents = { ms98_mio_cssc_qc280_gas_turbine }
+		mutually_exclusive = { ms98_mio_cssc_far_seas_endurance }
+		equipment_bonus = {
+			naval_speed = 0.08
+			fuel_consumption = -0.08
+		}
+	}
+
+	trait = {
+		token = ms98_mio_cssc_far_seas_endurance
+		name = ms98_mio_cssc_far_seas_endurance
+		icon = GFX_generic_mio_trait_icon_naval_range
+		position = { x=1 y=1 }
+		relative_position_id = ms98_mio_cssc_qc280_gas_turbine
+		all_parents = { ms98_mio_cssc_qc280_gas_turbine }
+		mutually_exclusive = { ms98_mio_cssc_integrated_electric_drive }
+		equipment_bonus = {
+			naval_range = 0.12
+			max_strength = 0.05
+		}
+	}
+
+	trait = {
+		token = ms98_mio_cssc_damage_control_automation
+		name = ms98_mio_cssc_damage_control_automation
+		icon = GFX_generic_mio_department_icon_ship_capital_ship_armor
+		position = { x=0 y=2 }
+		relative_position_id = ms98_mio_cssc_qc280_gas_turbine
+		any_parent = { ms98_mio_cssc_integrated_electric_drive ms98_mio_cssc_far_seas_endurance }
+		equipment_bonus = {
+			max_strength = 0.08
+			armor_value = 0.06
+		}
+	}
+
+	trait = {
+		token = ms98_mio_cssc_digital_3d_lofting
+		name = ms98_mio_cssc_digital_3d_lofting
+		icon = GFX_generic_mio_department_icon_ship_general_quality
+		position = { x=5 y=0 }
+		organization_modifier = {
+			military_industrial_organization_research_bonus = 0.05
+		}
+	}
+
+	trait = {
+		token = ms98_mio_cssc_modular_block_outfitting
+		name = ms98_mio_cssc_modular_block_outfitting
+		icon = GFX_generic_mio_department_icon_ship_general_production
+		position = { x=-1 y=1 }
+		relative_position_id = ms98_mio_cssc_digital_3d_lofting
+		any_parent = { ms98_mio_cssc_stealth_flared_hull ms98_mio_cssc_digital_3d_lofting }
+		production_bonus = {
+			production_efficiency_gain_factor = 0.06
+			production_efficiency_cap_factor = 0.05
+		}
+	}
+
+	trait = {
+		token = ms98_mio_cssc_naval_steel_supply
+		name = ms98_mio_cssc_naval_steel_supply
+		icon = GFX_generic_mio_department_icon_ship_general_materials
+		position = { x=1 y=1 }
+		relative_position_id = ms98_mio_cssc_digital_3d_lofting
+		all_parents = { ms98_mio_cssc_digital_3d_lofting }
+		production_bonus = {
+			production_resource_need_factor = -0.08
+		}
+	}
+
+	trait = {
+		token = ms98_mio_cssc_changxing_drydock_complex
+		name = ms98_mio_cssc_changxing_drydock_complex
+		icon = GFX_generic_mio_department_icon_ship_screen_ship_production
+		position = { x=0 y=2 }
+		relative_position_id = ms98_mio_cssc_digital_3d_lofting
+		any_parent = { ms98_mio_cssc_modular_block_outfitting ms98_mio_cssc_naval_steel_supply }
+		production_bonus = {
+			production_cost_factor = -0.06
+			production_capacity_factor = 0.08
+		}
+	}
+
+	trait = {
+		token = ms98_mio_cssc_parallel_aegis_serial
+		name = ms98_mio_cssc_parallel_aegis_serial
+		icon = GFX_generic_mio_trait_icon_production_capacity
+		position = { x=0 y=1 }
+		relative_position_id = ms98_mio_cssc_changxing_drydock_complex
+		all_parents = { ms98_mio_cssc_changxing_drydock_complex }
+		organization_modifier = {
+			military_industrial_organization_funds_gain = 0.1
+		}
+		production_bonus = {
+			production_capacity_factor = 0.08
+		}
+	}
+
+	trait = {
+		token = ms98_mio_cssc_type346_aesa_radar
+		name = ms98_mio_cssc_type346_aesa_radar
+		icon = GFX_generic_mio_department_icon_ship_screen_ship_weapons
+		position = { x=8 y=0 }
+		equipment_bonus = {
+			anti_air_attack = 0.1
+			naval_light_gun_hit_chance_factor = 0.06
+		}
+	}
+
+	trait = {
+		token = ms98_mio_cssc_universal_vls_yj18
+		name = ms98_mio_cssc_universal_vls_yj18
+		icon = GFX_generic_mio_trait_icon_lg_attack
+		position = { x=-1 y=2 }
+		relative_position_id = ms98_mio_cssc_type346_aesa_radar
+		all_parents = { ms98_mio_cssc_type346_aesa_radar }
+		mutually_exclusive = { ms98_mio_cssc_emals_carrier_deck }
+		equipment_bonus = {
+			lg_attack = 0.12
+			lg_armor_piercing = 0.1
+		}
+	}
+
+	trait = {
+		token = ms98_mio_cssc_emals_carrier_deck
+		name = ms98_mio_cssc_emals_carrier_deck
+		icon = GFX_generic_mio_department_icon_ship_carrier_weapons
+		position = { x=1 y=2 }
+		relative_position_id = ms98_mio_cssc_type346_aesa_radar
+		all_parents = { ms98_mio_cssc_type346_aesa_radar }
+		mutually_exclusive = { ms98_mio_cssc_universal_vls_yj18 }
+		equipment_bonus = {
+			anti_air_attack = 0.08
+			hg_attack = 0.08
+			naval_speed = 0.04
+		}
+	}
+
+	trait = {
+		token = ms98_mio_cssc_hhq9b_fleet_air_defense
+		name = ms98_mio_cssc_hhq9b_fleet_air_defense
+		icon = GFX_generic_mio_trait_icon_anti_air_attack
+		position = { x=0 y=3 }
+		relative_position_id = ms98_mio_cssc_type346_aesa_radar
+		any_parent = { ms98_mio_cssc_universal_vls_yj18 ms98_mio_cssc_emals_carrier_deck }
+		equipment_bonus = {
+			anti_air_attack = 0.14
+			max_strength = 0.04
+		}
+	}
+}
 ms98_PRC_dsic_dalian_org = {
-	include = generic_battle_line_ship_organization
 	name = ms98_PRC_dsic_dalian_org
 	icon = GFX_idea_ms98_mio_dsic
 	allowed = { original_tag = PRC }
 	available = { always = yes }
-}
 
+	equipment_type = { mio_cat_eq_all_battleship mio_cat_eq_all_cruiser mio_cat_eq_all_carrier }
+	research_categories = { mio_cat_tech_all_capital_ship_and_modules mio_cat_tech_all_cruiser_and_modules mio_cat_tech_all_carrier_and_modules }
+
+	tree_header_text = {
+		text = ms98_mio_header_dsic_capital
+		x = 1
+	}
+	tree_header_text = {
+		text = ms98_mio_header_dsic_yard
+		x = 5
+	}
+	tree_header_text = {
+		text = ms98_mio_header_dsic_weapons
+		x = 8
+	}
+
+	initial_trait = {
+		name = ms98_mio_initial_trait_dsic
+		organization_modifier = {
+			military_industrial_organization_research_bonus = 0.08
+		}
+		equipment_bonus = {
+			armor_value = 0.06
+			hg_attack = 0.05
+		}
+	}
+
+	trait = {
+		token = ms98_mio_dsic_mega_hull_blast_steel
+		name = ms98_mio_dsic_mega_hull_blast_steel
+		icon = GFX_generic_mio_department_icon_ship_capital_ship_armor
+		position = { x=1 y=0 }
+		equipment_bonus = {
+			armor_value = 0.1
+			max_strength = 0.08
+		}
+	}
+
+	trait = {
+		token = ms98_mio_dsic_integrated_rf_mast
+		name = ms98_mio_dsic_integrated_rf_mast
+		icon = GFX_generic_mio_department_icon_ship_capital_ship_utility
+		position = { x=0 y=1 }
+		relative_position_id = ms98_mio_dsic_mega_hull_blast_steel
+		all_parents = { ms98_mio_dsic_mega_hull_blast_steel }
+		equipment_bonus = {
+			anti_air_attack = 0.06
+			naval_light_gun_hit_chance_factor = 0.05
+		}
+	}
+
+	trait = {
+		token = ms98_mio_dsic_double_hull_torpedo_bulge
+		name = ms98_mio_dsic_double_hull_torpedo_bulge
+		icon = GFX_generic_mio_trait_icon_armor_value
+		position = { x=-1 y=1 }
+		relative_position_id = ms98_mio_dsic_integrated_rf_mast
+		all_parents = { ms98_mio_dsic_integrated_rf_mast }
+		mutually_exclusive = { ms98_mio_dsic_nuclear_steam_turbine }
+		equipment_bonus = {
+			armor_value = 0.1
+			naval_torpedo_enemy_critical_chance_factor = -0.25
+		}
+	}
+
+	trait = {
+		token = ms98_mio_dsic_nuclear_steam_turbine
+		name = ms98_mio_dsic_nuclear_steam_turbine
+		icon = GFX_generic_mio_department_icon_ship_capital_ship_engine
+		position = { x=1 y=1 }
+		relative_position_id = ms98_mio_dsic_integrated_rf_mast
+		all_parents = { ms98_mio_dsic_integrated_rf_mast }
+		mutually_exclusive = { ms98_mio_dsic_double_hull_torpedo_bulge }
+		equipment_bonus = {
+			naval_speed = 0.08
+			naval_range = 0.08
+		}
+	}
+
+	trait = {
+		token = ms98_mio_dsic_flagship_command_center
+		name = ms98_mio_dsic_flagship_command_center
+		icon = GFX_generic_mio_department_icon_ship_carrier
+		position = { x=0 y=2 }
+		relative_position_id = ms98_mio_dsic_integrated_rf_mast
+		any_parent = { ms98_mio_dsic_double_hull_torpedo_bulge ms98_mio_dsic_nuclear_steam_turbine }
+		equipment_bonus = {
+			max_strength = 0.08
+			anti_air_attack = 0.06
+		}
+	}
+
+	trait = {
+		token = ms98_mio_dsic_heavy_gantry_crane
+		name = ms98_mio_dsic_heavy_gantry_crane
+		icon = GFX_generic_mio_department_icon_ship_capital_ship_quality
+		position = { x=5 y=0 }
+		equipment_bonus = {
+			max_strength = 0.05
+		}
+	}
+
+	trait = {
+		token = ms98_mio_dsic_carrier_flight_deck_coating
+		name = ms98_mio_dsic_carrier_flight_deck_coating
+		icon = GFX_generic_mio_department_icon_ship_carrier_materials
+		position = { x=-1 y=1 }
+		relative_position_id = ms98_mio_dsic_heavy_gantry_crane
+		any_parent = { ms98_mio_dsic_mega_hull_blast_steel ms98_mio_dsic_heavy_gantry_crane }
+		production_bonus = {
+			production_resource_need_factor = -0.06
+		}
+		equipment_bonus = {
+			armor_value = 0.04
+		}
+	}
+
+	trait = {
+		token = ms98_mio_dsic_parallel_hull_blocks
+		name = ms98_mio_dsic_parallel_hull_blocks
+		icon = GFX_generic_mio_trait_icon_efficiency_gain
+		position = { x=1 y=1 }
+		relative_position_id = ms98_mio_dsic_heavy_gantry_crane
+		all_parents = { ms98_mio_dsic_heavy_gantry_crane }
+		production_bonus = {
+			production_efficiency_gain_factor = 0.06
+		}
+	}
+
+	trait = {
+		token = ms98_mio_dsic_dalian_super_drydock
+		name = ms98_mio_dsic_dalian_super_drydock
+		icon = GFX_generic_mio_department_icon_ship_capital_ship_production
+		position = { x=0 y=2 }
+		relative_position_id = ms98_mio_dsic_heavy_gantry_crane
+		any_parent = { ms98_mio_dsic_carrier_flight_deck_coating ms98_mio_dsic_parallel_hull_blocks }
+		production_bonus = {
+			production_cost_factor = -0.06
+			production_capacity_factor = 0.07
+		}
+	}
+
+	trait = {
+		token = ms98_mio_dsic_heavy_fleet_refit_base
+		name = ms98_mio_dsic_heavy_fleet_refit_base
+		icon = GFX_generic_mio_department_icon_facilities
+		position = { x=0 y=1 }
+		relative_position_id = ms98_mio_dsic_dalian_super_drydock
+		all_parents = { ms98_mio_dsic_dalian_super_drydock }
+		organization_modifier = {
+			military_industrial_organization_funds_gain = 0.1
+		}
+		production_bonus = {
+			production_capacity_factor = 0.06
+		}
+	}
+
+	trait = {
+		token = ms98_mio_dsic_112_cell_heavy_vls
+		name = ms98_mio_dsic_112_cell_heavy_vls
+		icon = GFX_generic_mio_department_icon_ship_capital_ship_weapons
+		position = { x=8 y=0 }
+		equipment_bonus = {
+			hg_attack = 0.1
+			lg_attack = 0.08
+			anti_air_attack = 0.06
+		}
+	}
+
+	trait = {
+		token = ms98_mio_dsic_yj21_hypersonic_ashm
+		name = ms98_mio_dsic_yj21_hypersonic_ashm
+		icon = GFX_generic_mio_trait_icon_hg_attack
+		position = { x=-1 y=2 }
+		relative_position_id = ms98_mio_dsic_112_cell_heavy_vls
+		all_parents = { ms98_mio_dsic_112_cell_heavy_vls }
+		mutually_exclusive = { ms98_mio_dsic_hq19_midcourse_abm }
+		equipment_bonus = {
+			hg_attack = 0.14
+			hg_armor_piercing = 0.15
+		}
+	}
+
+	trait = {
+		token = ms98_mio_dsic_hq19_midcourse_abm
+		name = ms98_mio_dsic_hq19_midcourse_abm
+		icon = GFX_generic_mio_trait_icon_anti_air_attack
+		position = { x=1 y=2 }
+		relative_position_id = ms98_mio_dsic_112_cell_heavy_vls
+		all_parents = { ms98_mio_dsic_112_cell_heavy_vls }
+		mutually_exclusive = { ms98_mio_dsic_yj21_hypersonic_ashm }
+		equipment_bonus = {
+			anti_air_attack = 0.15
+			max_strength = 0.05
+		}
+	}
+
+	trait = {
+		token = ms98_mio_dsic_130mm_h_pj38_rail_ready
+		name = ms98_mio_dsic_130mm_h_pj38_rail_ready
+		icon = GFX_generic_mio_trait_icon_lg_attack
+		position = { x=0 y=3 }
+		relative_position_id = ms98_mio_dsic_112_cell_heavy_vls
+		any_parent = { ms98_mio_dsic_yj21_hypersonic_ashm ms98_mio_dsic_hq19_midcourse_abm }
+		equipment_bonus = {
+			lg_attack = 0.1
+			anti_air_attack = 0.08
+		}
+	}
+}
 ms98_PRC_bohai_sub_org = {
-	include = generic_submarine_organization
 	name = ms98_PRC_bohai_sub_org
 	icon = GFX_idea_ms98_mio_bohai
 	allowed = { original_tag = PRC }
 	available = { always = yes }
+
+	equipment_type = { ship_hull_submarine }
+	research_categories = { mio_cat_tech_all_submarine_and_modules }
+
+	tree_header_text = {
+		text = ms98_mio_header_bohai_stealth
+		x = 1
+	}
+	tree_header_text = {
+		text = ms98_mio_header_bohai_yard
+		x = 5
+	}
+	tree_header_text = {
+		text = ms98_mio_header_bohai_torpedo
+		x = 8
+	}
+
+	initial_trait = {
+		name = ms98_mio_initial_trait_bohai
+		organization_modifier = {
+			military_industrial_organization_research_bonus = 0.08
+		}
+		equipment_bonus = {
+			sub_visibility = -0.05
+			torpedo_attack = 0.05
+		}
+	}
+
+	trait = {
+		token = ms98_mio_bohai_anechoic_tiles_raft
+		name = ms98_mio_bohai_anechoic_tiles_raft
+		icon = GFX_generic_mio_department_icon_ship_submarine_survivability
+		position = { x=1 y=0 }
+		equipment_bonus = {
+			sub_visibility = -0.1
+		}
+	}
+
+	trait = {
+		token = ms98_mio_bohai_980mpa_pressure_hull
+		name = ms98_mio_bohai_980mpa_pressure_hull
+		icon = GFX_generic_mio_department_icon_ship_submarine_armor
+		position = { x=0 y=1 }
+		relative_position_id = ms98_mio_bohai_anechoic_tiles_raft
+		all_parents = { ms98_mio_bohai_anechoic_tiles_raft }
+		equipment_bonus = {
+			max_strength = 0.1
+			sub_visibility = -0.04
+		}
+	}
+
+	trait = {
+		token = ms98_mio_bohai_natural_circ_reactor_pumpjet
+		name = ms98_mio_bohai_natural_circ_reactor_pumpjet
+		icon = GFX_generic_mio_department_icon_ship_submarine_engine
+		position = { x=-1 y=1 }
+		relative_position_id = ms98_mio_bohai_980mpa_pressure_hull
+		all_parents = { ms98_mio_bohai_980mpa_pressure_hull }
+		mutually_exclusive = { ms98_mio_bohai_stirling_aip_diesel }
+		equipment_bonus = {
+			naval_speed = 0.12
+			sub_visibility = -0.08
+			naval_range = 0.15
+		}
+	}
+
+	trait = {
+		token = ms98_mio_bohai_stirling_aip_diesel
+		name = ms98_mio_bohai_stirling_aip_diesel
+		icon = GFX_generic_mio_trait_icon_sub_visibility
+		position = { x=1 y=1 }
+		relative_position_id = ms98_mio_bohai_980mpa_pressure_hull
+		all_parents = { ms98_mio_bohai_980mpa_pressure_hull }
+		mutually_exclusive = { ms98_mio_bohai_natural_circ_reactor_pumpjet }
+		equipment_bonus = {
+			sub_visibility = -0.12
+			build_cost_ic = -0.05
+		}
+	}
+
+	trait = {
+		token = ms98_mio_bohai_conformal_array_sonar
+		name = ms98_mio_bohai_conformal_array_sonar
+		icon = GFX_generic_mio_department_icon_ship_submarine_utility
+		position = { x=0 y=2 }
+		relative_position_id = ms98_mio_bohai_980mpa_pressure_hull
+		any_parent = { ms98_mio_bohai_natural_circ_reactor_pumpjet ms98_mio_bohai_stirling_aip_diesel }
+		equipment_bonus = {
+			surface_detection = 0.12
+			sub_visibility = -0.05
+		}
+	}
+
+	trait = {
+		token = ms98_mio_bohai_ring_frame_precision
+		name = ms98_mio_bohai_ring_frame_precision
+		icon = GFX_generic_mio_department_icon_ship_submarine_quality
+		position = { x=5 y=0 }
+		equipment_bonus = {
+			max_strength = 0.06
+		}
+	}
+
+	trait = {
+		token = ms98_mio_bohai_modular_nuclear_comp
+		name = ms98_mio_bohai_modular_nuclear_comp
+		icon = GFX_generic_mio_trait_icon_efficiency_gain
+		position = { x=-1 y=1 }
+		relative_position_id = ms98_mio_bohai_ring_frame_precision
+		any_parent = { ms98_mio_bohai_anechoic_tiles_raft ms98_mio_bohai_ring_frame_precision }
+		production_bonus = {
+			production_efficiency_gain_factor = 0.06
+			production_efficiency_cap_factor = 0.05
+		}
+	}
+
+	trait = {
+		token = ms98_mio_bohai_acoustic_materials_plant
+		name = ms98_mio_bohai_acoustic_materials_plant
+		icon = GFX_generic_mio_department_icon_ship_submarine_materials
+		position = { x=1 y=1 }
+		relative_position_id = ms98_mio_bohai_ring_frame_precision
+		all_parents = { ms98_mio_bohai_ring_frame_precision }
+		production_bonus = {
+			production_resource_need_factor = -0.08
+		}
+	}
+
+	trait = {
+		token = ms98_mio_bohai_huludao_covered_berth
+		name = ms98_mio_bohai_huludao_covered_berth
+		icon = GFX_generic_mio_department_icon_ship_submarine_production
+		position = { x=0 y=2 }
+		relative_position_id = ms98_mio_bohai_ring_frame_precision
+		any_parent = { ms98_mio_bohai_modular_nuclear_comp ms98_mio_bohai_acoustic_materials_plant }
+		production_bonus = {
+			production_cost_factor = -0.08
+			production_capacity_factor = 0.08
+		}
+	}
+
+	trait = {
+		token = ms98_mio_bohai_strategic_sub_surge
+		name = ms98_mio_bohai_strategic_sub_surge
+		icon = GFX_generic_mio_trait_icon_production_capacity
+		position = { x=0 y=1 }
+		relative_position_id = ms98_mio_bohai_huludao_covered_berth
+		all_parents = { ms98_mio_bohai_huludao_covered_berth }
+		organization_modifier = {
+			military_industrial_organization_funds_gain = 0.1
+		}
+		production_bonus = {
+			production_capacity_factor = 0.08
+		}
+	}
+
+	trait = {
+		token = ms98_mio_bohai_low_noise_hydraulic_tubes
+		name = ms98_mio_bohai_low_noise_hydraulic_tubes
+		icon = GFX_generic_mio_department_icon_ship_submarine_weapons
+		position = { x=8 y=0 }
+		equipment_bonus = {
+			torpedo_attack = 0.08
+			sub_visibility = -0.04
+		}
+	}
+
+	trait = {
+		token = ms98_mio_bohai_yu6_yu10_wire_torpedo
+		name = ms98_mio_bohai_yu6_yu10_wire_torpedo
+		icon = GFX_generic_mio_trait_icon_torpedo_attack
+		position = { x=-1 y=2 }
+		relative_position_id = ms98_mio_bohai_low_noise_hydraulic_tubes
+		all_parents = { ms98_mio_bohai_low_noise_hydraulic_tubes }
+		mutually_exclusive = { ms98_mio_bohai_yj18b_slbm_vertical }
+		equipment_bonus = {
+			torpedo_attack = 0.14
+			surface_visibility = -0.05
+		}
+	}
+
+	trait = {
+		token = ms98_mio_bohai_yj18b_slbm_vertical
+		name = ms98_mio_bohai_yj18b_slbm_vertical
+		icon = GFX_generic_mio_trait_icon_mines
+		position = { x=1 y=2 }
+		relative_position_id = ms98_mio_bohai_low_noise_hydraulic_tubes
+		all_parents = { ms98_mio_bohai_low_noise_hydraulic_tubes }
+		mutually_exclusive = { ms98_mio_bohai_yu6_yu10_wire_torpedo }
+		equipment_bonus = {
+			mines_planting = 0.25
+			torpedo_attack = 0.08
+			naval_range = 0.08
+		}
+	}
+
+	trait = {
+		token = ms98_mio_bohai_integrated_fire_control_sub
+		name = ms98_mio_bohai_integrated_fire_control_sub
+		icon = GFX_generic_mio_department_icon_ship_submarine_offense
+		position = { x=0 y=3 }
+		relative_position_id = ms98_mio_bohai_low_noise_hydraulic_tubes
+		any_parent = { ms98_mio_bohai_yu6_yu10_wire_torpedo ms98_mio_bohai_yj18b_slbm_vertical }
+		equipment_bonus = {
+			torpedo_attack = 0.12
+			surface_detection = 0.08
+		}
+	}
 }
 
 # =========================================================
 # 航空与直升机工业 (AVIATION & HELICOPTER)
 # =========================================================
 ms98_PRC_cac_chengdu_org = {
-	include = generic_high_agility_fighter_aircraft_organization
 	name = ms98_PRC_cac_chengdu_org
 	icon = GFX_idea_ms98_mio_cac
 	allowed = { original_tag = PRC }
 	available = { always = yes }
-}
 
+	equipment_type = { mio_cat_eq_only_light_fighter }
+	research_categories = { mio_cat_all_light_fighter_and_modules }
+
+	tree_header_text = {
+		text = ms98_mio_header_cac_aero
+		x = 1
+	}
+	tree_header_text = {
+		text = ms98_mio_header_cac_line
+		x = 5
+	}
+	tree_header_text = {
+		text = ms98_mio_header_cac_avionics
+		x = 8
+	}
+
+	initial_trait = {
+		name = ms98_mio_initial_trait_cac
+		organization_modifier = {
+			military_industrial_organization_research_bonus = 0.08
+		}
+		equipment_bonus = {
+			air_agility = 0.06
+			maximum_speed = 0.04
+		}
+	}
+
+	trait = {
+		token = ms98_mio_cac_canard_quad_fbw
+		name = ms98_mio_cac_canard_quad_fbw
+		icon = GFX_generic_mio_department_icon_plane_fighter_engine
+		position = { x=1 y=0 }
+		equipment_bonus = {
+			air_agility = 0.1
+			air_defence = 0.04
+		}
+	}
+
+	trait = {
+		token = ms98_mio_cac_dsi_diverterless_intake
+		name = ms98_mio_cac_dsi_diverterless_intake
+		icon = GFX_generic_mio_trait_icon_maximum_speed
+		position = { x=0 y=1 }
+		relative_position_id = ms98_mio_cac_canard_quad_fbw
+		all_parents = { ms98_mio_cac_canard_quad_fbw }
+		equipment_bonus = {
+			maximum_speed = 0.08
+			reliability = 0.05
+		}
+	}
+
+	trait = {
+		token = ms98_mio_cac_tvc_super_agility
+		name = ms98_mio_cac_tvc_super_agility
+		icon = GFX_generic_mio_trait_icon_air_agility
+		position = { x=-1 y=1 }
+		relative_position_id = ms98_mio_cac_dsi_diverterless_intake
+		all_parents = { ms98_mio_cac_dsi_diverterless_intake }
+		mutually_exclusive = { ms98_mio_cac_j20_stealth_internal_bay }
+		equipment_bonus = {
+			air_agility = 0.14
+			air_attack = 0.05
+		}
+	}
+
+	trait = {
+		token = ms98_mio_cac_j20_stealth_internal_bay
+		name = ms98_mio_cac_j20_stealth_internal_bay
+		icon = GFX_generic_mio_trait_icon_air_defence
+		position = { x=1 y=1 }
+		relative_position_id = ms98_mio_cac_dsi_diverterless_intake
+		all_parents = { ms98_mio_cac_dsi_diverterless_intake }
+		mutually_exclusive = { ms98_mio_cac_tvc_super_agility }
+		equipment_bonus = {
+			air_defence = 0.12
+			air_range = 0.08
+		}
+	}
+
+	trait = {
+		token = ms98_mio_cac_ws15_supercruise
+		name = ms98_mio_cac_ws15_supercruise
+		icon = GFX_generic_mio_trait_icon_air_range
+		position = { x=0 y=2 }
+		relative_position_id = ms98_mio_cac_dsi_diverterless_intake
+		any_parent = { ms98_mio_cac_tvc_super_agility ms98_mio_cac_j20_stealth_internal_bay }
+		equipment_bonus = {
+			maximum_speed = 0.08
+			air_range = 0.1
+			fuel_consumption_factor = -0.05
+		}
+	}
+
+	trait = {
+		token = ms98_mio_cac_composite_autoclave
+		name = ms98_mio_cac_composite_autoclave
+		icon = GFX_generic_mio_department_icon_plane_fighter_materials
+		position = { x=5 y=0 }
+		production_bonus = {
+			production_resource_need_factor = -0.06
+		}
+		equipment_bonus = {
+			air_agility = 0.04
+		}
+	}
+
+	trait = {
+		token = ms98_mio_cac_modular_avionics_bay
+		name = ms98_mio_cac_modular_avionics_bay
+		icon = GFX_generic_mio_trait_icon_efficiency_gain
+		position = { x=-1 y=1 }
+		relative_position_id = ms98_mio_cac_composite_autoclave
+		any_parent = { ms98_mio_cac_canard_quad_fbw ms98_mio_cac_composite_autoclave }
+		production_bonus = {
+			production_efficiency_gain_factor = 0.06
+		}
+	}
+
+	trait = {
+		token = ms98_mio_cac_titanium_3d_bulkhead
+		name = ms98_mio_cac_titanium_3d_bulkhead
+		icon = GFX_generic_mio_department_icon_plane_general_quality
+		position = { x=1 y=1 }
+		relative_position_id = ms98_mio_cac_composite_autoclave
+		all_parents = { ms98_mio_cac_composite_autoclave }
+		equipment_bonus = {
+			reliability = 0.06
+		}
+	}
+
+	trait = {
+		token = ms98_mio_cac_huangtianba_pulsed_line
+		name = ms98_mio_cac_huangtianba_pulsed_line
+		icon = GFX_generic_mio_department_icon_plane_fighter_production
+		position = { x=0 y=2 }
+		relative_position_id = ms98_mio_cac_composite_autoclave
+		any_parent = { ms98_mio_cac_modular_avionics_bay ms98_mio_cac_titanium_3d_bulkhead }
+		organization_modifier = {
+			military_industrial_organization_design_team_assign_cost = -0.25
+		}
+		production_bonus = {
+			production_cost_factor = -0.06
+			production_capacity_factor = 0.06
+		}
+	}
+
+	trait = {
+		token = ms98_mio_cac_air_superiority_mass_scale
+		name = ms98_mio_cac_air_superiority_mass_scale
+		icon = GFX_generic_mio_department_icon_plane_fighter_line_efficiency
+		position = { x=0 y=1 }
+		relative_position_id = ms98_mio_cac_huangtianba_pulsed_line
+		all_parents = { ms98_mio_cac_huangtianba_pulsed_line }
+		production_bonus = {
+			production_efficiency_cap_factor = 0.08
+			production_capacity_factor = 0.06
+		}
+	}
+
+	trait = {
+		token = ms98_mio_cac_klj7_aesa_eots
+		name = ms98_mio_cac_klj7_aesa_eots
+		icon = GFX_generic_mio_department_icon_plane_fighter_technology
+		position = { x=8 y=0 }
+		equipment_bonus = {
+			air_attack = 0.08
+			air_defence = 0.06
+		}
+	}
+
+	trait = {
+		token = ms98_mio_cac_pl10_hmd_dogfight
+		name = ms98_mio_cac_pl10_hmd_dogfight
+		icon = GFX_generic_mio_trait_icon_air_attack
+		position = { x=-1 y=2 }
+		relative_position_id = ms98_mio_cac_klj7_aesa_eots
+		all_parents = { ms98_mio_cac_klj7_aesa_eots }
+		mutually_exclusive = { ms98_mio_cac_pl15_dual_pulse_bvr }
+		equipment_bonus = {
+			air_agility = 0.08
+			air_attack = 0.12
+		}
+	}
+
+	trait = {
+		token = ms98_mio_cac_pl15_dual_pulse_bvr
+		name = ms98_mio_cac_pl15_dual_pulse_bvr
+		icon = GFX_generic_mio_department_icon_plane_fighter_combat
+		position = { x=1 y=2 }
+		relative_position_id = ms98_mio_cac_klj7_aesa_eots
+		all_parents = { ms98_mio_cac_klj7_aesa_eots }
+		mutually_exclusive = { ms98_mio_cac_pl10_hmd_dogfight }
+		equipment_bonus = {
+			air_attack = 0.15
+			air_range = 0.06
+		}
+	}
+
+	trait = {
+		token = ms98_mio_cac_networked_cec_datalink
+		name = ms98_mio_cac_networked_cec_datalink
+		icon = GFX_generic_mio_trait_icon_reliability
+		position = { x=0 y=3 }
+		relative_position_id = ms98_mio_cac_klj7_aesa_eots
+		any_parent = { ms98_mio_cac_pl10_hmd_dogfight ms98_mio_cac_pl15_dual_pulse_bvr }
+		equipment_bonus = {
+			air_defence = 0.08
+			air_attack = 0.08
+			reliability = 0.05
+		}
+	}
+}
 ms98_PRC_sac_shenyang_org = {
-	include = generic_multi_role_aircraft_organization
 	name = ms98_PRC_sac_shenyang_org
 	icon = GFX_idea_ms98_mio_sac
 	allowed = { original_tag = PRC }
 	available = { always = yes }
-}
 
+	equipment_type = { mio_cat_eq_all_small_plane mio_cat_eq_all_medium_plane transport_plane_equipment }
+	research_categories = { mio_cat_all_light_aircraft_and_modules mio_cat_all_medium_aircraft_and_modules }
+
+	tree_header_text = {
+		text = ms98_mio_header_sac_heavy
+		x = 1
+	}
+	tree_header_text = {
+		text = ms98_mio_header_sac_factory
+		x = 5
+	}
+	tree_header_text = {
+		text = ms98_mio_header_sac_strike
+		x = 8
+	}
+
+	initial_trait = {
+		name = ms98_mio_initial_trait_sac
+		organization_modifier = {
+			military_industrial_organization_research_bonus = 0.08
+		}
+		equipment_bonus = {
+			air_attack = 0.05
+			air_range = 0.06
+		}
+	}
+
+	trait = {
+		token = ms98_mio_sac_twin_engine_lrb
+		name = ms98_mio_sac_twin_engine_lrb
+		icon = GFX_generic_mio_department_icon_plane_cas_engine
+		position = { x=1 y=0 }
+		equipment_bonus = {
+			air_range = 0.12
+			reliability = 0.04
+		}
+	}
+
+	trait = {
+		token = ms98_mio_sac_ws10b_taihang_twin
+		name = ms98_mio_sac_ws10b_taihang_twin
+		icon = GFX_generic_mio_trait_icon_maximum_speed
+		position = { x=0 y=1 }
+		relative_position_id = ms98_mio_sac_twin_engine_lrb
+		all_parents = { ms98_mio_sac_twin_engine_lrb }
+		equipment_bonus = {
+			maximum_speed = 0.08
+			reliability = 0.06
+		}
+	}
+
+	trait = {
+		token = ms98_mio_sac_j15_folding_wing_hook
+		name = ms98_mio_sac_j15_folding_wing_hook
+		icon = GFX_generic_mio_department_icon_plane_naval_bomber_quality
+		position = { x=-1 y=1 }
+		relative_position_id = ms98_mio_sac_ws10b_taihang_twin
+		all_parents = { ms98_mio_sac_ws10b_taihang_twin }
+		mutually_exclusive = { ms98_mio_sac_j16_heavy_pylons }
+		equipment_bonus = {
+			air_defence = 0.08
+			naval_strike_targetting = 0.1
+		}
+	}
+
+	trait = {
+		token = ms98_mio_sac_j16_heavy_pylons
+		name = ms98_mio_sac_j16_heavy_pylons
+		icon = GFX_generic_mio_department_icon_plane_tactical_bomber_combat
+		position = { x=1 y=1 }
+		relative_position_id = ms98_mio_sac_ws10b_taihang_twin
+		all_parents = { ms98_mio_sac_ws10b_taihang_twin }
+		mutually_exclusive = { ms98_mio_sac_j15_folding_wing_hook }
+		equipment_bonus = {
+			air_ground_attack = 0.12
+			air_bombing = 0.1
+		}
+	}
+
+	trait = {
+		token = ms98_mio_sac_maritime_corrosion_seal
+		name = ms98_mio_sac_maritime_corrosion_seal
+		icon = GFX_generic_mio_trait_icon_reliability
+		position = { x=0 y=2 }
+		relative_position_id = ms98_mio_sac_ws10b_taihang_twin
+		any_parent = { ms98_mio_sac_j15_folding_wing_hook ms98_mio_sac_j16_heavy_pylons }
+		equipment_bonus = {
+			reliability = 0.08
+			air_defence = 0.05
+		}
+	}
+
+	trait = {
+		token = ms98_mio_sac_heavy_titanium_forging
+		name = ms98_mio_sac_heavy_titanium_forging
+		icon = GFX_generic_mio_department_icon_plane_general_materials
+		position = { x=5 y=0 }
+		production_bonus = {
+			production_resource_need_factor = -0.06
+		}
+		equipment_bonus = {
+			air_defence = 0.04
+		}
+	}
+
+	trait = {
+		token = ms98_mio_sac_common_flanker_tooling
+		name = ms98_mio_sac_common_flanker_tooling
+		icon = GFX_generic_mio_trait_icon_efficiency_gain
+		position = { x=-1 y=1 }
+		relative_position_id = ms98_mio_sac_heavy_titanium_forging
+		any_parent = { ms98_mio_sac_twin_engine_lrb ms98_mio_sac_heavy_titanium_forging }
+		production_bonus = {
+			production_efficiency_gain_factor = 0.06
+			production_efficiency_cap_factor = 0.05
+		}
+	}
+
+	trait = {
+		token = ms98_mio_sac_composite_radome_line
+		name = ms98_mio_sac_composite_radome_line
+		icon = GFX_generic_mio_department_icon_plane_general_technology
+		position = { x=1 y=1 }
+		relative_position_id = ms98_mio_sac_heavy_titanium_forging
+		all_parents = { ms98_mio_sac_heavy_titanium_forging }
+		production_bonus = {
+			production_efficiency_cap_factor = 0.04
+		}
+		equipment_bonus = {
+			air_attack = 0.04
+		}
+	}
+
+	trait = {
+		token = ms98_mio_sac_shenyang_digital_line
+		name = ms98_mio_sac_shenyang_digital_line
+		icon = GFX_generic_mio_department_icon_plane_cas_production
+		position = { x=0 y=2 }
+		relative_position_id = ms98_mio_sac_heavy_titanium_forging
+		any_parent = { ms98_mio_sac_common_flanker_tooling ms98_mio_sac_composite_radome_line }
+		organization_modifier = {
+			military_industrial_organization_design_team_assign_cost = -0.25
+		}
+		production_bonus = {
+			production_cost_factor = -0.06
+			production_capacity_factor = 0.06
+		}
+	}
+
+	trait = {
+		token = ms98_mio_sac_dual_base_surge
+		name = ms98_mio_sac_dual_base_surge
+		icon = GFX_generic_mio_department_icon_plane_light_line_efficiency
+		position = { x=0 y=1 }
+		relative_position_id = ms98_mio_sac_shenyang_digital_line
+		all_parents = { ms98_mio_sac_shenyang_digital_line }
+		organization_modifier = {
+			military_industrial_organization_funds_gain = 0.1
+		}
+		production_bonus = {
+			production_capacity_factor = 0.08
+		}
+	}
+
+	trait = {
+		token = ms98_mio_sac_aesa_gmti_sar
+		name = ms98_mio_sac_aesa_gmti_sar
+		icon = GFX_generic_mio_department_icon_plane_fighter_combat
+		position = { x=8 y=0 }
+		equipment_bonus = {
+			air_attack = 0.06
+			air_ground_attack = 0.08
+			naval_strike_targetting = 0.06
+		}
+	}
+
+	trait = {
+		token = ms98_mio_sac_j16d_ew_jamming_pods
+		name = ms98_mio_sac_j16d_ew_jamming_pods
+		icon = GFX_generic_mio_trait_icon_air_defence
+		position = { x=-1 y=2 }
+		relative_position_id = ms98_mio_sac_aesa_gmti_sar
+		all_parents = { ms98_mio_sac_aesa_gmti_sar }
+		mutually_exclusive = { ms98_mio_sac_yj83k_yj12_antiship }
+		equipment_bonus = {
+			air_defence = 0.12
+			air_agility = 0.06
+		}
+	}
+
+	trait = {
+		token = ms98_mio_sac_yj83k_yj12_antiship
+		name = ms98_mio_sac_yj83k_yj12_antiship
+		icon = GFX_generic_mio_trait_icon_naval_strike_attack
+		position = { x=1 y=2 }
+		relative_position_id = ms98_mio_sac_aesa_gmti_sar
+		all_parents = { ms98_mio_sac_aesa_gmti_sar }
+		mutually_exclusive = { ms98_mio_sac_j16d_ew_jamming_pods }
+		equipment_bonus = {
+			naval_strike_attack = 0.15
+			air_ground_attack = 0.08
+		}
+	}
+
+	trait = {
+		token = ms98_mio_sac_kdz88_guided_standoff
+		name = ms98_mio_sac_kdz88_guided_standoff
+		icon = GFX_generic_mio_trait_icon_air_ground_attack
+		position = { x=0 y=3 }
+		relative_position_id = ms98_mio_sac_aesa_gmti_sar
+		any_parent = { ms98_mio_sac_j16d_ew_jamming_pods ms98_mio_sac_yj83k_yj12_antiship }
+		equipment_bonus = {
+			air_ground_attack = 0.12
+			air_bombing = 0.1
+		}
+	}
+}
 ms98_PRC_xac_xian_org = {
-	include = generic_medium_aircraft_organization
 	name = ms98_PRC_xac_xian_org
 	icon = GFX_idea_ms98_mio_xac
 	allowed = { original_tag = PRC }
 	available = { always = yes }
-}
 
+	equipment_type = { mio_cat_eq_all_medium_plane mio_cat_eq_only_strategic_bomber large_plane_maritime_patrol_plane_airframe transport_plane_equipment }
+	research_categories = { mio_cat_all_medium_aircraft_and_modules mio_cat_all_heavy_aircraft_and_modules }
+
+	tree_header_text = {
+		text = ms98_mio_header_xac_longrange
+		x = 1
+	}
+	tree_header_text = {
+		text = ms98_mio_header_xac_yanliang
+		x = 5
+	}
+	tree_header_text = {
+		text = ms98_mio_header_xac_payload
+		x = 8
+	}
+
+	initial_trait = {
+		name = ms98_mio_initial_trait_xac
+		organization_modifier = {
+			military_industrial_organization_research_bonus = 0.08
+		}
+		equipment_bonus = {
+			air_range = 0.08
+			air_bombing = 0.05
+		}
+	}
+
+	trait = {
+		token = ms98_mio_xac_supercritical_wing
+		name = ms98_mio_xac_supercritical_wing
+		icon = GFX_generic_mio_department_icon_plane_strategic_bomber_engine
+		position = { x=1 y=0 }
+		equipment_bonus = {
+			air_range = 0.12
+			reliability = 0.04
+		}
+	}
+
+	trait = {
+		token = ms98_mio_xac_d30_ws20_high_bypass
+		name = ms98_mio_xac_d30_ws20_high_bypass
+		icon = GFX_generic_mio_trait_icon_maximum_speed
+		position = { x=0 y=1 }
+		relative_position_id = ms98_mio_xac_supercritical_wing
+		all_parents = { ms98_mio_xac_supercritical_wing }
+		equipment_bonus = {
+			air_range = 0.1
+			maximum_speed = 0.06
+		}
+	}
+
+	trait = {
+		token = ms98_mio_xac_h6k_composite_nose_fuel
+		name = ms98_mio_xac_h6k_composite_nose_fuel
+		icon = GFX_generic_mio_trait_icon_air_range
+		position = { x=-1 y=1 }
+		relative_position_id = ms98_mio_xac_d30_ws20_high_bypass
+		all_parents = { ms98_mio_xac_d30_ws20_high_bypass }
+		mutually_exclusive = { ms98_mio_xac_y20_rough_field_gear }
+		equipment_bonus = {
+			air_range = 0.15
+			air_bombing = 0.1
+		}
+	}
+
+	trait = {
+		token = ms98_mio_xac_y20_rough_field_gear
+		name = ms98_mio_xac_y20_rough_field_gear
+		icon = GFX_generic_mio_department_icon_air_transport_technology
+		position = { x=1 y=1 }
+		relative_position_id = ms98_mio_xac_d30_ws20_high_bypass
+		all_parents = { ms98_mio_xac_d30_ws20_high_bypass }
+		mutually_exclusive = { ms98_mio_xac_h6k_composite_nose_fuel }
+		equipment_bonus = {
+			reliability = 0.1
+			air_defence = 0.08
+		}
+	}
+
+	trait = {
+		token = ms98_mio_xac_maws_chaff_flare_suite
+		name = ms98_mio_xac_maws_chaff_flare_suite
+		icon = GFX_generic_mio_trait_icon_air_defence
+		position = { x=0 y=2 }
+		relative_position_id = ms98_mio_xac_d30_ws20_high_bypass
+		any_parent = { ms98_mio_xac_h6k_composite_nose_fuel ms98_mio_xac_y20_rough_field_gear }
+		equipment_bonus = {
+			air_defence = 0.1
+			reliability = 0.05
+		}
+	}
+
+	trait = {
+		token = ms98_mio_xac_large_wingbox_milling
+		name = ms98_mio_xac_large_wingbox_milling
+		icon = GFX_generic_mio_department_icon_plane_strategic_bomber_materials
+		position = { x=5 y=0 }
+		equipment_bonus = {
+			reliability = 0.05
+		}
+	}
+
+	trait = {
+		token = ms98_mio_xac_special_mission_platform
+		name = ms98_mio_xac_special_mission_platform
+		icon = GFX_generic_mio_trait_icon_efficiency_gain
+		position = { x=-1 y=1 }
+		relative_position_id = ms98_mio_xac_large_wingbox_milling
+		any_parent = { ms98_mio_xac_supercritical_wing ms98_mio_xac_large_wingbox_milling }
+		production_bonus = {
+			production_efficiency_gain_factor = 0.06
+			production_efficiency_cap_factor = 0.05
+		}
+	}
+
+	trait = {
+		token = ms98_mio_xac_al_li_alloy_body
+		name = ms98_mio_xac_al_li_alloy_body
+		icon = GFX_generic_mio_department_icon_plane_medium_materials
+		position = { x=1 y=1 }
+		relative_position_id = ms98_mio_xac_large_wingbox_milling
+		all_parents = { ms98_mio_xac_large_wingbox_milling }
+		production_bonus = {
+			production_resource_need_factor = -0.08
+		}
+	}
+
+	trait = {
+		token = ms98_mio_xac_yanliang_heavy_pulsed
+		name = ms98_mio_xac_yanliang_heavy_pulsed
+		icon = GFX_generic_mio_department_icon_plane_strategic_bomber_production
+		position = { x=0 y=2 }
+		relative_position_id = ms98_mio_xac_large_wingbox_milling
+		any_parent = { ms98_mio_xac_special_mission_platform ms98_mio_xac_al_li_alloy_body }
+		organization_modifier = {
+			military_industrial_organization_design_team_assign_cost = -0.25
+		}
+		production_bonus = {
+			production_cost_factor = -0.07
+			production_capacity_factor = 0.06
+		}
+	}
+
+	trait = {
+		token = ms98_mio_xac_strategic_wing_mass_prod
+		name = ms98_mio_xac_strategic_wing_mass_prod
+		icon = GFX_generic_mio_department_icon_air_transport_production
+		position = { x=0 y=1 }
+		relative_position_id = ms98_mio_xac_yanliang_heavy_pulsed
+		all_parents = { ms98_mio_xac_yanliang_heavy_pulsed }
+		production_bonus = {
+			production_efficiency_cap_factor = 0.08
+			production_capacity_factor = 0.06
+		}
+	}
+
+	trait = {
+		token = ms98_mio_xac_rotary_bay_heavy_pylon
+		name = ms98_mio_xac_rotary_bay_heavy_pylon
+		icon = GFX_generic_mio_department_icon_plane_strategic_bomber_combat
+		position = { x=8 y=0 }
+		equipment_bonus = {
+			air_bombing = 0.1
+			air_ground_attack = 0.06
+		}
+	}
+
+	trait = {
+		token = ms98_mio_xac_cj20_air_cruise_missile
+		name = ms98_mio_xac_cj20_air_cruise_missile
+		icon = GFX_generic_mio_trait_icon_strategic_attack
+		position = { x=-1 y=2 }
+		relative_position_id = ms98_mio_xac_rotary_bay_heavy_pylon
+		all_parents = { ms98_mio_xac_rotary_bay_heavy_pylon }
+		mutually_exclusive = { ms98_mio_xac_kq200_mad_sonobuoy }
+		equipment_bonus = {
+			air_bombing = 0.15
+			naval_strike_attack = 0.1
+		}
+	}
+
+	trait = {
+		token = ms98_mio_xac_kq200_mad_sonobuoy
+		name = ms98_mio_xac_kq200_mad_sonobuoy
+		icon = GFX_generic_mio_trait_icon_sub_detection
+		position = { x=1 y=2 }
+		relative_position_id = ms98_mio_xac_rotary_bay_heavy_pylon
+		all_parents = { ms98_mio_xac_rotary_bay_heavy_pylon }
+		mutually_exclusive = { ms98_mio_xac_cj20_air_cruise_missile }
+		equipment_bonus = {
+			sub_detection = 0.18
+			surface_detection = 0.14
+			naval_strike_attack = 0.08
+		}
+	}
+
+	trait = {
+		token = ms98_mio_xac_aerial_refueling_receiver
+		name = ms98_mio_xac_aerial_refueling_receiver
+		icon = GFX_generic_mio_trait_icon_air_range
+		position = { x=0 y=3 }
+		relative_position_id = ms98_mio_xac_rotary_bay_heavy_pylon
+		any_parent = { ms98_mio_xac_cj20_air_cruise_missile ms98_mio_xac_kq200_mad_sonobuoy }
+		equipment_bonus = {
+			air_range = 0.12
+			naval_strike_attack = 0.06
+		}
+	}
+}
 ms98_PRC_avicheli_org = {
-	include = generic_helicopter_organization
 	name = ms98_PRC_avicheli_org
 	icon = GFX_idea_ms98_mio_avicheli
 	allowed = { original_tag = PRC }
 	available = { always = yes }
+
+	equipment_type = { helicopter_equipment }
+	research_categories = { helicopter_tech }
+
+	tree_header_text = {
+		text = ms98_mio_header_avicheli_rotor
+		x = 1
+	}
+	tree_header_text = {
+		text = ms98_mio_header_avicheli_base
+		x = 5
+	}
+	tree_header_text = {
+		text = ms98_mio_header_avicheli_ops
+		x = 8
+	}
+
+	initial_trait = {
+		name = ms98_mio_initial_trait_avicheli
+		organization_modifier = {
+			military_industrial_organization_research_bonus = 0.08
+		}
+		production_bonus = {
+			production_cost_factor = -0.04
+		}
+		equipment_bonus = {
+			maximum_speed = 0.04
+			reliability = 0.04
+		}
+	}
+
+	trait = {
+		token = ms98_mio_avicheli_composite_rotor_deicing
+		name = ms98_mio_avicheli_composite_rotor_deicing
+		icon = GFX_generic_mio_trait_icon_reliability
+		position = { x=1 y=0 }
+		equipment_bonus = {
+			reliability = 0.08
+			maximum_speed = 0.05
+		}
+	}
+
+	trait = {
+		token = ms98_mio_avicheli_z20_high_altitude_rotor
+		name = ms98_mio_avicheli_z20_high_altitude_rotor
+		icon = GFX_generic_mio_trait_icon_maximum_speed
+		position = { x=-1 y=2 }
+		relative_position_id = ms98_mio_avicheli_composite_rotor_deicing
+		all_parents = { ms98_mio_avicheli_composite_rotor_deicing }
+		mutually_exclusive = { ms98_mio_avicheli_z18_heavy_armored_cabin }
+		equipment_bonus = {
+			maximum_speed = 0.12
+			reliability = 0.05
+		}
+	}
+
+	trait = {
+		token = ms98_mio_avicheli_z18_heavy_armored_cabin
+		name = ms98_mio_avicheli_z18_heavy_armored_cabin
+		icon = GFX_generic_mio_trait_icon_armor_value
+		position = { x=1 y=2 }
+		relative_position_id = ms98_mio_avicheli_composite_rotor_deicing
+		all_parents = { ms98_mio_avicheli_composite_rotor_deicing }
+		mutually_exclusive = { ms98_mio_avicheli_z20_high_altitude_rotor }
+		equipment_bonus = {
+			armor_value = 0.15
+			hardness = 0.08
+			defense = 0.06
+		}
+	}
+
+	trait = {
+		token = ms98_mio_avicheli_wz10_turboshaft_fbw
+		name = ms98_mio_avicheli_wz10_turboshaft_fbw
+		icon = GFX_generic_mio_trait_icon_defense
+		position = { x=0 y=3 }
+		relative_position_id = ms98_mio_avicheli_composite_rotor_deicing
+		any_parent = { ms98_mio_avicheli_z20_high_altitude_rotor ms98_mio_avicheli_z18_heavy_armored_cabin }
+		equipment_bonus = {
+			maximum_speed = 0.06
+			defense = 0.06
+			reliability = 0.06
+		}
+	}
+
+	trait = {
+		token = ms98_mio_avicheli_composite_airframe_mold
+		name = ms98_mio_avicheli_composite_airframe_mold
+		icon = GFX_generic_mio_department_icon_plane_general_materials
+		position = { x=5 y=0 }
+		production_bonus = {
+			production_resource_need_factor = -0.06
+		}
+		equipment_bonus = {
+			reliability = 0.04
+		}
+	}
+
+	trait = {
+		token = ms98_mio_avicheli_z9_z18_shared_avionics
+		name = ms98_mio_avicheli_z9_z18_shared_avionics
+		icon = GFX_generic_mio_trait_icon_efficiency_gain
+		position = { x=-1 y=1 }
+		relative_position_id = ms98_mio_avicheli_composite_airframe_mold
+		any_parent = { ms98_mio_avicheli_composite_rotor_deicing ms98_mio_avicheli_composite_airframe_mold }
+		production_bonus = {
+			production_efficiency_gain_factor = 0.07
+			production_efficiency_cap_factor = 0.05
+		}
+	}
+
+	trait = {
+		token = ms98_mio_avicheli_changhe_harbin_dual_line
+		name = ms98_mio_avicheli_changhe_harbin_dual_line
+		icon = GFX_generic_mio_department_icon_plane_general_production
+		position = { x=1 y=1 }
+		relative_position_id = ms98_mio_avicheli_composite_airframe_mold
+		all_parents = { ms98_mio_avicheli_composite_airframe_mold }
+		production_bonus = {
+			production_cost_factor = -0.06
+			production_capacity_factor = 0.06
+		}
+	}
+
+	trait = {
+		token = ms98_mio_avicheli_heli_mass_air_assault
+		name = ms98_mio_avicheli_heli_mass_air_assault
+		icon = GFX_generic_mio_trait_icon_build_cost_ic
+		position = { x=0 y=2 }
+		relative_position_id = ms98_mio_avicheli_composite_airframe_mold
+		any_parent = { ms98_mio_avicheli_z9_z18_shared_avionics ms98_mio_avicheli_changhe_harbin_dual_line }
+		organization_modifier = {
+			military_industrial_organization_funds_gain = 0.1
+		}
+		production_bonus = {
+			production_cost_factor = -0.05
+			production_capacity_factor = 0.08
+		}
+	}
+
+	trait = {
+		token = ms98_mio_avicheli_crashworthy_fuel_seats
+		name = ms98_mio_avicheli_crashworthy_fuel_seats
+		icon = GFX_generic_mio_department_icon_tank_general_armor
+		position = { x=8 y=0 }
+		equipment_bonus = {
+			defense = 0.08
+			armor_value = 0.1
+		}
+	}
+
+	trait = {
+		token = ms98_mio_avicheli_fast_rope_medevac_ramp
+		name = ms98_mio_avicheli_fast_rope_medevac_ramp
+		icon = GFX_generic_mio_department_icon_air_transport_technology
+		position = { x=-1 y=2 }
+		relative_position_id = ms98_mio_avicheli_crashworthy_fuel_seats
+		all_parents = { ms98_mio_avicheli_crashworthy_fuel_seats }
+		mutually_exclusive = { ms98_mio_avicheli_shipborne_folding_tail }
+		production_bonus = {
+			production_efficiency_cap_factor = 0.04
+		}
+		equipment_bonus = {
+			reliability = 0.06
+			defense = 0.06
+		}
+	}
+
+	trait = {
+		token = ms98_mio_avicheli_shipborne_folding_tail
+		name = ms98_mio_avicheli_shipborne_folding_tail
+		icon = GFX_generic_mio_trait_icon_hardness
+		position = { x=1 y=2 }
+		relative_position_id = ms98_mio_avicheli_crashworthy_fuel_seats
+		all_parents = { ms98_mio_avicheli_crashworthy_fuel_seats }
+		mutually_exclusive = { ms98_mio_avicheli_fast_rope_medevac_ramp }
+		equipment_bonus = {
+			hardness = 0.06
+			maximum_speed = 0.06
+			reliability = 0.06
+		}
+	}
+
+	trait = {
+		token = ms98_mio_avicheli_all_weather_terrain_nav
+		name = ms98_mio_avicheli_all_weather_terrain_nav
+		icon = GFX_generic_mio_trait_icon_reliability
+		position = { x=0 y=3 }
+		relative_position_id = ms98_mio_avicheli_crashworthy_fuel_seats
+		any_parent = { ms98_mio_avicheli_fast_rope_medevac_ramp ms98_mio_avicheli_shipborne_folding_tail }
+		equipment_bonus = {
+			reliability = 0.08
+			defense = 0.05
+		}
+	}
 }
 
 # =========================================================
-# 轻武器与单兵装备 (INFANTRY WEAPONS — QBZ-95 等)
+# 轻武器与单兵装备 (中国兵器装备集团 CSGC — QBZ-95 / 03 / 班排支援火力)
 # =========================================================
 ms98_PRC_csgc_org = {
-	include = generic_infantry_equipment_organization
 	name = ms98_PRC_csgc_org
 	icon = GFX_idea_ms98_mio_csgc
-	equipment_type = { infantry_equipment }
-	research_categories = { infantry_weapons }
 	allowed = { original_tag = PRC }
 	available = { always = yes }
+
+	equipment_type = { infantry_equipment }
+	research_categories = { infantry_weapons }
+
+	tree_header_text = {
+		text = ms98_mio_header_csgc_small_arms
+		x = 1
+	}
+	tree_header_text = {
+		text = ms98_mio_header_csgc_industrial
+		x = 5
+	}
+	tree_header_text = {
+		text = ms98_mio_header_csgc_heavy_support
+		x = 8
+	}
+
+	initial_trait = {
+		name = ms98_mio_initial_trait_csgc
+		organization_modifier = {
+			military_industrial_organization_research_bonus = 0.1
+		}
+		production_bonus = {
+			production_efficiency_cap_factor = 0.05
+		}
+		equipment_bonus = {
+			soft_attack = 0.05
+		}
+	}
+
+	trait = {
+		token = ms98_mio_csgc_58mm_dbp87
+		name = ms98_mio_csgc_58mm_dbp87
+		icon = GFX_generic_mio_trait_icon_soft_attack
+		position = { x=1 y=0 }
+		equipment_bonus = {
+			soft_attack = 0.05
+			ap_attack = 0.1
+			reliability = 0.03
+		}
+	}
+
+	trait = {
+		token = ms98_mio_csgc_polymer_engineering
+		name = ms98_mio_csgc_polymer_engineering
+		icon = GFX_generic_mio_trait_icon_reliability
+		position = { x=0 y=1 }
+		relative_position_id = ms98_mio_csgc_58mm_dbp87
+		all_parents = { ms98_mio_csgc_58mm_dbp87 }
+		production_bonus = {
+			production_cost_factor = -0.03
+		}
+		equipment_bonus = {
+			reliability = 0.05
+			defense = 0.04
+		}
+	}
+
+	trait = {
+		token = ms98_mio_csgc_qbz95_bullpup
+		name = ms98_mio_csgc_qbz95_bullpup
+		icon = GFX_generic_mio_trait_icon_breakthrough
+		position = { x=-1 y=1 }
+		relative_position_id = ms98_mio_csgc_polymer_engineering
+		all_parents = { ms98_mio_csgc_polymer_engineering }
+		mutually_exclusive = { ms98_mio_csgc_qbz03_conventional }
+		equipment_bonus = {
+			breakthrough = 0.08
+			soft_attack = 0.05
+		}
+	}
+
+	trait = {
+		token = ms98_mio_csgc_qbz03_conventional
+		name = ms98_mio_csgc_qbz03_conventional
+		icon = GFX_generic_mio_trait_icon_defense
+		position = { x=1 y=1 }
+		relative_position_id = ms98_mio_csgc_polymer_engineering
+		all_parents = { ms98_mio_csgc_polymer_engineering }
+		mutually_exclusive = { ms98_mio_csgc_qbz95_bullpup }
+		equipment_bonus = {
+			defense = 0.08
+			reliability = 0.05
+		}
+	}
+
+	trait = {
+		token = ms98_mio_csgc_qts11_digital_soldier
+		name = ms98_mio_csgc_qts11_digital_soldier
+		icon = GFX_generic_mio_department_icon_infantry_technology
+		position = { x=0 y=2 }
+		relative_position_id = ms98_mio_csgc_polymer_engineering
+		any_parent = { ms98_mio_csgc_qbz95_bullpup ms98_mio_csgc_qbz03_conventional }
+		organization_modifier = {
+			military_industrial_organization_research_bonus = 0.05
+		}
+		equipment_bonus = {
+			soft_attack = 0.06
+			breakthrough = 0.05
+			defense = 0.05
+		}
+	}
+
+	trait = {
+		token = ms98_mio_csgc_cold_hammer_barrel
+		name = ms98_mio_csgc_cold_hammer_barrel
+		icon = GFX_generic_mio_department_icon_infantry_quality
+		position = { x=5 y=0 }
+		production_bonus = {
+			production_efficiency_gain_factor = 0.05
+		}
+		equipment_bonus = {
+			reliability = 0.05
+		}
+	}
+
+	trait = {
+		token = ms98_mio_csgc_modular_family_tooling
+		name = ms98_mio_csgc_modular_family_tooling
+		icon = GFX_generic_mio_trait_icon_efficiency_gain
+		position = { x=-1 y=1 }
+		relative_position_id = ms98_mio_csgc_cold_hammer_barrel
+		any_parent = { ms98_mio_csgc_58mm_dbp87 ms98_mio_csgc_cold_hammer_barrel }
+		production_bonus = {
+			production_efficiency_gain_factor = 0.06
+			production_efficiency_cap_factor = 0.05
+		}
+	}
+
+	trait = {
+		token = ms98_mio_csgc_dbp10_tungsten_core
+		name = ms98_mio_csgc_dbp10_tungsten_core
+		icon = GFX_generic_mio_trait_icon_ap_attack
+		position = { x=1 y=1 }
+		relative_position_id = ms98_mio_csgc_cold_hammer_barrel
+		all_parents = { ms98_mio_csgc_cold_hammer_barrel }
+		equipment_bonus = {
+			ap_attack = 0.2
+			hard_attack = 0.08
+			soft_attack = 0.04
+		}
+	}
+
+	trait = {
+		token = ms98_mio_csgc_chongqing_cnc_line
+		name = ms98_mio_csgc_chongqing_cnc_line
+		icon = GFX_generic_mio_department_icon_infantry_production
+		position = { x=0 y=2 }
+		relative_position_id = ms98_mio_csgc_cold_hammer_barrel
+		any_parent = { ms98_mio_csgc_modular_family_tooling ms98_mio_csgc_dbp10_tungsten_core }
+		organization_modifier = {
+			military_industrial_organization_design_team_assign_cost = -0.3
+		}
+		production_bonus = {
+			production_cost_factor = -0.06
+			production_capacity_factor = 0.06
+		}
+	}
+
+	trait = {
+		token = ms98_mio_csgc_wartime_arsenal_surge
+		name = ms98_mio_csgc_wartime_arsenal_surge
+		icon = GFX_generic_mio_department_icon_infantry_line_efficiency
+		position = { x=0 y=1 }
+		relative_position_id = ms98_mio_csgc_chongqing_cnc_line
+		all_parents = { ms98_mio_csgc_chongqing_cnc_line }
+		organization_modifier = {
+			military_industrial_organization_funds_gain = 0.1
+		}
+		production_bonus = {
+			production_efficiency_cap_factor = 0.08
+			production_cost_factor = -0.05
+			production_capacity_factor = 0.05
+		}
+	}
+
+	trait = {
+		token = ms98_mio_csgc_pf89_pf98_rockets
+		name = ms98_mio_csgc_pf89_pf98_rockets
+		icon = GFX_generic_mio_trait_icon_hard_attack
+		position = { x=8 y=0 }
+		equipment_bonus = {
+			hard_attack = 0.12
+			ap_attack = 0.25
+		}
+	}
+
+	trait = {
+		token = ms98_mio_csgc_qjy88_qbu88_support
+		name = ms98_mio_csgc_qjy88_qbu88_support
+		icon = GFX_generic_mio_department_icon_infantry_offense
+		position = { x=-1 y=2 }
+		relative_position_id = ms98_mio_csgc_pf89_pf98_rockets
+		all_parents = { ms98_mio_csgc_pf89_pf98_rockets }
+		mutually_exclusive = { ms98_mio_csgc_qlz87_grenade_launcher }
+		equipment_bonus = {
+			soft_attack = 0.08
+			defense = 0.06
+		}
+	}
+
+	trait = {
+		token = ms98_mio_csgc_qlz87_grenade_launcher
+		name = ms98_mio_csgc_qlz87_grenade_launcher
+		icon = GFX_generic_mio_trait_icon_breakthrough
+		position = { x=1 y=2 }
+		relative_position_id = ms98_mio_csgc_pf89_pf98_rockets
+		all_parents = { ms98_mio_csgc_pf89_pf98_rockets }
+		mutually_exclusive = { ms98_mio_csgc_qjy88_qbu88_support }
+		equipment_bonus = {
+			breakthrough = 0.1
+			soft_attack = 0.06
+			build_cost_ic = 0.04
+		}
+	}
+
+	trait = {
+		token = ms98_mio_csgc_tandem_thermobaric_warhead
+		name = ms98_mio_csgc_tandem_thermobaric_warhead
+		icon = GFX_generic_mio_trait_icon_ap_attack
+		position = { x=0 y=3 }
+		relative_position_id = ms98_mio_csgc_pf89_pf98_rockets
+		any_parent = { ms98_mio_csgc_qjy88_qbu88_support ms98_mio_csgc_qlz87_grenade_launcher }
+		equipment_bonus = {
+			hard_attack = 0.15
+			ap_attack = 0.3
+			breakthrough = 0.06
+		}
+	}
 }
 
 # =========================================================
-# 军用电子与合成旅支援装备 (CETC — 现代合成旅支援装备)
+# 军用电子与合成旅支援装备 (中国电科 CETC)
 # =========================================================
 ms98_PRC_cetc_org = {
 	name = ms98_PRC_cetc_org
@@ -115,29 +2434,91 @@ ms98_PRC_cetc_org = {
 	research_categories = { support_tech electronics }
 
 	tree_header_text = {
-		text = mio_header_support
+		text = ms98_mio_header_cetc_c4isr
 		x = 1
 	}
 	tree_header_text = {
-		text = mio_header_design_and_production
-		x = 6
+		text = ms98_mio_header_cetc_smt
+		x = 5
+	}
+	tree_header_text = {
+		text = ms98_mio_header_cetc_ew
+		x = 8
 	}
 
 	initial_trait = {
 		name = ms98_mio_initial_trait_cetc
 		organization_modifier = {
-			military_industrial_organization_research_bonus = 0.08
+			military_industrial_organization_research_bonus = 0.1
 		}
-		production_bonus = {
-			production_cost_factor = -0.03
+		equipment_bonus = {
+			reliability = 0.05
 		}
 	}
 
 	trait = {
 		token = ms98_mio_cetc_c4isr_nodes
 		name = ms98_mio_cetc_c4isr_nodes
-		icon = GFX_generic_mio_department_icon_support_materials
+		icon = GFX_generic_mio_department_icon_support_technology
 		position = { x=1 y=0 }
+		organization_modifier = {
+			military_industrial_organization_research_bonus = 0.05
+		}
+		equipment_bonus = {
+			reliability = 0.05
+		}
+	}
+
+	trait = {
+		token = ms98_mio_cetc_beidou_encrypted_nav
+		name = ms98_mio_cetc_beidou_encrypted_nav
+		icon = GFX_generic_mio_trait_icon_detection
+		position = { x=-1 y=2 }
+		relative_position_id = ms98_mio_cetc_c4isr_nodes
+		all_parents = { ms98_mio_cetc_c4isr_nodes }
+		mutually_exclusive = { ms98_mio_cetc_frequency_hopping_mesh }
+		organization_modifier = {
+			military_industrial_organization_research_bonus = 0.04
+		}
+		equipment_bonus = {
+			reliability = 0.08
+		}
+	}
+
+	trait = {
+		token = ms98_mio_cetc_frequency_hopping_mesh
+		name = ms98_mio_cetc_frequency_hopping_mesh
+		icon = GFX_generic_mio_trait_icon_reliability
+		position = { x=1 y=2 }
+		relative_position_id = ms98_mio_cetc_c4isr_nodes
+		all_parents = { ms98_mio_cetc_c4isr_nodes }
+		mutually_exclusive = { ms98_mio_cetc_beidou_encrypted_nav }
+		equipment_bonus = {
+			reliability = 0.1
+		}
+	}
+
+	trait = {
+		token = ms98_mio_cetc_joint_network_standard
+		name = ms98_mio_cetc_joint_network_standard
+		icon = GFX_generic_mio_department_icon_support_equipment
+		position = { x=0 y=3 }
+		relative_position_id = ms98_mio_cetc_c4isr_nodes
+		any_parent = { ms98_mio_cetc_beidou_encrypted_nav ms98_mio_cetc_frequency_hopping_mesh }
+		organization_modifier = {
+			military_industrial_organization_research_bonus = 0.06
+			military_industrial_organization_size_up_requirement = -0.1
+		}
+	}
+
+	trait = {
+		token = ms98_mio_cetc_composite_casing
+		name = ms98_mio_cetc_composite_casing
+		icon = GFX_generic_mio_department_icon_support_materials
+		position = { x=5 y=0 }
+		production_bonus = {
+			production_resource_need_factor = -0.08
+		}
 		equipment_bonus = {
 			reliability = 0.05
 		}
@@ -146,67 +2527,108 @@ ms98_PRC_cetc_org = {
 	trait = {
 		token = ms98_mio_cetc_modular_field_kits
 		name = ms98_mio_cetc_modular_field_kits
-		icon = GFX_generic_mio_department_icon_support_production
-		position = { x=5 y=0 }
+		icon = GFX_generic_mio_trait_icon_efficiency_gain
+		position = { x=-1 y=1 }
+		relative_position_id = ms98_mio_cetc_composite_casing
+		any_parent = { ms98_mio_cetc_c4isr_nodes ms98_mio_cetc_composite_casing }
 		production_bonus = {
-			production_efficiency_cap_factor = 0.06
-		}
-	}
-
-	trait = {
-		token = ms98_mio_cetc_composite_casing
-		name = ms98_mio_cetc_composite_casing
-		icon = GFX_generic_mio_trait_icon_resources
-		position = { x=7 y=0 }
-		production_bonus = {
-			production_resource_need_factor = -0.15
-		}
-	}
-
-	trait = {
-		token = ms98_mio_cetc_digital_diagnostics
-		name = ms98_mio_cetc_digital_diagnostics
-		icon = GFX_generic_mio_trait_icon_reliability
-		position = { x=0 y=1 }
-		relative_position_id = ms98_mio_cetc_c4isr_nodes
-		all_parents = { ms98_mio_cetc_c4isr_nodes }
-		equipment_bonus = {
-			reliability = 0.08
-			build_cost_ic = -0.03
+			production_efficiency_gain_factor = 0.08
+			production_efficiency_cap_factor = 0.05
 		}
 	}
 
 	trait = {
 		token = ms98_mio_cetc_automated_smt_lines
 		name = ms98_mio_cetc_automated_smt_lines
-		icon = GFX_generic_mio_department_icon_support_line_efficiency
+		icon = GFX_generic_mio_department_icon_support_production
 		position = { x=1 y=1 }
-		relative_position_id = ms98_mio_cetc_modular_field_kits
-		any_parent = { ms98_mio_cetc_modular_field_kits ms98_mio_cetc_composite_casing }
+		relative_position_id = ms98_mio_cetc_composite_casing
+		all_parents = { ms98_mio_cetc_composite_casing }
 		production_bonus = {
-			production_efficiency_gain_factor = 0.10
+			production_cost_factor = -0.07
 			production_capacity_factor = 0.06
 		}
 	}
 
 	trait = {
-		token = ms98_mio_cetc_joint_network_standard
-		name = ms98_mio_cetc_joint_network_standard
-		icon = GFX_generic_mio_trait_icon_build_cost_ic
-		position = { x=3 y=2 }
-		any_parent = { ms98_mio_cetc_digital_diagnostics ms98_mio_cetc_automated_smt_lines }
+		token = ms98_mio_cetc_national_cetc_surge
+		name = ms98_mio_cetc_national_cetc_surge
+		icon = GFX_generic_mio_department_icon_support_line_efficiency
+		position = { x=0 y=2 }
+		relative_position_id = ms98_mio_cetc_composite_casing
+		any_parent = { ms98_mio_cetc_modular_field_kits ms98_mio_cetc_automated_smt_lines }
 		organization_modifier = {
-			military_industrial_organization_research_bonus = 0.05
-			military_industrial_organization_funds_gain = 0.10
+			military_industrial_organization_funds_gain = 0.1
 		}
 		production_bonus = {
+			production_efficiency_cap_factor = 0.08
 			production_cost_factor = -0.05
+			production_capacity_factor = 0.06
+		}
+	}
+
+	trait = {
+		token = ms98_mio_cetc_digital_diagnostics
+		name = ms98_mio_cetc_digital_diagnostics
+		icon = GFX_generic_mio_trait_icon_build_cost_ic
+		position = { x=8 y=0 }
+		equipment_bonus = {
+			reliability = 0.06
+			build_cost_ic = -0.04
+		}
+	}
+
+	trait = {
+		token = ms98_mio_cetc_field_esm_direction
+		name = ms98_mio_cetc_field_esm_direction
+		icon = GFX_generic_mio_trait_icon_detection
+		position = { x=-1 y=2 }
+		relative_position_id = ms98_mio_cetc_digital_diagnostics
+		all_parents = { ms98_mio_cetc_digital_diagnostics }
+		mutually_exclusive = { ms98_mio_cetc_emp_hardened_modules }
+		organization_modifier = {
+			military_industrial_organization_research_bonus = 0.05
+		}
+		equipment_bonus = {
+			reliability = 0.05
+		}
+	}
+
+	trait = {
+		token = ms98_mio_cetc_emp_hardened_modules
+		name = ms98_mio_cetc_emp_hardened_modules
+		icon = GFX_generic_mio_department_icon_support_conversion
+		position = { x=1 y=2 }
+		relative_position_id = ms98_mio_cetc_digital_diagnostics
+		all_parents = { ms98_mio_cetc_digital_diagnostics }
+		mutually_exclusive = { ms98_mio_cetc_field_esm_direction }
+		production_bonus = {
+			production_efficiency_cap_factor = 0.05
+		}
+		equipment_bonus = {
+			reliability = 0.08
+		}
+	}
+
+	trait = {
+		token = ms98_mio_cetc_all_domain_logistics_id
+		name = ms98_mio_cetc_all_domain_logistics_id
+		icon = GFX_generic_mio_trait_icon_efficiency_cap
+		position = { x=0 y=3 }
+		relative_position_id = ms98_mio_cetc_digital_diagnostics
+		any_parent = { ms98_mio_cetc_field_esm_direction ms98_mio_cetc_emp_hardened_modules }
+		organization_modifier = {
+			military_industrial_organization_design_team_assign_cost = -0.25
+		}
+		production_bonus = {
+			production_cost_factor = -0.06
+			production_efficiency_cap_factor = 0.06
 		}
 	}
 }
 
 # =========================================================
-# 自行榴弹炮与身管火炮 (哈尔滨第一机械集团 — PLZ-89 等)
+# 压制火炮制造 (哈尔滨第一机械集团 674厂 — PLZ-89 / PLZ-05 / PCL-181)
 # =========================================================
 ms98_PRC_ha1ji_org = {
 	name = ms98_PRC_ha1ji_org
@@ -215,21 +2637,25 @@ ms98_PRC_ha1ji_org = {
 	available = { always = yes }
 
 	equipment_type = { artillery_equipment }
-	research_categories = { mio_cat_artillery artillery }
+	research_categories = { artillery }
 
 	tree_header_text = {
-		text = mio_header_mechanical_design
+		text = ms98_mio_header_ha1ji_chassis
 		x = 1
 	}
 	tree_header_text = {
-		text = mio_header_armament_and_ammunition
-		x = 6
+		text = ms98_mio_header_ha1ji_plant
+		x = 5
+	}
+	tree_header_text = {
+		text = ms98_mio_header_ha1ji_fcs
+		x = 8
 	}
 
 	initial_trait = {
 		name = ms98_mio_initial_trait_ha1ji
 		organization_modifier = {
-			military_industrial_organization_research_bonus = 0.05
+			military_industrial_organization_research_bonus = 0.08
 		}
 		equipment_bonus = {
 			soft_attack = 0.05
@@ -239,77 +2665,191 @@ ms98_PRC_ha1ji_org = {
 	trait = {
 		token = ms98_mio_ha1ji_tracked_chassis
 		name = ms98_mio_ha1ji_tracked_chassis
-		icon = GFX_generic_mio_trait_icon_breakthrough
-		position = { x=0 y=0 }
-		mutually_exclusive = { ms98_mio_ha1ji_hydraulic_recoil }
+		icon = GFX_generic_mio_department_icon_artillery
+		position = { x=1 y=0 }
 		equipment_bonus = {
-			breakthrough = 0.08
-			maximum_speed = 0.05
+			reliability = 0.06
+			defense = 0.06
 		}
 	}
 
 	trait = {
 		token = ms98_mio_ha1ji_hydraulic_recoil
 		name = ms98_mio_ha1ji_hydraulic_recoil
-		icon = GFX_generic_mio_trait_icon_defense
-		position = { x=2 y=0 }
-		mutually_exclusive = { ms98_mio_ha1ji_tracked_chassis }
+		icon = GFX_generic_mio_trait_icon_reliability
+		position = { x=0 y=1 }
+		relative_position_id = ms98_mio_ha1ji_tracked_chassis
+		all_parents = { ms98_mio_ha1ji_tracked_chassis }
 		equipment_bonus = {
-			defense = 0.08
-			reliability = 0.05
+			reliability = 0.06
+			soft_attack = 0.04
 		}
 	}
 
 	trait = {
-		token = ms98_mio_ha1ji_semi_auto_loader
-		name = ms98_mio_ha1ji_semi_auto_loader
+		token = ms98_mio_ha1ji_plz05_52cal_barrel
+		name = ms98_mio_ha1ji_plz05_52cal_barrel
 		icon = GFX_generic_mio_department_icon_artillery
-		position = { x=6 y=0 }
+		position = { x=-1 y=1 }
+		relative_position_id = ms98_mio_ha1ji_hydraulic_recoil
+		all_parents = { ms98_mio_ha1ji_hydraulic_recoil }
+		mutually_exclusive = { ms98_mio_ha1ji_pcl181_wheeled_shoot_scoot }
 		equipment_bonus = {
-			soft_attack = 0.08
+			soft_attack = 0.12
+			breakthrough = 0.06
+		}
+	}
+
+	trait = {
+		token = ms98_mio_ha1ji_pcl181_wheeled_shoot_scoot
+		name = ms98_mio_ha1ji_pcl181_wheeled_shoot_scoot
+		icon = GFX_generic_mio_trait_icon_build_cost_ic
+		position = { x=1 y=1 }
+		relative_position_id = ms98_mio_ha1ji_hydraulic_recoil
+		all_parents = { ms98_mio_ha1ji_hydraulic_recoil }
+		mutually_exclusive = { ms98_mio_ha1ji_plz05_52cal_barrel }
+		equipment_bonus = {
+			defense = 0.1
+			build_cost_ic = -0.06
+			reliability = 0.05
 		}
 	}
 
 	trait = {
 		token = ms98_mio_ha1ji_chrome_lined_barrel
 		name = ms98_mio_ha1ji_chrome_lined_barrel
-		icon = GFX_generic_mio_trait_icon_reliability
-		position = { x=1 y=1 }
-		any_parent = { ms98_mio_ha1ji_tracked_chassis ms98_mio_ha1ji_hydraulic_recoil }
+		icon = GFX_generic_mio_trait_icon_soft_attack
+		position = { x=0 y=2 }
+		relative_position_id = ms98_mio_ha1ji_hydraulic_recoil
+		any_parent = { ms98_mio_ha1ji_plz05_52cal_barrel ms98_mio_ha1ji_pcl181_wheeled_shoot_scoot }
 		equipment_bonus = {
-			reliability = 0.08
-			build_cost_ic = -0.03
+			soft_attack = 0.08
+			reliability = 0.06
 		}
 	}
 
 	trait = {
-		token = ms98_mio_ha1ji_digital_fcs
-		name = ms98_mio_ha1ji_digital_fcs
-		icon = GFX_generic_mio_trait_icon_soft_attack
-		position = { x=0 y=1 }
-		relative_position_id = ms98_mio_ha1ji_semi_auto_loader
-		all_parents = { ms98_mio_ha1ji_semi_auto_loader }
+		token = ms98_mio_ha1ji_breech_forging_std
+		name = ms98_mio_ha1ji_breech_forging_std
+		icon = GFX_generic_mio_department_icon_artillery_materials
+		position = { x=5 y=0 }
 		equipment_bonus = {
-			soft_attack = 0.08
-			breakthrough = 0.05
+			reliability = 0.04
+		}
+	}
+
+	trait = {
+		token = ms98_mio_ha1ji_standardized_155mm_fuzes
+		name = ms98_mio_ha1ji_standardized_155mm_fuzes
+		icon = GFX_generic_mio_trait_icon_efficiency_gain
+		position = { x=-1 y=1 }
+		relative_position_id = ms98_mio_ha1ji_breech_forging_std
+		any_parent = { ms98_mio_ha1ji_tracked_chassis ms98_mio_ha1ji_breech_forging_std }
+		production_bonus = {
+			production_efficiency_gain_factor = 0.06
+			production_efficiency_cap_factor = 0.05
+		}
+	}
+
+	trait = {
+		token = ms98_mio_ha1ji_breech_cnc_machining
+		name = ms98_mio_ha1ji_breech_cnc_machining
+		icon = GFX_generic_mio_department_icon_artillery_production
+		position = { x=1 y=1 }
+		relative_position_id = ms98_mio_ha1ji_breech_forging_std
+		all_parents = { ms98_mio_ha1ji_breech_forging_std }
+		production_bonus = {
+			production_cost_factor = -0.05
 		}
 	}
 
 	trait = {
 		token = ms98_mio_ha1ji_modular_spg_line
 		name = ms98_mio_ha1ji_modular_spg_line
-		icon = GFX_generic_mio_trait_icon_efficiency_cap
-		position = { x=3 y=2 }
-		any_parent = { ms98_mio_ha1ji_chrome_lined_barrel ms98_mio_ha1ji_digital_fcs }
+		icon = GFX_generic_mio_department_icon_artillery_line_efficiency
+		position = { x=0 y=2 }
+		relative_position_id = ms98_mio_ha1ji_breech_forging_std
+		any_parent = { ms98_mio_ha1ji_standardized_155mm_fuzes ms98_mio_ha1ji_breech_cnc_machining }
+		organization_modifier = {
+			military_industrial_organization_design_team_assign_cost = -0.25
+		}
 		production_bonus = {
-			production_cost_factor = -0.06
-			production_efficiency_cap_factor = 0.06
+			production_cost_factor = -0.07
+			production_capacity_factor = 0.07
+		}
+	}
+
+	trait = {
+		token = ms98_mio_ha1ji_division_artillery_surge
+		name = ms98_mio_ha1ji_division_artillery_surge
+		icon = GFX_generic_mio_trait_icon_production_capacity
+		position = { x=0 y=1 }
+		relative_position_id = ms98_mio_ha1ji_modular_spg_line
+		all_parents = { ms98_mio_ha1ji_modular_spg_line }
+		organization_modifier = {
+			military_industrial_organization_funds_gain = 0.1
+		}
+		production_bonus = {
+			production_efficiency_cap_factor = 0.08
+			production_capacity_factor = 0.06
+		}
+	}
+
+	trait = {
+		token = ms98_mio_ha1ji_digital_fcs
+		name = ms98_mio_ha1ji_digital_fcs
+		icon = GFX_generic_mio_department_icon_artillery_technology
+		position = { x=8 y=0 }
+		equipment_bonus = {
+			soft_attack = 0.06
+			breakthrough = 0.08
+		}
+	}
+
+	trait = {
+		token = ms98_mio_ha1ji_base_bleed_mrsi
+		name = ms98_mio_ha1ji_base_bleed_mrsi
+		icon = GFX_generic_mio_trait_icon_breakthrough
+		position = { x=-1 y=2 }
+		relative_position_id = ms98_mio_ha1ji_digital_fcs
+		all_parents = { ms98_mio_ha1ji_digital_fcs }
+		mutually_exclusive = { ms98_mio_ha1ji_laser_top_attack_shell }
+		equipment_bonus = {
+			soft_attack = 0.12
+			breakthrough = 0.1
+		}
+	}
+
+	trait = {
+		token = ms98_mio_ha1ji_laser_top_attack_shell
+		name = ms98_mio_ha1ji_laser_top_attack_shell
+		icon = GFX_generic_mio_trait_icon_hard_attack
+		position = { x=1 y=2 }
+		relative_position_id = ms98_mio_ha1ji_digital_fcs
+		all_parents = { ms98_mio_ha1ji_digital_fcs }
+		mutually_exclusive = { ms98_mio_ha1ji_base_bleed_mrsi }
+		equipment_bonus = {
+			hard_attack = 0.15
+			ap_attack = 0.25
+		}
+	}
+
+	trait = {
+		token = ms98_mio_ha1ji_counter_battery_radar_net
+		name = ms98_mio_ha1ji_counter_battery_radar_net
+		icon = GFX_generic_mio_trait_icon_soft_attack
+		position = { x=0 y=3 }
+		relative_position_id = ms98_mio_ha1ji_digital_fcs
+		any_parent = { ms98_mio_ha1ji_base_bleed_mrsi ms98_mio_ha1ji_laser_top_attack_shell }
+		equipment_bonus = {
+			soft_attack = 0.08
+			defense = 0.06
 		}
 	}
 }
 
 # =========================================================
-# 野战防空与战术导弹 (中国航天科工集团 CASIC — HQ-7 等)
+# 野战防空与战术导弹 (中国航天科工 CASIC — 红旗-7 / 16 / 17 / 前卫)
 # =========================================================
 ms98_PRC_casic_org = {
 	name = ms98_PRC_casic_org
@@ -318,58 +2858,36 @@ ms98_PRC_casic_org = {
 	available = { always = yes }
 
 	equipment_type = { anti_air_equipment }
-	research_categories = { cat_anti_air electronics }
+	research_categories = { cat_anti_air }
 
 	tree_header_text = {
-		text = mio_header_design_and_production
+		text = ms98_mio_header_casic_radar
 		x = 1
 	}
 	tree_header_text = {
-		text = mio_header_armament_and_ammunition
-		x = 6
+		text = ms98_mio_header_casic_motor
+		x = 5
+	}
+	tree_header_text = {
+		text = ms98_mio_header_casic_sam
+		x = 8
 	}
 
 	initial_trait = {
 		name = ms98_mio_initial_trait_casic
 		organization_modifier = {
-			military_industrial_organization_research_bonus = 0.06
+			military_industrial_organization_research_bonus = 0.08
 		}
-		equipment_bonus = {
-			air_attack = 0.05
-		}
-		production_bonus = {
-			production_cost_factor = -0.03
-		}
-	}
-
-	trait = {
-		token = ms98_mio_casic_search_radar
-		name = ms98_mio_casic_search_radar
-		icon = GFX_generic_mio_department_icon_anti_air
-		position = { x=1 y=0 }
-		equipment_bonus = {
-			air_attack = 0.08
-		}
-	}
-
-	trait = {
-		token = ms98_mio_casic_solid_propellant
-		name = ms98_mio_casic_solid_propellant
-		icon = GFX_generic_mio_trait_icon_anti_air_attack
-		position = { x=6 y=0 }
 		equipment_bonus = {
 			air_attack = 0.06
-			reliability = 0.04
 		}
 	}
 
 	trait = {
-		token = ms98_mio_casic_eccm_datalink
-		name = ms98_mio_casic_eccm_datalink
-		icon = GFX_generic_mio_trait_icon_detection
-		position = { x=0 y=1 }
-		relative_position_id = ms98_mio_casic_search_radar
-		all_parents = { ms98_mio_casic_search_radar }
+		token = ms98_mio_casic_phased_array_search
+		name = ms98_mio_casic_phased_array_search
+		icon = GFX_generic_mio_department_icon_anti_air
+		position = { x=1 y=0 }
 		equipment_bonus = {
 			air_attack = 0.08
 			defense = 0.05
@@ -377,47 +2895,187 @@ ms98_PRC_casic_org = {
 	}
 
 	trait = {
-		token = ms98_mio_casic_cold_launch_canister
-		name = ms98_mio_casic_cold_launch_canister
-		icon = GFX_generic_mio_department_icon_anti_air_production
+		token = ms98_mio_casic_eccm_optical_backup
+		name = ms98_mio_casic_eccm_optical_backup
+		icon = GFX_generic_mio_trait_icon_reliability
+		position = { x=0 y=1 }
+		relative_position_id = ms98_mio_casic_phased_array_search
+		all_parents = { ms98_mio_casic_phased_array_search }
+		equipment_bonus = {
+			reliability = 0.08
+			air_attack = 0.05
+		}
+	}
+
+	trait = {
+		token = ms98_mio_casic_hq17_all_in_one_track
+		name = ms98_mio_casic_hq17_all_in_one_track
+		icon = GFX_generic_mio_trait_icon_air_attack
 		position = { x=-1 y=1 }
-		relative_position_id = ms98_mio_casic_solid_propellant
-		all_parents = { ms98_mio_casic_solid_propellant }
+		relative_position_id = ms98_mio_casic_eccm_optical_backup
+		all_parents = { ms98_mio_casic_eccm_optical_backup }
+		mutually_exclusive = { ms98_mio_casic_qw2_fn6_manpads_net }
 		equipment_bonus = {
-			reliability = 0.06
-		}
-		production_bonus = {
-			production_efficiency_cap_factor = 0.06
+			air_attack = 0.14
+			breakthrough = 0.06
 		}
 	}
 
 	trait = {
-		token = ms98_mio_casic_multi_target_seeker
-		name = ms98_mio_casic_multi_target_seeker
-		icon = GFX_generic_mio_trait_icon_hard_attack
-		position = { x=1 y=1 }
-		relative_position_id = ms98_mio_casic_solid_propellant
-		all_parents = { ms98_mio_casic_solid_propellant }
-		equipment_bonus = {
-			air_attack = 0.10
-		}
-	}
-
-	trait = {
-		token = ms98_mio_casic_integrated_sam_net
-		name = ms98_mio_casic_integrated_sam_net
+		token = ms98_mio_casic_qw2_fn6_manpads_net
+		name = ms98_mio_casic_qw2_fn6_manpads_net
 		icon = GFX_generic_mio_trait_icon_build_cost_ic
-		position = { x=3 y=2 }
-		any_parent = { ms98_mio_casic_eccm_datalink ms98_mio_casic_cold_launch_canister ms98_mio_casic_multi_target_seeker }
+		position = { x=1 y=1 }
+		relative_position_id = ms98_mio_casic_eccm_optical_backup
+		all_parents = { ms98_mio_casic_eccm_optical_backup }
+		mutually_exclusive = { ms98_mio_casic_hq17_all_in_one_track }
+		equipment_bonus = {
+			air_attack = 0.1
+			build_cost_ic = -0.06
+			defense = 0.06
+		}
+	}
+
+	trait = {
+		token = ms98_mio_casic_brigade_c2_ad_link
+		name = ms98_mio_casic_brigade_c2_ad_link
+		icon = GFX_generic_mio_trait_icon_defense
+		position = { x=0 y=2 }
+		relative_position_id = ms98_mio_casic_eccm_optical_backup
+		any_parent = { ms98_mio_casic_hq17_all_in_one_track ms98_mio_casic_qw2_fn6_manpads_net }
+		equipment_bonus = {
+			air_attack = 0.08
+			defense = 0.08
+		}
+	}
+
+	trait = {
+		token = ms98_mio_casic_htpb_solid_motor
+		name = ms98_mio_casic_htpb_solid_motor
+		icon = GFX_generic_mio_trait_icon_reliability
+		position = { x=5 y=0 }
+		equipment_bonus = {
+			reliability = 0.05
+			air_attack = 0.04
+		}
+	}
+
+	trait = {
+		token = ms98_mio_casic_sealed_canister_storage
+		name = ms98_mio_casic_sealed_canister_storage
+		icon = GFX_generic_mio_trait_icon_efficiency_gain
+		position = { x=-1 y=1 }
+		relative_position_id = ms98_mio_casic_htpb_solid_motor
+		any_parent = { ms98_mio_casic_phased_array_search ms98_mio_casic_htpb_solid_motor }
 		production_bonus = {
-			production_cost_factor = -0.06
-			production_efficiency_gain_factor = 0.08
+			production_efficiency_gain_factor = 0.06
+			production_efficiency_cap_factor = 0.05
+		}
+	}
+
+	trait = {
+		token = ms98_mio_casic_missile_seeker_calibration
+		name = ms98_mio_casic_missile_seeker_calibration
+		icon = GFX_generic_mio_department_icon_support_materials
+		position = { x=1 y=1 }
+		relative_position_id = ms98_mio_casic_htpb_solid_motor
+		all_parents = { ms98_mio_casic_htpb_solid_motor }
+		production_bonus = {
+			production_resource_need_factor = -0.06
+		}
+		equipment_bonus = {
+			reliability = 0.04
+		}
+	}
+
+	trait = {
+		token = ms98_mio_casic_casic_pulse_missile_line
+		name = ms98_mio_casic_casic_pulse_missile_line
+		icon = GFX_generic_mio_department_icon_support_production
+		position = { x=0 y=2 }
+		relative_position_id = ms98_mio_casic_htpb_solid_motor
+		any_parent = { ms98_mio_casic_sealed_canister_storage ms98_mio_casic_missile_seeker_calibration }
+		organization_modifier = {
+			military_industrial_organization_design_team_assign_cost = -0.25
+		}
+		production_bonus = {
+			production_cost_factor = -0.07
+			production_capacity_factor = 0.06
+		}
+	}
+
+	trait = {
+		token = ms98_mio_casic_wartime_sam_stockpile
+		name = ms98_mio_casic_wartime_sam_stockpile
+		icon = GFX_generic_mio_department_icon_support_line_efficiency
+		position = { x=0 y=1 }
+		relative_position_id = ms98_mio_casic_casic_pulse_missile_line
+		all_parents = { ms98_mio_casic_casic_pulse_missile_line }
+		organization_modifier = {
+			military_industrial_organization_funds_gain = 0.1
+		}
+		production_bonus = {
+			production_efficiency_cap_factor = 0.08
+			production_capacity_factor = 0.06
+		}
+	}
+
+	trait = {
+		token = ms98_mio_casic_thrust_vector_cold_vls
+		name = ms98_mio_casic_thrust_vector_cold_vls
+		icon = GFX_generic_mio_trait_icon_air_attack
+		position = { x=8 y=0 }
+		equipment_bonus = {
+			air_attack = 0.1
+			breakthrough = 0.05
+		}
+	}
+
+	trait = {
+		token = ms98_mio_casic_hq16_mid_range_intercept
+		name = ms98_mio_casic_hq16_mid_range_intercept
+		icon = GFX_generic_mio_trait_icon_anti_air_attack
+		position = { x=-1 y=2 }
+		relative_position_id = ms98_mio_casic_thrust_vector_cold_vls
+		all_parents = { ms98_mio_casic_thrust_vector_cold_vls }
+		mutually_exclusive = { ms98_mio_casic_dual_mode_cruise_kill }
+		equipment_bonus = {
+			air_attack = 0.15
+			defense = 0.06
+		}
+	}
+
+	trait = {
+		token = ms98_mio_casic_dual_mode_cruise_kill
+		name = ms98_mio_casic_dual_mode_cruise_kill
+		icon = GFX_generic_mio_trait_icon_ap_attack
+		position = { x=1 y=2 }
+		relative_position_id = ms98_mio_casic_thrust_vector_cold_vls
+		all_parents = { ms98_mio_casic_thrust_vector_cold_vls }
+		mutually_exclusive = { ms98_mio_casic_hq16_mid_range_intercept }
+		equipment_bonus = {
+			air_attack = 0.12
+			hard_attack = 0.08
+			ap_attack = 0.15
+		}
+	}
+
+	trait = {
+		token = ms98_mio_casic_proximity_focused_warhead
+		name = ms98_mio_casic_proximity_focused_warhead
+		icon = GFX_generic_mio_trait_icon_air_attack
+		position = { x=0 y=3 }
+		relative_position_id = ms98_mio_casic_thrust_vector_cold_vls
+		any_parent = { ms98_mio_casic_hq16_mid_range_intercept ms98_mio_casic_dual_mode_cruise_kill }
+		equipment_bonus = {
+			air_attack = 0.12
+			soft_attack = 0.05
 		}
 	}
 }
 
 # =========================================================
-# 反坦克导弹武器系统 (兵器工业203所 — HJ-8 等)
+# 单兵与车载反坦克导弹 (兵器工业203所 — 红箭-8 / 红箭-9 / 红箭-10 / 红箭-12)
 # =========================================================
 ms98_PRC_norinco_atgm_org = {
 	name = ms98_PRC_norinco_atgm_org
@@ -429,32 +3087,26 @@ ms98_PRC_norinco_atgm_org = {
 	research_categories = { cat_anti_tank }
 
 	tree_header_text = {
-		text = mio_header_mechanical_design
+		text = ms98_mio_header_atgm_seeker
 		x = 1
 	}
 	tree_header_text = {
-		text = mio_header_armament_and_ammunition
-		x = 6
+		text = ms98_mio_header_atgm_line
+		x = 5
+	}
+	tree_header_text = {
+		text = ms98_mio_header_atgm_launch
+		x = 8
 	}
 
 	initial_trait = {
 		name = ms98_mio_initial_trait_atgm
 		organization_modifier = {
-			military_industrial_organization_research_bonus = 0.05
+			military_industrial_organization_research_bonus = 0.08
 		}
 		equipment_bonus = {
-			ap_attack = 0.05
-			hard_attack = 0.05
-		}
-	}
-
-	trait = {
-		token = ms98_mio_atgm_saclos_guidance
-		name = ms98_mio_atgm_saclos_guidance
-		icon = GFX_generic_mio_department_icon_anti_tank
-		position = { x=1 y=0 }
-		equipment_bonus = {
-			hard_attack = 0.08
+			hard_attack = 0.06
+			ap_attack = 0.1
 		}
 	}
 
@@ -462,66 +3114,197 @@ ms98_PRC_norinco_atgm_org = {
 		token = ms98_mio_atgm_tandem_heat
 		name = ms98_mio_atgm_tandem_heat
 		icon = GFX_generic_mio_trait_icon_ap_attack
-		position = { x=6 y=0 }
+		position = { x=1 y=0 }
 		equipment_bonus = {
-			ap_attack = 0.10
-		}
-	}
-
-	trait = {
-		token = ms98_mio_atgm_thermal_sight
-		name = ms98_mio_atgm_thermal_sight
-		icon = GFX_generic_mio_trait_icon_detection
-		position = { x=0 y=1 }
-		relative_position_id = ms98_mio_atgm_saclos_guidance
-		all_parents = { ms98_mio_atgm_saclos_guidance }
-		equipment_bonus = {
-			defense = 0.06
-			hard_attack = 0.06
-		}
-	}
-
-	trait = {
-		token = ms98_mio_atgm_top_attack_profile
-		name = ms98_mio_atgm_top_attack_profile
-		icon = GFX_generic_mio_trait_icon_hard_attack
-		position = { x=-1 y=1 }
-		relative_position_id = ms98_mio_atgm_tandem_heat
-		all_parents = { ms98_mio_atgm_tandem_heat }
-		equipment_bonus = {
-			ap_attack = 0.08
+			ap_attack = 0.2
 			hard_attack = 0.08
 		}
 	}
 
 	trait = {
-		token = ms98_mio_atgm_lightweight_tripod
-		name = ms98_mio_atgm_lightweight_tripod
-		icon = GFX_generic_mio_trait_icon_reliability
-		position = { x=1 y=1 }
+		token = ms98_mio_atgm_copper_liner_precision
+		name = ms98_mio_atgm_copper_liner_precision
+		icon = GFX_generic_mio_trait_icon_hard_attack
+		position = { x=0 y=1 }
 		relative_position_id = ms98_mio_atgm_tandem_heat
 		all_parents = { ms98_mio_atgm_tandem_heat }
 		equipment_bonus = {
+			ap_attack = 0.15
+			reliability = 0.05
+		}
+	}
+
+	trait = {
+		token = ms98_mio_atgm_hj9_laser_beam_heavy
+		name = ms98_mio_atgm_hj9_laser_beam_heavy
+		icon = GFX_generic_mio_trait_icon_ap_attack
+		position = { x=-1 y=1 }
+		relative_position_id = ms98_mio_atgm_copper_liner_precision
+		all_parents = { ms98_mio_atgm_copper_liner_precision }
+		mutually_exclusive = { ms98_mio_atgm_hj12_ir_top_attack }
+		equipment_bonus = {
+			hard_attack = 0.14
+			ap_attack = 0.25
+		}
+	}
+
+	trait = {
+		token = ms98_mio_atgm_hj12_ir_top_attack
+		name = ms98_mio_atgm_hj12_ir_top_attack
+		icon = GFX_generic_mio_trait_icon_breakthrough
+		position = { x=1 y=1 }
+		relative_position_id = ms98_mio_atgm_copper_liner_precision
+		all_parents = { ms98_mio_atgm_copper_liner_precision }
+		mutually_exclusive = { ms98_mio_atgm_hj9_laser_beam_heavy }
+		equipment_bonus = {
+			hard_attack = 0.12
+			breakthrough = 0.1
+			defense = 0.06
+		}
+	}
+
+	trait = {
+		token = ms98_mio_atgm_thermal_day_night_sight
+		name = ms98_mio_atgm_thermal_day_night_sight
+		icon = GFX_generic_mio_trait_icon_reliability
+		position = { x=0 y=2 }
+		relative_position_id = ms98_mio_atgm_copper_liner_precision
+		any_parent = { ms98_mio_atgm_hj9_laser_beam_heavy ms98_mio_atgm_hj12_ir_top_attack }
+		equipment_bonus = {
 			reliability = 0.06
-			build_cost_ic = -0.05
+			defense = 0.06
 		}
 	}
 
 	trait = {
 		token = ms98_mio_atgm_automated_wire_winding
 		name = ms98_mio_atgm_automated_wire_winding
-		icon = GFX_generic_mio_trait_icon_production_capacity
-		position = { x=3 y=2 }
-		any_parent = { ms98_mio_atgm_thermal_sight ms98_mio_atgm_top_attack_profile ms98_mio_atgm_lightweight_tripod }
+		icon = GFX_generic_mio_trait_icon_efficiency_gain
+		position = { x=5 y=0 }
 		production_bonus = {
-			production_cost_factor = -0.06
+			production_efficiency_gain_factor = 0.05
+		}
+		equipment_bonus = {
+			reliability = 0.05
+		}
+	}
+
+	trait = {
+		token = ms98_mio_atgm_common_motor_grain
+		name = ms98_mio_atgm_common_motor_grain
+		icon = GFX_generic_mio_department_icon_support_materials
+		position = { x=-1 y=1 }
+		relative_position_id = ms98_mio_atgm_automated_wire_winding
+		any_parent = { ms98_mio_atgm_tandem_heat ms98_mio_atgm_automated_wire_winding }
+		production_bonus = {
+			production_resource_need_factor = -0.06
 			production_efficiency_cap_factor = 0.05
+		}
+	}
+
+	trait = {
+		token = ms98_mio_atgm_seeker_cleanroom_line
+		name = ms98_mio_atgm_seeker_cleanroom_line
+		icon = GFX_generic_mio_department_icon_support_production
+		position = { x=1 y=1 }
+		relative_position_id = ms98_mio_atgm_automated_wire_winding
+		all_parents = { ms98_mio_atgm_automated_wire_winding }
+		production_bonus = {
+			production_cost_factor = -0.05
+		}
+		equipment_bonus = {
+			reliability = 0.04
+		}
+	}
+
+	trait = {
+		token = ms98_mio_atgm_hj_modular_munitions
+		name = ms98_mio_atgm_hj_modular_munitions
+		icon = GFX_generic_mio_department_icon_support_line_efficiency
+		position = { x=0 y=2 }
+		relative_position_id = ms98_mio_atgm_automated_wire_winding
+		any_parent = { ms98_mio_atgm_common_motor_grain ms98_mio_atgm_seeker_cleanroom_line }
+		organization_modifier = {
+			military_industrial_organization_design_team_assign_cost = -0.25
+		}
+		production_bonus = {
+			production_cost_factor = -0.07
+			production_capacity_factor = 0.07
+		}
+	}
+
+	trait = {
+		token = ms98_mio_atgm_atgm_reserve_surge
+		name = ms98_mio_atgm_atgm_reserve_surge
+		icon = GFX_generic_mio_trait_icon_production_capacity
+		position = { x=0 y=1 }
+		relative_position_id = ms98_mio_atgm_hj_modular_munitions
+		all_parents = { ms98_mio_atgm_hj_modular_munitions }
+		organization_modifier = {
+			military_industrial_organization_funds_gain = 0.1
+		}
+		production_bonus = {
+			production_efficiency_cap_factor = 0.08
+			production_capacity_factor = 0.06
+		}
+	}
+
+	trait = {
+		token = ms98_mio_atgm_lightweight_tripod
+		name = ms98_mio_atgm_lightweight_tripod
+		icon = GFX_generic_mio_trait_icon_defense
+		position = { x=8 y=0 }
+		equipment_bonus = {
+			defense = 0.06
+			build_cost_ic = -0.04
+		}
+	}
+
+	trait = {
+		token = ms98_mio_atgm_soft_launch_urban_cqb
+		name = ms98_mio_atgm_soft_launch_urban_cqb
+		icon = GFX_generic_mio_trait_icon_breakthrough
+		position = { x=-1 y=2 }
+		relative_position_id = ms98_mio_atgm_lightweight_tripod
+		all_parents = { ms98_mio_atgm_lightweight_tripod }
+		mutually_exclusive = { ms98_mio_atgm_hj10_fiber_nlos }
+		equipment_bonus = {
+			breakthrough = 0.08
+			soft_attack = 0.08
+		}
+	}
+
+	trait = {
+		token = ms98_mio_atgm_hj10_fiber_nlos
+		name = ms98_mio_atgm_hj10_fiber_nlos
+		icon = GFX_generic_mio_trait_icon_hard_attack
+		position = { x=1 y=2 }
+		relative_position_id = ms98_mio_atgm_lightweight_tripod
+		all_parents = { ms98_mio_atgm_lightweight_tripod }
+		mutually_exclusive = { ms98_mio_atgm_soft_launch_urban_cqb }
+		equipment_bonus = {
+			hard_attack = 0.15
+			soft_attack = 0.06
+			ap_attack = 0.15
+		}
+	}
+
+	trait = {
+		token = ms98_mio_atgm_multi_purpose_blast
+		name = ms98_mio_atgm_multi_purpose_blast
+		icon = GFX_generic_mio_trait_icon_soft_attack
+		position = { x=0 y=3 }
+		relative_position_id = ms98_mio_atgm_lightweight_tripod
+		any_parent = { ms98_mio_atgm_soft_launch_urban_cqb ms98_mio_atgm_hj10_fiber_nlos }
+		equipment_bonus = {
+			soft_attack = 0.08
+			air_attack = 0.08
 		}
 	}
 }
 
 # =========================================================
-# 火箭炮与远程弹药 (晋西工业集团 — PHL-81 / PHL-03 等)
+# 远程火箭炮与特种弹药 (晋西工业集团 — PHL-81 / PHL-03 / PHL-191)
 # =========================================================
 ms98_PRC_norinco_mlrs_org = {
 	name = ms98_PRC_norinco_mlrs_org
@@ -533,99 +3316,220 @@ ms98_PRC_norinco_mlrs_org = {
 	research_categories = { rocketry artillery }
 
 	tree_header_text = {
-		text = mio_header_mechanical_design
+		text = ms98_mio_header_mlrs_propellant
 		x = 1
 	}
 	tree_header_text = {
-		text = mio_header_armament_and_ammunition
-		x = 6
+		text = ms98_mio_header_mlrs_plant
+		x = 5
+	}
+	tree_header_text = {
+		text = ms98_mio_header_mlrs_warhead
+		x = 8
 	}
 
 	initial_trait = {
 		name = ms98_mio_initial_trait_mlrs
 		organization_modifier = {
-			military_industrial_organization_research_bonus = 0.05
+			military_industrial_organization_research_bonus = 0.08
 		}
 		equipment_bonus = {
-			soft_attack = 0.05
-			breakthrough = 0.05
-		}
-	}
-
-	trait = {
-		token = ms98_mio_mlrs_modular_pod
-		name = ms98_mio_mlrs_modular_pod
-		icon = GFX_generic_mio_department_icon_facilities
-		position = { x=1 y=0 }
-		equipment_bonus = {
-			breakthrough = 0.08
-			reliability = 0.04
+			soft_attack = 0.06
 		}
 	}
 
 	trait = {
 		token = ms98_mio_mlrs_composite_propellant
 		name = ms98_mio_mlrs_composite_propellant
-		icon = GFX_generic_mio_trait_icon_soft_attack
-		position = { x=6 y=0 }
+		icon = GFX_generic_mio_department_icon_artillery_materials
+		position = { x=1 y=0 }
 		equipment_bonus = {
-			soft_attack = 0.08
-		}
-	}
-
-	trait = {
-		token = ms98_mio_mlrs_automated_elevation
-		name = ms98_mio_mlrs_automated_elevation
-		icon = GFX_generic_mio_trait_icon_efficiency_gain
-		position = { x=0 y=1 }
-		relative_position_id = ms98_mio_mlrs_modular_pod
-		all_parents = { ms98_mio_mlrs_modular_pod }
-		equipment_bonus = {
-			breakthrough = 0.06
-			build_cost_ic = -0.04
+			soft_attack = 0.06
+			reliability = 0.05
 		}
 	}
 
 	trait = {
 		token = ms98_mio_mlrs_precision_fins
 		name = ms98_mio_mlrs_precision_fins
-		icon = GFX_generic_mio_trait_icon_breakthrough
-		position = { x=-1 y=1 }
+		icon = GFX_generic_mio_trait_icon_reliability
+		position = { x=0 y=1 }
 		relative_position_id = ms98_mio_mlrs_composite_propellant
 		all_parents = { ms98_mio_mlrs_composite_propellant }
 		equipment_bonus = {
-			soft_attack = 0.06
-			hard_attack = 0.06
+			reliability = 0.06
+			breakthrough = 0.06
 		}
 	}
 
 	trait = {
-		token = ms98_mio_mlrs_salvo_warhead
-		name = ms98_mio_mlrs_salvo_warhead
-		icon = GFX_generic_mio_department_icon_artillery
-		position = { x=1 y=1 }
-		relative_position_id = ms98_mio_mlrs_composite_propellant
-		all_parents = { ms98_mio_mlrs_composite_propellant }
+		token = ms98_mio_mlrs_phl03_300mm_beidou
+		name = ms98_mio_mlrs_phl03_300mm_beidou
+		icon = GFX_generic_mio_trait_icon_soft_attack
+		position = { x=-1 y=1 }
+		relative_position_id = ms98_mio_mlrs_precision_fins
+		all_parents = { ms98_mio_mlrs_precision_fins }
+		mutually_exclusive = { ms98_mio_mlrs_fireball_bre2_370mm }
 		equipment_bonus = {
-			soft_attack = 0.10
+			soft_attack = 0.14
+			breakthrough = 0.08
+		}
+	}
+
+	trait = {
+		token = ms98_mio_mlrs_fireball_bre2_370mm
+		name = ms98_mio_mlrs_fireball_bre2_370mm
+		icon = GFX_generic_mio_trait_icon_hard_attack
+		position = { x=1 y=1 }
+		relative_position_id = ms98_mio_mlrs_precision_fins
+		all_parents = { ms98_mio_mlrs_precision_fins }
+		mutually_exclusive = { ms98_mio_mlrs_phl03_300mm_beidou }
+		equipment_bonus = {
+			hard_attack = 0.12
+			ap_attack = 0.2
+			breakthrough = 0.06
+		}
+	}
+
+	trait = {
+		token = ms98_mio_mlrs_automated_elevation
+		name = ms98_mio_mlrs_automated_elevation
+		icon = GFX_generic_mio_trait_icon_defense
+		position = { x=0 y=2 }
+		relative_position_id = ms98_mio_mlrs_precision_fins
+		any_parent = { ms98_mio_mlrs_phl03_300mm_beidou ms98_mio_mlrs_fireball_bre2_370mm }
+		equipment_bonus = {
+			defense = 0.08
+			reliability = 0.05
+		}
+	}
+
+	trait = {
+		token = ms98_mio_mlrs_seamless_rocket_motor
+		name = ms98_mio_mlrs_seamless_rocket_motor
+		icon = GFX_generic_mio_department_icon_artillery
+		position = { x=5 y=0 }
+		production_bonus = {
+			production_resource_need_factor = -0.06
+		}
+		equipment_bonus = {
+			reliability = 0.04
+		}
+	}
+
+	trait = {
+		token = ms98_mio_mlrs_modular_pod
+		name = ms98_mio_mlrs_modular_pod
+		icon = GFX_generic_mio_trait_icon_efficiency_gain
+		position = { x=-1 y=1 }
+		relative_position_id = ms98_mio_mlrs_seamless_rocket_motor
+		any_parent = { ms98_mio_mlrs_composite_propellant ms98_mio_mlrs_seamless_rocket_motor }
+		production_bonus = {
+			production_efficiency_gain_factor = 0.07
+			production_efficiency_cap_factor = 0.05
+		}
+	}
+
+	trait = {
+		token = ms98_mio_mlrs_propellant_casting_auto
+		name = ms98_mio_mlrs_propellant_casting_auto
+		icon = GFX_generic_mio_department_icon_artillery_production
+		position = { x=1 y=1 }
+		relative_position_id = ms98_mio_mlrs_seamless_rocket_motor
+		all_parents = { ms98_mio_mlrs_seamless_rocket_motor }
+		production_bonus = {
+			production_cost_factor = -0.06
 		}
 	}
 
 	trait = {
 		token = ms98_mio_mlrs_mass_rocket_plant
 		name = ms98_mio_mlrs_mass_rocket_plant
-		icon = GFX_generic_mio_trait_icon_production_capacity
-		position = { x=3 y=2 }
-		any_parent = { ms98_mio_mlrs_automated_elevation ms98_mio_mlrs_precision_fins ms98_mio_mlrs_salvo_warhead }
+		icon = GFX_generic_mio_department_icon_artillery_line_efficiency
+		position = { x=0 y=2 }
+		relative_position_id = ms98_mio_mlrs_seamless_rocket_motor
+		any_parent = { ms98_mio_mlrs_modular_pod ms98_mio_mlrs_propellant_casting_auto }
+		organization_modifier = {
+			military_industrial_organization_design_team_assign_cost = -0.25
+		}
 		production_bonus = {
 			production_cost_factor = -0.07
-			production_capacity_factor = 0.06
+			production_capacity_factor = 0.08
+		}
+	}
+
+	trait = {
+		token = ms98_mio_mlrs_salvo_munitions_surge
+		name = ms98_mio_mlrs_salvo_munitions_surge
+		icon = GFX_generic_mio_trait_icon_production_capacity
+		position = { x=0 y=1 }
+		relative_position_id = ms98_mio_mlrs_mass_rocket_plant
+		all_parents = { ms98_mio_mlrs_mass_rocket_plant }
+		organization_modifier = {
+			military_industrial_organization_funds_gain = 0.1
+		}
+		production_bonus = {
+			production_efficiency_cap_factor = 0.08
+			production_capacity_factor = 0.08
+		}
+	}
+
+	trait = {
+		token = ms98_mio_mlrs_common_rack_launcher
+		name = ms98_mio_mlrs_common_rack_launcher
+		icon = GFX_generic_mio_department_icon_artillery
+		position = { x=8 y=0 }
+		equipment_bonus = {
+			soft_attack = 0.08
+			defense = 0.04
+		}
+	}
+
+	trait = {
+		token = ms98_mio_mlrs_salvo_warhead
+		name = ms98_mio_mlrs_salvo_warhead
+		icon = GFX_generic_mio_trait_icon_hard_attack
+		position = { x=-1 y=2 }
+		relative_position_id = ms98_mio_mlrs_common_rack_launcher
+		all_parents = { ms98_mio_mlrs_common_rack_launcher }
+		mutually_exclusive = { ms98_mio_mlrs_thermobaric_fuel_air }
+		equipment_bonus = {
+			soft_attack = 0.1
+			hard_attack = 0.14
+			ap_attack = 0.22
+		}
+	}
+
+	trait = {
+		token = ms98_mio_mlrs_thermobaric_fuel_air
+		name = ms98_mio_mlrs_thermobaric_fuel_air
+		icon = GFX_generic_mio_trait_icon_breakthrough
+		position = { x=1 y=2 }
+		relative_position_id = ms98_mio_mlrs_common_rack_launcher
+		all_parents = { ms98_mio_mlrs_common_rack_launcher }
+		mutually_exclusive = { ms98_mio_mlrs_salvo_warhead }
+		equipment_bonus = {
+			soft_attack = 0.14
+			breakthrough = 0.12
+		}
+	}
+
+	trait = {
+		token = ms98_mio_mlrs_cross_strait_fire_net
+		name = ms98_mio_mlrs_cross_strait_fire_net
+		icon = GFX_generic_mio_department_icon_artillery_technology
+		position = { x=0 y=3 }
+		relative_position_id = ms98_mio_mlrs_common_rack_launcher
+		any_parent = { ms98_mio_mlrs_salvo_warhead ms98_mio_mlrs_thermobaric_fuel_air }
+		equipment_bonus = {
+			soft_attack = 0.08
+			breakthrough = 0.06
 		}
 	}
 }
 
 # =========================================================
-# 军用高机动与重卡车辆 (东风 / 一汽解放)
+# 军用汽车与高机动越野车 (东风 & 一汽解放)
 # =========================================================
 ms98_PRC_dongfeng_org = {
 	name = ms98_PRC_dongfeng_org
@@ -637,56 +3541,162 @@ ms98_PRC_dongfeng_org = {
 	research_categories = { motorized_equipment }
 
 	tree_header_text = {
-		text = mio_header_motorized
+		text = ms98_mio_header_df_chassis
 		x = 1
 	}
 	tree_header_text = {
-		text = mio_header_design_and_production
-		x = 6
+		text = ms98_mio_header_df_shiyan
+		x = 5
+	}
+	tree_header_text = {
+		text = ms98_mio_header_df_tactical
+		x = 8
 	}
 
 	initial_trait = {
 		name = ms98_mio_initial_trait_dongfeng
 		organization_modifier = {
-			military_industrial_organization_research_bonus = 0.05
+			military_industrial_organization_research_bonus = 0.08
 		}
 		equipment_bonus = {
-			maximum_speed = 0.05
+			maximum_speed = 0.06
+			reliability = 0.05
 		}
 	}
 
 	trait = {
 		token = ms98_mio_dongfeng_all_terrain_4x4
 		name = ms98_mio_dongfeng_all_terrain_4x4
-		icon = GFX_generic_mio_trait_icon_maximum_speed
+		icon = GFX_generic_mio_department_icon_motorized_mechanized_engine
 		position = { x=1 y=0 }
 		equipment_bonus = {
 			maximum_speed = 0.08
-			reliability = 0.04
+			reliability = 0.05
 		}
 	}
 
 	trait = {
 		token = ms98_mio_dongfeng_heavy_axle
 		name = ms98_mio_dongfeng_heavy_axle
-		icon = GFX_generic_mio_department_icon_motorized_production
-		position = { x=6 y=0 }
+		icon = GFX_generic_mio_trait_icon_reliability
+		position = { x=0 y=1 }
+		relative_position_id = ms98_mio_dongfeng_all_terrain_4x4
+		all_parents = { ms98_mio_dongfeng_all_terrain_4x4 }
 		equipment_bonus = {
 			reliability = 0.06
-			breakthrough = 0.04
+			breakthrough = 0.05
+		}
+	}
+
+	trait = {
+		token = ms98_mio_dongfeng_mengshi_gen3_assault
+		name = ms98_mio_dongfeng_mengshi_gen3_assault
+		icon = GFX_generic_mio_trait_icon_armor_value
+		position = { x=-1 y=1 }
+		relative_position_id = ms98_mio_dongfeng_heavy_axle
+		all_parents = { ms98_mio_dongfeng_heavy_axle }
+		mutually_exclusive = { ms98_mio_dongfeng_eq2102_light_recon_4x4 }
+		equipment_bonus = {
+			armor_value = 0.14
+			hardness = 0.1
+			defense = 0.08
+		}
+	}
+
+	trait = {
+		token = ms98_mio_dongfeng_eq2102_light_recon_4x4
+		name = ms98_mio_dongfeng_eq2102_light_recon_4x4
+		icon = GFX_generic_mio_trait_icon_maximum_speed
+		position = { x=1 y=1 }
+		relative_position_id = ms98_mio_dongfeng_heavy_axle
+		all_parents = { ms98_mio_dongfeng_heavy_axle }
+		mutually_exclusive = { ms98_mio_dongfeng_mengshi_gen3_assault }
+		equipment_bonus = {
+			maximum_speed = 0.12
+			build_cost_ic = -0.06
 		}
 	}
 
 	trait = {
 		token = ms98_mio_dongfeng_runflat_tires
 		name = ms98_mio_dongfeng_runflat_tires
-		icon = GFX_generic_mio_trait_icon_reliability
-		position = { x=0 y=1 }
-		relative_position_id = ms98_mio_dongfeng_all_terrain_4x4
-		all_parents = { ms98_mio_dongfeng_all_terrain_4x4 }
+		icon = GFX_generic_mio_trait_icon_defense
+		position = { x=0 y=2 }
+		relative_position_id = ms98_mio_dongfeng_heavy_axle
+		any_parent = { ms98_mio_dongfeng_mengshi_gen3_assault ms98_mio_dongfeng_eq2102_light_recon_4x4 }
 		equipment_bonus = {
-			hardness = 0.05
-			defense = 0.05
+			defense = 0.06
+			reliability = 0.06
+		}
+	}
+
+	trait = {
+		token = ms98_mio_dongfeng_modular_cab_line
+		name = ms98_mio_dongfeng_modular_cab_line
+		icon = GFX_generic_mio_department_icon_motorized
+		position = { x=5 y=0 }
+		production_bonus = {
+			production_efficiency_gain_factor = 0.05
+		}
+	}
+
+	trait = {
+		token = ms98_mio_dongfeng_chassis_jig_common
+		name = ms98_mio_dongfeng_chassis_jig_common
+		icon = GFX_generic_mio_trait_icon_efficiency_gain
+		position = { x=-1 y=1 }
+		relative_position_id = ms98_mio_dongfeng_modular_cab_line
+		any_parent = { ms98_mio_dongfeng_all_terrain_4x4 ms98_mio_dongfeng_modular_cab_line }
+		production_bonus = {
+			production_efficiency_gain_factor = 0.06
+			production_efficiency_cap_factor = 0.05
+		}
+	}
+
+	trait = {
+		token = ms98_mio_dongfeng_alloy_body_anti_rust
+		name = ms98_mio_dongfeng_alloy_body_anti_rust
+		icon = GFX_generic_mio_department_icon_motorized_mechanized_materials
+		position = { x=1 y=1 }
+		relative_position_id = ms98_mio_dongfeng_modular_cab_line
+		all_parents = { ms98_mio_dongfeng_modular_cab_line }
+		production_bonus = {
+			production_resource_need_factor = -0.06
+		}
+		equipment_bonus = {
+			reliability = 0.04
+		}
+	}
+
+	trait = {
+		token = ms98_mio_dongfeng_shiyan_assembly
+		name = ms98_mio_dongfeng_shiyan_assembly
+		icon = GFX_generic_mio_department_icon_motorized_mechanized_production
+		position = { x=0 y=2 }
+		relative_position_id = ms98_mio_dongfeng_modular_cab_line
+		any_parent = { ms98_mio_dongfeng_chassis_jig_common ms98_mio_dongfeng_alloy_body_anti_rust }
+		organization_modifier = {
+			military_industrial_organization_design_team_assign_cost = -0.25
+		}
+		production_bonus = {
+			production_cost_factor = -0.07
+			production_capacity_factor = 0.07
+		}
+	}
+
+	trait = {
+		token = ms98_mio_dongfeng_civil_military_auto_surge
+		name = ms98_mio_dongfeng_civil_military_auto_surge
+		icon = GFX_generic_mio_department_icon_motorized_mechanized_line_efficiency
+		position = { x=0 y=1 }
+		relative_position_id = ms98_mio_dongfeng_shiyan_assembly
+		all_parents = { ms98_mio_dongfeng_shiyan_assembly }
+		organization_modifier = {
+			military_industrial_organization_funds_gain = 0.1
+		}
+		production_bonus = {
+			production_efficiency_cap_factor = 0.08
+			production_capacity_factor = 0.08
 		}
 	}
 
@@ -694,52 +3704,278 @@ ms98_PRC_dongfeng_org = {
 		token = ms98_mio_dongfeng_common_rail_diesel
 		name = ms98_mio_dongfeng_common_rail_diesel
 		icon = GFX_generic_mio_trait_icon_fuel_consumption
-		position = { x=-1 y=1 }
-		relative_position_id = ms98_mio_dongfeng_heavy_axle
-		all_parents = { ms98_mio_dongfeng_heavy_axle }
+		position = { x=8 y=0 }
 		equipment_bonus = {
-			fuel_consumption = -0.10
-			maximum_speed = 0.04
+			fuel_consumption = -0.1
+			reliability = 0.05
 		}
 	}
 
 	trait = {
-		token = ms98_mio_dongfeng_shiyan_assembly
-		name = ms98_mio_dongfeng_shiyan_assembly
-		icon = GFX_generic_mio_trait_icon_efficiency_cap
-		position = { x=1 y=1 }
-		relative_position_id = ms98_mio_dongfeng_heavy_axle
-		all_parents = { ms98_mio_dongfeng_heavy_axle }
-		production_bonus = {
-			production_efficiency_cap_factor = 0.06
-			production_efficiency_gain_factor = 0.06
+		token = ms98_mio_dongfeng_roof_ring_rws_turret
+		name = ms98_mio_dongfeng_roof_ring_rws_turret
+		icon = GFX_generic_mio_trait_icon_soft_attack
+		position = { x=-1 y=2 }
+		relative_position_id = ms98_mio_dongfeng_common_rail_diesel
+		all_parents = { ms98_mio_dongfeng_common_rail_diesel }
+		mutually_exclusive = { ms98_mio_dongfeng_plateau_cold_start_kit }
+		equipment_bonus = {
+			soft_attack = 0.12
+			breakthrough = 0.08
 		}
 	}
 
 	trait = {
-		token = ms98_mio_dongfeng_modular_cab_line
-		name = ms98_mio_dongfeng_modular_cab_line
-		icon = GFX_generic_mio_trait_icon_build_cost_ic
-		position = { x=3 y=2 }
-		any_parent = { ms98_mio_dongfeng_runflat_tires ms98_mio_dongfeng_common_rail_diesel ms98_mio_dongfeng_shiyan_assembly }
-		production_bonus = {
-			production_cost_factor = -0.07
+		token = ms98_mio_dongfeng_plateau_cold_start_kit
+		name = ms98_mio_dongfeng_plateau_cold_start_kit
+		icon = GFX_generic_mio_trait_icon_reliability
+		position = { x=1 y=2 }
+		relative_position_id = ms98_mio_dongfeng_common_rail_diesel
+		all_parents = { ms98_mio_dongfeng_common_rail_diesel }
+		mutually_exclusive = { ms98_mio_dongfeng_roof_ring_rws_turret }
+		equipment_bonus = {
+			reliability = 0.08
+			fuel_consumption = -0.08
+		}
+	}
+
+	trait = {
+		token = ms98_mio_dongfeng_light_combined_arms_net
+		name = ms98_mio_dongfeng_light_combined_arms_net
+		icon = GFX_generic_mio_department_icon_motorized_mechanized_technology
+		position = { x=0 y=3 }
+		relative_position_id = ms98_mio_dongfeng_common_rail_diesel
+		any_parent = { ms98_mio_dongfeng_roof_ring_rws_turret ms98_mio_dongfeng_plateau_cold_start_kit }
+		equipment_bonus = {
+			breakthrough = 0.06
+			defense = 0.06
 		}
 	}
 }
-
 ms98_PRC_faw_org = {
-	include = generic_motorized_mechanized_organization
 	name = ms98_PRC_faw_org
 	icon = GFX_idea_ms98_mio_faw
-	equipment_type = { motorized_equipment motorized_rocket_equipment }
-	research_categories = { motorized_equipment }
 	allowed = { original_tag = PRC }
 	available = { always = yes }
+
+	equipment_type = { motorized_equipment motorized_rocket_equipment }
+	research_categories = { mio_cat_tech_all_motorized_mechanized }
+
+	tree_header_text = {
+		text = ms98_mio_header_faw_heavy
+		x = 1
+	}
+	tree_header_text = {
+		text = ms98_mio_header_faw_changchun
+		x = 5
+	}
+	tree_header_text = {
+		text = ms98_mio_header_faw_logistics
+		x = 8
+	}
+
+	initial_trait = {
+		name = ms98_mio_initial_trait_faw
+		organization_modifier = {
+			military_industrial_organization_research_bonus = 0.08
+		}
+		production_bonus = {
+			production_cost_factor = -0.04
+		}
+		equipment_bonus = {
+			reliability = 0.06
+		}
+	}
+
+	trait = {
+		token = ms98_mio_faw_6x6_heavy_beam_frame
+		name = ms98_mio_faw_6x6_heavy_beam_frame
+		icon = GFX_generic_mio_department_icon_motorized_mechanized_engine
+		position = { x=1 y=0 }
+		equipment_bonus = {
+			reliability = 0.08
+			defense = 0.05
+		}
+	}
+
+	trait = {
+		token = ms98_mio_faw_ca_v8_turbo_diesel
+		name = ms98_mio_faw_ca_v8_turbo_diesel
+		icon = GFX_generic_mio_trait_icon_maximum_speed
+		position = { x=0 y=1 }
+		relative_position_id = ms98_mio_faw_6x6_heavy_beam_frame
+		all_parents = { ms98_mio_faw_6x6_heavy_beam_frame }
+		equipment_bonus = {
+			maximum_speed = 0.06
+			fuel_consumption = -0.08
+		}
+	}
+
+	trait = {
+		token = ms98_mio_faw_mv3_armored_cab
+		name = ms98_mio_faw_mv3_armored_cab
+		icon = GFX_generic_mio_trait_icon_armor_value
+		position = { x=-1 y=1 }
+		relative_position_id = ms98_mio_faw_ca_v8_turbo_diesel
+		all_parents = { ms98_mio_faw_ca_v8_turbo_diesel }
+		mutually_exclusive = { ms98_mio_faw_high_speed_highway_convoy }
+		equipment_bonus = {
+			armor_value = 0.14
+			hardness = 0.08
+			defense = 0.08
+		}
+	}
+
+	trait = {
+		token = ms98_mio_faw_high_speed_highway_convoy
+		name = ms98_mio_faw_high_speed_highway_convoy
+		icon = GFX_generic_mio_trait_icon_fuel_consumption
+		position = { x=1 y=1 }
+		relative_position_id = ms98_mio_faw_ca_v8_turbo_diesel
+		all_parents = { ms98_mio_faw_ca_v8_turbo_diesel }
+		mutually_exclusive = { ms98_mio_faw_mv3_armored_cab }
+		equipment_bonus = {
+			maximum_speed = 0.1
+			fuel_consumption = -0.1
+			build_cost_ic = -0.05
+		}
+	}
+
+	trait = {
+		token = ms98_mio_faw_deep_fording_sealed_axle
+		name = ms98_mio_faw_deep_fording_sealed_axle
+		icon = GFX_generic_mio_trait_icon_reliability
+		position = { x=0 y=2 }
+		relative_position_id = ms98_mio_faw_ca_v8_turbo_diesel
+		any_parent = { ms98_mio_faw_mv3_armored_cab ms98_mio_faw_high_speed_highway_convoy }
+		equipment_bonus = {
+			reliability = 0.08
+			defense = 0.05
+		}
+	}
+
+	trait = {
+		token = ms98_mio_faw_heavy_press_forming
+		name = ms98_mio_faw_heavy_press_forming
+		icon = GFX_generic_mio_department_icon_motorized
+		position = { x=5 y=0 }
+		equipment_bonus = {
+			reliability = 0.05
+		}
+	}
+
+	trait = {
+		token = ms98_mio_faw_civil_truck_parts_common
+		name = ms98_mio_faw_civil_truck_parts_common
+		icon = GFX_generic_mio_trait_icon_efficiency_gain
+		position = { x=-1 y=1 }
+		relative_position_id = ms98_mio_faw_heavy_press_forming
+		any_parent = { ms98_mio_faw_6x6_heavy_beam_frame ms98_mio_faw_heavy_press_forming }
+		production_bonus = {
+			production_efficiency_gain_factor = 0.08
+			production_efficiency_cap_factor = 0.05
+		}
+	}
+
+	trait = {
+		token = ms98_mio_faw_rust_alloy_steel
+		name = ms98_mio_faw_rust_alloy_steel
+		icon = GFX_generic_mio_department_icon_motorized_mechanized_materials
+		position = { x=1 y=1 }
+		relative_position_id = ms98_mio_faw_heavy_press_forming
+		all_parents = { ms98_mio_faw_heavy_press_forming }
+		production_bonus = {
+			production_resource_need_factor = -0.08
+		}
+	}
+
+	trait = {
+		token = ms98_mio_faw_changchun_auto_line
+		name = ms98_mio_faw_changchun_auto_line
+		icon = GFX_generic_mio_department_icon_motorized_mechanized_production
+		position = { x=0 y=2 }
+		relative_position_id = ms98_mio_faw_heavy_press_forming
+		any_parent = { ms98_mio_faw_civil_truck_parts_common ms98_mio_faw_rust_alloy_steel }
+		organization_modifier = {
+			military_industrial_organization_design_team_assign_cost = -0.3
+		}
+		production_bonus = {
+			production_cost_factor = -0.08
+			production_capacity_factor = 0.08
+		}
+	}
+
+	trait = {
+		token = ms98_mio_faw_wartime_heavy_convoy_surge
+		name = ms98_mio_faw_wartime_heavy_convoy_surge
+		icon = GFX_generic_mio_department_icon_motorized_mechanized_line_efficiency
+		position = { x=0 y=1 }
+		relative_position_id = ms98_mio_faw_changchun_auto_line
+		all_parents = { ms98_mio_faw_changchun_auto_line }
+		organization_modifier = {
+			military_industrial_organization_funds_gain = 0.1
+		}
+		production_bonus = {
+			production_efficiency_cap_factor = 0.1
+			production_capacity_factor = 0.08
+		}
+	}
+
+	trait = {
+		token = ms98_mio_faw_tactical_shelter_lock
+		name = ms98_mio_faw_tactical_shelter_lock
+		icon = GFX_generic_mio_department_icon_support_equipment
+		position = { x=8 y=0 }
+		equipment_bonus = {
+			reliability = 0.05
+			build_cost_ic = -0.04
+		}
+	}
+
+	trait = {
+		token = ms98_mio_faw_palletized_ammo_drops
+		name = ms98_mio_faw_palletized_ammo_drops
+		icon = GFX_generic_mio_trait_icon_breakthrough
+		position = { x=-1 y=2 }
+		relative_position_id = ms98_mio_faw_tactical_shelter_lock
+		all_parents = { ms98_mio_faw_tactical_shelter_lock }
+		mutually_exclusive = { ms98_mio_faw_heavy_artillery_tractor }
+		equipment_bonus = {
+			breakthrough = 0.08
+			reliability = 0.06
+		}
+	}
+
+	trait = {
+		token = ms98_mio_faw_heavy_artillery_tractor
+		name = ms98_mio_faw_heavy_artillery_tractor
+		icon = GFX_generic_mio_trait_icon_soft_attack
+		position = { x=1 y=2 }
+		relative_position_id = ms98_mio_faw_tactical_shelter_lock
+		all_parents = { ms98_mio_faw_tactical_shelter_lock }
+		mutually_exclusive = { ms98_mio_faw_palletized_ammo_drops }
+		equipment_bonus = {
+			soft_attack = 0.1
+			breakthrough = 0.06
+		}
+	}
+
+	trait = {
+		token = ms98_mio_faw_electronic_fleet_convoy
+		name = ms98_mio_faw_electronic_fleet_convoy
+		icon = GFX_generic_mio_department_icon_motorized_mechanized_technology
+		position = { x=0 y=3 }
+		relative_position_id = ms98_mio_faw_tactical_shelter_lock
+		any_parent = { ms98_mio_faw_palletized_ammo_drops ms98_mio_faw_heavy_artillery_tractor }
+		equipment_bonus = {
+			defense = 0.06
+			maximum_speed = 0.05
+		}
+	}
 }
 
 # =========================================================
-# 轮式装甲步战车制造 (重庆铁马工业集团 — ZSL-92 等)
+# 轮式与机械化步战车 (重庆铁马工业集团 — ZSL-92 / ZBL-08 大八轮)
 # =========================================================
 ms98_PRC_tiema_org = {
 	name = ms98_PRC_tiema_org
@@ -751,43 +3987,50 @@ ms98_PRC_tiema_org = {
 	research_categories = { cat_mechanized_equipment }
 
 	tree_header_text = {
-		text = mio_header_mechanized
+		text = ms98_mio_header_tiema_hull
 		x = 1
 	}
 	tree_header_text = {
-		text = mio_header_design_and_production
-		x = 6
+		text = ms98_mio_header_tiema_weld
+		x = 5
+	}
+	tree_header_text = {
+		text = ms98_mio_header_tiema_turret
+		x = 8
 	}
 
 	initial_trait = {
 		name = ms98_mio_initial_trait_tiema
 		organization_modifier = {
-			military_industrial_organization_research_bonus = 0.05
+			military_industrial_organization_research_bonus = 0.08
 		}
 		equipment_bonus = {
-			armor_value = 0.05
-			hardness = 0.03
+			hardness = 0.05
+			maximum_speed = 0.05
 		}
 	}
 
 	trait = {
 		token = ms98_mio_tiema_6x6_independent_susp
 		name = ms98_mio_tiema_6x6_independent_susp
-		icon = GFX_generic_mio_department_icon_mechanized_hull
+		icon = GFX_generic_mio_department_icon_tank_general_engine
 		position = { x=1 y=0 }
 		equipment_bonus = {
-			maximum_speed = 0.06
-			breakthrough = 0.05
+			maximum_speed = 0.08
+			reliability = 0.05
 		}
 	}
 
 	trait = {
 		token = ms98_mio_tiema_sloped_armor_hull
 		name = ms98_mio_tiema_sloped_armor_hull
-		icon = GFX_generic_mio_trait_icon_armor_value
-		position = { x=6 y=0 }
+		icon = GFX_generic_mio_department_icon_tank_general_armor
+		position = { x=0 y=1 }
+		relative_position_id = ms98_mio_tiema_6x6_independent_susp
+		all_parents = { ms98_mio_tiema_6x6_independent_susp }
 		equipment_bonus = {
-			armor_value = 0.10
+			armor_value = 0.08
+			hardness = 0.06
 			defense = 0.05
 		}
 	}
@@ -795,51 +4038,165 @@ ms98_PRC_tiema_org = {
 	trait = {
 		token = ms98_mio_tiema_amphibious_jet
 		name = ms98_mio_tiema_amphibious_jet
-		icon = GFX_generic_mio_trait_icon_reliability
-		position = { x=0 y=1 }
-		relative_position_id = ms98_mio_tiema_6x6_independent_susp
-		all_parents = { ms98_mio_tiema_6x6_independent_susp }
+		icon = GFX_generic_mio_trait_icon_breakthrough
+		position = { x=-1 y=1 }
+		relative_position_id = ms98_mio_tiema_sloped_armor_hull
+		all_parents = { ms98_mio_tiema_sloped_armor_hull }
+		mutually_exclusive = { ms98_mio_tiema_ceramic_spall_liner }
 		equipment_bonus = {
-			reliability = 0.08
-			fuel_consumption = -0.05
+			maximum_speed = 0.08
+			breakthrough = 0.08
 		}
 	}
 
 	trait = {
-		token = ms98_mio_tiema_autocannon_turret
-		name = ms98_mio_tiema_autocannon_turret
-		icon = GFX_generic_mio_trait_icon_soft_attack
-		position = { x=-1 y=1 }
+		token = ms98_mio_tiema_ceramic_spall_liner
+		name = ms98_mio_tiema_ceramic_spall_liner
+		icon = GFX_generic_mio_trait_icon_armor_value
+		position = { x=1 y=1 }
 		relative_position_id = ms98_mio_tiema_sloped_armor_hull
 		all_parents = { ms98_mio_tiema_sloped_armor_hull }
+		mutually_exclusive = { ms98_mio_tiema_amphibious_jet }
 		equipment_bonus = {
-			soft_attack = 0.08
-			ap_attack = 0.06
+			armor_value = 0.14
+			hardness = 0.08
+			defense = 0.08
+		}
+	}
+
+	trait = {
+		token = ms98_mio_tiema_v_hull_mine_protection
+		name = ms98_mio_tiema_v_hull_mine_protection
+		icon = GFX_generic_mio_trait_icon_reliability
+		position = { x=0 y=2 }
+		relative_position_id = ms98_mio_tiema_sloped_armor_hull
+		any_parent = { ms98_mio_tiema_amphibious_jet ms98_mio_tiema_ceramic_spall_liner }
+		equipment_bonus = {
+			reliability = 0.08
+			defense = 0.06
 		}
 	}
 
 	trait = {
 		token = ms98_mio_tiema_chongqing_welding
 		name = ms98_mio_tiema_chongqing_welding
-		icon = GFX_generic_mio_department_icon_mechanized_production
-		position = { x=1 y=1 }
-		relative_position_id = ms98_mio_tiema_sloped_armor_hull
-		all_parents = { ms98_mio_tiema_sloped_armor_hull }
-		production_bonus = {
-			production_efficiency_cap_factor = 0.06
-			production_efficiency_gain_factor = 0.06
+		icon = GFX_generic_mio_department_icon_tank_general_quality
+		position = { x=5 y=0 }
+		equipment_bonus = {
+			reliability = 0.04
 		}
 	}
 
 	trait = {
 		token = ms98_mio_tiema_modular_ifv_family
 		name = ms98_mio_tiema_modular_ifv_family
-		icon = GFX_generic_mio_trait_icon_build_cost_ic
-		position = { x=3 y=2 }
-		any_parent = { ms98_mio_tiema_amphibious_jet ms98_mio_tiema_autocannon_turret ms98_mio_tiema_chongqing_welding }
+		icon = GFX_generic_mio_trait_icon_efficiency_gain
+		position = { x=-1 y=1 }
+		relative_position_id = ms98_mio_tiema_chongqing_welding
+		any_parent = { ms98_mio_tiema_6x6_independent_susp ms98_mio_tiema_chongqing_welding }
 		production_bonus = {
-			production_cost_factor = -0.06
-			production_capacity_factor = 0.05
+			production_efficiency_gain_factor = 0.07
+			production_efficiency_cap_factor = 0.05
+		}
+	}
+
+	trait = {
+		token = ms98_mio_tiema_composite_armor_tile_line
+		name = ms98_mio_tiema_composite_armor_tile_line
+		icon = GFX_generic_mio_department_icon_tank_general_materials
+		position = { x=1 y=1 }
+		relative_position_id = ms98_mio_tiema_chongqing_welding
+		all_parents = { ms98_mio_tiema_chongqing_welding }
+		production_bonus = {
+			production_resource_need_factor = -0.06
+		}
+		equipment_bonus = {
+			armor_value = 0.04
+		}
+	}
+
+	trait = {
+		token = ms98_mio_tiema_chongqing_ifv_pulsed
+		name = ms98_mio_tiema_chongqing_ifv_pulsed
+		icon = GFX_generic_mio_department_icon_tank_general_production
+		position = { x=0 y=2 }
+		relative_position_id = ms98_mio_tiema_chongqing_welding
+		any_parent = { ms98_mio_tiema_modular_ifv_family ms98_mio_tiema_composite_armor_tile_line }
+		organization_modifier = {
+			military_industrial_organization_design_team_assign_cost = -0.25
+		}
+		production_bonus = {
+			production_cost_factor = -0.07
+			production_capacity_factor = 0.07
+		}
+	}
+
+	trait = {
+		token = ms98_mio_tiema_medium_brigade_ifv_surge
+		name = ms98_mio_tiema_medium_brigade_ifv_surge
+		icon = GFX_generic_mio_department_icon_tank_general_line_efficiency
+		position = { x=0 y=1 }
+		relative_position_id = ms98_mio_tiema_chongqing_ifv_pulsed
+		all_parents = { ms98_mio_tiema_chongqing_ifv_pulsed }
+		organization_modifier = {
+			military_industrial_organization_funds_gain = 0.1
+		}
+		production_bonus = {
+			production_efficiency_cap_factor = 0.08
+			production_capacity_factor = 0.06
+		}
+	}
+
+	trait = {
+		token = ms98_mio_tiema_autocannon_turret
+		name = ms98_mio_tiema_autocannon_turret
+		icon = GFX_generic_mio_department_icon_tank_general_weapons
+		position = { x=8 y=0 }
+		equipment_bonus = {
+			soft_attack = 0.08
+			hard_attack = 0.06
+			ap_attack = 0.12
+		}
+	}
+
+	trait = {
+		token = ms98_mio_tiema_30mm_apfsds_he
+		name = ms98_mio_tiema_30mm_apfsds_he
+		icon = GFX_generic_mio_trait_icon_soft_attack
+		position = { x=-1 y=2 }
+		relative_position_id = ms98_mio_tiema_autocannon_turret
+		all_parents = { ms98_mio_tiema_autocannon_turret }
+		mutually_exclusive = { ms98_mio_tiema_hj73c_atgm_pod }
+		equipment_bonus = {
+			soft_attack = 0.12
+			breakthrough = 0.08
+		}
+	}
+
+	trait = {
+		token = ms98_mio_tiema_hj73c_atgm_pod
+		name = ms98_mio_tiema_hj73c_atgm_pod
+		icon = GFX_generic_mio_trait_icon_hard_attack
+		position = { x=1 y=2 }
+		relative_position_id = ms98_mio_tiema_autocannon_turret
+		all_parents = { ms98_mio_tiema_autocannon_turret }
+		mutually_exclusive = { ms98_mio_tiema_30mm_apfsds_he }
+		equipment_bonus = {
+			hard_attack = 0.14
+			ap_attack = 0.25
+		}
+	}
+
+	trait = {
+		token = ms98_mio_tiema_ifv_digital_c4isr
+		name = ms98_mio_tiema_ifv_digital_c4isr
+		icon = GFX_generic_mio_department_icon_tank_general_technology
+		position = { x=0 y=3 }
+		relative_position_id = ms98_mio_tiema_autocannon_turret
+		any_parent = { ms98_mio_tiema_30mm_apfsds_he ms98_mio_tiema_hj73c_atgm_pod }
+		equipment_bonus = {
+			breakthrough = 0.06
+			defense = 0.06
 		}
 	}
 }
@@ -848,17 +4205,200 @@ ms98_PRC_tiema_org = {
 # 轨道交通与军用列车 (中国南车/中车 CRRC — 民用与战时列车)
 # =========================================================
 ms98_PRC_crrc_org = {
-	include = generic_train_organization
 	name = ms98_PRC_crrc_org
 	icon = GFX_idea_ms98_mio_crrc
-	equipment_type = { train_equipment railway_gun_equipment }
-	research_categories = { train_tech }
 	allowed = { original_tag = PRC }
 	available = { always = yes }
+
+	equipment_type = { train_equipment railway_gun_equipment }
+	research_categories = { train_tech }
+
+	tree_header_text = {
+		text = ms98_mio_header_crrc_traction
+		x = 1
+	}
+	tree_header_text = {
+		text = ms98_mio_header_crrc_plant
+		x = 5
+	}
+	tree_header_text = {
+		text = ms98_mio_header_crrc_armored
+		x = 8
+	}
+
+	initial_trait = {
+		name = ms98_mio_initial_trait_crrc
+		organization_modifier = {
+			military_industrial_organization_research_bonus = 0.1
+			military_industrial_organization_design_team_assign_cost = -0.25
+		}
+		production_bonus = {
+			production_cost_factor = -0.05
+		}
+	}
+
+	trait = {
+		token = ms98_mio_crrc_ac_traction_bogie
+		name = ms98_mio_crrc_ac_traction_bogie
+		icon = GFX_generic_mio_department_icon_support_technology
+		position = { x=1 y=0 }
+		equipment_bonus = {
+			reliability = 0.08
+		}
+	}
+
+	trait = {
+		token = ms98_mio_crrc_qinghai_tibet_diesel
+		name = ms98_mio_crrc_qinghai_tibet_diesel
+		icon = GFX_generic_mio_trait_icon_reliability
+		position = { x=-1 y=2 }
+		relative_position_id = ms98_mio_crrc_ac_traction_bogie
+		all_parents = { ms98_mio_crrc_ac_traction_bogie }
+		mutually_exclusive = { ms98_mio_crrc_high_speed_emu_logistics }
+		equipment_bonus = {
+			reliability = 0.1
+			armor_value = 0.06
+		}
+	}
+
+	trait = {
+		token = ms98_mio_crrc_high_speed_emu_logistics
+		name = ms98_mio_crrc_high_speed_emu_logistics
+		icon = GFX_generic_mio_trait_icon_efficiency_gain
+		position = { x=1 y=2 }
+		relative_position_id = ms98_mio_crrc_ac_traction_bogie
+		all_parents = { ms98_mio_crrc_ac_traction_bogie }
+		mutually_exclusive = { ms98_mio_crrc_qinghai_tibet_diesel }
+		production_bonus = {
+			production_efficiency_gain_factor = 0.06
+		}
+		equipment_bonus = {
+			reliability = 0.06
+		}
+	}
+
+	trait = {
+		token = ms98_mio_crrc_all_weather_deicing_brakes
+		name = ms98_mio_crrc_all_weather_deicing_brakes
+		icon = GFX_generic_mio_trait_icon_defense
+		position = { x=0 y=3 }
+		relative_position_id = ms98_mio_crrc_ac_traction_bogie
+		any_parent = { ms98_mio_crrc_qinghai_tibet_diesel ms98_mio_crrc_high_speed_emu_logistics }
+		equipment_bonus = {
+			reliability = 0.08
+		}
+	}
+
+	trait = {
+		token = ms98_mio_crrc_standardized_rail_gauge
+		name = ms98_mio_crrc_standardized_rail_gauge
+		icon = GFX_generic_mio_department_icon_support_equipment
+		position = { x=5 y=0 }
+		production_bonus = {
+			production_efficiency_cap_factor = 0.05
+		}
+	}
+
+	trait = {
+		token = ms98_mio_crrc_civil_loco_war_convert
+		name = ms98_mio_crrc_civil_loco_war_convert
+		icon = GFX_generic_mio_department_icon_support_conversion
+		position = { x=-1 y=1 }
+		relative_position_id = ms98_mio_crrc_standardized_rail_gauge
+		any_parent = { ms98_mio_crrc_ac_traction_bogie ms98_mio_crrc_standardized_rail_gauge }
+		production_bonus = {
+			production_cost_factor = -0.06
+			production_efficiency_gain_factor = 0.08
+		}
+	}
+
+	trait = {
+		token = ms98_mio_crrc_rail_steel_bogie_cast
+		name = ms98_mio_crrc_rail_steel_bogie_cast
+		icon = GFX_generic_mio_department_icon_support_materials
+		position = { x=1 y=1 }
+		relative_position_id = ms98_mio_crrc_standardized_rail_gauge
+		all_parents = { ms98_mio_crrc_standardized_rail_gauge }
+		production_bonus = {
+			production_resource_need_factor = -0.1
+		}
+	}
+
+	trait = {
+		token = ms98_mio_crrc_crrc_national_grid_surge
+		name = ms98_mio_crrc_crrc_national_grid_surge
+		icon = GFX_generic_mio_department_icon_support_line_efficiency
+		position = { x=0 y=2 }
+		relative_position_id = ms98_mio_crrc_standardized_rail_gauge
+		any_parent = { ms98_mio_crrc_civil_loco_war_convert ms98_mio_crrc_rail_steel_bogie_cast }
+		organization_modifier = {
+			military_industrial_organization_funds_gain = 0.1
+		}
+		production_bonus = {
+			production_cost_factor = -0.08
+			production_capacity_factor = 0.12
+			production_efficiency_cap_factor = 0.08
+		}
+	}
+
+	trait = {
+		token = ms98_mio_crrc_camouflage_armored_cab
+		name = ms98_mio_crrc_camouflage_armored_cab
+		icon = GFX_generic_mio_trait_icon_armor_value
+		position = { x=8 y=0 }
+		equipment_bonus = {
+			armor_value = 0.15
+			reliability = 0.04
+		}
+	}
+
+	trait = {
+		token = ms98_mio_crrc_escort_ciws_aa_wagon
+		name = ms98_mio_crrc_escort_ciws_aa_wagon
+		icon = GFX_generic_mio_trait_icon_air_attack
+		position = { x=-1 y=2 }
+		relative_position_id = ms98_mio_crrc_camouflage_armored_cab
+		all_parents = { ms98_mio_crrc_camouflage_armored_cab }
+		mutually_exclusive = { ms98_mio_crrc_heavy_flatcar_ramps }
+		equipment_bonus = {
+			air_attack = 0.25
+			armor_value = 0.1
+		}
+	}
+
+	trait = {
+		token = ms98_mio_crrc_heavy_flatcar_ramps
+		name = ms98_mio_crrc_heavy_flatcar_ramps
+		icon = GFX_generic_mio_department_icon_support_production
+		position = { x=1 y=2 }
+		relative_position_id = ms98_mio_crrc_camouflage_armored_cab
+		all_parents = { ms98_mio_crrc_camouflage_armored_cab }
+		mutually_exclusive = { ms98_mio_crrc_escort_ciws_aa_wagon }
+		production_bonus = {
+			production_capacity_factor = 0.08
+			production_cost_factor = -0.05
+		}
+	}
+
+	trait = {
+		token = ms98_mio_crrc_strategic_rail_corridor
+		name = ms98_mio_crrc_strategic_rail_corridor
+		icon = GFX_generic_mio_trait_icon_efficiency_cap
+		position = { x=0 y=3 }
+		relative_position_id = ms98_mio_crrc_camouflage_armored_cab
+		any_parent = { ms98_mio_crrc_escort_ciws_aa_wagon ms98_mio_crrc_heavy_flatcar_ramps }
+		organization_modifier = {
+			military_industrial_organization_size_up_requirement = -0.1
+		}
+		equipment_bonus = {
+			reliability = 0.08
+			air_attack = 0.1
+		}
+	}
 }
 
 # =========================================================
-# 战术无人机研发制造 (西工大爱生技术集团 — WZ-5 / ASN-206 等)
+# 战术无人机研发制造 (西工大爱生技术集团 — WZ-5 / ASN-206 / BZK-005)
 # =========================================================
 ms98_PRC_asn_uav_org = {
 	name = ms98_PRC_asn_uav_org
@@ -870,21 +4410,25 @@ ms98_PRC_asn_uav_org = {
 	research_categories = { cat_scout_plane air_equipment electronics }
 
 	tree_header_text = {
-		text = mio_header_design_and_production
+		text = ms98_mio_header_asn_airframe
 		x = 1
 	}
 	tree_header_text = {
-		text = mio_header_support
-		x = 6
+		text = ms98_mio_header_asn_xian
+		x = 5
+	}
+	tree_header_text = {
+		text = ms98_mio_header_asn_payload
+		x = 8
 	}
 
 	initial_trait = {
 		name = ms98_mio_initial_trait_asn_uav
 		organization_modifier = {
-			military_industrial_organization_research_bonus = 0.08
+			military_industrial_organization_research_bonus = 0.1
 		}
 		equipment_bonus = {
-			reliability = 0.04
+			reliability = 0.06
 		}
 	}
 
@@ -895,20 +4439,7 @@ ms98_PRC_asn_uav_org = {
 		position = { x=1 y=0 }
 		equipment_bonus = {
 			reliability = 0.06
-			build_cost_ic = -0.03
-		}
-	}
-
-	trait = {
-		token = ms98_mio_asn_eo_ir_pod
-		name = ms98_mio_asn_eo_ir_pod
-		icon = GFX_generic_mio_trait_icon_detection
-		position = { x=6 y=0 }
-		organization_modifier = {
-			military_industrial_organization_research_bonus = 0.05
-		}
-		equipment_bonus = {
-			reliability = 0.04
+			build_cost_ic = -0.04
 		}
 	}
 
@@ -916,24 +4447,56 @@ ms98_PRC_asn_uav_org = {
 		token = ms98_mio_asn_jato_launch_rail
 		name = ms98_mio_asn_jato_launch_rail
 		icon = GFX_generic_mio_trait_icon_reliability
-		position = { x=0 y=1 }
+		position = { x=-1 y=2 }
 		relative_position_id = ms98_mio_asn_composite_airframe
 		all_parents = { ms98_mio_asn_composite_airframe }
+		mutually_exclusive = { ms98_mio_asn_hale_aspect_wing }
+		equipment_bonus = {
+			reliability = 0.1
+		}
+	}
+
+	trait = {
+		token = ms98_mio_asn_hale_aspect_wing
+		name = ms98_mio_asn_hale_aspect_wing
+		icon = GFX_generic_mio_trait_icon_air_range
+		position = { x=1 y=2 }
+		relative_position_id = ms98_mio_asn_composite_airframe
+		all_parents = { ms98_mio_asn_composite_airframe }
+		mutually_exclusive = { ms98_mio_asn_jato_launch_rail }
+		organization_modifier = {
+			military_industrial_organization_research_bonus = 0.05
+		}
 		equipment_bonus = {
 			reliability = 0.08
 		}
 	}
 
 	trait = {
-		token = ms98_mio_asn_los_telemetry
-		name = ms98_mio_asn_los_telemetry
+		token = ms98_mio_asn_autonomous_waypoint_ai
+		name = ms98_mio_asn_autonomous_waypoint_ai
 		icon = GFX_generic_mio_department_icon_air_transport_technology
-		position = { x=0 y=1 }
-		relative_position_id = ms98_mio_asn_eo_ir_pod
-		all_parents = { ms98_mio_asn_eo_ir_pod }
+		position = { x=0 y=3 }
+		relative_position_id = ms98_mio_asn_composite_airframe
+		any_parent = { ms98_mio_asn_jato_launch_rail ms98_mio_asn_hale_aspect_wing }
 		organization_modifier = {
-			military_industrial_organization_research_bonus = 0.06
-			military_industrial_organization_funds_gain = 0.10
+			military_industrial_organization_research_bonus = 0.05
+		}
+		equipment_bonus = {
+			reliability = 0.08
+		}
+	}
+
+	trait = {
+		token = ms98_mio_asn_rotary_piston_modular
+		name = ms98_mio_asn_rotary_piston_modular
+		icon = GFX_generic_mio_department_icon_plane_general_materials
+		position = { x=5 y=0 }
+		production_bonus = {
+			production_resource_need_factor = -0.08
+		}
+		equipment_bonus = {
+			reliability = 0.04
 		}
 	}
 
@@ -941,10 +4504,11 @@ ms98_PRC_asn_uav_org = {
 		token = ms98_mio_asn_low_cost_batch
 		name = ms98_mio_asn_low_cost_batch
 		icon = GFX_generic_mio_trait_icon_efficiency_cap
-		position = { x=3 y=1 }
-		any_parent = { ms98_mio_asn_composite_airframe ms98_mio_asn_eo_ir_pod }
+		position = { x=-1 y=1 }
+		relative_position_id = ms98_mio_asn_rotary_piston_modular
+		any_parent = { ms98_mio_asn_composite_airframe ms98_mio_asn_rotary_piston_modular }
 		production_bonus = {
-			production_efficiency_cap_factor = 0.06
+			production_efficiency_cap_factor = 0.08
 			production_efficiency_gain_factor = 0.08
 		}
 	}
@@ -952,12 +4516,319 @@ ms98_PRC_asn_uav_org = {
 	trait = {
 		token = ms98_mio_asn_xian_uav_cluster
 		name = ms98_mio_asn_xian_uav_cluster
-		icon = GFX_generic_mio_trait_icon_build_cost_ic
-		position = { x=3 y=2 }
-		any_parent = { ms98_mio_asn_jato_launch_rail ms98_mio_asn_los_telemetry ms98_mio_asn_low_cost_batch }
+		icon = GFX_generic_mio_department_icon_plane_general_production
+		position = { x=1 y=1 }
+		relative_position_id = ms98_mio_asn_rotary_piston_modular
+		all_parents = { ms98_mio_asn_rotary_piston_modular }
 		production_bonus = {
 			production_cost_factor = -0.08
 			production_capacity_factor = 0.06
+		}
+	}
+
+	trait = {
+		token = ms98_mio_asn_expendable_attrition_surge
+		name = ms98_mio_asn_expendable_attrition_surge
+		icon = GFX_generic_mio_trait_icon_build_cost_ic
+		position = { x=0 y=2 }
+		relative_position_id = ms98_mio_asn_rotary_piston_modular
+		any_parent = { ms98_mio_asn_low_cost_batch ms98_mio_asn_xian_uav_cluster }
+		organization_modifier = {
+			military_industrial_organization_funds_gain = 0.1
+		}
+		production_bonus = {
+			production_cost_factor = -0.08
+			production_capacity_factor = 0.1
+		}
+	}
+
+	trait = {
+		token = ms98_mio_asn_eo_ir_pod
+		name = ms98_mio_asn_eo_ir_pod
+		icon = GFX_generic_mio_trait_icon_detection
+		position = { x=8 y=0 }
+		organization_modifier = {
+			military_industrial_organization_research_bonus = 0.06
+		}
+		equipment_bonus = {
+			reliability = 0.04
+		}
+	}
+
+	trait = {
+		token = ms98_mio_asn_sar_all_weather_pod
+		name = ms98_mio_asn_sar_all_weather_pod
+		icon = GFX_generic_mio_trait_icon_surface_detection
+		position = { x=-1 y=2 }
+		relative_position_id = ms98_mio_asn_eo_ir_pod
+		all_parents = { ms98_mio_asn_eo_ir_pod }
+		mutually_exclusive = { ms98_mio_asn_los_telemetry }
+		organization_modifier = {
+			military_industrial_organization_research_bonus = 0.06
+		}
+		production_bonus = {
+			production_efficiency_cap_factor = 0.04
+		}
+	}
+
+	trait = {
+		token = ms98_mio_asn_los_telemetry
+		name = ms98_mio_asn_los_telemetry
+		icon = GFX_generic_mio_trait_icon_reliability
+		position = { x=1 y=2 }
+		relative_position_id = ms98_mio_asn_eo_ir_pod
+		all_parents = { ms98_mio_asn_eo_ir_pod }
+		mutually_exclusive = { ms98_mio_asn_sar_all_weather_pod }
+		organization_modifier = {
+			military_industrial_organization_funds_gain = 0.08
+		}
+		equipment_bonus = {
+			reliability = 0.08
+		}
+	}
+
+	trait = {
+		token = ms98_mio_asn_artillery_uav_fire_relay
+		name = ms98_mio_asn_artillery_uav_fire_relay
+		icon = GFX_generic_mio_trait_icon_efficiency_gain
+		position = { x=0 y=3 }
+		relative_position_id = ms98_mio_asn_eo_ir_pod
+		any_parent = { ms98_mio_asn_sar_all_weather_pod ms98_mio_asn_los_telemetry }
+		organization_modifier = {
+			military_industrial_organization_design_team_assign_cost = -0.25
+		}
+		equipment_bonus = {
+			reliability = 0.06
+			build_cost_ic = -0.05
+		}
+	}
+}
+
+# =========================================================
+# 专用武装直升机研发制造 (中航工业602所 — 武直-9W / 武直-10 / 武直-19 / 武直-21)
+# =========================================================
+ms98_PRC_602_attack_heli_org = {
+	name = ms98_PRC_602_attack_heli_org
+	icon = GFX_idea_ms98_mio_602_wuzhi
+	allowed = { original_tag = PRC }
+	available = { always = yes }
+
+	equipment_type = { ms98_attack_helicopter_equipment }
+	research_categories = { helicopter_tech }
+
+	tree_header_text = {
+		text = ms98_mio_header_602_airframe
+		x = 1
+	}
+	tree_header_text = {
+		text = ms98_mio_header_602_line
+		x = 5
+	}
+	tree_header_text = {
+		text = ms98_mio_header_602_weapons
+		x = 8
+	}
+
+	initial_trait = {
+		name = ms98_mio_initial_trait_602_attack_heli
+		organization_modifier = {
+			military_industrial_organization_research_bonus = 0.08
+		}
+		equipment_bonus = {
+			hard_attack = 0.06
+			ap_attack = 0.06
+		}
+	}
+
+	trait = {
+		token = ms98_mio_602_tandem_composite_fuselage
+		name = ms98_mio_602_tandem_composite_fuselage
+		icon = GFX_generic_mio_trait_icon_armor_value
+		position = { x=1 y=0 }
+		equipment_bonus = {
+			armor_value = 0.12
+			hardness = 0.06
+			defense = 0.06
+		}
+	}
+
+	trait = {
+		token = ms98_mio_602_wz9_plateau_turboshaft
+		name = ms98_mio_602_wz9_plateau_turboshaft
+		icon = GFX_generic_mio_trait_icon_maximum_speed
+		position = { x=0 y=1 }
+		relative_position_id = ms98_mio_602_tandem_composite_fuselage
+		all_parents = { ms98_mio_602_tandem_composite_fuselage }
+		equipment_bonus = {
+			maximum_speed = 0.1
+			reliability = 0.06
+		}
+	}
+
+	trait = {
+		token = ms98_mio_602_z10me_armored_plate
+		name = ms98_mio_602_z10me_armored_plate
+		icon = GFX_generic_mio_department_icon_tank_general_armor
+		position = { x=-1 y=1 }
+		relative_position_id = ms98_mio_602_wz9_plateau_turboshaft
+		all_parents = { ms98_mio_602_wz9_plateau_turboshaft }
+		mutually_exclusive = { ms98_mio_602_z19_scout_agility_rotor }
+		equipment_bonus = {
+			armor_value = 0.14
+			defense = 0.1
+			hardness = 0.06
+		}
+	}
+
+	trait = {
+		token = ms98_mio_602_z19_scout_agility_rotor
+		name = ms98_mio_602_z19_scout_agility_rotor
+		icon = GFX_generic_mio_trait_icon_breakthrough
+		position = { x=1 y=1 }
+		relative_position_id = ms98_mio_602_wz9_plateau_turboshaft
+		all_parents = { ms98_mio_602_wz9_plateau_turboshaft }
+		mutually_exclusive = { ms98_mio_602_z10me_armored_plate }
+		equipment_bonus = {
+			maximum_speed = 0.12
+			breakthrough = 0.1
+			build_cost_ic = -0.05
+		}
+	}
+
+	trait = {
+		token = ms98_mio_602_ir_suppressor_ew
+		name = ms98_mio_602_ir_suppressor_ew
+		icon = GFX_generic_mio_trait_icon_reliability
+		position = { x=0 y=2 }
+		relative_position_id = ms98_mio_602_wz9_plateau_turboshaft
+		any_parent = { ms98_mio_602_z10me_armored_plate ms98_mio_602_z19_scout_agility_rotor }
+		equipment_bonus = {
+			reliability = 0.08
+			defense = 0.08
+		}
+	}
+
+	trait = {
+		token = ms98_mio_602_heli_titanium_hub
+		name = ms98_mio_602_heli_titanium_hub
+		icon = GFX_generic_mio_department_icon_plane_general_quality
+		position = { x=5 y=0 }
+		equipment_bonus = {
+			reliability = 0.05
+		}
+	}
+
+	trait = {
+		token = ms98_mio_602_shared_gearbox_tooling
+		name = ms98_mio_602_shared_gearbox_tooling
+		icon = GFX_generic_mio_trait_icon_efficiency_gain
+		position = { x=-1 y=1 }
+		relative_position_id = ms98_mio_602_heli_titanium_hub
+		any_parent = { ms98_mio_602_tandem_composite_fuselage ms98_mio_602_heli_titanium_hub }
+		production_bonus = {
+			production_efficiency_gain_factor = 0.07
+			production_efficiency_cap_factor = 0.05
+		}
+	}
+
+	trait = {
+		token = ms98_mio_602_ballistic_blade_materials
+		name = ms98_mio_602_ballistic_blade_materials
+		icon = GFX_generic_mio_department_icon_plane_general_materials
+		position = { x=1 y=1 }
+		relative_position_id = ms98_mio_602_heli_titanium_hub
+		all_parents = { ms98_mio_602_heli_titanium_hub }
+		production_bonus = {
+			production_resource_need_factor = -0.06
+		}
+		equipment_bonus = {
+			armor_value = 0.04
+		}
+	}
+
+	trait = {
+		token = ms98_mio_602_jingdezhen_pulsed_line
+		name = ms98_mio_602_jingdezhen_pulsed_line
+		icon = GFX_generic_mio_trait_icon_build_cost_ic
+		position = { x=0 y=2 }
+		relative_position_id = ms98_mio_602_heli_titanium_hub
+		any_parent = { ms98_mio_602_shared_gearbox_tooling ms98_mio_602_ballistic_blade_materials }
+		organization_modifier = {
+			military_industrial_organization_design_team_assign_cost = -0.25
+		}
+		production_bonus = {
+			production_cost_factor = -0.08
+			production_capacity_factor = 0.07
+		}
+	}
+
+	trait = {
+		token = ms98_mio_602_army_aviation_brigade_surge
+		name = ms98_mio_602_army_aviation_brigade_surge
+		icon = GFX_generic_mio_department_icon_plane_general_production
+		position = { x=0 y=1 }
+		relative_position_id = ms98_mio_602_jingdezhen_pulsed_line
+		all_parents = { ms98_mio_602_jingdezhen_pulsed_line }
+		organization_modifier = {
+			military_industrial_organization_funds_gain = 0.1
+		}
+		production_bonus = {
+			production_efficiency_cap_factor = 0.08
+			production_capacity_factor = 0.07
+		}
+	}
+
+	trait = {
+		token = ms98_mio_602_masthead_eoir_turret
+		name = ms98_mio_602_masthead_eoir_turret
+		icon = GFX_generic_mio_trait_icon_breakthrough
+		position = { x=8 y=0 }
+		equipment_bonus = {
+			soft_attack = 0.06
+			hard_attack = 0.06
+			breakthrough = 0.08
+		}
+	}
+
+	trait = {
+		token = ms98_mio_602_hj10_mmw_atgm
+		name = ms98_mio_602_hj10_mmw_atgm
+		icon = GFX_generic_mio_trait_icon_hard_attack
+		position = { x=-1 y=2 }
+		relative_position_id = ms98_mio_602_masthead_eoir_turret
+		all_parents = { ms98_mio_602_masthead_eoir_turret }
+		mutually_exclusive = { ms98_mio_602_23mm_chain_guided_rockets }
+		equipment_bonus = {
+			hard_attack = 0.15
+			ap_attack = 0.18
+		}
+	}
+
+	trait = {
+		token = ms98_mio_602_23mm_chain_guided_rockets
+		name = ms98_mio_602_23mm_chain_guided_rockets
+		icon = GFX_generic_mio_trait_icon_soft_attack
+		position = { x=1 y=2 }
+		relative_position_id = ms98_mio_602_masthead_eoir_turret
+		all_parents = { ms98_mio_602_masthead_eoir_turret }
+		mutually_exclusive = { ms98_mio_602_hj10_mmw_atgm }
+		equipment_bonus = {
+			soft_attack = 0.14
+			breakthrough = 0.1
+		}
+	}
+
+	trait = {
+		token = ms98_mio_602_mast_mmw_radar_ty90
+		name = ms98_mio_602_mast_mmw_radar_ty90
+		icon = GFX_generic_mio_trait_icon_air_attack
+		position = { x=0 y=3 }
+		relative_position_id = ms98_mio_602_masthead_eoir_turret
+		any_parent = { ms98_mio_602_hj10_mmw_atgm ms98_mio_602_23mm_chain_guided_rockets }
+		equipment_bonus = {
+			air_attack = 0.16
+			hard_attack = 0.08
+			soft_attack = 0.06
 		}
 	}
 }

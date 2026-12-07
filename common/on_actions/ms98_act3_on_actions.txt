@@ -1,11 +1,11 @@
 on_actions = {
 	on_daily_PRC = {
 		effect = {
-			# 0a. Zangnan (1040) PRC Core Sync (ensures active saves also hold PRC core on 1040)
+			# 0a. Zangnan (561) PRC Core Sync (ensures active saves also hold PRC core on 561)
 			if = {
 				limit = { NOT = { has_global_flag = ms98_zangnan_prc_core_sync_v1 } }
 				set_global_flag = ms98_zangnan_prc_core_sync_v1
-				1040 = {
+				561 = {
 					if = {
 						limit = { NOT = { is_core_of = PRC } }
 						add_core_of = PRC
@@ -287,6 +287,51 @@ on_actions = {
 					}
 				}
 				ms98_d2_restore_republic_name = yes
+			}
+
+			# 10. Active-save cleanup: shut down Post-NATO Global Alliance panel & USA rival faction after War 2 victory / Pacific Protectorate
+			if = {
+				limit = {
+					OR = {
+						has_global_flag = ms98_war2_ended
+						has_global_flag = ms98_war2_prc_victory
+						has_global_flag = ms98_nato_totally_collapsed
+						has_global_flag = ms98_pw2_pac_usa_corps_done
+					}
+					OR = {
+						has_global_flag = ms98_ga_unlocked
+						has_country_flag = ms98_ga_gui_open
+						AND = {
+							country_exists = USA
+							USA = {
+								is_faction_leader = yes
+								NOT = { is_in_faction_with = PRC }
+							}
+							OR = {
+								has_global_flag = ms98_nato_totally_collapsed
+								has_global_flag = ms98_pw2_pac_usa_corps_done
+							}
+						}
+					}
+				}
+				ms98_ga_shutdown_postwar2 = yes
+			}
+
+			# 11. Global No-Nuclear Enforcement (clears any leftover nukes in active saves)
+			every_country = {
+				limit = { num_of_nukes > 0 }
+				add_nuclear_bombs = -100
+			}
+
+			# 12. Active-save NATO Collapse Leader Guard
+			if = {
+				limit = {
+					OR = {
+						has_global_flag = ms98_nato_fractured
+						has_global_flag = ms98_nato_totally_collapsed
+					}
+				}
+				ms98_sync_nato_collapse_leaders = yes
 			}
 		}
 	}
