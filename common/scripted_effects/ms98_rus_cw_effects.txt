@@ -368,7 +368,15 @@ ms98_rus_cw_finalize_winner = {
 			any_country = {
 				original_tag = SOV
 				exists = yes
-				has_civil_war = no
+				OR = {
+					has_civil_war = no
+					NOT = {
+						any_other_country = {
+							original_tag = SOV
+							exists = yes
+						}
+					}
+				}
 			}
 		}
 		set_global_flag = ms98_rus_cw_ended
@@ -382,9 +390,21 @@ ms98_rus_cw_finalize_winner = {
 			limit = {
 				original_tag = SOV
 				exists = yes
-				has_civil_war = no
+				OR = {
+					has_civil_war = no
+					NOT = {
+						any_other_country = {
+							original_tag = SOV
+							exists = yes
+						}
+					}
+				}
 			}
 			save_global_event_target_as = ms98_rus_cw_winner
+			if = {
+				limit = { 219 = { is_owned_by = PREV } }
+				set_capital = { state = 219 }
+			}
 			if = { limit = { has_idea = ms98_sov_cw_fervor_idea } remove_ideas = ms98_sov_cw_fervor_idea }
 			if = { limit = { has_idea = ms98_sov_red_guard_surge_idea } remove_ideas = ms98_sov_red_guard_surge_idea }
 			if = { limit = { has_idea = ms98_sov_death_of_ur_idea } remove_ideas = ms98_sov_death_of_ur_idea }
@@ -398,6 +418,9 @@ ms98_rus_cw_finalize_winner = {
 				limit = { has_government = communism }
 				set_global_flag = ms98_rus_cw_red_victory
 				set_country_flag = ms98_rus_cw_red_victor
+				clr_global_flag = ms98_rus_cw_black_victory
+				clr_country_flag = ms98_rus_cw_black_victor
+				if = { limit = { has_idea = ms98_sov_black_regime_idea } remove_ideas = ms98_sov_black_regime_idea }
 				set_cosmetic_tag = MS98_SOV_SECOND_COMMUNIST
 				set_party_name = {
 					ideology = communism
@@ -604,12 +627,32 @@ ms98_rus_cw_enforce_no_full_annex = {
 						exists = yes
 					}
 				}
-				random_country = {
+				if = {
 					limit = {
-						original_tag = SOV
-						exists = yes
+						PRC = { has_country_flag = ms98_prc_intervened_for_red }
+						any_country = {
+							original_tag = SOV
+							has_government = communism
+							exists = yes
+						}
 					}
-					save_global_event_target_as = ms98_rus_cw_return_target
+					random_country = {
+						limit = {
+							original_tag = SOV
+							has_government = communism
+							exists = yes
+						}
+						save_global_event_target_as = ms98_rus_cw_return_target
+					}
+				}
+				else = {
+					random_country = {
+						limit = {
+							original_tag = SOV
+							exists = yes
+						}
+						save_global_event_target_as = ms98_rus_cw_return_target
+					}
 				}
 				every_state = {
 					limit = {
@@ -729,6 +772,10 @@ ms98_rus_cw_settle_red_intervention = {
 			}
 		}
 
+		clr_global_flag = ms98_rus_cw_black_victory
+		clr_global_flag = ms98_rus_cw_ended
+		set_global_flag = ms98_rus_cw_active
+
 		if = {
 			limit = {
 				any_country = {
@@ -743,16 +790,68 @@ ms98_rus_cw_settle_red_intervention = {
 					has_government = communism
 					exists = yes
 				}
+				set_country_flag = ms98_rus_cw_red_ally_target
 				save_global_event_target_as = ms98_rus_cw_red_ally
+				save_global_event_target_as = ms98_rus_cw_winner
 			}
 			every_country = {
 				limit = {
 					original_tag = SOV
-					NOT = { tag = event_target:ms98_rus_cw_red_ally }
 					exists = yes
+					NOT = { has_country_flag = ms98_rus_cw_red_ally_target }
 				}
 				event_target:ms98_rus_cw_red_ally = {
 					annex_country = { target = PREV transfer_troops = no }
+				}
+			}
+			event_target:ms98_rus_cw_red_ally = {
+				clr_country_flag = ms98_rus_cw_red_ally_target
+				if = {
+					limit = { 219 = { is_owned_by = PREV } }
+					set_capital = { state = 219 }
+				}
+			}
+		}
+		else_if = {
+			limit = {
+				any_country = {
+					original_tag = SOV
+					exists = yes
+				}
+			}
+			# Fallback: Red Russia fell while PRC was marching to Moscow -> PRC restores Red Russia directly
+			random_country = {
+				limit = {
+					original_tag = SOV
+					exists = yes
+				}
+				clr_country_flag = ms98_rus_cw_black_victor
+				if = { limit = { has_idea = ms98_sov_black_regime_idea } remove_ideas = ms98_sov_black_regime_idea }
+				every_state = {
+					limit = { OR = { state = 408 state = 409 state = 560 state = 657 } }
+					remove_claim_by = PREV
+				}
+				set_politics = {
+					ruling_party = communism
+					elections_allowed = no
+				}
+				set_cosmetic_tag = MS98_SOV_SECOND_COMMUNIST
+				set_party_name = {
+					ideology = communism
+					long_name = MS98_SOV_SECOND_COMMUNIST_party_long
+					name = MS98_SOV_SECOND_COMMUNIST_party
+				}
+				set_popularities = {
+					communism = 78
+					fascism = 14
+					neutrality = 4
+					democratic = 4
+				}
+				save_global_event_target_as = ms98_rus_cw_red_ally
+				save_global_event_target_as = ms98_rus_cw_winner
+				if = {
+					limit = { 219 = { is_owned_by = PREV } }
+					set_capital = { state = 219 }
 				}
 			}
 		}

@@ -47,6 +47,11 @@ ms98_trigger_war1_prc_victory = {
 		}
 		set_global_flag = ms98_war1_ended
 		set_global_flag = ms98_war1_prc_victory
+		set_global_flag = ms98_war1_grade_total
+		if = { limit = { PRC = { has_war_with = SOV } } set_global_flag = ms98_prc_fought_sov }
+		if = { limit = { PRC = { has_war_with = RAJ } } set_global_flag = ms98_prc_fought_raj }
+		if = { limit = { PRC = { has_war_with = PHI } } set_global_flag = ms98_prc_fought_phi }
+		if = { limit = { PRC = { has_war_with = MAL } } set_global_flag = ms98_prc_fought_mal }
 		if = {
 			limit = {
 				439 = {
@@ -147,8 +152,10 @@ ms98_trigger_war1_prc_victory = {
 			add_war_support = 0.05
 			add_political_power = 120
 			add_to_variable = { ms98_treasury = 100 }
+			add_timed_idea = { idea = ms98_war1_grade_total_idea days = 730 }
 			ms98_econ_recalculate = yes
 			ms98_prc_promote_hu_jintao_post_war1 = yes
+			ms98_prc_cleanup_wartime_leaders = yes
 		}
 
 		every_country = {
@@ -168,15 +175,275 @@ ms98_trigger_war1_prc_victory = {
 		}
 		ms98_schedule_nato_collapse_stage1 = yes
 		if = {
-			limit = { has_global_flag = ms98_war1_prc_took_delhi }
+			limit = {
+				has_global_flag = ms98_prc_fought_raj
+				country_exists = RAJ
+			}
 			ms98_create_north_india_bingtuan = yes
 			PRC = { country_event = { id = ms98_act3.60 days = 2 } }
 		}
-		else_if = {
-			limit = { country_exists = RAJ }
-			ms98_demilitarize_north_india = yes
-			PRC = { country_event = { id = ms98_act3.61 days = 2 } }
+	}
+}
+
+# 战略胜利：收复本土核心与台岛（或乌兰巴托+首尔），但未达成全面横扫；无免费外东北/蒙古/兵团
+ms98_trigger_war1_prc_strategic_victory = {
+	if = {
+		limit = {
+			country_exists = PRC
+			NOT = { has_global_flag = ms98_war1_ended }
 		}
+		set_global_flag = ms98_war1_ended
+		set_global_flag = ms98_war1_prc_victory
+		set_global_flag = ms98_war1_grade_strategic
+		set_global_flag = ms98_war1_limited_peace
+		if = { limit = { PRC = { has_war_with = SOV } } set_global_flag = ms98_prc_fought_sov }
+		if = { limit = { PRC = { has_war_with = RAJ } } set_global_flag = ms98_prc_fought_raj }
+		if = { limit = { PRC = { has_war_with = PHI } } set_global_flag = ms98_prc_fought_phi }
+		if = { limit = { PRC = { has_war_with = MAL } } set_global_flag = ms98_prc_fought_mal }
+		if = {
+			limit = {
+				524 = {
+					OR = {
+						is_controlled_by = PRC
+						controller = { is_in_faction_with = PRC }
+					}
+				}
+			}
+			set_global_flag = ms98_war1_held_taiwan_at_peace
+		}
+		if = {
+			limit = {
+				525 = {
+					OR = {
+						is_controlled_by = PRC
+						is_controlled_by = PRK
+						controller = { is_in_faction_with = PRC }
+					}
+				}
+			}
+			set_global_flag = ms98_war1_held_seoul_at_peace
+		}
+
+		set_global_flag = ms98_interwar_active
+		set_global_flag = { flag = ms98_interwar_truce_active days = 1825 value = 1 }
+		set_global_flag = { flag = ms98_interwar_escalation_cooldown days = 2920 value = 1 }
+		set_global_flag = ms98_interwar_pacing_v3_synced
+		news_event = { id = ms98_interwar_exp.1 days = 730 }
+		news_event = { id = ms98_interwar_exp.2 days = 1825 }
+		ms98_act3_cleanup_war1_spirits = yes
+		ms98_cw_init_interwar_coldwar = yes
+
+		every_country = {
+			limit = {
+				NOT = { tag = PRC }
+				has_war_with = PRC
+			}
+			white_peace = PRC
+		}
+
+		if = {
+			limit = { country_exists = PRK }
+			every_country = {
+				limit = {
+					NOT = { tag = PRK }
+					has_war_with = PRK
+				}
+				white_peace = PRK
+			}
+		}
+
+		if = {
+			limit = {
+				has_global_flag = ms98_war1_held_seoul_at_peace
+				country_exists = PRK
+			}
+			every_state = {
+				limit = {
+					OR = {
+						is_owned_by = KOR
+						is_core_of = KOR
+					}
+				}
+				add_core_of = PRK
+			}
+			if = {
+				limit = { country_exists = KOR }
+				PRK = {
+					annex_country = {
+						target = KOR
+						transfer_troops = no
+					}
+				}
+			}
+		}
+
+		if = {
+			limit = {
+				has_global_flag = ms98_war1_held_taiwan_at_peace
+				524 = { NOT = { is_owned_by = PRC } }
+			}
+			PRC = {
+				transfer_state = 524
+				add_state_core = 524
+			}
+		}
+
+		PRC = {
+			add_stability = 0.05
+			add_war_support = 0.03
+			add_political_power = 80
+			add_to_variable = { ms98_treasury = 60 }
+			add_timed_idea = { idea = ms98_war1_grade_strategic_idea days = 730 }
+			ms98_econ_recalculate = yes
+			ms98_prc_promote_hu_jintao_post_war1 = yes
+			ms98_prc_cleanup_wartime_leaders = yes
+		}
+
+		every_country = {
+			limit = { OR = { tag = PRC tag = USA tag = SOV tag = ENG tag = FRA tag = GER tag = JAP tag = KOR tag = CHI tag = PRK } }
+			mark_focus_tree_layout_dirty = yes
+		}
+
+		PRC = {
+			country_event = { id = ms98_act3.1 }
+		}
+		news_event = { id = ms98_act3_news.7 days = 1 }
+		ms98_trigger_global_postwar_crises = yes
+		if = {
+			limit = { country_exists = SOV }
+			SOV = { country_event = { id = ms98_rus_cw.10 days = 20 } }
+		}
+		ms98_schedule_nato_collapse_stage1 = yes
+	}
+}
+
+# 有限胜利 / 强迫停火：北约作战倒计时超时失败或满 365 天且伤亡超百万被迫停战；不赠予外东北/蒙古/生产建设兵团，正常进入 V1-V4 选线
+ms98_trigger_war1_prc_limited_victory = {
+	if = {
+		limit = {
+			country_exists = PRC
+			NOT = { has_global_flag = ms98_war1_ended }
+		}
+		set_global_flag = ms98_war1_ended
+		set_global_flag = ms98_war1_prc_victory
+		set_global_flag = ms98_war1_grade_limited
+		set_global_flag = ms98_war1_limited_peace
+		if = { limit = { PRC = { has_war_with = SOV } } set_global_flag = ms98_prc_fought_sov }
+		if = { limit = { PRC = { has_war_with = RAJ } } set_global_flag = ms98_prc_fought_raj }
+		if = { limit = { PRC = { has_war_with = PHI } } set_global_flag = ms98_prc_fought_phi }
+		if = { limit = { PRC = { has_war_with = MAL } } set_global_flag = ms98_prc_fought_mal }
+		if = {
+			limit = {
+				524 = {
+					OR = {
+						is_controlled_by = PRC
+						controller = { is_in_faction_with = PRC }
+					}
+				}
+			}
+			set_global_flag = ms98_war1_held_taiwan_at_peace
+		}
+
+		set_global_flag = ms98_interwar_active
+		set_global_flag = { flag = ms98_interwar_truce_active days = 1825 value = 1 }
+		set_global_flag = { flag = ms98_interwar_escalation_cooldown days = 2920 value = 1 }
+		set_global_flag = ms98_interwar_pacing_v3_synced
+		news_event = { id = ms98_interwar_exp.1 days = 730 }
+		news_event = { id = ms98_interwar_exp.2 days = 1825 }
+		ms98_act3_cleanup_war1_spirits = yes
+		ms98_cw_init_interwar_coldwar = yes
+
+		every_country = {
+			limit = {
+				NOT = { tag = PRC }
+				has_war_with = PRC
+			}
+			white_peace = PRC
+		}
+
+		if = {
+			limit = { country_exists = PRK }
+			every_country = {
+				limit = {
+					NOT = { tag = PRK }
+					has_war_with = PRK
+				}
+				white_peace = PRK
+			}
+		}
+
+		if = {
+			limit = {
+				has_global_flag = ms98_war1_held_taiwan_at_peace
+				524 = { NOT = { is_owned_by = PRC } }
+			}
+			PRC = {
+				transfer_state = 524
+				add_state_core = 524
+			}
+		}
+
+		PRC = {
+			add_stability = 0.03
+			add_political_power = 50
+			add_to_variable = { ms98_treasury = 30 }
+			add_timed_idea = { idea = ms98_war1_grade_limited_idea days = 730 }
+			ms98_econ_recalculate = yes
+			ms98_prc_promote_hu_jintao_post_war1 = yes
+			ms98_prc_cleanup_wartime_leaders = yes
+		}
+
+		every_country = {
+			limit = { OR = { tag = PRC tag = USA tag = SOV tag = ENG tag = FRA tag = GER tag = JAP tag = KOR tag = CHI tag = PRK } }
+			mark_focus_tree_layout_dirty = yes
+		}
+
+		PRC = {
+			country_event = { id = ms98_act3.65 }
+			country_event = { id = ms98_act3.1 days = 1 }
+		}
+		news_event = { id = ms98_act3_news.8 days = 1 }
+		ms98_trigger_global_postwar_crises = yes
+		if = {
+			limit = { country_exists = SOV }
+			SOV = { country_event = { id = ms98_rus_cw.10 days = 20 } }
+		}
+		ms98_schedule_nato_collapse_stage1 = yes
+	}
+}
+
+# 第一战每日统计：累计开战天数、敌对联军总伤亡（千人/万人）、中方剩余抵抗度，并判定 365 天 + 100 万伤亡强制和平
+ms98_war1_update_nato_metrics = {
+	add_to_variable = { global.ms98_war1_days = 1 }
+	set_variable = { global.ms98_war1_nato_casualties_k = 0 }
+	every_country = {
+		limit = {
+			NOT = { tag = PRC }
+			has_war_with = PRC
+		}
+		add_to_variable = { global.ms98_war1_nato_casualties_k = casualties_k }
+	}
+	set_variable = { global.ms98_war1_nato_casualties_wan = global.ms98_war1_nato_casualties_k }
+	multiply_variable = { global.ms98_war1_nato_casualties_wan = 0.1 }
+
+	set_variable = { global.ms98_war1_prc_resist_pct = 1 }
+	subtract_from_variable = { global.ms98_war1_prc_resist_pct = surrender_progress }
+	multiply_variable = { global.ms98_war1_prc_resist_pct = 100 }
+	clamp_variable = { var = global.ms98_war1_prc_resist_pct min = 0 max = 100 }
+
+	if = {
+		limit = {
+			NOT = { has_global_flag = ms98_war1_ended }
+			check_variable = { var = global.ms98_war1_days value = 365 compare = greater_than_or_equals }
+			check_variable = { var = global.ms98_war1_nato_casualties_k value = 1000 compare = greater_than_or_equals }
+			OR = {
+				controls_state = 608
+				controls_state = 613
+				NOT = { surrender_progress > 0.30 }
+			}
+		}
+		set_global_flag = ms98_war1_365_attrition_triggered
+		ms98_trigger_war1_prc_limited_victory = yes
 	}
 }
 
@@ -197,6 +464,7 @@ ms98_annex_outer_manchuria_direct = {
 		PRC = {
 			transfer_state = PREV
 		}
+		add_compliance = 35
 	}
 	ms98_sync_chinese_historical_names = yes
 }
@@ -614,6 +882,7 @@ ms98_trigger_war1_prc_defeat = {
 			}
 			add_to_variable = { ms98_debt = 350 }
 			ms98_econ_recalculate = yes
+			ms98_prc_restore_post_war1_normal_leader = yes
 		}
 
 		every_country = {
@@ -1120,6 +1389,10 @@ ms98_trigger_war2_final_victory = {
 		}
 		set_global_flag = ms98_war2_ended
 		set_global_flag = ms98_war2_prc_victory
+		if = { limit = { PRC = { has_war_with = SOV } } set_global_flag = ms98_prc_fought_sov }
+		if = { limit = { PRC = { has_war_with = RAJ } } set_global_flag = ms98_prc_fought_raj }
+		if = { limit = { PRC = { has_war_with = PHI } } set_global_flag = ms98_prc_fought_phi }
+		if = { limit = { PRC = { has_war_with = MAL } } set_global_flag = ms98_prc_fought_mal }
 
 		every_country = {
 			limit = {
@@ -1191,7 +1464,10 @@ ms98_trigger_war2_final_victory = {
 		ms98_schedule_nato_collapse_stage2 = yes
 		ms98_ga_shutdown_postwar2 = yes
 		PRC = {
-			set_variable = { var = global.ms98_pw2_corps_count value = 0 }
+			if = {
+				limit = { NOT = { has_variable = global.ms98_pw2_corps_count } }
+				set_variable = { var = global.ms98_pw2_corps_count value = 0 }
+			}
 			country_event = { id = ms98_pw2_corps.1 days = 3 }
 		}
 		every_country = {
@@ -1427,5 +1703,128 @@ ms98_d2_spawn_red_spark_uprising = {
 			}
 		}
 		country_event = { id = ms98_act3.55 }
+	}
+}
+
+ms98_prc_install_wartime_central_gov = {
+	if = {
+		limit = {
+			has_government = communism
+			NOT = { has_global_flag = ms98_war1_ended }
+			NOT = { has_global_flag = ms98_prc_all_chinese_people_fired }
+		}
+		if = {
+			limit = { has_character = ms98_PRC_wartime_central_gov }
+			add_country_leader_role = {
+				character = ms98_PRC_wartime_central_gov
+				promote_leader = yes
+				country_leader = {
+					ideology = ms98_chinese_socialism
+					desc = ms98_PRC_wartime_central_gov_desc
+					traits = { ms98_lt_prc_wartime_central_gov }
+					expire = "2050.1.1.1"
+					id = -1
+				}
+			}
+		}
+		else = {
+			create_country_leader = {
+				name = "ms98_PRC_wartime_central_gov"
+				desc = ms98_PRC_wartime_central_gov_desc
+				picture = "gfx/leaders/PRC/portrait_ms98_PRC_wartime_central_gov.png"
+				expire = "2050.1.1.1"
+				ideology = ms98_chinese_socialism
+				traits = { ms98_lt_prc_wartime_central_gov }
+			}
+		}
+	}
+}
+
+ms98_prc_install_all_chinese_people = {
+	if = {
+		limit = {
+			has_government = communism
+			NOT = { has_global_flag = ms98_war1_ended }
+		}
+		if = {
+			limit = { has_character = ms98_PRC_all_chinese_people }
+			add_country_leader_role = {
+				character = ms98_PRC_all_chinese_people
+				promote_leader = yes
+				country_leader = {
+					ideology = ms98_chinese_socialism
+					desc = ms98_PRC_all_chinese_people_desc
+					traits = { ms98_lt_prc_all_chinese_people }
+					expire = "2050.1.1.1"
+					id = -1
+				}
+			}
+		}
+		else = {
+			create_country_leader = {
+				name = "ms98_PRC_all_chinese_people"
+				desc = ms98_PRC_all_chinese_people_desc
+				picture = "gfx/leaders/PRC/portrait_ms98_PRC_all_chinese_people.png"
+				expire = "2050.1.1.1"
+				ideology = ms98_chinese_socialism
+				traits = { ms98_lt_prc_all_chinese_people }
+			}
+		}
+	}
+}
+
+ms98_prc_cleanup_wartime_leaders = {
+	if = {
+		limit = { has_character = ms98_PRC_wartime_central_gov }
+		retire_character = ms98_PRC_wartime_central_gov
+	}
+	if = {
+		limit = { has_character = ms98_PRC_all_chinese_people }
+		retire_character = ms98_PRC_all_chinese_people
+	}
+}
+
+ms98_prc_restore_post_war1_normal_leader = {
+	if = {
+		limit = {
+			tag = PRC
+			has_government = communism
+			OR = {
+				has_country_leader_with_trait = ms98_lt_prc_wartime_central_gov
+				has_country_leader_with_trait = ms98_lt_prc_all_chinese_people
+			}
+		}
+		if = {
+			limit = {
+				OR = {
+					has_global_flag = ms98_war1_prc_victory
+					has_country_flag = ms98_succ_PRC_2002
+				}
+			}
+			if = {
+				limit = { NOT = { has_country_flag = ms98_succ_PRC_2002 } }
+				ms98_prc_promote_hu_jintao_post_war1 = yes
+			}
+			else_if = {
+				limit = { has_character = ms98_PRC_hu_jintao }
+				promote_character = ms98_PRC_hu_jintao
+			}
+		}
+		else = {
+			if = {
+				limit = { has_character = ms98_PRC_jiang_zemin }
+				promote_character = ms98_PRC_jiang_zemin
+			}
+			else = {
+				create_country_leader = {
+					name = "ms98_PRC_jiang_zemin"
+					picture = "gfx/leaders/PRC/portrait_ms98_PRC_jiang_zemin.png"
+					expire = "2020.1.1.1"
+					ideology = ms98_chinese_socialism
+					traits = { ms98_lt_prc_three_represents }
+				}
+			}
+		}
+		ms98_prc_cleanup_wartime_leaders = yes
 	}
 }

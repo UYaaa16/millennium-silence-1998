@@ -562,11 +562,6 @@ technologies = {
 	
 	jet_fighter1 = {
 
-		allow = { 	 		
-			ROOT = {
-				is_special_project_completed = sp:sp_air_jet_engine
-			} 
-		}
 		on_research_complete = {
 			custom_effect_tooltip = {
 				localization_key = SP_UNLOCK_PROJECT
@@ -587,7 +582,6 @@ technologies = {
 			research_cost_coeff = 1
 		}
 
-		is_special_project_tech = yes
 		research_cost = 2
 		start_year = 2004
 
@@ -623,12 +617,6 @@ technologies = {
 	
 	jet_fighter2 = {
 
-		allow = { 	 		
-			ROOT = {
-				is_special_project_completed = sp:sp_air_axial_jet_engine
-			} 
-		}
-
 		enable_equipments = {
 			jet_fighter_equipment_2
 		}
@@ -652,22 +640,14 @@ technologies = {
 			mio_cat_all_light_aircraft_and_modules
 		}
 		special_project_specialization = { specialization_air }
-		is_special_project_tech = yes		
 		ai_will_do = {
 			factor = 1
 		}
 	}
 
 	supersonic_fighter1 = {
-		allow_branch = {
-			has_dlc = "Gotterdammerung"		
-		}
+		allow = { always = no }
 
-		allow = {
-			ROOT = {
-				is_special_project_completed = sp:sp_air_supersonic_jet
-			}
-		}
 		enable_equipments = {
 			supersonic_fighter_equipment_1
 		}
@@ -682,7 +662,6 @@ technologies = {
 			mio_cat_all_light_aircraft_and_modules
 		}
 		special_project_specialization = { specialization_air }
-		is_special_project_tech = yes		
 		ai_will_do = {
 			factor = 0
 		}
@@ -1672,17 +1651,6 @@ technologies = {
 				localization_key = SP_UNLOCK_PROJECT
 				PROJECT = sp_air_jet_engine	
 			}
-		}		
-		on_research_complete = {
-			if = {
-				limit = {
-					has_dlc = "Gotterdammerung"
-				}
-				custom_effect_tooltip = {
-					localization_key = SP_UNLOCK_PROJECT
-					PROJECT = sp_air_bouncing_bomb	
-				}
-			}
 		}
 
 		research_cost = 2
@@ -1788,11 +1756,6 @@ technologies = {
 	
 	jet_tactical_bomber1 = {
 
-		allow = { 	 		
-			ROOT = {
-				is_special_project_completed = sp:sp_air_jet_engine
-			} 
-		}
 		on_research_complete = {
 			custom_effect_tooltip = {
 				localization_key = SP_UNLOCK_PROJECT
@@ -1827,7 +1790,6 @@ technologies = {
 			mio_cat_all_medium_aircraft_and_modules
 		}
 		special_project_specialization = { specialization_air }
-		is_special_project_tech = yes
 		ai_will_do = {
 			factor = 1
 			modifier = {
@@ -1838,12 +1800,6 @@ technologies = {
 	}
 	
 	jet_tactical_bomber2 = {
-
-		allow = { 	 		
-			ROOT = {
-				is_special_project_completed = sp:sp_air_axial_jet_engine
-			} 
-		}
 
 		enable_equipments = {
 			jet_tac_bomber_equipment_2
@@ -1867,7 +1823,6 @@ technologies = {
 			mio_cat_all_medium_aircraft_and_modules
 		}
 		special_project_specialization = { specialization_air }
-		is_special_project_tech = yes
 		ai_will_do = {
 			factor = 1
 		}
@@ -1925,34 +1880,14 @@ technologies = {
 			
 		}
 		on_research_complete = {
-			if = {
-				limit = { has_dlc = "Gotterdammerung"}
-				custom_effect_tooltip = {
-					localization_key = SP_UNLOCK_PROJECT
-					PROJECT = sp_air_intercontinental_bomber	
-				}
-				custom_effect_tooltip = {
-					localization_key = SP_UNLOCK_PROJECT
-					PROJECT = sp_air_mothership_aircraft	
-				}
-				custom_effect_tooltip = {
-					localization_key = SP_UNLOCK_PROJECT
-					PROJECT = sp_air_bouncing_bomb	
-				}	
-				custom_effect_tooltip = {
-					localization_key = SP_UNLOCK_PROJECT
-					PROJECT = sp_air_earthshaker_bomb	
-				}														
+			custom_effect_tooltip = {
+				localization_key = SP_UNLOCK_PROJECT
+				PROJECT = sp_air_intercontinental_bomber
 			}
 		}
 	
 		path = {
 			leads_to_tech = strategic_bomber3
-			research_cost_coeff = 1
-		}
-
-		path = {
-			leads_to_tech = reinforced_wings_mothership
 			research_cost_coeff = 1
 		}
 		
@@ -2038,12 +1973,6 @@ technologies = {
 	
 	jet_strategic_bomber1 = {
 
-		allow = { 	 		
-			ROOT = {
-				is_special_project_completed = sp:sp_air_axial_jet_engine
-			} 
-		}
-
 		enable_equipments = {
 			jet_strat_bomber_equipment_1
 		}
@@ -2067,7 +1996,6 @@ technologies = {
 			mio_cat_all_heavy_aircraft_and_modules
 		}
 		special_project_specialization = { specialization_air }
-		is_special_project_tech = yes
 		ai_will_do = {
 			factor = 1
 			modifier = {

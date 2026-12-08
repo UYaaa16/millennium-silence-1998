@@ -5,6 +5,15 @@ ms98_postwar2_bingtuan_category = {
 		original_tag = PRC
 	}
 	visible = {
-		has_global_flag = ms98_war2_prc_victory
+		OR = {
+			AND = {
+				has_global_flag = ms98_war1_prc_victory
+				NOT = { has_global_flag = ms98_war1_limited_peace }
+			}
+			has_global_flag = ms98_war2_prc_victory
+			has_war_with = SOV
+			has_war_with = PHI
+			has_war_with = MAL
+		}
 	}
 }

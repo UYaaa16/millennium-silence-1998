@@ -7,7 +7,21 @@ add_namespace = ms98_act3_news
 country_event = {
 	id = ms98_act3.1
 	title = ms98_act3.1.t
-	desc = ms98_act3.1.d
+	desc = {
+		text = ms98_act3.1.d_limited
+		trigger = { has_global_flag = ms98_war1_grade_limited }
+	}
+	desc = {
+		text = ms98_act3.1.d_strategic
+		trigger = { has_global_flag = ms98_war1_grade_strategic }
+	}
+	desc = {
+		text = ms98_act3.1.d
+		trigger = {
+			NOT = { has_global_flag = ms98_war1_grade_limited }
+			NOT = { has_global_flag = ms98_war1_grade_strategic }
+		}
+	}
 	picture = GFX_report_event_ms98_parade50
 
 	is_triggered_only = yes
@@ -54,7 +68,7 @@ country_event = {
 }
 
 # ==============================================================================
-# 1B. 第一战胜利后北疆善后抉择（外东北 & 蒙古：直接吞并 vs 生产建设兵团傀儡）
+# 1B. 第一战胜利后北疆善后抉择（外东北 & 蒙古：直接并入本土版图）
 # ==============================================================================
 country_event = {
 	id = ms98_act3.5
@@ -64,36 +78,15 @@ country_event = {
 
 	is_triggered_only = yes
 
-	# 方案一：全部直接吞并（外东北七州与蒙古五州直接并入版图）
+	# 红色直辖吞并：外蒙古直接并入本土；若俄方实际参战，外东北一并直接吞并
 	option = {
 		name = ms98_act3.5.a
-		ai_chance = { base = 35 }
-		ms98_annex_outer_manchuria_direct = yes
+		ai_chance = { base = 100 }
 		ms98_annex_mongolia_direct = yes
-	}
-
-	# 方案二：两地均设立生产建设兵团（屯垦戍边傀儡政权）
-	option = {
-		name = ms98_act3.5.b
-		ai_chance = { base = 35 }
-		ms98_create_outer_manchuria_bingtuan = yes
-		ms98_create_mongolia_bingtuan = yes
-	}
-
-	# 方案三：直辖外东北，在蒙古组建生产建设兵团
-	option = {
-		name = ms98_act3.5.c
-		ai_chance = { base = 15 }
-		ms98_annex_outer_manchuria_direct = yes
-		ms98_create_mongolia_bingtuan = yes
-	}
-
-	# 方案四：在外东北组建生产建设兵团，直接吞并蒙古
-	option = {
-		name = ms98_act3.5.d_opt
-		ai_chance = { base = 15 }
-		ms98_create_outer_manchuria_bingtuan = yes
-		ms98_annex_mongolia_direct = yes
+		if = {
+			limit = { has_global_flag = ms98_prc_fought_sov }
+			ms98_annex_outer_manchuria_direct = yes
+		}
 	}
 }
 
@@ -499,6 +492,26 @@ news_event = {
 	option = { name = ms98_act3_news.6.a }
 }
 
+news_event = {
+	id = ms98_act3_news.7
+	title = ms98_act3_news.7.t
+	desc = ms98_act3_news.7.d
+	picture = GFX_report_event_ms98_newsfit_parade50
+	major = yes
+	is_triggered_only = yes
+	option = { name = ms98_act3_news.7.a }
+}
+
+news_event = {
+	id = ms98_act3_news.8
+	title = ms98_act3_news.8.t
+	desc = ms98_act3_news.8.d
+	picture = GFX_report_event_ms98_newsfit_yellow_sea
+	major = yes
+	is_triggered_only = yes
+	option = { name = ms98_act3_news.8.a }
+}
+
 # ==============================================================================
 # 7. D4 权力平衡终局事件 (ms98_act3.40 极端复仇共产主义掌权 / ms98_act3.41 极端民族主义掌权)
 # ==============================================================================
@@ -757,5 +770,45 @@ country_event = {
 		ai_chance = { base = 100 }
 		add_stability = 0.03
 		custom_effect_tooltip = ms98_act3_north_india_dmz_tt
+	}
+}
+
+# 65. 第一战强制和平 / 有限胜利结算简报（北约作战倒计时超时或满 365 天且伤亡超百万被迫停火）
+country_event = {
+	id = ms98_act3.65
+	title = ms98_act3.65.t
+	desc = {
+		text = ms98_act3.65.d_attrition
+		trigger = { has_global_flag = ms98_war1_365_attrition_triggered }
+	}
+	desc = {
+		text = ms98_act3.65.d
+		trigger = { NOT = { has_global_flag = ms98_war1_365_attrition_triggered } }
+	}
+	picture = GFX_report_event_ms98_parade50
+
+	is_triggered_only = yes
+
+	option = {
+		name = ms98_act3.65.a
+		ai_chance = { base = 100 }
+		custom_effect_tooltip = ms98_war1_limited_peace_summary_tt
+	}
+}
+
+# 66. 北约达成阶段作战指标（占领北京与上海且中方抵抗度跌破 70%），作战倒计时未能迫使其停火
+country_event = {
+	id = ms98_act3.66
+	title = ms98_act3.66.t
+	desc = ms98_act3.66.d
+	picture = GFX_report_event_ms98_fsbj_tank_advance
+
+	is_triggered_only = yes
+
+	option = {
+		name = ms98_act3.66.a
+		ai_chance = { base = 100 }
+		add_war_support = 0.05
+		custom_effect_tooltip = ms98_war1_nato_survived_countdown_tt
 	}
 }

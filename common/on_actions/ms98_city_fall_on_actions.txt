@@ -15,6 +15,23 @@ on_actions = {
 				}
 				set_global_flag = ms98_city_fall_beijing
 				news_event = { id = ms98_city_fall.1 hours = 4 }
+				if = {
+					limit = {
+						OR = {
+							has_global_flag = ms98_fsbj_war_started
+							PRC = { has_war_with = USA }
+						}
+						NOT = { has_global_flag = ms98_war1_ended }
+						NOT = { has_global_flag = ms98_war2_started }
+						PRC = {
+							has_government = communism
+							NOT = { has_country_flag = ms98_prc_first_war_finished }
+						}
+						NOT = { has_global_flag = ms98_prc_all_chinese_people_fired }
+					}
+					set_global_flag = ms98_prc_all_chinese_people_fired
+					PRC = { country_event = { id = ms98_fsbj_lore.31 hours = 2 } }
+				}
 			}
 
 			# 25. Liberation of Beijing (PRC retakes 608 after it fell)

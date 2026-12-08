@@ -270,13 +270,6 @@ technologies = {
 		path = {
 			leads_to_tech = advanced_small_airframe
 			research_cost_coeff = 1
-		}
-		on_research_complete = {
-			custom_effect_tooltip = {
-				localization_key = SP_UNLOCK_PROJECT
-				PROJECT = sp_air_jet_engine	
-			}
-			
 		}				
 
 		research_cost = 2
@@ -465,14 +458,6 @@ technologies = {
 	
 	modern_small_airframe = {
 
-		allow = { 	 		
-			ROOT = {
-				is_special_project_completed = sp:sp_air_axial_jet_engine
-			} 
-		}
-
-		is_special_project_tech = yes
-
 		enable_equipments = {
 			small_plane_airframe_4
 			small_plane_cas_airframe_4
@@ -532,10 +517,6 @@ technologies = {
 	supersonic_small_airframe = { #supersonic
 
 		allow = { always = no }
-
-		enable_equipments = {
-			small_plane_airframe_5
-		}
 		
 		research_cost = 2
 		start_year = 2007
@@ -669,12 +650,6 @@ technologies = {
 			leads_to_tech = advanced_medium_airframe
 			research_cost_coeff = 1
 		}
-		on_research_complete = {
-			custom_effect_tooltip = {
-				localization_key = SP_UNLOCK_PROJECT
-				PROJECT = sp_air_jet_engine	
-			}
-		}		
 		research_cost = 2
 		start_year = 1998
 		folder = {
@@ -834,14 +809,6 @@ technologies = {
 	
 	modern_medium_airframe = {
 
-		allow = { 	 		
-			ROOT = {
-				is_special_project_completed = sp:sp_air_axial_jet_engine
-			} 
-		}
-
-		is_special_project_tech = yes
-
 		enable_equipments = {
 			medium_plane_airframe_4
 			medium_plane_fighter_airframe_4
@@ -986,33 +953,21 @@ technologies = {
 	improved_large_airframe = {
 
 		on_research_complete = {
-			if = {
-				limit = { has_dlc = "Gotterdammerung"}
-				custom_effect_tooltip = {
-					localization_key = SP_UNLOCK_PROJECT
-					PROJECT = sp_air_intercontinental_bomber	
-				}
-				custom_effect_tooltip = {
-					localization_key = SP_UNLOCK_PROJECT
-					PROJECT = sp_air_mothership_aircraft	
-				}						
+			custom_effect_tooltip = {
+				localization_key = SP_UNLOCK_PROJECT
+				PROJECT = sp_air_intercontinental_bomber
 			}
 		}
 		enable_equipments = {
 			large_plane_airframe_2
 			large_plane_maritime_patrol_plane_airframe_2
 		}
-	
+
 		path = {
 			leads_to_tech = advanced_large_airframe
 			research_cost_coeff = 1
 		}
 
-		path = {
-			leads_to_tech = reinforced_wings_mothership
-			research_cost_coeff = 1
-		}
-		
 		research_cost = 2
 		start_year = 1998
 		folder = {
@@ -1096,14 +1051,6 @@ technologies = {
 	}
 	
 	modern_large_airframe = {
-
-		allow = { 	 		
-			ROOT = {
-				is_special_project_completed = sp:sp_air_axial_jet_engine
-			} 
-		}
-
-		is_special_project_tech = yes
 
 		enable_equipments = {
 			large_plane_airframe_4
@@ -1215,14 +1162,6 @@ technologies = {
 		on_research_complete = {
 			custom_effect_tooltip = ms98_mod_unlock_heavy_bombs_tt
 			hidden_effect = { ms98_sync_faction_weapon_modules = yes } 
-			custom_effect_tooltip = {
-				localization_key = SP_UNLOCK_PROJECT
-				PROJECT = sp_air_bouncing_bomb
-			}
-			custom_effect_tooltip = {
-				localization_key = SP_UNLOCK_PROJECT
-				PROJECT = sp_air_earthshaker_bomb	
-			}
 		}
 			
 		research_cost = 1
@@ -1918,10 +1857,6 @@ technologies = {
 		on_research_complete = {
 			custom_effect_tooltip = ms98_mod_unlock_engines_2_tt
 			hidden_effect = { ms98_sync_faction_weapon_modules = yes }
-			custom_effect_tooltip = {
-				localization_key = SP_UNLOCK_PROJECT
-				PROJECT = sp_air_jet_engine	
-			}
 		}		
 		research_cost = 1
 		start_year = 1994
@@ -1983,6 +1918,10 @@ technologies = {
 		on_research_complete = {
 			custom_effect_tooltip = ms98_mod_unlock_engines_3_tt
 			hidden_effect = { ms98_sync_faction_weapon_modules = yes }
+			custom_effect_tooltip = {
+				localization_key = SP_UNLOCK_PROJECT
+				PROJECT = sp_air_jet_engine
+			}
 			custom_effect_tooltip = {
 				localization_key = SP_UNLOCK_PROJECT
 				PROJECT = sp_air_axial_jet_engine	
@@ -2249,17 +2188,6 @@ technologies = {
 	##### SPECIAL PROJECTS #####
 
 	sp_centrifugal_jet_tech = {
-		allow_branch = {
-			has_dlc = "Gotterdammerung"
-		}
-		
-		allow = {
-			ROOT = {
-				is_special_project_completed = sp:sp_air_jet_engine
-			} 
-		}
-
-		is_special_project_tech = yes
 
 		research_cost = 2
 		start_year = 2004

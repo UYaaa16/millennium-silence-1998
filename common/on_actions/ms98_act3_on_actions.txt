@@ -13,6 +13,36 @@ on_actions = {
 				}
 			}
 
+			# 0b. Track major adversaries that actually fought PRC (for Gold/Purple/Red postwar rules)
+			if = {
+				limit = {
+					PRC = { has_war_with = SOV }
+					NOT = { has_global_flag = ms98_prc_fought_sov }
+				}
+				set_global_flag = ms98_prc_fought_sov
+			}
+			if = {
+				limit = {
+					PRC = { has_war_with = RAJ }
+					NOT = { has_global_flag = ms98_prc_fought_raj }
+				}
+				set_global_flag = ms98_prc_fought_raj
+			}
+			if = {
+				limit = {
+					PRC = { has_war_with = PHI }
+					NOT = { has_global_flag = ms98_prc_fought_phi }
+				}
+				set_global_flag = ms98_prc_fought_phi
+			}
+			if = {
+				limit = {
+					PRC = { has_war_with = MAL }
+					NOT = { has_global_flag = ms98_prc_fought_mal }
+				}
+				set_global_flag = ms98_prc_fought_mal
+			}
+
 			# 0. War 1 Outbreak Failsafe & Active-Save Forced Beachhead Guarantee
 			if = {
 				limit = {
@@ -98,6 +128,16 @@ on_actions = {
 					}
 				}
 				ms98_trigger_war1_prc_victory = yes
+			}
+
+			# 2b. War 1 Daily Metrics & 365-Day / 1,000,000-Casualty Forced Peace Check
+			if = {
+				limit = {
+					has_global_flag = ms98_fsbj_war_started
+					NOT = { has_global_flag = ms98_war1_ended }
+					PRC = { has_war_with = USA }
+				}
+				PRC = { ms98_war1_update_nato_metrics = yes }
 			}
 
 			# 3. War 2 Interwar Escalation Deadline (8-year dynamic fallback after War I ends)

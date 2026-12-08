@@ -1,0 +1,332 @@
+guiTypes = {
+	# Topbar shortcut button (positioned cleanly left of speed/date control)
+	containerWindowType = {
+		name = "ms98_ind_rank_topbar_window"
+		position = { x = -506 y = 8 }
+		size = { width = 122 height = 30 }
+		orientation = upper_right
+
+		buttonType = {
+			name = "ms98_ind_rank_toggle_btn"
+			position = { x = 0 y = 0 }
+			spriteType = "GFX_ms98_ind_topbar_btn"
+			buttonFont = "hoi_16mbs"
+			buttonText = "MS98_IND_TOPBAR_BTN"
+			pdx_tooltip = "MS98_IND_TOPBAR_TT"
+			clicksound = click_default
+		}
+	}
+
+	# Main Lightweight Global GDP & Factory Ranking Panel (680x680)
+	containerWindowType = {
+		name = "ms98_ind_rank_main_window"
+		position = { x = 0 y = 0 }
+		size = { width = 680 height = 680 }
+		orientation = center
+		origo = center
+		moveable = yes
+		click_to_front = yes
+		fade_time = 150
+		fade_type = linear
+
+		background = {
+			name = "Background"
+			quadTextureSprite = "GFX_ms98_ind_panel_bg"
+		}
+
+		instantTextBoxType = {
+			name = "ms98_ind_rank_title"
+			position = { x = 22 y = 10 }
+			font = "hoi_20bs"
+			text = "MS98_IND_RANK_TITLE"
+			maxWidth = 540
+			maxHeight = 28
+			format = left
+		}
+
+		buttonType = {
+			name = "ms98_ind_refresh_btn"
+			position = { x = 596 y = 8 }
+			spriteType = "GFX_ms98_ind_refresh_btn"
+			pdx_tooltip = "MS98_IND_REFRESH_TT"
+			clicksound = click_default
+		}
+
+		buttonType = {
+			name = "ms98_ind_close_btn"
+			position = { x = 636 y = 6 }
+			spriteType = "GFX_closebutton"
+			shortcut = "ESCAPE"
+			pdx_tooltip = "MS98_IND_CLOSE_TT"
+			clicksound = click_close
+		}
+
+		# === Player Summary Card (y=54..128) ===
+		iconType = {
+			name = "ms98_ind_player_flag"
+			quadTextureSprite = "GFX_flag_small2"
+			position = { x = 34 y = 76 }
+			alwaystransparent = yes
+		}
+
+		instantTextBoxType = {
+			name = "ms98_ind_player_name_txt"
+			position = { x = 90 y = 62 }
+			font = "hoi_20bs"
+			text = "[Root.GetName]"
+			maxWidth = 230
+			maxHeight = 26
+			format = left
+			fixedsize = yes
+		}
+
+		instantTextBoxType = {
+			name = "ms98_ind_player_rank_txt"
+			position = { x = 90 y = 92 }
+			font = "hoi_16mbs"
+			text = "MS98_IND_PLAYER_SUMMARY"
+			pdx_tooltip = "MS98_IND_GDP_RULE_TT"
+			maxWidth = 325
+			maxHeight = 24
+			format = left
+		}
+
+		instantTextBoxType = {
+			name = "ms98_ind_player_stats_txt"
+			position = { x = 320 y = 64 }
+			font = "hoi_16mbs"
+			text = "MS98_IND_PLAYER_STATS"
+			pdx_tooltip = "MS98_IND_GDP_RULE_TT"
+			maxWidth = 324
+			maxHeight = 24
+			format = right
+		}
+
+		instantTextBoxType = {
+			name = "ms98_ind_world_stats_txt"
+			position = { x = 420 y = 92 }
+			font = "hoi_16mbs"
+			text = "MS98_IND_WORLD_STATS"
+			pdx_tooltip = "MS98_IND_GDP_RULE_TT"
+			maxWidth = 224
+			maxHeight = 24
+			format = right
+		}
+
+		# === 4 Sort Mode Tabs (y=138) ===
+		buttonType = {
+			name = "ms98_ind_sort_gdp_btn"
+			position = { x = 24 y = 138 }
+			spriteType = "GFX_ms98_ind_tab_btn"
+			buttonFont = "hoi_16mbs"
+			buttonText = "MS98_IND_TAB_GDP"
+			clicksound = click_default
+		}
+		iconType = {
+			name = "ms98_ind_sort_gdp_active"
+			position = { x = 24 y = 138 }
+			spriteType = "GFX_ms98_ind_tab_active"
+			alwaystransparent = yes
+		}
+
+		buttonType = {
+			name = "ms98_ind_sort_total_btn"
+			position = { x = 182 y = 138 }
+			spriteType = "GFX_ms98_ind_tab_btn"
+			buttonFont = "hoi_16mbs"
+			buttonText = "MS98_IND_TAB_TOTAL"
+			clicksound = click_default
+		}
+		iconType = {
+			name = "ms98_ind_sort_total_active"
+			position = { x = 182 y = 138 }
+			spriteType = "GFX_ms98_ind_tab_active"
+			alwaystransparent = yes
+		}
+
+		buttonType = {
+			name = "ms98_ind_sort_mil_btn"
+			position = { x = 340 y = 138 }
+			spriteType = "GFX_ms98_ind_tab_btn"
+			buttonFont = "hoi_16mbs"
+			buttonText = "MS98_IND_TAB_MIL"
+			clicksound = click_default
+		}
+		iconType = {
+			name = "ms98_ind_sort_mil_active"
+			position = { x = 340 y = 138 }
+			spriteType = "GFX_ms98_ind_tab_active"
+			alwaystransparent = yes
+		}
+
+		buttonType = {
+			name = "ms98_ind_sort_nav_btn"
+			position = { x = 498 y = 138 }
+			spriteType = "GFX_ms98_ind_tab_btn"
+			buttonFont = "hoi_16mbs"
+			buttonText = "MS98_IND_TAB_NAV"
+			clicksound = click_default
+		}
+		iconType = {
+			name = "ms98_ind_sort_nav_active"
+			position = { x = 498 y = 138 }
+			spriteType = "GFX_ms98_ind_tab_active"
+			alwaystransparent = yes
+		}
+
+		# === Column Headers (y=183, 8 columns) ===
+		instantTextBoxType = { name = "ms98_ind_col_rank"  position = { x = 24  y = 183 } font = "hoi_16mbs" text = "MS98_IND_COL_RANK"  maxWidth = 42  maxHeight = 20 format = center }
+		instantTextBoxType = { name = "ms98_ind_col_name"  position = { x = 72  y = 183 } font = "hoi_16mbs" text = "MS98_IND_COL_NAME"  maxWidth = 216 maxHeight = 20 format = left }
+		instantTextBoxType = { name = "ms98_ind_col_gdp"   position = { x = 292 y = 183 } font = "hoi_16mbs" text = "MS98_IND_COL_GDP"   maxWidth = 78  maxHeight = 20 format = center pdx_tooltip = "MS98_IND_GDP_RULE_TT" }
+		instantTextBoxType = { name = "ms98_ind_col_total" position = { x = 370 y = 183 } font = "hoi_16mbs" text = "MS98_IND_COL_TOTAL" maxWidth = 50  maxHeight = 20 format = center }
+		instantTextBoxType = { name = "ms98_ind_col_civ"   position = { x = 420 y = 183 } font = "hoi_16mbs" text = "MS98_IND_COL_CIV"   maxWidth = 50  maxHeight = 20 format = center }
+		instantTextBoxType = { name = "ms98_ind_col_mil"   position = { x = 470 y = 183 } font = "hoi_16mbs" text = "MS98_IND_COL_MIL"   maxWidth = 50  maxHeight = 20 format = center }
+		instantTextBoxType = { name = "ms98_ind_col_nav"   position = { x = 520 y = 183 } font = "hoi_16mbs" text = "MS98_IND_COL_NAV"   maxWidth = 50  maxHeight = 20 format = center }
+		instantTextBoxType = { name = "ms98_ind_col_share" position = { x = 570 y = 183 } font = "hoi_16mbs" text = "MS98_IND_COL_SHARE" maxWidth = 66  maxHeight = 20 format = center }
+
+		# === Scrollable Leaderboard List Container ===
+		containerWindowType = {
+			name = "ms98_ind_rank_list_container"
+			position = { x = 22 y = 214 }
+			size = { width = 636 height = 428 }
+			verticalScrollbar = "right_vertical_slider"
+			scroll_wheel_factor = 38
+			smooth_scrolling = yes
+			clipping = yes
+
+			background = {
+				name = "Background"
+				quadTextureSprite = "GFX_tiled_window_transparent"
+			}
+
+			gridboxtype = {
+				name = "ms98_ind_rank_grid"
+				position = { x = 2 y = 2 }
+				size = { width = 616 height = 100%% }
+				slotsize = { width = 616 height = 38 }
+				max_slots_horizontal = 1
+				format = "UPPER_LEFT"
+			}
+		}
+
+		instantTextBoxType = {
+			name = "ms98_ind_footer_txt"
+			position = { x = 58 y = 654 }
+			font = "hoi_16mbs"
+			text = "MS98_IND_FOOTER_NOTE"
+			maxWidth = 592
+			maxHeight = 20
+			format = left
+		}
+	}
+
+	# Dynamic Row Entry Container (616x36)
+	containerWindowType = {
+		name = "ms98_ind_rank_row_entry"
+		size = { width = 616 height = 36 }
+		clipping = yes
+
+		iconType = {
+			name = "ms98_ind_row_bg_icon"
+			position = { x = 0 y = 1 }
+			spriteType = "GFX_ms98_ind_row_bg"
+			alwaystransparent = yes
+		}
+
+		instantTextBoxType = {
+			name = "ms98_ind_row_rank_txt"
+			position = { x = 0 y = 8 }
+			font = "hoi_16mbs"
+			text = "MS98_IND_ROW_RANK"
+			maxWidth = 42
+			maxHeight = 20
+			format = center
+			alwaystransparent = yes
+		}
+
+		iconType = {
+			name = "ms98_ind_row_flag"
+			quadTextureSprite = "GFX_flag_small2"
+			position = { x = 45 y = 5 }
+			alwaystransparent = yes
+		}
+
+		instantTextBoxType = {
+			name = "ms98_ind_row_name_txt"
+			position = { x = 92 y = 8 }
+			font = "hoi_16mbs"
+			text = "[This.GetName]"
+			maxWidth = 174
+			maxHeight = 20
+			format = left
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+
+		instantTextBoxType = {
+			name = "ms98_ind_row_gdp_txt"
+			position = { x = 268 y = 8 }
+			font = "hoi_16mbs"
+			text = "MS98_IND_ROW_GDP"
+			maxWidth = 78
+			maxHeight = 20
+			format = center
+			alwaystransparent = yes
+		}
+
+		instantTextBoxType = {
+			name = "ms98_ind_row_total_txt"
+			position = { x = 346 y = 8 }
+			font = "hoi_16mbs"
+			text = "MS98_IND_ROW_TOTAL"
+			maxWidth = 50
+			maxHeight = 20
+			format = center
+			alwaystransparent = yes
+		}
+
+		instantTextBoxType = {
+			name = "ms98_ind_row_civ_txt"
+			position = { x = 396 y = 8 }
+			font = "hoi_16mbs"
+			text = "MS98_IND_ROW_CIV"
+			maxWidth = 50
+			maxHeight = 20
+			format = center
+			alwaystransparent = yes
+		}
+
+		instantTextBoxType = {
+			name = "ms98_ind_row_mil_txt"
+			position = { x = 446 y = 8 }
+			font = "hoi_16mbs"
+			text = "MS98_IND_ROW_MIL"
+			maxWidth = 50
+			maxHeight = 20
+			format = center
+			alwaystransparent = yes
+		}
+
+		instantTextBoxType = {
+			name = "ms98_ind_row_nav_txt"
+			position = { x = 496 y = 8 }
+			font = "hoi_16mbs"
+			text = "MS98_IND_ROW_NAV"
+			maxWidth = 50
+			maxHeight = 20
+			format = center
+			alwaystransparent = yes
+		}
+
+		instantTextBoxType = {
+			name = "ms98_ind_row_share_txt"
+			position = { x = 546 y = 8 }
+			font = "hoi_16mbs"
+			text = "MS98_IND_ROW_SHARE"
+			maxWidth = 66
+			maxHeight = 20
+			format = center
+			alwaystransparent = yes
+		}
+	}
+}

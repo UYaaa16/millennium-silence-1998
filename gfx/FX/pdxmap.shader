@@ -383,7 +383,7 @@ PixelShader =
 			float3 vOut = ComposeLightSnow(lightingProperties, diffuseLight, specularLight, vSnowAlpha);
 		
 			float ms98BorderMask = saturate( 1.0f - vBloomAlpha );
-			vOut = lerp( vOut, diffuse.rgb * 1.12f, BORDER_LIGHT_REMOVAL_FACTOR * ms98BorderMask );
+			vOut = lerp( vOut, diffuse.rgb * 1.02f, BORDER_LIGHT_REMOVAL_FACTOR * ms98BorderMask );
 				
 			float3 vGlobeNormal = CalcGlobeNormal( Input.prepos.xz );
 			float vNightFactor = DayNightFactor( vGlobeNormal );
@@ -408,7 +408,7 @@ PixelShader =
 		#ifdef LOW_END_GFX
 			return float4( vOut, vNightFactor * CITY_LIGHTS_BLOOM_FACTOR );
 		#else
-			return float4( vOut, saturate( CityLightsMask * max( vNightFactor, 0.25f ) * CITY_LIGHTS_BLOOM_FACTOR + ms98BorderMask * 0.08f ) );
+			return float4( vOut, saturate( CityLightsMask * max( vNightFactor, 0.25f ) * CITY_LIGHTS_BLOOM_FACTOR ) );
 		#endif
 		}		
 	]]

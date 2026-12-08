@@ -25,47 +25,6 @@ political_actions = {
 		ai_will_do = { factor = 0 }
 	}
 
-	ms98_act3_claim_war1_victory = {
-		icon = GFX_decision_generic_nationalism
-
-		visible = {
-			tag = PRC
-			has_global_flag = ms98_fsbj_war_started
-			NOT = { has_global_flag = ms98_war1_ended }
-			has_war_with = USA
-		}
-
-		available = {
-			controls_state = 608
-			controls_state = 609
-			controls_state = 716
-			controls_state = 597
-			controls_state = 613
-			controls_state = 595
-			controls_state = 592
-			controls_state = 330
-			OR = {
-				controls_state = 524
-				SOV = { has_capitulated = yes }
-				AND = {
-					controls_state = 525
-					controls_state = 408
-				}
-			}
-		}
-
-		cost = 25
-		days_re_enable = 0
-
-		complete_effect = {
-			ms98_trigger_war1_prc_victory = yes
-		}
-
-		ai_will_do = {
-			factor = 100
-		}
-	}
-
 	ms98_act3_interwar_pay_reparations = {
 		icon = GFX_decision_generic_prepare_civil_war
 
@@ -252,5 +211,272 @@ political_actions = {
 		}
 
 		ai_will_do = { factor = 90 }
+	}
+}
+
+ms98_war1_theater_category = {
+	# === 北约作战倒计时（按战役难度分档：普通无短倒计时，困难 200 天，极难 280 天，噩梦 365 天） ===
+	ms98_war1_nato_countdown_hard = {
+		icon = GFX_decision_generic_operation
+		allowed = { original_tag = PRC }
+		activation = {
+			has_global_flag = ms98_fsbj_war_started
+			has_global_flag = ms98_diff_hard
+			NOT = { has_global_flag = ms98_war1_ended }
+			NOT = { has_global_flag = ms98_nato_countdown_resolved }
+			has_war_with = USA
+		}
+		available = { always = no }
+		cancel_trigger = {
+			OR = {
+				has_global_flag = ms98_war1_ended
+				NOT = { has_war_with = USA }
+			}
+		}
+		is_good = yes
+		selectable_mission = no
+		days_mission_timeout = 200
+		timeout_effect = {
+			set_global_flag = ms98_nato_countdown_resolved
+			if = {
+				limit = {
+					NOT = { has_global_flag = ms98_war1_ended }
+					OR = {
+						controls_state = 608
+						controls_state = 613
+						NOT = { surrender_progress > 0.30 }
+					}
+				}
+				set_global_flag = ms98_nato_countdown_failed
+				custom_effect_tooltip = ms98_war1_nato_countdown_fail_tt
+				ms98_trigger_war1_prc_limited_victory = yes
+			}
+			else_if = {
+				limit = { NOT = { has_global_flag = ms98_war1_ended } }
+				set_global_flag = ms98_nato_countdown_survived
+				custom_effect_tooltip = ms98_war1_nato_countdown_pass_tt
+				country_event = { id = ms98_act3.66 }
+			}
+		}
+	}
+
+	ms98_war1_nato_countdown_very_hard = {
+		icon = GFX_decision_generic_operation
+		allowed = { original_tag = PRC }
+		activation = {
+			has_global_flag = ms98_fsbj_war_started
+			has_global_flag = ms98_diff_very_hard
+			NOT = { has_global_flag = ms98_war1_ended }
+			NOT = { has_global_flag = ms98_nato_countdown_resolved }
+			has_war_with = USA
+		}
+		available = { always = no }
+		cancel_trigger = {
+			OR = {
+				has_global_flag = ms98_war1_ended
+				NOT = { has_war_with = USA }
+			}
+		}
+		is_good = yes
+		selectable_mission = no
+		days_mission_timeout = 280
+		timeout_effect = {
+			set_global_flag = ms98_nato_countdown_resolved
+			if = {
+				limit = {
+					NOT = { has_global_flag = ms98_war1_ended }
+					OR = {
+						controls_state = 608
+						controls_state = 613
+						NOT = { surrender_progress > 0.30 }
+					}
+				}
+				set_global_flag = ms98_nato_countdown_failed
+				custom_effect_tooltip = ms98_war1_nato_countdown_fail_tt
+				ms98_trigger_war1_prc_limited_victory = yes
+			}
+			else_if = {
+				limit = { NOT = { has_global_flag = ms98_war1_ended } }
+				set_global_flag = ms98_nato_countdown_survived
+				custom_effect_tooltip = ms98_war1_nato_countdown_pass_tt
+				country_event = { id = ms98_act3.66 }
+			}
+		}
+	}
+
+	ms98_war1_nato_countdown_nightmare = {
+		icon = GFX_decision_generic_operation
+		allowed = { original_tag = PRC }
+		activation = {
+			has_global_flag = ms98_fsbj_war_started
+			has_global_flag = ms98_diff_nightmare
+			NOT = { has_global_flag = ms98_war1_ended }
+			NOT = { has_global_flag = ms98_nato_countdown_resolved }
+			has_war_with = USA
+		}
+		available = { always = no }
+		cancel_trigger = {
+			OR = {
+				has_global_flag = ms98_war1_ended
+				NOT = { has_war_with = USA }
+			}
+		}
+		is_good = yes
+		selectable_mission = no
+		days_mission_timeout = 365
+		timeout_effect = {
+			set_global_flag = ms98_nato_countdown_resolved
+			if = {
+				limit = {
+					NOT = { has_global_flag = ms98_war1_ended }
+					OR = {
+						controls_state = 608
+						controls_state = 613
+						NOT = { surrender_progress > 0.30 }
+					}
+				}
+				set_global_flag = ms98_nato_countdown_failed
+				custom_effect_tooltip = ms98_war1_nato_countdown_fail_tt
+				ms98_trigger_war1_prc_limited_victory = yes
+			}
+			else_if = {
+				limit = { NOT = { has_global_flag = ms98_war1_ended } }
+				set_global_flag = ms98_nato_countdown_survived
+				custom_effect_tooltip = ms98_war1_nato_countdown_pass_tt
+				country_event = { id = ms98_act3.66 }
+			}
+		}
+	}
+
+	# === 全难度通用：365 天且敌军伤亡破百万强制停火考核 ===
+	ms98_war1_nato_attrition_365_mission = {
+		icon = GFX_decision_generic_prepare_civil_war
+		allowed = { original_tag = PRC }
+		activation = {
+			has_global_flag = ms98_fsbj_war_started
+			NOT = { has_global_flag = ms98_war1_ended }
+			NOT = { has_global_flag = ms98_war1_365_checked }
+			has_war_with = USA
+		}
+		available = { always = no }
+		cancel_trigger = {
+			OR = {
+				has_global_flag = ms98_war1_ended
+				NOT = { has_war_with = USA }
+			}
+		}
+		is_good = yes
+		selectable_mission = no
+		days_mission_timeout = 365
+		timeout_effect = {
+			set_global_flag = ms98_war1_365_checked
+			if = {
+				limit = {
+					NOT = { has_global_flag = ms98_war1_ended }
+					check_variable = { var = global.ms98_war1_nato_casualties_k value = 1000 compare = greater_than_or_equals }
+					OR = {
+						controls_state = 608
+						controls_state = 613
+						NOT = { surrender_progress > 0.30 }
+					}
+				}
+				set_global_flag = ms98_war1_365_attrition_triggered
+				custom_effect_tooltip = ms98_war1_365_attrition_done_tt
+				ms98_trigger_war1_prc_limited_victory = yes
+			}
+			else_if = {
+				limit = { NOT = { has_global_flag = ms98_war1_ended } }
+				custom_effect_tooltip = ms98_war1_365_attrition_pending_tt
+			}
+		}
+	}
+
+	# === 战果评价决议一：全面胜利（全额领土/兵团奖励） ===
+	ms98_act3_claim_war1_victory = {
+		icon = GFX_decision_generic_nationalism
+
+		visible = {
+			tag = PRC
+			has_global_flag = ms98_fsbj_war_started
+			NOT = { has_global_flag = ms98_war1_ended }
+			has_war_with = USA
+		}
+
+		available = {
+			controls_state = 608
+			controls_state = 609
+			controls_state = 716
+			controls_state = 597
+			controls_state = 613
+			controls_state = 595
+			controls_state = 592
+			controls_state = 330
+			OR = {
+				controls_state = 524
+				SOV = { has_capitulated = yes }
+				AND = {
+					controls_state = 525
+					controls_state = 408
+				}
+			}
+		}
+
+		cost = 25
+		days_re_enable = 0
+
+		complete_effect = {
+			ms98_trigger_war1_prc_victory = yes
+		}
+
+		ai_will_do = {
+			factor = 100
+		}
+	}
+
+	# === 战果评价决议二：战略胜利（收复核心+台岛或乌兰巴托与首尔，无免费外东北/蒙古/兵团） ===
+	ms98_act3_claim_war1_strategic_victory = {
+		icon = GFX_decision_generic_political_discourse
+
+		visible = {
+			tag = PRC
+			has_global_flag = ms98_fsbj_war_started
+			NOT = { has_global_flag = ms98_war1_ended }
+			has_war_with = USA
+		}
+
+		available = {
+			controls_state = 608
+			controls_state = 609
+			controls_state = 716
+			controls_state = 597
+			controls_state = 613
+			controls_state = 595
+			controls_state = 592
+			OR = {
+				controls_state = 524
+				AND = {
+					controls_state = 330
+					525 = {
+						OR = {
+							is_controlled_by = PRC
+							is_controlled_by = PRK
+							controller = { is_in_faction_with = PRC }
+						}
+					}
+				}
+			}
+		}
+
+		cost = 25
+		days_re_enable = 0
+
+		complete_effect = {
+			custom_effect_tooltip = ms98_war1_strategic_victory_tt
+			ms98_trigger_war1_prc_strategic_victory = yes
+		}
+
+		ai_will_do = {
+			factor = 0
+		}
 	}
 }

@@ -1,0 +1,166 @@
+# ==============================================================================
+# Millennium Silence 1998 - Global GDP & Factory Ranking Scripted Effects
+# Unified Identity: 1 Civilian Factory = $10B USD Nominal GDP
+# ==============================================================================
+
+ms98_ind_rank_recalculate = {
+	if = {
+		limit = {
+			OR = {
+				check_variable = { global.ms98_ind_sort_mode < 1 }
+				check_variable = { global.ms98_ind_sort_mode > 4 }
+			}
+		}
+		set_variable = { global.ms98_ind_sort_mode = 1 }
+	}
+
+	clear_array = global.ms98_ind_rank_list
+	set_variable = { global.ms98_ind_world_total = 0 }
+	set_variable = { global.ms98_ind_world_civ = 0 }
+	set_variable = { global.ms98_ind_world_mil = 0 }
+	set_variable = { global.ms98_ind_world_nav = 0 }
+	set_variable = { global.ms98_ind_world_gdp = 0 }
+
+	# Pass 1: Collect live factory counts, GDP ($B = civ * 10), and overflow-proof sort key
+	every_country = {
+		limit = { exists = yes }
+		set_variable = { ms98_ind_total = num_of_factories }
+		set_variable = { ms98_ind_civ = num_of_civilian_factories }
+		set_variable = { ms98_ind_mil = num_of_military_factories }
+		set_variable = { ms98_ind_nav = num_of_naval_factories }
+
+		ms98_calculate_gdp = yes
+
+		add_to_variable = { global.ms98_ind_world_total = ms98_ind_total }
+		add_to_variable = { global.ms98_ind_world_civ = ms98_ind_civ }
+		add_to_variable = { global.ms98_ind_world_mil = ms98_ind_mil }
+		add_to_variable = { global.ms98_ind_world_nav = ms98_ind_nav }
+		add_to_variable = { global.ms98_ind_world_gdp = ms98_gdp }
+
+		if = {
+			limit = { check_variable = { global.ms98_ind_sort_mode = 2 } }
+			set_variable = { ms98_ind_sort_key = ms98_ind_total }
+			set_temp_variable = { t_tie = ms98_ind_civ }
+			multiply_temp_variable = { t_tie = 0.001 }
+			add_to_variable = { ms98_ind_sort_key = t_tie }
+		}
+		else_if = {
+			limit = { check_variable = { global.ms98_ind_sort_mode = 3 } }
+			set_variable = { ms98_ind_sort_key = ms98_ind_mil }
+			set_temp_variable = { t_tie = ms98_ind_total }
+			multiply_temp_variable = { t_tie = 0.001 }
+			add_to_variable = { ms98_ind_sort_key = t_tie }
+		}
+		else_if = {
+			limit = { check_variable = { global.ms98_ind_sort_mode = 4 } }
+			set_variable = { ms98_ind_sort_key = ms98_ind_nav }
+			set_temp_variable = { t_tie = ms98_ind_total }
+			multiply_temp_variable = { t_tie = 0.001 }
+			add_to_variable = { ms98_ind_sort_key = t_tie }
+		}
+		else = {
+			# Mode 1 (default): Rank by Nominal GDP ($B = Civ * 10), tie-break by total factories
+			set_variable = { ms98_ind_sort_key = ms98_gdp }
+			set_temp_variable = { t_tie = ms98_ind_total }
+			multiply_temp_variable = { t_tie = 0.001 }
+			add_to_variable = { ms98_ind_sort_key = t_tie }
+		}
+
+		clr_country_flag = ms98_ind_ranked_tmp
+		set_variable = { ms98_ind_rank_pos = 0 }
+	}
+
+	# Pass 2: Compute each country's world share (%) without fixed-point overflow
+	every_country = {
+		limit = { exists = yes }
+		if = {
+			limit = {
+				check_variable = { global.ms98_ind_sort_mode = 1 }
+				check_variable = { global.ms98_ind_world_gdp > 0 }
+			}
+			set_variable = { ms98_ind_world_share = ms98_gdp }
+			multiply_variable = { ms98_ind_world_share = 10 }
+			divide_variable = { ms98_ind_world_share = global.ms98_ind_world_gdp }
+			multiply_variable = { ms98_ind_world_share = 10 }
+		}
+		else_if = {
+			limit = { check_variable = { global.ms98_ind_world_total > 0 } }
+			set_variable = { ms98_ind_world_share = ms98_ind_total }
+			multiply_variable = { ms98_ind_world_share = 10 }
+			divide_variable = { ms98_ind_world_share = global.ms98_ind_world_total }
+			multiply_variable = { ms98_ind_world_share = 10 }
+		}
+		else = {
+			set_variable = { ms98_ind_world_share = 0 }
+		}
+	}
+
+	# Compute exact caller rank under active sort criterion (safe even during on_startup)
+	set_variable = { global.ms98_ind_caller_key = ms98_ind_sort_key }
+	set_variable = { global.ms98_ind_higher_cnt = 0 }
+	every_country = {
+		limit = { exists = yes }
+		if = {
+			limit = { check_variable = { ms98_ind_sort_key > global.ms98_ind_caller_key } }
+			add_to_variable = { global.ms98_ind_higher_cnt = 1 }
+		}
+	}
+	set_variable = { ms98_ind_player_rank = global.ms98_ind_higher_cnt }
+	add_to_variable = { ms98_ind_player_rank = 1 }
+	clear_variable = global.ms98_ind_caller_key
+	clear_variable = global.ms98_ind_higher_cnt
+
+	# Build sorted Top-30 country list
+	# NOTE: Comparison MUST sit inside the effect body (if), NOT every_country's limit,
+	# because Clausewitz pre-collects all scopes matching limit before running effects.
+	set_variable = { global.ms98_ind_pick_idx = 0 }
+	while_loop_effect = {
+		limit = {
+			check_variable = { global.ms98_ind_pick_idx < 30 }
+		}
+		set_variable = { global.ms98_ind_best_val = -1 }
+		set_variable = { global.ms98_ind_best_tag = 0 }
+
+		every_country = {
+			limit = {
+				exists = yes
+				NOT = { has_country_flag = ms98_ind_ranked_tmp }
+				check_variable = { ms98_ind_total > 0 }
+			}
+			if = {
+				limit = {
+					check_variable = { ms98_ind_sort_key > global.ms98_ind_best_val }
+				}
+				set_variable = { global.ms98_ind_best_val = ms98_ind_sort_key }
+				set_variable = { global.ms98_ind_best_tag = THIS }
+			}
+		}
+
+		if = {
+			limit = {
+				check_variable = { global.ms98_ind_best_val > -1 }
+				NOT = { check_variable = { global.ms98_ind_best_tag = 0 } }
+			}
+			add_to_variable = { global.ms98_ind_pick_idx = 1 }
+			set_temp_variable = { t_best_tag = global.ms98_ind_best_tag }
+			var:t_best_tag = {
+				set_country_flag = ms98_ind_ranked_tmp
+				set_variable = { ms98_ind_rank_pos = global.ms98_ind_pick_idx }
+				add_to_array = { global.ms98_ind_rank_list = THIS }
+			}
+		}
+		else = {
+			set_temp_variable = { break = 1 }
+		}
+	}
+
+	every_country = {
+		limit = { has_country_flag = ms98_ind_ranked_tmp }
+		clr_country_flag = ms98_ind_ranked_tmp
+	}
+	clear_variable = global.ms98_ind_pick_idx
+	clear_variable = global.ms98_ind_best_val
+	clear_variable = global.ms98_ind_best_tag
+
+	add_to_variable = { global.ms98_ind_rank_dirty = 1 }
+}

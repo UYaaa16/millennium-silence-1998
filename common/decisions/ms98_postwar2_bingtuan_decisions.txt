@@ -1,30 +1,299 @@
 ms98_postwar2_bingtuan_category = {
-	# === 一、太平洋与东亚战略改造附属国 / 建设兵团 ===
-	ms98_pw2_dec_create_jap_protectorate = {
+	# === 一、战时占领首都标记决议（紫色机制：战时攻占首都添加标记，战后方可建团） ===
+	ms98_pw2_dec_mark_sib_bingtuan = {
 		icon = GFX_decision_generic_operation
 		allowed = { original_tag = PRC }
 		visible = {
-			has_global_flag = ms98_war2_prc_victory
-			NOT = { has_global_flag = ms98_pw2_jap_corps_done }
+			has_war_with = SOV
+			NOT = { has_country_flag = ms98_marked_sib_bingtuan }
+			NOT = { has_global_flag = ms98_pw2_sib_corps_done }
+		}
+		available = {
+			OR = {
+				219 = {
+					OR = {
+						is_controlled_by = PRC
+						controller = { is_in_faction_with = PRC }
+					}
+				}
+				SOV = {
+					capital_scope = {
+						OR = {
+							is_controlled_by = PRC
+							controller = { is_in_faction_with = PRC }
+						}
+					}
+				}
+				SOV = { has_capitulated = yes }
+			}
+		}
+		cost = 15
+		fire_only_once = yes
+		ai_will_do = { factor = 100 }
+		complete_effect = {
+			set_country_flag = ms98_marked_sib_bingtuan
+			set_global_flag = ms98_prc_fought_sov
+			add_war_support = 0.03
+			custom_effect_tooltip = ms98_pw2_mark_sib_tt
+		}
+	}
+
+	ms98_pw2_dec_mark_phi_bingtuan = {
+		icon = GFX_decision_generic_operation
+		allowed = { original_tag = PRC }
+		visible = {
+			has_war_with = PHI
+			NOT = { has_country_flag = ms98_marked_phi_bingtuan }
+			NOT = { has_global_flag = ms98_pw2_phi_corps_done }
+		}
+		available = {
+			OR = {
+				327 = {
+					OR = {
+						is_controlled_by = PRC
+						controller = { is_in_faction_with = PRC }
+					}
+				}
+				PHI = {
+					capital_scope = {
+						OR = {
+							is_controlled_by = PRC
+							controller = { is_in_faction_with = PRC }
+						}
+					}
+				}
+				PHI = { has_capitulated = yes }
+			}
+		}
+		cost = 15
+		fire_only_once = yes
+		ai_will_do = { factor = 100 }
+		complete_effect = {
+			set_country_flag = ms98_marked_phi_bingtuan
+			set_global_flag = ms98_prc_fought_phi
+			add_war_support = 0.02
+			custom_effect_tooltip = ms98_pw2_mark_phi_tt
+		}
+	}
+
+	ms98_pw2_dec_mark_mal_protectorate = {
+		icon = GFX_decision_generic_operation
+		allowed = { original_tag = PRC }
+		visible = {
+			has_war_with = MAL
+			NOT = { has_country_flag = ms98_marked_mal_protectorate }
+			NOT = { has_global_flag = ms98_pw2_mal_corps_done }
+		}
+		available = {
+			OR = {
+				336 = {
+					OR = {
+						is_controlled_by = PRC
+						controller = { is_in_faction_with = PRC }
+					}
+				}
+				MAL = {
+					capital_scope = {
+						OR = {
+							is_controlled_by = PRC
+							controller = { is_in_faction_with = PRC }
+						}
+					}
+				}
+				MAL = { has_capitulated = yes }
+			}
+		}
+		cost = 15
+		fire_only_once = yes
+		ai_will_do = { factor = 100 }
+		complete_effect = {
+			set_country_flag = ms98_marked_mal_protectorate
+			set_global_flag = ms98_prc_fought_mal
+			add_war_support = 0.02
+			custom_effect_tooltip = ms98_pw2_mark_mal_tt
+		}
+	}
+
+	# === 二、战后金色必出与紫色标记兵团（停战后解锁执行） ===
+	ms98_pw2_dec_create_ind_bingtuan = {
+		icon = GFX_decision_generic_construction
+		allowed = { original_tag = PRC }
+		visible = {
+			OR = {
+				AND = {
+					has_global_flag = ms98_war1_prc_victory
+					NOT = { has_global_flag = ms98_war1_limited_peace }
+				}
+				has_global_flag = ms98_war2_prc_victory
+			}
+			has_global_flag = ms98_prc_fought_raj
+			NOT = { has_global_flag = ms98_ind_bingtuan_done }
 		}
 		available = {
 			is_subject = no
+			has_war = no
 		}
-		cost = 50
+		cost = 45
 		days_remove = 20
 		fire_only_once = yes
 		ai_will_do = { factor = 90 }
 		remove_effect = {
-			ms98_pw2_create_jap_protectorate = yes
+			ms98_create_north_india_bingtuan = yes
 			add_political_power = 60
+			add_fuel = 30000
+		}
+	}
+
+	ms98_pw2_dec_create_sib_bingtuan = {
+		icon = GFX_decision_generic_construction
+		allowed = { original_tag = PRC }
+		visible = {
+			OR = {
+				AND = {
+					has_global_flag = ms98_war1_prc_victory
+					NOT = { has_global_flag = ms98_war1_limited_peace }
+				}
+				has_global_flag = ms98_war2_prc_victory
+			}
+			OR = {
+				has_global_flag = ms98_prc_fought_sov
+				has_country_flag = ms98_marked_sib_bingtuan
+			}
+			NOT = { has_global_flag = ms98_pw2_sib_corps_done }
+		}
+		available = {
+			is_subject = no
+			has_war = no
+		}
+		cost = 45
+		days_remove = 20
+		fire_only_once = yes
+		ai_will_do = { factor = 90 }
+		remove_effect = {
+			ms98_pw2_create_sib_bingtuan = yes
+			add_fuel = 60000
+		}
+	}
+
+	ms98_pw2_dec_create_phi_bingtuan = {
+		icon = GFX_decision_generic_construction
+		allowed = { original_tag = PRC }
+		visible = {
+			OR = {
+				AND = {
+					has_global_flag = ms98_war1_prc_victory
+					NOT = { has_global_flag = ms98_war1_limited_peace }
+				}
+				has_global_flag = ms98_war2_prc_victory
+			}
+			has_country_flag = ms98_marked_phi_bingtuan
+			NOT = { has_global_flag = ms98_pw2_phi_corps_done }
+		}
+		available = {
+			is_subject = no
+			has_war = no
+		}
+		cost = 40
+		days_remove = 20
+		fire_only_once = yes
+		ai_will_do = { factor = 85 }
+		remove_effect = {
+			ms98_pw2_create_phi_bingtuan = yes
+			add_stability = 0.03
 			random_owned_controlled_state = {
-				limit = { is_core_of = PRC }
-				add_extra_state_shared_building_slots = 2
-				add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
+				limit = { is_coastal = yes is_core_of = PRC }
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = dockyard level = 1 instant_build = yes }
 			}
 		}
 	}
 
+	ms98_pw2_dec_create_mal_protectorate = {
+		icon = GFX_decision_generic_industry
+		allowed = { original_tag = PRC }
+		visible = {
+			OR = {
+				AND = {
+					has_global_flag = ms98_war1_prc_victory
+					NOT = { has_global_flag = ms98_war1_limited_peace }
+				}
+				has_global_flag = ms98_war2_prc_victory
+			}
+			has_country_flag = ms98_marked_mal_protectorate
+			NOT = { has_global_flag = ms98_pw2_mal_corps_done }
+		}
+		available = {
+			is_subject = no
+			has_war = no
+		}
+		cost = 45
+		days_remove = 20
+		fire_only_once = yes
+		ai_will_do = { factor = 85 }
+		remove_effect = {
+			ms98_pw2_create_mal_protectorate = yes
+			add_fuel = 40000
+			add_political_power = 40
+		}
+	}
+
+	# === 三、战后红色本土直辖吞并（外东北与外蒙古，直接并入本土版图） ===
+	ms98_pw2_dec_annex_fer_homeland = {
+		icon = GFX_decision_generic_nationalism
+		allowed = { original_tag = PRC }
+		visible = {
+			OR = {
+				AND = {
+					has_global_flag = ms98_war1_prc_victory
+					NOT = { has_global_flag = ms98_war1_limited_peace }
+				}
+				has_global_flag = ms98_war2_prc_victory
+			}
+			has_global_flag = ms98_prc_fought_sov
+			NOT = { 408 = { is_owned_by = PRC } }
+		}
+		available = {
+			is_subject = no
+			has_war = no
+		}
+		cost = 25
+		days_remove = 15
+		fire_only_once = yes
+		ai_will_do = { factor = 95 }
+		remove_effect = {
+			ms98_annex_outer_manchuria_direct = yes
+			add_political_power = 40
+		}
+	}
+
+	ms98_pw2_dec_annex_mon_homeland = {
+		icon = GFX_decision_generic_nationalism
+		allowed = { original_tag = PRC }
+		visible = {
+			OR = {
+				AND = {
+					has_global_flag = ms98_war1_prc_victory
+					NOT = { has_global_flag = ms98_war1_limited_peace }
+				}
+				has_global_flag = ms98_war2_prc_victory
+			}
+			NOT = { 330 = { is_owned_by = PRC } }
+		}
+		available = {
+			is_subject = no
+			has_war = no
+		}
+		cost = 20
+		days_remove = 15
+		fire_only_once = yes
+		ai_will_do = { factor = 95 }
+		remove_effect = {
+			ms98_annex_mongolia_direct = yes
+			add_political_power = 30
+		}
+	}
+
+	# === 四、二战太平洋岛链防务兵团与联合基建统筹 ===
 	ms98_pw2_dec_create_pac_bingtuan = {
 		icon = GFX_decision_generic_construction
 		allowed = { original_tag = PRC }
@@ -34,6 +303,7 @@ ms98_postwar2_bingtuan_category = {
 		}
 		available = {
 			is_subject = no
+			has_war = no
 		}
 		cost = 35
 		days_remove = 20
@@ -59,6 +329,7 @@ ms98_postwar2_bingtuan_category = {
 		}
 		available = {
 			is_subject = no
+			has_war = no
 		}
 		cost = 40
 		days_remove = 20
@@ -71,239 +342,14 @@ ms98_postwar2_bingtuan_category = {
 		}
 	}
 
-	ms98_pw2_dec_create_phi_bingtuan = {
-		icon = GFX_decision_generic_construction
-		allowed = { original_tag = PRC }
-		visible = {
-			has_global_flag = ms98_war2_prc_victory
-			NOT = { has_global_flag = ms98_pw2_phi_corps_done }
-		}
-		available = {
-			is_subject = no
-		}
-		cost = 40
-		days_remove = 20
-		fire_only_once = yes
-		ai_will_do = { factor = 85 }
-		remove_effect = {
-			ms98_pw2_create_phi_bingtuan = yes
-			add_stability = 0.03
-			random_owned_controlled_state = {
-				limit = { is_coastal = yes is_core_of = PRC }
-				add_extra_state_shared_building_slots = 1
-				add_building_construction = { type = dockyard level = 1 instant_build = yes }
-			}
-		}
-	}
-
-	ms98_pw2_dec_create_mal_protectorate = {
-		icon = GFX_decision_generic_industry
-		allowed = { original_tag = PRC }
-		visible = {
-			has_global_flag = ms98_war2_prc_victory
-			NOT = { has_global_flag = ms98_pw2_mal_corps_done }
-		}
-		available = {
-			is_subject = no
-		}
-		cost = 45
-		days_remove = 20
-		fire_only_once = yes
-		ai_will_do = { factor = 85 }
-		remove_effect = {
-			ms98_pw2_create_mal_protectorate = yes
-			add_fuel = 40000
-			add_political_power = 40
-		}
-	}
-
-	ms98_pw2_dec_create_ast_bingtuan = {
-		icon = GFX_decision_generic_industry
-		allowed = { original_tag = PRC }
-		visible = {
-			has_global_flag = ms98_war2_prc_victory
-			NOT = { has_global_flag = ms98_pw2_ast_corps_done }
-		}
-		available = {
-			is_subject = no
-		}
-		cost = 45
-		days_remove = 20
-		fire_only_once = yes
-		ai_will_do = { factor = 80 }
-		remove_effect = {
-			ms98_pw2_create_ast_bingtuan = yes
-			random_owned_controlled_state = {
-				limit = { is_core_of = PRC }
-				add_extra_state_shared_building_slots = 2
-				add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
-			}
-		}
-	}
-
-	# === 二、欧亚腹地与北疆生产建设兵团 ===
-	ms98_pw2_dec_create_sib_bingtuan = {
-		icon = GFX_decision_generic_construction
-		allowed = { original_tag = PRC }
-		visible = {
-			has_global_flag = ms98_war2_prc_victory
-			NOT = { has_global_flag = ms98_pw2_sib_corps_done }
-		}
-		available = {
-			is_subject = no
-		}
-		cost = 45
-		days_remove = 20
-		fire_only_once = yes
-		ai_will_do = { factor = 85 }
-		remove_effect = {
-			ms98_pw2_create_sib_bingtuan = yes
-			add_fuel = 60000
-		}
-	}
-
-	ms98_pw2_dec_create_cas_bingtuan = {
-		icon = GFX_decision_generic_construction
-		allowed = { original_tag = PRC }
-		visible = {
-			has_global_flag = ms98_war2_prc_victory
-			NOT = { has_global_flag = ms98_pw2_cas_corps_done }
-		}
-		available = {
-			is_subject = no
-		}
-		cost = 45
-		days_remove = 20
-		fire_only_once = yes
-		ai_will_do = { factor = 85 }
-		remove_effect = {
-			ms98_pw2_create_cas_bingtuan = yes
-			add_fuel = 50000
-			add_stability = 0.02
-		}
-	}
-
-	ms98_pw2_dec_create_fer_bingtuan = {
-		icon = GFX_decision_generic_nationalism
-		allowed = { original_tag = PRC }
-		visible = {
-			has_global_flag = ms98_war2_prc_victory
-			NOT = { FER = { is_subject_of = PRC } }
-			NOT = { has_global_flag = ms98_pw2_fer_corps_done }
-		}
-		available = {
-			is_subject = no
-		}
-		cost = 35
-		days_remove = 20
-		fire_only_once = yes
-		ai_will_do = { factor = 80 }
-		remove_effect = {
-			set_global_flag = ms98_pw2_fer_corps_done
-			ms98_create_outer_manchuria_bingtuan = yes
-			FER = { set_country_flag = ms98_is_pw2_bingtuan_subject }
-			add_to_variable = { var = global.ms98_pw2_corps_count value = 1 }
-			ms98_pw2_refresh_corps_network = yes
-		}
-	}
-
-	ms98_pw2_dec_create_mon_bingtuan = {
-		icon = GFX_decision_generic_nationalism
-		allowed = { original_tag = PRC }
-		visible = {
-			has_global_flag = ms98_war2_prc_victory
-			NOT = { MON = { is_subject_of = PRC } }
-			NOT = { has_global_flag = ms98_pw2_mon_corps_done }
-		}
-		available = {
-			is_subject = no
-		}
-		cost = 35
-		days_remove = 20
-		fire_only_once = yes
-		ai_will_do = { factor = 80 }
-		remove_effect = {
-			set_global_flag = ms98_pw2_mon_corps_done
-			ms98_create_mongolia_bingtuan = yes
-			MON = { set_country_flag = ms98_is_pw2_bingtuan_subject }
-			add_to_variable = { var = global.ms98_pw2_corps_count value = 1 }
-			ms98_pw2_refresh_corps_network = yes
-		}
-	}
-
-	# === 三、跨洋彼岸：北美与白令驻屯构造 ===
-	ms98_pw2_dec_create_ala_bingtuan = {
-		icon = GFX_decision_generic_construction
-		allowed = { original_tag = PRC }
-		visible = {
-			has_global_flag = ms98_war2_prc_victory
-			NOT = { has_global_flag = ms98_pw2_ala_corps_done }
-		}
-		available = {
-			is_subject = no
-		}
-		cost = 40
-		days_remove = 20
-		fire_only_once = yes
-		ai_will_do = { factor = 80 }
-		remove_effect = {
-			ms98_pw2_create_ala_bingtuan = yes
-			add_fuel = 40000
-		}
-	}
-
-	ms98_pw2_dec_create_pac_usa_protectorate = {
-		icon = GFX_decision_generic_political_discourse
-		allowed = { original_tag = PRC }
-		visible = {
-			has_global_flag = ms98_war2_prc_victory
-			NOT = { has_global_flag = ms98_pw2_pac_usa_corps_done }
-		}
-		available = {
-			is_subject = no
-		}
-		cost = 60
-		days_remove = 20
-		fire_only_once = yes
-		ai_will_do = { factor = 90 }
-		remove_effect = {
-			ms98_pw2_create_pac_usa_protectorate = yes
-			add_political_power = 100
-			random_owned_controlled_state = {
-				limit = { is_core_of = PRC }
-				add_extra_state_shared_building_slots = 3
-				add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
-			}
-		}
-	}
-
-	ms98_pw2_dec_create_ind_bingtuan = {
-		icon = GFX_decision_generic_construction
-		allowed = { original_tag = PRC }
-		visible = {
-			has_global_flag = ms98_war2_prc_victory
-			NOT = { has_global_flag = ms98_ind_bingtuan_done }
-		}
-		available = {
-			is_subject = no
-		}
-		cost = 45
-		days_remove = 20
-		fire_only_once = yes
-		ai_will_do = { factor = 85 }
-		remove_effect = {
-			ms98_create_north_india_bingtuan = yes
-			add_political_power = 60
-			add_fuel = 30000
-		}
-	}
-
-	# === 四、全球兵团总署联合基建统筹（可重复） ===
 	ms98_pw2_dec_fund_all_corps = {
 		icon = GFX_decision_generic_industry
 		allowed = { original_tag = PRC }
 		visible = {
-			has_global_flag = ms98_war2_prc_victory
+			OR = {
+				has_global_flag = ms98_war1_prc_victory
+				has_global_flag = ms98_war2_prc_victory
+			}
 			check_variable = { var = global.ms98_pw2_corps_count value = 1 compare = greater_than_or_equals }
 		}
 		available = {
