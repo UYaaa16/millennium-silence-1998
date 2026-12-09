@@ -2214,4 +2214,349 @@ ms98_debug_new_systems_category = {
 		}
 		ai_will_do = { factor = 0 }
 	}
+
+	ms98_dbg_myanmar_fire_2000_event = {
+		icon = GFX_decision_generic_political_discourse
+		visible = {
+			is_ai = no
+			tag = PRC
+			OR = {
+				is_debug = yes
+				has_global_flag = ms98_debug_panel_enabled
+			}
+		}
+		available = { always = yes }
+		cost = 0
+		days_re_enable = 0
+		complete_effect = {
+			clr_country_flag = ms98_prc_myanmar_future_fired
+			country_event = { id = ms98_myanmar.1 }
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	ms98_dbg_myanmar_complete_focuses = {
+		icon = GFX_decision_generic_decision
+		visible = {
+			is_ai = no
+			tag = PRC
+			OR = {
+				is_debug = yes
+				has_global_flag = ms98_debug_panel_enabled
+			}
+		}
+		available = { always = yes }
+		cost = 0
+		days_re_enable = 0
+		complete_effect = {
+			set_country_flag = ms98_prc_myanmar_branch_unlocked
+			mark_focus_tree_layout_dirty = yes
+			if = {
+				limit = { NOT = { has_completed_focus = PRC_ms98_intervene_myanmar } }
+				complete_national_focus = PRC_ms98_intervene_myanmar
+			}
+			if = {
+				limit = { NOT = { has_completed_focus = PRC_ms98_myanmar_first_armaments } }
+				complete_national_focus = PRC_ms98_myanmar_first_armaments
+			}
+			if = {
+				limit = { NOT = { has_completed_focus = PRC_ms98_myanmar_second_armaments } }
+				complete_national_focus = PRC_ms98_myanmar_second_armaments
+			}
+			if = {
+				limit = { NOT = { has_completed_focus = PRC_ms98_prepare_myanmar_civil_war } }
+				complete_national_focus = PRC_ms98_prepare_myanmar_civil_war
+			}
+			if = {
+				limit = { NOT = { has_completed_focus = PRC_ms98_support_cpb_volunteers } }
+				complete_national_focus = PRC_ms98_support_cpb_volunteers
+			}
+			add_political_power = 200
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	ms98_dbg_myanmar_instant_reorg_and_20div = {
+		icon = GFX_decision_generic_army_support
+		visible = {
+			is_ai = no
+			tag = PRC
+			OR = {
+				is_debug = yes
+				has_global_flag = ms98_debug_panel_enabled
+			}
+		}
+		available = { country_exists = NMY }
+		cost = 0
+		days_re_enable = 0
+		complete_effect = {
+			set_global_flag = ms98_nmy_reorganized
+			NMY = {
+				set_politics = {
+					ruling_party = communism
+					elections_allowed = no
+				}
+				set_popularities = {
+					communism = 72
+					neutrality = 20
+					democratic = 8
+				}
+				set_cosmetic_tag = NMY_CPB_ARMY
+				promote_character = ms98_NMY_cpb_committee
+				give_military_access = PRC
+				add_stability = 0.15
+				add_war_support = 0.20
+				add_manpower = 280000
+				add_opinion_modifier = {
+					target = PRC
+					modifier = large_increase
+				}
+				if = {
+					limit = { NOT = { has_country_flag = ms98_nmy_6inf2art_template_ready } }
+					set_country_flag = ms98_nmy_6inf2art_template_ready
+					division_template = {
+						name = "缅共人民革命步兵师"
+						regiments = {
+							infantry = { x = 0 y = 0 }
+							infantry = { x = 0 y = 1 }
+							infantry = { x = 0 y = 2 }
+							infantry = { x = 1 y = 0 }
+							infantry = { x = 1 y = 1 }
+							infantry = { x = 1 y = 2 }
+							artillery_brigade = { x = 2 y = 0 }
+							artillery_brigade = { x = 2 y = 1 }
+						}
+						support = {
+							engineer = { x = 0 y = 0 }
+						}
+					}
+				}
+				hidden_effect = {
+					999 = {
+						create_unit = {
+							division = "division_template = \"缅共人民革命步兵师\" start_experience_factor = 0.35 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+							owner = NMY
+							prioritize_location = 7603
+							allow_spawning_on_enemy_provs = yes
+							count = 10
+						}
+					}
+					993 = {
+						create_unit = {
+							division = "division_template = \"缅共人民革命步兵师\" start_experience_factor = 0.35 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+							owner = NMY
+							prioritize_location = 7909
+							allow_spawning_on_enemy_provs = yes
+							count = 5
+						}
+					}
+					1036 = {
+						create_unit = {
+							division = "division_template = \"缅共人民革命步兵师\" start_experience_factor = 0.35 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+							owner = NMY
+							prioritize_location = 4425
+							allow_spawning_on_enemy_provs = yes
+							count = 5
+						}
+					}
+				}
+			}
+			PRC = {
+				add_opinion_modifier = {
+					target = NMY
+					modifier = large_increase
+				}
+				country_event = { id = ms98_myanmar.2 }
+			}
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	ms98_dbg_myanmar_start_civil_war = {
+		icon = GFX_decision_generic_ignite_civil_war
+		visible = {
+			is_ai = no
+			tag = PRC
+			OR = {
+				is_debug = yes
+				has_global_flag = ms98_debug_panel_enabled
+			}
+		}
+		available = {
+			country_exists = NMY
+			country_exists = BRM
+		}
+		cost = 0
+		days_re_enable = 0
+		complete_effect = {
+			if = {
+				limit = { NOT = { has_global_flag = ms98_nmy_reorganized } }
+				set_global_flag = ms98_nmy_reorganized
+				NMY = {
+					set_politics = {
+						ruling_party = communism
+						elections_allowed = no
+					}
+					set_cosmetic_tag = NMY_CPB_ARMY
+					promote_character = ms98_NMY_cpb_committee
+				}
+			}
+			every_state = {
+				limit = {
+					OR = {
+						state = 288
+						state = 640
+						state = 994
+						state = 995
+						state = 996
+						state = 997
+						state = 998
+					}
+				}
+				add_core_of = NMY
+			}
+			if = {
+				limit = { NOT = { has_idea = ms98_prc_support_cpb_volunteers_idea } }
+				add_timed_idea = {
+					idea = ms98_prc_support_cpb_volunteers_idea
+					days = 540
+				}
+			}
+			set_global_flag = ms98_myanmar_civil_war_started
+			if = {
+				limit = { NOT = { NMY = { has_war_with = BRM } } }
+				NMY = {
+					declare_war_on = {
+						target = BRM
+						type = annex_everything
+					}
+				}
+			}
+			PRC = {
+				country_event = { id = ms98_myanmar.5 }
+			}
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	ms98_dbg_myanmar_instant_victory = {
+		icon = GFX_decision_generic_nationalism
+		visible = {
+			is_ai = no
+			tag = PRC
+			OR = {
+				is_debug = yes
+				has_global_flag = ms98_debug_panel_enabled
+			}
+		}
+		available = { country_exists = NMY }
+		cost = 0
+		days_re_enable = 0
+		complete_effect = {
+			set_global_flag = ms98_nmy_reorganized
+			set_global_flag = ms98_myanmar_civil_war_started
+			clr_global_flag = ms98_myanmar_civil_war_won
+			NMY = {
+				if = {
+					limit = { NOT = { has_government = communism } }
+					set_politics = {
+						ruling_party = communism
+						elections_allowed = no
+					}
+					promote_character = ms98_NMY_cpb_committee
+				}
+				if = {
+					limit = { country_exists = BRM }
+					annex_country = {
+						target = BRM
+						transfer_troops = no
+					}
+				}
+				country_event = { id = ms98_myanmar.10 }
+			}
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	ms98_dbg_myanmar_reset = {
+		icon = GFX_decision_generic_operation
+		visible = {
+			is_ai = no
+			tag = PRC
+			OR = {
+				is_debug = yes
+				has_global_flag = ms98_debug_panel_enabled
+			}
+		}
+		available = { always = yes }
+		cost = 0
+		days_re_enable = 0
+		complete_effect = {
+			clr_country_flag = ms98_prc_myanmar_future_fired
+			clr_country_flag = ms98_prc_myanmar_branch_unlocked
+			clr_global_flag = ms98_nmy_reorganized
+			clr_global_flag = ms98_myanmar_civil_war_started
+			clr_global_flag = ms98_myanmar_civil_war_won
+			if = {
+				limit = { has_idea = ms98_prc_support_cpb_volunteers_idea }
+				remove_ideas = ms98_prc_support_cpb_volunteers_idea
+			}
+			NMY = {
+				if = {
+					limit = { has_war_with = BRM }
+					white_peace = BRM
+				}
+				if = {
+					limit = { is_in_faction_with = PRC }
+					leave_faction = yes
+				}
+				clr_country_flag = ms98_nmy_won_civil_war
+				drop_cosmetic_tag = yes
+				set_politics = {
+					ruling_party = neutrality
+					elections_allowed = no
+				}
+				set_popularities = {
+					neutrality = 74
+					communism = 16
+					democratic = 10
+				}
+				promote_character = ms98_NMY_chaotic_warlords
+			}
+			every_state = {
+				limit = {
+					OR = {
+						state = 288
+						state = 640
+						state = 994
+						state = 995
+						state = 996
+						state = 997
+						state = 998
+					}
+				}
+				remove_core_of = NMY
+				BRM = { transfer_state = PREV }
+			}
+			every_state = {
+				limit = {
+					OR = {
+						state = 993
+						state = 999
+						state = 1036
+					}
+				}
+				add_core_of = NMY
+				NMY = { transfer_state = PREV }
+			}
+			BRM = {
+				set_capital = { state = 995 }
+			}
+			NMY = {
+				set_capital = { state = 999 }
+			}
+			mark_focus_tree_layout_dirty = yes
+		}
+		ai_will_do = { factor = 0 }
+	}
 }

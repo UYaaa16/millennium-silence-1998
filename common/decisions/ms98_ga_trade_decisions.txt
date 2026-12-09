@@ -1,0 +1,284 @@
+ms98_ga_trade_category = {
+	# 1. 快捷打开/收起全球新同盟战略面板
+	ms98_mwto_dec_open_alliance_panel = {
+		icon = GFX_decision_generic_political_discourse
+
+		visible = {
+			is_ai = no
+			has_global_flag = ms98_ga_unlocked
+			NOT = { has_global_flag = ms98_war2_ended }
+			NOT = { has_global_flag = ms98_war2_prc_victory }
+			NOT = { has_global_flag = ms98_nato_totally_collapsed }
+			NOT = { has_global_flag = ms98_pw2_pac_usa_corps_done }
+		}
+
+		available = { always = yes }
+		cost = 0
+		days_re_enable = 0
+
+		complete_effect = {
+			ms98_ga_recalculate_all = yes
+			if = {
+				limit = { has_country_flag = ms98_ga_gui_open }
+				clr_country_flag = ms98_ga_gui_open
+			}
+			else = {
+				set_country_flag = ms98_ga_gui_open
+			}
+		}
+
+		ai_will_do = { factor = 0 }
+	}
+
+	# 2. 第一阶段：签署《北京多极自由贸易宪章》（创立替代 WTO 的多边贸易体系）
+	ms98_mwto_dec_found_charter = {
+		icon = GFX_decision_gre_investment_decisions
+
+		visible = {
+			has_global_flag = ms98_ga_unlocked
+			NOT = { has_global_flag = ms98_mwto_founded }
+		}
+
+		available = {
+			is_subject = no
+		}
+
+		cost = 35
+		days_remove = 21
+		fire_only_once = yes
+
+		remove_effect = {
+			set_global_flag = ms98_mwto_founded
+			set_variable = { ms98_mwto_tier = 1 }
+			add_to_variable = { ms98_treasury = 15 }
+			custom_effect_tooltip = ms98_mwto_found_charter_tt
+			ms98_mwto_recalculate = yes
+			ms98_econ_recalculate = yes
+			news_event = { id = ms98_ga_news.4 hours = 2 }
+		}
+
+		ai_will_do = { factor = 120 }
+	}
+
+	# 3. 第二阶段：建立多边本币互换与人民币清算网（>= 5 个贸易伙伴）
+	ms98_mwto_dec_rmb_clearing = {
+		icon = GFX_decision_hol_attract_foreign_investors
+
+		visible = {
+			has_global_flag = ms98_mwto_founded
+			check_variable = { var = ms98_mwto_tier value = 2 compare = less_than }
+		}
+
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = ms98_mwto_partners_5_tt
+				check_variable = { var = ms98_mwto_total_partners value = 5 compare = greater_than_or_equals }
+			}
+		}
+
+		cost = 40
+		days_remove = 28
+		fire_only_once = yes
+
+		remove_effect = {
+			set_variable = { ms98_mwto_tier = 2 }
+			add_to_variable = { ms98_treasury = 20 }
+			add_political_power = 25
+			custom_effect_tooltip = ms98_mwto_rmb_clearing_tt
+			ms98_mwto_recalculate = yes
+			ms98_econ_recalculate = yes
+		}
+
+		ai_will_do = { factor = 100 }
+	}
+
+	# 4. 第三阶段：建成多极零关税统一大市场（>= 10 个贸易伙伴）
+	ms98_mwto_dec_zero_tariff_market = {
+		icon = GFX_decision_generic_industry
+
+		visible = {
+			has_global_flag = ms98_mwto_founded
+			check_variable = { var = ms98_mwto_tier value = 2 compare = greater_than_or_equals }
+			check_variable = { var = ms98_mwto_tier value = 3 compare = less_than }
+		}
+
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = ms98_mwto_partners_10_tt
+				check_variable = { var = ms98_mwto_total_partners value = 10 compare = greater_than_or_equals }
+			}
+		}
+
+		cost = 50
+		days_remove = 35
+		fire_only_once = yes
+
+		remove_effect = {
+			set_variable = { ms98_mwto_tier = 3 }
+			add_to_variable = { ms98_treasury = 35 }
+			add_stability = 0.04
+			custom_effect_tooltip = ms98_mwto_zero_tariff_tt
+			ms98_mwto_recalculate = yes
+			ms98_econ_recalculate = yes
+			news_event = { id = ms98_ga_news.5 hours = 2 }
+		}
+
+		ai_will_do = { factor = 100 }
+	}
+
+	# 5. 循环决议：举办东方国际博览会（按合作国家总数结算贸易红利并拉升友好中立国倾向）
+	ms98_mwto_dec_global_expo = {
+		icon = GFX_decision_generic_civil_support
+
+		visible = {
+			has_global_flag = ms98_mwto_founded
+		}
+
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = ms98_mwto_partners_3_tt
+				check_variable = { var = ms98_mwto_total_partners value = 3 compare = greater_than_or_equals }
+			}
+		}
+
+		cost = 25
+		days_remove = 14
+		days_re_enable = 180
+
+		remove_effect = {
+			ms98_mwto_recalculate = yes
+			set_temp_variable = { t_payout = ms98_mwto_total_partners }
+			multiply_temp_variable = { t_payout = 4 }
+			clamp_temp_variable = { var = t_payout min = 12 max = 96 }
+			add_to_variable = { ms98_treasury = t_payout }
+			if = {
+				limit = { has_global_flag = ms98_ga_unlocked }
+				ms98_mwto_boost_friendly_neutrals_4 = yes
+				ms98_ga_recalculate_all = yes
+			}
+			else = {
+				ms98_mwto_recalculate = yes
+				ms98_econ_recalculate = yes
+			}
+			custom_effect_tooltip = ms98_mwto_global_expo_tt
+		}
+
+		ai_will_do = { factor = 60 }
+	}
+
+	# 6. 循环决议：统筹成员国产业联合大订单（变现出口红利，8 国以上额外新增 1 座民用工厂）
+	ms98_mwto_dec_industrial_orders = {
+		icon = GFX_decision_generic_factory
+
+		visible = {
+			has_global_flag = ms98_mwto_founded
+		}
+
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = ms98_mwto_partners_4_tt
+				check_variable = { var = ms98_mwto_total_partners value = 4 compare = greater_than_or_equals }
+			}
+		}
+
+		cost = 20
+		days_remove = 21
+		days_re_enable = 150
+
+		remove_effect = {
+			ms98_mwto_recalculate = yes
+			set_temp_variable = { t_orders = ms98_mwto_total_partners }
+			multiply_temp_variable = { t_orders = 2.5 }
+			clamp_temp_variable = { var = t_orders min = 10 max = 60 }
+			add_to_variable = { ms98_treasury = t_orders }
+			add_timed_idea = { idea = ms98_mwto_export_boom_idea days = 120 }
+			if = {
+				limit = {
+					check_variable = { var = ms98_mwto_total_partners value = 8 compare = greater_than_or_equals }
+					any_owned_state = {
+						is_controlled_by = PRC
+						is_core_of = PRC
+					}
+				}
+				random_owned_controlled_state = {
+					limit = { is_core_of = PRC }
+					add_extra_state_shared_building_slots = 1
+					add_building_construction = {
+						type = industrial_complex
+						level = 1
+						instant_build = yes
+					}
+				}
+			}
+			ms98_econ_recalculate = yes
+			custom_effect_tooltip = ms98_mwto_industrial_orders_tt
+		}
+
+		ai_will_do = { factor = 55 }
+	}
+
+	# 7. 定向决议：与偏向我方的中立国签署《多极世贸最惠国贸易协定》
+	ms98_mwto_dec_sign_neutral_trade = {
+		icon = GFX_decision_generic_civil_support
+
+		targets = { FRA GER ITA TUR RAJ PAK INS VIN KAZ SAU EGY SAF BRA ARG MEX CAN }
+
+		target_trigger = {
+			FROM = {
+				exists = yes
+				has_capitulated = no
+				NOT = { has_war_with = PRC }
+				NOT = { has_country_flag = ms98_mwto_neutral_trade_signed }
+				NOT = { has_country_flag = ms98_mwto_neutral_trade_pending }
+				ms98_mwto_target_is_eligible_neutral = yes
+			}
+		}
+
+		visible = {
+			has_global_flag = ms98_mwto_founded
+			has_global_flag = ms98_ga_unlocked
+		}
+
+		available = {
+			FROM = {
+				custom_trigger_tooltip = {
+					tooltip = ms98_mwto_neutral_leans_prc_tt
+					ms98_mwto_target_leans_prc = yes
+				}
+			}
+		}
+
+		cost = 15
+		days_remove = 10
+
+		complete_effect = {
+			FROM = { set_country_flag = ms98_mwto_neutral_trade_pending }
+		}
+
+		cancel_effect = {
+			FROM = { clr_country_flag = ms98_mwto_neutral_trade_pending }
+		}
+
+		remove_effect = {
+			FROM = {
+				clr_country_flag = ms98_mwto_neutral_trade_pending
+				set_country_flag = ms98_mwto_neutral_trade_signed
+				ms98_mwto_boost_target_swing_8 = yes
+				add_opinion_modifier = { target = PRC modifier = ms98_op_mwto_trade_pact }
+				add_opinion_modifier = { target = PRC modifier = ms98_op_mwto_trade_flow }
+			}
+			PRC = {
+				add_opinion_modifier = { target = FROM modifier = ms98_op_mwto_trade_pact }
+				add_opinion_modifier = { target = FROM modifier = ms98_op_mwto_trade_flow }
+				add_to_variable = { ms98_treasury = 12 }
+			}
+			ms98_ga_recalculate_all = yes
+			ms98_ga_check_all_thresholds = yes
+			ms98_ga_recalculate_all = yes
+			ms98_econ_recalculate = yes
+			custom_effect_tooltip = ms98_mwto_sign_neutral_trade_tt
+		}
+
+		ai_will_do = { factor = 80 }
+	}
+}

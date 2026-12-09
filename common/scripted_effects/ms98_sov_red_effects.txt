@@ -1,0 +1,102 @@
+# ==============================================================================
+# Millennium Silence 1998 - Standalone Red Russia Scripted Effects
+# ==============================================================================
+
+ms98_sov_red_clear_all_old_buffs = {
+	# Legacy pre-war & major ideas
+	if = { limit = { has_idea = SOV_ms98_siloviki_state_idea } remove_ideas = SOV_ms98_siloviki_state_idea }
+	if = { limit = { has_idea = SOV_ms98_eurasian_consensus_idea } remove_ideas = SOV_ms98_eurasian_consensus_idea }
+	if = { limit = { has_idea = SOV_ms98_sovereign_vertical_idea } remove_ideas = SOV_ms98_sovereign_vertical_idea }
+	if = { limit = { has_idea = SOV_ms98_ruble_stabilized_idea } remove_ideas = SOV_ms98_ruble_stabilized_idea }
+	if = { limit = { has_idea = SOV_ms98_industrial_sovereignty_idea } remove_ideas = SOV_ms98_industrial_sovereignty_idea }
+	if = { limit = { has_idea = SOV_ms98_reformed_red_bear_idea } remove_ideas = SOV_ms98_reformed_red_bear_idea }
+	if = { limit = { has_idea = ms98_sov_liaoning_blitz_idea } remove_ideas = ms98_sov_liaoning_blitz_idea }
+	if = { limit = { has_idea = ms98_sov_war2_siberian_bear_idea } remove_ideas = ms98_sov_war2_siberian_bear_idea }
+	if = { limit = { has_idea = ms98_sov_postwar_crisis_idea } remove_ideas = ms98_sov_postwar_crisis_idea }
+	if = { limit = { has_idea = ms98_sov_postwar_recovery_idea } remove_ideas = ms98_sov_postwar_recovery_idea }
+	if = { limit = { has_idea = ms98_sov_postwar_eurasian_colossus_idea } remove_ideas = ms98_sov_postwar_eurasian_colossus_idea }
+	if = { limit = { has_idea = ms98_sov_post_soviet_crisis_1998 } remove_ideas = ms98_sov_post_soviet_crisis_1998 }
+
+	# Civil-war & old Red/Black regime ideas
+	if = { limit = { has_idea = ms98_sov_collapse_spiral_idea } remove_ideas = ms98_sov_collapse_spiral_idea }
+	if = { limit = { has_idea = ms98_sov_death_of_ur_idea } remove_ideas = ms98_sov_death_of_ur_idea }
+	if = { limit = { has_idea = ms98_sov_cw_fervor_idea } remove_ideas = ms98_sov_cw_fervor_idea }
+	if = { limit = { has_idea = ms98_sov_second_communist_idea } remove_ideas = ms98_sov_second_communist_idea }
+	if = { limit = { has_idea = ms98_sov_red_guard_surge_idea } remove_ideas = ms98_sov_red_guard_surge_idea }
+	if = { limit = { has_idea = ms98_sov_red_gosplan_idea } remove_ideas = ms98_sov_red_gosplan_idea }
+	if = { limit = { has_idea = ms98_sov_red_science_idea } remove_ideas = ms98_sov_red_science_idea }
+	if = { limit = { has_idea = ms98_sov_red_army_revived_idea } remove_ideas = ms98_sov_red_army_revived_idea }
+	if = { limit = { has_idea = ms98_sov_second_soviet_hegemon_idea } remove_ideas = ms98_sov_second_soviet_hegemon_idea }
+	if = { limit = { has_idea = ms98_sov_black_regime_idea } remove_ideas = ms98_sov_black_regime_idea }
+	if = { limit = { has_idea = ms98_sov_black_revanchism_idea } remove_ideas = ms98_sov_black_revanchism_idea }
+	if = { limit = { has_idea = ms98_sov_black_empire_hegemon_idea } remove_ideas = ms98_sov_black_empire_hegemon_idea }
+
+	# Act I Red Wartime chain buffs
+	if = { limit = { has_idea = ms98_sov_red_cw_attack_1 } remove_ideas = ms98_sov_red_cw_attack_1 }
+	if = { limit = { has_idea = ms98_sov_red_cw_attack_2 } remove_ideas = ms98_sov_red_cw_attack_2 }
+	if = { limit = { has_idea = ms98_sov_red_cw_attack_3 } remove_ideas = ms98_sov_red_cw_attack_3 }
+	if = { limit = { has_idea = ms98_sov_red_cw_defense_1 } remove_ideas = ms98_sov_red_cw_defense_1 }
+	if = { limit = { has_idea = ms98_sov_red_cw_defense_2 } remove_ideas = ms98_sov_red_cw_defense_2 }
+	if = { limit = { has_idea = ms98_sov_red_cw_defense_3 } remove_ideas = ms98_sov_red_cw_defense_3 }
+}
+
+ms98_sov_red_apply_eight_debuffs = {
+	if = { limit = { NOT = { has_idea = ms98_sov_red_debuff_nightmare } } add_ideas = ms98_sov_red_debuff_nightmare }
+	if = { limit = { NOT = { has_idea = ms98_sov_red_debuff_political_chaos } } add_ideas = ms98_sov_red_debuff_political_chaos }
+	if = { limit = { NOT = { has_idea = ms98_sov_red_debuff_ruined_cities } } add_ideas = ms98_sov_red_debuff_ruined_cities }
+	if = { limit = { NOT = { has_idea = ms98_sov_red_debuff_collapsed_state } } add_ideas = ms98_sov_red_debuff_collapsed_state }
+	if = { limit = { NOT = { has_idea = ms98_sov_red_debuff_party_paralysis } } add_ideas = ms98_sov_red_debuff_party_paralysis }
+	if = { limit = { NOT = { has_idea = ms98_sov_red_debuff_industry_collapse } } add_ideas = ms98_sov_red_debuff_industry_collapse }
+	if = { limit = { NOT = { has_idea = ms98_sov_red_debuff_fleeing_oligarchs } } add_ideas = ms98_sov_red_debuff_fleeing_oligarchs }
+	if = { limit = { NOT = { has_idea = ms98_sov_red_debuff_destitution } } add_ideas = ms98_sov_red_debuff_destitution }
+}
+
+ms98_sov_red_check_om_reclaim = {
+	clamp_variable = {
+		var = ms98_sov_red_om_progress
+		min = 0
+		max = 100
+	}
+	if = {
+		limit = {
+			check_variable = { ms98_sov_red_om_progress > 85 }
+			NOT = { has_country_flag = ms98_sov_red_om_reclaimed }
+		}
+		set_country_flag = ms98_sov_red_om_reclaimed
+		save_event_target_as = ms98_red_om_receiver
+		every_state = {
+			limit = {
+				OR = { state = 408 state = 409 state = 657 state = 560 state = 655 state = 537 }
+				owner = {
+					OR = {
+						tag = PRC
+						is_subject_of = PRC
+						is_in_faction_with = PRC
+					}
+				}
+			}
+			set_demilitarized_zone = no
+			event_target:ms98_red_om_receiver = { transfer_state = PREV }
+		}
+		country_event = { id = ms98_rus_red.2 }
+		PRC = { country_event = { id = ms98_rus_red.3 } }
+	}
+}
+
+ms98_sov_red_check_prc_aid_synergy = {
+	if = {
+		limit = {
+			check_variable = { ms98_sov_red_prc_aid_taken > 2 }
+			NOT = { has_country_flag = ms98_sov_red_aid_synergy_granted }
+		}
+		set_country_flag = ms98_sov_red_aid_synergy_granted
+		if = {
+			limit = { NOT = { has_idea = ms98_sov_red_sino_aid_synergy_idea } }
+			add_timed_idea = {
+				idea = ms98_sov_red_sino_aid_synergy_idea
+				days = 365
+			}
+		}
+		add_stability = 0.05
+	}
+}

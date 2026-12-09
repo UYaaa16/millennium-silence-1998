@@ -1,0 +1,661 @@
+add_namespace = ms98_p2k
+add_namespace = ms98_p2k_news
+
+# ==============================================================================
+# POST-2000 PRC COUNTRY EVENTS (2000 - 2017)
+# ==============================================================================
+
+# 1. 2000.3.18 - 北斗一号实验星升空
+country_event = {
+	id = ms98_p2k.1
+	title = ms98_p2k.1.t
+	desc = ms98_p2k.1.d
+	picture = GFX_report_event_ms98_starfire
+
+	is_triggered_only = yes
+
+	option = {
+		name = ms98_p2k.1.a
+		ai_chance = { factor = 65 }
+		air_experience = 25
+		add_tech_bonus = {
+			name = ms98_p2k_beidou_bonus
+			bonus = 0.75
+			uses = 1
+			category = electronics
+		}
+		add_timed_idea = { idea = ms98_p2k_beidou1_idea days = 365 }
+	}
+
+	option = {
+		name = ms98_p2k.1.b
+		ai_chance = { factor = 35 }
+		add_political_power = 45
+		add_stability = 0.03
+		add_tech_bonus = {
+			name = ms98_p2k_beidou_ind_bonus
+			bonus = 0.50
+			uses = 1
+			category = industry
+		}
+	}
+}
+
+# 2. 2000.7.12 - 龙芯与中芯启航：硅片自主突围
+country_event = {
+	id = ms98_p2k.2
+	title = ms98_p2k.2.t
+	desc = ms98_p2k.2.d
+	picture = GFX_report_event_ms98_dom_8
+
+	is_triggered_only = yes
+
+	option = {
+		name = ms98_p2k.2.a
+		ai_chance = { factor = 70 }
+		add_political_power = -30
+		if = {
+			limit = { controls_state = 613 }
+			613 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+			}
+		}
+		add_timed_idea = { idea = ms98_p2k_silicon_drive_idea days = 365 }
+	}
+
+	option = {
+		name = ms98_p2k.2.b
+		ai_chance = { factor = 30 }
+		add_tech_bonus = {
+			name = ms98_p2k_silicon_bonus
+			bonus = 1.00
+			uses = 1
+			category = electronics
+		}
+		army_experience = 20
+		add_command_power = 25
+	}
+}
+
+# 3. 2000.10.22 - 南水北调与三峡蓄水筹备
+country_event = {
+	id = ms98_p2k.3
+	title = ms98_p2k.3.t
+	desc = ms98_p2k.3.d
+	picture = GFX_report_event_ms98_dom_5
+
+	is_triggered_only = yes
+
+	option = {
+		name = ms98_p2k.3.a
+		ai_chance = { factor = 55 }
+		add_political_power = -25
+		if = {
+			limit = { controls_state = 614 }
+			614 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = infrastructure level = 1 instant_build = yes }
+			}
+		}
+		if = {
+			limit = { controls_state = 607 }
+			607 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = infrastructure level = 1 instant_build = yes }
+			}
+		}
+		add_stability = 0.04
+	}
+
+	option = {
+		name = ms98_p2k.3.b
+		ai_chance = { factor = 45 }
+		if = {
+			limit = { controls_state = 620 }
+			620 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+			}
+		}
+		add_tech_bonus = {
+			name = ms98_p2k_hydro_bonus
+			bonus = 0.75
+			uses = 1
+			category = industry
+		}
+	}
+}
+
+# 4. 2002.6.15 - 磁暴余波之后：抗EMP地下光网改造
+country_event = {
+	id = ms98_p2k.4
+	title = ms98_p2k.4.t
+	desc = ms98_p2k.4.d
+	picture = GFX_report_event_ms98_fsbj_blackout_factory
+
+	is_triggered_only = yes
+
+	option = {
+		name = ms98_p2k.4.a
+		ai_chance = { factor = 75 }
+		add_political_power = -25
+		army_experience = 20
+		add_timed_idea = { idea = ms98_p2k_emp_grid_idea days = 365 }
+	}
+
+	option = {
+		name = ms98_p2k.4.b
+		ai_chance = { factor = 25 }
+		add_political_power = 75
+		add_stability = 0.03
+		add_tech_bonus = {
+			name = ms98_p2k_emp_bonus
+			bonus = 0.50
+			uses = 1
+			category = electronics
+		}
+	}
+}
+
+# 5. 2003.6.1 - 三峡大坝正式下闸蓄水
+country_event = {
+	id = ms98_p2k.5
+	title = ms98_p2k.5.t
+	desc = ms98_p2k.5.d
+	picture = GFX_report_event_ms98_flood98
+
+	is_triggered_only = yes
+
+	option = {
+		name = ms98_p2k.5.a
+		ai_chance = { factor = 70 }
+		if = {
+			limit = { controls_state = 620 }
+			620 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+			}
+		}
+		add_timed_idea = { idea = ms98_p2k_three_gorges_power_idea days = 365 }
+	}
+
+	option = {
+		name = ms98_p2k.5.b
+		ai_chance = { factor = 30 }
+		navy_experience = 25
+		if = {
+			limit = { controls_state = 613 }
+			613 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = dockyard level = 1 instant_build = yes }
+			}
+		}
+		add_stability = 0.04
+	}
+}
+
+# 6. 2004.4.10 - “中华神盾”052C 下水
+country_event = {
+	id = ms98_p2k.6
+	title = ms98_p2k.6.t
+	desc = ms98_p2k.6.d
+	picture = GFX_report_event_ms98_dom_2
+
+	is_triggered_only = yes
+
+	option = {
+		name = ms98_p2k.6.a
+		ai_chance = { factor = 65 }
+		navy_experience = 45
+		add_tech_bonus = {
+			name = ms98_p2k_052c_bonus
+			bonus = 1.00
+			uses = 2
+			category = dd_tech
+		}
+		add_timed_idea = { idea = ms98_p2k_aegis_fleet_idea days = 365 }
+	}
+
+	option = {
+		name = ms98_p2k.6.b
+		ai_chance = { factor = 35 }
+		navy_experience = 30
+		add_tech_bonus = {
+			name = ms98_p2k_052c_nav_bonus
+			bonus = 0.75
+			uses = 2
+			category = naval_equipment
+		}
+		add_command_power = 30
+	}
+}
+
+# 7. 2005.3.14 - 《反分裂国家法》高票通过
+country_event = {
+	id = ms98_p2k.7
+	title = ms98_p2k.7.t
+	desc = ms98_p2k.7.d
+	picture = GFX_report_event_ms98_dom_9
+
+	is_triggered_only = yes
+
+	option = {
+		name = ms98_p2k.7.a
+		ai_chance = { factor = 55 }
+		add_political_power = 60
+		add_war_support = 0.06
+		add_stability = 0.04
+	}
+
+	option = {
+		name = ms98_p2k.7.b
+		ai_chance = { factor = 45 }
+		army_experience = 25
+		navy_experience = 25
+		add_command_power = 25
+		add_war_support = 0.04
+	}
+}
+
+# 8. 2005.12.29 - 延续两千六百年农业税正式终结
+country_event = {
+	id = ms98_p2k.8
+	title = ms98_p2k.8.t
+	desc = ms98_p2k.8.d
+	picture = GFX_report_event_ms98_1998_beijing
+
+	is_triggered_only = yes
+
+	option = {
+		name = ms98_p2k.8.a
+		ai_chance = { factor = 65 }
+		add_political_power = -20
+		add_stability = 0.08
+		add_timed_idea = { idea = ms98_p2k_rural_revival_idea days = 365 }
+	}
+
+	option = {
+		name = ms98_p2k.8.b
+		ai_chance = { factor = 35 }
+		add_stability = 0.04
+		add_political_power = 30
+		random_owned_controlled_state = {
+			limit = { is_core_of = PRC }
+			add_extra_state_shared_building_slots = 2
+			add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+		}
+	}
+}
+
+# 9. 2006.8.18 - 歼-10 成建制列装与太行航发定型
+country_event = {
+	id = ms98_p2k.9
+	title = ms98_p2k.9.t
+	desc = ms98_p2k.9.d
+	picture = GFX_report_event_ms98_dom_7
+
+	is_triggered_only = yes
+
+	option = {
+		name = ms98_p2k.9.a
+		ai_chance = { factor = 65 }
+		air_experience = 45
+		add_tech_bonus = {
+			name = ms98_p2k_j10_bonus
+			bonus = 1.00
+			uses = 1
+			category = light_fighter
+		}
+		add_timed_idea = { idea = ms98_p2k_j10_wings_idea days = 365 }
+	}
+
+	option = {
+		name = ms98_p2k.9.b
+		ai_chance = { factor = 35 }
+		air_experience = 30
+		add_tech_bonus = {
+			name = ms98_p2k_taihang_bonus
+			bonus = 1.00
+			uses = 2
+			category = air_equipment
+		}
+		add_political_power = 35
+	}
+}
+
+# 10. 2007.4.18 - 铁路第六次大提速与动车时代开启
+country_event = {
+	id = ms98_p2k.10
+	title = ms98_p2k.10.t
+	desc = ms98_p2k.10.d
+	picture = GFX_report_event_ms98_qinghai_tibet
+
+	is_triggered_only = yes
+
+	option = {
+		name = ms98_p2k.10.a
+		ai_chance = { factor = 70 }
+		add_political_power = -25
+		add_timed_idea = { idea = ms98_p2k_hsr_revolution_idea days = 365 }
+		add_equipment_to_stockpile = { type = train_equipment amount = 120 producer = PRC }
+	}
+
+	option = {
+		name = ms98_p2k.10.b
+		ai_chance = { factor = 30 }
+		add_equipment_to_stockpile = { type = train_equipment amount = 200 producer = PRC }
+		army_experience = 25
+		add_command_power = 20
+	}
+}
+
+# 11. 2007.10.24 - 嫦娥一号奔月：深空测控迈向三十八万公里
+country_event = {
+	id = ms98_p2k.11
+	title = ms98_p2k.11.t
+	desc = ms98_p2k.11.d
+	picture = GFX_report_event_ms98_fsbj_yandi_orbit
+
+	is_triggered_only = yes
+
+	option = {
+		name = ms98_p2k.11.a
+		ai_chance = { factor = 60 }
+		add_stability = 0.05
+		add_war_support = 0.04
+		add_tech_bonus = {
+			name = ms98_p2k_change1_rock_bonus
+			bonus = 1.00
+			uses = 1
+			category = rocketry
+		}
+		add_tech_bonus = {
+			name = ms98_p2k_change1_elec_bonus
+			bonus = 0.75
+			uses = 1
+			category = electronics
+		}
+	}
+
+	option = {
+		name = ms98_p2k.11.b
+		ai_chance = { factor = 40 }
+		air_experience = 30
+		add_tech_bonus = {
+			name = ms98_p2k_change1_rad_bonus
+			bonus = 1.00
+			uses = 2
+			category = radar_tech
+		}
+		add_political_power = 30
+	}
+}
+
+# 12. 2010.5.1 - 上海世博会与多极制造博览
+country_event = {
+	id = ms98_p2k.12
+	title = ms98_p2k.12.t
+	desc = {
+		text = ms98_p2k.12.d_war
+		trigger = { has_war = yes }
+	}
+	desc = {
+		text = ms98_p2k.12.d
+		trigger = { has_war = no }
+	}
+	picture = GFX_report_event_ms98_hk_finance
+
+	is_triggered_only = yes
+
+	option = {
+		name = ms98_p2k.12.a
+		ai_chance = { factor = 55 }
+		add_political_power = 75
+		add_stability = 0.06
+		if = {
+			limit = { controls_state = 613 }
+			613 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+			}
+		}
+	}
+
+	option = {
+		name = ms98_p2k.12.b
+		ai_chance = { factor = 45 }
+		add_tech_bonus = {
+			name = ms98_p2k_expo_ind_bonus
+			bonus = 1.00
+			uses = 2
+			category = industry
+		}
+		add_timed_idea = { idea = ms98_p2k_industrial_upgrade_idea days = 365 }
+	}
+}
+
+# 13. 2014.7.15 - 新开发银行与亚投行筹建：多极结算起航
+country_event = {
+	id = ms98_p2k.13
+	title = ms98_p2k.13.t
+	desc = ms98_p2k.13.d
+	picture = GFX_report_event_ms98_belt_road
+
+	is_triggered_only = yes
+
+	option = {
+		name = ms98_p2k.13.a
+		ai_chance = { factor = 70 }
+		add_political_power = 70
+		add_timed_idea = { idea = ms98_p2k_multipolar_finance_idea days = 365 }
+	}
+
+	option = {
+		name = ms98_p2k.13.b
+		ai_chance = { factor = 30 }
+		add_fuel = 100000
+		add_stability = 0.04
+		add_political_power = 40
+	}
+}
+
+# 14. 2015.5.19 - “中国制造 2025”产业登顶计划
+country_event = {
+	id = ms98_p2k.14
+	title = ms98_p2k.14.t
+	desc = ms98_p2k.14.d
+	picture = GFX_report_event_ms98_dom_11
+
+	is_triggered_only = yes
+
+	option = {
+		name = ms98_p2k.14.a
+		ai_chance = { factor = 70 }
+		add_political_power = -30
+		add_tech_bonus = {
+			name = ms98_p2k_mic2025_ind_bonus
+			bonus = 1.00
+			uses = 2
+			category = industry
+		}
+		add_tech_bonus = {
+			name = ms98_p2k_mic2025_elec_bonus
+			bonus = 1.00
+			uses = 1
+			category = electronics
+		}
+		add_timed_idea = { idea = ms98_p2k_mic2025_idea days = 540 }
+	}
+
+	option = {
+		name = ms98_p2k.14.b
+		ai_chance = { factor = 30 }
+		army_experience = 30
+		navy_experience = 30
+		air_experience = 30
+		random_owned_controlled_state = {
+			limit = { is_core_of = PRC }
+			add_extra_state_shared_building_slots = 2
+			add_building_construction = { type = arms_factory level = 2 instant_build = yes }
+		}
+	}
+}
+
+# 15. 2016.7.6 - 运-20“鲲鹏”正式列装
+country_event = {
+	id = ms98_p2k.15
+	title = ms98_p2k.15.t
+	desc = ms98_p2k.15.d
+	picture = GFX_report_event_ms98_j20_flight
+
+	is_triggered_only = yes
+
+	option = {
+		name = ms98_p2k.15.a
+		ai_chance = { factor = 65 }
+		air_experience = 45
+		add_command_power = 30
+		add_timed_idea = { idea = ms98_p2k_y20_airlift_idea days = 365 }
+	}
+
+	option = {
+		name = ms98_p2k.15.b
+		ai_chance = { factor = 35 }
+		air_experience = 35
+		add_tech_bonus = {
+			name = ms98_p2k_y20_air_bonus
+			bonus = 1.00
+			uses = 2
+			category = air_equipment
+		}
+		add_war_support = 0.04
+	}
+}
+
+# 16. 2017.6.28 - 万吨大驱 055 首舰“南昌舰”下水
+country_event = {
+	id = ms98_p2k.16
+	title = ms98_p2k.16.t
+	desc = ms98_p2k.16.d
+	picture = GFX_report_event_ms98_liaoning_cv
+
+	is_triggered_only = yes
+
+	option = {
+		name = ms98_p2k.16.a
+		ai_chance = { factor = 70 }
+		navy_experience = 60
+		add_war_support = 0.05
+		add_tech_bonus = {
+			name = ms98_p2k_055_cl_bonus
+			bonus = 1.00
+			uses = 2
+			category = ca_tech
+		}
+		add_timed_idea = { idea = ms98_p2k_type055_navy_idea days = 365 }
+	}
+
+	option = {
+		name = ms98_p2k.16.b
+		ai_chance = { factor = 30 }
+		navy_experience = 40
+		add_tech_bonus = {
+			name = ms98_p2k_055_rad_bonus
+			bonus = 1.00
+			uses = 1
+			category = radar_tech
+		}
+		add_tech_bonus = {
+			name = ms98_p2k_055_nav_bonus
+			bonus = 1.00
+			uses = 1
+			category = naval_equipment
+		}
+		add_political_power = 45
+	}
+}
+
+# ==============================================================================
+# POST-2000 GLOBAL NEWS EVENTS (2000 - 2017)
+# ==============================================================================
+
+news_event = {
+	id = ms98_p2k_news.1
+	title = ms98_p2k_news.1.t
+	desc = ms98_p2k_news.1.d
+	picture = GFX_report_event_ms98_newsfit_hk_finance
+	major = yes
+	is_triggered_only = yes
+	option = { name = ms98_p2k_news.1.a }
+}
+
+news_event = {
+	id = ms98_p2k_news.2
+	title = ms98_p2k_news.2.t
+	desc = ms98_p2k_news.2.d
+	picture = GFX_report_event_ms98_news_rus_nato
+	major = yes
+	is_triggered_only = yes
+	option = { name = ms98_p2k_news.2.a }
+}
+
+news_event = {
+	id = ms98_p2k_news.3
+	title = ms98_p2k_news.3.t
+	desc = ms98_p2k_news.3.d
+	picture = GFX_report_event_ms98_world_desert_fox
+	major = yes
+	is_triggered_only = yes
+	option = { name = ms98_p2k_news.3.a }
+}
+
+news_event = {
+	id = ms98_p2k_news.4
+	title = ms98_p2k_news.4.t
+	desc = ms98_p2k_news.4.d
+	picture = GFX_report_event_ms98_world_euro_launch
+	major = yes
+	is_triggered_only = yes
+	option = { name = ms98_p2k_news.4.a }
+}
+
+news_event = {
+	id = ms98_p2k_news.5
+	title = ms98_p2k_news.5.t
+	desc = ms98_p2k_news.5.d
+	picture = GFX_report_event_ms98_world_kremlin_eve
+	major = yes
+	is_triggered_only = yes
+	option = { name = ms98_p2k_news.5.a }
+}
+
+news_event = {
+	id = ms98_p2k_news.6
+	title = ms98_p2k_news.6.t
+	desc = ms98_p2k_news.6.d
+	picture = GFX_report_event_ms98_world_desert_fox
+	major = yes
+	is_triggered_only = yes
+	option = { name = ms98_p2k_news.6.a }
+}
+
+news_event = {
+	id = ms98_p2k_news.7
+	title = ms98_p2k_news.7.t
+	desc = ms98_p2k_news.7.d
+	picture = GFX_report_event_ms98_world_iss_zarya
+	major = yes
+	is_triggered_only = yes
+	option = { name = ms98_p2k_news.7.a }
+}
+
+news_event = {
+	id = ms98_p2k_news.8
+	title = ms98_p2k_news.8.t
+	desc = ms98_p2k_news.8.d
+	picture = GFX_report_event_ms98_newsfit_hk_finance
+	major = yes
+	is_triggered_only = yes
+	option = { name = ms98_p2k_news.8.a }
+}

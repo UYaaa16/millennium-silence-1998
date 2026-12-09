@@ -1,0 +1,237 @@
+ms98_prc_myanmar_category = {
+	ms98_prc_reorganize_nmy = {
+		icon = GFX_decision_generic_political_discourse
+
+		available = {
+			country_exists = NMY
+			NOT = { has_war_with = NMY }
+		}
+
+		visible = {
+			has_completed_focus = PRC_ms98_intervene_myanmar
+			NOT = { has_global_flag = ms98_nmy_reorganized }
+		}
+
+		cost = 25
+		days_remove = 30
+		fire_only_once = yes
+
+		ai_will_do = {
+			factor = 200
+		}
+
+		remove_effect = {
+			set_global_flag = ms98_nmy_reorganized
+			NMY = {
+				set_politics = {
+					ruling_party = communism
+					elections_allowed = no
+				}
+				set_popularities = {
+					communism = 72
+					neutrality = 20
+					democratic = 8
+				}
+				set_cosmetic_tag = NMY_CPB_ARMY
+				promote_character = ms98_NMY_cpb_committee
+				give_military_access = PRC
+				add_stability = 0.15
+				add_war_support = 0.20
+				add_manpower = 120000
+				add_opinion_modifier = {
+					target = PRC
+					modifier = large_increase
+				}
+			}
+			PRC = {
+				add_opinion_modifier = {
+					target = NMY
+					modifier = large_increase
+				}
+				country_event = { id = ms98_myanmar.2 }
+			}
+		}
+	}
+
+	ms98_prc_spawn_nmy_army_1 = {
+		icon = GFX_decision_generic_army_support
+
+		visible = {
+			has_completed_focus = PRC_ms98_myanmar_first_armaments
+		}
+
+		available = {
+			country_exists = NMY
+			has_global_flag = ms98_nmy_reorganized
+		}
+
+		cost = 25
+		days_remove = 15
+		fire_only_once = yes
+
+		ai_will_do = {
+			factor = 200
+		}
+
+		remove_effect = {
+			NMY = {
+				if = {
+					limit = { NOT = { has_country_flag = ms98_nmy_6inf2art_template_ready } }
+					set_country_flag = ms98_nmy_6inf2art_template_ready
+					division_template = {
+						name = "缅共人民革命步兵师"
+						regiments = {
+							infantry = { x = 0 y = 0 }
+							infantry = { x = 0 y = 1 }
+							infantry = { x = 0 y = 2 }
+							infantry = { x = 1 y = 0 }
+							infantry = { x = 1 y = 1 }
+							infantry = { x = 1 y = 2 }
+							artillery_brigade = { x = 2 y = 0 }
+							artillery_brigade = { x = 2 y = 1 }
+						}
+						support = {
+							engineer = { x = 0 y = 0 }
+						}
+					}
+				}
+				custom_effect_tooltip = ms98_prc_spawn_nmy_army_1_tt
+				PRC = {
+					add_to_variable = { ms98_myanmar_armed_divs = 10 }
+				}
+				hidden_effect = {
+					add_manpower = 80000
+					999 = {
+						create_unit = {
+							division = "division_template = \"缅共人民革命步兵师\" start_experience_factor = 0.35 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+							owner = NMY
+							prioritize_location = 7603
+							allow_spawning_on_enemy_provs = yes
+							count = 10
+						}
+					}
+				}
+			}
+		}
+	}
+
+	ms98_prc_spawn_nmy_army_2 = {
+		icon = GFX_decision_generic_military_sphere
+
+		visible = {
+			has_completed_focus = PRC_ms98_myanmar_second_armaments
+		}
+
+		available = {
+			country_exists = NMY
+			has_global_flag = ms98_nmy_reorganized
+		}
+
+		cost = 25
+		days_remove = 15
+		fire_only_once = yes
+
+		ai_will_do = {
+			factor = 200
+		}
+
+		remove_effect = {
+			NMY = {
+				if = {
+					limit = { NOT = { has_country_flag = ms98_nmy_6inf2art_template_ready } }
+					set_country_flag = ms98_nmy_6inf2art_template_ready
+					division_template = {
+						name = "缅共人民革命步兵师"
+						regiments = {
+							infantry = { x = 0 y = 0 }
+							infantry = { x = 0 y = 1 }
+							infantry = { x = 0 y = 2 }
+							infantry = { x = 1 y = 0 }
+							infantry = { x = 1 y = 1 }
+							infantry = { x = 1 y = 2 }
+							artillery_brigade = { x = 2 y = 0 }
+							artillery_brigade = { x = 2 y = 1 }
+						}
+						support = {
+							engineer = { x = 0 y = 0 }
+						}
+					}
+				}
+				custom_effect_tooltip = ms98_prc_spawn_nmy_army_2_tt
+				PRC = {
+					add_to_variable = { ms98_myanmar_armed_divs = 10 }
+				}
+				hidden_effect = {
+					add_manpower = 80000
+					993 = {
+						create_unit = {
+							division = "division_template = \"缅共人民革命步兵师\" start_experience_factor = 0.35 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+							owner = NMY
+							prioritize_location = 7909
+							allow_spawning_on_enemy_provs = yes
+							count = 5
+						}
+					}
+					1036 = {
+						create_unit = {
+							division = "division_template = \"缅共人民革命步兵师\" start_experience_factor = 0.35 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+							owner = NMY
+							prioritize_location = 4425
+							allow_spawning_on_enemy_provs = yes
+							count = 5
+						}
+					}
+				}
+			}
+		}
+	}
+
+	ms98_prc_launch_myanmar_civil_war = {
+		icon = GFX_decision_generic_ignite_civil_war
+
+		visible = {
+			has_completed_focus = PRC_ms98_prepare_myanmar_civil_war
+		}
+
+		available = {
+			country_exists = NMY
+			country_exists = BRM
+			has_global_flag = ms98_nmy_reorganized
+			NOT = { has_global_flag = ms98_myanmar_civil_war_started }
+		}
+
+		cost = 20
+		fire_only_once = yes
+
+		ai_will_do = {
+			factor = 200
+		}
+
+		complete_effect = {
+			set_global_flag = ms98_myanmar_civil_war_started
+			every_state = {
+				limit = {
+					OR = {
+						state = 288
+						state = 640
+						state = 994
+						state = 995
+						state = 996
+						state = 997
+						state = 998
+					}
+				}
+				add_core_of = NMY
+			}
+			NMY = {
+				declare_war_on = {
+					target = BRM
+					type = annex_everything
+				}
+			}
+			PRC = {
+				country_event = { id = ms98_myanmar.5 }
+			}
+		}
+	}
+}

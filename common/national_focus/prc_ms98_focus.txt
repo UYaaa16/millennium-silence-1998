@@ -1277,6 +1277,153 @@ focus_tree = {
 	}
 
 	# ==========================================================
+	# 第六支柱（2000年事件解锁）：介入缅甸问题 (x = 41..43, y = 0..3)
+	# ==========================================================
+	focus = {
+		id = PRC_ms98_intervene_myanmar
+		icon = GFX_ms98_focus_prc_myanmar_intervene
+		allow_branch = {
+			has_country_flag = ms98_prc_myanmar_branch_unlocked
+		}
+		x = 42
+		y = 0
+		cost = 3
+		ai_will_do = { factor = 90 }
+		available = {
+			country_exists = NMY
+		}
+		bypass = { }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			add_political_power = 30
+			custom_effect_tooltip = PRC_ms98_intervene_myanmar_tt
+		}
+	}
+
+	focus = {
+		id = PRC_ms98_myanmar_first_armaments
+		icon = GFX_ms98_focus_prc_myanmar_first_armaments
+		prerequisite = { focus = PRC_ms98_intervene_myanmar }
+		x = 41
+		y = 1
+		cost = 3
+		ai_will_do = { factor = 85 }
+		available = {
+			country_exists = NMY
+		}
+		bypass = { }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		completion_reward = {
+			army_experience = 10
+			custom_effect_tooltip = PRC_ms98_myanmar_first_armaments_tt
+		}
+	}
+
+	focus = {
+		id = PRC_ms98_myanmar_second_armaments
+		icon = GFX_ms98_focus_prc_myanmar_second_armaments
+		prerequisite = { focus = PRC_ms98_intervene_myanmar }
+		x = 43
+		y = 1
+		cost = 3
+		ai_will_do = { factor = 85 }
+		available = {
+			country_exists = NMY
+		}
+		bypass = { }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		completion_reward = {
+			army_experience = 10
+			custom_effect_tooltip = PRC_ms98_myanmar_second_armaments_tt
+		}
+	}
+
+	focus = {
+		id = PRC_ms98_prepare_myanmar_civil_war
+		icon = GFX_ms98_focus_prc_myanmar_prepare_cw
+		prerequisite = { focus = PRC_ms98_myanmar_first_armaments }
+		prerequisite = { focus = PRC_ms98_myanmar_second_armaments }
+		x = 42
+		y = 2
+		cost = 3
+		ai_will_do = { factor = 95 }
+		available = {
+			country_exists = NMY
+		}
+		bypass = { }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		completion_reward = {
+			every_state = {
+				limit = {
+					OR = {
+						state = 288
+						state = 640
+						state = 994
+						state = 995
+						state = 996
+						state = 997
+						state = 998
+					}
+				}
+				add_core_of = NMY
+			}
+			NMY = {
+				add_war_support = 0.10
+			}
+			custom_effect_tooltip = PRC_ms98_prepare_myanmar_civil_war_tt
+		}
+	}
+
+	focus = {
+		id = PRC_ms98_support_cpb_volunteers
+		icon = GFX_ms98_focus_prc_myanmar_support_cpb
+		prerequisite = { focus = PRC_ms98_prepare_myanmar_civil_war }
+		x = 42
+		y = 3
+		cost = 3
+		ai_will_do = { factor = 95 }
+		available = {
+			country_exists = NMY
+		}
+		bypass = { }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		completion_reward = {
+			add_timed_idea = {
+				idea = ms98_prc_support_cpb_volunteers_idea
+				days = 540
+			}
+			NMY = {
+				add_equipment_to_stockpile = {
+					type = infantry_equipment
+					amount = 3000
+					producer = PRC
+				}
+				add_equipment_to_stockpile = {
+					type = artillery_equipment
+					amount = 300
+					producer = PRC
+				}
+				add_equipment_to_stockpile = {
+					type = support_equipment
+					amount = 300
+					producer = PRC
+				}
+			}
+		}
+	}
+
+	# ==========================================================
 	# ACT II: 2001 全频带阻塞干扰主线 (x = 15..25, y = 7..11)
 	# ==========================================================
 	focus = {
@@ -2013,7 +2160,6 @@ focus_tree = {
 		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_NAVY_XP }
 		completion_reward = {
 			add_ideas = ms98_v1_pacific_maritime_order_idea
-			add_research_slot = 1
 			add_political_power = 120
 		}
 	}
@@ -2060,8 +2206,8 @@ focus_tree = {
 		available_if_capitulated = no
 		search_filters = { FOCUS_FILTER_RESEARCH }
 		completion_reward = {
-			add_research_slot = 1
 			add_tech_bonus = { name = v2_scicity bonus = 0.75 uses = 2 category = industry }
+			add_tech_bonus = { name = v2_scicity_elec bonus = 0.75 uses = 1 category = electronics }
 		}
 	}
 
@@ -2625,7 +2771,6 @@ focus_tree = {
 		search_filters = { FOCUS_FILTER_INDUSTRY }
 		completion_reward = {
 			random_owned_controlled_state = { add_extra_state_shared_building_slots = 3 add_building_construction = { type = industrial_complex level = 2 instant_build = yes } add_building_construction = { type = arms_factory level = 1 instant_build = yes } }
-			add_research_slot = 1
 		}
 	}
 
@@ -3032,7 +3177,6 @@ focus_tree = {
 		completion_reward = {
 			add_war_support = 0.08
 			add_command_power = 40
-			add_research_slot = 1
 		}
 	}
 
@@ -3482,7 +3626,6 @@ focus_tree = {
 		search_filters = { FOCUS_FILTER_WAR_SUPPORT FOCUS_FILTER_INDUSTRY }
 		completion_reward = {
 			add_ideas = ms98_d1_black_dawn_shadow_idea
-			add_research_slot = 1
 		}
 	}
 
@@ -3708,7 +3851,6 @@ focus_tree = {
 		available_if_capitulated = no
 		search_filters = { FOCUS_FILTER_RESEARCH }
 		completion_reward = {
-			add_research_slot = 1
 			add_equipment_to_stockpile = { type = ms98_uav_equipment_1 amount = 1000 }
 			add_equipment_to_stockpile = { type = infantry_equipment amount = 25000 }
 			custom_effect_tooltip = ms98_d2_inland_gain_tt
@@ -4145,7 +4287,6 @@ focus_tree = {
 		available_if_capitulated = no
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		completion_reward = {
-			add_research_slot = 1
 			add_tech_bonus = { name = ms98_d3_ind_tech bonus = 1.0 uses = 2 category = industry }
 		}
 	}
@@ -5103,7 +5244,7 @@ focus_tree = {
 			}
 			else_if = {
 				limit = { has_country_flag = ms98_route_v2 }
-				add_research_slot = 1
+				add_tech_bonus = { name = war2_v2_synth_tech bonus = 1.0 uses = 2 category = electronics }
 				air_experience = 60
 			}
 			else_if = {

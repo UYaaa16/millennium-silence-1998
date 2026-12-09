@@ -389,6 +389,15 @@ ms98_ga_recalculate_all = {
 		set_global_flag = ms98_ga_usa_dominance_news
 		news_event = { id = ms98_ga_news.3 }
 	}
+
+	ms98_mwto_recalculate = yes
+	if = {
+		limit = {
+			country_exists = PRC
+			PRC = { has_country_flag = ms98_econ_initialized }
+		}
+		PRC = { ms98_econ_recalculate = yes }
+	}
 }
 
 ms98_ga_check_single_tag_threshold = {
@@ -827,4 +836,294 @@ ms98_ga_apply_war2_americas_aid = {
 			}
 		}
 	}
+}
+
+# ==============================================================================
+# Multipolar World Trade & Clearing Organization (MWTO) — WTO Alternative
+# ==============================================================================
+ms98_mwto_recalculate = {
+	if = {
+		limit = { country_exists = PRC }
+		PRC = {
+			set_variable = { ms98_mwto_ally_partners = 0 }
+			set_variable = { ms98_mwto_neutral_partners = 0 }
+			set_variable = { ms98_mwto_signed_neutrals = 0 }
+			set_variable = { ms98_mwto_total_partners = 0 }
+			set_variable = { ms98_mwto_trade_income = 0 }
+
+			# 1. Core Alliance Members: non-capitulated faction allies (excluding PRC)
+			every_other_country = {
+				limit = {
+					is_in_faction_with = PRC
+					has_capitulated = no
+					NOT = { has_war_with = PRC }
+				}
+				PRC = { add_to_variable = { ms98_mwto_ally_partners = 1 } }
+			}
+
+			# Add locked EU/Americas pro-PRC economic/neutrality pact partners (avoid double-counting)
+			if = { limit = { has_global_flag = ms98_ga_eu_prc_pact_FRA country_exists = FRA FRA = { has_capitulated = no NOT = { has_war_with = PRC } NOT = { is_in_faction_with = PRC } } } add_to_variable = { ms98_mwto_ally_partners = 1 } }
+			if = { limit = { has_global_flag = ms98_ga_eu_prc_pact_GER country_exists = GER GER = { has_capitulated = no NOT = { has_war_with = PRC } NOT = { is_in_faction_with = PRC } } } add_to_variable = { ms98_mwto_ally_partners = 1 } }
+			if = { limit = { has_global_flag = ms98_ga_eu_prc_pact_ITA country_exists = ITA ITA = { has_capitulated = no NOT = { has_war_with = PRC } NOT = { is_in_faction_with = PRC } } } add_to_variable = { ms98_mwto_ally_partners = 1 } }
+			if = { limit = { has_global_flag = ms98_ga_eu_prc_pact_TUR country_exists = TUR TUR = { has_capitulated = no NOT = { has_war_with = PRC } NOT = { is_in_faction_with = PRC } } } add_to_variable = { ms98_mwto_ally_partners = 1 } }
+			if = { limit = { has_global_flag = ms98_ga_am_neutral_pact_BRA country_exists = BRA BRA = { has_capitulated = no NOT = { has_war_with = PRC } NOT = { is_in_faction_with = PRC } } } add_to_variable = { ms98_mwto_ally_partners = 1 } }
+			if = { limit = { has_global_flag = ms98_ga_am_neutral_pact_ARG country_exists = ARG ARG = { has_capitulated = no NOT = { has_war_with = PRC } NOT = { is_in_faction_with = PRC } } } add_to_variable = { ms98_mwto_ally_partners = 1 } }
+			if = { limit = { has_global_flag = ms98_ga_am_neutral_pact_MEX country_exists = MEX MEX = { has_capitulated = no NOT = { has_war_with = PRC } NOT = { is_in_faction_with = PRC } } } add_to_variable = { ms98_mwto_ally_partners = 1 } }
+			if = { limit = { has_global_flag = ms98_ga_am_neutral_pact_CAN country_exists = CAN CAN = { has_capitulated = no NOT = { has_war_with = PRC } NOT = { is_in_faction_with = PRC } } } add_to_variable = { ms98_mwto_ally_partners = 1 } }
+
+			# 2. Eligible Neutral Swing States leaning pro-PRC (>= +15) or Signed Neutral (>= 0)
+			if = {
+				limit = {
+					country_exists = FRA
+					FRA = { has_capitulated = no NOT = { has_war_with = PRC } ms98_mwto_target_is_eligible_neutral = yes }
+					OR = { check_variable = { var = global.ms98_ga_score_FRA value = 15 compare = greater_than_or_equals } AND = { FRA = { has_country_flag = ms98_mwto_neutral_trade_signed } check_variable = { var = global.ms98_ga_score_FRA value = 0 compare = greater_than_or_equals } } }
+				}
+				if = { limit = { FRA = { has_country_flag = ms98_mwto_neutral_trade_signed } } add_to_variable = { ms98_mwto_signed_neutrals = 1 } }
+				else = { add_to_variable = { ms98_mwto_neutral_partners = 1 } }
+			}
+			if = {
+				limit = {
+					country_exists = GER
+					GER = { has_capitulated = no NOT = { has_war_with = PRC } ms98_mwto_target_is_eligible_neutral = yes }
+					OR = { check_variable = { var = global.ms98_ga_score_GER value = 15 compare = greater_than_or_equals } AND = { GER = { has_country_flag = ms98_mwto_neutral_trade_signed } check_variable = { var = global.ms98_ga_score_GER value = 0 compare = greater_than_or_equals } } }
+				}
+				if = { limit = { GER = { has_country_flag = ms98_mwto_neutral_trade_signed } } add_to_variable = { ms98_mwto_signed_neutrals = 1 } }
+				else = { add_to_variable = { ms98_mwto_neutral_partners = 1 } }
+			}
+			if = {
+				limit = {
+					country_exists = ITA
+					ITA = { has_capitulated = no NOT = { has_war_with = PRC } ms98_mwto_target_is_eligible_neutral = yes }
+					OR = { check_variable = { var = global.ms98_ga_score_ITA value = 15 compare = greater_than_or_equals } AND = { ITA = { has_country_flag = ms98_mwto_neutral_trade_signed } check_variable = { var = global.ms98_ga_score_ITA value = 0 compare = greater_than_or_equals } } }
+				}
+				if = { limit = { ITA = { has_country_flag = ms98_mwto_neutral_trade_signed } } add_to_variable = { ms98_mwto_signed_neutrals = 1 } }
+				else = { add_to_variable = { ms98_mwto_neutral_partners = 1 } }
+			}
+			if = {
+				limit = {
+					country_exists = TUR
+					TUR = { has_capitulated = no NOT = { has_war_with = PRC } ms98_mwto_target_is_eligible_neutral = yes }
+					OR = { check_variable = { var = global.ms98_ga_score_TUR value = 15 compare = greater_than_or_equals } AND = { TUR = { has_country_flag = ms98_mwto_neutral_trade_signed } check_variable = { var = global.ms98_ga_score_TUR value = 0 compare = greater_than_or_equals } } }
+				}
+				if = { limit = { TUR = { has_country_flag = ms98_mwto_neutral_trade_signed } } add_to_variable = { ms98_mwto_signed_neutrals = 1 } }
+				else = { add_to_variable = { ms98_mwto_neutral_partners = 1 } }
+			}
+			if = {
+				limit = {
+					country_exists = RAJ
+					RAJ = { has_capitulated = no NOT = { has_war_with = PRC } ms98_mwto_target_is_eligible_neutral = yes }
+					OR = { check_variable = { var = global.ms98_ga_score_RAJ value = 15 compare = greater_than_or_equals } AND = { RAJ = { has_country_flag = ms98_mwto_neutral_trade_signed } check_variable = { var = global.ms98_ga_score_RAJ value = 0 compare = greater_than_or_equals } } }
+				}
+				if = { limit = { RAJ = { has_country_flag = ms98_mwto_neutral_trade_signed } } add_to_variable = { ms98_mwto_signed_neutrals = 1 } }
+				else = { add_to_variable = { ms98_mwto_neutral_partners = 1 } }
+			}
+			if = {
+				limit = {
+					country_exists = PAK
+					PAK = { has_capitulated = no NOT = { has_war_with = PRC } ms98_mwto_target_is_eligible_neutral = yes }
+					OR = { check_variable = { var = global.ms98_ga_score_PAK value = 15 compare = greater_than_or_equals } AND = { PAK = { has_country_flag = ms98_mwto_neutral_trade_signed } check_variable = { var = global.ms98_ga_score_PAK value = 0 compare = greater_than_or_equals } } }
+				}
+				if = { limit = { PAK = { has_country_flag = ms98_mwto_neutral_trade_signed } } add_to_variable = { ms98_mwto_signed_neutrals = 1 } }
+				else = { add_to_variable = { ms98_mwto_neutral_partners = 1 } }
+			}
+			if = {
+				limit = {
+					country_exists = INS
+					INS = { has_capitulated = no NOT = { has_war_with = PRC } ms98_mwto_target_is_eligible_neutral = yes }
+					OR = { check_variable = { var = global.ms98_ga_score_INS value = 15 compare = greater_than_or_equals } AND = { INS = { has_country_flag = ms98_mwto_neutral_trade_signed } check_variable = { var = global.ms98_ga_score_INS value = 0 compare = greater_than_or_equals } } }
+				}
+				if = { limit = { INS = { has_country_flag = ms98_mwto_neutral_trade_signed } } add_to_variable = { ms98_mwto_signed_neutrals = 1 } }
+				else = { add_to_variable = { ms98_mwto_neutral_partners = 1 } }
+			}
+			if = {
+				limit = {
+					country_exists = VIN
+					VIN = { has_capitulated = no NOT = { has_war_with = PRC } ms98_mwto_target_is_eligible_neutral = yes }
+					OR = { check_variable = { var = global.ms98_ga_score_VIN value = 15 compare = greater_than_or_equals } AND = { VIN = { has_country_flag = ms98_mwto_neutral_trade_signed } check_variable = { var = global.ms98_ga_score_VIN value = 0 compare = greater_than_or_equals } } }
+				}
+				if = { limit = { VIN = { has_country_flag = ms98_mwto_neutral_trade_signed } } add_to_variable = { ms98_mwto_signed_neutrals = 1 } }
+				else = { add_to_variable = { ms98_mwto_neutral_partners = 1 } }
+			}
+			if = {
+				limit = {
+					country_exists = KAZ
+					KAZ = { has_capitulated = no NOT = { has_war_with = PRC } ms98_mwto_target_is_eligible_neutral = yes }
+					OR = { check_variable = { var = global.ms98_ga_score_KAZ value = 15 compare = greater_than_or_equals } AND = { KAZ = { has_country_flag = ms98_mwto_neutral_trade_signed } check_variable = { var = global.ms98_ga_score_KAZ value = 0 compare = greater_than_or_equals } } }
+				}
+				if = { limit = { KAZ = { has_country_flag = ms98_mwto_neutral_trade_signed } } add_to_variable = { ms98_mwto_signed_neutrals = 1 } }
+				else = { add_to_variable = { ms98_mwto_neutral_partners = 1 } }
+			}
+			if = {
+				limit = {
+					country_exists = SAU
+					SAU = { has_capitulated = no NOT = { has_war_with = PRC } ms98_mwto_target_is_eligible_neutral = yes }
+					OR = { check_variable = { var = global.ms98_ga_score_SAU value = 15 compare = greater_than_or_equals } AND = { SAU = { has_country_flag = ms98_mwto_neutral_trade_signed } check_variable = { var = global.ms98_ga_score_SAU value = 0 compare = greater_than_or_equals } } }
+				}
+				if = { limit = { SAU = { has_country_flag = ms98_mwto_neutral_trade_signed } } add_to_variable = { ms98_mwto_signed_neutrals = 1 } }
+				else = { add_to_variable = { ms98_mwto_neutral_partners = 1 } }
+			}
+			if = {
+				limit = {
+					country_exists = EGY
+					EGY = { has_capitulated = no NOT = { has_war_with = PRC } ms98_mwto_target_is_eligible_neutral = yes }
+					OR = { check_variable = { var = global.ms98_ga_score_EGY value = 15 compare = greater_than_or_equals } AND = { EGY = { has_country_flag = ms98_mwto_neutral_trade_signed } check_variable = { var = global.ms98_ga_score_EGY value = 0 compare = greater_than_or_equals } } }
+				}
+				if = { limit = { EGY = { has_country_flag = ms98_mwto_neutral_trade_signed } } add_to_variable = { ms98_mwto_signed_neutrals = 1 } }
+				else = { add_to_variable = { ms98_mwto_neutral_partners = 1 } }
+			}
+			if = {
+				limit = {
+					country_exists = SAF
+					SAF = { has_capitulated = no NOT = { has_war_with = PRC } ms98_mwto_target_is_eligible_neutral = yes }
+					OR = { check_variable = { var = global.ms98_ga_score_SAF value = 15 compare = greater_than_or_equals } AND = { SAF = { has_country_flag = ms98_mwto_neutral_trade_signed } check_variable = { var = global.ms98_ga_score_SAF value = 0 compare = greater_than_or_equals } } }
+				}
+				if = { limit = { SAF = { has_country_flag = ms98_mwto_neutral_trade_signed } } add_to_variable = { ms98_mwto_signed_neutrals = 1 } }
+				else = { add_to_variable = { ms98_mwto_neutral_partners = 1 } }
+			}
+			if = {
+				limit = {
+					country_exists = BRA
+					BRA = { has_capitulated = no NOT = { has_war_with = PRC } ms98_mwto_target_is_eligible_neutral = yes }
+					OR = { check_variable = { var = global.ms98_ga_score_BRA value = 15 compare = greater_than_or_equals } AND = { BRA = { has_country_flag = ms98_mwto_neutral_trade_signed } check_variable = { var = global.ms98_ga_score_BRA value = 0 compare = greater_than_or_equals } } }
+				}
+				if = { limit = { BRA = { has_country_flag = ms98_mwto_neutral_trade_signed } } add_to_variable = { ms98_mwto_signed_neutrals = 1 } }
+				else = { add_to_variable = { ms98_mwto_neutral_partners = 1 } }
+			}
+			if = {
+				limit = {
+					country_exists = ARG
+					ARG = { has_capitulated = no NOT = { has_war_with = PRC } ms98_mwto_target_is_eligible_neutral = yes }
+					OR = { check_variable = { var = global.ms98_ga_score_ARG value = 15 compare = greater_than_or_equals } AND = { ARG = { has_country_flag = ms98_mwto_neutral_trade_signed } check_variable = { var = global.ms98_ga_score_ARG value = 0 compare = greater_than_or_equals } } }
+				}
+				if = { limit = { ARG = { has_country_flag = ms98_mwto_neutral_trade_signed } } add_to_variable = { ms98_mwto_signed_neutrals = 1 } }
+				else = { add_to_variable = { ms98_mwto_neutral_partners = 1 } }
+			}
+			if = {
+				limit = {
+					country_exists = MEX
+					MEX = { has_capitulated = no NOT = { has_war_with = PRC } ms98_mwto_target_is_eligible_neutral = yes }
+					OR = { check_variable = { var = global.ms98_ga_score_MEX value = 15 compare = greater_than_or_equals } AND = { MEX = { has_country_flag = ms98_mwto_neutral_trade_signed } check_variable = { var = global.ms98_ga_score_MEX value = 0 compare = greater_than_or_equals } } }
+				}
+				if = { limit = { MEX = { has_country_flag = ms98_mwto_neutral_trade_signed } } add_to_variable = { ms98_mwto_signed_neutrals = 1 } }
+				else = { add_to_variable = { ms98_mwto_neutral_partners = 1 } }
+			}
+			if = {
+				limit = {
+					country_exists = CAN
+					CAN = { has_capitulated = no NOT = { has_war_with = PRC } ms98_mwto_target_is_eligible_neutral = yes }
+					OR = { check_variable = { var = global.ms98_ga_score_CAN value = 15 compare = greater_than_or_equals } AND = { CAN = { has_country_flag = ms98_mwto_neutral_trade_signed } check_variable = { var = global.ms98_ga_score_CAN value = 0 compare = greater_than_or_equals } } }
+				}
+				if = { limit = { CAN = { has_country_flag = ms98_mwto_neutral_trade_signed } } add_to_variable = { ms98_mwto_signed_neutrals = 1 } }
+				else = { add_to_variable = { ms98_mwto_neutral_partners = 1 } }
+			}
+
+			set_variable = { ms98_mwto_total_partners = ms98_mwto_ally_partners }
+			add_to_variable = { ms98_mwto_total_partners = ms98_mwto_signed_neutrals }
+			add_to_variable = { ms98_mwto_total_partners = ms98_mwto_neutral_partners }
+
+			# 3. Compute Monthly MWTO Trade Revenue & Scaling Dynamic Modifier when founded
+			if = {
+				limit = { has_global_flag = ms98_mwto_founded }
+				if = {
+					limit = { check_variable = { var = ms98_mwto_tier value = 1 compare = less_than } }
+					set_variable = { ms98_mwto_tier = 1 }
+				}
+
+				set_temp_variable = { t_ally = ms98_mwto_ally_partners }
+				clamp_temp_variable = { var = t_ally min = 0 max = 24 }
+				set_temp_variable = { t_signed = ms98_mwto_signed_neutrals }
+				clamp_temp_variable = { var = t_signed min = 0 max = 16 }
+				set_temp_variable = { t_lean = ms98_mwto_neutral_partners }
+				clamp_temp_variable = { var = t_lean min = 0 max = 16 }
+
+				if = {
+					limit = { check_variable = { var = ms98_mwto_tier value = 3 compare = greater_than_or_equals } }
+					multiply_temp_variable = { t_ally = 2.40 }
+					multiply_temp_variable = { t_signed = 1.75 }
+					multiply_temp_variable = { t_lean = 1.25 }
+				}
+				else_if = {
+					limit = { check_variable = { var = ms98_mwto_tier value = 2 compare = greater_than_or_equals } }
+					multiply_temp_variable = { t_ally = 1.80 }
+					multiply_temp_variable = { t_signed = 1.35 }
+					multiply_temp_variable = { t_lean = 0.95 }
+				}
+				else = {
+					multiply_temp_variable = { t_ally = 1.20 }
+					multiply_temp_variable = { t_signed = 1.00 }
+					multiply_temp_variable = { t_lean = 0.65 }
+				}
+
+				set_variable = { ms98_mwto_trade_income = t_ally }
+				add_to_variable = { ms98_mwto_trade_income = t_signed }
+				add_to_variable = { ms98_mwto_trade_income = t_lean }
+
+				set_temp_variable = { t_eff = ms98_mwto_total_partners }
+				clamp_temp_variable = { var = t_eff min = 0 max = 24 }
+
+				set_variable = { ms98_mwto_dm_cg = t_eff }
+				multiply_variable = { ms98_mwto_dm_cg = -0.0075 }
+				clamp_variable = { var = ms98_mwto_dm_cg min = -0.18 max = 0 }
+
+				set_variable = { ms98_mwto_dm_build = t_eff }
+				multiply_variable = { ms98_mwto_dm_build = 0.008 }
+				clamp_variable = { var = ms98_mwto_dm_build min = 0 max = 0.20 }
+
+				set_variable = { ms98_mwto_dm_res = t_eff }
+				multiply_variable = { ms98_mwto_dm_res = 0.010 }
+				clamp_variable = { var = ms98_mwto_dm_res min = 0 max = 0.24 }
+
+				set_variable = { ms98_mwto_dm_trade = t_eff }
+				multiply_variable = { ms98_mwto_dm_trade = 0.030 }
+				clamp_variable = { var = ms98_mwto_dm_trade min = 0 max = 0.72 }
+
+				set_variable = { ms98_mwto_dm_factory = t_eff }
+				multiply_variable = { ms98_mwto_dm_factory = 0.005 }
+				clamp_variable = { var = ms98_mwto_dm_factory min = 0 max = 0.12 }
+
+				if = {
+					limit = { NOT = { has_dynamic_modifier = { modifier = ms98_mwto_trade_bloc_dm } } }
+					add_dynamic_modifier = { modifier = ms98_mwto_trade_bloc_dm }
+				}
+			}
+		}
+	}
+}
+
+ms98_mwto_boost_target_swing_8 = {
+	if = { limit = { tag = FRA } add_to_variable = { global.ms98_ga_score_FRA = 8 } }
+	else_if = { limit = { tag = GER } add_to_variable = { global.ms98_ga_score_GER = 8 } }
+	else_if = { limit = { tag = ITA } add_to_variable = { global.ms98_ga_score_ITA = 8 } }
+	else_if = { limit = { tag = TUR } add_to_variable = { global.ms98_ga_score_TUR = 8 } }
+	else_if = { limit = { tag = RAJ } add_to_variable = { global.ms98_ga_score_RAJ = 8 } }
+	else_if = { limit = { tag = PAK } add_to_variable = { global.ms98_ga_score_PAK = 8 } }
+	else_if = { limit = { tag = INS } add_to_variable = { global.ms98_ga_score_INS = 8 } }
+	else_if = { limit = { tag = VIN } add_to_variable = { global.ms98_ga_score_VIN = 8 } }
+	else_if = { limit = { tag = KAZ } add_to_variable = { global.ms98_ga_score_KAZ = 8 } }
+	else_if = { limit = { tag = SAU } add_to_variable = { global.ms98_ga_score_SAU = 8 } }
+	else_if = { limit = { tag = EGY } add_to_variable = { global.ms98_ga_score_EGY = 8 } }
+	else_if = { limit = { tag = SAF } add_to_variable = { global.ms98_ga_score_SAF = 8 } }
+	else_if = { limit = { tag = BRA } add_to_variable = { global.ms98_ga_score_BRA = 8 } }
+	else_if = { limit = { tag = ARG } add_to_variable = { global.ms98_ga_score_ARG = 8 } }
+	else_if = { limit = { tag = MEX } add_to_variable = { global.ms98_ga_score_MEX = 8 } }
+	else_if = { limit = { tag = CAN } add_to_variable = { global.ms98_ga_score_CAN = 8 } }
+}
+
+ms98_mwto_boost_friendly_neutrals_4 = {
+	if = { limit = { check_variable = { var = global.ms98_ga_score_FRA value = 15 compare = greater_than_or_equals } check_variable = { var = global.ms98_ga_score_FRA value = 100 compare = less_than } } add_to_variable = { global.ms98_ga_score_FRA = 4 } }
+	if = { limit = { check_variable = { var = global.ms98_ga_score_GER value = 15 compare = greater_than_or_equals } check_variable = { var = global.ms98_ga_score_GER value = 100 compare = less_than } } add_to_variable = { global.ms98_ga_score_GER = 4 } }
+	if = { limit = { check_variable = { var = global.ms98_ga_score_ITA value = 15 compare = greater_than_or_equals } check_variable = { var = global.ms98_ga_score_ITA value = 100 compare = less_than } } add_to_variable = { global.ms98_ga_score_ITA = 4 } }
+	if = { limit = { check_variable = { var = global.ms98_ga_score_TUR value = 15 compare = greater_than_or_equals } check_variable = { var = global.ms98_ga_score_TUR value = 100 compare = less_than } } add_to_variable = { global.ms98_ga_score_TUR = 4 } }
+	if = { limit = { check_variable = { var = global.ms98_ga_score_RAJ value = 15 compare = greater_than_or_equals } check_variable = { var = global.ms98_ga_score_RAJ value = 100 compare = less_than } } add_to_variable = { global.ms98_ga_score_RAJ = 4 } }
+	if = { limit = { check_variable = { var = global.ms98_ga_score_PAK value = 15 compare = greater_than_or_equals } check_variable = { var = global.ms98_ga_score_PAK value = 100 compare = less_than } } add_to_variable = { global.ms98_ga_score_PAK = 4 } }
+	if = { limit = { check_variable = { var = global.ms98_ga_score_INS value = 15 compare = greater_than_or_equals } check_variable = { var = global.ms98_ga_score_INS value = 100 compare = less_than } } add_to_variable = { global.ms98_ga_score_INS = 4 } }
+	if = { limit = { check_variable = { var = global.ms98_ga_score_VIN value = 15 compare = greater_than_or_equals } check_variable = { var = global.ms98_ga_score_VIN value = 100 compare = less_than } } add_to_variable = { global.ms98_ga_score_VIN = 4 } }
+	if = { limit = { check_variable = { var = global.ms98_ga_score_KAZ value = 15 compare = greater_than_or_equals } check_variable = { var = global.ms98_ga_score_KAZ value = 100 compare = less_than } } add_to_variable = { global.ms98_ga_score_KAZ = 4 } }
+	if = { limit = { check_variable = { var = global.ms98_ga_score_SAU value = 15 compare = greater_than_or_equals } check_variable = { var = global.ms98_ga_score_SAU value = 100 compare = less_than } } add_to_variable = { global.ms98_ga_score_SAU = 4 } }
+	if = { limit = { check_variable = { var = global.ms98_ga_score_EGY value = 15 compare = greater_than_or_equals } check_variable = { var = global.ms98_ga_score_EGY value = 100 compare = less_than } } add_to_variable = { global.ms98_ga_score_EGY = 4 } }
+	if = { limit = { check_variable = { var = global.ms98_ga_score_SAF value = 15 compare = greater_than_or_equals } check_variable = { var = global.ms98_ga_score_SAF value = 100 compare = less_than } } add_to_variable = { global.ms98_ga_score_SAF = 4 } }
+	if = { limit = { check_variable = { var = global.ms98_ga_score_BRA value = 15 compare = greater_than_or_equals } check_variable = { var = global.ms98_ga_score_BRA value = 100 compare = less_than } } add_to_variable = { global.ms98_ga_score_BRA = 4 } }
+	if = { limit = { check_variable = { var = global.ms98_ga_score_ARG value = 15 compare = greater_than_or_equals } check_variable = { var = global.ms98_ga_score_ARG value = 100 compare = less_than } } add_to_variable = { global.ms98_ga_score_ARG = 4 } }
+	if = { limit = { check_variable = { var = global.ms98_ga_score_MEX value = 15 compare = greater_than_or_equals } check_variable = { var = global.ms98_ga_score_MEX value = 100 compare = less_than } } add_to_variable = { global.ms98_ga_score_MEX = 4 } }
+	if = { limit = { check_variable = { var = global.ms98_ga_score_CAN value = 15 compare = greater_than_or_equals } check_variable = { var = global.ms98_ga_score_CAN value = 100 compare = less_than } } add_to_variable = { global.ms98_ga_score_CAN = 4 } }
 }

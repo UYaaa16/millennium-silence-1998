@@ -30,3 +30,23 @@ NDefines.NAI.MIN_INVASION_PLAN_VALUE_TO_EXECUTE = 0.10
 NDefines.NAI.MIN_INVASION_ORG_FACTOR_TO_EXECUTE = 0.30
 NDefines.NAI.FAILED_INVASION_AVOID_DURATION = 20
 NDefines.NAI.NAVAL_INVADED_AREA_PRIO_MULT = 2.0
+
+-- Land & air combat pacing, armor deflection, and attrition tuning
+NDefines.NMilitary.LAND_COMBAT_STR_DICE_SIZE = 2                   -- nr of damage dice (used by ground to ground)
+NDefines.NMilitary.LAND_COMBAT_ORG_DICE_SIZE = 3                   -- nr of damage dice (used by ground to ground)
+NDefines.NMilitary.LAND_COMBAT_STR_ARMOR_ON_SOFT_DICE_SIZE = 1     -- extra damage dice if our armor outclasses enemy
+NDefines.NMilitary.LAND_COMBAT_ORG_ARMOR_ON_SOFT_DICE_SIZE = 3     -- extra damage dice if our armor outclasses enemy
+NDefines.NMilitary.LAND_AIR_COMBAT_STR_DICE_SIZE = 1               -- nr of damage dice (used by air to ground)
+NDefines.NMilitary.LAND_AIR_COMBAT_ORG_DICE_SIZE = 3               -- nr of damage dice (used by air to ground)
+NDefines.NMilitary.LAND_COMBAT_STR_DAMAGE_MODIFIER = 0.060         -- global damage modifier... but some equipment is returned at end of battles see : EQUIPMENT_COMBAT_LOSS_FACTOR
+NDefines.NMilitary.LAND_COMBAT_ORG_DAMAGE_MODIFIER = 0.033         -- global damage modifier
+NDefines.NMilitary.LAND_AIR_COMBAT_STR_DAMAGE_MODIFIER = 0.025     -- air global strength damage modifier
+NDefines.NMilitary.LAND_AIR_COMBAT_ORG_DAMAGE_MODIFIER = 0.025     -- air global organization damage modifier
+NDefines.NMilitary.LAND_AIR_COMBAT_MAX_PLANES_PER_ENEMY_WIDTH = 3  -- how many CAS/TAC can enter a combat depending on enemy width there
+NDefines.NMilitary.LAND_COMBAT_STR_ARMOR_DEFLECTION_FACTOR = 0.25  -- damage reduction if armor outclassing enemy
+NDefines.NMilitary.LAND_COMBAT_ORG_ARMOR_DEFLECTION_FACTOR = 0.25  -- damage reduction if armor outclassing enemy
+NDefines.NMilitary.LAND_COMBAT_COLLATERAL_FORT_FACTOR = 0.005      -- Factor to scale collateral damage to forts with.
+NDefines.NMilitary.LAND_COMBAT_COLLATERAL_INFRA_FACTOR = 0.0022    -- Factor to scale collateral damage to infra with.
+NDefines.NMilitary.LAND_COMBAT_FORT_DAMAGE_CHANCE = 5              -- chance to get a hit to damage on forts. (out of 100)
+NDefines.NMilitary.ATTRITION_DAMAGE_ORG = 0.08                     -- damage from attrition to Organisation
+NDefines.NMilitary.ATTRITION_EQUIPMENT_LOSS_CHANCE = 0.005         -- Chance for loosing equipment when suffer attrition. Scaled up the stronger attrition is. Then scaled down by equipment reliability.

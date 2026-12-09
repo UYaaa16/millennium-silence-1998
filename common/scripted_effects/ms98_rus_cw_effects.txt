@@ -187,6 +187,8 @@ ms98_rus_cw_launch_red_moscow = {
 				size = 0.48
 				keep_unit_leaders_trigger = { always = no }
 			}
+			load_focus_tree = { tree = sov_ms98_red_cw_focus_tree keep_completed = no }
+			set_country_flag = ms98_sov_red_cw_tree_active
 			mark_focus_tree_layout_dirty = yes
 		}
 
@@ -352,7 +354,8 @@ ms98_rus_cw_launch_black_moscow = {
 					count = 12
 				}
 			}
-			load_focus_tree = { tree = sov_ms98_focus_tree keep_completed = yes }
+			load_focus_tree = { tree = sov_ms98_red_cw_focus_tree keep_completed = no }
+			set_country_flag = ms98_sov_red_cw_tree_active
 			mark_focus_tree_layout_dirty = yes
 		}
 
@@ -461,16 +464,15 @@ ms98_rus_cw_finalize_winner = {
 					democratic = 4
 				}
 				if = {
-					limit = { NOT = { has_idea = ms98_sov_second_communist_idea } }
-					add_ideas = ms98_sov_second_communist_idea
-				}
-				add_stability = 0.15
-				add_war_support = 0.10
-				if = {
-					limit = { NOT = { tag = SOV } }
-					load_focus_tree = { tree = sov_ms98_focus_tree keep_completed = yes }
+					limit = { NOT = { has_country_flag = ms98_sov_red_act2_unlocked } }
+					load_focus_tree = { tree = sov_ms98_red_cw_focus_tree keep_completed = no }
+					set_country_flag = ms98_sov_red_cw_tree_active
 				}
 				mark_focus_tree_layout_dirty = yes
+				if = {
+					limit = { NOT = { has_country_flag = ms98_sov_red_era_returned_fired } }
+					country_event = { id = ms98_rus_red.1 }
+				}
 				news_event = { id = ms98_rus_cw.6 }
 				if = {
 					limit = {
@@ -612,6 +614,10 @@ ms98_rus_cw_enforce_no_full_annex = {
 						NOT = { state = 329 }
 					}
 					owner = {
+						NOT = { has_country_flag = ms98_is_pw2_bingtuan_subject }
+						NOT = { tag = YAK }
+						NOT = { tag = KAZ }
+						NOT = { tag = FER }
 						OR = {
 							tag = PRC
 							is_subject_of = PRC
@@ -675,6 +681,10 @@ ms98_rus_cw_enforce_no_full_annex = {
 							NOT = { state = 329 }
 						}
 						owner = {
+							NOT = { has_country_flag = ms98_is_pw2_bingtuan_subject }
+							NOT = { tag = YAK }
+							NOT = { tag = KAZ }
+							NOT = { tag = FER }
 							OR = {
 								tag = PRC
 								is_subject_of = PRC
@@ -707,6 +717,10 @@ ms98_rus_cw_enforce_no_full_annex = {
 							NOT = { state = 329 }
 						}
 						owner = {
+							NOT = { has_country_flag = ms98_is_pw2_bingtuan_subject }
+							NOT = { tag = YAK }
+							NOT = { tag = KAZ }
+							NOT = { tag = FER }
 							OR = {
 								tag = PRC
 								is_subject_of = PRC

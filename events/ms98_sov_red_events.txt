@@ -1,0 +1,93 @@
+add_namespace = ms98_rus_red
+
+# 1. 伟大的俄罗斯红色时代归来（内战结束后清除全部旧Buff，施加8大Debuff，弹出第二幕国策树并开启中俄外东北谈判）
+country_event = {
+	id = ms98_rus_red.1
+	title = ms98_rus_red.1.t
+	desc = ms98_rus_red.1.d
+	picture = GFX_report_event_ms98_parade50
+	is_triggered_only = yes
+
+	immediate = {
+		hidden_effect = {
+			set_country_flag = ms98_sov_red_era_returned_fired
+		}
+	}
+
+	option = {
+		name = ms98_rus_red.1.a
+		ai_chance = { factor = 100 }
+		ms98_sov_red_clear_all_old_buffs = yes
+		ms98_sov_red_apply_eight_debuffs = yes
+		clr_country_flag = ms98_sov_red_cw_tree_active
+		set_country_flag = ms98_sov_red_act2_unlocked
+		load_focus_tree = { tree = sov_ms98_red_act2_focus_tree keep_completed = no }
+		mark_focus_tree_layout_dirty = yes
+		set_country_flag = ms98_sov_red_om_negotiation_active
+		set_variable = { ms98_sov_red_om_progress = 5 }
+		set_variable = { ms98_sov_red_prc_aid_taken = 0 }
+		custom_effect_tooltip = ms98_rus_red_1_unlock_tt
+	}
+}
+
+# 2. 外东北谈判突破85%：莫斯科艰难收回外东北六省
+country_event = {
+	id = ms98_rus_red.2
+	title = ms98_rus_red.2.t
+	desc = ms98_rus_red.2.d
+	picture = GFX_report_event_ms98_belgrade
+	is_triggered_only = yes
+
+	option = {
+		name = ms98_rus_red.2.a
+		ai_chance = { factor = 100 }
+		add_political_power = 100
+		add_stability = 0.05
+		add_war_support = 0.05
+	}
+}
+
+# 3. 中国视角：红色俄罗斯在谈判桌上突破85%门槛，外东北六省移交莫斯科
+country_event = {
+	id = ms98_rus_red.3
+	title = ms98_rus_red.3.t
+	desc = ms98_rus_red.3.d
+	picture = GFX_report_event_ms98_newsfit_parade50
+	is_triggered_only = yes
+
+	option = {
+		name = ms98_rus_red.3.a
+		ai_chance = { factor = 100 }
+		add_political_power = -50
+	}
+}
+
+# 4. 第二幕三大分支汇合：红星重耀欧亚，开启欧陆战争分支
+country_event = {
+	id = ms98_rus_red.4
+	title = ms98_rus_red.4.t
+	desc = ms98_rus_red.4.d
+	picture = GFX_report_event_ms98_news_rus_nato
+	is_triggered_only = yes
+
+	option = {
+		name = ms98_rus_red.4.a
+		ai_chance = { factor = 100 }
+		add_political_power = 80
+		add_war_support = 0.05
+	}
+}
+
+# 5. 全球新闻：红色风暴席卷欧陆——第二苏维埃发动西进决战
+news_event = {
+	id = ms98_rus_red.5
+	title = ms98_rus_red.5.t
+	desc = ms98_rus_red.5.d
+	picture = GFX_report_event_ms98_newsfit_belgrade
+	major = yes
+	is_triggered_only = yes
+
+	option = {
+		name = ms98_rus_red.5.a
+	}
+}

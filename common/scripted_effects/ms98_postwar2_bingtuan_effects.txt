@@ -33,9 +33,9 @@ ms98_pw2_create_jap_protectorate = {
 	if = { limit = { NOT = { has_global_flag = ms98_pw2_jap_corps_done } }
 		set_global_flag = ms98_pw2_jap_corps_done
 		JAP = {
-			if = { limit = { has_war_with = PRC } white_peace = PRC }
-			if = { limit = { is_in_faction = yes } leave_faction = yes }
-			if = { limit = { is_subject = yes } PRC = { end_puppet = PREV } }
+			every_enemy_country = { white_peace = PREV }
+			if = { limit = { is_subject = yes NOT = { is_subject_of = PRC } } overlord = { end_puppet = PREV } }
+			if = { limit = { is_in_faction = yes NOT = { is_in_faction_with = PRC } } leave_faction = yes }
 		}
 		every_state = {
 			limit = {
@@ -44,6 +44,10 @@ ms98_pw2_create_jap_protectorate = {
 			set_demilitarized_zone = no
 			add_core_of = JAP
 			if = { limit = { NOT = { is_owned_by = JAP } } JAP = { transfer_state = PREV } }
+		}
+		PRC = {
+			if = { limit = { NOT = { has_subject = JAP } } puppet = JAP }
+			if = { limit = { is_faction_leader = yes } add_to_faction = JAP }
 		}
 		JAP = {
 			if = { limit = { 282 = { is_owned_by = JAP } } set_capital = { state = 282 } }
@@ -59,10 +63,6 @@ ms98_pw2_create_jap_protectorate = {
 			set_country_flag = ms98_is_pw2_bingtuan_subject
 			if = { limit = { NOT = { has_idea = ms98_pw2_industrial_protectorate_idea } } add_ideas = ms98_pw2_industrial_protectorate_idea }
 		}
-		PRC = {
-			puppet = JAP
-			if = { limit = { is_faction_leader = yes } add_to_faction = JAP }
-		}
 		add_to_variable = { var = global.ms98_pw2_corps_count value = 1 }
 		ms98_pw2_refresh_corps_network = yes
 	}
@@ -73,8 +73,9 @@ ms98_pw2_create_pac_bingtuan = {
 	if = { limit = { NOT = { has_global_flag = ms98_pw2_pac_corps_done } }
 		set_global_flag = ms98_pw2_pac_corps_done
 		GUM = {
-			if = { limit = { has_war_with = PRC } white_peace = PRC }
-			if = { limit = { is_in_faction = yes } leave_faction = yes }
+			every_enemy_country = { white_peace = PREV }
+			if = { limit = { is_subject = yes NOT = { is_subject_of = PRC } } overlord = { end_puppet = PREV } }
+			if = { limit = { is_in_faction = yes NOT = { is_in_faction_with = PRC } } leave_faction = yes }
 		}
 		every_state = {
 			limit = {
@@ -83,6 +84,10 @@ ms98_pw2_create_pac_bingtuan = {
 			set_demilitarized_zone = no
 			add_core_of = GUM
 			if = { limit = { NOT = { is_owned_by = GUM } } GUM = { transfer_state = PREV } }
+		}
+		PRC = {
+			if = { limit = { NOT = { has_subject = GUM } } puppet = GUM }
+			if = { limit = { is_faction_leader = yes } add_to_faction = GUM }
 		}
 		GUM = {
 			if = { limit = { 638 = { is_owned_by = GUM } } set_capital = { state = 638 } }
@@ -98,10 +103,6 @@ ms98_pw2_create_pac_bingtuan = {
 			set_country_flag = ms98_is_pw2_bingtuan_subject
 			if = { limit = { NOT = { has_idea = ms98_pw2_maritime_bingtuan_idea } } add_ideas = ms98_pw2_maritime_bingtuan_idea }
 		}
-		PRC = {
-			puppet = GUM
-			if = { limit = { is_faction_leader = yes } add_to_faction = GUM }
-		}
 		add_to_variable = { var = global.ms98_pw2_corps_count value = 1 }
 		ms98_pw2_refresh_corps_network = yes
 	}
@@ -112,8 +113,9 @@ ms98_pw2_create_haw_bingtuan = {
 	if = { limit = { NOT = { has_global_flag = ms98_pw2_haw_corps_done } }
 		set_global_flag = ms98_pw2_haw_corps_done
 		HAW = {
-			if = { limit = { has_war_with = PRC } white_peace = PRC }
-			if = { limit = { is_in_faction = yes } leave_faction = yes }
+			every_enemy_country = { white_peace = PREV }
+			if = { limit = { is_subject = yes NOT = { is_subject_of = PRC } } overlord = { end_puppet = PREV } }
+			if = { limit = { is_in_faction = yes NOT = { is_in_faction_with = PRC } } leave_faction = yes }
 		}
 		every_state = {
 			limit = {
@@ -122,6 +124,10 @@ ms98_pw2_create_haw_bingtuan = {
 			set_demilitarized_zone = no
 			add_core_of = HAW
 			if = { limit = { NOT = { is_owned_by = HAW } } HAW = { transfer_state = PREV } }
+		}
+		PRC = {
+			if = { limit = { NOT = { has_subject = HAW } } puppet = HAW }
+			if = { limit = { is_faction_leader = yes } add_to_faction = HAW }
 		}
 		HAW = {
 			if = { limit = { 629 = { is_owned_by = HAW } } set_capital = { state = 629 } }
@@ -137,10 +143,6 @@ ms98_pw2_create_haw_bingtuan = {
 			set_country_flag = ms98_is_pw2_bingtuan_subject
 			if = { limit = { NOT = { has_idea = ms98_pw2_maritime_bingtuan_idea } } add_ideas = ms98_pw2_maritime_bingtuan_idea }
 		}
-		PRC = {
-			puppet = HAW
-			if = { limit = { is_faction_leader = yes } add_to_faction = HAW }
-		}
 		add_to_variable = { var = global.ms98_pw2_corps_count value = 1 }
 		ms98_pw2_refresh_corps_network = yes
 	}
@@ -151,8 +153,9 @@ ms98_pw2_create_sib_bingtuan = {
 	if = { limit = { NOT = { has_global_flag = ms98_pw2_sib_corps_done } }
 		set_global_flag = ms98_pw2_sib_corps_done
 		YAK = {
-			if = { limit = { has_war_with = PRC } white_peace = PRC }
-			if = { limit = { is_in_faction = yes } leave_faction = yes }
+			every_enemy_country = { white_peace = PREV }
+			if = { limit = { is_subject = yes NOT = { is_subject_of = PRC } } overlord = { end_puppet = PREV } }
+			if = { limit = { is_in_faction = yes NOT = { is_in_faction_with = PRC } } leave_faction = yes }
 		}
 		every_state = {
 			limit = {
@@ -161,6 +164,10 @@ ms98_pw2_create_sib_bingtuan = {
 			set_demilitarized_zone = no
 			add_core_of = YAK
 			if = { limit = { NOT = { is_owned_by = YAK } } YAK = { transfer_state = PREV } }
+		}
+		PRC = {
+			if = { limit = { NOT = { has_subject = YAK } } puppet = YAK }
+			if = { limit = { is_faction_leader = yes } add_to_faction = YAK }
 		}
 		YAK = {
 			if = { limit = { 574 = { is_owned_by = YAK } } set_capital = { state = 574 } }
@@ -176,10 +183,6 @@ ms98_pw2_create_sib_bingtuan = {
 			set_country_flag = ms98_is_pw2_bingtuan_subject
 			if = { limit = { NOT = { has_idea = ms98_pw2_frontier_bingtuan_idea } } add_ideas = ms98_pw2_frontier_bingtuan_idea }
 		}
-		PRC = {
-			puppet = YAK
-			if = { limit = { is_faction_leader = yes } add_to_faction = YAK }
-		}
 		add_to_variable = { var = global.ms98_pw2_corps_count value = 1 }
 		ms98_pw2_refresh_corps_network = yes
 	}
@@ -190,8 +193,9 @@ ms98_pw2_create_cas_bingtuan = {
 	if = { limit = { NOT = { has_global_flag = ms98_pw2_cas_corps_done } }
 		set_global_flag = ms98_pw2_cas_corps_done
 		KAZ = {
-			if = { limit = { has_war_with = PRC } white_peace = PRC }
-			if = { limit = { is_in_faction = yes } leave_faction = yes }
+			every_enemy_country = { white_peace = PREV }
+			if = { limit = { is_subject = yes NOT = { is_subject_of = PRC } } overlord = { end_puppet = PREV } }
+			if = { limit = { is_in_faction = yes NOT = { is_in_faction_with = PRC } } leave_faction = yes }
 		}
 		every_state = {
 			limit = {
@@ -200,6 +204,10 @@ ms98_pw2_create_cas_bingtuan = {
 			set_demilitarized_zone = no
 			add_core_of = KAZ
 			if = { limit = { NOT = { is_owned_by = KAZ } } KAZ = { transfer_state = PREV } }
+		}
+		PRC = {
+			if = { limit = { NOT = { has_subject = KAZ } } puppet = KAZ }
+			if = { limit = { is_faction_leader = yes } add_to_faction = KAZ }
 		}
 		KAZ = {
 			if = { limit = { 590 = { is_owned_by = KAZ } } set_capital = { state = 590 } }
@@ -215,10 +223,6 @@ ms98_pw2_create_cas_bingtuan = {
 			set_country_flag = ms98_is_pw2_bingtuan_subject
 			if = { limit = { NOT = { has_idea = ms98_pw2_frontier_bingtuan_idea } } add_ideas = ms98_pw2_frontier_bingtuan_idea }
 		}
-		PRC = {
-			puppet = KAZ
-			if = { limit = { is_faction_leader = yes } add_to_faction = KAZ }
-		}
 		add_to_variable = { var = global.ms98_pw2_corps_count value = 1 }
 		ms98_pw2_refresh_corps_network = yes
 	}
@@ -229,8 +233,9 @@ ms98_pw2_create_phi_bingtuan = {
 	if = { limit = { NOT = { has_global_flag = ms98_pw2_phi_corps_done } }
 		set_global_flag = ms98_pw2_phi_corps_done
 		PHI = {
-			if = { limit = { has_war_with = PRC } white_peace = PRC }
-			if = { limit = { is_in_faction = yes } leave_faction = yes }
+			every_enemy_country = { white_peace = PREV }
+			if = { limit = { is_subject = yes NOT = { is_subject_of = PRC } } overlord = { end_puppet = PREV } }
+			if = { limit = { is_in_faction = yes NOT = { is_in_faction_with = PRC } } leave_faction = yes }
 		}
 		every_state = {
 			limit = {
@@ -239,6 +244,10 @@ ms98_pw2_create_phi_bingtuan = {
 			set_demilitarized_zone = no
 			add_core_of = PHI
 			if = { limit = { NOT = { is_owned_by = PHI } } PHI = { transfer_state = PREV } }
+		}
+		PRC = {
+			if = { limit = { NOT = { has_subject = PHI } } puppet = PHI }
+			if = { limit = { is_faction_leader = yes } add_to_faction = PHI }
 		}
 		PHI = {
 			if = { limit = { 327 = { is_owned_by = PHI } } set_capital = { state = 327 } }
@@ -254,10 +263,6 @@ ms98_pw2_create_phi_bingtuan = {
 			set_country_flag = ms98_is_pw2_bingtuan_subject
 			if = { limit = { NOT = { has_idea = ms98_pw2_maritime_bingtuan_idea } } add_ideas = ms98_pw2_maritime_bingtuan_idea }
 		}
-		PRC = {
-			puppet = PHI
-			if = { limit = { is_faction_leader = yes } add_to_faction = PHI }
-		}
 		add_to_variable = { var = global.ms98_pw2_corps_count value = 1 }
 		ms98_pw2_refresh_corps_network = yes
 	}
@@ -268,8 +273,9 @@ ms98_pw2_create_mal_protectorate = {
 	if = { limit = { NOT = { has_global_flag = ms98_pw2_mal_corps_done } }
 		set_global_flag = ms98_pw2_mal_corps_done
 		MAL = {
-			if = { limit = { has_war_with = PRC } white_peace = PRC }
-			if = { limit = { is_in_faction = yes } leave_faction = yes }
+			every_enemy_country = { white_peace = PREV }
+			if = { limit = { is_subject = yes NOT = { is_subject_of = PRC } } overlord = { end_puppet = PREV } }
+			if = { limit = { is_in_faction = yes NOT = { is_in_faction_with = PRC } } leave_faction = yes }
 		}
 		every_state = {
 			limit = {
@@ -286,6 +292,10 @@ ms98_pw2_create_mal_protectorate = {
 				if = { limit = { NOT = { is_owned_by = MAL } } MAL = { transfer_state = PREV } }
 			}
 		}
+		PRC = {
+			if = { limit = { NOT = { has_subject = MAL } } puppet = MAL }
+			if = { limit = { is_faction_leader = yes } add_to_faction = MAL }
+		}
 		MAL = {
 			if = { limit = { 336 = { is_owned_by = MAL } } set_capital = { state = 336 } }
 			set_politics = { ruling_party = communism elections_allowed = no }
@@ -300,10 +310,6 @@ ms98_pw2_create_mal_protectorate = {
 			set_country_flag = ms98_is_pw2_bingtuan_subject
 			if = { limit = { NOT = { has_idea = ms98_pw2_industrial_protectorate_idea } } add_ideas = ms98_pw2_industrial_protectorate_idea }
 		}
-		PRC = {
-			puppet = MAL
-			if = { limit = { is_faction_leader = yes } add_to_faction = MAL }
-		}
 		add_to_variable = { var = global.ms98_pw2_corps_count value = 1 }
 		ms98_pw2_refresh_corps_network = yes
 	}
@@ -314,8 +320,9 @@ ms98_pw2_create_ast_bingtuan = {
 	if = { limit = { NOT = { has_global_flag = ms98_pw2_ast_corps_done } }
 		set_global_flag = ms98_pw2_ast_corps_done
 		AST = {
-			if = { limit = { has_war_with = PRC } white_peace = PRC }
-			if = { limit = { is_in_faction = yes } leave_faction = yes }
+			every_enemy_country = { white_peace = PREV }
+			if = { limit = { is_subject = yes NOT = { is_subject_of = PRC } } overlord = { end_puppet = PREV } }
+			if = { limit = { is_in_faction = yes NOT = { is_in_faction_with = PRC } } leave_faction = yes }
 		}
 		every_state = {
 			limit = {
@@ -324,6 +331,10 @@ ms98_pw2_create_ast_bingtuan = {
 			set_demilitarized_zone = no
 			add_core_of = AST
 			if = { limit = { NOT = { is_owned_by = AST } } AST = { transfer_state = PREV } }
+		}
+		PRC = {
+			if = { limit = { NOT = { has_subject = AST } } puppet = AST }
+			if = { limit = { is_faction_leader = yes } add_to_faction = AST }
 		}
 		AST = {
 			if = { limit = { 285 = { is_owned_by = AST } } set_capital = { state = 285 } }
@@ -339,10 +350,6 @@ ms98_pw2_create_ast_bingtuan = {
 			set_country_flag = ms98_is_pw2_bingtuan_subject
 			if = { limit = { NOT = { has_idea = ms98_pw2_frontier_bingtuan_idea } } add_ideas = ms98_pw2_frontier_bingtuan_idea }
 		}
-		PRC = {
-			puppet = AST
-			if = { limit = { is_faction_leader = yes } add_to_faction = AST }
-		}
 		add_to_variable = { var = global.ms98_pw2_corps_count value = 1 }
 		ms98_pw2_refresh_corps_network = yes
 	}
@@ -353,8 +360,9 @@ ms98_pw2_create_ala_bingtuan = {
 	if = { limit = { NOT = { has_global_flag = ms98_pw2_ala_corps_done } }
 		set_global_flag = ms98_pw2_ala_corps_done
 		ALT = {
-			if = { limit = { has_war_with = PRC } white_peace = PRC }
-			if = { limit = { is_in_faction = yes } leave_faction = yes }
+			every_enemy_country = { white_peace = PREV }
+			if = { limit = { is_subject = yes NOT = { is_subject_of = PRC } } overlord = { end_puppet = PREV } }
+			if = { limit = { is_in_faction = yes NOT = { is_in_faction_with = PRC } } leave_faction = yes }
 		}
 		every_state = {
 			limit = {
@@ -363,6 +371,10 @@ ms98_pw2_create_ala_bingtuan = {
 			set_demilitarized_zone = no
 			add_core_of = ALT
 			if = { limit = { NOT = { is_owned_by = ALT } } ALT = { transfer_state = PREV } }
+		}
+		PRC = {
+			if = { limit = { NOT = { has_subject = ALT } } puppet = ALT }
+			if = { limit = { is_faction_leader = yes } add_to_faction = ALT }
 		}
 		ALT = {
 			if = { limit = { 463 = { is_owned_by = ALT } } set_capital = { state = 463 } }
@@ -378,10 +390,6 @@ ms98_pw2_create_ala_bingtuan = {
 			set_country_flag = ms98_is_pw2_bingtuan_subject
 			if = { limit = { NOT = { has_idea = ms98_pw2_frontier_bingtuan_idea } } add_ideas = ms98_pw2_frontier_bingtuan_idea }
 		}
-		PRC = {
-			puppet = ALT
-			if = { limit = { is_faction_leader = yes } add_to_faction = ALT }
-		}
 		add_to_variable = { var = global.ms98_pw2_corps_count value = 1 }
 		ms98_pw2_refresh_corps_network = yes
 	}
@@ -393,8 +401,9 @@ ms98_pw2_create_pac_usa_protectorate = {
 		set_global_flag = ms98_pw2_pac_usa_corps_done
 		ms98_ga_shutdown_postwar2 = yes
 		USB = {
-			if = { limit = { has_war_with = PRC } white_peace = PRC }
-			if = { limit = { is_in_faction = yes } leave_faction = yes }
+			every_enemy_country = { white_peace = PREV }
+			if = { limit = { is_subject = yes NOT = { is_subject_of = PRC } } overlord = { end_puppet = PREV } }
+			if = { limit = { is_in_faction = yes NOT = { is_in_faction_with = PRC } } leave_faction = yes }
 		}
 		every_state = {
 			limit = {
@@ -403,6 +412,10 @@ ms98_pw2_create_pac_usa_protectorate = {
 			set_demilitarized_zone = no
 			add_core_of = USB
 			if = { limit = { NOT = { is_owned_by = USB } } USB = { transfer_state = PREV } }
+		}
+		PRC = {
+			if = { limit = { NOT = { has_subject = USB } } puppet = USB }
+			if = { limit = { is_faction_leader = yes } add_to_faction = USB }
 		}
 		USB = {
 			if = { limit = { 378 = { is_owned_by = USB } } set_capital = { state = 378 } }
@@ -417,10 +430,6 @@ ms98_pw2_create_pac_usa_protectorate = {
 			set_cosmetic_tag = MS98_PAC_USA_PROTECTORATE
 			set_country_flag = ms98_is_pw2_bingtuan_subject
 			if = { limit = { NOT = { has_idea = ms98_pw2_industrial_protectorate_idea } } add_ideas = ms98_pw2_industrial_protectorate_idea }
-		}
-		PRC = {
-			puppet = USB
-			if = { limit = { is_faction_leader = yes } add_to_faction = USB }
 		}
 		add_to_variable = { var = global.ms98_pw2_corps_count value = 1 }
 		ms98_pw2_refresh_corps_network = yes

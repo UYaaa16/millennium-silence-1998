@@ -46,3 +46,46 @@ ms98_ga_can_recruit_selected = {
 		}
 	}
 }
+
+ms98_mwto_target_is_eligible_neutral = {
+	OR = {
+		tag = FRA tag = GER tag = ITA tag = TUR
+		tag = RAJ tag = PAK tag = INS tag = VIN
+		tag = KAZ tag = SAU tag = EGY tag = SAF
+		tag = BRA tag = ARG tag = MEX tag = CAN
+	}
+	NOT = { is_in_faction_with = PRC }
+	OR = {
+		NOT = { country_exists = USA }
+		NOT = { is_in_faction_with = USA }
+	}
+	NOT = { AND = { tag = FRA OR = { has_global_flag = ms98_ga_eu_prc_pact_FRA has_global_flag = ms98_ga_eu_usa_pact_FRA } } }
+	NOT = { AND = { tag = GER OR = { has_global_flag = ms98_ga_eu_prc_pact_GER has_global_flag = ms98_ga_eu_usa_pact_GER } } }
+	NOT = { AND = { tag = ITA OR = { has_global_flag = ms98_ga_eu_prc_pact_ITA has_global_flag = ms98_ga_eu_usa_pact_ITA } } }
+	NOT = { AND = { tag = TUR OR = { has_global_flag = ms98_ga_eu_prc_pact_TUR has_global_flag = ms98_ga_eu_usa_pact_TUR } } }
+	NOT = { AND = { tag = BRA OR = { has_global_flag = ms98_ga_am_neutral_pact_BRA has_global_flag = ms98_ga_am_usa_pact_BRA } } }
+	NOT = { AND = { tag = ARG OR = { has_global_flag = ms98_ga_am_neutral_pact_ARG has_global_flag = ms98_ga_am_usa_pact_ARG } } }
+	NOT = { AND = { tag = MEX OR = { has_global_flag = ms98_ga_am_neutral_pact_MEX has_global_flag = ms98_ga_am_usa_pact_MEX } } }
+	NOT = { AND = { tag = CAN OR = { has_global_flag = ms98_ga_am_neutral_pact_CAN has_global_flag = ms98_ga_am_usa_pact_CAN } } }
+}
+
+ms98_mwto_target_leans_prc = {
+	OR = {
+		AND = { tag = FRA check_variable = { var = global.ms98_ga_score_FRA value = 15 compare = greater_than_or_equals } }
+		AND = { tag = GER check_variable = { var = global.ms98_ga_score_GER value = 15 compare = greater_than_or_equals } }
+		AND = { tag = ITA check_variable = { var = global.ms98_ga_score_ITA value = 15 compare = greater_than_or_equals } }
+		AND = { tag = TUR check_variable = { var = global.ms98_ga_score_TUR value = 15 compare = greater_than_or_equals } }
+		AND = { tag = RAJ check_variable = { var = global.ms98_ga_score_RAJ value = 15 compare = greater_than_or_equals } }
+		AND = { tag = PAK check_variable = { var = global.ms98_ga_score_PAK value = 15 compare = greater_than_or_equals } }
+		AND = { tag = INS check_variable = { var = global.ms98_ga_score_INS value = 15 compare = greater_than_or_equals } }
+		AND = { tag = VIN check_variable = { var = global.ms98_ga_score_VIN value = 15 compare = greater_than_or_equals } }
+		AND = { tag = KAZ check_variable = { var = global.ms98_ga_score_KAZ value = 15 compare = greater_than_or_equals } }
+		AND = { tag = SAU check_variable = { var = global.ms98_ga_score_SAU value = 15 compare = greater_than_or_equals } }
+		AND = { tag = EGY check_variable = { var = global.ms98_ga_score_EGY value = 15 compare = greater_than_or_equals } }
+		AND = { tag = SAF check_variable = { var = global.ms98_ga_score_SAF value = 15 compare = greater_than_or_equals } }
+		AND = { tag = BRA check_variable = { var = global.ms98_ga_score_BRA value = 15 compare = greater_than_or_equals } }
+		AND = { tag = ARG check_variable = { var = global.ms98_ga_score_ARG value = 15 compare = greater_than_or_equals } }
+		AND = { tag = MEX check_variable = { var = global.ms98_ga_score_MEX value = 15 compare = greater_than_or_equals } }
+		AND = { tag = CAN check_variable = { var = global.ms98_ga_score_CAN value = 15 compare = greater_than_or_equals } }
+	}
+}

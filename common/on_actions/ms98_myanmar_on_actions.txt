@@ -1,0 +1,61 @@
+on_actions = {
+	on_weekly_PRC = {
+		effect = {
+			if = {
+				limit = {
+					date > 1999.12.31
+					NOT = { has_country_flag = ms98_prc_myanmar_future_fired }
+					country_exists = NMY
+					country_exists = BRM
+				}
+				set_country_flag = ms98_prc_myanmar_future_fired
+				country_event = { id = ms98_myanmar.1 }
+			}
+		}
+	}
+
+	on_annex = {
+		effect = {
+			if = {
+				limit = {
+					ROOT = { tag = NMY }
+					FROM = { tag = BRM }
+					has_global_flag = ms98_myanmar_civil_war_started
+					NOT = { has_global_flag = ms98_myanmar_civil_war_won }
+				}
+				NMY = {
+					country_event = { id = ms98_myanmar.10 days = 2 }
+				}
+			}
+		}
+	}
+
+	on_monthly = {
+		effect = {
+			if = {
+				limit = { tag = NMY }
+				if = {
+					limit = {
+						has_global_flag = ms98_myanmar_civil_war_started
+						NOT = { has_global_flag = ms98_myanmar_civil_war_won }
+						NOT = { country_exists = BRM }
+						controls_state = 995
+					}
+					country_event = { id = ms98_myanmar.10 }
+				}
+				if = {
+					limit = {
+						has_country_flag = ms98_nmy_won_civil_war
+						is_in_faction = no
+						NOT = { has_war_with = PRC }
+						PRC = {
+							exists = yes
+							is_faction_leader = yes
+						}
+					}
+					PRC = { add_to_faction = NMY }
+				}
+			}
+		}
+	}
+}

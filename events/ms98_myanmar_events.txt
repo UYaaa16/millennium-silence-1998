@@ -1,0 +1,187 @@
+add_namespace = ms98_myanmar
+
+# 2000年1月事件：嘿，缅甸的未来
+country_event = {
+	id = ms98_myanmar.1
+	title = ms98_myanmar.1.t
+	desc = ms98_myanmar.1.d
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+
+	option = {
+		name = ms98_myanmar.1.a
+		ai_chance = {
+			base = 85
+		}
+		set_country_flag = ms98_prc_myanmar_branch_unlocked
+		mark_focus_tree_layout_dirty = yes
+		custom_effect_tooltip = ms98_myanmar_unlock_branch_tt
+	}
+
+	option = {
+		name = ms98_myanmar.1.b
+		ai_chance = {
+			base = 15
+		}
+		add_political_power = 200
+	}
+}
+
+# 缅北军阀重组为缅甸共产革命军通知事件
+country_event = {
+	id = ms98_myanmar.2
+	title = ms98_myanmar.2.t
+	desc = ms98_myanmar.2.d
+	picture = GFX_report_event_generic_parliament
+	is_triggered_only = yes
+
+	option = {
+		name = ms98_myanmar.2.a
+		effect_tooltip = {
+			NMY = {
+				set_cosmetic_tag = NMY_CPB_ARMY
+			}
+		}
+	}
+}
+
+# 缅甸内战爆发通知事件
+country_event = {
+	id = ms98_myanmar.5
+	title = ms98_myanmar.5.t
+	desc = ms98_myanmar.5.d
+	picture = GFX_report_event_gathering_protest
+	is_triggered_only = yes
+
+	option = {
+		name = ms98_myanmar.5.a
+	}
+}
+
+# 缅甸内战胜利：成立缅甸共和国并整编15个步兵师
+country_event = {
+	id = ms98_myanmar.10
+	title = ms98_myanmar.10.t
+	desc = ms98_myanmar.10.d
+	picture = GFX_report_event_generic_parliament
+	is_triggered_only = yes
+
+	immediate = {
+		set_global_flag = ms98_myanmar_civil_war_won
+		set_country_flag = ms98_nmy_won_civil_war
+	}
+
+	option = {
+		name = ms98_myanmar.10.a
+		ai_chance = { base = 100 }
+		set_cosmetic_tag = NMY_MYANMAR_REPUBLIC
+		set_capital = { state = 995 }
+		every_state = {
+			limit = {
+				OR = {
+					state = 288
+					state = 640
+					state = 993
+					state = 994
+					state = 995
+					state = 996
+					state = 997
+					state = 998
+					state = 999
+					state = 1036
+				}
+			}
+			add_core_of = NMY
+		}
+		add_manpower = 150000
+		add_stability = 0.15
+		995 = {
+			add_building_construction = {
+				type = arms_factory
+				level = 2
+				instant_build = yes
+			}
+			add_building_construction = {
+				type = industrial_complex
+				level = 2
+				instant_build = yes
+			}
+		}
+		if = {
+			limit = { NOT = { has_country_flag = ms98_nmy_6inf2art_template_ready } }
+			set_country_flag = ms98_nmy_6inf2art_template_ready
+			division_template = {
+				name = "缅共人民革命步兵师"
+				regiments = {
+					infantry = { x = 0 y = 0 }
+					infantry = { x = 0 y = 1 }
+					infantry = { x = 0 y = 2 }
+					infantry = { x = 1 y = 0 }
+					infantry = { x = 1 y = 1 }
+					infantry = { x = 1 y = 2 }
+					artillery_brigade = { x = 2 y = 0 }
+					artillery_brigade = { x = 2 y = 1 }
+				}
+				support = {
+					engineer = { x = 0 y = 0 }
+				}
+			}
+		}
+		custom_effect_tooltip = ms98_myanmar_10_spawn_15_tt
+		hidden_effect = {
+			995 = {
+				create_unit = {
+					division = "division_template = \"缅共人民革命步兵师\" start_experience_factor = 0.45 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+					owner = NMY
+					prioritize_location = 1330
+					allow_spawning_on_enemy_provs = yes
+					count = 5
+				}
+			}
+			640 = {
+				create_unit = {
+					division = "division_template = \"缅共人民革命步兵师\" start_experience_factor = 0.45 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+					owner = NMY
+					prioritize_location = 1492
+					allow_spawning_on_enemy_provs = yes
+					count = 5
+				}
+			}
+			999 = {
+				create_unit = {
+					division = "division_template = \"缅共人民革命步兵师\" start_experience_factor = 0.45 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+					owner = NMY
+					prioritize_location = 7603
+					allow_spawning_on_enemy_provs = yes
+					count = 5
+				}
+			}
+		}
+		give_military_access = PRC
+		if = {
+			limit = {
+				PRC = { is_faction_leader = yes }
+				is_in_faction = no
+				NOT = { has_war_with = PRC }
+			}
+			PRC = { add_to_faction = NMY }
+		}
+		PRC = {
+			country_event = { id = ms98_myanmar.11 }
+		}
+	}
+}
+
+# 给中国的缅甸共和国建立与南方防御整编通报
+country_event = {
+	id = ms98_myanmar.11
+	title = ms98_myanmar.11.t
+	desc = ms98_myanmar.11.d
+	picture = GFX_report_event_generic_parliament
+	is_triggered_only = yes
+
+	option = {
+		name = ms98_myanmar.11.a
+		add_political_power = 50
+	}
+}

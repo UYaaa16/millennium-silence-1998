@@ -10,3 +10,151 @@ country_event = {
 		ms98_state_decline_refresh = yes
 	}
 }
+
+# Social Public Spending 6-month maintenance check
+country_event = {
+	id = ms98_gov_decline.10
+	title = ms98_gov_decline.10.t
+	desc = ms98_gov_decline.10.d
+	picture = GFX_report_event_generic_parliament
+	is_triggered_only = yes
+
+	option = {
+		name = ms98_gov_decline.10.a
+		ai_chance = {
+			base = 35
+			modifier = {
+				factor = 2
+				has_political_power < 350
+			}
+		}
+		if = {
+			limit = { has_idea = ms98_social_extensive }
+			add_ideas = ms98_social_high
+		}
+		else_if = {
+			limit = { has_idea = ms98_social_high }
+			add_ideas = ms98_social_moderate
+		}
+		else_if = {
+			limit = { has_idea = ms98_social_moderate }
+			add_ideas = ms98_social_low
+		}
+		else_if = {
+			limit = { has_idea = ms98_social_low }
+			add_ideas = ms98_social_minimal
+		}
+	}
+
+	option = {
+		name = ms98_gov_decline.10.b
+		trigger = {
+			NOT = { has_political_power < 300 }
+		}
+		ai_chance = {
+			base = 65
+			modifier = {
+				factor = 0
+				has_political_power < 350
+			}
+		}
+		add_political_power = -300
+		hidden_effect = {
+			set_variable = { ms98_social_decay_months = 0 }
+		}
+	}
+}
+
+# Welfare System (Tier 3-5) 6-month maintenance check
+country_event = {
+	id = ms98_gov_decline.11
+	title = ms98_gov_decline.11.t
+	desc = ms98_gov_decline.11.d
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+
+	option = {
+		name = ms98_gov_decline.11.a
+		ai_chance = {
+			base = 35
+			modifier = {
+				factor = 2
+				has_political_power < 350
+			}
+		}
+		if = {
+			limit = { has_idea = ms98_welfare_universal }
+			add_ideas = ms98_welfare_generous
+		}
+		else_if = {
+			limit = { has_idea = ms98_welfare_generous }
+			add_ideas = ms98_welfare_modest
+		}
+		else_if = {
+			limit = { has_idea = ms98_welfare_modest }
+			add_ideas = ms98_welfare_basic
+		}
+	}
+
+	option = {
+		name = ms98_gov_decline.11.b
+		trigger = {
+			NOT = { has_political_power < 300 }
+		}
+		ai_chance = {
+			base = 65
+			modifier = {
+				factor = 0
+				has_political_power < 350
+			}
+		}
+		add_political_power = -300
+		hidden_effect = {
+			set_variable = { ms98_welfare_decay_months = 0 }
+		}
+	}
+}
+
+# Low Welfare (Tier 1-2) 6-month social pressure event
+country_event = {
+	id = ms98_gov_decline.12
+	title = ms98_gov_decline.12.t
+	desc = ms98_gov_decline.12.d
+	picture = GFX_report_event_worker_protests
+	is_triggered_only = yes
+
+	option = {
+		name = ms98_gov_decline.12.a
+		trigger = {
+			NOT = { has_political_power < 200 }
+		}
+		ai_chance = {
+			base = 60
+			modifier = {
+				factor = 0
+				has_political_power < 250
+			}
+		}
+		add_political_power = -200
+		if = {
+			limit = { has_idea = ms98_welfare_none }
+			add_ideas = ms98_welfare_basic
+		}
+		else_if = {
+			limit = { has_idea = ms98_welfare_basic }
+			add_ideas = ms98_welfare_modest
+		}
+	}
+
+	option = {
+		name = ms98_gov_decline.12.b
+		ai_chance = {
+			base = 40
+		}
+		custom_effect_tooltip = ms98_gov_decline_add_stack_tt
+		hidden_effect = {
+			ms98_state_decline_add_stack = yes
+			set_variable = { ms98_welfare_pressure_months = 0 }
+		}
+	}
+}

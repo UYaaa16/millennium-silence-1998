@@ -482,8 +482,9 @@ ms98_create_north_india_bingtuan = {
 			RAJ = { set_capital = { state = 429 } }
 		}
 		KAS = {
-			if = { limit = { has_war_with = PRC } white_peace = PRC }
-			if = { limit = { is_in_faction = yes } leave_faction = yes }
+			every_enemy_country = { white_peace = PREV }
+			if = { limit = { is_subject = yes NOT = { is_subject_of = PRC } } overlord = { end_puppet = PREV } }
+			if = { limit = { is_in_faction = yes NOT = { is_in_faction_with = PRC } } leave_faction = yes }
 		}
 		every_state = {
 			limit = {
@@ -533,6 +534,10 @@ ms98_create_north_india_bingtuan = {
 				}
 			}
 		}
+		PRC = {
+			if = { limit = { NOT = { has_subject = KAS } } puppet = KAS }
+			if = { limit = { is_faction_leader = yes } add_to_faction = KAS }
+		}
 		KAS = {
 			if = { limit = { 439 = { is_owned_by = KAS } } set_capital = { state = 439 } }
 			set_politics = { ruling_party = communism elections_allowed = no }
@@ -549,10 +554,6 @@ ms98_create_north_india_bingtuan = {
 				limit = { NOT = { has_idea = ms98_bingtuan_corps_idea } }
 				add_ideas = ms98_bingtuan_corps_idea
 			}
-		}
-		PRC = {
-			puppet = KAS
-			if = { limit = { is_faction_leader = yes } add_to_faction = KAS }
 		}
 		add_to_variable = { var = global.ms98_pw2_corps_count value = 1 }
 		ms98_pw2_refresh_corps_network = yes

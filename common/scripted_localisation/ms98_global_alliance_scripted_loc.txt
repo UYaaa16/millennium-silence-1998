@@ -50,9 +50,24 @@ defined_text = {
 	text = { localization_key = MS98_GA_ST_NEUTRAL }
 }
 
+defined_text = {
+	name = MS98_MWTO_TIER_LABEL
+	text = { trigger = { country_exists = PRC PRC = { check_variable = { var = ms98_mwto_tier value = 3 compare = greater_than_or_equals } } } localization_key = MS98_MWTO_TIER_3 }
+	text = { trigger = { country_exists = PRC PRC = { check_variable = { var = ms98_mwto_tier value = 2 compare = equals } } } localization_key = MS98_MWTO_TIER_2 }
+	text = { trigger = { country_exists = PRC PRC = { check_variable = { var = ms98_mwto_tier value = 1 compare = equals } } } localization_key = MS98_MWTO_TIER_1 }
+	text = { localization_key = MS98_MWTO_TIER_0 }
+}
+
+defined_text = {
+	name = MS98_GA_MWTO_BRIEF_LINE
+	text = { trigger = { has_global_flag = ms98_mwto_founded country_exists = PRC } localization_key = MS98_GA_MWTO_BRIEF_ACTIVE }
+	text = { localization_key = MS98_GA_MWTO_BRIEF_UNFOUNDED }
+}
+
 defined_text = { name = MS98_GA_STATUS_FRA
 	text = { trigger = { has_global_flag = ms98_ga_eu_prc_pact_FRA } localization_key = MS98_GA_ST_EU_PRC_LOCKED }
 	text = { trigger = { has_global_flag = ms98_ga_eu_usa_pact_FRA } localization_key = MS98_GA_ST_EU_USA_LOCKED }
+	text = { trigger = { has_global_flag = ms98_mwto_founded FRA = { has_country_flag = ms98_mwto_neutral_trade_signed } } localization_key = MS98_GA_ST_MWTO_NEUTRAL_SIGNED }
 	text = { trigger = { check_variable = { var = global.ms98_ga_score_FRA value = 15 compare = greater_than_or_equals } } localization_key = MS98_GA_ST_EU_PRC_LEAN }
 	text = { trigger = { check_variable = { var = global.ms98_ga_score_FRA value = -15 compare = less_than_or_equals } } localization_key = MS98_GA_ST_EU_USA_LEAN }
 	text = { localization_key = MS98_GA_ST_EU_NEUTRAL }
@@ -60,6 +75,7 @@ defined_text = { name = MS98_GA_STATUS_FRA
 defined_text = { name = MS98_GA_STATUS_GER
 	text = { trigger = { has_global_flag = ms98_ga_eu_prc_pact_GER } localization_key = MS98_GA_ST_EU_PRC_LOCKED }
 	text = { trigger = { has_global_flag = ms98_ga_eu_usa_pact_GER } localization_key = MS98_GA_ST_EU_USA_LOCKED }
+	text = { trigger = { has_global_flag = ms98_mwto_founded GER = { has_country_flag = ms98_mwto_neutral_trade_signed } } localization_key = MS98_GA_ST_MWTO_NEUTRAL_SIGNED }
 	text = { trigger = { check_variable = { var = global.ms98_ga_score_GER value = 15 compare = greater_than_or_equals } } localization_key = MS98_GA_ST_EU_PRC_LEAN }
 	text = { trigger = { check_variable = { var = global.ms98_ga_score_GER value = -15 compare = less_than_or_equals } } localization_key = MS98_GA_ST_EU_USA_LEAN }
 	text = { localization_key = MS98_GA_ST_EU_NEUTRAL }
@@ -67,6 +83,7 @@ defined_text = { name = MS98_GA_STATUS_GER
 defined_text = { name = MS98_GA_STATUS_ITA
 	text = { trigger = { has_global_flag = ms98_ga_eu_prc_pact_ITA } localization_key = MS98_GA_ST_EU_PRC_LOCKED }
 	text = { trigger = { has_global_flag = ms98_ga_eu_usa_pact_ITA } localization_key = MS98_GA_ST_EU_USA_LOCKED }
+	text = { trigger = { has_global_flag = ms98_mwto_founded ITA = { has_country_flag = ms98_mwto_neutral_trade_signed } } localization_key = MS98_GA_ST_MWTO_NEUTRAL_SIGNED }
 	text = { trigger = { check_variable = { var = global.ms98_ga_score_ITA value = 15 compare = greater_than_or_equals } } localization_key = MS98_GA_ST_EU_PRC_LEAN }
 	text = { trigger = { check_variable = { var = global.ms98_ga_score_ITA value = -15 compare = less_than_or_equals } } localization_key = MS98_GA_ST_EU_USA_LEAN }
 	text = { localization_key = MS98_GA_ST_EU_NEUTRAL }
@@ -74,6 +91,7 @@ defined_text = { name = MS98_GA_STATUS_ITA
 defined_text = { name = MS98_GA_STATUS_TUR
 	text = { trigger = { has_global_flag = ms98_ga_eu_prc_pact_TUR } localization_key = MS98_GA_ST_EU_PRC_LOCKED }
 	text = { trigger = { has_global_flag = ms98_ga_eu_usa_pact_TUR } localization_key = MS98_GA_ST_EU_USA_LOCKED }
+	text = { trigger = { has_global_flag = ms98_mwto_founded TUR = { has_country_flag = ms98_mwto_neutral_trade_signed } } localization_key = MS98_GA_ST_MWTO_NEUTRAL_SIGNED }
 	text = { trigger = { check_variable = { var = global.ms98_ga_score_TUR value = 15 compare = greater_than_or_equals } } localization_key = MS98_GA_ST_EU_PRC_LEAN }
 	text = { trigger = { check_variable = { var = global.ms98_ga_score_TUR value = -15 compare = less_than_or_equals } } localization_key = MS98_GA_ST_EU_USA_LEAN }
 	text = { localization_key = MS98_GA_ST_EU_NEUTRAL }
@@ -81,6 +99,7 @@ defined_text = { name = MS98_GA_STATUS_TUR
 defined_text = { name = MS98_GA_STATUS_RAJ
 	text = { trigger = { RAJ = { is_in_faction_with = PRC } } localization_key = MS98_GA_ST_IN_PRC }
 	text = { trigger = { country_exists = USA RAJ = { is_in_faction_with = USA } } localization_key = MS98_GA_ST_IN_USA }
+	text = { trigger = { has_global_flag = ms98_mwto_founded RAJ = { has_country_flag = ms98_mwto_neutral_trade_signed } } localization_key = MS98_GA_ST_MWTO_NEUTRAL_SIGNED }
 	text = { trigger = { check_variable = { var = global.ms98_ga_score_RAJ value = 45 compare = greater_than_or_equals } } localization_key = MS98_GA_ST_STRONG_PRC }
 	text = { trigger = { check_variable = { var = global.ms98_ga_score_RAJ value = 15 compare = greater_than_or_equals } } localization_key = MS98_GA_ST_LEAN_PRC }
 	text = { trigger = { check_variable = { var = global.ms98_ga_score_RAJ value = -45 compare = less_than_or_equals } } localization_key = MS98_GA_ST_STRONG_USA }
@@ -90,6 +109,7 @@ defined_text = { name = MS98_GA_STATUS_RAJ
 defined_text = { name = MS98_GA_STATUS_PAK
 	text = { trigger = { PAK = { is_in_faction_with = PRC } } localization_key = MS98_GA_ST_IN_PRC }
 	text = { trigger = { country_exists = USA PAK = { is_in_faction_with = USA } } localization_key = MS98_GA_ST_IN_USA }
+	text = { trigger = { has_global_flag = ms98_mwto_founded PAK = { has_country_flag = ms98_mwto_neutral_trade_signed } } localization_key = MS98_GA_ST_MWTO_NEUTRAL_SIGNED }
 	text = { trigger = { check_variable = { var = global.ms98_ga_score_PAK value = 45 compare = greater_than_or_equals } } localization_key = MS98_GA_ST_STRONG_PRC }
 	text = { trigger = { check_variable = { var = global.ms98_ga_score_PAK value = 15 compare = greater_than_or_equals } } localization_key = MS98_GA_ST_LEAN_PRC }
 	text = { trigger = { check_variable = { var = global.ms98_ga_score_PAK value = -45 compare = less_than_or_equals } } localization_key = MS98_GA_ST_STRONG_USA }
@@ -99,6 +119,7 @@ defined_text = { name = MS98_GA_STATUS_PAK
 defined_text = { name = MS98_GA_STATUS_INS
 	text = { trigger = { INS = { is_in_faction_with = PRC } } localization_key = MS98_GA_ST_IN_PRC }
 	text = { trigger = { country_exists = USA INS = { is_in_faction_with = USA } } localization_key = MS98_GA_ST_IN_USA }
+	text = { trigger = { has_global_flag = ms98_mwto_founded INS = { has_country_flag = ms98_mwto_neutral_trade_signed } } localization_key = MS98_GA_ST_MWTO_NEUTRAL_SIGNED }
 	text = { trigger = { check_variable = { var = global.ms98_ga_score_INS value = 45 compare = greater_than_or_equals } } localization_key = MS98_GA_ST_STRONG_PRC }
 	text = { trigger = { check_variable = { var = global.ms98_ga_score_INS value = 15 compare = greater_than_or_equals } } localization_key = MS98_GA_ST_LEAN_PRC }
 	text = { trigger = { check_variable = { var = global.ms98_ga_score_INS value = -45 compare = less_than_or_equals } } localization_key = MS98_GA_ST_STRONG_USA }
@@ -108,6 +129,7 @@ defined_text = { name = MS98_GA_STATUS_INS
 defined_text = { name = MS98_GA_STATUS_VIN
 	text = { trigger = { VIN = { is_in_faction_with = PRC } } localization_key = MS98_GA_ST_IN_PRC }
 	text = { trigger = { country_exists = USA VIN = { is_in_faction_with = USA } } localization_key = MS98_GA_ST_IN_USA }
+	text = { trigger = { has_global_flag = ms98_mwto_founded VIN = { has_country_flag = ms98_mwto_neutral_trade_signed } } localization_key = MS98_GA_ST_MWTO_NEUTRAL_SIGNED }
 	text = { trigger = { check_variable = { var = global.ms98_ga_score_VIN value = 45 compare = greater_than_or_equals } } localization_key = MS98_GA_ST_STRONG_PRC }
 	text = { trigger = { check_variable = { var = global.ms98_ga_score_VIN value = 15 compare = greater_than_or_equals } } localization_key = MS98_GA_ST_LEAN_PRC }
 	text = { trigger = { check_variable = { var = global.ms98_ga_score_VIN value = -45 compare = less_than_or_equals } } localization_key = MS98_GA_ST_STRONG_USA }
@@ -117,6 +139,7 @@ defined_text = { name = MS98_GA_STATUS_VIN
 defined_text = { name = MS98_GA_STATUS_KAZ
 	text = { trigger = { KAZ = { is_in_faction_with = PRC } } localization_key = MS98_GA_ST_IN_PRC }
 	text = { trigger = { country_exists = USA KAZ = { is_in_faction_with = USA } } localization_key = MS98_GA_ST_IN_USA }
+	text = { trigger = { has_global_flag = ms98_mwto_founded KAZ = { has_country_flag = ms98_mwto_neutral_trade_signed } } localization_key = MS98_GA_ST_MWTO_NEUTRAL_SIGNED }
 	text = { trigger = { check_variable = { var = global.ms98_ga_score_KAZ value = 45 compare = greater_than_or_equals } } localization_key = MS98_GA_ST_STRONG_PRC }
 	text = { trigger = { check_variable = { var = global.ms98_ga_score_KAZ value = 15 compare = greater_than_or_equals } } localization_key = MS98_GA_ST_LEAN_PRC }
 	text = { trigger = { check_variable = { var = global.ms98_ga_score_KAZ value = -45 compare = less_than_or_equals } } localization_key = MS98_GA_ST_STRONG_USA }
@@ -126,6 +149,7 @@ defined_text = { name = MS98_GA_STATUS_KAZ
 defined_text = { name = MS98_GA_STATUS_SAU
 	text = { trigger = { SAU = { is_in_faction_with = PRC } } localization_key = MS98_GA_ST_IN_PRC }
 	text = { trigger = { country_exists = USA SAU = { is_in_faction_with = USA } } localization_key = MS98_GA_ST_IN_USA }
+	text = { trigger = { has_global_flag = ms98_mwto_founded SAU = { has_country_flag = ms98_mwto_neutral_trade_signed } } localization_key = MS98_GA_ST_MWTO_NEUTRAL_SIGNED }
 	text = { trigger = { check_variable = { var = global.ms98_ga_score_SAU value = 45 compare = greater_than_or_equals } } localization_key = MS98_GA_ST_STRONG_PRC }
 	text = { trigger = { check_variable = { var = global.ms98_ga_score_SAU value = 15 compare = greater_than_or_equals } } localization_key = MS98_GA_ST_LEAN_PRC }
 	text = { trigger = { check_variable = { var = global.ms98_ga_score_SAU value = -45 compare = less_than_or_equals } } localization_key = MS98_GA_ST_STRONG_USA }
@@ -135,6 +159,7 @@ defined_text = { name = MS98_GA_STATUS_SAU
 defined_text = { name = MS98_GA_STATUS_EGY
 	text = { trigger = { EGY = { is_in_faction_with = PRC } } localization_key = MS98_GA_ST_IN_PRC }
 	text = { trigger = { country_exists = USA EGY = { is_in_faction_with = USA } } localization_key = MS98_GA_ST_IN_USA }
+	text = { trigger = { has_global_flag = ms98_mwto_founded EGY = { has_country_flag = ms98_mwto_neutral_trade_signed } } localization_key = MS98_GA_ST_MWTO_NEUTRAL_SIGNED }
 	text = { trigger = { check_variable = { var = global.ms98_ga_score_EGY value = 45 compare = greater_than_or_equals } } localization_key = MS98_GA_ST_STRONG_PRC }
 	text = { trigger = { check_variable = { var = global.ms98_ga_score_EGY value = 15 compare = greater_than_or_equals } } localization_key = MS98_GA_ST_LEAN_PRC }
 	text = { trigger = { check_variable = { var = global.ms98_ga_score_EGY value = -45 compare = less_than_or_equals } } localization_key = MS98_GA_ST_STRONG_USA }
@@ -144,6 +169,7 @@ defined_text = { name = MS98_GA_STATUS_EGY
 defined_text = { name = MS98_GA_STATUS_SAF
 	text = { trigger = { SAF = { is_in_faction_with = PRC } } localization_key = MS98_GA_ST_IN_PRC }
 	text = { trigger = { country_exists = USA SAF = { is_in_faction_with = USA } } localization_key = MS98_GA_ST_IN_USA }
+	text = { trigger = { has_global_flag = ms98_mwto_founded SAF = { has_country_flag = ms98_mwto_neutral_trade_signed } } localization_key = MS98_GA_ST_MWTO_NEUTRAL_SIGNED }
 	text = { trigger = { check_variable = { var = global.ms98_ga_score_SAF value = 45 compare = greater_than_or_equals } } localization_key = MS98_GA_ST_STRONG_PRC }
 	text = { trigger = { check_variable = { var = global.ms98_ga_score_SAF value = 15 compare = greater_than_or_equals } } localization_key = MS98_GA_ST_LEAN_PRC }
 	text = { trigger = { check_variable = { var = global.ms98_ga_score_SAF value = -45 compare = less_than_or_equals } } localization_key = MS98_GA_ST_STRONG_USA }
@@ -153,6 +179,7 @@ defined_text = { name = MS98_GA_STATUS_SAF
 defined_text = { name = MS98_GA_STATUS_BRA
 	text = { trigger = { has_global_flag = ms98_ga_am_neutral_pact_BRA } localization_key = MS98_GA_ST_AM_NEUTRAL_LOCKED }
 	text = { trigger = { has_global_flag = ms98_ga_am_usa_pact_BRA } localization_key = MS98_GA_ST_AM_USA_LOCKED }
+	text = { trigger = { has_global_flag = ms98_mwto_founded BRA = { has_country_flag = ms98_mwto_neutral_trade_signed } } localization_key = MS98_GA_ST_MWTO_NEUTRAL_SIGNED }
 	text = { trigger = { check_variable = { var = global.ms98_ga_score_BRA value = 15 compare = greater_than_or_equals } } localization_key = MS98_GA_ST_AM_PRC_LEAN }
 	text = { trigger = { check_variable = { var = global.ms98_ga_score_BRA value = -15 compare = less_than_or_equals } } localization_key = MS98_GA_ST_AM_USA_LEAN }
 	text = { localization_key = MS98_GA_ST_AM_NEUTRAL }
@@ -160,6 +187,7 @@ defined_text = { name = MS98_GA_STATUS_BRA
 defined_text = { name = MS98_GA_STATUS_ARG
 	text = { trigger = { has_global_flag = ms98_ga_am_neutral_pact_ARG } localization_key = MS98_GA_ST_AM_NEUTRAL_LOCKED }
 	text = { trigger = { has_global_flag = ms98_ga_am_usa_pact_ARG } localization_key = MS98_GA_ST_AM_USA_LOCKED }
+	text = { trigger = { has_global_flag = ms98_mwto_founded ARG = { has_country_flag = ms98_mwto_neutral_trade_signed } } localization_key = MS98_GA_ST_MWTO_NEUTRAL_SIGNED }
 	text = { trigger = { check_variable = { var = global.ms98_ga_score_ARG value = 15 compare = greater_than_or_equals } } localization_key = MS98_GA_ST_AM_PRC_LEAN }
 	text = { trigger = { check_variable = { var = global.ms98_ga_score_ARG value = -15 compare = less_than_or_equals } } localization_key = MS98_GA_ST_AM_USA_LEAN }
 	text = { localization_key = MS98_GA_ST_AM_NEUTRAL }
@@ -167,6 +195,7 @@ defined_text = { name = MS98_GA_STATUS_ARG
 defined_text = { name = MS98_GA_STATUS_MEX
 	text = { trigger = { has_global_flag = ms98_ga_am_neutral_pact_MEX } localization_key = MS98_GA_ST_AM_NEUTRAL_LOCKED }
 	text = { trigger = { has_global_flag = ms98_ga_am_usa_pact_MEX } localization_key = MS98_GA_ST_AM_USA_LOCKED }
+	text = { trigger = { has_global_flag = ms98_mwto_founded MEX = { has_country_flag = ms98_mwto_neutral_trade_signed } } localization_key = MS98_GA_ST_MWTO_NEUTRAL_SIGNED }
 	text = { trigger = { check_variable = { var = global.ms98_ga_score_MEX value = 15 compare = greater_than_or_equals } } localization_key = MS98_GA_ST_AM_PRC_LEAN }
 	text = { trigger = { check_variable = { var = global.ms98_ga_score_MEX value = -15 compare = less_than_or_equals } } localization_key = MS98_GA_ST_AM_USA_LEAN }
 	text = { localization_key = MS98_GA_ST_AM_NEUTRAL }
@@ -174,6 +203,7 @@ defined_text = { name = MS98_GA_STATUS_MEX
 defined_text = { name = MS98_GA_STATUS_CAN
 	text = { trigger = { has_global_flag = ms98_ga_am_neutral_pact_CAN } localization_key = MS98_GA_ST_AM_NEUTRAL_LOCKED }
 	text = { trigger = { has_global_flag = ms98_ga_am_usa_pact_CAN } localization_key = MS98_GA_ST_AM_USA_LOCKED }
+	text = { trigger = { has_global_flag = ms98_mwto_founded CAN = { has_country_flag = ms98_mwto_neutral_trade_signed } } localization_key = MS98_GA_ST_MWTO_NEUTRAL_SIGNED }
 	text = { trigger = { check_variable = { var = global.ms98_ga_score_CAN value = 15 compare = greater_than_or_equals } } localization_key = MS98_GA_ST_AM_PRC_LEAN }
 	text = { trigger = { check_variable = { var = global.ms98_ga_score_CAN value = -15 compare = less_than_or_equals } } localization_key = MS98_GA_ST_AM_USA_LEAN }
 	text = { localization_key = MS98_GA_ST_AM_NEUTRAL }

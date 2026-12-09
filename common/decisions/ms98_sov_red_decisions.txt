@@ -1,0 +1,173 @@
+# ==============================================================================
+# Millennium Silence 1998 - Sino-Russian Outer Manchuria Negotiation (6 Decisions)
+#   - Decisions 1..3 (Repeatable): Boost progress (>85% reclaims Outer Manchuria; requires >1000 PP)
+#   - Decisions 4..6 (One-time)  : Ask China for Military / Political / Economic aid
+#                                  (Removes National Industrial Collapse & Fleeing Oligarchs)
+# ==============================================================================
+
+ms98_sov_red_om_category = {
+	# 1. 循环决议一：递交历史主权照会 (+8% 进度, 120 PP)
+	ms98_sov_red_om_diplomatic_note = {
+		icon = GFX_decision_generic_political_discourse
+		visible = {
+			has_government = communism
+			has_country_flag = ms98_sov_red_om_negotiation_active
+			NOT = { has_country_flag = ms98_sov_red_om_reclaimed }
+		}
+		available = {
+			NOT = { has_war_with = PRC }
+			PRC = { exists = yes }
+		}
+		cost = 120
+		days_remove = 20
+		days_re_enable = 15
+		remove_effect = {
+			add_to_variable = { ms98_sov_red_om_progress = 8 }
+			custom_effect_tooltip = ms98_sov_red_om_progress_plus_8_tt
+			ms98_sov_red_check_om_reclaim = yes
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	# 2. 循环决议二：集结远东政治筹码 (+11% 进度, 150 PP)
+	ms98_sov_red_om_border_leverage = {
+		icon = GFX_decision_generic_nationalism
+		visible = {
+			has_government = communism
+			has_country_flag = ms98_sov_red_om_negotiation_active
+			NOT = { has_country_flag = ms98_sov_red_om_reclaimed }
+		}
+		available = {
+			NOT = { has_war_with = PRC }
+			PRC = { exists = yes }
+		}
+		cost = 150
+		days_remove = 25
+		days_re_enable = 20
+		remove_effect = {
+			add_to_variable = { ms98_sov_red_om_progress = 11 }
+			custom_effect_tooltip = ms98_sov_red_om_progress_plus_11_tt
+			ms98_sov_red_check_om_reclaim = yes
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	# 3. 循环决议三：联合国际舆论施压 (+13% 进度, 180 PP)
+	ms98_sov_red_om_intl_arbitration = {
+		icon = GFX_decision_generic_decision
+		visible = {
+			has_government = communism
+			has_country_flag = ms98_sov_red_om_negotiation_active
+			NOT = { has_country_flag = ms98_sov_red_om_reclaimed }
+		}
+		available = {
+			NOT = { has_war_with = PRC }
+			PRC = { exists = yes }
+		}
+		cost = 180
+		days_remove = 30
+		days_re_enable = 25
+		remove_effect = {
+			add_to_variable = { ms98_sov_red_om_progress = 13 }
+			custom_effect_tooltip = ms98_sov_red_om_progress_plus_13_tt
+			ms98_sov_red_check_om_reclaim = yes
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	# 4. 不循环决议一：向中国讨要军事补偿
+	ms98_sov_red_om_ask_military_aid = {
+		icon = GFX_decision_generic_army_support
+		visible = {
+			has_government = communism
+			has_country_flag = ms98_sov_red_om_negotiation_active
+		}
+		available = {
+			NOT = { has_war_with = PRC }
+			PRC = { exists = yes }
+		}
+		fire_only_once = yes
+		cost = 40
+		days_remove = 25
+		remove_effect = {
+			subtract_from_variable = { ms98_sov_red_om_progress = 10 }
+			clamp_variable = { var = ms98_sov_red_om_progress min = 0 max = 100 }
+			custom_effect_tooltip = ms98_sov_red_om_progress_minus_10_tt
+			add_equipment_to_stockpile = { type = infantry_equipment amount = 15000 producer = PRC }
+			add_equipment_to_stockpile = { type = artillery_equipment amount = 600 producer = PRC }
+			add_equipment_to_stockpile = { type = support_equipment amount = 500 producer = PRC }
+			army_experience = 40
+			add_timed_idea = {
+				idea = ms98_sov_red_prc_mil_aid_idea
+				days = 365
+			}
+			add_to_variable = { ms98_sov_red_prc_aid_taken = 1 }
+			ms98_sov_red_check_prc_aid_synergy = yes
+		}
+		ai_will_do = { factor = 120 }
+	}
+
+	# 5. 不循环决议二：向中国讨要政治补偿（消除：寡头四散而逃）
+	ms98_sov_red_om_ask_political_aid = {
+		icon = GFX_decision_infiltrate_state
+		visible = {
+			has_government = communism
+			has_country_flag = ms98_sov_red_om_negotiation_active
+		}
+		available = {
+			NOT = { has_war_with = PRC }
+			PRC = { exists = yes }
+		}
+		fire_only_once = yes
+		cost = 40
+		days_remove = 25
+		remove_effect = {
+			subtract_from_variable = { ms98_sov_red_om_progress = 10 }
+			clamp_variable = { var = ms98_sov_red_om_progress min = 0 max = 100 }
+			custom_effect_tooltip = ms98_sov_red_om_progress_minus_10_tt
+			if = {
+				limit = { has_idea = ms98_sov_red_debuff_fleeing_oligarchs }
+				remove_ideas = ms98_sov_red_debuff_fleeing_oligarchs
+			}
+			add_stability = 0.05
+			add_political_power = 50
+			add_to_variable = { ms98_sov_red_prc_aid_taken = 1 }
+			ms98_sov_red_check_prc_aid_synergy = yes
+		}
+		ai_will_do = { factor = 140 }
+	}
+
+	# 6. 不循环决议三：向中国讨要经济补偿（消除：国家工业崩溃）
+	ms98_sov_red_om_ask_economic_aid = {
+		icon = GFX_decision_generic_industry
+		visible = {
+			has_government = communism
+			has_country_flag = ms98_sov_red_om_negotiation_active
+		}
+		available = {
+			NOT = { has_war_with = PRC }
+			PRC = { exists = yes }
+		}
+		fire_only_once = yes
+		cost = 40
+		days_remove = 25
+		remove_effect = {
+			subtract_from_variable = { ms98_sov_red_om_progress = 10 }
+			clamp_variable = { var = ms98_sov_red_om_progress min = 0 max = 100 }
+			custom_effect_tooltip = ms98_sov_red_om_progress_minus_10_tt
+			if = {
+				limit = { has_idea = ms98_sov_red_debuff_industry_collapse }
+				remove_ideas = ms98_sov_red_debuff_industry_collapse
+			}
+			random_owned_controlled_state = {
+				limit = { is_core_of = ROOT }
+				add_extra_state_shared_building_slots = 4
+				add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
+				add_building_construction = { type = arms_factory level = 2 instant_build = yes }
+			}
+			add_to_variable = { ms98_sov_red_prc_aid_taken = 1 }
+			ms98_sov_red_check_prc_aid_synergy = yes
+		}
+		ai_will_do = { factor = 140 }
+	}
+}

@@ -31,26 +31,86 @@ ms98_ensure_usa_f22_variant = {
 		limit = {
 			country_exists = USA
 			has_dlc = "By Blood Alone"
-			USA = { NOT = { has_country_flag = ms98_usa_f22_variant_created } }
 		}
 		USA = {
-			set_country_flag = ms98_usa_f22_variant_created
-			create_equipment_variant = {
-				name = "F-22A 猛禽"
-				type = small_plane_airframe_4
-				allow_without_tech = yes
-				icon = "GFX_USA_small_plane_airframe_4_medium"
-				model = "ms98_nato_f22_entity"
-				modules = {
-					fixed_main_weapon_slot = aircraft_cannon_2_2x
-					fixed_auxiliary_weapon_slot_1 = aircraft_cannon_2_2x
-					fixed_auxiliary_weapon_slot_2 = aircraft_cannon_2_2x
-					fixed_auxiliary_weapon_slot_3 = aircraft_cannon_2_2x
-					engine_type_slot = jet_engine_axial_2x
-					special_type_slot_1 = air_air_radar_2
-					special_type_slot_2 = non_strategic_materials_small
-					special_type_slot_3 = dive_brakes_small
-					special_type_slot_4 = hmg_defense_turret_2x
+			if = {
+				limit = { NOT = { has_country_flag = ms98_usa_f22_variant_created } }
+				set_country_flag = ms98_usa_f22_variant_created
+				create_equipment_variant = {
+					name = "F-22A 猛禽"
+					type = small_plane_airframe_4
+					allow_without_tech = yes
+					icon = "GFX_USA_small_plane_airframe_4_medium"
+					model = "ms98_nato_f22_entity"
+					modules = {
+						fixed_main_weapon_slot = aircraft_cannon_2_2x
+						fixed_auxiliary_weapon_slot_1 = aircraft_cannon_2_2x
+						fixed_auxiliary_weapon_slot_2 = aircraft_cannon_2_2x
+						fixed_auxiliary_weapon_slot_3 = aircraft_cannon_2_2x
+						engine_type_slot = jet_engine_axial_2x
+						special_type_slot_1 = air_air_radar_2
+						special_type_slot_2 = non_strategic_materials_small
+						special_type_slot_3 = dive_brakes_small
+						special_type_slot_4 = hmg_defense_turret_2x
+					}
+				}
+			}
+			if = {
+				limit = { NOT = { has_country_flag = ms98_usa_f35b_variant_created } }
+				set_country_flag = ms98_usa_f35b_variant_created
+				create_equipment_variant = {
+					name = "F-35B 闪电 II"
+					type = cv_small_plane_airframe_4
+					allow_without_tech = yes
+					icon = "GFX_USA_cv_small_plane_airframe_4_medium"
+					model = "ms98_nato_f22_entity"
+					modules = {
+						fixed_main_weapon_slot = nato_aim120c_4x
+						fixed_auxiliary_weapon_slot_1 = nato_aim9x_4x
+						fixed_auxiliary_weapon_slot_2 = nato_gbu31_jdam
+						engine_type_slot = nato_f119_1x
+						special_type_slot_1 = nato_an_apg81_aesa
+						special_type_slot_2 = nato_an_aaq40_eots
+					}
+				}
+			}
+			if = {
+				limit = { NOT = { has_country_flag = ms98_usa_f35a_variant_created } }
+				set_country_flag = ms98_usa_f35a_variant_created
+				create_equipment_variant = {
+					name = "F-35A 闪电 II"
+					type = small_plane_airframe_4
+					allow_without_tech = yes
+					icon = "GFX_USA_small_plane_cas_airframe_4_medium"
+					model = "ms98_nato_f22_entity"
+					modules = {
+						fixed_main_weapon_slot = nato_gbu31_jdam
+						fixed_auxiliary_weapon_slot_1 = nato_agm114_hellfire
+						fixed_auxiliary_weapon_slot_2 = nato_aim120c_4x
+						fixed_auxiliary_weapon_slot_3 = nato_aim9x_4x
+						engine_type_slot = nato_f119_1x
+						special_type_slot_1 = nato_an_apg81_aesa
+						special_type_slot_2 = nato_an_aaq40_eots
+					}
+				}
+			}
+			if = {
+				limit = { NOT = { has_country_flag = ms98_usa_a10c_variant_created } }
+				set_country_flag = ms98_usa_a10c_variant_created
+				create_equipment_variant = {
+					name = "A-10C 雷电 II"
+					type = small_plane_airframe_3
+					allow_without_tech = yes
+					icon = "GFX_USA_small_plane_cas_airframe_3_medium"
+					model = "ms98_nato_f16_entity"
+					modules = {
+						fixed_main_weapon_slot = nato_agm114_hellfire
+						fixed_auxiliary_weapon_slot_1 = nato_gbu31_jdam
+						fixed_auxiliary_weapon_slot_2 = nato_gbu31_jdam
+						engine_type_slot = nato_f414_1x
+						special_type_slot_1 = armor_plate_small
+						special_type_slot_2 = nato_sniper_xr_pod
+					}
 				}
 			}
 		}
@@ -94,15 +154,15 @@ ms98_sync_challenge_f22_stockpiles = {
 				limit = { tag = USA }
 				if = {
 					limit = { has_global_flag = ms98_diff_nightmare }
-					set_temp_variable = { ms98_f22_target = 2000 }
+					set_temp_variable = { ms98_f22_target = 1200 }
 				}
 				else_if = {
 					limit = { has_global_flag = ms98_diff_very_hard }
-					set_temp_variable = { ms98_f22_target = 800 }
+					set_temp_variable = { ms98_f22_target = 600 }
 				}
 				else_if = {
 					limit = { has_global_flag = ms98_diff_hard }
-					set_temp_variable = { ms98_f22_target = 400 }
+					set_temp_variable = { ms98_f22_target = 200 }
 				}
 				else = {
 					set_temp_variable = { ms98_f22_target = 100 }
@@ -168,6 +228,117 @@ ms98_sync_challenge_f22_stockpiles = {
 				}
 			}
 			set_variable = { ms98_diff_f22_granted = ms98_f22_target }
+		}
+	}
+	if = {
+		limit = { country_exists = USA }
+		USA = {
+			set_temp_variable = { ms98_f35a_target = 0 }
+			set_temp_variable = { ms98_f35b_target = 0 }
+			set_temp_variable = { ms98_a10c_target = 0 }
+			if = {
+				limit = {
+					NOT = { is_in_faction_with = PRC }
+					NOT = { is_subject_of = PRC }
+				}
+				if = {
+					limit = { has_global_flag = ms98_diff_nightmare }
+					set_temp_variable = { ms98_f35a_target = 600 }
+					set_temp_variable = { ms98_f35b_target = 600 }
+					set_temp_variable = { ms98_a10c_target = 500 }
+				}
+				else_if = {
+					limit = { has_global_flag = ms98_diff_very_hard }
+					set_temp_variable = { ms98_f35a_target = 400 }
+					set_temp_variable = { ms98_f35b_target = 300 }
+				}
+				else_if = {
+					limit = { has_global_flag = ms98_diff_hard }
+					set_temp_variable = { ms98_f35a_target = 100 }
+					set_temp_variable = { ms98_f35b_target = 100 }
+				}
+			}
+
+			# F-35A 闪电 II (multirole ground-attack)
+			set_temp_variable = { ms98_f35a_delta = ms98_f35a_target }
+			if = {
+				limit = { has_variable = ms98_diff_f35a_granted }
+				subtract_from_temp_variable = { ms98_f35a_delta = ms98_diff_f35a_granted }
+			}
+			if = {
+				limit = { NOT = { check_variable = { ms98_f35a_delta = 0 } } }
+				if = {
+					limit = { has_dlc = "By Blood Alone" }
+					add_equipment_to_stockpile = {
+						type = small_plane_airframe_4
+						amount = ms98_f35a_delta
+						producer = USA
+						variant_name = "F-35A 闪电 II"
+					}
+				}
+				else = {
+					add_equipment_to_stockpile = {
+						type = CAS_equipment_3
+						amount = ms98_f35a_delta
+						producer = USA
+					}
+				}
+				set_variable = { ms98_diff_f35a_granted = ms98_f35a_target }
+			}
+
+			# F-35B 闪电 II (carrier fighter)
+			set_temp_variable = { ms98_f35b_delta = ms98_f35b_target }
+			if = {
+				limit = { has_variable = ms98_diff_f35b_granted }
+				subtract_from_temp_variable = { ms98_f35b_delta = ms98_diff_f35b_granted }
+			}
+			if = {
+				limit = { NOT = { check_variable = { ms98_f35b_delta = 0 } } }
+				if = {
+					limit = { has_dlc = "By Blood Alone" }
+					add_equipment_to_stockpile = {
+						type = cv_small_plane_airframe_4
+						amount = ms98_f35b_delta
+						producer = USA
+						variant_name = "F-35B 闪电 II"
+					}
+				}
+				else = {
+					add_equipment_to_stockpile = {
+						type = cv_fighter_equipment_3
+						amount = ms98_f35b_delta
+						producer = USA
+					}
+				}
+				set_variable = { ms98_diff_f35b_granted = ms98_f35b_target }
+			}
+
+			# A-10C 雷电 II (Nightmare heavy ground attack)
+			set_temp_variable = { ms98_a10c_delta = ms98_a10c_target }
+			if = {
+				limit = { has_variable = ms98_diff_a10c_granted }
+				subtract_from_temp_variable = { ms98_a10c_delta = ms98_diff_a10c_granted }
+			}
+			if = {
+				limit = { NOT = { check_variable = { ms98_a10c_delta = 0 } } }
+				if = {
+					limit = { has_dlc = "By Blood Alone" }
+					add_equipment_to_stockpile = {
+						type = small_plane_airframe_3
+						amount = ms98_a10c_delta
+						producer = USA
+						variant_name = "A-10C 雷电 II"
+					}
+				}
+				else = {
+					add_equipment_to_stockpile = {
+						type = CAS_equipment_3
+						amount = ms98_a10c_delta
+						producer = USA
+					}
+				}
+				set_variable = { ms98_diff_a10c_granted = ms98_a10c_target }
+			}
 		}
 	}
 }

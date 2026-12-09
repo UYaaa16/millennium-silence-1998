@@ -203,13 +203,107 @@ country_event = {
 
 	option = {
 		name = ms98_dom.10.a
-		army_experience = 25
-		add_tech_bonus = { name = ms98_dom_99_armor bonus = 0.75 uses = 2 category = armor }
+		army_experience = 40
+		add_command_power = 20
+		add_tech_bonus = { name = ms98_dom_99_armor bonus = 1.00 uses = 2 category = armor }
+		add_timed_idea = { idea = ms98_dom_ztz99_spearhead_idea days = 365 }
+		if = {
+			limit = { has_dlc = "No Step Back" }
+			if = {
+				limit = { NOT = { has_tech = improved_medium_tank_chassis } }
+				set_technology = { improved_medium_tank_chassis = 1 popup = no }
+			}
+			create_equipment_variant = {
+				name = "ZTZ-99工程样车"
+				type = medium_tank_chassis_2
+				parent_version = 0
+				icon = "GFX_ms98_ico_99"
+				modules = {
+					turret_type_slot = tank_medium_three_man_tank_turret
+					main_armament_slot = tank_high_velocity_cannon
+					suspension_type_slot = tank_torsion_bar_suspension
+					armor_type_slot = tank_welded_armor
+					engine_type_slot = tank_diesel_engine
+					special_type_slot_1 = tank_radio_2
+					special_type_slot_2 = stabilizer
+					special_type_slot_3 = sloped_armor
+					special_type_slot_4 = smoke_launchers
+				}
+				upgrades = {
+					tank_nsb_engine_upgrade = 8
+					tank_nsb_armor_upgrade = 8
+				}
+			}
+			add_equipment_to_stockpile = {
+				type = medium_tank_chassis_2
+				variant_name = "ZTZ-99工程样车"
+				amount = 60
+				producer = PRC
+			}
+		}
+		else = {
+			if = {
+				limit = { NOT = { has_tech = improved_medium_tank } }
+				set_technology = { improved_medium_tank = 1 popup = no }
+			}
+			add_equipment_to_stockpile = {
+				type = medium_tank_equipment_2
+				amount = 60
+				producer = PRC
+			}
+		}
 	}
 	option = {
 		name = ms98_dom.10.b
 		army_experience = 35
-		add_command_power = 25
+		add_command_power = 30
+		add_tech_bonus = { name = ms98_dom_96_armor bonus = 0.75 uses = 1 category = armor }
+		add_timed_idea = { idea = ms98_dom_ztz96_mass_production_idea days = 365 }
+		if = {
+			limit = { has_dlc = "No Step Back" }
+			if = {
+				limit = { NOT = { has_tech = improved_medium_tank_chassis } }
+				set_technology = { improved_medium_tank_chassis = 1 popup = no }
+			}
+			create_equipment_variant = {
+				name = "ZTZ-96主战坦克"
+				type = medium_tank_chassis_2
+				parent_version = 0
+				icon = "GFX_ms98_ico_96b"
+				modules = {
+					turret_type_slot = tank_medium_three_man_tank_turret
+					main_armament_slot = tank_medium_cannon_2
+					suspension_type_slot = tank_torsion_bar_suspension
+					armor_type_slot = tank_welded_armor
+					engine_type_slot = tank_diesel_engine
+					special_type_slot_1 = tank_radio_2
+					special_type_slot_2 = armor_skirts
+					special_type_slot_3 = sloped_armor
+					special_type_slot_4 = smoke_launchers
+				}
+				upgrades = {
+					tank_nsb_engine_upgrade = 5
+					tank_nsb_armor_upgrade = 5
+				}
+			}
+			add_equipment_to_stockpile = {
+				type = medium_tank_chassis_2
+				variant_name = "ZTZ-96主战坦克"
+				amount = 150
+				producer = PRC
+			}
+		}
+		else = {
+			if = {
+				limit = { NOT = { has_tech = improved_medium_tank } }
+				set_technology = { improved_medium_tank = 1 popup = no }
+			}
+			add_equipment_to_stockpile = {
+				type = medium_tank_equipment_2
+				amount = 150
+				producer = PRC
+			}
+		}
 	}
 }
 

@@ -9,7 +9,7 @@ country_event = {
 	id = ms98_fsbj_lore.1
 	title = ms98_fsbj_lore.1.t
 	desc = ms98_fsbj_lore.1.d
-	picture = GFX_report_event_ms98_starfire
+	picture = GFX_report_event_ms98_fsbj_jiuquan_watch
 
 	is_triggered_only = yes
 
@@ -37,7 +37,7 @@ country_event = {
 	id = ms98_fsbj_lore.2
 	title = ms98_fsbj_lore.2.t
 	desc = ms98_fsbj_lore.2.d
-	picture = GFX_report_event_ms98_fsbj_space_memorial
+	picture = GFX_report_event_ms98_fsbj_jiuquan_watch
 
 	is_triggered_only = yes
 
@@ -61,7 +61,7 @@ country_event = {
 	id = ms98_fsbj_lore.3
 	title = ms98_fsbj_lore.3.t
 	desc = ms98_fsbj_lore.3.d
-	picture = GFX_report_event_ms98_fsbj_radar_ruins
+	picture = GFX_report_event_ms98_fsbj_radar_snow_silence
 
 	is_triggered_only = yes
 
@@ -94,7 +94,7 @@ country_event = {
 	id = ms98_fsbj_lore.4
 	title = ms98_fsbj_lore.4.t
 	desc = ms98_fsbj_lore.4.d
-	picture = GFX_report_event_ms98_fsbj_tank_advance
+	picture = GFX_report_event_ms98_fsbj_decoy_wheatfield
 
 	is_triggered_only = yes
 
@@ -473,7 +473,7 @@ country_event = {
 	id = ms98_fsbj_lore.16
 	title = ms98_fsbj_lore.16.t
 	desc = ms98_fsbj_lore.16.d
-	picture = GFX_report_event_ms98_fsbj_armor_clash
+	picture = GFX_report_event_ms98_fsbj_decoy_wheatfield
 
 	is_triggered_only = yes
 
@@ -504,7 +504,7 @@ country_event = {
 	id = ms98_fsbj_lore.17
 	title = ms98_fsbj_lore.17.t
 	desc = ms98_fsbj_lore.17.d
-	picture = GFX_report_event_ms98_fsbj_bunker_phone
+	picture = GFX_report_event_ms98_fsbj_wireman_shellfire
 
 	is_triggered_only = yes
 
@@ -567,7 +567,7 @@ country_event = {
 	id = ms98_fsbj_lore.19
 	title = ms98_fsbj_lore.19.t
 	desc = ms98_fsbj_lore.19.d
-	picture = GFX_report_event_ms98_1998_beijing
+	picture = GFX_report_event_ms98_fsbj_blackout_factory
 
 	is_triggered_only = yes
 
@@ -687,7 +687,7 @@ country_event = {
 	id = ms98_fsbj_lore.23
 	title = ms98_fsbj_lore.23.t
 	desc = ms98_fsbj_lore.23.d
-	picture = GFX_report_event_ms98_fsbj_aurora_sky
+	picture = GFX_report_event_ms98_fsbj_armor_ceasefire
 
 	is_triggered_only = yes
 
@@ -745,7 +745,7 @@ country_event = {
 	id = ms98_fsbj_lore.25
 	title = ms98_fsbj_lore.25.t
 	desc = ms98_fsbj_lore.25.d
-	picture = GFX_report_event_ms98_fsbj_nato_ew_plane
+	picture = GFX_report_event_ms98_fsbj_j8_vs_raptor
 
 	is_triggered_only = yes
 
@@ -770,7 +770,7 @@ country_event = {
 	id = ms98_fsbj_lore.26
 	title = ms98_fsbj_lore.26.t
 	desc = ms98_fsbj_lore.26.d
-	picture = GFX_report_event_ms98_fsbj_aurora_sky
+	picture = GFX_report_event_ms98_fsbj_j8_vs_raptor
 
 	is_triggered_only = yes
 
@@ -837,5 +837,86 @@ country_event = {
 		name = ms98_fsbj_lore.31.a
 		ms98_prc_install_all_chinese_people = yes
 		add_war_support = 0.15
+	}
+}
+
+# 27. 磁暴第 14 天 - 审讯室里的海滩与花环：关于“文明战争”的对话
+country_event = {
+	id = ms98_fsbj_lore.27
+	title = ms98_fsbj_lore.27.t
+	desc = ms98_fsbj_lore.27.d
+	picture = GFX_report_event_ms98_fsbj_interrogation_danang
+
+	is_triggered_only = yes
+
+	trigger = {
+		has_war = yes
+		has_global_flag = ms98_fsbj_solar_blackout_active
+		NOT = { has_global_flag = ms98_war1_ended }
+		NOT = { has_country_flag = ms98_prc_first_war_finished }
+	}
+
+	option = {
+		name = ms98_fsbj_lore.27.a
+		add_war_support = 0.04
+		army_experience = 20
+	}
+
+	option = {
+		name = ms98_fsbj_lore.27.b
+		add_political_power = 40
+		add_stability = 0.02
+	}
+}
+
+# 28. “洪水”倒计时 - 太阳光球层前的独白：“谁说死神真可怕？死神真美”
+country_event = {
+	id = ms98_fsbj_lore.28
+	title = ms98_fsbj_lore.28.t
+	desc = ms98_fsbj_lore.28.d
+	picture = GFX_report_event_ms98_fsbj_yandi_reaper_beauty
+
+	is_triggered_only = yes
+
+	trigger = {
+		has_war = yes
+		NOT = { has_global_flag = ms98_fsbj_solar_blackout_active }
+		NOT = { has_global_flag = ms98_war1_ended }
+		NOT = { has_country_flag = ms98_prc_first_war_finished }
+	}
+
+	option = {
+		name = ms98_fsbj_lore.28.a
+		add_war_support = 0.05
+		add_political_power = 35
+	}
+}
+
+# 29. 磁暴第 1 天 - 屏幕全白的那一秒：手摇电话铃声响彻坑道
+country_event = {
+	id = ms98_fsbj_lore.29
+	title = ms98_fsbj_lore.29.t
+	desc = ms98_fsbj_lore.29.d
+	picture = GFX_report_event_ms98_fsbj_radar_snow_silence
+
+	is_triggered_only = yes
+
+	trigger = {
+		has_war = yes
+		has_global_flag = ms98_fsbj_solar_blackout_active
+		NOT = { has_global_flag = ms98_war1_ended }
+		NOT = { has_country_flag = ms98_prc_first_war_finished }
+	}
+
+	option = {
+		name = ms98_fsbj_lore.29.a
+		army_experience = 25
+		add_command_power = 20
+	}
+
+	option = {
+		name = ms98_fsbj_lore.29.b
+		add_war_support = 0.04
+		add_political_power = 30
 	}
 }
