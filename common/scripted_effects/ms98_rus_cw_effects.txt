@@ -602,12 +602,7 @@ ms98_rus_cw_enforce_no_full_annex = {
 					NOT = { state = 408 state = 409 state = 537 state = 560 state = 655 state = 657 }
 					OR = {
 						NOT = { PRC = { has_country_flag = ms98_prc_seize_siberia } }
-						AND = {
-							NOT = { state = 329 }
-							NOT = { state = 563 }
-							NOT = { state = 564 }
-							NOT = { state = 566 }
-						}
+						NOT = { state = 329 }
 					}
 					OR = {
 						NOT = { PRC = { has_country_flag = ms98_prc_red_took_tuva } }
@@ -618,6 +613,8 @@ ms98_rus_cw_enforce_no_full_annex = {
 						NOT = { tag = YAK }
 						NOT = { tag = KAZ }
 						NOT = { tag = FER }
+						NOT = { tag = MON }
+						NOT = { tag = TAN }
 						OR = {
 							tag = PRC
 							is_subject_of = PRC
@@ -669,12 +666,7 @@ ms98_rus_cw_enforce_no_full_annex = {
 						NOT = { state = 408 state = 409 state = 537 state = 560 state = 655 state = 657 }
 						OR = {
 							NOT = { PRC = { has_country_flag = ms98_prc_seize_siberia } }
-							AND = {
-								NOT = { state = 329 }
-								NOT = { state = 563 }
-								NOT = { state = 564 }
-								NOT = { state = 566 }
-							}
+							NOT = { state = 329 }
 						}
 						OR = {
 							NOT = { PRC = { has_country_flag = ms98_prc_red_took_tuva } }
@@ -685,6 +677,8 @@ ms98_rus_cw_enforce_no_full_annex = {
 							NOT = { tag = YAK }
 							NOT = { tag = KAZ }
 							NOT = { tag = FER }
+							NOT = { tag = MON }
+							NOT = { tag = TAN }
 							OR = {
 								tag = PRC
 								is_subject_of = PRC
@@ -705,12 +699,7 @@ ms98_rus_cw_enforce_no_full_annex = {
 						NOT = { state = 408 state = 409 state = 537 state = 560 state = 655 state = 657 }
 						OR = {
 							NOT = { PRC = { has_country_flag = ms98_prc_seize_siberia } }
-							AND = {
-								NOT = { state = 329 }
-								NOT = { state = 563 }
-								NOT = { state = 564 }
-								NOT = { state = 566 }
-							}
+							NOT = { state = 329 }
 						}
 						OR = {
 							NOT = { PRC = { has_country_flag = ms98_prc_red_took_tuva } }
@@ -721,6 +710,8 @@ ms98_rus_cw_enforce_no_full_annex = {
 							NOT = { tag = YAK }
 							NOT = { tag = KAZ }
 							NOT = { tag = FER }
+							NOT = { tag = MON }
+							NOT = { tag = TAN }
 							OR = {
 								tag = PRC
 								is_subject_of = PRC
@@ -897,54 +888,6 @@ ms98_rus_cw_settle_siberia_intervention = {
 		PRC = {
 			set_country_flag = ms98_rus_cw_siberia_settled
 			if = {
-				limit = {
-					329 = {
-						OR = {
-							is_controlled_by = PRC
-							controller = { is_subject_of = PRC }
-							controller = { is_in_faction_with = PRC }
-						}
-					}
-				}
-				set_country_flag = ms98_prc_took_sib_329
-			}
-			if = {
-				limit = {
-					563 = {
-						OR = {
-							is_controlled_by = PRC
-							controller = { is_subject_of = PRC }
-							controller = { is_in_faction_with = PRC }
-						}
-					}
-				}
-				set_country_flag = ms98_prc_took_sib_563
-			}
-			if = {
-				limit = {
-					564 = {
-						OR = {
-							is_controlled_by = PRC
-							controller = { is_subject_of = PRC }
-							controller = { is_in_faction_with = PRC }
-						}
-					}
-				}
-				set_country_flag = ms98_prc_took_sib_564
-			}
-			if = {
-				limit = {
-					566 = {
-						OR = {
-							is_controlled_by = PRC
-							controller = { is_subject_of = PRC }
-							controller = { is_in_faction_with = PRC }
-						}
-					}
-				}
-				set_country_flag = ms98_prc_took_sib_566
-			}
-			if = {
 				limit = { has_idea = ms98_prc_northern_expedition_idea }
 				remove_ideas = ms98_prc_northern_expedition_idea
 			}
@@ -965,6 +908,13 @@ ms98_rus_cw_settle_siberia_intervention = {
 					has_war_with = PREV
 				}
 				white_peace = PREV
+			}
+			if = {
+				limit = {
+					country_exists = MON
+					MON = { has_war_with = PREV }
+				}
+				MON = { white_peace = PREV }
 			}
 		}
 

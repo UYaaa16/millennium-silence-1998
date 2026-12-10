@@ -116,7 +116,7 @@ ms98_sync_chinese_historical_names = {
 		1038 = { reset_state_name = yes }
 	}
 
-	# 西南边疆与琉球（1035 拉达克、1036 江心坡、561 藏南、526 琉球）
+	# 西南边疆与琉球（1035 拉达克、1036 江心坡、561 巴尔蒂斯坦、322 西藏含藏南、526 琉球）
 	if = {
 		limit = { 1035 = { OR = { is_controlled_by = PRC is_controlled_by = CHI } } }
 		1035 = { set_state_name = MS98_STATE_1083_ZH }
@@ -136,13 +136,11 @@ ms98_sync_chinese_historical_names = {
 		reset_province_name = 4425
 	}
 	if = {
-		limit = { 561 = { OR = { is_controlled_by = PRC is_controlled_by = CHI is_controlled_by = TIB } } }
-		561 = { reset_state_name = yes }
+		limit = { 322 = { OR = { is_controlled_by = PRC is_controlled_by = CHI is_controlled_by = TIB } } }
 		reset_province_name = 20594
 	}
 	else_if = {
-		limit = { 561 = { is_controlled_by = RAJ } }
-		561 = { set_state_name = MS98_STATE_1040_IND }
+		limit = { 322 = { is_controlled_by = RAJ } }
 		set_province_name = { id = 20594 name = MS98_VP_20594_IND }
 	}
 	if = {

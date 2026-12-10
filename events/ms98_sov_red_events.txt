@@ -23,6 +23,7 @@ country_event = {
 		set_country_flag = ms98_sov_red_act2_unlocked
 		load_focus_tree = { tree = sov_ms98_red_act2_focus_tree keep_completed = no }
 		mark_focus_tree_layout_dirty = yes
+		clr_country_flag = ms98_sov_red_om_negotiation_expired
 		set_country_flag = ms98_sov_red_om_negotiation_active
 		set_variable = { ms98_sov_red_om_progress = 5 }
 		set_variable = { ms98_sov_red_prc_aid_taken = 0 }
@@ -89,5 +90,21 @@ news_event = {
 
 	option = {
 		name = ms98_rus_red.5.a
+	}
+}
+
+# 6. 60天外东北谈判期限届满：莫斯科未能突破85%门槛，暂时搁置外东北主权交涉
+country_event = {
+	id = ms98_rus_red.6
+	title = ms98_rus_red.6.t
+	desc = ms98_rus_red.6.d
+	picture = GFX_report_event_ms98_world_kremlin_eve
+	is_triggered_only = yes
+
+	option = {
+		name = ms98_rus_red.6.a
+		ai_chance = { factor = 100 }
+		add_stability = -0.02
+		add_political_power = -25
 	}
 }

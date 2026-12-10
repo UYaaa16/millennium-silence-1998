@@ -320,7 +320,7 @@ PixelShader =
 			diffuse.rgb = ApplySnow( diffuse.rgb, Input.prepos, normal, vMudSnow, SnowTexture, CityLightsAndSnowNoise, vGlossiness, vSnowAlpha );
 			diffuse.rgb = GetMudColor( diffuse.rgb, vMudSnow, Input.prepos, normal, vGlossiness, vSpec, MudDiffuseGloss, MudNormalSpec, TerrainColor.rgb, CityLightsAndSnowNoise );
 							
-			// MS98 TFR Modern Dark Tactical Satellite Terrain Grade
+			// MS98 Modern Dark Tactical Satellite Terrain Grade
 			float ms98Luma = dot( diffuse.rgb, LUMINANCE_VECTOR );
 			diffuse.rgb = lerp( diffuse.rgb, float3( ms98Luma, ms98Luma, ms98Luma ), 0.48f );
 			diffuse.rgb *= float3( 0.54f, 0.60f, 0.72f );

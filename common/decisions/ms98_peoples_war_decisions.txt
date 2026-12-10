@@ -29,6 +29,7 @@ ms98_peoples_war_category = {
 			custom_effect_tooltip = ms98_pw_spawn_10_inf_tt
 			hidden_effect = {
 				ms98_pw_spawn_10_inland_infantry = yes
+				ms98_pw_check_first_decision_complete = yes
 			}
 		}
 
@@ -67,6 +68,7 @@ ms98_peoples_war_category = {
 			custom_effect_tooltip = ms98_pw_spawn_10_inf_tt
 			hidden_effect = {
 				ms98_pw_spawn_10_inland_infantry = yes
+				ms98_pw_check_first_decision_complete = yes
 			}
 		}
 
@@ -105,6 +107,7 @@ ms98_peoples_war_category = {
 			custom_effect_tooltip = ms98_pw_spawn_10_inf_tt
 			hidden_effect = {
 				ms98_pw_spawn_10_inland_infantry = yes
+				ms98_pw_check_first_decision_complete = yes
 			}
 		}
 
@@ -159,6 +162,7 @@ ms98_peoples_war_category = {
 						producer = PRC
 					}
 				}
+				ms98_pw_check_first_decision_complete = yes
 			}
 		}
 
@@ -197,6 +201,7 @@ ms98_peoples_war_category = {
 			custom_effect_tooltip = ms98_pw_spawn_10_armor_tt
 			hidden_effect = {
 				ms98_pw_spawn_10_frontline_armor = yes
+				ms98_pw_check_first_decision_complete = yes
 			}
 		}
 
@@ -250,6 +255,7 @@ ms98_peoples_war_category = {
 			custom_effect_tooltip = ms98_pw_spawn_10_inf_tt
 			hidden_effect = {
 				ms98_pw_spawn_10_inland_infantry = yes
+				ms98_pw_check_first_decision_complete = yes
 			}
 		}
 
@@ -300,6 +306,7 @@ ms98_peoples_war_category = {
 			custom_effect_tooltip = ms98_pw_spawn_10_inf_tt
 			hidden_effect = {
 				ms98_pw_spawn_10_inland_infantry = yes
+				ms98_pw_check_first_decision_complete = yes
 			}
 		}
 
@@ -350,6 +357,7 @@ ms98_peoples_war_category = {
 			custom_effect_tooltip = ms98_pw_spawn_10_inf_tt
 			hidden_effect = {
 				ms98_pw_spawn_10_inland_infantry = yes
+				ms98_pw_check_first_decision_complete = yes
 			}
 		}
 
@@ -416,6 +424,7 @@ ms98_peoples_war_category = {
 						producer = PRC
 					}
 				}
+				ms98_pw_check_first_decision_complete = yes
 			}
 		}
 
@@ -466,6 +475,45 @@ ms98_peoples_war_category = {
 			custom_effect_tooltip = ms98_pw_spawn_10_armor_tt
 			hidden_effect = {
 				ms98_pw_spawn_10_frontline_armor = yes
+				ms98_pw_check_first_decision_complete = yes
+			}
+		}
+
+		ai_will_do = {
+			factor = 0
+		}
+	}
+
+	# =========================================================
+	# 第一次人民战争决议完成后解锁的终极一次性总动员决议
+	# =========================================================
+	ms98_pw_all_peoples_war = {
+		icon = GFX_decision_ms98_pw_all_peoples_war
+
+		visible = {
+			has_country_flag = ms98_pw_all_peoples_war_unlocked
+			has_war = yes
+			has_country_flag = ms98_prc_first_war_started
+			NOT = { has_country_flag = ms98_prc_first_war_finished }
+			NOT = { has_global_flag = ms98_war1_ended }
+		}
+
+		available = {
+			has_country_flag = ms98_pw_all_peoples_war_unlocked
+			has_war = yes
+			has_country_flag = ms98_prc_first_war_started
+			NOT = { has_country_flag = ms98_prc_first_war_finished }
+			NOT = { has_global_flag = ms98_war1_ended }
+		}
+
+		cost = 0
+		fire_only_once = yes
+
+		complete_effect = {
+			add_ideas = ms98_all_peoples_war_idea
+			custom_effect_tooltip = ms98_pw_all_peoples_war_spawn_tt
+			hidden_effect = {
+				ms98_ws_spawn_50_inf6_art1_divisions = yes
 			}
 		}
 

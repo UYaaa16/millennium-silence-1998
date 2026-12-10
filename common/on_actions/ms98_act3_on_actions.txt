@@ -1,18 +1,6 @@
 on_actions = {
 	on_daily_PRC = {
 		effect = {
-			# 0a. Zangnan (561) PRC Core Sync (ensures active saves also hold PRC core on 561)
-			if = {
-				limit = { NOT = { has_global_flag = ms98_zangnan_prc_core_sync_v1 } }
-				set_global_flag = ms98_zangnan_prc_core_sync_v1
-				561 = {
-					if = {
-						limit = { NOT = { is_core_of = PRC } }
-						add_core_of = PRC
-					}
-				}
-			}
-
 			# 0b. Track major adversaries that actually fought PRC (for Gold/Purple/Red postwar rules)
 			if = {
 				limit = {
@@ -372,6 +360,38 @@ on_actions = {
 					}
 				}
 				ms98_sync_nato_collapse_leaders = yes
+			}
+
+			# 13. D4 Post-Unification Guarantee for Beijing Wonder ("China Shield")
+			if = {
+				limit = {
+					has_country_flag = ms98_route_d4
+					NOT = { has_country_flag = ms98_wonder_china_shield_scheduled }
+					NOT = { has_country_flag = ms98_wonder_china_shield_active }
+					NOT = { has_country_flag = ms98_wonder_china_shield_done }
+					owns_state = 608
+					controls_state = 608
+					OR = {
+						has_country_flag = ms98_d4_reunified
+						has_completed_focus = PRC_ms98_d4_forged_reunified_republic
+						AND = {
+							has_global_flag = ms98_d4_shattered
+							NOT = { country_exists = MAN }
+							NOT = { country_exists = SHX }
+							NOT = { country_exists = GXC }
+							NOT = { country_exists = XSM }
+							NOT = { country_exists = TIB }
+							owns_state = 613
+							owns_state = 592
+							owns_state = 716
+							owns_state = 322
+						}
+					}
+				}
+				set_country_flag = ms98_d4_reunified
+				clr_global_flag = ms98_d4_shattered
+				set_country_flag = ms98_wonder_china_shield_scheduled
+				country_event = { id = ms98_wonder.10 days = 15 }
 			}
 		}
 	}

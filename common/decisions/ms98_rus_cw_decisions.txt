@@ -365,7 +365,28 @@ ms98_rus_cw_category = {
 			add_war_support = 0.08
 			every_state = {
 				limit = {
-					OR = { state = 329 state = 563 state = 564 state = 566 }
+					OR = {
+						state = 408
+						state = 409
+						state = 657
+						state = 560
+						state = 655
+						state = 537
+						state = 329
+						state = 330
+						state = 817
+						state = 818
+						state = 819
+						state = 820
+					}
+					NOT = {
+						owner = {
+							OR = {
+								tag = PRC
+								is_subject_of = PRC
+							}
+						}
+					}
 				}
 				add_claim_by = PRC
 			}
@@ -378,6 +399,31 @@ ms98_rus_cw_category = {
 				PRC = {
 					declare_war_on = {
 						target = PREV
+						type = take_claimed_state
+					}
+				}
+			}
+			if = {
+				limit = {
+					country_exists = MON
+					MON = {
+						NOT = { is_subject_of = PRC }
+						NOT = { is_in_faction_with = PRC }
+						NOT = { has_war_with = PRC }
+					}
+				}
+				MON = {
+					if = {
+						limit = {
+							is_in_faction = yes
+							NOT = { is_in_faction_with = PRC }
+						}
+						leave_faction = yes
+					}
+				}
+				PRC = {
+					declare_war_on = {
+						target = MON
 						type = take_claimed_state
 					}
 				}

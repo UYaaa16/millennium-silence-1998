@@ -50,6 +50,22 @@ ms98_ga_init_system = {
 				}
 			}
 			PRC = { create_faction = MS98_GA_FACTION_PRC }
+			if = {
+				limit = {
+					country_exists = NMY
+					NMY = {
+						OR = {
+							has_global_flag = ms98_nmy_reorganized
+							has_country_flag = ms98_nmy_won_civil_war
+							has_government = communism
+						}
+						is_in_faction = no
+						is_subject = no
+						NOT = { has_war_with = PRC }
+					}
+				}
+				PRC = { add_to_faction = NMY }
+			}
 		}
 
 		# Attach scaling coalition dynamic modifiers
@@ -176,6 +192,22 @@ ms98_ga_ensure_prc_bloc = {
 			}
 		}
 		PRC = { create_faction = MS98_GA_FACTION_PRC }
+		if = {
+			limit = {
+				country_exists = NMY
+				NMY = {
+					OR = {
+						has_global_flag = ms98_nmy_reorganized
+						has_country_flag = ms98_nmy_won_civil_war
+						has_government = communism
+					}
+					is_in_faction = no
+					is_subject = no
+					NOT = { has_war_with = PRC }
+				}
+			}
+			PRC = { add_to_faction = NMY }
+		}
 	}
 }
 

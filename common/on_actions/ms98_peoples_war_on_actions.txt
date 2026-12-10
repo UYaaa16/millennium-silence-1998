@@ -26,6 +26,82 @@ on_actions = {
 					set_country_flag = ms98_prc_first_war_finished
 				}
 			}
+			if = {
+				limit = {
+					has_war = yes
+					OR = {
+						has_global_flag = ms98_fsbj_war_started
+						has_country_flag = ms98_prc_first_war_started
+						has_war_with = USA
+					}
+					NOT = { has_global_flag = ms98_war1_ended }
+					NOT = { has_global_flag = ms98_war2_started }
+					NOT = { has_country_flag = ms98_prc_first_war_finished }
+				}
+				# 1. 上海陷落兜底触发
+				if = {
+					limit = {
+						NOT = { has_global_flag = ms98_war_story_1_fired }
+						613 = {
+							is_owned_by = PRC
+							NOT = { is_controlled_by = PRC }
+						}
+					}
+					set_global_flag = ms98_war_story_1_fired
+					country_event = { id = ms98_war_story.1 hours = 6 }
+				}
+				# 2. 杭州沦陷兜底触发
+				if = {
+					limit = {
+						NOT = { has_global_flag = ms98_war_story_2_fired }
+						596 = { is_owned_by = PRC }
+						OR = {
+							NOT = { controls_province = 7191 }
+							596 = { NOT = { is_controlled_by = PRC } }
+						}
+					}
+					set_global_flag = ms98_war_story_2_fired
+					country_event = { id = ms98_war_story.2 hours = 6 }
+				}
+				# 3. 伤亡突破100万触发
+				if = {
+					limit = {
+						NOT = { has_global_flag = ms98_war_story_3_fired }
+						check_variable = { var = casualties_k value = 1000 compare = greater_than_or_equals }
+					}
+					set_global_flag = ms98_war_story_3_fired
+					country_event = { id = ms98_war_story.3 hours = 4 }
+				}
+				# 4. 战争持续满2个月（60天）触发
+				if = {
+					limit = {
+						NOT = { has_global_flag = ms98_war_story_4_fired }
+						check_variable = { var = ms98_prc_pw_war_days value = 60 compare = greater_than_or_equals }
+					}
+					set_global_flag = ms98_war_story_4_fired
+					country_event = { id = ms98_war_story.4 hours = 6 }
+				}
+				# 5. 敌军伤亡突破100万：世界新闻《上帝在颤抖》
+				if = {
+					limit = {
+						NOT = { has_global_flag = ms98_war_story_god_trembles_fired }
+					}
+					set_temp_variable = { t_ws_enemy_cas_k = 0 }
+					every_enemy_country = {
+						add_to_temp_variable = { t_ws_enemy_cas_k = casualties_k }
+					}
+					if = {
+						limit = {
+							OR = {
+								check_variable = { var = t_ws_enemy_cas_k value = 1000 compare = greater_than_or_equals }
+								check_variable = { var = global.ms98_war1_nato_casualties_k value = 1000 compare = greater_than_or_equals }
+							}
+						}
+						set_global_flag = ms98_war_story_god_trembles_fired
+						news_event = { id = ms98_war_story.6 hours = 6 }
+					}
+				}
+			}
 		}
 	}
 }

@@ -1,0 +1,124 @@
+## Calibrated City Entity Scales (prevents overlapping 2.0-unit pixel_step grids & preserves damage/burning states)
+
+## Unciv / Global South / South Asia / Middle East
+entity = {
+	name = "unciv_city_01_entity"
+	pdxmesh = "unciv_city_01"
+	scale = 0.36
+}
+
+entity = {
+	name = "unciv_city_02_entity"
+	pdxmesh = "unciv_city_02"
+	scale = 0.85
+}
+
+entity = {
+	name = "unciv_city_03_entity"
+	pdxmesh = "unciv_city_03"
+	scale = 0.44
+	locator = { name = "damage_locator_01"	position = { 0.4 0.0 0.4 } }
+	locator = { name = "damage_locator_02"	position = { -0.1 0.0 -0.3 } }
+	locator = { name = "damage_locator_03"	position = { 0.3 0.0 0.5 } }
+	locator = { name = "damage_locator_04"	position = { -0.15 0.0 -0.2 } }
+
+	default_state = "idle"
+	state = { name = "idle" }
+	state = {
+		name = "damaged"
+		event = { time = 0.1 node="damage_locator_03" particle = "city_smoke_particle" }
+	}
+	state = {
+		name = "burning"
+		event = { time = 0.1 node="damage_locator_01" particle = "city_fire_l_particle" }
+		event = { time = 0.2 node="damage_locator_02" particle = "city_fire_2_particle" }
+	}
+}
+
+entity = {
+	name = "unciv_city_04_entity"
+	pdxmesh = "unciv_city_04"
+	scale = 0.62
+}
+
+## Asian City
+entity = {
+	name = "asia_city_01_entity"
+	pdxmesh = "asia_city_01"
+	scale = 0.20
+}
+
+entity = {
+	name = "asia_city_02_entity"
+	pdxmesh = "asia_city_02"
+	scale = 0.90
+}
+
+entity = {
+	name = "asia_city_03_entity"
+	pdxmesh = "asia_city_03"
+	scale = 0.26
+	locator = { name = "damage_locator_01"	position = { 0.4 0.0 0.4 } }
+	locator = { name = "damage_locator_02"	position = { -0.1 0.0 -0.3 } }
+	locator = { name = "damage_locator_03"	position = { 0.3 0.0 0.5 } }
+	locator = { name = "damage_locator_04"	position = { -0.15 0.0 -0.2 } }
+
+	default_state = "idle"
+	state = { name = "idle" }
+	state = {
+		name = "damaged"
+		event = { time = 0.1 node="damage_locator_03" particle = "city_smoke_particle" }
+	}
+	state = {
+		name = "burning"
+		event = { time = 0.1 node="damage_locator_01" particle = "city_fire_l_particle" }
+		event = { time = 0.2 node="damage_locator_02" particle = "city_fire_2_particle" }
+	}
+}
+
+entity = {
+	name = "asia_city_04_entity"
+	pdxmesh = "asia_city_04"
+	scale = 0.78
+}
+
+## Continental Europe
+entity = {
+	name = "french_city_4_01_entity"
+	pdxmesh = "french_city_4_01"
+	scale = 0.20
+}
+
+entity = {
+	name = "french_city_4_02_entity"
+	pdxmesh = "french_city_4_02"
+	scale = 0.92
+}
+
+entity = {
+	name = "french_city_4_03_entity"
+	pdxmesh = "french_city_4_03"
+	scale = 0.26
+	locator = { name = "damage_locator_01"	position = { 0.4 0.0 0.4 } }
+	locator = { name = "damage_locator_02"	position = { -0.1 0.0 -0.3 } }
+	locator = { name = "damage_locator_03"	position = { 0.3 0.0 0.5 } }
+	locator = { name = "damage_locator_04"	position = { -0.15 0.0 -0.2 } }
+
+	default_state = "idle"
+	state = { name = "idle" }
+	state = {
+		name = "damaged"
+		event = { time = 0.1 node="damage_locator_03" particle = "city_smoke_particle" }
+	}
+	state = {
+		name = "burning"
+		event = { time = 0.1 node="damage_locator_01" particle = "city_fire_l_particle" }
+		event = { time = 0.2 node="damage_locator_02" particle = "city_fire_2_particle" }
+	}
+}
+
+entity = {
+	name = "french_city_4_04_entity"
+	pdxmesh = "french_city_4_04"
+	scale = 0.28
+}

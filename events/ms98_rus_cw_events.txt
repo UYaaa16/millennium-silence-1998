@@ -285,7 +285,7 @@ country_event = {
 	}
 }
 
-# 14. 中国事件：西伯利亚有限干预停火（止步贝加尔湖，不可全吞俄罗斯）
+# 14. 中国事件：有限北上停火协议（获得外东北、唐努乌梁海与蒙古并建立三大生产建设兵团，不取赤塔）
 country_event = {
 	id = ms98_rus_cw.14
 	title = ms98_rus_cw.14.t
@@ -296,50 +296,9 @@ country_event = {
 	option = {
 		name = ms98_rus_cw.14.a
 		ai_chance = { factor = 80 }
-		if = {
-			limit = {
-				OR = {
-					has_country_flag = ms98_prc_took_sib_329
-					AND = {
-						NOT = { has_country_flag = ms98_prc_took_sib_329 }
-						NOT = { has_country_flag = ms98_prc_took_sib_563 }
-						NOT = { has_country_flag = ms98_prc_took_sib_564 }
-						NOT = { has_country_flag = ms98_prc_took_sib_566 }
-					}
-				}
-				329 = { owner = { original_tag = SOV } }
-			}
-			329 = { set_demilitarized_zone = no PRC = { transfer_state = PREV } }
-		}
-		if = {
-			limit = {
-				OR = {
-					has_country_flag = ms98_prc_took_sib_563
-					AND = {
-						NOT = { has_country_flag = ms98_prc_took_sib_329 }
-						NOT = { has_country_flag = ms98_prc_took_sib_563 }
-						NOT = { has_country_flag = ms98_prc_took_sib_564 }
-						NOT = { has_country_flag = ms98_prc_took_sib_566 }
-					}
-				}
-				563 = { owner = { original_tag = SOV } }
-			}
-			563 = { set_demilitarized_zone = no PRC = { transfer_state = PREV } }
-		}
-		if = {
-			limit = {
-				has_country_flag = ms98_prc_took_sib_564
-				564 = { owner = { original_tag = SOV } }
-			}
-			564 = { set_demilitarized_zone = no PRC = { transfer_state = PREV } }
-		}
-		if = {
-			limit = {
-				has_country_flag = ms98_prc_took_sib_566
-				566 = { owner = { original_tag = SOV } }
-			}
-			566 = { set_demilitarized_zone = no PRC = { transfer_state = PREV } }
-		}
+		ms98_create_outer_manchuria_bingtuan = yes
+		ms98_create_tannu_bingtuan = yes
+		ms98_create_mongolia_bingtuan = yes
 		army_experience = 35
 		add_to_variable = { var = ms98_treasury value = 50 }
 		ms98_econ_recalculate = yes
@@ -352,38 +311,16 @@ country_event = {
 	option = {
 		name = ms98_rus_cw.14.b
 		ai_chance = { factor = 20 }
-		if = {
+		ms98_create_outer_manchuria_bingtuan = yes
+		ms98_create_tannu_bingtuan = yes
+		ms98_create_mongolia_bingtuan = yes
+		every_state = {
 			limit = {
-				OR = {
-					has_country_flag = ms98_prc_took_sib_329
-					AND = {
-						NOT = { has_country_flag = ms98_prc_took_sib_329 }
-						NOT = { has_country_flag = ms98_prc_took_sib_563 }
-						NOT = { has_country_flag = ms98_prc_took_sib_564 }
-						NOT = { has_country_flag = ms98_prc_took_sib_566 }
-					}
-				}
-				329 = { owner = { original_tag = SOV } }
+				OR = { state = 563 state = 564 }
+				owner = { original_tag = SOV }
 			}
-			329 = { set_demilitarized_zone = no PRC = { transfer_state = PREV } }
+			set_demilitarized_zone = yes
 		}
-		if = {
-			limit = {
-				OR = {
-					has_country_flag = ms98_prc_took_sib_563
-					AND = {
-						NOT = { has_country_flag = ms98_prc_took_sib_329 }
-						NOT = { has_country_flag = ms98_prc_took_sib_563 }
-						NOT = { has_country_flag = ms98_prc_took_sib_564 }
-						NOT = { has_country_flag = ms98_prc_took_sib_566 }
-					}
-				}
-				563 = { owner = { original_tag = SOV } }
-			}
-			563 = { set_demilitarized_zone = no PRC = { transfer_state = PREV } }
-		}
-		564 = { set_demilitarized_zone = yes }
-		566 = { set_demilitarized_zone = yes }
 		add_threat = -5
 		add_stability = 0.04
 		add_political_power = 60

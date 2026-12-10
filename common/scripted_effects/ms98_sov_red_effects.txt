@@ -61,7 +61,9 @@ ms98_sov_red_check_om_reclaim = {
 		limit = {
 			check_variable = { ms98_sov_red_om_progress > 85 }
 			NOT = { has_country_flag = ms98_sov_red_om_reclaimed }
+			NOT = { has_country_flag = ms98_sov_red_om_negotiation_expired }
 		}
+		clr_country_flag = ms98_sov_red_om_negotiation_active
 		set_country_flag = ms98_sov_red_om_reclaimed
 		save_event_target_as = ms98_red_om_receiver
 		every_state = {

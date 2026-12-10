@@ -6,6 +6,36 @@
 # ==============================================================================
 
 ms98_sov_red_om_category = {
+	# 0. 60天限时谈判倒计时（逾期未突破85%则无法收回外东北）
+	ms98_sov_red_om_deadline_mission = {
+		icon = GFX_decision_generic_political_discourse
+		allowed = { original_tag = SOV }
+		activation = {
+			has_government = communism
+			has_country_flag = ms98_sov_red_om_negotiation_active
+			NOT = { has_country_flag = ms98_sov_red_om_reclaimed }
+			NOT = { has_country_flag = ms98_sov_red_om_negotiation_expired }
+		}
+		available = {
+			has_country_flag = ms98_sov_red_om_reclaimed
+		}
+		cancel_trigger = {
+			OR = {
+				NOT = { has_government = communism }
+				NOT = { has_country_flag = ms98_sov_red_om_negotiation_active }
+				has_country_flag = ms98_sov_red_om_reclaimed
+			}
+		}
+		is_good = no
+		days_mission_timeout = 60
+		selectable_mission = no
+		timeout_effect = {
+			clr_country_flag = ms98_sov_red_om_negotiation_active
+			set_country_flag = ms98_sov_red_om_negotiation_expired
+			country_event = { id = ms98_rus_red.6 }
+		}
+	}
+
 	# 1. 循环决议一：递交历史主权照会 (+8% 进度, 120 PP)
 	ms98_sov_red_om_diplomatic_note = {
 		icon = GFX_decision_generic_political_discourse
@@ -13,14 +43,22 @@ ms98_sov_red_om_category = {
 			has_government = communism
 			has_country_flag = ms98_sov_red_om_negotiation_active
 			NOT = { has_country_flag = ms98_sov_red_om_reclaimed }
+			NOT = { has_country_flag = ms98_sov_red_om_negotiation_expired }
 		}
 		available = {
 			NOT = { has_war_with = PRC }
+			NOT = { has_country_flag = ms98_sov_red_om_negotiation_expired }
 			PRC = { exists = yes }
 		}
 		cost = 120
-		days_remove = 20
-		days_re_enable = 15
+		days_remove = 14
+		days_re_enable = 7
+		cancel_trigger = {
+			OR = {
+				has_country_flag = ms98_sov_red_om_negotiation_expired
+				has_country_flag = ms98_sov_red_om_reclaimed
+			}
+		}
 		remove_effect = {
 			add_to_variable = { ms98_sov_red_om_progress = 8 }
 			custom_effect_tooltip = ms98_sov_red_om_progress_plus_8_tt
@@ -36,14 +74,22 @@ ms98_sov_red_om_category = {
 			has_government = communism
 			has_country_flag = ms98_sov_red_om_negotiation_active
 			NOT = { has_country_flag = ms98_sov_red_om_reclaimed }
+			NOT = { has_country_flag = ms98_sov_red_om_negotiation_expired }
 		}
 		available = {
 			NOT = { has_war_with = PRC }
+			NOT = { has_country_flag = ms98_sov_red_om_negotiation_expired }
 			PRC = { exists = yes }
 		}
 		cost = 150
-		days_remove = 25
-		days_re_enable = 20
+		days_remove = 16
+		days_re_enable = 8
+		cancel_trigger = {
+			OR = {
+				has_country_flag = ms98_sov_red_om_negotiation_expired
+				has_country_flag = ms98_sov_red_om_reclaimed
+			}
+		}
 		remove_effect = {
 			add_to_variable = { ms98_sov_red_om_progress = 11 }
 			custom_effect_tooltip = ms98_sov_red_om_progress_plus_11_tt
@@ -59,14 +105,22 @@ ms98_sov_red_om_category = {
 			has_government = communism
 			has_country_flag = ms98_sov_red_om_negotiation_active
 			NOT = { has_country_flag = ms98_sov_red_om_reclaimed }
+			NOT = { has_country_flag = ms98_sov_red_om_negotiation_expired }
 		}
 		available = {
 			NOT = { has_war_with = PRC }
+			NOT = { has_country_flag = ms98_sov_red_om_negotiation_expired }
 			PRC = { exists = yes }
 		}
 		cost = 180
-		days_remove = 30
-		days_re_enable = 25
+		days_remove = 18
+		days_re_enable = 10
+		cancel_trigger = {
+			OR = {
+				has_country_flag = ms98_sov_red_om_negotiation_expired
+				has_country_flag = ms98_sov_red_om_reclaimed
+			}
+		}
 		remove_effect = {
 			add_to_variable = { ms98_sov_red_om_progress = 13 }
 			custom_effect_tooltip = ms98_sov_red_om_progress_plus_13_tt
@@ -81,14 +135,15 @@ ms98_sov_red_om_category = {
 		visible = {
 			has_government = communism
 			has_country_flag = ms98_sov_red_om_negotiation_active
+			NOT = { has_country_flag = ms98_sov_red_om_negotiation_expired }
 		}
 		available = {
 			NOT = { has_war_with = PRC }
 			PRC = { exists = yes }
 		}
 		fire_only_once = yes
-		cost = 40
-		days_remove = 25
+		cost = 25
+		days_remove = 10
 		remove_effect = {
 			subtract_from_variable = { ms98_sov_red_om_progress = 10 }
 			clamp_variable = { var = ms98_sov_red_om_progress min = 0 max = 100 }
@@ -113,14 +168,15 @@ ms98_sov_red_om_category = {
 		visible = {
 			has_government = communism
 			has_country_flag = ms98_sov_red_om_negotiation_active
+			NOT = { has_country_flag = ms98_sov_red_om_negotiation_expired }
 		}
 		available = {
 			NOT = { has_war_with = PRC }
 			PRC = { exists = yes }
 		}
 		fire_only_once = yes
-		cost = 40
-		days_remove = 25
+		cost = 25
+		days_remove = 10
 		remove_effect = {
 			subtract_from_variable = { ms98_sov_red_om_progress = 10 }
 			clamp_variable = { var = ms98_sov_red_om_progress min = 0 max = 100 }
@@ -143,14 +199,15 @@ ms98_sov_red_om_category = {
 		visible = {
 			has_government = communism
 			has_country_flag = ms98_sov_red_om_negotiation_active
+			NOT = { has_country_flag = ms98_sov_red_om_negotiation_expired }
 		}
 		available = {
 			NOT = { has_war_with = PRC }
 			PRC = { exists = yes }
 		}
 		fire_only_once = yes
-		cost = 40
-		days_remove = 25
+		cost = 25
+		days_remove = 10
 		remove_effect = {
 			subtract_from_variable = { ms98_sov_red_om_progress = 10 }
 			clamp_variable = { var = ms98_sov_red_om_progress min = 0 max = 100 }

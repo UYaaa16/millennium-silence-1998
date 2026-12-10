@@ -18,6 +18,14 @@ ms98_schedule_nato_collapse_stage1 = {
 				country_event = { id = ms98_nato_col.1 days = 20 }
 				country_event = { id = ms98_nato_col.3 days = 30 }
 			}
+			if = {
+				limit = { NOT = { has_global_flag = ms98_usa_rally_chain_fired } }
+				set_global_flag = ms98_usa_rally_chain_fired
+				news_event = { id = ms98_war_story.7 days = 4 }
+				news_event = { id = ms98_war_story.8 days = 8 }
+				news_event = { id = ms98_war_story.9 days = 12 }
+				USA = { country_event = { id = ms98_war_story.10 days = 14 } }
+			}
 		}
 		else_if = {
 			limit = { country_exists = PRC }
@@ -516,7 +524,11 @@ ms98_sync_nato_collapse_leaders = {
 			country_exists = USA
 			has_global_flag = ms98_nato_totally_collapsed
 			USA = {
-				NOT = { has_government = democratic }
+				OR = {
+					has_government = neutrality
+					has_government = fascism
+					has_government = communism
+				}
 				NOT = { has_country_flag = ms98_usa_col_leader_synced }
 			}
 		}

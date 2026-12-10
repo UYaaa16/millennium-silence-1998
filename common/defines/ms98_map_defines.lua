@@ -1,10 +1,10 @@
--- Millennium Silence 1998 - Refined TFR Modern Dark Tactical Satellite Map Filter & Zoom Fade Defines
+-- Millennium Silence 1998 - Refined Modern Dark Tactical Satellite Map Filter & Zoom Fade Defines
 -- Harmonized with custom gfx/FX shaders (pdxmap.shader, pdxwater.shader, constants.fxh, fow.fxh)
 NDefines_Graphics.NGraphics.COUNTRY_COLOR_HUE_MODIFIER = 0.0
 NDefines_Graphics.NGraphics.COUNTRY_COLOR_SATURATION_MODIFIER = 0.82
 NDefines_Graphics.NGraphics.COUNTRY_COLOR_BRIGHTNESS_MODIFIER = 0.90
 
--- Crisp, tight TFR gradient borders (vivid clean edges without bloated glowing halos)
+-- Crisp, tight modern gradient borders (vivid clean edges without bloated glowing halos)
 NDefines_Graphics.NGraphics.GRADIENT_BORDERS_THICKNESS_COUNTRY_LOW = 5.0
 NDefines_Graphics.NGraphics.GRADIENT_BORDERS_THICKNESS_COUNTRY_HIGH = 24.0
 NDefines_Graphics.NGraphics.GRADIENT_BORDERS_COUNTRY_CENTER_THICKNESS = 2.2

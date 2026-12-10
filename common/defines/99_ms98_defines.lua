@@ -50,3 +50,9 @@ NDefines.NMilitary.LAND_COMBAT_COLLATERAL_INFRA_FACTOR = 0.0022    -- Factor to 
 NDefines.NMilitary.LAND_COMBAT_FORT_DAMAGE_CHANCE = 5              -- chance to get a hit to damage on forts. (out of 100)
 NDefines.NMilitary.ATTRITION_DAMAGE_ORG = 0.08                     -- damage from attrition to Organisation
 NDefines.NMilitary.ATTRITION_EQUIPMENT_LOSS_CHANCE = 0.005         -- Chance for loosing equipment when suffer attrition. Scaled up the stronger attrition is. Then scaled down by equipment reliability.
+
+-- Modern ASW & anti-submarine-spam tuning
+NDefines.NNavy.SUB_DETECTION_CHANCE_BASE = 12
+NDefines.NNavy.SPOTTING_MULTIPLIER_FOR_SUB = 1.5
+NDefines.NNavy.SUBMARINE_REVEAL_DETECTION_MULTIPLIER = 0.12
+NDefines.NNavy.SUBMARINE_REVEAL_TORPEDO_FIRING_DETECTION_MULTIPLIER = 1.8

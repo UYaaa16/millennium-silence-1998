@@ -4785,6 +4785,19 @@ focus_tree = {
 			if = { limit = { has_idea = ms98_d4_shattered_banner_grit_idea } remove_ideas = ms98_d4_shattered_banner_grit_idea }
 			add_ideas = ms98_d4_forged_reunified_republic_idea
 			add_research_slot = 1
+			set_country_flag = ms98_d4_reunified
+			clr_global_flag = ms98_d4_shattered
+			if = {
+				limit = {
+					owns_state = 608
+					controls_state = 608
+					NOT = { has_country_flag = ms98_wonder_china_shield_scheduled }
+					NOT = { has_country_flag = ms98_wonder_china_shield_active }
+					NOT = { has_country_flag = ms98_wonder_china_shield_done }
+				}
+				set_country_flag = ms98_wonder_china_shield_scheduled
+				country_event = { id = ms98_wonder.10 days = 15 }
+			}
 		}
 	}
 
@@ -5974,13 +5987,10 @@ focus_tree = {
 				build_railway = { level = 2 build_only_on_allied = yes fallback = yes start_province = 17162 target_province = 4925 }
 			}
 			if = {
-				limit = { controls_state = 561 }
-				561 = {
+				limit = { controls_state = 322 }
+				322 = {
 					add_building_construction = { type = supply_node level = 1 instant_build = yes province = 20593 }
 				}
-			}
-			if = {
-				limit = { controls_state = 322 controls_state = 561 }
 				build_railway = { level = 2 build_only_on_allied = yes fallback = yes start_province = 5033 target_province = 20593 }
 			}
 			if = {
@@ -6187,10 +6197,21 @@ focus_tree = {
 		completion_reward = {
 			army_experience = 25
 			add_stability = 0.03
-			SOV = { add_opinion_modifier = { target = PRC modifier = huge_increase } }
 			if = {
-				limit = { country_exists = KAZ }
+				limit = { country_exists = KAZ NOT = { has_war_with = PRC } }
 				KAZ = { add_opinion_modifier = { target = PRC modifier = large_increase } }
+			}
+			if = {
+				limit = { country_exists = KYR NOT = { has_war_with = PRC } }
+				KYR = { add_opinion_modifier = { target = PRC modifier = large_increase } }
+			}
+			if = {
+				limit = { country_exists = TAJ NOT = { has_war_with = PRC } }
+				TAJ = { add_opinion_modifier = { target = PRC modifier = large_increase } }
+			}
+			if = {
+				limit = { country_exists = UZB NOT = { has_war_with = PRC } }
+				UZB = { add_opinion_modifier = { target = PRC modifier = large_increase } }
 			}
 		}
 	}

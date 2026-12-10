@@ -9,6 +9,13 @@ country_event = {
 	picture = GFX_report_event_ms98_1998_beijing
 	is_triggered_only = yes
 
+	trigger = {
+		has_global_flag = ms98_interwar_active
+		has_global_flag = ms98_war1_prc_victory
+		NOT = { has_global_flag = ms98_war1_prc_defeat }
+		NOT = { has_global_flag = ms98_war2_started }
+	}
+
 	option = {
 		name = ms98_cw.1.a
 		add_political_power = 25
@@ -25,7 +32,18 @@ country_event = {
 
 	trigger = {
 		has_global_flag = ms98_interwar_active
+		has_global_flag = ms98_war1_prc_victory
+		NOT = { has_global_flag = ms98_war1_prc_defeat }
 		NOT = { has_global_flag = ms98_war2_started }
+		NOT = { has_global_flag = ms98_ind_bingtuan_done }
+		NOT = { has_global_flag = ms98_north_india_dmz_active }
+		NOT = { has_global_flag = ms98_prc_fought_raj }
+		country_exists = RAJ
+		controls_state = 617
+		1035 = { is_owned_and_controlled_by = RAJ }
+		NOT = { has_war_with = RAJ }
+		NOT = { is_in_faction_with = RAJ }
+		RAJ = { is_subject = no }
 	}
 
 	option = {
@@ -110,7 +128,18 @@ country_event = {
 
 	trigger = {
 		has_global_flag = ms98_interwar_active
+		has_global_flag = ms98_war1_prc_victory
+		NOT = { has_global_flag = ms98_war1_prc_defeat }
 		NOT = { has_global_flag = ms98_war2_started }
+		NOT = { has_global_flag = ms98_prc_fought_vin }
+		NOT = { has_global_flag = ms98_city_fall_hanoi }
+		NOT = { has_global_flag = ms98_cw_prc_won_asean }
+		country_exists = VIN
+		controls_state = 599
+		671 = { is_owned_and_controlled_by = VIN }
+		NOT = { has_war_with = VIN }
+		NOT = { is_in_faction_with = VIN }
+		VIN = { is_subject = no }
 	}
 
 	option = {
@@ -186,7 +215,12 @@ country_event = {
 
 	trigger = {
 		has_global_flag = ms98_interwar_active
+		has_global_flag = ms98_war1_prc_victory
+		NOT = { has_global_flag = ms98_war1_prc_defeat }
 		NOT = { has_global_flag = ms98_war2_started }
+		country_exists = PAK
+		NOT = { has_war_with = PAK }
+		PAK = { NOT = { is_in_faction_with = USA } }
 	}
 
 	option = {
@@ -206,7 +240,11 @@ country_event = {
 
 	trigger = {
 		has_global_flag = ms98_interwar_active
+		has_global_flag = ms98_war1_prc_victory
+		NOT = { has_global_flag = ms98_war1_prc_defeat }
 		NOT = { has_global_flag = ms98_war2_started }
+		country_exists = USA
+		NOT = { has_war_with = USA }
 	}
 
 	option = {
@@ -226,8 +264,12 @@ country_event = {
 
 	trigger = {
 		has_global_flag = ms98_interwar_active
+		has_global_flag = ms98_war1_prc_victory
+		NOT = { has_global_flag = ms98_war1_prc_defeat }
 		NOT = { has_global_flag = ms98_war2_started }
 		NOT = { has_global_flag = ms98_cw_prc_won_eurasia }
+		country_exists = USA
+		NOT = { has_war_with = USA }
 	}
 
 	option = {
@@ -254,8 +296,12 @@ country_event = {
 
 	trigger = {
 		has_global_flag = ms98_interwar_active
+		has_global_flag = ms98_war1_prc_victory
+		NOT = { has_global_flag = ms98_war1_prc_defeat }
 		NOT = { has_global_flag = ms98_war2_started }
 		NOT = { has_global_flag = ms98_cw_prc_won_asean }
+		country_exists = USA
+		NOT = { has_war_with = USA }
 	}
 
 	option = {
@@ -282,8 +328,12 @@ country_event = {
 
 	trigger = {
 		has_global_flag = ms98_interwar_active
+		has_global_flag = ms98_war1_prc_victory
+		NOT = { has_global_flag = ms98_war1_prc_defeat }
 		NOT = { has_global_flag = ms98_war2_started }
 		NOT = { has_global_flag = ms98_cw_prc_won_mideast }
+		country_exists = USA
+		NOT = { has_war_with = USA }
 	}
 
 	option = {
@@ -310,8 +360,12 @@ country_event = {
 
 	trigger = {
 		has_global_flag = ms98_interwar_active
+		has_global_flag = ms98_war1_prc_victory
+		NOT = { has_global_flag = ms98_war1_prc_defeat }
 		NOT = { has_global_flag = ms98_war2_started }
 		NOT = { has_global_flag = ms98_cw_prc_won_globalsouth }
+		country_exists = USA
+		NOT = { has_war_with = USA }
 	}
 
 	option = {

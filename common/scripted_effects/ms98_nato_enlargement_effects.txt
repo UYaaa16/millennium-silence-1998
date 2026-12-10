@@ -467,6 +467,24 @@ ms98_fsbj_declare_nato_war = {
 	}
 	if = {
 		limit = {
+			country_exists = PRC
+			PRC = { is_faction_leader = yes }
+			country_exists = NMY
+			NMY = {
+				OR = {
+					has_global_flag = ms98_nmy_reorganized
+					has_country_flag = ms98_nmy_won_civil_war
+					has_government = communism
+				}
+				is_in_faction = no
+				is_subject = no
+				NOT = { has_war_with = PRC }
+			}
+		}
+		PRC = { add_to_faction = NMY }
+	}
+	if = {
+		limit = {
 			country_exists = USA
 			USA = { is_faction_leader = yes }
 			country_exists = MON
@@ -551,7 +569,7 @@ ms98_fsbj_declare_nato_war = {
 		PRC = {
 			set_country_flag = { flag = ms98_war_bgm_cooldown days = 14 value = 1 }
 		}
-		play_song = "ms98_tfr_war_outbreak"
+		play_song = "ms98_synth_war_outbreak"
 		ms98_apply_challenge_difficulty_to_nato = yes
 		ms98_nato_tianjin_main_landing = yes
 		ms98_sov_liaoning_offensive_launch = yes

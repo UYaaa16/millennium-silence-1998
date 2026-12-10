@@ -34,6 +34,7 @@ country_event = {
 	desc = ms98_myanmar.2.d
 	picture = GFX_report_event_generic_parliament
 	is_triggered_only = yes
+	fire_only_once = yes
 
 	option = {
 		name = ms98_myanmar.2.a
@@ -65,6 +66,7 @@ country_event = {
 	desc = ms98_myanmar.10.d
 	picture = GFX_report_event_generic_parliament
 	is_triggered_only = yes
+	fire_only_once = yes
 
 	immediate = {
 		set_global_flag = ms98_myanmar_civil_war_won
@@ -160,8 +162,12 @@ country_event = {
 		give_military_access = PRC
 		if = {
 			limit = {
-				PRC = { is_faction_leader = yes }
+				PRC = {
+					exists = yes
+					is_faction_leader = yes
+				}
 				is_in_faction = no
+				is_subject = no
 				NOT = { has_war_with = PRC }
 			}
 			PRC = { add_to_faction = NMY }
@@ -179,6 +185,7 @@ country_event = {
 	desc = ms98_myanmar.11.d
 	picture = GFX_report_event_generic_parliament
 	is_triggered_only = yes
+	fire_only_once = yes
 
 	option = {
 		name = ms98_myanmar.11.a

@@ -21,6 +21,8 @@ ms98_debug_clear_act3_routes = {
 		clr_country_flag = ms98_d2_initialized
 		clr_country_flag = ms98_d4_far_right_won
 		clr_country_flag = ms98_d4_gov_won
+		clr_country_flag = ms98_d4_reunified
+		clr_country_flag = ms98_wonder_china_shield_scheduled
 		clear_variable = ms98_d1_shadow_readiness
 		clear_variable = ms98_d1_nato_suspicion
 		clear_variable = ms98_d2_inland_industry_level
@@ -41,7 +43,13 @@ ms98_debug_clear_act3_routes = {
 			fascism = 1
 		}
 		if = {
-			limit = { has_character = ms98_PRC_zhu_rongji }
+			limit = {
+				has_character = ms98_PRC_zhu_rongji
+				has_country_leader = {
+					character = ms98_PRC_zhu_rongji
+					ruling_only = no
+				}
+			}
 			promote_character = ms98_PRC_zhu_rongji
 		}
 		if = {
@@ -119,6 +127,10 @@ ms98_debug_reunify_china_d4 = {
 	if = {
 		limit = { 608 = { is_owned_by = PRC } }
 		PRC = { set_capital = { state = 608 } }
+	}
+	if = {
+		limit = { PRC = { has_country_flag = ms98_route_d4 } }
+		PRC = { set_country_flag = ms98_d4_reunified }
 	}
 	clr_global_flag = ms98_d4_shattered
 }
@@ -522,11 +534,10 @@ ms98_debug_transfer_all_frontiers_to_prc = {
 		transfer_state = 560
 		transfer_state = 655
 		transfer_state = 537
-		# 西南边疆（4 州）
-		transfer_state = 561
+		# 西南边疆（3 州：拉达克 / 江心坡 / 巴尔蒂斯坦；藏南已并入 322 西藏）
 		transfer_state = 1035
 		transfer_state = 1036
-		transfer_state = 1041
+		transfer_state = 561
 		# 外西北（9 州）
 		transfer_state = 329
 		transfer_state = 654
@@ -565,7 +576,7 @@ ms98_debug_core_controlled_frontiers_prc = {
 				state = 537
 				state = 1035
 				state = 1036
-				state = 1041
+				state = 561
 				state = 329
 				state = 654
 				state = 586
@@ -601,7 +612,7 @@ ms98_debug_restore_frontiers_1998 = {
 				state = 537
 				state = 1035
 				state = 1036
-				state = 1041
+				state = 561
 				state = 329
 				state = 654
 				state = 586
@@ -638,12 +649,6 @@ ms98_debug_restore_frontiers_1998 = {
 		limit = { country_exists = RAJ }
 		RAJ = {
 			transfer_state = 1035
-		}
-	}
-	if = {
-		limit = { country_exists = PRC }
-		PRC = {
-			transfer_state = 561
 		}
 	}
 	if = {
@@ -687,7 +692,7 @@ ms98_debug_restore_frontiers_1998 = {
 	if = {
 		limit = { country_exists = PAK }
 		PAK = {
-			transfer_state = 1041
+			transfer_state = 561
 		}
 	}
 	if = {

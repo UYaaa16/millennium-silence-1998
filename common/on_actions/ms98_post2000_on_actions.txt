@@ -91,21 +91,11 @@ on_actions = {
 					PRC = { country_event = { id = ms98_p2k.16 } }
 				}
 
-				# === 8 Global Post-2000 News Events ===
+				# === Global Post-2000 News Events ===
 				if = {
 					limit = { date > 2000.4.14 NOT = { has_global_flag = ms98_p2k_news_1_fired } }
 					set_global_flag = ms98_p2k_news_1_fired
 					news_event = { id = ms98_p2k_news.1 }
-				}
-				if = {
-					limit = { date > 2001.6.15 NOT = { has_global_flag = ms98_p2k_news_2_fired } }
-					set_global_flag = ms98_p2k_news_2_fired
-					news_event = { id = ms98_p2k_news.2 }
-				}
-				if = {
-					limit = { date > 2001.9.11 NOT = { has_global_flag = ms98_p2k_news_3_fired } }
-					set_global_flag = ms98_p2k_news_3_fired
-					news_event = { id = ms98_p2k_news.3 }
 				}
 				if = {
 					limit = { date > 2004.5.1 NOT = { has_global_flag = ms98_p2k_news_4_fired } }
@@ -113,7 +103,17 @@ on_actions = {
 					news_event = { id = ms98_p2k_news.4 }
 				}
 				if = {
-					limit = { date > 2007.2.10 NOT = { has_global_flag = ms98_p2k_news_5_fired } }
+					limit = {
+						date > 2007.2.10
+						NOT = { has_global_flag = ms98_p2k_news_5_fired }
+						country_exists = SOV
+						SOV = {
+							NOT = { is_in_faction_with = USA }
+							NOT = { has_war_with = PRC }
+							NOT = { has_government = democratic }
+							NOT = { is_subject_of = PRC }
+						}
+					}
 					set_global_flag = ms98_p2k_news_5_fired
 					news_event = { id = ms98_p2k_news.5 }
 				}

@@ -1,0 +1,303 @@
+add_namespace = ms98_war_story
+
+# ==============================================================================
+# 第一战战时代入感补充事件 (ms98_war_story.1 .. 5)
+# ==============================================================================
+
+# 1. 上海陷落：机油与车钥匙
+country_event = {
+	id = ms98_war_story.1
+	title = ms98_war_story.1.t
+	desc = ms98_war_story.1.d
+	picture = GFX_report_event_ms98_ws_shanghai_fall
+
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	option = {
+		name = ms98_war_story.1.a
+		custom_effect_tooltip = ms98_war_story_1_spawn_tt
+		hidden_effect = {
+			ms98_ws_spawn_5_mot4_divisions = yes
+		}
+	}
+}
+
+# 2. 杭州沦陷：站台与汽修厂
+country_event = {
+	id = ms98_war_story.2
+	title = ms98_war_story.2.t
+	desc = ms98_war_story.2.d
+	picture = GFX_report_event_ms98_ws_hangzhou_fall
+
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	option = {
+		name = ms98_war_story.2.a
+		custom_effect_tooltip = ms98_war_story_2_spawn_tt
+		hidden_effect = {
+			ms98_ws_spawn_20_inf6_divisions = yes
+		}
+	}
+}
+
+# 3. 伤亡突破百万：东拼西凑的援军
+country_event = {
+	id = ms98_war_story.3
+	title = ms98_war_story.3.t
+	desc = ms98_war_story.3.d
+	picture = GFX_report_event_ms98_ws_million_casualties
+
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	option = {
+		name = ms98_war_story.3.a
+		custom_effect_tooltip = ms98_war_story_3_spawn_tt
+		hidden_effect = {
+			ms98_ws_spawn_30_inf12_divisions = yes
+		}
+	}
+}
+
+# 4. 战争持续两个月：跨越山海与荒漠的归途
+country_event = {
+	id = ms98_war_story.4
+	title = ms98_war_story.4.t
+	desc = ms98_war_story.4.d
+	picture = GFX_report_event_ms98_ws_overseas_bloodline
+
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	option = {
+		name = ms98_war_story.4.a
+		add_war_support = 0.04
+		add_manpower = 15000
+		add_equipment_to_stockpile = {
+			type = infantry_equipment
+			amount = 3000
+			producer = PRC
+		}
+		custom_effect_tooltip = ms98_war_story_4_treasury_tt
+		hidden_effect = {
+			add_to_variable = { ms98_treasury = 15 }
+			ms98_econ_recalculate = yes
+		}
+	}
+}
+
+# 5. 首次人民战争决议完成：父与子的背影
+country_event = {
+	id = ms98_war_story.5
+	title = ms98_war_story.5.t
+	desc = ms98_war_story.5.d
+	picture = GFX_report_event_ms98_ws_peoples_war_departure
+
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	option = {
+		name = ms98_war_story.5.a
+		set_country_flag = ms98_pw_all_peoples_war_unlocked
+		add_war_support = 0.05
+		custom_effect_tooltip = ms98_war_story_5_unlock_tt
+	}
+}
+
+# 6. 敌军伤亡突破100万：世界新闻《上帝在颤抖》
+news_event = {
+	id = ms98_war_story.6
+	title = ms98_war_story.6.t
+	desc = ms98_war_story.6.d
+	picture = GFX_news_event_ms98_ws_god_trembles
+
+	major = yes
+	is_triggered_only = yes
+
+	option = {
+		name = ms98_war_story.6.a
+		if = {
+			limit = { tag = USA }
+			add_manpower = -1
+		}
+		else = {
+			effect_tooltip = {
+				USA = { add_manpower = -1 }
+			}
+		}
+	}
+}
+
+# 7. 战败后白宫政治困局：总统秘密启用替身与超强安保出席集会
+news_event = {
+	id = ms98_war_story.7
+	title = ms98_war_story.7.t
+	desc = ms98_war_story.7.d
+	picture = GFX_news_event_ms98_ws_usa_decoy
+
+	major = yes
+	is_triggered_only = yes
+
+	option = {
+		name = ms98_war_story.7.a
+	}
+}
+
+# 8. 集会枪响与百声齐鸣：约翰行刺“总统”与自我了断
+news_event = {
+	id = ms98_war_story.8
+	title = ms98_war_story.8.t
+	desc = ms98_war_story.8.d
+	picture = GFX_news_event_ms98_ws_usa_assassination
+
+	major = yes
+	is_triggered_only = yes
+
+	option = {
+		name = ms98_war_story.8.a
+		if = {
+			limit = { tag = USA }
+			add_manpower = -2
+		}
+		else = {
+			effect_tooltip = {
+				USA = { add_manpower = -2 }
+			}
+		}
+	}
+}
+
+# 9. 联邦局捂盖失败：替身骗局败露，愤怒民众冲上国会山
+news_event = {
+	id = ms98_war_story.9
+	title = ms98_war_story.9.t
+	desc = ms98_war_story.9.d
+	picture = GFX_news_event_ms98_ws_usa_capitol_storm
+
+	major = yes
+	is_triggered_only = yes
+
+	option = {
+		name = ms98_war_story.9.a
+		if = {
+			limit = { tag = USA }
+			add_stability = -0.12
+			add_war_support = -0.10
+			add_political_power = -100
+		}
+		else = {
+			effect_tooltip = {
+				USA = {
+					add_stability = -0.12
+					add_war_support = -0.10
+					add_political_power = -100
+				}
+			}
+		}
+	}
+}
+
+# 10. 美国国内政治清算：战时总统彻底倒台，国会紧急更换新领袖
+country_event = {
+	id = ms98_war_story.10
+	title = ms98_war_story.10.t
+	desc = ms98_war_story.10.d
+	picture = GFX_report_event_ms98_hk_finance
+
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	option = {
+		name = ms98_war_story.10.a
+		ai_chance = { base = 60 }
+		set_country_flag = ms98_succ_USA_2001
+		set_country_flag = ms98_succ_USA_2009
+		ms98_consume_deferral_flag = yes
+		if = {
+			limit = { has_character = ms98_USA_barack_obama }
+			add_country_leader_role = {
+				character = ms98_USA_barack_obama
+				promote_leader = yes
+				country_leader = {
+					ideology = ms98_usa_progressive_liberalism
+					expire = "2050.1.1.1"
+					traits = { ms98_lt_usa_progressive_orator }
+				}
+			}
+		}
+		else = {
+			create_country_leader = {
+				name = "ms98_USA_barack_obama"
+				picture = "gfx/leaders/USA/portrait_ms98_USA_barack_obama.png"
+				expire = "2050.1.1"
+				ideology = ms98_usa_progressive_liberalism
+				traits = { ms98_lt_usa_progressive_orator }
+			}
+		}
+		set_politics = {
+			ruling_party = democratic
+			elections_allowed = yes
+			election_frequency = 48
+		}
+		add_popularity = { ideology = democratic popularity = 0.08 }
+		add_popularity = { ideology = conservatism_group popularity = -0.06 }
+		add_stability = 0.05
+		news_event = { id = ms98_war_story.11 hours = 6 }
+	}
+
+	option = {
+		name = ms98_war_story.10.b
+		ai_chance = { base = 40 }
+		set_country_flag = ms98_succ_USA_2001
+		ms98_consume_deferral_flag = yes
+		if = {
+			limit = { has_character = ms98_USA_bernie_sanders }
+			add_country_leader_role = {
+				character = ms98_USA_bernie_sanders
+				promote_leader = yes
+				country_leader = {
+					ideology = ms98_democratic_socialism
+					expire = "2050.1.1.1"
+					traits = { ms98_lt_usa_progressive_orator }
+				}
+			}
+		}
+		else = {
+			create_country_leader = {
+				name = "ms98_USA_bernie_sanders"
+				picture = "gfx/leaders/USA/portrait_ms98_USA_bernie_sanders.png"
+				expire = "2050.1.1"
+				ideology = ms98_democratic_socialism
+				traits = { ms98_lt_usa_progressive_orator }
+			}
+		}
+		set_politics = {
+			ruling_party = social_democracy
+			elections_allowed = yes
+			election_frequency = 48
+		}
+		add_popularity = { ideology = social_democracy popularity = 0.28 }
+		add_popularity = { ideology = democratic popularity = -0.10 }
+		add_popularity = { ideology = conservatism_group popularity = -0.12 }
+		add_stability = 0.04
+		add_war_support = -0.05
+		news_event = { id = ms98_war_story.11 hours = 6 }
+	}
+}
+
+# 11. 世界新闻：丑闻总统黯然下台，华盛顿换帅收场
+news_event = {
+	id = ms98_war_story.11
+	title = ms98_war_story.11.t
+	desc = ms98_war_story.11.d
+	picture = GFX_news_event_ms98_ws_usa_capitol_storm
+
+	major = yes
+	is_triggered_only = yes
+
+	option = {
+		name = ms98_war_story.11.a
+	}
+}

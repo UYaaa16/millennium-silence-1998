@@ -52,6 +52,8 @@ ms98_trigger_war1_prc_victory = {
 		if = { limit = { PRC = { has_war_with = RAJ } } set_global_flag = ms98_prc_fought_raj }
 		if = { limit = { PRC = { has_war_with = PHI } } set_global_flag = ms98_prc_fought_phi }
 		if = { limit = { PRC = { has_war_with = MAL } } set_global_flag = ms98_prc_fought_mal }
+		if = { limit = { PRC = { has_war_with = VIN } } set_global_flag = ms98_prc_fought_vin }
+		if = { limit = { PRC = { has_war_with = PAK } } set_global_flag = ms98_prc_fought_pak }
 		if = {
 			limit = {
 				439 = {
@@ -166,6 +168,7 @@ ms98_trigger_war1_prc_victory = {
 		PRC = {
 			country_event = { id = ms98_act3.1 }
 			country_event = { id = ms98_act3.5 days = 1 }
+			country_event = { id = ms98_wonder.1 days = 15 }
 		}
 		news_event = { id = ms98_act3_news.1 days = 1 }
 		ms98_trigger_global_postwar_crises = yes
@@ -200,6 +203,8 @@ ms98_trigger_war1_prc_strategic_victory = {
 		if = { limit = { PRC = { has_war_with = RAJ } } set_global_flag = ms98_prc_fought_raj }
 		if = { limit = { PRC = { has_war_with = PHI } } set_global_flag = ms98_prc_fought_phi }
 		if = { limit = { PRC = { has_war_with = MAL } } set_global_flag = ms98_prc_fought_mal }
+		if = { limit = { PRC = { has_war_with = VIN } } set_global_flag = ms98_prc_fought_vin }
+		if = { limit = { PRC = { has_war_with = PAK } } set_global_flag = ms98_prc_fought_pak }
 		if = {
 			limit = {
 				524 = {
@@ -306,6 +311,7 @@ ms98_trigger_war1_prc_strategic_victory = {
 
 		PRC = {
 			country_event = { id = ms98_act3.1 }
+			country_event = { id = ms98_wonder.1 days = 15 }
 		}
 		news_event = { id = ms98_act3_news.7 days = 1 }
 		ms98_trigger_global_postwar_crises = yes
@@ -332,6 +338,8 @@ ms98_trigger_war1_prc_limited_victory = {
 		if = { limit = { PRC = { has_war_with = RAJ } } set_global_flag = ms98_prc_fought_raj }
 		if = { limit = { PRC = { has_war_with = PHI } } set_global_flag = ms98_prc_fought_phi }
 		if = { limit = { PRC = { has_war_with = MAL } } set_global_flag = ms98_prc_fought_mal }
+		if = { limit = { PRC = { has_war_with = VIN } } set_global_flag = ms98_prc_fought_vin }
+		if = { limit = { PRC = { has_war_with = PAK } } set_global_flag = ms98_prc_fought_pak }
 		if = {
 			limit = {
 				524 = {
@@ -401,6 +409,7 @@ ms98_trigger_war1_prc_limited_victory = {
 		PRC = {
 			country_event = { id = ms98_act3.65 }
 			country_event = { id = ms98_act3.1 days = 1 }
+			country_event = { id = ms98_wonder.1 days = 15 }
 		}
 		news_event = { id = ms98_act3_news.8 days = 1 }
 		ms98_trigger_global_postwar_crises = yes
@@ -731,6 +740,69 @@ ms98_create_mongolia_bingtuan = {
 	}
 }
 
+ms98_create_tannu_bingtuan = {
+	TAN = {
+		if = {
+			limit = { is_in_faction = yes NOT = { is_in_faction_with = PRC } }
+			leave_faction = yes
+		}
+		every_enemy_country = {
+			limit = {
+				NOT = { tag = PRC }
+				NOT = { is_subject_of = PRC }
+				NOT = { is_in_faction_with = PRC }
+			}
+			white_peace = PREV
+		}
+	}
+	329 = {
+		set_demilitarized_zone = no
+		add_core_of = TAN
+		if = {
+			limit = { NOT = { is_owned_by = TAN } }
+			TAN = {
+				transfer_state = PREV
+			}
+		}
+	}
+	TAN = {
+		if = {
+			limit = { 329 = { is_owned_by = TAN } }
+			set_capital = { state = 329 }
+		}
+		set_politics = {
+			ruling_party = communism
+			elections_allowed = no
+		}
+		set_popularities = {
+			communism = 78
+			democratic = 10
+			neutrality = 10
+			fascism = 2
+		}
+		create_country_leader = {
+			name = "ms98_TAN_bingtuan_committee"
+			picture = "gfx/leaders/PRC/portrait_ms98_PRC_li_xinliang.png"
+			expire = "2025.1.1"
+			ideology = marxism
+		}
+		set_cosmetic_tag = MS98_TAN_BINGTUAN
+		set_country_flag = ms98_is_pw2_bingtuan_subject
+		if = {
+			limit = { NOT = { has_idea = ms98_bingtuan_corps_idea } }
+			add_ideas = ms98_bingtuan_corps_idea
+		}
+	}
+	PRC = {
+		puppet = TAN
+		if = {
+			limit = { is_faction_leader = yes }
+			add_to_faction = TAN
+		}
+	}
+	ms98_sync_chinese_historical_names = yes
+}
+
 ms98_act3_snapshot_defeat_state = {
 	PRC = {
 		clr_country_flag = ms98_defeat_snap_d4_forced
@@ -891,7 +963,9 @@ ms98_trigger_war1_prc_defeat = {
 			mark_focus_tree_layout_dirty = yes
 		}
 
-		PRC = { country_event = { id = ms98_act3.2 } }
+		PRC = {
+			country_event = { id = ms98_act3.2 }
+		}
 		news_event = { id = ms98_act3_news.2 days = 1 }
 		ms98_trigger_global_postwar_crises = yes
 	}
@@ -1046,7 +1120,7 @@ ms98_act3_shatter_china_d4 = {
 			every_state = {
 				limit = {
 					is_owned_by = PRC
-					OR = { state = 322 state = 561 }
+					state = 322
 				}
 				add_core_of = PRC
 				add_core_of = TIB
@@ -1163,7 +1237,7 @@ ms98_launch_war2_showdown = {
 		PRC = {
 			set_country_flag = { flag = ms98_war_bgm_cooldown days = 14 value = 1 }
 		}
-		play_song = "ms98_tfr_war2_finale"
+		play_song = "ms98_synth_war2_finale"
 		clr_global_flag = ms98_interwar_active
 		clr_global_flag = ms98_interwar_truce_active
 		clr_global_flag = ms98_interwar_escalation_cooldown

@@ -48,6 +48,10 @@ scripted_gui = {
 				set_variable = { ms98_tax_level = 3 }
 				ms98_econ_recalculate = yes
 			}
+			ms98_econ_tax_extreme_btn_click = {
+				set_variable = { ms98_tax_level = 4 }
+				ms98_econ_recalculate = yes
+			}
 
 			ms98_econ_mil_low_btn_click = {
 				set_variable = { ms98_mil_budget_level = 1 }
@@ -115,6 +119,34 @@ scripted_gui = {
 				}
 				ms98_econ_recalculate = yes
 			}
+
+			ms98_econ_repay_debt_large_btn_click = {
+				set_temp_variable = { t_repay = ms98_debt }
+				clamp_temp_variable = { var = t_repay min = 0 max = 200 }
+				if = {
+					limit = { check_variable = { var = ms98_treasury value = t_repay compare = less_than } }
+					set_temp_variable = { t_repay = ms98_treasury }
+				}
+				subtract_from_variable = { ms98_treasury = t_repay }
+				subtract_from_variable = { ms98_debt = t_repay }
+				clamp_variable = { var = ms98_debt min = 0 }
+				clamp_variable = { var = ms98_treasury min = 0 }
+				if = {
+					limit = {
+						NOT = { has_country_flag = ms98_econ_recent_bond }
+						NOT = { has_country_flag = ms98_econ_repay_large_stab_cd }
+					}
+					add_stability = 0.02
+					set_country_flag = { flag = ms98_econ_repay_large_stab_cd days = 60 value = 1 }
+				}
+				ms98_econ_recalculate = yes
+			}
+
+			ms98_econ_buy_pp_btn_click = {
+				subtract_from_variable = { ms98_treasury = 100 }
+				add_political_power = 50
+				ms98_econ_recalculate = yes
+			}
 		}
 
 		triggers = {
@@ -126,6 +158,9 @@ scripted_gui = {
 			}
 			ms98_econ_tax_high_btn_click_enabled = {
 				NOT = { check_variable = { var = ms98_tax_level value = 3 compare = equals } }
+			}
+			ms98_econ_tax_extreme_btn_click_enabled = {
+				NOT = { check_variable = { var = ms98_tax_level value = 4 compare = equals } }
 			}
 
 			ms98_econ_mil_low_btn_click_enabled = {
@@ -165,6 +200,19 @@ scripted_gui = {
 				check_variable = { var = ms98_treasury value = 40 compare = greater_than_or_equals }
 				check_variable = { var = ms98_debt value = 40 compare = greater_than_or_equals }
 				NOT = { has_country_flag = ms98_econ_repay_cd }
+			}
+
+			ms98_econ_repay_debt_large_btn_click_enabled = {
+				check_variable = { var = ms98_debt value = 0 compare = greater_than }
+				check_variable = { var = ms98_treasury value = 0 compare = greater_than }
+				OR = {
+					check_variable = { var = ms98_treasury value = 200 compare = greater_than_or_equals }
+					check_variable = { var = ms98_treasury value = ms98_debt compare = greater_than_or_equals }
+				}
+			}
+
+			ms98_econ_buy_pp_btn_click_enabled = {
+				check_variable = { var = ms98_treasury value = 100 compare = greater_than_or_equals }
 			}
 		}
 	}

@@ -1,15 +1,22 @@
 on_actions = {
-	on_startup = {
-		effect = {
-			every_country = {
-				ms98_sync_country_aa_entities = yes
-			}
-		}
-	}
-
 	on_daily = {
 		effect = {
-			ms98_sync_country_aa_entities = yes
+			if = {
+				limit = { NOT = { has_global_flag = ms98_aa_ent_cleanup_v1 } }
+				set_global_flag = ms98_aa_ent_cleanup_v1
+				every_state = {
+					limit = {
+						OR = {
+							has_variable = ms98_aa_ent_id
+							has_state_flag = ms98_aa_mode_attack
+							has_state_flag = ms98_aa_mode_idle
+						}
+					}
+					clear_variable = ms98_aa_ent_id
+					clr_state_flag = ms98_aa_mode_attack
+					clr_state_flag = ms98_aa_mode_idle
+				}
+			}
 		}
 	}
 }

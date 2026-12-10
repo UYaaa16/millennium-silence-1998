@@ -1,40 +1,1161 @@
 # Millennium Silence 1998 - High-Precision 1:1 Modular NATO Entities (Tanks, Aircraft, Warships)‍‌‌‌​​‌​​‌​‌‌‌‌​‌‌​​‌‌‌​​‌‌‌​‌​​​‌​​​​​​​‌​​​​‌​‌​‌‌​​‌‌​​‌‌‌‌​​​​‌‌​​‌‌‌‍
 
 # --- NEW NATO TANK BASE ENTITIES ---
-entity = { clone = "ms98_nato_m1a2_entity" name = "ms98_nato_m2a3_entity" pdxmesh = "ms98_nato_m2a3_mesh" scale = 0.6 }
-entity = { clone = "ms98_nato_m1a2_entity" name = "ms98_nato_m109a6_entity" pdxmesh = "ms98_nato_m109a6_mesh" scale = 0.6 }
-entity = { clone = "ms98_nato_m1a2_entity" name = "ms98_nato_leo2a6_entity" pdxmesh = "ms98_nato_leo2a6_mesh" scale = 0.6 }
-entity = { clone = "ms98_nato_m1a2_entity" name = "ms98_nato_pzh2000_entity" pdxmesh = "ms98_nato_pzh2000_mesh" scale = 0.6 }
-entity = { clone = "ms98_nato_m1a2_entity" name = "ms98_nato_challenger2_entity" pdxmesh = "ms98_nato_challenger2_mesh" scale = 0.6 }
-entity = { clone = "ms98_nato_m1a2_entity" name = "ms98_nato_leclerc_entity" pdxmesh = "ms98_nato_leclerc_mesh" scale = 0.6 }
-entity = { clone = "ms98_nato_m1a2_entity" name = "ms98_nato_ariete_entity" pdxmesh = "ms98_nato_ariete_mesh" scale = 0.6 }
-entity = { clone = "ms98_nato_m1a2_entity" name = "ms98_nato_puma_entity" pdxmesh = "ms98_nato_puma_mesh" scale = 0.6 }
-entity = { clone = "ms98_nato_m1a2_entity" name = "ms98_nato_m270_entity" pdxmesh = "ms98_nato_m270_mesh" scale = 0.6 }
+entity = {
+	name = "ms98_nato_m2a3_entity"
+	pdxmesh = "ms98_nato_m2a3_mesh"
+	default_state = "idle"
+	state = { name = "idle" animation = "idle" animation_blend_time = 0.3 }
+	state = { name = "move" animation = "move" animation_blend_time = 0.3
+		event = { time = 0 node="right_exhaust" particle = "tank_exhaust_particle" keep_particle = no trigger_once = yes }
+		event = { time = 0 node="left_exhaust" particle = "tank_exhaust_particle" keep_particle = no trigger_once = yes }
+		event = { time = 0 node="left_tracks" particle = "tank_moving_tracks_particle" keep_particle = no trigger_once = yes }
+		event = { time = 0 node="right_tracks" particle = "tank_moving_tracks_particle" keep_particle = no trigger_once = yes }
+		event = { trigger_once = yes sound = { soundeffect = "tank_engine_medium_move" } }
+	}
+	state = { name = "retreat" animation = "move" animation_blend_time = 0.3
+		event = { time = 0 node="right_exhaust" particle = "tank_exhaust_particle" keep_particle = no trigger_once = yes }
+		event = { time = 0 node="left_exhaust" particle = "tank_exhaust_particle" keep_particle = no trigger_once = yes }
+		event = { time = 0 node="left_tracks" particle = "tank_moving_tracks_particle" keep_particle = no trigger_once = yes }
+		event = { time = 0 node="right_tracks" particle = "tank_moving_tracks_particle" keep_particle = no trigger_once = yes }
+		event = { trigger_once = yes sound = { soundeffect = "tank_engine_medium_move" } }
+	}
+	state = { name = "attack" animation = "attack" animation_blend_time = 0.3
+		event = { time = 0 node="barrel" particle = "light_tank_attack_barrel_particle" keep_particle = yes sound = { soundeffect = medium_armour_fire } }
+		event = { time = 0 node="barrel" particle = "light_tank_attack_barrel_smoke_particle" keep_particle = yes }
+	}
+	state = { name = "defend" animation = "attack" animation_blend_time = 0.3
+		event = { time = 0 node="barrel" particle = "light_tank_attack_barrel_particle" keep_particle = yes sound = { soundeffect = medium_armour_fire } }
+		event = { time = 0 node="barrel" particle = "light_tank_attack_barrel_smoke_particle" keep_particle = yes }
+	}
+	state = { name = "support_attack" animation = "attack" animation_blend_time = 0.3
+		event = { time = 0 node="barrel" particle = "light_tank_attack_barrel_particle" keep_particle = yes sound = { soundeffect = medium_armour_fire } }
+		event = { time = 0 node="barrel" particle = "light_tank_attack_barrel_smoke_particle" keep_particle = yes }
+	}
+	state = { name = "training" animation = "idle" animation_blend_time = 0.3
+		event = { time = 0 node="left_exhaust" particle = "tank_exhaust_particle" keep_particle = no trigger_once = yes }
+	}
+	scale = 0.6
+	game_data = { texture_anim_speed = 0.5 }
+}
+entity = {
+	name = "ms98_nato_m109a6_entity"
+	pdxmesh = "ms98_nato_m109a6_mesh"
+	default_state = "idle"
+	state = { name = "idle" animation = "idle" animation_blend_time = 0.3 }
+	state = { name = "move" animation = "move" animation_blend_time = 0.3
+		event = { time = 0 node="right_exhaust" particle = "tank_exhaust_particle" keep_particle = no trigger_once = yes }
+		event = { time = 0 node="left_exhaust" particle = "tank_exhaust_particle" keep_particle = no trigger_once = yes }
+		event = { time = 0 node="left_tracks" particle = "tank_moving_tracks_particle" keep_particle = no trigger_once = yes }
+		event = { time = 0 node="right_tracks" particle = "tank_moving_tracks_particle" keep_particle = no trigger_once = yes }
+		event = { trigger_once = yes sound = { soundeffect = "tank_engine_medium_move" } }
+	}
+	state = { name = "retreat" animation = "move" animation_blend_time = 0.3
+		event = { time = 0 node="right_exhaust" particle = "tank_exhaust_particle" keep_particle = no trigger_once = yes }
+		event = { time = 0 node="left_exhaust" particle = "tank_exhaust_particle" keep_particle = no trigger_once = yes }
+		event = { time = 0 node="left_tracks" particle = "tank_moving_tracks_particle" keep_particle = no trigger_once = yes }
+		event = { time = 0 node="right_tracks" particle = "tank_moving_tracks_particle" keep_particle = no trigger_once = yes }
+		event = { trigger_once = yes sound = { soundeffect = "tank_engine_medium_move" } }
+	}
+	state = { name = "attack" animation = "attack" animation_blend_time = 0.3
+		event = { time = 0 node="barrel" particle = "light_tank_attack_barrel_particle" keep_particle = yes sound = { soundeffect = medium_armour_fire } }
+		event = { time = 0 node="barrel" particle = "light_tank_attack_barrel_smoke_particle" keep_particle = yes }
+	}
+	state = { name = "defend" animation = "attack" animation_blend_time = 0.3
+		event = { time = 0 node="barrel" particle = "light_tank_attack_barrel_particle" keep_particle = yes sound = { soundeffect = medium_armour_fire } }
+		event = { time = 0 node="barrel" particle = "light_tank_attack_barrel_smoke_particle" keep_particle = yes }
+	}
+	state = { name = "support_attack" animation = "attack" animation_blend_time = 0.3
+		event = { time = 0 node="barrel" particle = "light_tank_attack_barrel_particle" keep_particle = yes sound = { soundeffect = medium_armour_fire } }
+		event = { time = 0 node="barrel" particle = "light_tank_attack_barrel_smoke_particle" keep_particle = yes }
+	}
+	state = { name = "training" animation = "idle" animation_blend_time = 0.3
+		event = { time = 0 node="left_exhaust" particle = "tank_exhaust_particle" keep_particle = no trigger_once = yes }
+	}
+	scale = 0.6
+	game_data = { texture_anim_speed = 0.5 }
+}
+entity = {
+	name = "ms98_nato_leo2a6_entity"
+	pdxmesh = "ms98_nato_leo2a6_mesh"
+	default_state = "idle"
+	state = { name = "idle" animation = "idle" animation_blend_time = 0.3 }
+	state = { name = "move" animation = "move" animation_blend_time = 0.3
+		event = { time = 0 node="right_exhaust" particle = "tank_exhaust_particle" keep_particle = no trigger_once = yes }
+		event = { time = 0 node="left_exhaust" particle = "tank_exhaust_particle" keep_particle = no trigger_once = yes }
+		event = { time = 0 node="left_tracks" particle = "tank_moving_tracks_particle" keep_particle = no trigger_once = yes }
+		event = { time = 0 node="right_tracks" particle = "tank_moving_tracks_particle" keep_particle = no trigger_once = yes }
+		event = { trigger_once = yes sound = { soundeffect = "tank_engine_medium_move" } }
+	}
+	state = { name = "retreat" animation = "move" animation_blend_time = 0.3
+		event = { time = 0 node="right_exhaust" particle = "tank_exhaust_particle" keep_particle = no trigger_once = yes }
+		event = { time = 0 node="left_exhaust" particle = "tank_exhaust_particle" keep_particle = no trigger_once = yes }
+		event = { time = 0 node="left_tracks" particle = "tank_moving_tracks_particle" keep_particle = no trigger_once = yes }
+		event = { time = 0 node="right_tracks" particle = "tank_moving_tracks_particle" keep_particle = no trigger_once = yes }
+		event = { trigger_once = yes sound = { soundeffect = "tank_engine_medium_move" } }
+	}
+	state = { name = "attack" animation = "attack" animation_blend_time = 0.3
+		event = { time = 0 node="barrel" particle = "light_tank_attack_barrel_particle" keep_particle = yes sound = { soundeffect = medium_armour_fire } }
+		event = { time = 0 node="barrel" particle = "light_tank_attack_barrel_smoke_particle" keep_particle = yes }
+	}
+	state = { name = "defend" animation = "attack" animation_blend_time = 0.3
+		event = { time = 0 node="barrel" particle = "light_tank_attack_barrel_particle" keep_particle = yes sound = { soundeffect = medium_armour_fire } }
+		event = { time = 0 node="barrel" particle = "light_tank_attack_barrel_smoke_particle" keep_particle = yes }
+	}
+	state = { name = "support_attack" animation = "attack" animation_blend_time = 0.3
+		event = { time = 0 node="barrel" particle = "light_tank_attack_barrel_particle" keep_particle = yes sound = { soundeffect = medium_armour_fire } }
+		event = { time = 0 node="barrel" particle = "light_tank_attack_barrel_smoke_particle" keep_particle = yes }
+	}
+	state = { name = "training" animation = "idle" animation_blend_time = 0.3
+		event = { time = 0 node="left_exhaust" particle = "tank_exhaust_particle" keep_particle = no trigger_once = yes }
+	}
+	scale = 0.6
+	game_data = { texture_anim_speed = 0.5 }
+}
+entity = {
+	name = "ms98_nato_pzh2000_entity"
+	pdxmesh = "ms98_nato_pzh2000_mesh"
+	default_state = "idle"
+	state = { name = "idle" animation = "idle" animation_blend_time = 0.3 }
+	state = { name = "move" animation = "move" animation_blend_time = 0.3
+		event = { time = 0 node="right_exhaust" particle = "tank_exhaust_particle" keep_particle = no trigger_once = yes }
+		event = { time = 0 node="left_exhaust" particle = "tank_exhaust_particle" keep_particle = no trigger_once = yes }
+		event = { time = 0 node="left_tracks" particle = "tank_moving_tracks_particle" keep_particle = no trigger_once = yes }
+		event = { time = 0 node="right_tracks" particle = "tank_moving_tracks_particle" keep_particle = no trigger_once = yes }
+		event = { trigger_once = yes sound = { soundeffect = "tank_engine_medium_move" } }
+	}
+	state = { name = "retreat" animation = "move" animation_blend_time = 0.3
+		event = { time = 0 node="right_exhaust" particle = "tank_exhaust_particle" keep_particle = no trigger_once = yes }
+		event = { time = 0 node="left_exhaust" particle = "tank_exhaust_particle" keep_particle = no trigger_once = yes }
+		event = { time = 0 node="left_tracks" particle = "tank_moving_tracks_particle" keep_particle = no trigger_once = yes }
+		event = { time = 0 node="right_tracks" particle = "tank_moving_tracks_particle" keep_particle = no trigger_once = yes }
+		event = { trigger_once = yes sound = { soundeffect = "tank_engine_medium_move" } }
+	}
+	state = { name = "attack" animation = "attack" animation_blend_time = 0.3
+		event = { time = 0 node="barrel" particle = "light_tank_attack_barrel_particle" keep_particle = yes sound = { soundeffect = medium_armour_fire } }
+		event = { time = 0 node="barrel" particle = "light_tank_attack_barrel_smoke_particle" keep_particle = yes }
+	}
+	state = { name = "defend" animation = "attack" animation_blend_time = 0.3
+		event = { time = 0 node="barrel" particle = "light_tank_attack_barrel_particle" keep_particle = yes sound = { soundeffect = medium_armour_fire } }
+		event = { time = 0 node="barrel" particle = "light_tank_attack_barrel_smoke_particle" keep_particle = yes }
+	}
+	state = { name = "support_attack" animation = "attack" animation_blend_time = 0.3
+		event = { time = 0 node="barrel" particle = "light_tank_attack_barrel_particle" keep_particle = yes sound = { soundeffect = medium_armour_fire } }
+		event = { time = 0 node="barrel" particle = "light_tank_attack_barrel_smoke_particle" keep_particle = yes }
+	}
+	state = { name = "training" animation = "idle" animation_blend_time = 0.3
+		event = { time = 0 node="left_exhaust" particle = "tank_exhaust_particle" keep_particle = no trigger_once = yes }
+	}
+	scale = 0.6
+	game_data = { texture_anim_speed = 0.5 }
+}
+entity = {
+	name = "ms98_nato_challenger2_entity"
+	pdxmesh = "ms98_nato_challenger2_mesh"
+	default_state = "idle"
+	state = { name = "idle" animation = "idle" animation_blend_time = 0.3 }
+	state = { name = "move" animation = "move" animation_blend_time = 0.3
+		event = { time = 0 node="right_exhaust" particle = "tank_exhaust_particle" keep_particle = no trigger_once = yes }
+		event = { time = 0 node="left_exhaust" particle = "tank_exhaust_particle" keep_particle = no trigger_once = yes }
+		event = { time = 0 node="left_tracks" particle = "tank_moving_tracks_particle" keep_particle = no trigger_once = yes }
+		event = { time = 0 node="right_tracks" particle = "tank_moving_tracks_particle" keep_particle = no trigger_once = yes }
+		event = { trigger_once = yes sound = { soundeffect = "tank_engine_medium_move" } }
+	}
+	state = { name = "retreat" animation = "move" animation_blend_time = 0.3
+		event = { time = 0 node="right_exhaust" particle = "tank_exhaust_particle" keep_particle = no trigger_once = yes }
+		event = { time = 0 node="left_exhaust" particle = "tank_exhaust_particle" keep_particle = no trigger_once = yes }
+		event = { time = 0 node="left_tracks" particle = "tank_moving_tracks_particle" keep_particle = no trigger_once = yes }
+		event = { time = 0 node="right_tracks" particle = "tank_moving_tracks_particle" keep_particle = no trigger_once = yes }
+		event = { trigger_once = yes sound = { soundeffect = "tank_engine_medium_move" } }
+	}
+	state = { name = "attack" animation = "attack" animation_blend_time = 0.3
+		event = { time = 0 node="barrel" particle = "light_tank_attack_barrel_particle" keep_particle = yes sound = { soundeffect = medium_armour_fire } }
+		event = { time = 0 node="barrel" particle = "light_tank_attack_barrel_smoke_particle" keep_particle = yes }
+	}
+	state = { name = "defend" animation = "attack" animation_blend_time = 0.3
+		event = { time = 0 node="barrel" particle = "light_tank_attack_barrel_particle" keep_particle = yes sound = { soundeffect = medium_armour_fire } }
+		event = { time = 0 node="barrel" particle = "light_tank_attack_barrel_smoke_particle" keep_particle = yes }
+	}
+	state = { name = "support_attack" animation = "attack" animation_blend_time = 0.3
+		event = { time = 0 node="barrel" particle = "light_tank_attack_barrel_particle" keep_particle = yes sound = { soundeffect = medium_armour_fire } }
+		event = { time = 0 node="barrel" particle = "light_tank_attack_barrel_smoke_particle" keep_particle = yes }
+	}
+	state = { name = "training" animation = "idle" animation_blend_time = 0.3
+		event = { time = 0 node="left_exhaust" particle = "tank_exhaust_particle" keep_particle = no trigger_once = yes }
+	}
+	scale = 0.6
+	game_data = { texture_anim_speed = 0.5 }
+}
+entity = {
+	name = "ms98_nato_leclerc_entity"
+	pdxmesh = "ms98_nato_leclerc_mesh"
+	default_state = "idle"
+	state = { name = "idle" animation = "idle" animation_blend_time = 0.3 }
+	state = { name = "move" animation = "move" animation_blend_time = 0.3
+		event = { time = 0 node="right_exhaust" particle = "tank_exhaust_particle" keep_particle = no trigger_once = yes }
+		event = { time = 0 node="left_exhaust" particle = "tank_exhaust_particle" keep_particle = no trigger_once = yes }
+		event = { time = 0 node="left_tracks" particle = "tank_moving_tracks_particle" keep_particle = no trigger_once = yes }
+		event = { time = 0 node="right_tracks" particle = "tank_moving_tracks_particle" keep_particle = no trigger_once = yes }
+		event = { trigger_once = yes sound = { soundeffect = "tank_engine_medium_move" } }
+	}
+	state = { name = "retreat" animation = "move" animation_blend_time = 0.3
+		event = { time = 0 node="right_exhaust" particle = "tank_exhaust_particle" keep_particle = no trigger_once = yes }
+		event = { time = 0 node="left_exhaust" particle = "tank_exhaust_particle" keep_particle = no trigger_once = yes }
+		event = { time = 0 node="left_tracks" particle = "tank_moving_tracks_particle" keep_particle = no trigger_once = yes }
+		event = { time = 0 node="right_tracks" particle = "tank_moving_tracks_particle" keep_particle = no trigger_once = yes }
+		event = { trigger_once = yes sound = { soundeffect = "tank_engine_medium_move" } }
+	}
+	state = { name = "attack" animation = "attack" animation_blend_time = 0.3
+		event = { time = 0 node="barrel" particle = "light_tank_attack_barrel_particle" keep_particle = yes sound = { soundeffect = medium_armour_fire } }
+		event = { time = 0 node="barrel" particle = "light_tank_attack_barrel_smoke_particle" keep_particle = yes }
+	}
+	state = { name = "defend" animation = "attack" animation_blend_time = 0.3
+		event = { time = 0 node="barrel" particle = "light_tank_attack_barrel_particle" keep_particle = yes sound = { soundeffect = medium_armour_fire } }
+		event = { time = 0 node="barrel" particle = "light_tank_attack_barrel_smoke_particle" keep_particle = yes }
+	}
+	state = { name = "support_attack" animation = "attack" animation_blend_time = 0.3
+		event = { time = 0 node="barrel" particle = "light_tank_attack_barrel_particle" keep_particle = yes sound = { soundeffect = medium_armour_fire } }
+		event = { time = 0 node="barrel" particle = "light_tank_attack_barrel_smoke_particle" keep_particle = yes }
+	}
+	state = { name = "training" animation = "idle" animation_blend_time = 0.3
+		event = { time = 0 node="left_exhaust" particle = "tank_exhaust_particle" keep_particle = no trigger_once = yes }
+	}
+	scale = 0.6
+	game_data = { texture_anim_speed = 0.5 }
+}
+entity = {
+	name = "ms98_nato_ariete_entity"
+	pdxmesh = "ms98_nato_ariete_mesh"
+	default_state = "idle"
+	state = { name = "idle" animation = "idle" animation_blend_time = 0.3 }
+	state = { name = "move" animation = "move" animation_blend_time = 0.3
+		event = { time = 0 node="right_exhaust" particle = "tank_exhaust_particle" keep_particle = no trigger_once = yes }
+		event = { time = 0 node="left_exhaust" particle = "tank_exhaust_particle" keep_particle = no trigger_once = yes }
+		event = { time = 0 node="left_tracks" particle = "tank_moving_tracks_particle" keep_particle = no trigger_once = yes }
+		event = { time = 0 node="right_tracks" particle = "tank_moving_tracks_particle" keep_particle = no trigger_once = yes }
+		event = { trigger_once = yes sound = { soundeffect = "tank_engine_medium_move" } }
+	}
+	state = { name = "retreat" animation = "move" animation_blend_time = 0.3
+		event = { time = 0 node="right_exhaust" particle = "tank_exhaust_particle" keep_particle = no trigger_once = yes }
+		event = { time = 0 node="left_exhaust" particle = "tank_exhaust_particle" keep_particle = no trigger_once = yes }
+		event = { time = 0 node="left_tracks" particle = "tank_moving_tracks_particle" keep_particle = no trigger_once = yes }
+		event = { time = 0 node="right_tracks" particle = "tank_moving_tracks_particle" keep_particle = no trigger_once = yes }
+		event = { trigger_once = yes sound = { soundeffect = "tank_engine_medium_move" } }
+	}
+	state = { name = "attack" animation = "attack" animation_blend_time = 0.3
+		event = { time = 0 node="barrel" particle = "light_tank_attack_barrel_particle" keep_particle = yes sound = { soundeffect = medium_armour_fire } }
+		event = { time = 0 node="barrel" particle = "light_tank_attack_barrel_smoke_particle" keep_particle = yes }
+	}
+	state = { name = "defend" animation = "attack" animation_blend_time = 0.3
+		event = { time = 0 node="barrel" particle = "light_tank_attack_barrel_particle" keep_particle = yes sound = { soundeffect = medium_armour_fire } }
+		event = { time = 0 node="barrel" particle = "light_tank_attack_barrel_smoke_particle" keep_particle = yes }
+	}
+	state = { name = "support_attack" animation = "attack" animation_blend_time = 0.3
+		event = { time = 0 node="barrel" particle = "light_tank_attack_barrel_particle" keep_particle = yes sound = { soundeffect = medium_armour_fire } }
+		event = { time = 0 node="barrel" particle = "light_tank_attack_barrel_smoke_particle" keep_particle = yes }
+	}
+	state = { name = "training" animation = "idle" animation_blend_time = 0.3
+		event = { time = 0 node="left_exhaust" particle = "tank_exhaust_particle" keep_particle = no trigger_once = yes }
+	}
+	scale = 0.6
+	game_data = { texture_anim_speed = 0.5 }
+}
+entity = {
+	name = "ms98_nato_puma_entity"
+	pdxmesh = "ms98_nato_puma_mesh"
+	default_state = "idle"
+	state = { name = "idle" animation = "idle" animation_blend_time = 0.3 }
+	state = { name = "move" animation = "move" animation_blend_time = 0.3
+		event = { time = 0 node="right_exhaust" particle = "tank_exhaust_particle" keep_particle = no trigger_once = yes }
+		event = { time = 0 node="left_exhaust" particle = "tank_exhaust_particle" keep_particle = no trigger_once = yes }
+		event = { time = 0 node="left_tracks" particle = "tank_moving_tracks_particle" keep_particle = no trigger_once = yes }
+		event = { time = 0 node="right_tracks" particle = "tank_moving_tracks_particle" keep_particle = no trigger_once = yes }
+		event = { trigger_once = yes sound = { soundeffect = "tank_engine_medium_move" } }
+	}
+	state = { name = "retreat" animation = "move" animation_blend_time = 0.3
+		event = { time = 0 node="right_exhaust" particle = "tank_exhaust_particle" keep_particle = no trigger_once = yes }
+		event = { time = 0 node="left_exhaust" particle = "tank_exhaust_particle" keep_particle = no trigger_once = yes }
+		event = { time = 0 node="left_tracks" particle = "tank_moving_tracks_particle" keep_particle = no trigger_once = yes }
+		event = { time = 0 node="right_tracks" particle = "tank_moving_tracks_particle" keep_particle = no trigger_once = yes }
+		event = { trigger_once = yes sound = { soundeffect = "tank_engine_medium_move" } }
+	}
+	state = { name = "attack" animation = "attack" animation_blend_time = 0.3
+		event = { time = 0 node="barrel" particle = "light_tank_attack_barrel_particle" keep_particle = yes sound = { soundeffect = medium_armour_fire } }
+		event = { time = 0 node="barrel" particle = "light_tank_attack_barrel_smoke_particle" keep_particle = yes }
+	}
+	state = { name = "defend" animation = "attack" animation_blend_time = 0.3
+		event = { time = 0 node="barrel" particle = "light_tank_attack_barrel_particle" keep_particle = yes sound = { soundeffect = medium_armour_fire } }
+		event = { time = 0 node="barrel" particle = "light_tank_attack_barrel_smoke_particle" keep_particle = yes }
+	}
+	state = { name = "support_attack" animation = "attack" animation_blend_time = 0.3
+		event = { time = 0 node="barrel" particle = "light_tank_attack_barrel_particle" keep_particle = yes sound = { soundeffect = medium_armour_fire } }
+		event = { time = 0 node="barrel" particle = "light_tank_attack_barrel_smoke_particle" keep_particle = yes }
+	}
+	state = { name = "training" animation = "idle" animation_blend_time = 0.3
+		event = { time = 0 node="left_exhaust" particle = "tank_exhaust_particle" keep_particle = no trigger_once = yes }
+	}
+	scale = 0.6
+	game_data = { texture_anim_speed = 0.5 }
+}
+entity = {
+	name = "ms98_nato_m270_entity"
+	pdxmesh = "ms98_nato_m270_mesh"
+	default_state = "idle"
+	state = { name = "idle" animation = "idle" animation_blend_time = 0.3 }
+	state = { name = "move" animation = "move" animation_blend_time = 0.3
+		event = { time = 0 node="right_exhaust" particle = "tank_exhaust_particle" keep_particle = no trigger_once = yes }
+		event = { time = 0 node="left_exhaust" particle = "tank_exhaust_particle" keep_particle = no trigger_once = yes }
+		event = { time = 0 node="left_tracks" particle = "tank_moving_tracks_particle" keep_particle = no trigger_once = yes }
+		event = { time = 0 node="right_tracks" particle = "tank_moving_tracks_particle" keep_particle = no trigger_once = yes }
+		event = { trigger_once = yes sound = { soundeffect = "tank_engine_medium_move" } }
+	}
+	state = { name = "retreat" animation = "move" animation_blend_time = 0.3
+		event = { time = 0 node="right_exhaust" particle = "tank_exhaust_particle" keep_particle = no trigger_once = yes }
+		event = { time = 0 node="left_exhaust" particle = "tank_exhaust_particle" keep_particle = no trigger_once = yes }
+		event = { time = 0 node="left_tracks" particle = "tank_moving_tracks_particle" keep_particle = no trigger_once = yes }
+		event = { time = 0 node="right_tracks" particle = "tank_moving_tracks_particle" keep_particle = no trigger_once = yes }
+		event = { trigger_once = yes sound = { soundeffect = "tank_engine_medium_move" } }
+	}
+	state = { name = "attack" animation = "attack" animation_blend_time = 0.3
+		event = { time = 0 node="barrel" particle = "light_tank_attack_barrel_particle" keep_particle = yes sound = { soundeffect = medium_armour_fire } }
+		event = { time = 0 node="barrel" particle = "light_tank_attack_barrel_smoke_particle" keep_particle = yes }
+	}
+	state = { name = "defend" animation = "attack" animation_blend_time = 0.3
+		event = { time = 0 node="barrel" particle = "light_tank_attack_barrel_particle" keep_particle = yes sound = { soundeffect = medium_armour_fire } }
+		event = { time = 0 node="barrel" particle = "light_tank_attack_barrel_smoke_particle" keep_particle = yes }
+	}
+	state = { name = "support_attack" animation = "attack" animation_blend_time = 0.3
+		event = { time = 0 node="barrel" particle = "light_tank_attack_barrel_particle" keep_particle = yes sound = { soundeffect = medium_armour_fire } }
+		event = { time = 0 node="barrel" particle = "light_tank_attack_barrel_smoke_particle" keep_particle = yes }
+	}
+	state = { name = "training" animation = "idle" animation_blend_time = 0.3
+		event = { time = 0 node="left_exhaust" particle = "tank_exhaust_particle" keep_particle = no trigger_once = yes }
+	}
+	scale = 0.6
+	game_data = { texture_anim_speed = 0.5 }
+}
 
-# --- NEW NATO AIRCRAFT BASE ENTITIES ---
-entity = { clone = "ms98_nato_f16_entity" name = "ms98_nato_f15e_entity" pdxmesh = "ms98_nato_f15e_mesh" scale = 0.195 }
-entity = { clone = "ms98_nato_f16_entity" name = "ms98_nato_fa18e_entity" pdxmesh = "ms98_nato_fa18e_mesh" scale = 0.195 }
-entity = { clone = "ms98_nato_f16_entity" name = "ms98_nato_f14d_entity" pdxmesh = "ms98_nato_f14d_mesh" scale = 0.195 }
-entity = { clone = "ms98_nato_f22_entity" name = "ms98_nato_f35_entity" pdxmesh = "ms98_nato_f35_mesh" scale = 0.195 }
-entity = { clone = "ms98_nato_f16_entity" name = "ms98_nato_a10_entity" pdxmesh = "ms98_nato_a10_mesh" scale = 0.19 }
-entity = { clone = "ms98_nato_b2_entity" name = "ms98_nato_b1b_entity" pdxmesh = "ms98_nato_b1b_mesh" scale = 0.115 }
-entity = { clone = "ms98_nato_b2_entity" name = "ms98_nato_b52h_entity" pdxmesh = "ms98_nato_b52h_mesh" scale = 0.115 }
-entity = { clone = "ms98_nato_b2_entity" name = "ms98_nato_e3_entity" pdxmesh = "ms98_nato_e3_mesh" scale = 0.115 }
-entity = { clone = "ms98_nato_f16_entity" name = "ms98_nato_typhoon_entity" pdxmesh = "ms98_nato_typhoon_mesh" scale = 0.195 }
-entity = { clone = "ms98_nato_f16_entity" name = "ms98_nato_tornado_entity" pdxmesh = "ms98_nato_tornado_mesh" scale = 0.195 }
-entity = { clone = "ms98_nato_f16_entity" name = "ms98_nato_rafale_entity" pdxmesh = "ms98_nato_rafale_mesh" scale = 0.195 }
-entity = { clone = "ms98_nato_f16_entity" name = "ms98_nato_mirage2000_entity" pdxmesh = "ms98_nato_mirage2000_mesh" scale = 0.195 }
+# --- NEW NATO AIRCRAFT BASE ENTITIES (Standalone 1-Hop) ---
+entity = {
+	name = "ms98_nato_f15e_entity"
+	pdxmesh = "ms98_nato_f15e_mesh"
+	state = { name = "fire" animation = "idle"
+		event = { time = 0 node = "gun1" particle = "plane_mg_muzzle_particle" keep_particle = yes sound = { soundeffect = "airplane_light_fire" } }
+		event = { time = 0 node = "gun2" particle = "plane_mg_muzzle_particle" keep_particle = yes }
+	}
+	state = { name = "bomb" animation = "idle"
+		event = { time = 0 particle = "bomb_particle" keep_particle = yes sound = { soundeffect = "airplane_bomb" } }
+	}
+	state = { name = "firebomb" animation = "idle"
+		event = { time = 0 particle = "napalm_particle" keep_particle = yes sound = { soundeffect = "airplane_bomb" } }
+	}
+	state = { name = "idle" animation = "idle"
+		event = { trigger_once = yes sound = { soundeffect = "airplane_idle" } }
+	}
+	state = { name = "crash" animation = "idle"
+		event = { time = 0 node = "root" particle = "explosion_particle" keep_particle = yes sound = { soundeffect = "airplane_crash" } }
+	}
+	state = { name = "explode" animation = "idle"
+		event = { time = 0 particle = "vehicle_explode_effect" keep_particle = yes }
+	}
+	scale = 0.195
+}
+entity = {
+	name = "ms98_nato_fa18e_entity"
+	pdxmesh = "ms98_nato_fa18e_mesh"
+	state = { name = "fire" animation = "idle"
+		event = { time = 0 node = "gun1" particle = "plane_mg_muzzle_particle" keep_particle = yes sound = { soundeffect = "airplane_light_fire" } }
+		event = { time = 0 node = "gun2" particle = "plane_mg_muzzle_particle" keep_particle = yes }
+	}
+	state = { name = "bomb" animation = "idle"
+		event = { time = 0 particle = "bomb_particle" keep_particle = yes sound = { soundeffect = "airplane_bomb" } }
+	}
+	state = { name = "firebomb" animation = "idle"
+		event = { time = 0 particle = "napalm_particle" keep_particle = yes sound = { soundeffect = "airplane_bomb" } }
+	}
+	state = { name = "idle" animation = "idle"
+		event = { trigger_once = yes sound = { soundeffect = "airplane_idle" } }
+	}
+	state = { name = "crash" animation = "idle"
+		event = { time = 0 node = "root" particle = "explosion_particle" keep_particle = yes sound = { soundeffect = "airplane_crash" } }
+	}
+	state = { name = "explode" animation = "idle"
+		event = { time = 0 particle = "vehicle_explode_effect" keep_particle = yes }
+	}
+	scale = 0.195
+}
+entity = {
+	name = "ms98_nato_f14d_entity"
+	pdxmesh = "ms98_nato_f14d_mesh"
+	state = { name = "fire" animation = "idle"
+		event = { time = 0 node = "gun1" particle = "plane_mg_muzzle_particle" keep_particle = yes sound = { soundeffect = "airplane_light_fire" } }
+		event = { time = 0 node = "gun2" particle = "plane_mg_muzzle_particle" keep_particle = yes }
+	}
+	state = { name = "bomb" animation = "idle"
+		event = { time = 0 particle = "bomb_particle" keep_particle = yes sound = { soundeffect = "airplane_bomb" } }
+	}
+	state = { name = "firebomb" animation = "idle"
+		event = { time = 0 particle = "napalm_particle" keep_particle = yes sound = { soundeffect = "airplane_bomb" } }
+	}
+	state = { name = "idle" animation = "idle"
+		event = { trigger_once = yes sound = { soundeffect = "airplane_idle" } }
+	}
+	state = { name = "crash" animation = "idle"
+		event = { time = 0 node = "root" particle = "explosion_particle" keep_particle = yes sound = { soundeffect = "airplane_crash" } }
+	}
+	state = { name = "explode" animation = "idle"
+		event = { time = 0 particle = "vehicle_explode_effect" keep_particle = yes }
+	}
+	scale = 0.195
+}
+entity = {
+	name = "ms98_nato_f35_entity"
+	pdxmesh = "ms98_nato_f35_mesh"
+	state = { name = "fire" animation = "idle"
+		event = { time = 0 node = "gun1" particle = "plane_mg_muzzle_particle" keep_particle = yes sound = { soundeffect = "airplane_ger_jet_fire" } }
+		event = { time = 0 node = "gun2" particle = "plane_mg_muzzle_particle" keep_particle = yes }
+	}
+	state = { name = "bomb" animation = "idle"
+		event = { time = 0 particle = "bomb_particle" keep_particle = yes sound = { soundeffect = "airplane_bomb" } }
+	}
+	state = { name = "firebomb" animation = "idle"
+		event = { time = 0 particle = "napalm_particle" keep_particle = yes sound = { soundeffect = "airplane_bomb" } }
+	}
+	state = { name = "idle" animation = "idle"
+		event = { trigger_once = yes sound = { soundeffect = "airplane_jet_idle" } }
+	}
+	state = { name = "crash" animation = "idle"
+		event = { time = 0 node = "root" particle = "explosion_particle" keep_particle = yes sound = { soundeffect = "airplane_crash" } }
+	}
+	state = { name = "explode" animation = "idle"
+		event = { time = 0 particle = "vehicle_explode_effect" keep_particle = yes }
+	}
+	scale = 0.195
+}
+entity = {
+	name = "ms98_nato_a10_entity"
+	pdxmesh = "ms98_nato_a10_mesh"
+	state = { name = "fire" animation = "idle"
+		event = { time = 0 node = "gun1" particle = "plane_mg_muzzle_particle" keep_particle = yes sound = { soundeffect = "airplane_light_fire" } }
+		event = { time = 0 node = "gun2" particle = "plane_mg_muzzle_particle" keep_particle = yes }
+	}
+	state = { name = "bomb" animation = "idle"
+		event = { time = 0 particle = "bomb_particle" keep_particle = yes sound = { soundeffect = "airplane_bomb" } }
+	}
+	state = { name = "firebomb" animation = "idle"
+		event = { time = 0 particle = "napalm_particle" keep_particle = yes sound = { soundeffect = "airplane_bomb" } }
+	}
+	state = { name = "idle" animation = "idle"
+		event = { trigger_once = yes sound = { soundeffect = "airplane_idle" } }
+	}
+	state = { name = "crash" animation = "idle"
+		event = { time = 0 node = "root" particle = "explosion_particle" keep_particle = yes sound = { soundeffect = "airplane_crash" } }
+	}
+	state = { name = "explode" animation = "idle"
+		event = { time = 0 particle = "vehicle_explode_effect" keep_particle = yes }
+	}
+	scale = 0.19
+}
+entity = {
+	name = "ms98_nato_b1b_entity"
+	pdxmesh = "ms98_nato_b1b_mesh"
+	state = { name = "bomb" animation = "idle"
+		event = { time = 0 node = "bomb" particle = "bomb_particle" keep_particle = yes sound = { soundeffect = "airplane_bomb" } }
+	}
+	state = { name = "firebomb" animation = "idle"
+		event = { time = 0 node = "bomb" particle = "napalm_particle" keep_particle = yes sound = { soundeffect = "airplane_bomb" } }
+	}
+	state = { name = "supply" animation = "idle"
+		event = { time = 0 node = "bomb" particle = "supply_drop_particle" keep_particle = yes }
+	}
+	state = { name = "idle" animation = "idle"
+		event = { trigger_once = yes sound = { soundeffect = "airplane_heavy_idle_01" } }
+	}
+	state = { name = "crash" animation = "idle"
+		event = { time = 0 node = "engine1" particle = "explosion_particle" keep_particle = yes sound = { soundeffect = "airplane_crash" } }
+		event = { time = 0 node = "engine2" particle = "explosion_particle" keep_particle = yes sound = { soundeffect = "airplane_crash" } }
+	}
+	state = { name = "explode" animation = "idle"
+		event = { time = 0 particle = "vehicle_explode_effect" keep_particle = yes }
+	}
+	scale = 0.115
+}
+entity = {
+	name = "ms98_nato_b52h_entity"
+	pdxmesh = "ms98_nato_b52h_mesh"
+	state = { name = "bomb" animation = "idle"
+		event = { time = 0 node = "bomb" particle = "bomb_particle" keep_particle = yes sound = { soundeffect = "airplane_bomb" } }
+	}
+	state = { name = "firebomb" animation = "idle"
+		event = { time = 0 node = "bomb" particle = "napalm_particle" keep_particle = yes sound = { soundeffect = "airplane_bomb" } }
+	}
+	state = { name = "supply" animation = "idle"
+		event = { time = 0 node = "bomb" particle = "supply_drop_particle" keep_particle = yes }
+	}
+	state = { name = "idle" animation = "idle"
+		event = { trigger_once = yes sound = { soundeffect = "airplane_heavy_idle_01" } }
+	}
+	state = { name = "crash" animation = "idle"
+		event = { time = 0 node = "engine1" particle = "explosion_particle" keep_particle = yes sound = { soundeffect = "airplane_crash" } }
+		event = { time = 0 node = "engine2" particle = "explosion_particle" keep_particle = yes sound = { soundeffect = "airplane_crash" } }
+	}
+	state = { name = "explode" animation = "idle"
+		event = { time = 0 particle = "vehicle_explode_effect" keep_particle = yes }
+	}
+	scale = 0.115
+}
+entity = {
+	name = "ms98_nato_e3_entity"
+	pdxmesh = "ms98_nato_e3_mesh"
+	state = { name = "bomb" animation = "idle"
+		event = { time = 0 node = "bomb" particle = "bomb_particle" keep_particle = yes sound = { soundeffect = "airplane_bomb" } }
+	}
+	state = { name = "firebomb" animation = "idle"
+		event = { time = 0 node = "bomb" particle = "napalm_particle" keep_particle = yes sound = { soundeffect = "airplane_bomb" } }
+	}
+	state = { name = "supply" animation = "idle"
+		event = { time = 0 node = "bomb" particle = "supply_drop_particle" keep_particle = yes }
+	}
+	state = { name = "idle" animation = "idle"
+		event = { trigger_once = yes sound = { soundeffect = "airplane_heavy_idle_01" } }
+	}
+	state = { name = "crash" animation = "idle"
+		event = { time = 0 node = "engine1" particle = "explosion_particle" keep_particle = yes sound = { soundeffect = "airplane_crash" } }
+		event = { time = 0 node = "engine2" particle = "explosion_particle" keep_particle = yes sound = { soundeffect = "airplane_crash" } }
+	}
+	state = { name = "explode" animation = "idle"
+		event = { time = 0 particle = "vehicle_explode_effect" keep_particle = yes }
+	}
+	scale = 0.115
+}
+entity = {
+	name = "ms98_nato_typhoon_entity"
+	pdxmesh = "ms98_nato_typhoon_mesh"
+	state = { name = "fire" animation = "idle"
+		event = { time = 0 node = "gun1" particle = "plane_mg_muzzle_particle" keep_particle = yes sound = { soundeffect = "airplane_light_fire" } }
+		event = { time = 0 node = "gun2" particle = "plane_mg_muzzle_particle" keep_particle = yes }
+	}
+	state = { name = "bomb" animation = "idle"
+		event = { time = 0 particle = "bomb_particle" keep_particle = yes sound = { soundeffect = "airplane_bomb" } }
+	}
+	state = { name = "firebomb" animation = "idle"
+		event = { time = 0 particle = "napalm_particle" keep_particle = yes sound = { soundeffect = "airplane_bomb" } }
+	}
+	state = { name = "idle" animation = "idle"
+		event = { trigger_once = yes sound = { soundeffect = "airplane_idle" } }
+	}
+	state = { name = "crash" animation = "idle"
+		event = { time = 0 node = "root" particle = "explosion_particle" keep_particle = yes sound = { soundeffect = "airplane_crash" } }
+	}
+	state = { name = "explode" animation = "idle"
+		event = { time = 0 particle = "vehicle_explode_effect" keep_particle = yes }
+	}
+	scale = 0.195
+}
+entity = {
+	name = "ms98_nato_tornado_entity"
+	pdxmesh = "ms98_nato_tornado_mesh"
+	state = { name = "fire" animation = "idle"
+		event = { time = 0 node = "gun1" particle = "plane_mg_muzzle_particle" keep_particle = yes sound = { soundeffect = "airplane_light_fire" } }
+		event = { time = 0 node = "gun2" particle = "plane_mg_muzzle_particle" keep_particle = yes }
+	}
+	state = { name = "bomb" animation = "idle"
+		event = { time = 0 particle = "bomb_particle" keep_particle = yes sound = { soundeffect = "airplane_bomb" } }
+	}
+	state = { name = "firebomb" animation = "idle"
+		event = { time = 0 particle = "napalm_particle" keep_particle = yes sound = { soundeffect = "airplane_bomb" } }
+	}
+	state = { name = "idle" animation = "idle"
+		event = { trigger_once = yes sound = { soundeffect = "airplane_idle" } }
+	}
+	state = { name = "crash" animation = "idle"
+		event = { time = 0 node = "root" particle = "explosion_particle" keep_particle = yes sound = { soundeffect = "airplane_crash" } }
+	}
+	state = { name = "explode" animation = "idle"
+		event = { time = 0 particle = "vehicle_explode_effect" keep_particle = yes }
+	}
+	scale = 0.195
+}
+entity = {
+	name = "ms98_nato_rafale_entity"
+	pdxmesh = "ms98_nato_rafale_mesh"
+	state = { name = "fire" animation = "idle"
+		event = { time = 0 node = "gun1" particle = "plane_mg_muzzle_particle" keep_particle = yes sound = { soundeffect = "airplane_light_fire" } }
+		event = { time = 0 node = "gun2" particle = "plane_mg_muzzle_particle" keep_particle = yes }
+	}
+	state = { name = "bomb" animation = "idle"
+		event = { time = 0 particle = "bomb_particle" keep_particle = yes sound = { soundeffect = "airplane_bomb" } }
+	}
+	state = { name = "firebomb" animation = "idle"
+		event = { time = 0 particle = "napalm_particle" keep_particle = yes sound = { soundeffect = "airplane_bomb" } }
+	}
+	state = { name = "idle" animation = "idle"
+		event = { trigger_once = yes sound = { soundeffect = "airplane_idle" } }
+	}
+	state = { name = "crash" animation = "idle"
+		event = { time = 0 node = "root" particle = "explosion_particle" keep_particle = yes sound = { soundeffect = "airplane_crash" } }
+	}
+	state = { name = "explode" animation = "idle"
+		event = { time = 0 particle = "vehicle_explode_effect" keep_particle = yes }
+	}
+	scale = 0.195
+}
+entity = {
+	name = "ms98_nato_mirage2000_entity"
+	pdxmesh = "ms98_nato_mirage2000_mesh"
+	state = { name = "fire" animation = "idle"
+		event = { time = 0 node = "gun1" particle = "plane_mg_muzzle_particle" keep_particle = yes sound = { soundeffect = "airplane_light_fire" } }
+		event = { time = 0 node = "gun2" particle = "plane_mg_muzzle_particle" keep_particle = yes }
+	}
+	state = { name = "bomb" animation = "idle"
+		event = { time = 0 particle = "bomb_particle" keep_particle = yes sound = { soundeffect = "airplane_bomb" } }
+	}
+	state = { name = "firebomb" animation = "idle"
+		event = { time = 0 particle = "napalm_particle" keep_particle = yes sound = { soundeffect = "airplane_bomb" } }
+	}
+	state = { name = "idle" animation = "idle"
+		event = { trigger_once = yes sound = { soundeffect = "airplane_idle" } }
+	}
+	state = { name = "crash" animation = "idle"
+		event = { time = 0 node = "root" particle = "explosion_particle" keep_particle = yes sound = { soundeffect = "airplane_crash" } }
+	}
+	state = { name = "explode" animation = "idle"
+		event = { time = 0 particle = "vehicle_explode_effect" keep_particle = yes }
+	}
+	scale = 0.195
+}
 
 # --- NEW NATO WARSHIP BASE ENTITIES ---
-entity = { clone = "ms98_nato_burke_entity" name = "ms98_nato_ticonderoga_entity" pdxmesh = "ms98_nato_ticonderoga_mesh" scale = 1.85 }
-entity = { clone = "ms98_nato_ford_entity" name = "ms98_nato_nimitz_entity" pdxmesh = "ms98_nato_nimitz_mesh" scale = 2.2 }
-entity = { clone = "ms98_nato_ford_entity" name = "ms98_nato_wasp_entity" pdxmesh = "ms98_nato_wasp_mesh" scale = 1.95 }
-entity = { clone = "ms98_nato_burke_entity" name = "ms98_nato_type45_entity" pdxmesh = "ms98_nato_type45_mesh" scale = 1.8 }
-entity = { clone = "ms98_nato_ford_entity" name = "ms98_nato_queen_elizabeth_entity" pdxmesh = "ms98_nato_queen_elizabeth_mesh" scale = 2.05 }
-entity = { clone = "ms98_nato_virginia_entity" name = "ms98_nato_astute_entity" pdxmesh = "ms98_nato_astute_mesh" scale = 2 }
-entity = { clone = "ms98_nato_burke_entity" name = "ms98_nato_fremm_entity" pdxmesh = "ms98_nato_fremm_mesh" scale = 1.75 }
-entity = { clone = "ms98_nato_ford_entity" name = "ms98_nato_cdg_entity" pdxmesh = "ms98_nato_cdg_mesh" scale = 1.95 }
-entity = { clone = "ms98_nato_burke_entity" name = "ms98_nato_f124_entity" pdxmesh = "ms98_nato_f124_mesh" scale = 1.75 }
+entity = {
+	name = "ms98_nato_ticonderoga_entity"
+	pdxmesh = "ms98_nato_ticonderoga_mesh"
+	default_state = idle
+	state = { name = "idle" animation = "idle"
+		event = { trigger_once = yes time = 0 sound = { soundeffect = ship_idle_destroyer } }
+		event = { time = 0 particle = "ship_idle_particle" keep_particle = yes }
+	}
+	state = { name = "move" animation = "idle"
+		event = { time = 0 node = "front_moving_water_effect" particle = "ship_moving_front_fleet_particle" keep_particle = yes trigger_once = yes }
+		event = { time = 0 node = "back_moving_water_effect" particle = "ship_moving_back_fleet_particle" keep_particle = yes trigger_once = yes }
+	}
+	state = { name = "attack" animation = "idle"
+		event = { time = 0 node = "front1_cannon_muzzle" particle = "ship_fire_small_particle" keep_particle = yes }
+		event = { time = 0.15 node = "front2_cannon_muzzle" particle = "ship_fire_small_particle" keep_particle = yes }
+		event = { sound = { soundeffect = "ships_destroyer_attack" } }
+		game_data = {
+			hitmiss_effect = { time = 0.1 type = small }
+			hitmiss_effect = { time = 0.3 type = small }
+		}
+	}
+	state = { name = "defend" animation = "idle"
+		event = { time = 0 particle = "ship_fire_water_shockwave_particle" keep_particle = yes }
+		event = { time = 0 node = "front1_cannon_muzzle" particle = "ship_fire_small_particle" keep_particle = yes }
+		event = { time = 0.2 node = "front2_cannon_muzzle" particle = "ship_fire_small_particle" keep_particle = yes }
+		event = { time = 0.35 node = "back2_cannon_muzzle" particle = "ship_fire_small_particle" keep_particle = yes }
+		event = { time = 0.55 node = "back1_cannon_muzzle" particle = "ship_fire_small_particle" keep_particle = yes }
+		event = { time = 0 node = "front1_cannon_watereffect" particle = "ship_fire_water_particle" keep_particle = yes }
+		event = { time = 0.35 node = "back2_cannon_watereffect" particle = "ship_fire_water_particle" keep_particle = yes }
+		event = { sound = { soundeffect = "ships_destroyer_attack" } }
+		game_data = {
+			hitmiss_effect = { time = 0.1 type = small }
+			hitmiss_effect = { time = 0.35 type = small }
+		}
+	}
+	state = { name = "damaged_attack" animation = "idle" looping = no state_time = 3 next_state = damaged_attack_looping
+		event = { time = 0 node = "front1_cannon_muzzle" particle = "ship_fire_small_particle" keep_particle = yes }
+		event = { time = 0 node = "hit_effect_locator1" particle = "ship_explosion_particle" keep_particle = yes }
+		event = { time = 0.2 node = "hit_effect_locator1" particle = "ship_damaged_smoke_particle" keep_particle = yes trigger_once = yes }
+		event = { sound = { soundeffect = "ships_destroyer_attack" } }
+		game_data = {
+			hitmiss_effect = { time = 0.15 type = small }
+		}
+	}
+	state = { name = "damaged_attack_looping" animation = "idle"
+		event = { time = 0 node = "front1_cannon_muzzle" particle = "ship_fire_small_particle" keep_particle = yes }
+		event = { time = 0 node = "hit_effect_locator1" particle = "ship_damaged_smoke_particle" keep_particle = yes trigger_once = yes }
+		event = { sound = { soundeffect = "ships_destroyer_attack" } }
+		game_data = {
+			hitmiss_effect = { time = 0.15 type = small }
+		}
+	}
+	state = { name = "damaged_defend" animation = "idle" looping = no state_time = 3 next_state = damaged_defend_loop
+		event = { time = 0 node = "hit_effect_locator2" particle = "ship_explosion_particle" keep_particle = yes }
+		event = { time = 0.2 node = "hit_effect_locator2" particle = "ship_damaged_smoke_particle" keep_particle = yes trigger_once = yes }
+		event = { sound = { soundeffect = "ships_destroyer_attack" } }
+		game_data = {
+			hitmiss_effect = { time = 0.1 type = small }
+		}
+	}
+	state = { name = "damaged_defend_loop" animation = "idle"
+		event = { time = 0 node = "hit_effect_locator2" particle = "ship_damaged_smoke_particle" keep_particle = yes trigger_once = yes }
+		event = { sound = { soundeffect = "ships_destroyer_attack" } }
+		game_data = {
+			hitmiss_effect = { time = 0.1 type = small }
+		}
+	}
+	state = { name = "death" animation = "idle" looping = no
+		event = { time = 0 node = "hit_effect_locator1" particle = "ship_explosion_particle" keep_particle = yes }
+		event = { time = 0.5 node = "hit_effect_locator3" particle = "ship_explosion_particle" keep_particle = yes }
+		event = { time = 0 sound = { soundeffect = "ships_destroyer_death" } }
+	}
+	scale = 1.85
+}
+entity = {
+	name = "ms98_nato_nimitz_entity"
+	pdxmesh = "ms98_nato_nimitz_mesh"
+	default_state = idle
+	state = { name = "idle" animation = "idle"
+		event = { trigger_once = yes time = 0 sound = { soundeffect = ship_idle_carrier } }
+		event = { time = 0 particle = "ship_idle_particle" keep_particle = yes }
+	}
+	state = { name = "move" animation = "idle"
+		event = { time = 0 node = "front_moving_water_effect" particle = "ship_moving_front_fleet_particle" keep_particle = yes trigger_once = yes }
+		event = { time = 0 node = "back_moving_water_effect" particle = "ship_moving_back_fleet_particle" keep_particle = yes trigger_once = yes }
+	}
+	state = { name = "attack" animation = "idle"
+		event = { time = 0 node = "front1_cannon_muzzle" particle = "ship_fire_small_particle" keep_particle = yes }
+		event = { time = 0 sound = { soundeffect = "ships_destroyer_attack" } }
+	}
+	state = { name = "defend" animation = "idle"
+		event = { time = 0 node = "front1_cannon_muzzle" particle = "ship_fire_small_particle" keep_particle = yes }
+		event = { time = 0.2 node = "back1_cannon_muzzle" particle = "ship_fire_small_particle" keep_particle = yes }
+		event = { time = 0 sound = { soundeffect = "ships_destroyer_attack" } }
+	}
+	state = { name = "damaged_attack" animation = "idle" looping = no state_time = 3 next_state = damaged_attack_looping
+		event = { time = 0 node = "hit_effect_locator1" particle = "ship_explosion_particle" keep_particle = yes }
+		event = { time = 0.2 node = "hit_effect_locator1" particle = "ship_damaged_smoke_particle" keep_particle = yes trigger_once = yes }
+	}
+	state = { name = "damaged_attack_looping" animation = "idle"
+		event = { time = 0 node = "hit_effect_locator1" particle = "ship_damaged_smoke_particle" keep_particle = yes trigger_once = yes }
+	}
+	state = { name = "damaged_defend" animation = "idle" looping = no state_time = 3 next_state = damaged_defend_loop
+		event = { time = 0 node = "hit_effect_locator2" particle = "ship_explosion_particle" keep_particle = yes }
+		event = { time = 0.2 node = "hit_effect_locator2" particle = "ship_damaged_smoke_particle" keep_particle = yes trigger_once = yes }
+	}
+	state = { name = "damaged_defend_loop" animation = "idle"
+		event = { time = 0 node = "hit_effect_locator2" particle = "ship_damaged_smoke_particle" keep_particle = yes trigger_once = yes }
+	}
+	state = { name = "death" animation = "idle" looping = no
+		event = { time = 0 node = "hit_effect_locator1" particle = "ship_explosion_particle" keep_particle = yes }
+		event = { time = 0.6 node = "hit_effect_locator2" particle = "ship_explosion_particle" keep_particle = yes }
+		event = { time = 0 sound = { soundeffect = super_heavy_battleship_destroyed } }
+	}
+	scale = 2.2
+}
+entity = {
+	name = "ms98_nato_wasp_entity"
+	pdxmesh = "ms98_nato_wasp_mesh"
+	default_state = idle
+	state = { name = "idle" animation = "idle"
+		event = { trigger_once = yes time = 0 sound = { soundeffect = ship_idle_carrier } }
+		event = { time = 0 particle = "ship_idle_particle" keep_particle = yes }
+	}
+	state = { name = "move" animation = "idle"
+		event = { time = 0 node = "front_moving_water_effect" particle = "ship_moving_front_fleet_particle" keep_particle = yes trigger_once = yes }
+		event = { time = 0 node = "back_moving_water_effect" particle = "ship_moving_back_fleet_particle" keep_particle = yes trigger_once = yes }
+	}
+	state = { name = "attack" animation = "idle"
+		event = { time = 0 node = "front1_cannon_muzzle" particle = "ship_fire_small_particle" keep_particle = yes }
+		event = { time = 0 sound = { soundeffect = "ships_destroyer_attack" } }
+	}
+	state = { name = "defend" animation = "idle"
+		event = { time = 0 node = "front1_cannon_muzzle" particle = "ship_fire_small_particle" keep_particle = yes }
+		event = { time = 0.2 node = "back1_cannon_muzzle" particle = "ship_fire_small_particle" keep_particle = yes }
+		event = { time = 0 sound = { soundeffect = "ships_destroyer_attack" } }
+	}
+	state = { name = "damaged_attack" animation = "idle" looping = no state_time = 3 next_state = damaged_attack_looping
+		event = { time = 0 node = "hit_effect_locator1" particle = "ship_explosion_particle" keep_particle = yes }
+		event = { time = 0.2 node = "hit_effect_locator1" particle = "ship_damaged_smoke_particle" keep_particle = yes trigger_once = yes }
+	}
+	state = { name = "damaged_attack_looping" animation = "idle"
+		event = { time = 0 node = "hit_effect_locator1" particle = "ship_damaged_smoke_particle" keep_particle = yes trigger_once = yes }
+	}
+	state = { name = "damaged_defend" animation = "idle" looping = no state_time = 3 next_state = damaged_defend_loop
+		event = { time = 0 node = "hit_effect_locator2" particle = "ship_explosion_particle" keep_particle = yes }
+		event = { time = 0.2 node = "hit_effect_locator2" particle = "ship_damaged_smoke_particle" keep_particle = yes trigger_once = yes }
+	}
+	state = { name = "damaged_defend_loop" animation = "idle"
+		event = { time = 0 node = "hit_effect_locator2" particle = "ship_damaged_smoke_particle" keep_particle = yes trigger_once = yes }
+	}
+	state = { name = "death" animation = "idle" looping = no
+		event = { time = 0 node = "hit_effect_locator1" particle = "ship_explosion_particle" keep_particle = yes }
+		event = { time = 0.6 node = "hit_effect_locator2" particle = "ship_explosion_particle" keep_particle = yes }
+		event = { time = 0 sound = { soundeffect = super_heavy_battleship_destroyed } }
+	}
+	scale = 1.95
+}
+entity = {
+	name = "ms98_nato_type45_entity"
+	pdxmesh = "ms98_nato_type45_mesh"
+	default_state = idle
+	state = { name = "idle" animation = "idle"
+		event = { trigger_once = yes time = 0 sound = { soundeffect = ship_idle_destroyer } }
+		event = { time = 0 particle = "ship_idle_particle" keep_particle = yes }
+	}
+	state = { name = "move" animation = "idle"
+		event = { time = 0 node = "front_moving_water_effect" particle = "ship_moving_front_fleet_particle" keep_particle = yes trigger_once = yes }
+		event = { time = 0 node = "back_moving_water_effect" particle = "ship_moving_back_fleet_particle" keep_particle = yes trigger_once = yes }
+	}
+	state = { name = "attack" animation = "idle"
+		event = { time = 0 node = "front1_cannon_muzzle" particle = "ship_fire_small_particle" keep_particle = yes }
+		event = { time = 0.15 node = "front2_cannon_muzzle" particle = "ship_fire_small_particle" keep_particle = yes }
+		event = { sound = { soundeffect = "ships_destroyer_attack" } }
+		game_data = {
+			hitmiss_effect = { time = 0.1 type = small }
+			hitmiss_effect = { time = 0.3 type = small }
+		}
+	}
+	state = { name = "defend" animation = "idle"
+		event = { time = 0 particle = "ship_fire_water_shockwave_particle" keep_particle = yes }
+		event = { time = 0 node = "front1_cannon_muzzle" particle = "ship_fire_small_particle" keep_particle = yes }
+		event = { time = 0.2 node = "front2_cannon_muzzle" particle = "ship_fire_small_particle" keep_particle = yes }
+		event = { time = 0.35 node = "back2_cannon_muzzle" particle = "ship_fire_small_particle" keep_particle = yes }
+		event = { time = 0.55 node = "back1_cannon_muzzle" particle = "ship_fire_small_particle" keep_particle = yes }
+		event = { time = 0 node = "front1_cannon_watereffect" particle = "ship_fire_water_particle" keep_particle = yes }
+		event = { time = 0.35 node = "back2_cannon_watereffect" particle = "ship_fire_water_particle" keep_particle = yes }
+		event = { sound = { soundeffect = "ships_destroyer_attack" } }
+		game_data = {
+			hitmiss_effect = { time = 0.1 type = small }
+			hitmiss_effect = { time = 0.35 type = small }
+		}
+	}
+	state = { name = "damaged_attack" animation = "idle" looping = no state_time = 3 next_state = damaged_attack_looping
+		event = { time = 0 node = "front1_cannon_muzzle" particle = "ship_fire_small_particle" keep_particle = yes }
+		event = { time = 0 node = "hit_effect_locator1" particle = "ship_explosion_particle" keep_particle = yes }
+		event = { time = 0.2 node = "hit_effect_locator1" particle = "ship_damaged_smoke_particle" keep_particle = yes trigger_once = yes }
+		event = { sound = { soundeffect = "ships_destroyer_attack" } }
+		game_data = {
+			hitmiss_effect = { time = 0.15 type = small }
+		}
+	}
+	state = { name = "damaged_attack_looping" animation = "idle"
+		event = { time = 0 node = "front1_cannon_muzzle" particle = "ship_fire_small_particle" keep_particle = yes }
+		event = { time = 0 node = "hit_effect_locator1" particle = "ship_damaged_smoke_particle" keep_particle = yes trigger_once = yes }
+		event = { sound = { soundeffect = "ships_destroyer_attack" } }
+		game_data = {
+			hitmiss_effect = { time = 0.15 type = small }
+		}
+	}
+	state = { name = "damaged_defend" animation = "idle" looping = no state_time = 3 next_state = damaged_defend_loop
+		event = { time = 0 node = "hit_effect_locator2" particle = "ship_explosion_particle" keep_particle = yes }
+		event = { time = 0.2 node = "hit_effect_locator2" particle = "ship_damaged_smoke_particle" keep_particle = yes trigger_once = yes }
+		event = { sound = { soundeffect = "ships_destroyer_attack" } }
+		game_data = {
+			hitmiss_effect = { time = 0.1 type = small }
+		}
+	}
+	state = { name = "damaged_defend_loop" animation = "idle"
+		event = { time = 0 node = "hit_effect_locator2" particle = "ship_damaged_smoke_particle" keep_particle = yes trigger_once = yes }
+		event = { sound = { soundeffect = "ships_destroyer_attack" } }
+		game_data = {
+			hitmiss_effect = { time = 0.1 type = small }
+		}
+	}
+	state = { name = "death" animation = "idle" looping = no
+		event = { time = 0 node = "hit_effect_locator1" particle = "ship_explosion_particle" keep_particle = yes }
+		event = { time = 0.5 node = "hit_effect_locator3" particle = "ship_explosion_particle" keep_particle = yes }
+		event = { time = 0 sound = { soundeffect = "ships_destroyer_death" } }
+	}
+	scale = 1.8
+}
+entity = {
+	name = "ms98_nato_queen_elizabeth_entity"
+	pdxmesh = "ms98_nato_queen_elizabeth_mesh"
+	default_state = idle
+	state = { name = "idle" animation = "idle"
+		event = { trigger_once = yes time = 0 sound = { soundeffect = ship_idle_carrier } }
+		event = { time = 0 particle = "ship_idle_particle" keep_particle = yes }
+	}
+	state = { name = "move" animation = "idle"
+		event = { time = 0 node = "front_moving_water_effect" particle = "ship_moving_front_fleet_particle" keep_particle = yes trigger_once = yes }
+		event = { time = 0 node = "back_moving_water_effect" particle = "ship_moving_back_fleet_particle" keep_particle = yes trigger_once = yes }
+	}
+	state = { name = "attack" animation = "idle"
+		event = { time = 0 node = "front1_cannon_muzzle" particle = "ship_fire_small_particle" keep_particle = yes }
+		event = { time = 0 sound = { soundeffect = "ships_destroyer_attack" } }
+	}
+	state = { name = "defend" animation = "idle"
+		event = { time = 0 node = "front1_cannon_muzzle" particle = "ship_fire_small_particle" keep_particle = yes }
+		event = { time = 0.2 node = "back1_cannon_muzzle" particle = "ship_fire_small_particle" keep_particle = yes }
+		event = { time = 0 sound = { soundeffect = "ships_destroyer_attack" } }
+	}
+	state = { name = "damaged_attack" animation = "idle" looping = no state_time = 3 next_state = damaged_attack_looping
+		event = { time = 0 node = "hit_effect_locator1" particle = "ship_explosion_particle" keep_particle = yes }
+		event = { time = 0.2 node = "hit_effect_locator1" particle = "ship_damaged_smoke_particle" keep_particle = yes trigger_once = yes }
+	}
+	state = { name = "damaged_attack_looping" animation = "idle"
+		event = { time = 0 node = "hit_effect_locator1" particle = "ship_damaged_smoke_particle" keep_particle = yes trigger_once = yes }
+	}
+	state = { name = "damaged_defend" animation = "idle" looping = no state_time = 3 next_state = damaged_defend_loop
+		event = { time = 0 node = "hit_effect_locator2" particle = "ship_explosion_particle" keep_particle = yes }
+		event = { time = 0.2 node = "hit_effect_locator2" particle = "ship_damaged_smoke_particle" keep_particle = yes trigger_once = yes }
+	}
+	state = { name = "damaged_defend_loop" animation = "idle"
+		event = { time = 0 node = "hit_effect_locator2" particle = "ship_damaged_smoke_particle" keep_particle = yes trigger_once = yes }
+	}
+	state = { name = "death" animation = "idle" looping = no
+		event = { time = 0 node = "hit_effect_locator1" particle = "ship_explosion_particle" keep_particle = yes }
+		event = { time = 0.6 node = "hit_effect_locator2" particle = "ship_explosion_particle" keep_particle = yes }
+		event = { time = 0 sound = { soundeffect = super_heavy_battleship_destroyed } }
+	}
+	scale = 2.05
+}
+entity = {
+	name = "ms98_nato_astute_entity"
+	pdxmesh = "ms98_nato_astute_mesh"
+	default_state = idle
+	state = { name = "idle" animation = "idle"
+		event = { trigger_once = yes time = 0 sound = { soundeffect = ship_idle_light_cruiser } }
+		event = { time = 0 particle = "submarine_idle_particle" keep_particle = yes }
+	}
+	state = { name = "move" animation = "idle"
+		event = { time = 0 node = "front_moving_water_effect" particle = "ship_moving_front_fleet_particle" keep_particle = yes trigger_once = yes }
+		event = { time = 0 node = "back_moving_water_effect" particle = "ship_moving_back_fleet_particle" keep_particle = yes trigger_once = yes }
+	}
+	state = { name = "attack" animation = "idle"
+		event = { time = 0.3 node = "left_torpedo" particle = "submarine_torpedo_particle" keep_particle = yes }
+		event = { time = 0.9 node = "right_torpedo" particle = "submarine_torpedo_particle" keep_particle = yes }
+		game_data = {
+			hitmiss_effect = { time = 0.15 type = small }
+		}
+	}
+	state = { name = "defend" animation = "idle"
+		event = { time = 0.3 node = "left_torpedo" particle = "submarine_torpedo_particle" keep_particle = yes }
+		event = { time = 0.9 node = "right_torpedo" particle = "submarine_torpedo_particle" keep_particle = yes }
+		game_data = {
+			hitmiss_effect = { time = 0.1 type = small }
+		}
+	}
+	state = { name = "damaged_attack" animation = "idle" looping = no state_time = 3 next_state = damaged_attack_looping
+		event = { time = 0.3 node = "left_torpedo" particle = "submarine_torpedo_particle" keep_particle = yes }
+		event = { time = 0 node = "hit_effect_locator2" particle = "ship_explosion_particle" keep_particle = yes }
+		event = { time = 0.2 node = "hit_effect_locator2" particle = "ship_damaged_smoke_particle" keep_particle = yes trigger_once = yes }
+		event = { sound = { soundeffect = "ships_light_cruiser_attacked" } }
+		game_data = {
+			hitmiss_effect = { time = 0.15 type = small }
+		}
+	}
+	state = { name = "damaged_attack_looping" animation = "idle"
+		event = { time = 0.3 node = "left_torpedo" particle = "submarine_torpedo_particle" keep_particle = yes }
+		event = { time = 0 node = "hit_effect_locator2" particle = "ship_damaged_smoke_particle" keep_particle = yes trigger_once = yes }
+		event = { sound = { soundeffect = "light_cruiser_attack_damaged" } }
+		game_data = {
+			hitmiss_effect = { time = 0.15 type = small }
+		}
+	}
+	state = { name = "damaged_defend" animation = "idle" looping = no state_time = 3 next_state = damaged_defend_loop
+		event = { time = 0.3 node = "left_torpedo" particle = "submarine_torpedo_particle" keep_particle = yes }
+		event = { time = 0 node = "hit_effect_locator1" particle = "ship_explosion_particle" keep_particle = yes }
+		event = { time = 0.2 node = "hit_effect_locator1" particle = "ship_damaged_smoke_particle" keep_particle = yes trigger_once = yes }
+		event = { sound = { soundeffect = "ships_light_cruiser_attacked" } }
+		game_data = {
+			hitmiss_effect = { time = 0.1 type = small }
+		}
+	}
+	state = { name = "damaged_defend_loop" animation = "idle"
+		event = { time = 0.3 node = "left_torpedo" particle = "submarine_torpedo_particle" keep_particle = yes }
+		event = { time = 0 node = "hit_effect_locator1" particle = "ship_damaged_smoke_particle" keep_particle = yes trigger_once = yes }
+		event = { sound = { soundeffect = "light_cruiser_defend_damaged_01" } }
+		game_data = {
+			hitmiss_effect = { time = 0.1 type = small }
+		}
+	}
+	state = { name = "death" animation = "idle" looping = no
+		event = { time = 0 particle = "ship_explosion_particle" keep_particle = yes }
+		event = { sound = { soundeffect = "ships_destroyer_death" } }
+	}
+	scale = 2
+}
+entity = {
+	name = "ms98_nato_fremm_entity"
+	pdxmesh = "ms98_nato_fremm_mesh"
+	default_state = idle
+	state = { name = "idle" animation = "idle"
+		event = { trigger_once = yes time = 0 sound = { soundeffect = ship_idle_destroyer } }
+		event = { time = 0 particle = "ship_idle_particle" keep_particle = yes }
+	}
+	state = { name = "move" animation = "idle"
+		event = { time = 0 node = "front_moving_water_effect" particle = "ship_moving_front_fleet_particle" keep_particle = yes trigger_once = yes }
+		event = { time = 0 node = "back_moving_water_effect" particle = "ship_moving_back_fleet_particle" keep_particle = yes trigger_once = yes }
+	}
+	state = { name = "attack" animation = "idle"
+		event = { time = 0 node = "front1_cannon_muzzle" particle = "ship_fire_small_particle" keep_particle = yes }
+		event = { time = 0.15 node = "front2_cannon_muzzle" particle = "ship_fire_small_particle" keep_particle = yes }
+		event = { sound = { soundeffect = "ships_destroyer_attack" } }
+		game_data = {
+			hitmiss_effect = { time = 0.1 type = small }
+			hitmiss_effect = { time = 0.3 type = small }
+		}
+	}
+	state = { name = "defend" animation = "idle"
+		event = { time = 0 particle = "ship_fire_water_shockwave_particle" keep_particle = yes }
+		event = { time = 0 node = "front1_cannon_muzzle" particle = "ship_fire_small_particle" keep_particle = yes }
+		event = { time = 0.2 node = "front2_cannon_muzzle" particle = "ship_fire_small_particle" keep_particle = yes }
+		event = { time = 0.35 node = "back2_cannon_muzzle" particle = "ship_fire_small_particle" keep_particle = yes }
+		event = { time = 0.55 node = "back1_cannon_muzzle" particle = "ship_fire_small_particle" keep_particle = yes }
+		event = { time = 0 node = "front1_cannon_watereffect" particle = "ship_fire_water_particle" keep_particle = yes }
+		event = { time = 0.35 node = "back2_cannon_watereffect" particle = "ship_fire_water_particle" keep_particle = yes }
+		event = { sound = { soundeffect = "ships_destroyer_attack" } }
+		game_data = {
+			hitmiss_effect = { time = 0.1 type = small }
+			hitmiss_effect = { time = 0.35 type = small }
+		}
+	}
+	state = { name = "damaged_attack" animation = "idle" looping = no state_time = 3 next_state = damaged_attack_looping
+		event = { time = 0 node = "front1_cannon_muzzle" particle = "ship_fire_small_particle" keep_particle = yes }
+		event = { time = 0 node = "hit_effect_locator1" particle = "ship_explosion_particle" keep_particle = yes }
+		event = { time = 0.2 node = "hit_effect_locator1" particle = "ship_damaged_smoke_particle" keep_particle = yes trigger_once = yes }
+		event = { sound = { soundeffect = "ships_destroyer_attack" } }
+		game_data = {
+			hitmiss_effect = { time = 0.15 type = small }
+		}
+	}
+	state = { name = "damaged_attack_looping" animation = "idle"
+		event = { time = 0 node = "front1_cannon_muzzle" particle = "ship_fire_small_particle" keep_particle = yes }
+		event = { time = 0 node = "hit_effect_locator1" particle = "ship_damaged_smoke_particle" keep_particle = yes trigger_once = yes }
+		event = { sound = { soundeffect = "ships_destroyer_attack" } }
+		game_data = {
+			hitmiss_effect = { time = 0.15 type = small }
+		}
+	}
+	state = { name = "damaged_defend" animation = "idle" looping = no state_time = 3 next_state = damaged_defend_loop
+		event = { time = 0 node = "hit_effect_locator2" particle = "ship_explosion_particle" keep_particle = yes }
+		event = { time = 0.2 node = "hit_effect_locator2" particle = "ship_damaged_smoke_particle" keep_particle = yes trigger_once = yes }
+		event = { sound = { soundeffect = "ships_destroyer_attack" } }
+		game_data = {
+			hitmiss_effect = { time = 0.1 type = small }
+		}
+	}
+	state = { name = "damaged_defend_loop" animation = "idle"
+		event = { time = 0 node = "hit_effect_locator2" particle = "ship_damaged_smoke_particle" keep_particle = yes trigger_once = yes }
+		event = { sound = { soundeffect = "ships_destroyer_attack" } }
+		game_data = {
+			hitmiss_effect = { time = 0.1 type = small }
+		}
+	}
+	state = { name = "death" animation = "idle" looping = no
+		event = { time = 0 node = "hit_effect_locator1" particle = "ship_explosion_particle" keep_particle = yes }
+		event = { time = 0.5 node = "hit_effect_locator3" particle = "ship_explosion_particle" keep_particle = yes }
+		event = { time = 0 sound = { soundeffect = "ships_destroyer_death" } }
+	}
+	scale = 1.75
+}
+entity = {
+	name = "ms98_nato_cdg_entity"
+	pdxmesh = "ms98_nato_cdg_mesh"
+	default_state = idle
+	state = { name = "idle" animation = "idle"
+		event = { trigger_once = yes time = 0 sound = { soundeffect = ship_idle_carrier } }
+		event = { time = 0 particle = "ship_idle_particle" keep_particle = yes }
+	}
+	state = { name = "move" animation = "idle"
+		event = { time = 0 node = "front_moving_water_effect" particle = "ship_moving_front_fleet_particle" keep_particle = yes trigger_once = yes }
+		event = { time = 0 node = "back_moving_water_effect" particle = "ship_moving_back_fleet_particle" keep_particle = yes trigger_once = yes }
+	}
+	state = { name = "attack" animation = "idle"
+		event = { time = 0 node = "front1_cannon_muzzle" particle = "ship_fire_small_particle" keep_particle = yes }
+		event = { time = 0 sound = { soundeffect = "ships_destroyer_attack" } }
+	}
+	state = { name = "defend" animation = "idle"
+		event = { time = 0 node = "front1_cannon_muzzle" particle = "ship_fire_small_particle" keep_particle = yes }
+		event = { time = 0.2 node = "back1_cannon_muzzle" particle = "ship_fire_small_particle" keep_particle = yes }
+		event = { time = 0 sound = { soundeffect = "ships_destroyer_attack" } }
+	}
+	state = { name = "damaged_attack" animation = "idle" looping = no state_time = 3 next_state = damaged_attack_looping
+		event = { time = 0 node = "hit_effect_locator1" particle = "ship_explosion_particle" keep_particle = yes }
+		event = { time = 0.2 node = "hit_effect_locator1" particle = "ship_damaged_smoke_particle" keep_particle = yes trigger_once = yes }
+	}
+	state = { name = "damaged_attack_looping" animation = "idle"
+		event = { time = 0 node = "hit_effect_locator1" particle = "ship_damaged_smoke_particle" keep_particle = yes trigger_once = yes }
+	}
+	state = { name = "damaged_defend" animation = "idle" looping = no state_time = 3 next_state = damaged_defend_loop
+		event = { time = 0 node = "hit_effect_locator2" particle = "ship_explosion_particle" keep_particle = yes }
+		event = { time = 0.2 node = "hit_effect_locator2" particle = "ship_damaged_smoke_particle" keep_particle = yes trigger_once = yes }
+	}
+	state = { name = "damaged_defend_loop" animation = "idle"
+		event = { time = 0 node = "hit_effect_locator2" particle = "ship_damaged_smoke_particle" keep_particle = yes trigger_once = yes }
+	}
+	state = { name = "death" animation = "idle" looping = no
+		event = { time = 0 node = "hit_effect_locator1" particle = "ship_explosion_particle" keep_particle = yes }
+		event = { time = 0.6 node = "hit_effect_locator2" particle = "ship_explosion_particle" keep_particle = yes }
+		event = { time = 0 sound = { soundeffect = super_heavy_battleship_destroyed } }
+	}
+	scale = 1.95
+}
+entity = {
+	name = "ms98_nato_f124_entity"
+	pdxmesh = "ms98_nato_f124_mesh"
+	default_state = idle
+	state = { name = "idle" animation = "idle"
+		event = { trigger_once = yes time = 0 sound = { soundeffect = ship_idle_destroyer } }
+		event = { time = 0 particle = "ship_idle_particle" keep_particle = yes }
+	}
+	state = { name = "move" animation = "idle"
+		event = { time = 0 node = "front_moving_water_effect" particle = "ship_moving_front_fleet_particle" keep_particle = yes trigger_once = yes }
+		event = { time = 0 node = "back_moving_water_effect" particle = "ship_moving_back_fleet_particle" keep_particle = yes trigger_once = yes }
+	}
+	state = { name = "attack" animation = "idle"
+		event = { time = 0 node = "front1_cannon_muzzle" particle = "ship_fire_small_particle" keep_particle = yes }
+		event = { time = 0.15 node = "front2_cannon_muzzle" particle = "ship_fire_small_particle" keep_particle = yes }
+		event = { sound = { soundeffect = "ships_destroyer_attack" } }
+		game_data = {
+			hitmiss_effect = { time = 0.1 type = small }
+			hitmiss_effect = { time = 0.3 type = small }
+		}
+	}
+	state = { name = "defend" animation = "idle"
+		event = { time = 0 particle = "ship_fire_water_shockwave_particle" keep_particle = yes }
+		event = { time = 0 node = "front1_cannon_muzzle" particle = "ship_fire_small_particle" keep_particle = yes }
+		event = { time = 0.2 node = "front2_cannon_muzzle" particle = "ship_fire_small_particle" keep_particle = yes }
+		event = { time = 0.35 node = "back2_cannon_muzzle" particle = "ship_fire_small_particle" keep_particle = yes }
+		event = { time = 0.55 node = "back1_cannon_muzzle" particle = "ship_fire_small_particle" keep_particle = yes }
+		event = { time = 0 node = "front1_cannon_watereffect" particle = "ship_fire_water_particle" keep_particle = yes }
+		event = { time = 0.35 node = "back2_cannon_watereffect" particle = "ship_fire_water_particle" keep_particle = yes }
+		event = { sound = { soundeffect = "ships_destroyer_attack" } }
+		game_data = {
+			hitmiss_effect = { time = 0.1 type = small }
+			hitmiss_effect = { time = 0.35 type = small }
+		}
+	}
+	state = { name = "damaged_attack" animation = "idle" looping = no state_time = 3 next_state = damaged_attack_looping
+		event = { time = 0 node = "front1_cannon_muzzle" particle = "ship_fire_small_particle" keep_particle = yes }
+		event = { time = 0 node = "hit_effect_locator1" particle = "ship_explosion_particle" keep_particle = yes }
+		event = { time = 0.2 node = "hit_effect_locator1" particle = "ship_damaged_smoke_particle" keep_particle = yes trigger_once = yes }
+		event = { sound = { soundeffect = "ships_destroyer_attack" } }
+		game_data = {
+			hitmiss_effect = { time = 0.15 type = small }
+		}
+	}
+	state = { name = "damaged_attack_looping" animation = "idle"
+		event = { time = 0 node = "front1_cannon_muzzle" particle = "ship_fire_small_particle" keep_particle = yes }
+		event = { time = 0 node = "hit_effect_locator1" particle = "ship_damaged_smoke_particle" keep_particle = yes trigger_once = yes }
+		event = { sound = { soundeffect = "ships_destroyer_attack" } }
+		game_data = {
+			hitmiss_effect = { time = 0.15 type = small }
+		}
+	}
+	state = { name = "damaged_defend" animation = "idle" looping = no state_time = 3 next_state = damaged_defend_loop
+		event = { time = 0 node = "hit_effect_locator2" particle = "ship_explosion_particle" keep_particle = yes }
+		event = { time = 0.2 node = "hit_effect_locator2" particle = "ship_damaged_smoke_particle" keep_particle = yes trigger_once = yes }
+		event = { sound = { soundeffect = "ships_destroyer_attack" } }
+		game_data = {
+			hitmiss_effect = { time = 0.1 type = small }
+		}
+	}
+	state = { name = "damaged_defend_loop" animation = "idle"
+		event = { time = 0 node = "hit_effect_locator2" particle = "ship_damaged_smoke_particle" keep_particle = yes trigger_once = yes }
+		event = { sound = { soundeffect = "ships_destroyer_attack" } }
+		game_data = {
+			hitmiss_effect = { time = 0.1 type = small }
+		}
+	}
+	state = { name = "death" animation = "idle" looping = no
+		event = { time = 0 node = "hit_effect_locator1" particle = "ship_explosion_particle" keep_particle = yes }
+		event = { time = 0.5 node = "hit_effect_locator3" particle = "ship_explosion_particle" keep_particle = yes }
+		event = { time = 0 sound = { soundeffect = "ships_destroyer_death" } }
+	}
+	scale = 1.75
+}
 
 # --- 27 NATO NATIONS: ARMORED VEHICLE ENTITY MAPPINGS ---
 entity = { clone = "ms98_nato_m8_entity" name = "USA_amphibious_armor_entity" }
@@ -1612,6 +2733,35 @@ entity = { clone = "ms98_nato_f35_entity" name = "LIT_ms98_sp_6_entity" }
 entity = { clone = "ms98_nato_f35_entity" name = "LIT_ms98_cv_6_entity" }
 entity = { clone = "ms98_nato_f35_entity" name = "LIT_ms98_mp_6_entity" }
 entity = { clone = "ms98_nato_b2_entity" name = "LIT_ms98_lp_6_entity" }
+
+# --- CARRIER AIRFRAME BASE SPRITE ALIASES (27 NATO NATIONS) ---
+entity = { clone = "ms98_nato_fa18e_entity" name = "USA_ms98_cv_base_entity" }
+entity = { clone = "ms98_nato_fa18e_entity" name = "CAN_ms98_cv_base_entity" }
+entity = { clone = "ms98_nato_rafale_entity" name = "FRA_ms98_cv_base_entity" }
+entity = { clone = "ms98_nato_f35_entity" name = "ENG_ms98_cv_base_entity" }
+entity = { clone = "ms98_nato_f35_entity" name = "GER_ms98_cv_base_entity" }
+entity = { clone = "ms98_nato_f35_entity" name = "ITA_ms98_cv_base_entity" }
+entity = { clone = "ms98_nato_f35_entity" name = "SPR_ms98_cv_base_entity" }
+entity = { clone = "ms98_nato_f35_entity" name = "AST_ms98_cv_base_entity" }
+entity = { clone = "ms98_nato_f35_entity" name = "BEL_ms98_cv_base_entity" }
+entity = { clone = "ms98_nato_f35_entity" name = "BUL_ms98_cv_base_entity" }
+entity = { clone = "ms98_nato_f35_entity" name = "CRO_ms98_cv_base_entity" }
+entity = { clone = "ms98_nato_f35_entity" name = "CZE_ms98_cv_base_entity" }
+entity = { clone = "ms98_nato_f35_entity" name = "DEN_ms98_cv_base_entity" }
+entity = { clone = "ms98_nato_f35_entity" name = "EST_ms98_cv_base_entity" }
+entity = { clone = "ms98_nato_f35_entity" name = "FIN_ms98_cv_base_entity" }
+entity = { clone = "ms98_nato_f35_entity" name = "GRE_ms98_cv_base_entity" }
+entity = { clone = "ms98_nato_f35_entity" name = "HOL_ms98_cv_base_entity" }
+entity = { clone = "ms98_nato_f35_entity" name = "HUN_ms98_cv_base_entity" }
+entity = { clone = "ms98_nato_f35_entity" name = "LAT_ms98_cv_base_entity" }
+entity = { clone = "ms98_nato_f35_entity" name = "LIT_ms98_cv_base_entity" }
+entity = { clone = "ms98_nato_f35_entity" name = "NOR_ms98_cv_base_entity" }
+entity = { clone = "ms98_nato_f35_entity" name = "POL_ms98_cv_base_entity" }
+entity = { clone = "ms98_nato_f35_entity" name = "POR_ms98_cv_base_entity" }
+entity = { clone = "ms98_nato_f35_entity" name = "ROM_ms98_cv_base_entity" }
+entity = { clone = "ms98_nato_f35_entity" name = "SLO_ms98_cv_base_entity" }
+entity = { clone = "ms98_nato_f35_entity" name = "SWE_ms98_cv_base_entity" }
+entity = { clone = "ms98_nato_f35_entity" name = "TUR_ms98_cv_base_entity" }
 
 # --- 27 NATO NATIONS: WARSHIP ENTITY MAPPINGS ---
 entity = { clone = "ms98_nato_burke_entity"  name = "USA_destroyer_entity" }

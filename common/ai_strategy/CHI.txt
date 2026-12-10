@@ -456,7 +456,13 @@ CHI_dont_join_USA_if_not_democratic = {
 	enable = {
 		WTT_is_chinese_country = yes 
 		NOT = { has_government = democratic }
-		USA = { has_government = democratic }
+		USA = {
+			OR = {
+				has_government = democratic
+				has_government = conservatism_group
+				has_government = social_democracy
+			}
+		}
 	}
 
 	abort_when_not_enabled = yes 

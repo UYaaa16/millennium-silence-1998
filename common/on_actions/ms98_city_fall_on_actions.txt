@@ -69,6 +69,24 @@ on_actions = {
 				}
 				set_global_flag = ms98_city_fall_shanghai
 				news_event = { id = ms98_city_fall.3 hours = 4 }
+				if = {
+					limit = {
+						OR = {
+							has_global_flag = ms98_fsbj_war_started
+							PRC = { has_country_flag = ms98_prc_first_war_started }
+							PRC = { has_war_with = USA }
+						}
+						NOT = { has_global_flag = ms98_war1_ended }
+						NOT = { has_global_flag = ms98_war2_started }
+						PRC = {
+							has_war = yes
+							NOT = { has_country_flag = ms98_prc_first_war_finished }
+						}
+						NOT = { has_global_flag = ms98_war_story_1_fired }
+					}
+					set_global_flag = ms98_war_story_1_fired
+					PRC = { country_event = { id = ms98_war_story.1 hours = 6 } }
+				}
 			}
 
 			# 4. Nanjing / Jiangsu (598 / 11913)
@@ -94,6 +112,24 @@ on_actions = {
 				}
 				set_global_flag = ms98_city_fall_hangzhou
 				news_event = { id = ms98_city_fall.5 hours = 4 }
+				if = {
+					limit = {
+						OR = {
+							has_global_flag = ms98_fsbj_war_started
+							PRC = { has_country_flag = ms98_prc_first_war_started }
+							PRC = { has_war_with = USA }
+						}
+						NOT = { has_global_flag = ms98_war1_ended }
+						NOT = { has_global_flag = ms98_war2_started }
+						PRC = {
+							has_war = yes
+							NOT = { has_country_flag = ms98_prc_first_war_finished }
+						}
+						NOT = { has_global_flag = ms98_war_story_2_fired }
+					}
+					set_global_flag = ms98_war_story_2_fired
+					PRC = { country_event = { id = ms98_war_story.2 hours = 6 } }
+				}
 			}
 
 			# 6. Fuzhou / Fujian (595 / 4196)

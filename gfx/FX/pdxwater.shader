@@ -357,7 +357,7 @@ PixelShader =
 			// darkness offset -- summary: 
 			// when we fixed an old bug in the gradient border code, it made most mapmodes brighter. Players don't like that.
 			// Therefore we offset the water a bit to make it more like what they're used to.
-			// MS98 TFR Deep Tactical Navy Ocean & Subtle Coastal Contour
+			// MS98 Deep Tactical Navy Ocean & Subtle Coastal Contour
 			float3 Darkness = float3( 0.015f, 0.032f, 0.062f );
 			refractiveColor = lerp( refractiveColor, Darkness, 0.48f );
 			refractiveColor += float3( 0.020f, 0.055f, 0.085f ) * waterShore * 0.45f;

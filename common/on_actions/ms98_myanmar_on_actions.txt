@@ -14,6 +14,55 @@ on_actions = {
 		}
 	}
 
+	on_capitulation_immediate = {
+		effect = {
+			if = {
+				limit = {
+					ROOT = { tag = BRM }
+					has_global_flag = ms98_myanmar_civil_war_started
+					NOT = { has_global_flag = ms98_myanmar_civil_war_won }
+					country_exists = NMY
+					OR = {
+						FROM = { tag = NMY }
+						BRM = { has_war_with = NMY }
+					}
+				}
+				set_global_flag = ms98_myanmar_civil_war_won
+				every_state = {
+					limit = {
+						OR = {
+							state = 288
+							state = 640
+							state = 993
+							state = 994
+							state = 995
+							state = 996
+							state = 997
+							state = 998
+							state = 999
+							state = 1036
+						}
+					}
+					add_core_of = NMY
+					if = {
+						limit = { is_owned_by = BRM }
+						NMY = { transfer_state = PREV }
+					}
+				}
+				NMY = {
+					if = {
+						limit = { country_exists = BRM }
+						annex_country = {
+							target = BRM
+							transfer_troops = no
+						}
+					}
+					country_event = { id = ms98_myanmar.10 hours = 4 }
+				}
+			}
+		}
+	}
+
 	on_annex = {
 		effect = {
 			if = {
@@ -23,38 +72,72 @@ on_actions = {
 					has_global_flag = ms98_myanmar_civil_war_started
 					NOT = { has_global_flag = ms98_myanmar_civil_war_won }
 				}
+				set_global_flag = ms98_myanmar_civil_war_won
 				NMY = {
-					country_event = { id = ms98_myanmar.10 days = 2 }
+					country_event = { id = ms98_myanmar.10 days = 1 }
 				}
 			}
 		}
 	}
 
-	on_monthly = {
+	on_daily_NMY = {
 		effect = {
 			if = {
-				limit = { tag = NMY }
-				if = {
-					limit = {
-						has_global_flag = ms98_myanmar_civil_war_started
-						NOT = { has_global_flag = ms98_myanmar_civil_war_won }
+				limit = {
+					has_global_flag = ms98_myanmar_civil_war_started
+					NOT = { has_global_flag = ms98_myanmar_civil_war_won }
+					OR = {
 						NOT = { country_exists = BRM }
-						controls_state = 995
+						BRM = { has_capitulated = yes }
 					}
-					country_event = { id = ms98_myanmar.10 }
 				}
-				if = {
+				set_global_flag = ms98_myanmar_civil_war_won
+				every_state = {
 					limit = {
-						has_country_flag = ms98_nmy_won_civil_war
-						is_in_faction = no
-						NOT = { has_war_with = PRC }
-						PRC = {
-							exists = yes
-							is_faction_leader = yes
+						OR = {
+							state = 288
+							state = 640
+							state = 993
+							state = 994
+							state = 995
+							state = 996
+							state = 997
+							state = 998
+							state = 999
+							state = 1036
 						}
 					}
-					PRC = { add_to_faction = NMY }
+					add_core_of = NMY
+					if = {
+						limit = { is_owned_by = BRM }
+						NMY = { transfer_state = PREV }
+					}
 				}
+				if = {
+					limit = { country_exists = BRM }
+					annex_country = {
+						target = BRM
+						transfer_troops = no
+					}
+				}
+				country_event = { id = ms98_myanmar.10 hours = 4 }
+			}
+			if = {
+				limit = {
+					OR = {
+						has_global_flag = ms98_nmy_reorganized
+						has_country_flag = ms98_nmy_won_civil_war
+						has_government = communism
+					}
+					is_in_faction = no
+					is_subject = no
+					NOT = { has_war_with = PRC }
+					PRC = {
+						exists = yes
+						is_faction_leader = yes
+					}
+				}
+				PRC = { add_to_faction = NMY }
 			}
 		}
 	}

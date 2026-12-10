@@ -415,9 +415,11 @@ ms98_governance_init_country = {
 
 ms98_calculate_gdp = {
 	# Split controlled domestic civilian factories (50B) vs trade-derived civilian factories (5B, 0.1x)
-	set_variable = { ms98_dom_civ_count = 0 }
-	every_controlled_state = {
-		add_to_variable = { PREV.ms98_dom_civ_count = industrial_complex_level }
+	hidden_effect = {
+		set_variable = { ms98_dom_civ_count = 0 }
+		every_controlled_state = {
+			add_to_variable = { PREV.ms98_dom_civ_count = industrial_complex_level }
+		}
 	}
 	set_temp_variable = { t_total_civ = num_of_civilian_factories }
 	if = {
@@ -672,117 +674,46 @@ ms98_governance_update_auto_laws = {
 		ms98_calculate_gdp = yes
 	}
 
-	# B. National Development dynamic auto-upgrade & auto-downgrade
+	# B. National Development auto-upgrade (upgrades only; never strips earned tiers)
 	if = {
 		limit = {
-			OR = {
-				is_ai = no
-				NOT = { has_country_flag = ms98_1998_hist_dev }
-			}
+			has_idea = ms98_dev_undeveloped
+			num_of_factories > 5
 		}
-		if = {
-			limit = {
-				has_idea = ms98_social_extensive
-				has_idea = ms98_welfare_universal
-				has_idea = ms98_corruption_negligible
-				OR = {
-					has_idea = ms98_mil_minimal
-					has_idea = ms98_mil_low
-				}
-				num_of_factories > 100
-				check_variable = { ms98_gdp > 9999.9 }
-			}
-			if = {
-				limit = { NOT = { has_idea = ms98_dev_advanced } }
-				add_ideas = ms98_dev_advanced
-				set_temp_variable = { t_auto_changed = 1 }
-			}
-		}
-		else_if = {
-			limit = {
-				has_idea = ms98_social_extensive
-				has_idea = ms98_welfare_universal
-				has_idea = ms98_corruption_negligible
-				OR = {
-					has_idea = ms98_mil_minimal
-					has_idea = ms98_mil_low
-				}
-				num_of_factories > 100
-			}
-			if = {
-				limit = { NOT = { has_idea = ms98_dev_developed } }
-				add_ideas = ms98_dev_developed
-				set_temp_variable = { t_auto_changed = 1 }
-				ms98_calculate_gdp = yes
-				if = {
-					limit = { check_variable = { ms98_gdp > 9999.9 } }
-					add_ideas = ms98_dev_advanced
-				}
-			}
-		}
-		else_if = {
-			limit = { num_of_factories > 5 }
-			if = {
-				limit = { NOT = { has_idea = ms98_dev_developing } }
-				add_ideas = ms98_dev_developing
-				set_temp_variable = { t_auto_changed = 1 }
-			}
-		}
-		else = {
-			if = {
-				limit = { NOT = { has_idea = ms98_dev_undeveloped } }
-				add_ideas = ms98_dev_undeveloped
-				set_temp_variable = { t_auto_changed = 1 }
-			}
-		}
+		add_ideas = ms98_dev_developing
+		set_temp_variable = { t_auto_changed = 1 }
 	}
-	else = {
-		if = {
-			limit = { num_of_factories < 6 }
-			if = {
-				limit = { NOT = { has_idea = ms98_dev_undeveloped } }
-				add_ideas = ms98_dev_undeveloped
-				set_temp_variable = { t_auto_changed = 1 }
+	if = {
+		limit = {
+			has_idea = ms98_dev_developing
+			has_idea = ms98_social_extensive
+			has_idea = ms98_welfare_universal
+			has_idea = ms98_corruption_negligible
+			OR = {
+				has_idea = ms98_mil_minimal
+				has_idea = ms98_mil_low
 			}
+			num_of_factories > 100
 		}
-		else_if = {
-			limit = {
-				OR = {
-					has_idea = ms98_corruption_high
-					has_idea = ms98_corruption_systemic
-					has_idea = ms98_social_minimal
-					has_idea = ms98_social_low
-					has_idea = ms98_welfare_none
-					has_idea = ms98_unity_divided
-				}
+		add_ideas = ms98_dev_developed
+		set_temp_variable = { t_auto_changed = 1 }
+		ms98_calculate_gdp = yes
+	}
+	if = {
+		limit = {
+			has_idea = ms98_dev_developed
+			has_idea = ms98_social_extensive
+			has_idea = ms98_welfare_universal
+			has_idea = ms98_corruption_negligible
+			OR = {
+				has_idea = ms98_mil_minimal
+				has_idea = ms98_mil_low
 			}
-			if = {
-				limit = { has_idea = ms98_dev_advanced }
-				add_ideas = ms98_dev_developed
-				set_temp_variable = { t_auto_changed = 1 }
-			}
-			else_if = {
-				limit = { has_idea = ms98_dev_developed }
-				add_ideas = ms98_dev_developing
-				set_temp_variable = { t_auto_changed = 1 }
-			}
+			num_of_factories > 100
+			check_variable = { ms98_gdp > 9999.9 }
 		}
-		else_if = {
-			limit = {
-				has_idea = ms98_dev_developed
-				has_idea = ms98_social_extensive
-				has_idea = ms98_welfare_universal
-				has_idea = ms98_corruption_negligible
-				OR = {
-					has_idea = ms98_mil_minimal
-					has_idea = ms98_mil_low
-				}
-				num_of_factories > 100
-				check_variable = { ms98_gdp > 9999.9 }
-			}
-			add_ideas = ms98_dev_advanced
-			set_temp_variable = { t_auto_changed = 1 }
-		}
+		add_ideas = ms98_dev_advanced
+		set_temp_variable = { t_auto_changed = 1 }
 	}
 
 	if = {
@@ -901,6 +832,10 @@ ms98_econ_recalculate = {
 		limit = { check_variable = { var = ms98_tax_level value = 3 compare = equals } }
 		multiply_variable = { ms98_tax_income = 0.015 }
 	}
+	else_if = {
+		limit = { check_variable = { var = ms98_tax_level value = 4 compare = equals } }
+		multiply_variable = { ms98_tax_income = 0.05 }
+	}
 	else = {
 		multiply_variable = { ms98_tax_income = 0.011 }
 	}
@@ -1006,6 +941,12 @@ ms98_econ_recalculate = {
 		limit = { check_variable = { var = ms98_tax_level value = 3 compare = equals } }
 		add_to_variable = { ms98_econ_cg_mod = 0.05 }
 		add_to_variable = { ms98_econ_stab_mod = -0.05 }
+	}
+	else_if = {
+		limit = { check_variable = { var = ms98_tax_level value = 4 compare = equals } }
+		add_to_variable = { ms98_econ_cg_mod = 0.12 }
+		add_to_variable = { ms98_econ_build_mod = -0.10 }
+		add_to_variable = { ms98_econ_stab_mod = -0.12 }
 	}
 
 	if = {
