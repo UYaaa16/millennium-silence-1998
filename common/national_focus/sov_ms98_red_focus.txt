@@ -306,14 +306,16 @@ focus_tree = {
 	}
 
 	# ==========================================================
-	# BRANCH 1: POLITICAL RECONSTRUCTION (x=7, y=1..4)
+	# BRANCH 1: RUSSIAN POLITICS (15 focuses, left line, x=-7..-5, y=1..13)
+	# 1-6 stability & PP | 7-8 lift stability / war support suppression | 9 balance of power
+	# 10/11 exclusive (Return to the USSR / New Red Dream) | 12/13 | 14 path event | 15 summary
 	# ==========================================================
 	focus = {
-		id = SOV_red_pol_rebuild_cells
+		id = SOV_red_pol_party_cells
 		icon = GFX_ms98_focus_sov_red_pol_cells
 		prerequisite = { focus = SOV_red_peoples_dream }
 		relative_position_id = SOV_red_peoples_dream
-		x = -5
+		x = -6
 		y = 1
 		cost = 5
 		ai_will_do = { factor = 140 }
@@ -324,21 +326,16 @@ focus_tree = {
 		available_if_capitulated = no
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		completion_reward = {
-			if = {
-				limit = { has_idea = ms98_sov_red_debuff_party_paralysis }
-				remove_ideas = ms98_sov_red_debuff_party_paralysis
-			}
+			add_stability = 0.05
 			add_political_power = 50
-			add_popularity = { ideology = communism popularity = 0.05 }
 		}
 	}
-
 	focus = {
-		id = SOV_red_pol_soviet_vertical
+		id = SOV_red_pol_local_soviets
 		icon = GFX_ms98_focus_sov_red_pol_vertical
-		prerequisite = { focus = SOV_red_pol_rebuild_cells }
+		prerequisite = { focus = SOV_red_pol_party_cells }
 		relative_position_id = SOV_red_peoples_dream
-		x = -5
+		x = -6
 		y = 2
 		cost = 5
 		ai_will_do = { factor = 140 }
@@ -349,21 +346,16 @@ focus_tree = {
 		available_if_capitulated = no
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		completion_reward = {
-			if = {
-				limit = { has_idea = ms98_sov_red_debuff_collapsed_state }
-				remove_ideas = ms98_sov_red_debuff_collapsed_state
-			}
-			add_stability = 0.08
+			add_stability = 0.05
 			add_political_power = 60
 		}
 	}
-
 	focus = {
-		id = SOV_red_pol_purge_chaos
-		icon = GFX_ms98_focus_sov_red_pol_purge
-		prerequisite = { focus = SOV_red_pol_soviet_vertical }
+		id = SOV_red_pol_workers_militia
+		icon = GFX_ms98_focus_sov_red_cw_barricade
+		prerequisite = { focus = SOV_red_pol_local_soviets }
 		relative_position_id = SOV_red_peoples_dream
-		x = -5
+		x = -6
 		y = 3
 		cost = 5
 		ai_will_do = { factor = 140 }
@@ -374,27 +366,19 @@ focus_tree = {
 		available_if_capitulated = no
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		completion_reward = {
-			if = {
-				limit = { has_idea = ms98_sov_red_debuff_political_chaos }
-				swap_ideas = {
-					remove_idea = ms98_sov_red_debuff_political_chaos
-					add_idea = ms98_sov_red_debuff_political_chaos_2
-				}
-			}
-			add_stability = 0.05
-			add_political_power = 40
+			add_stability = 0.04
+			add_political_power = 50
 		}
 	}
-
 	focus = {
-		id = SOV_red_pol_second_soviet_constitution
-		icon = GFX_ms98_focus_sov_red_pol_constitution
-		prerequisite = { focus = SOV_red_pol_purge_chaos }
+		id = SOV_red_pol_ration_relief
+		icon = GFX_ms98_focus_sov_ruble_stabilization
+		prerequisite = { focus = SOV_red_pol_workers_militia }
 		relative_position_id = SOV_red_peoples_dream
-		x = -5
+		x = -6
 		y = 4
-		cost = 6
-		ai_will_do = { factor = 150 }
+		cost = 5
+		ai_will_do = { factor = 140 }
 		available = { has_government = communism }
 		bypass = { }
 		cancel_if_invalid = yes
@@ -402,23 +386,268 @@ focus_tree = {
 		available_if_capitulated = no
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		completion_reward = {
-			if = {
-				limit = { has_idea = ms98_sov_red_debuff_political_chaos_2 }
-				remove_ideas = ms98_sov_red_debuff_political_chaos_2
-			}
-			if = {
-				limit = { has_idea = ms98_sov_red_debuff_political_chaos }
-				remove_ideas = ms98_sov_red_debuff_political_chaos
-			}
-			if = {
-				limit = { NOT = { has_idea = ms98_sov_red_political_unity_idea } }
-				add_ideas = ms98_sov_red_political_unity_idea
-			}
-			if = {
-				limit = { NOT = { has_country_leader_with_trait = ms98_lt_focus_soviet_vanguard } }
-				add_country_leader_trait = ms98_lt_focus_soviet_vanguard
-			}
+			add_stability = 0.06
+			add_political_power = 40
+		}
+	}
+	focus = {
+		id = SOV_red_pol_oligarch_trials
+		icon = GFX_ms98_focus_sov_reclaim_oligarch_assets
+		prerequisite = { focus = SOV_red_pol_ration_relief }
+		relative_position_id = SOV_red_peoples_dream
+		x = -6
+		y = 5
+		cost = 5
+		ai_will_do = { factor = 140 }
+		available = { has_government = communism }
+		bypass = { }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			add_stability = 0.04
 			add_political_power = 80
+		}
+	}
+	focus = {
+		id = SOV_red_pol_all_russian_congress
+		icon = GFX_ms98_focus_sov_duma_crisis
+		prerequisite = { focus = SOV_red_pol_oligarch_trials }
+		relative_position_id = SOV_red_peoples_dream
+		x = -6
+		y = 6
+		cost = 5
+		ai_will_do = { factor = 140 }
+		available = { has_government = communism }
+		bypass = { }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			add_stability = 0.06
+			add_political_power = 60
+			add_popularity = { ideology = communism popularity = 0.05 }
+		}
+	}
+	focus = {
+		id = SOV_red_pol_end_faction_war
+		icon = GFX_ms98_focus_sov_red_pol_purge
+		prerequisite = { focus = SOV_red_pol_all_russian_congress }
+		relative_position_id = SOV_red_peoples_dream
+		x = -6
+		y = 7
+		cost = 5
+		ai_will_do = { factor = 140 }
+		available = { has_government = communism }
+		bypass = { }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			if = { limit = { has_idea = ms98_sov_red_debuff_political_chaos } remove_ideas = ms98_sov_red_debuff_political_chaos }
+			if = { limit = { has_idea = ms98_sov_red_debuff_political_chaos_2 } remove_ideas = ms98_sov_red_debuff_political_chaos_2 }
+			set_country_flag = ms98_sov_red_stab_offset_active
+			ms98_sov_red_recalc_order_offsets = yes
+			custom_effect_tooltip = SOV_red_pol_end_faction_war_tt
+			add_political_power = 40
+		}
+	}
+	focus = {
+		id = SOV_red_pol_party_leadership
+		icon = GFX_ms98_focus_sov_kremlin_handover
+		prerequisite = { focus = SOV_red_pol_end_faction_war }
+		relative_position_id = SOV_red_peoples_dream
+		x = -6
+		y = 8
+		cost = 5
+		ai_will_do = { factor = 140 }
+		available = { has_government = communism }
+		bypass = { }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			if = { limit = { has_idea = ms98_sov_red_debuff_party_paralysis } remove_ideas = ms98_sov_red_debuff_party_paralysis }
+			if = { limit = { has_idea = ms98_sov_red_debuff_collapsed_state } remove_ideas = ms98_sov_red_debuff_collapsed_state }
+			set_country_flag = ms98_sov_red_ws_offset_active
+			ms98_sov_red_recalc_order_offsets = yes
+			custom_effect_tooltip = SOV_red_pol_party_leadership_tt
+			add_political_power = 40
+		}
+	}
+	focus = {
+		id = SOV_red_pol_red_road_debate
+		icon = GFX_ms98_focus_sov_kremlin_crossroads
+		prerequisite = { focus = SOV_red_pol_party_leadership }
+		relative_position_id = SOV_red_peoples_dream
+		x = -6
+		y = 9
+		cost = 5
+		ai_will_do = { factor = 140 }
+		available = { has_government = communism }
+		bypass = { }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			set_power_balance = {
+				id = SOV_red_power_balance
+				left_side = SOV_red_bop_soviet_side
+				right_side = SOV_red_bop_new_red_side
+				set_value = 0
+			}
+			add_popularity = { ideology = communism popularity = 0.05 }
+			add_political_power = 50
+		}
+	}
+	focus = {
+		id = SOV_red_pol_return_to_ussr
+		icon = GFX_ms98_focus_sov_union_state_revival
+		prerequisite = { focus = SOV_red_pol_red_road_debate }
+		mutually_exclusive = { focus = SOV_red_pol_new_red_dream }
+		relative_position_id = SOV_red_peoples_dream
+		x = -7
+		y = 10
+		cost = 5
+		ai_will_do = { factor = 140 }
+		available = { has_government = communism }
+		bypass = { }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			custom_effect_tooltip = SOV_red_bop_unlock_rebuild_soviet_will_tt
+			add_political_power = 30
+		}
+	}
+	focus = {
+		id = SOV_red_pol_new_red_dream
+		icon = GFX_ms98_focus_sov_iw_kremlin
+		prerequisite = { focus = SOV_red_pol_red_road_debate }
+		mutually_exclusive = { focus = SOV_red_pol_return_to_ussr }
+		relative_position_id = SOV_red_peoples_dream
+		x = -5
+		y = 10
+		cost = 5
+		ai_will_do = { factor = 140 }
+		available = { has_government = communism }
+		bypass = { }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			custom_effect_tooltip = SOV_red_bop_unlock_break_with_past_tt
+			add_political_power = 30
+		}
+	}
+	focus = {
+		id = SOV_red_pol_soviet_dream
+		icon = GFX_focus_SOV_international_union_of_soviet_republics
+		prerequisite = { focus = SOV_red_pol_return_to_ussr }
+		relative_position_id = SOV_red_peoples_dream
+		x = -7
+		y = 11
+		cost = 5
+		ai_will_do = { factor = 140 }
+		available = { has_government = communism }
+		bypass = { }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			custom_effect_tooltip = SOV_red_bop_unlock_restore_soviet_narrative_tt
+			add_war_support = 0.05
+			add_political_power = 40
+		}
+	}
+	focus = {
+		id = SOV_red_pol_never_look_back
+		icon = GFX_focus_SOV_organization_centralization_discipline
+		prerequisite = { focus = SOV_red_pol_new_red_dream }
+		relative_position_id = SOV_red_peoples_dream
+		x = -5
+		y = 11
+		cost = 5
+		ai_will_do = { factor = 140 }
+		available = { has_government = communism }
+		bypass = { }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			custom_effect_tooltip = SOV_red_bop_unlock_new_horizons_tt
+			add_stability = 0.05
+			add_political_power = 40
+		}
+	}
+	focus = {
+		id = SOV_red_pol_choose_future
+		icon = GFX_ms98_focus_sov_red_pol_constitution
+		prerequisite = { focus = SOV_red_pol_soviet_dream focus = SOV_red_pol_never_look_back }
+		relative_position_id = SOV_red_peoples_dream
+		x = -6
+		y = 12
+		cost = 5
+		ai_will_do = { factor = 140 }
+		available = {
+			has_government = communism
+			custom_trigger_tooltip = {
+				tooltip = SOV_red_pol_choose_future_req_tt
+				OR = {
+					has_country_flag = SOV_red_bop_soviet_won
+					has_country_flag = SOV_red_bop_new_red_won
+				}
+			}
+		}
+		bypass = { }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			if = {
+				limit = { has_country_flag = SOV_red_bop_soviet_won }
+				set_country_flag = SOV_red_path_soviet
+				country_event = { id = ms98_rus_red.10 }
+				news_event = { id = ms98_rus_red.12 days = 1 }
+			}
+			else = {
+				set_country_flag = SOV_red_path_new_red
+				country_event = { id = ms98_rus_red.11 }
+				news_event = { id = ms98_rus_red.13 days = 1 }
+			}
+			add_political_power = 60
+		}
+	}
+	focus = {
+		id = SOV_red_pol_red_rebirth
+		icon = GFX_focus_SOV_socialism_in_one_country
+		prerequisite = { focus = SOV_red_pol_choose_future }
+		relative_position_id = SOV_red_peoples_dream
+		x = -6
+		y = 13
+		cost = 5
+		ai_will_do = { factor = 140 }
+		available = { has_government = communism }
+		bypass = { }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			if = { limit = { has_idea = ms98_sov_red_political_unity_idea } remove_ideas = ms98_sov_red_political_unity_idea }
+			if = { limit = { NOT = { has_idea = ms98_sov_red_rebirth_idea } } add_ideas = ms98_sov_red_rebirth_idea }
+			if = { limit = { NOT = { has_country_leader_with_trait = ms98_lt_focus_soviet_vanguard } } add_country_leader_trait = ms98_lt_focus_soviet_vanguard }
+			add_political_power = 100
 		}
 	}
 
@@ -735,12 +964,12 @@ focus_tree = {
 	focus = {
 		id = SOV_red_great_convergence
 		icon = GFX_ms98_focus_sov_red_convergence
-		prerequisite = { focus = SOV_red_pol_second_soviet_constitution }
+		prerequisite = { focus = SOV_red_pol_red_rebirth }
 		prerequisite = { focus = SOV_red_mil_awaken_red_giant }
 		prerequisite = { focus = SOV_red_eco_peoples_livelihood }
 		relative_position_id = SOV_red_peoples_dream
 		x = 0
-		y = 5
+		y = 14
 		cost = 6
 		ai_will_do = { factor = 250 }
 		available = { has_government = communism }
@@ -788,7 +1017,7 @@ focus_tree = {
 		prerequisite = { focus = SOV_red_great_convergence }
 		relative_position_id = SOV_red_peoples_dream
 		x = 0
-		y = 6
+		y = 15
 		cost = 5
 		ai_will_do = { factor = 160 }
 		available = { has_government = communism }
@@ -810,7 +1039,7 @@ focus_tree = {
 		prerequisite = { focus = SOV_red_euro_westward_directive }
 		relative_position_id = SOV_red_peoples_dream
 		x = -3
-		y = 7
+		y = 16
 		cost = 5
 		ai_will_do = { factor = 140 }
 		available = { has_government = communism }
@@ -847,7 +1076,7 @@ focus_tree = {
 		prerequisite = { focus = SOV_red_euro_westward_directive }
 		relative_position_id = SOV_red_peoples_dream
 		x = 0
-		y = 7
+		y = 16
 		cost = 5
 		ai_will_do = { factor = 140 }
 		available = { has_government = communism }
@@ -880,7 +1109,7 @@ focus_tree = {
 		prerequisite = { focus = SOV_red_euro_westward_directive }
 		relative_position_id = SOV_red_peoples_dream
 		x = 3
-		y = 7
+		y = 16
 		cost = 5
 		ai_will_do = { factor = 140 }
 		available = { has_government = communism }
@@ -911,7 +1140,7 @@ focus_tree = {
 		prerequisite = { focus = SOV_red_euro_red_thunder_mobilization }
 		relative_position_id = SOV_red_peoples_dream
 		x = 0
-		y = 8
+		y = 17
 		cost = 7
 		ai_will_do = { factor = 160 }
 		available = { has_government = communism }

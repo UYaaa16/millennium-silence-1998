@@ -102,3 +102,69 @@ ms98_sov_red_check_prc_aid_synergy = {
 		add_stability = 0.05
 	}
 }
+
+# 政治线第7/8个国策：按当前仍存在的战后减益，精确抵消其稳定度 / 战争支持度惩罚（每周重算）
+ms98_sov_red_recalc_order_offsets = {
+	set_variable = { ms98_sov_red_stab_offset = 0 }
+	set_variable = { ms98_sov_red_ws_offset = 0 }
+	if = {
+		limit = { has_country_flag = ms98_sov_red_stab_offset_active }
+		if = { limit = { has_idea = ms98_sov_red_debuff_nightmare } add_to_variable = { ms98_sov_red_stab_offset = 0.15 } }
+		if = { limit = { has_idea = ms98_sov_red_debuff_nightmare_2 } add_to_variable = { ms98_sov_red_stab_offset = 0.1 } }
+		if = { limit = { has_idea = ms98_sov_red_debuff_nightmare_3 } add_to_variable = { ms98_sov_red_stab_offset = 0.05 } }
+		if = { limit = { has_idea = ms98_sov_red_debuff_political_chaos } add_to_variable = { ms98_sov_red_stab_offset = 0.15 } }
+		if = { limit = { has_idea = ms98_sov_red_debuff_political_chaos_2 } add_to_variable = { ms98_sov_red_stab_offset = 0.07 } }
+		if = { limit = { has_idea = ms98_sov_red_debuff_ruined_cities } add_to_variable = { ms98_sov_red_stab_offset = 0.05 } }
+		if = { limit = { has_idea = ms98_sov_red_debuff_collapsed_state } add_to_variable = { ms98_sov_red_stab_offset = 0.07 } }
+		if = { limit = { has_idea = ms98_sov_red_debuff_party_paralysis } add_to_variable = { ms98_sov_red_stab_offset = 0.06 } }
+		if = { limit = { has_idea = ms98_sov_red_debuff_industry_collapse } add_to_variable = { ms98_sov_red_stab_offset = 0.03 } }
+		if = { limit = { has_idea = ms98_sov_red_debuff_fleeing_oligarchs } add_to_variable = { ms98_sov_red_stab_offset = 0.04 } }
+		if = { limit = { has_idea = ms98_sov_red_debuff_destitution } add_to_variable = { ms98_sov_red_stab_offset = 0.05 } }
+	}
+	if = {
+		limit = { has_country_flag = ms98_sov_red_ws_offset_active }
+		if = { limit = { has_idea = ms98_sov_red_debuff_nightmare } add_to_variable = { ms98_sov_red_ws_offset = 0.15 } }
+		if = { limit = { has_idea = ms98_sov_red_debuff_nightmare_2 } add_to_variable = { ms98_sov_red_ws_offset = 0.1 } }
+		if = { limit = { has_idea = ms98_sov_red_debuff_nightmare_3 } add_to_variable = { ms98_sov_red_ws_offset = 0.05 } }
+		if = { limit = { has_idea = ms98_sov_red_debuff_political_chaos } add_to_variable = { ms98_sov_red_ws_offset = 0.12 } }
+		if = { limit = { has_idea = ms98_sov_red_debuff_political_chaos_2 } add_to_variable = { ms98_sov_red_ws_offset = 0.06 } }
+		if = { limit = { has_idea = ms98_sov_red_debuff_ruined_cities } add_to_variable = { ms98_sov_red_ws_offset = 0.04 } }
+		if = { limit = { has_idea = ms98_sov_red_debuff_collapsed_state } add_to_variable = { ms98_sov_red_ws_offset = 0.06 } }
+		if = { limit = { has_idea = ms98_sov_red_debuff_party_paralysis } add_to_variable = { ms98_sov_red_ws_offset = 0.05 } }
+		if = { limit = { has_idea = ms98_sov_red_debuff_industry_collapse } add_to_variable = { ms98_sov_red_ws_offset = 0.02 } }
+		if = { limit = { has_idea = ms98_sov_red_debuff_fleeing_oligarchs } add_to_variable = { ms98_sov_red_ws_offset = 0.02 } }
+		if = { limit = { has_idea = ms98_sov_red_debuff_destitution } add_to_variable = { ms98_sov_red_ws_offset = 0.04 } }
+	}
+	if = {
+		limit = {
+			OR = {
+				has_country_flag = ms98_sov_red_stab_offset_active
+				has_country_flag = ms98_sov_red_ws_offset_active
+			}
+			NOT = { has_dynamic_modifier = { modifier = ms98_sov_red_order_restored_dm } }
+		}
+		add_dynamic_modifier = { modifier = ms98_sov_red_order_restored_dm }
+	}
+}
+
+# 权力平衡任一侧到达 100% 时锁定方向，解锁国策“确定未来的方向”
+ms98_sov_red_bop_check_win = {
+	if = {
+		limit = {
+			NOT = { has_country_flag = SOV_red_bop_soviet_won }
+			NOT = { has_country_flag = SOV_red_bop_new_red_won }
+			power_balance_value = { id = SOV_red_power_balance value < -0.99 }
+		}
+		set_country_flag = SOV_red_bop_soviet_won
+		custom_effect_tooltip = SOV_red_bop_soviet_won_tt
+	}
+	else_if = {
+		limit = {
+			NOT = { has_country_flag = SOV_red_bop_soviet_won }
+			NOT = { has_country_flag = SOV_red_bop_new_red_won }
+			power_balance_value = { id = SOV_red_power_balance value > 0.99 }
+		}
+		set_country_flag = SOV_red_bop_new_red_won
+		custom_effect_tooltip = SOV_red_bop_new_red_won_tt
+	}
+}

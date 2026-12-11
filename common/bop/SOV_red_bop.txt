@@ -1,0 +1,76 @@
+# 红色俄罗斯权力平衡：左 = 重返苏联，右 = 新生的红色（由国策“红色道路之争”激活）
+SOV_red_power_balance = {
+	initial_value = 0
+	left_side = SOV_red_bop_soviet_side
+	right_side = SOV_red_bop_new_red_side
+	decision_category = SOV_red_bop_category
+
+	# 中间档位：两派相持
+	range = {
+		id = SOV_red_bop_center_range
+		min = -0.25
+		max = 0.25
+		modifier = {
+		}
+	}
+
+	# 左侧：重返苏联
+	side = {
+		id = SOV_red_bop_soviet_side
+		icon = GFX_bop_ms98_sov_red_soviet
+
+		range = {
+			id = SOV_red_bop_soviet_lean_range
+			min = -0.75
+			max = -0.25
+			modifier = {
+				army_attack_factor = 0.075
+				army_defence_factor = 0.05
+				supply_consumption_factor = -0.075
+				war_support_factor = 0.1
+			}
+		}
+
+		range = {
+			id = SOV_red_bop_soviet_full_range
+			min = -1
+			max = -0.75
+			modifier = {
+				army_attack_factor = 0.15
+				army_defence_factor = 0.1
+				supply_consumption_factor = -0.15
+				war_support_factor = 0.2
+			}
+		}
+	}
+
+	# 右侧：新生的红色
+	side = {
+		id = SOV_red_bop_new_red_side
+		icon = GFX_bop_ms98_sov_red_new_red
+
+		range = {
+			id = SOV_red_bop_new_red_lean_range
+			min = 0.25
+			max = 0.75
+			modifier = {
+				army_attack_factor = 0.025
+				industrial_capacity_factory = 0.15
+				production_factory_max_efficiency_factor = 0.05
+				production_speed_buildings_factor = 0.075
+			}
+		}
+
+		range = {
+			id = SOV_red_bop_new_red_full_range
+			min = 0.75
+			max = 1
+			modifier = {
+				army_attack_factor = 0.05
+				industrial_capacity_factory = 0.3
+				production_factory_max_efficiency_factor = 0.1
+				production_speed_buildings_factor = 0.15
+			}
+		}
+	}
+}

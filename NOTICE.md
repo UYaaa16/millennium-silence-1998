@@ -32,3 +32,11 @@ This original mod content is licensed under the **[Creative Commons Attribution-
 
 - 《钢铁雄心 IV》（*Hearts of Iron IV*）之游戏本体、引擎程序及原版内置资产与商标版权均归 **Paradox Interactive AB** 所有，不受本模组 CC BY-NC-SA 4.0 协议涵盖；使用或编译本模组仍需遵守 Paradox Interactive 的用户模组协议（EULA / Mod Policy）。
 - 本协议仅适用于本仓库中由原作者团队创作并公开的模组脚本、历史数据、接口界面、自定义 3D 模型及原创/二创美术资源。
+
+---
+
+## 第三方图片署名 / Third-Party Image Credits
+
+- `gfx/interface/equipmentdesigner/planes/ms98_icons/ms98_aico_j35a.png`：改编自 Wikimedia Commons「[File:J-35A.jpg](https://commons.wikimedia.org/wiki/File:J-35A.jpg)」，作者 中国新闻社（China News Service），依 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) 许可使用；已裁剪、缩放并加边框。 / Adapted from "J-35A.jpg" by China News Service, Wikimedia Commons, CC BY 4.0; cropped, resized and framed.
+- `gfx/event_pictures/ms98_fsbj/report_event_ms98_fsbj_nato_airdrop.png`、`report_event_ms98_fsbj_nato_airhead_linkup.png`：改编自美国国防部公有领域照片（Wikimedia Commons）。 / Adapted from U.S. Department of Defense public-domain photos via Wikimedia Commons.
+- `gfx/interface/technologies/ms98_prc/prc_y20b.png`：改编自 Wikimedia Commons「[File:17.08.21-aviadarts-1200-Y20-2.jpg](https://commons.wikimedia.org/wiki/File:17.08.21-aviadarts-1200-Y20-2.jpg)」，作者 mil.ru（俄罗斯国防部），依 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) 许可使用；已裁剪、缩放、调色并加边框。 / Adapted from "17.08.21-aviadarts-1200-Y20-2.jpg" by mil.ru, Wikimedia Commons, CC BY 4.0; cropped, resized, color-graded and framed.

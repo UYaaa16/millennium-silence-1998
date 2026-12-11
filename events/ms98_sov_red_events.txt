@@ -108,3 +108,87 @@ country_event = {
 		add_political_power = -25
 	}
 }
+
+# 10. 政治线第14个国策（苏联路线）：俄罗斯重生——苏联之路
+country_event = {
+	id = ms98_rus_red.10
+	title = ms98_rus_red.10.t
+	desc = ms98_rus_red.10.d
+	picture = GFX_report_event_ms98_parade50
+	is_triggered_only = yes
+
+	option = {
+		name = ms98_rus_red.10.a
+		ai_chance = { factor = 60 }
+		add_stability = 0.05
+		add_war_support = 0.05
+	}
+	option = {
+		name = ms98_rus_red.10.b
+		ai_chance = { factor = 40 }
+		add_political_power = 100
+		army_experience = 25
+	}
+}
+
+# 11. 政治线第14个国策（新生红色路线）：俄罗斯重生——新社会之力
+country_event = {
+	id = ms98_rus_red.11
+	title = ms98_rus_red.11.t
+	desc = ms98_rus_red.11.d
+	picture = GFX_report_event_ms98_parade60
+	is_triggered_only = yes
+
+	option = {
+		name = ms98_rus_red.11.a
+		ai_chance = { factor = 60 }
+		add_stability = 0.05
+		add_political_power = 60
+	}
+	option = {
+		name = ms98_rus_red.11.b
+		ai_chance = { factor = 40 }
+		random_owned_controlled_state = {
+			add_extra_state_shared_building_slots = 2
+			add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
+		}
+	}
+}
+
+# 12. 全球新闻：红色俄罗斯宣布重返苏联道路
+news_event = {
+	id = ms98_rus_red.12
+	title = ms98_rus_red.12.t
+	desc = ms98_rus_red.12.d
+	picture = GFX_report_event_ms98_newsfit_parade50
+	major = yes
+	is_triggered_only = yes
+
+	option = {
+		name = ms98_rus_red.12.a
+		trigger = { NOT = { tag = SOV } }
+	}
+	option = {
+		name = ms98_rus_red.12.b
+		trigger = { tag = SOV }
+	}
+}
+
+# 13. 全球新闻：红色俄罗斯宣布走新社会主义道路
+news_event = {
+	id = ms98_rus_red.13
+	title = ms98_rus_red.13.t
+	desc = ms98_rus_red.13.d
+	picture = GFX_report_event_ms98_newsfit_parade50
+	major = yes
+	is_triggered_only = yes
+
+	option = {
+		name = ms98_rus_red.13.a
+		trigger = { NOT = { tag = SOV } }
+	}
+	option = {
+		name = ms98_rus_red.13.b
+		trigger = { tag = SOV }
+	}
+}

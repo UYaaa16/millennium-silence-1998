@@ -420,3 +420,88 @@ country_event = {
 		ms98_nato_south_china_reinforcement_wave = yes
 	}
 }
+
+# ==============================================================================
+# 噩梦难度：北约三波空降（开战第15/22/29天）与空降场登陆接应（第34天）
+# ==============================================================================
+country_event = {
+	id = ms98_fsbj_ops.21
+	title = ms98_fsbj_ops.21.t
+	desc = ms98_fsbj_ops.21.d
+	picture = GFX_report_event_ms98_fsbj_nato_airdrop
+
+	is_triggered_only = yes
+
+	trigger = {
+		has_war = yes
+		has_global_flag = ms98_diff_nightmare
+		NOT = { has_global_flag = ms98_war1_ended }
+		NOT = { has_country_flag = ms98_prc_first_war_finished }
+	}
+
+	immediate = {
+		ms98_nato_nightmare_airdrop_wave_1 = yes
+	}
+
+	option = {
+		name = ms98_fsbj_ops.21.a
+		add_command_power = 15
+		add_war_support = 0.02
+	}
+}
+
+country_event = {
+	id = ms98_fsbj_ops.22
+	hidden = yes
+	is_triggered_only = yes
+	trigger = {
+		has_war = yes
+		has_global_flag = ms98_diff_nightmare
+		NOT = { has_global_flag = ms98_war1_ended }
+		NOT = { has_country_flag = ms98_prc_first_war_finished }
+	}
+	immediate = {
+		ms98_nato_nightmare_airdrop_wave_2 = yes
+	}
+}
+
+country_event = {
+	id = ms98_fsbj_ops.23
+	hidden = yes
+	is_triggered_only = yes
+	trigger = {
+		has_war = yes
+		has_global_flag = ms98_diff_nightmare
+		NOT = { has_global_flag = ms98_war1_ended }
+		NOT = { has_country_flag = ms98_prc_first_war_finished }
+	}
+	immediate = {
+		ms98_nato_nightmare_airdrop_wave_3 = yes
+	}
+}
+
+country_event = {
+	id = ms98_fsbj_ops.24
+	title = ms98_fsbj_ops.24.t
+	desc = ms98_fsbj_ops.24.d
+	picture = GFX_report_event_ms98_fsbj_nato_airhead_linkup
+
+	is_triggered_only = yes
+
+	trigger = {
+		has_war = yes
+		has_global_flag = ms98_diff_nightmare
+		NOT = { has_global_flag = ms98_war1_ended }
+		NOT = { has_country_flag = ms98_prc_first_war_finished }
+	}
+
+	immediate = {
+		ms98_nato_nightmare_airhead_linkup = yes
+	}
+
+	option = {
+		name = ms98_fsbj_ops.24.a
+		add_command_power = 10
+		add_war_support = 0.02
+	}
+}

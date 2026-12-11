@@ -207,6 +207,11 @@ country_event = {
 						remove_ideas = ms98_fsbj_ew_blindness_idea
 					}
 					if = {
+						limit = { has_idea = ms98_fsbj_nato_missile_umbrella_idea }
+						remove_ideas = ms98_fsbj_nato_missile_umbrella_idea
+					}
+					country_event = { id = ms98_fsbj.13 days = 180 }
+					if = {
 						limit = { NOT = { has_idea = ms98_fsbj_pla_iron_counteroffensive_idea } }
 						add_timed_idea = { idea = ms98_fsbj_pla_iron_counteroffensive_idea days = 180 }
 					}
@@ -530,4 +535,29 @@ news_event = {
 	}
 
 	option = { name = ms98_fsbj_news.6.a }
+}
+
+# 洪水过后 - 13. 窗口期：北约打击体系重组，导弹覆盖与电子压制降为残余
+country_event = {
+	id = ms98_fsbj.13
+	title = ms98_fsbj.13.t
+	desc = ms98_fsbj.13.d
+	picture = GFX_report_event_ms98_fsbj_alert_2001
+
+	is_triggered_only = yes
+
+	trigger = {
+		has_war = yes
+		NOT = { has_global_flag = ms98_war1_ended }
+		NOT = { has_country_flag = ms98_prc_first_war_finished }
+	}
+
+	option = {
+		name = ms98_fsbj.13.a
+		if = {
+			limit = { NOT = { has_idea = ms98_fsbj_nato_missile_umbrella_weak_idea } }
+			add_ideas = ms98_fsbj_nato_missile_umbrella_weak_idea
+		}
+		add_command_power = 20
+	}
 }

@@ -282,7 +282,7 @@ ms98_sov_push_to_liaoning_line = {
 	ai_strategy = {
 		type = consider_weak
 		id = PRC
-		value = 75
+		value = 110
 	}
 	ai_strategy = {
 		type = area_priority
@@ -292,12 +292,12 @@ ms98_sov_push_to_liaoning_line = {
 	ai_strategy = {
 		type = area_priority
 		id = ms98_beijing_tianjin_area
-		value = 150
+		value = 320
 	}
 	ai_strategy = {
 		type = front_unit_request
 		tag = PRC
-		value = 350
+		value = 480
 	}
 	ai_strategy = {
 		type = front_unit_request
@@ -307,28 +307,50 @@ ms98_sov_push_to_liaoning_line = {
 				state = 328
 				state = 714
 				state = 621
+				state = 614
+				state = 608
 			}
 		}
-		value = 350
+		value = 450
 	}
 	ai_strategy = {
 		type = front_armor_score
 		id = PRC
-		value = 350
+		value = 480
 	}
 	ai_strategy = {
 		type = force_concentration_factor
-		value = 120
+		value = 170
 	}
 	ai_strategy = {
 		type = front_control
 		tag = PRC
 		ratio = 0
-		priority = 260
+		priority = 340
 		ordertype = front
 		execution_type = rush
 		execute_order = yes
 		manual_attack = yes
+	}
+	ai_strategy = {
+		type = invade
+		id = PRC
+		value = 300
+	}
+	ai_strategy = {
+		type = theatre_distribution_demand_increase
+		id = 716
+		value = 20
+	}
+	ai_strategy = {
+		type = theatre_distribution_demand_increase
+		id = 328
+		value = 15
+	}
+	ai_strategy = {
+		type = dont_defend_ally_borders
+		id = MON
+		value = 100
 	}
 }
 
@@ -366,4 +388,61 @@ ms98_mon_assist_north_front = {
 		execute_order = yes
 		manual_attack = yes
 	}
+}
+
+# ==============================================================================
+# NATO air campaign over mainland China: commit air wings to CAS / air superiority
+# over the Chinese strategic air regions instead of idling at home bases.
+# 143 Eastern China | 155 Manchuria | 164 South East China | 165 South West China
+# 242 Northern Manchuria | 243 Eastern Manchuria | 246 Central China
+# 247 Yangtze River Region | 248 Guangxi / Guangdong
+# ==============================================================================
+ms98_nato_china_air_campaign = {
+	allowed = {
+		always = yes
+	}
+	enable = {
+		OR = {
+			tag = USA
+			is_in_faction_with = USA
+		}
+		has_war_with = PRC
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = { type = strategic_air_importance id = 143 value = 60000 }
+	ai_strategy = { type = strategic_air_importance id = 247 value = 55000 }
+	ai_strategy = { type = strategic_air_importance id = 164 value = 50000 }
+	ai_strategy = { type = strategic_air_importance id = 248 value = 50000 }
+	ai_strategy = { type = strategic_air_importance id = 155 value = 45000 }
+	ai_strategy = { type = strategic_air_importance id = 246 value = 35000 }
+	ai_strategy = { type = strategic_air_importance id = 243 value = 25000 }
+	ai_strategy = { type = strategic_air_importance id = 242 value = 20000 }
+	ai_strategy = { type = strategic_air_importance id = 165 value = 20000 }
+	ai_strategy = { type = unit_ratio id = cas value = 40 }
+	ai_strategy = { type = unit_ratio id = fighter value = 30 }
+}
+
+# Nightmare: on top of the above, the air wings practically live over China
+ms98_nato_china_air_campaign_nightmare = {
+	allowed = {
+		always = yes
+	}
+	enable = {
+		has_global_flag = ms98_diff_nightmare
+		OR = {
+			tag = USA
+			is_in_faction_with = USA
+		}
+		has_war_with = PRC
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = { type = strategic_air_importance id = 143 value = 40000 }
+	ai_strategy = { type = strategic_air_importance id = 247 value = 40000 }
+	ai_strategy = { type = strategic_air_importance id = 164 value = 40000 }
+	ai_strategy = { type = strategic_air_importance id = 248 value = 35000 }
+	ai_strategy = { type = strategic_air_importance id = 155 value = 35000 }
+	ai_strategy = { type = strategic_air_importance id = 246 value = 30000 }
+	ai_strategy = { type = unit_ratio id = cas value = 40 }
 }

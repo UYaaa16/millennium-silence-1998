@@ -1,0 +1,15 @@
+on_actions = {
+	# 致盲期精神只与“北约导弹覆盖”叠加开战后的前两个月
+	on_daily_PRC = {
+		effect = {
+			if = {
+				limit = {
+					has_idea = ms98_fsbj_ew_blindness_idea
+					has_country_flag = ms98_prc_first_war_started
+					check_variable = { var = ms98_prc_pw_war_days value = 60 compare = greater_than_or_equals }
+				}
+				remove_ideas = ms98_fsbj_ew_blindness_idea
+			}
+		}
+	}
+}

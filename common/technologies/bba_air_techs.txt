@@ -89,6 +89,11 @@ technologies = {
 		
 		research_cost = 2
 		start_year = 2004
+
+		path = {
+			leads_to_tech = ms98_air_y20b_airlifter
+			research_cost_coeff = 1
+		}
 		
 		folder = {
 			name = bba_air_techs_folder
@@ -112,6 +117,28 @@ technologies = {
 				is_major = yes
 			}
 		}
+	}
+
+	ms98_air_y20b_airlifter = {
+		allow = {
+			original_tag = PRC
+		}
+		enable_equipments = {
+			transport_plane_equipment_4
+		}
+		research_cost = 2
+		start_year = 2010
+
+		folder = {
+			name = prc_bba_air_techs_folder
+			position = { x = @transport_plane_x y = 14 }
+		}
+		categories = {
+			air_equipment
+			transport_planes_cat
+		}
+		special_project_specialization = { specialization_air }
+		ai_will_do = { factor = 2 }
 	}
 	
 	iw_small_airframe = {
@@ -2258,24 +2285,6 @@ technologies = {
 		research_cost = 1.75
 		start_year = 2000
 
-		folder = {
-			name = bba_air_techs_folder
-			position = { x = @mothership_x_bba y = 7 }
-		}
-		folder = {
-			name = prc_bba_air_techs_folder
-			position = { x = @mothership_x_bba y = 7 }
-		}
-
-		folder = {
-			name = air_techs_folder
-			position = { x = @mothership_x y = 7 }
-		}
-		folder = {
-			name = prc_air_techs_folder
-			position = { x = @mothership_x y = 7 }
-		}
-
 		categories = {
 			heavy_air
 			air_equipment
@@ -2308,24 +2317,6 @@ technologies = {
 		research_cost = 1.5
 		start_year = 2001
 
-		folder = {
-			name = bba_air_techs_folder
-			position = { x = @mothership_x_bba y = 10 }
-		}
-		folder = {
-			name = prc_bba_air_techs_folder
-			position = { x = @mothership_x_bba y = 10 }
-		}
-
-		folder = {
-			name = air_techs_folder
-			position = { x = @mothership_x y = 10 }
-		}
-		folder = {
-			name = prc_air_techs_folder
-			position = { x = @mothership_x y = 10 }
-		}
-
 		categories = {
 			heavy_air
 			air_equipment
@@ -2355,24 +2346,6 @@ technologies = {
 
 		research_cost = 1.75
 		start_year = 2006
-
-		folder = {
-			name = bba_air_techs_folder
-			position = { x = @mothership_x_bba y = 13 }
-		}
-		folder = {
-			name = prc_bba_air_techs_folder
-			position = { x = @mothership_x_bba y = 13 }
-		}
-
-		folder = {
-			name = air_techs_folder
-			position = { x = @mothership_x y = 13 }
-		}
-		folder = {
-			name = prc_air_techs_folder
-			position = { x = @mothership_x y = 13 }
-		}
 
 		categories = {
 			heavy_air
@@ -2833,6 +2806,11 @@ technologies = {
 		research_cost = 2
 		start_year = 2007
 
+		path = {
+			leads_to_tech = ms98_air_pl16_aam
+			research_cost_coeff = 1
+		}
+
 		air_superiority_detect_factor = 0.10
 		category_fighter = {
 			air_attack = 0.10
@@ -2853,6 +2831,41 @@ technologies = {
 			air_equipment
 			plane_modules_tech
 			light_fighter
+		}
+		ai_will_do = { factor = 4 }
+	}
+
+	ms98_air_pl16_aam = {
+		allow = {
+			OR = {
+				original_tag = PRC
+				original_tag = PRK
+			}
+		}
+		enable_equipment_modules = {
+			ms98_pl16_aam_bay
+		}
+		research_cost = 2
+		start_year = 2009
+
+		category_fighter = {
+			air_attack = 0.05
+		}
+		category_heavy_fighter = {
+			air_attack = 0.05
+		}
+
+		folder = {
+			name = prc_bba_air_techs_folder
+			position = { x = 2 y = 16 }
+		}
+		categories = {
+			air_equipment
+			plane_modules_tech
+			cat_air_guns
+			light_fighter
+			mio_cat_all_light_fighter_and_modules
+			mio_cat_all_medium_aircraft_and_modules
 		}
 		ai_will_do = { factor = 4 }
 	}

@@ -1,5 +1,40 @@
 ideas = {
 	country = {
+		# 0a. 开战第一阶段：北约导弹覆盖与全电子能力失效（洪水来临即解除）
+		ms98_fsbj_nato_missile_umbrella_idea = {
+			picture = ms98_fsbj_nato_c4isr_dominance
+			removal_cost = -1
+			allowed = { always = yes }
+			cancel = {
+				OR = {
+					has_war = no
+					has_global_flag = ms98_fsbj_solar_blackout_active
+					has_global_flag = ms98_war1_ended
+				}
+			}
+			modifier = {
+				army_speed_factor = -0.35
+				army_org_factor = -0.40
+			}
+		}
+
+		# 0b. 洪水过后：北约导弹覆盖与电子压制残余（第一阶段减半，窗口期）
+		ms98_fsbj_nato_missile_umbrella_weak_idea = {
+			picture = ms98_fsbj_nato_c4isr_dominance
+			removal_cost = -1
+			allowed = { always = yes }
+			cancel = {
+				OR = {
+					has_war = no
+					has_global_flag = ms98_war1_ended
+				}
+			}
+			modifier = {
+				army_speed_factor = -0.175
+				army_org_factor = -0.20
+			}
+		}
+
 		# 1. 北约全频带阻塞压制（我军初期致盲减益）‍‌‌‌​​‌​​‌​‌‌‌‌​‌‌​​‌‌‌​​‌‌‌​‌​​​‌​​​​​​​‌​​​​‌​‌​‌‌​​‌‌​​‌‌‌‌​​​​‌‌​​‌‌‌‍
 		ms98_fsbj_ew_blindness_idea = {
 			picture = ms98_fsbj_ew_blindness_idea

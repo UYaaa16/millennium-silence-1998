@@ -34,6 +34,14 @@ ms98_ensure_usa_f22_variant = {
 		}
 		USA = {
 			if = {
+				limit = { NOT = { has_tech = improved_small_airframe } }
+				set_technology = { improved_small_airframe = 1 popup = no }
+			}
+			if = {
+				limit = { NOT = { has_tech = advanced_small_airframe } }
+				set_technology = { advanced_small_airframe = 1 popup = no }
+			}
+			if = {
 				limit = { NOT = { has_country_flag = ms98_usa_f22_variant_created } }
 				set_country_flag = ms98_usa_f22_variant_created
 				create_equipment_variant = {
@@ -79,7 +87,7 @@ ms98_ensure_usa_f22_variant = {
 				set_country_flag = ms98_usa_f35a_variant_created
 				create_equipment_variant = {
 					name = "F-35A 闪电 II"
-					type = small_plane_airframe_4
+					type = small_plane_cas_airframe_4
 					allow_without_tech = yes
 					icon = "GFX_USA_small_plane_cas_airframe_4_medium"
 					model = "ms98_nato_f22_entity"
@@ -99,7 +107,7 @@ ms98_ensure_usa_f22_variant = {
 				set_country_flag = ms98_usa_a10c_variant_created
 				create_equipment_variant = {
 					name = "A-10C 雷电 II"
-					type = small_plane_airframe_3
+					type = small_plane_cas_airframe_3
 					allow_without_tech = yes
 					icon = "GFX_USA_small_plane_cas_airframe_3_medium"
 					model = "ms98_nato_f16_entity"
@@ -245,7 +253,7 @@ ms98_sync_challenge_f22_stockpiles = {
 					limit = { has_global_flag = ms98_diff_nightmare }
 					set_temp_variable = { ms98_f35a_target = 600 }
 					set_temp_variable = { ms98_f35b_target = 600 }
-					set_temp_variable = { ms98_a10c_target = 500 }
+					set_temp_variable = { ms98_a10c_target = 1500 }
 				}
 				else_if = {
 					limit = { has_global_flag = ms98_diff_very_hard }
@@ -270,7 +278,7 @@ ms98_sync_challenge_f22_stockpiles = {
 				if = {
 					limit = { has_dlc = "By Blood Alone" }
 					add_equipment_to_stockpile = {
-						type = small_plane_airframe_4
+						type = small_plane_cas_airframe_4
 						amount = ms98_f35a_delta
 						producer = USA
 						variant_name = "F-35A 闪电 II"
@@ -324,7 +332,7 @@ ms98_sync_challenge_f22_stockpiles = {
 				if = {
 					limit = { has_dlc = "By Blood Alone" }
 					add_equipment_to_stockpile = {
-						type = small_plane_airframe_3
+						type = small_plane_cas_airframe_3
 						amount = ms98_a10c_delta
 						producer = USA
 						variant_name = "A-10C 雷电 II"
@@ -497,6 +505,7 @@ ms98_ensure_nato_expeditionary_templates = {
 			NOT = { has_country_flag = ms98_exp_templates_ready }
 		}
 		set_country_flag = ms98_exp_templates_ready
+		ms98_ensure_nato_sp_artillery_variant = yes
 		division_template = {
 			name = "北约远征重装装甲师"
 			regiments = {
@@ -508,8 +517,8 @@ ms98_ensure_nato_expeditionary_templates = {
 				mechanized = { x = 1 y = 2 }
 				mechanized = { x = 2 y = 0 }
 				mechanized = { x = 2 y = 1 }
-				artillery_brigade = { x = 3 y = 0 }
-				artillery_brigade = { x = 3 y = 1 }
+				modern_sp_artillery_brigade = { x = 3 y = 0 }
+				modern_sp_artillery_brigade = { x = 3 y = 1 }
 			}
 			support = {
 				engineer = { x = 0 y = 0 }
@@ -547,8 +556,8 @@ ms98_ensure_nato_expeditionary_templates = {
 				mechanized = { x = 1 y = 2 }
 				medium_armor = { x = 2 y = 0 }
 				medium_armor = { x = 2 y = 1 }
-				artillery_brigade = { x = 3 y = 0 }
-				artillery_brigade = { x = 3 y = 1 }
+				modern_sp_artillery_brigade = { x = 3 y = 0 }
+				modern_sp_artillery_brigade = { x = 3 y = 1 }
 			}
 			support = {
 				engineer = { x = 0 y = 0 }
@@ -956,6 +965,15 @@ ms98_nato_tianjin_main_landing = {
 		}
 
 		PRC = { country_event = { id = ms98_fsbj_ops.1 } }
+		ms98_nightmare_war_start_surge = yes
+		if = {
+			limit = {
+				country_exists = PRC
+				NOT = { has_global_flag = ms98_fsbj_solar_blackout_active }
+				PRC = { NOT = { has_idea = ms98_fsbj_nato_missile_umbrella_idea } }
+			}
+			PRC = { add_ideas = ms98_fsbj_nato_missile_umbrella_idea }
+		}
 	}
 }
 

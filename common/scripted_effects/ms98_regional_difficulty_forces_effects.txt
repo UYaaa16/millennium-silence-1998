@@ -58,6 +58,7 @@ ms98_reg_unlock_mobile_land_techs = {
 # 1. SOUTH KOREA (KOR)
 # ==============================================================================
 ms98_reg_ensure_templates_KOR = {
+	ms98_ensure_nato_sp_artillery_variant = yes
 	ms98_reg_unlock_standard_land_techs = yes
 	if = {
 		limit = { NOT = { has_country_flag = ms98_reg_mbt_variant_ready } }
@@ -118,6 +119,7 @@ ms98_reg_ensure_templates_KOR = {
 				infantry = { x = 2 y = 2 }
 				artillery_brigade = { x = 3 y = 0 }
 				artillery_brigade = { x = 3 y = 1 }
+				medium_armor = { x = 4 y = 0 }
 			}
 			support = {
 				engineer = { x = 0 y = 0 }
@@ -136,8 +138,8 @@ ms98_reg_ensure_templates_KOR = {
 				mechanized = { x = 1 y = 2 }
 				mechanized = { x = 2 y = 0 }
 				mechanized = { x = 2 y = 1 }
-				artillery_brigade = { x = 3 y = 0 }
-				artillery_brigade = { x = 3 y = 1 }
+				modern_sp_artillery_brigade = { x = 3 y = 0 }
+				modern_sp_artillery_brigade = { x = 3 y = 1 }
 			}
 			support = {
 				engineer = { x = 0 y = 0 }
@@ -498,6 +500,46 @@ ms98_reg_sync_KOR = {
 ms98_reg_ensure_templates_MON = {
 	ms98_reg_unlock_mobile_land_techs = yes
 	if = {
+		limit = { NOT = { has_country_flag = ms98_reg_mbt_variant_ready } }
+		set_country_flag = ms98_reg_mbt_variant_ready
+		if = {
+			limit = { has_dlc = "No Step Back" }
+			set_technology = {
+				popup = no
+				gwtank_chassis = 1
+				basic_medium_tank_chassis = 1
+				armor_tech_1 = 1
+				engine_tech_1 = 1
+			}
+			create_equipment_variant = {
+				name = "T-55AM 主战坦克"
+				type = medium_tank_chassis_0
+				allow_without_tech = yes
+				parent_version = 0
+				modules = {
+					turret_type_slot = tank_medium_three_man_tank_turret
+					main_armament_slot = tank_medium_cannon
+					suspension_type_slot = tank_torsion_bar_suspension
+					armor_type_slot = tank_welded_armor
+					engine_type_slot = tank_diesel_engine
+					special_type_slot_1 = tank_radio_1
+					special_type_slot_2 = sloped_armor
+				}
+				upgrades = {
+					tank_nsb_engine_upgrade = 2
+					tank_nsb_armor_upgrade = 2
+				}
+			}
+		}
+		else = {
+			set_technology = {
+				popup = no
+				gwtank = 1
+				basic_medium_tank = 1
+			}
+		}
+	}
+	if = {
 		limit = { NOT = { has_country_flag = ms98_reg_templates_ready } }
 		set_country_flag = ms98_reg_templates_ready
 		division_template = {
@@ -510,6 +552,7 @@ ms98_reg_ensure_templates_MON = {
 				infantry = { x = 1 y = 1 }
 				infantry = { x = 1 y = 2 }
 				artillery_brigade = { x = 2 y = 0 }
+				medium_armor = { x = 3 y = 0 }
 			}
 			support = {
 				engineer = { x = 0 y = 0 }
@@ -819,6 +862,7 @@ ms98_reg_sync_MON = {
 # 3. JAPAN (JAP)
 # ==============================================================================
 ms98_reg_ensure_templates_JAP = {
+	ms98_ensure_nato_sp_artillery_variant = yes
 	ms98_reg_unlock_standard_land_techs = yes
 	if = {
 		limit = { NOT = { has_country_flag = ms98_reg_mbt_variant_ready } }
@@ -879,6 +923,7 @@ ms98_reg_ensure_templates_JAP = {
 				infantry = { x = 2 y = 2 }
 				artillery_brigade = { x = 3 y = 0 }
 				artillery_brigade = { x = 3 y = 1 }
+				medium_armor = { x = 4 y = 0 }
 			}
 			support = {
 				engineer = { x = 0 y = 0 }
@@ -897,8 +942,8 @@ ms98_reg_ensure_templates_JAP = {
 				mechanized = { x = 1 y = 2 }
 				mechanized = { x = 2 y = 0 }
 				mechanized = { x = 2 y = 1 }
-				artillery_brigade = { x = 3 y = 0 }
-				artillery_brigade = { x = 3 y = 1 }
+				modern_sp_artillery_brigade = { x = 3 y = 0 }
+				modern_sp_artillery_brigade = { x = 3 y = 1 }
 			}
 			support = {
 				engineer = { x = 0 y = 0 }
@@ -1372,6 +1417,7 @@ ms98_reg_ensure_templates_VIN = {
 				infantry = { x = 2 y = 2 }
 				artillery_brigade = { x = 3 y = 0 }
 				artillery_brigade = { x = 3 y = 1 }
+				medium_armor = { x = 4 y = 0 }
 			}
 			support = {
 				engineer = { x = 0 y = 0 }
@@ -1758,6 +1804,7 @@ ms98_reg_ensure_templates_PAK = {
 				infantry = { x = 2 y = 2 }
 				artillery_brigade = { x = 3 y = 0 }
 				artillery_brigade = { x = 3 y = 1 }
+				medium_armor = { x = 4 y = 0 }
 			}
 			support = {
 				engineer = { x = 0 y = 0 }
@@ -2183,6 +2230,7 @@ ms98_reg_ensure_templates_RAJ = {
 				infantry = { x = 2 y = 2 }
 				artillery_brigade = { x = 3 y = 0 }
 				artillery_brigade = { x = 3 y = 1 }
+				medium_armor = { x = 4 y = 0 }
 			}
 			support = {
 				engineer = { x = 0 y = 0 }

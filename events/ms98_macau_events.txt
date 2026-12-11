@@ -482,7 +482,7 @@ country_event = {
 	}
 }
 
-# 26. PRC - 葡方无视最后通牒：授权武力收复澳门
+# 26. PRC - 葡方无视最后通牒：中葡外交陷入僵局
 country_event = {
 	id = ms98_macau.26
 	title = ms98_macau.26.t
@@ -493,14 +493,11 @@ country_event = {
 
 	option = {
 		name = ms98_macau.26.a
-		add_war_support = 0.08
+		clr_country_flag = ms98_macau_por_refused
+		add_political_power = -50
 		if = {
 			limit = { country_exists = POR }
-			create_wargoal = {
-				type = take_state_focus
-				target = POR
-				generator = { 729 }
-			}
+			POR = { add_political_power = -50 }
 		}
 	}
 }

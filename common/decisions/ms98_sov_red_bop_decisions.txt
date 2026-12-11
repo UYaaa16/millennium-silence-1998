@@ -1,0 +1,103 @@
+SOV_red_bop_category = {
+	# 左侧：重返苏联
+	SOV_red_bop_rebuild_soviet_will = {
+		icon = GFX_decision_generic_political_discourse
+		allowed = { original_tag = SOV }
+		visible = {
+			has_power_balance = { id = SOV_red_power_balance }
+			has_completed_focus = SOV_red_pol_return_to_ussr
+		}
+		available = {
+			power_balance_value = {
+				id = SOV_red_power_balance
+				value > -0.99
+			}
+		}
+		cost = 50
+		days_re_enable = 10
+		complete_effect = {
+			add_power_balance_value = {
+				id = SOV_red_power_balance
+				value = -0.15
+			}
+			ms98_sov_red_bop_check_win = yes
+		}
+		ai_will_do = { factor = 60 }
+	}
+
+	SOV_red_bop_restore_soviet_narrative = {
+		icon = GFX_decision_generic_nationalism
+		allowed = { original_tag = SOV }
+		visible = {
+			has_power_balance = { id = SOV_red_power_balance }
+			has_completed_focus = SOV_red_pol_soviet_dream
+		}
+		available = {
+			power_balance_value = {
+				id = SOV_red_power_balance
+				value > -0.99
+			}
+		}
+		cost = 50
+		days_re_enable = 10
+		complete_effect = {
+			add_power_balance_value = {
+				id = SOV_red_power_balance
+				value = -0.15
+			}
+			ms98_sov_red_bop_check_win = yes
+		}
+		ai_will_do = { factor = 60 }
+	}
+
+	# 右侧：新生的红色
+	SOV_red_bop_break_with_past = {
+		icon = GFX_decision_generic_political_rally
+		allowed = { original_tag = SOV }
+		visible = {
+			has_power_balance = { id = SOV_red_power_balance }
+			has_completed_focus = SOV_red_pol_new_red_dream
+		}
+		available = {
+			power_balance_value = {
+				id = SOV_red_power_balance
+				value < 0.99
+			}
+		}
+		cost = 50
+		days_re_enable = 10
+		complete_effect = {
+			add_power_balance_value = {
+				id = SOV_red_power_balance
+				value = 0.15
+			}
+			ms98_sov_red_bop_check_win = yes
+		}
+		ai_will_do = { factor = 60 }
+	}
+
+	SOV_red_bop_new_horizons = {
+		icon = GFX_decision_generic_industry
+		allowed = { original_tag = SOV }
+		visible = {
+			has_power_balance = { id = SOV_red_power_balance }
+			has_completed_focus = SOV_red_pol_never_look_back
+		}
+		available = {
+			power_balance_value = {
+				id = SOV_red_power_balance
+				value < 0.99
+			}
+		}
+		cost = 50
+		days_re_enable = 10
+		complete_effect = {
+			add_power_balance_value = {
+				id = SOV_red_power_balance
+				value = 0.15
+			}
+			ms98_sov_red_bop_check_win = yes
+		}
+		ai_will_do = { factor = 60 }
+	}
+}

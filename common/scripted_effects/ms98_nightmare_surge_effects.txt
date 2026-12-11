@@ -1,0 +1,809 @@
+# ==============================================================================
+# Millennium Silence 1998 - Nightmare NATO Surge & Self-Propelled Artillery
+# - NATO SP artillery variants (M109A6 / AS-90 / PzH 2000 / K9 / 99式 ...)
+# - NATO airborne templates & Nightmare 3-wave airdrop (40 divisions)
+# - Nightmare war-start surge: US logistics stockpile, ROK 15 armored divisions,
+#   ROK / JAP / PRK +30 nine-infantry-two-artillery divisions each
+# ==============================================================================
+
+# Country scope. Creates this country's 155mm SP howitzer design (~85 soft attack).
+ms98_ensure_nato_sp_artillery_variant = {
+	if = {
+		limit = { NOT = { has_country_flag = ms98_sp_art_variant_ready } }
+		set_country_flag = ms98_sp_art_variant_ready
+		# Without No Step Back the legacy tech provides the SP battalion; with NSB the design itself enables it
+		if = {
+			limit = { NOT = { has_dlc = "No Step Back" } }
+			set_technology = {
+				popup = no
+				modern_art = 1
+			}
+		}
+		if = {
+			limit = { has_dlc = "No Step Back" }
+			if = {
+				limit = { tag = USA }
+				create_equipment_variant = {
+					name = "M109A6 帕拉丁"
+					type = modern_tank_artillery_chassis_1
+					allow_without_tech = yes
+					parent_version = 0
+					modules = {
+						turret_type_slot = nato_tank_turret_120_heavy
+						main_armament_slot = tank_heavy_howitzer
+						suspension_type_slot = tank_torsion_bar_suspension
+						armor_type_slot = tank_welded_armor
+						engine_type_slot = tank_diesel_engine
+						special_type_slot_1 = tank_radio_1
+						special_type_slot_2 = smoke_launchers
+					}
+				}
+			}
+			else_if = {
+				limit = { tag = ENG }
+				create_equipment_variant = {
+					name = "AS-90 勇敢之心"
+					type = modern_tank_artillery_chassis_1
+					allow_without_tech = yes
+					parent_version = 0
+					modules = {
+						turret_type_slot = nato_tank_turret_120_heavy
+						main_armament_slot = tank_heavy_howitzer
+						suspension_type_slot = tank_torsion_bar_suspension
+						armor_type_slot = tank_welded_armor
+						engine_type_slot = tank_diesel_engine
+						special_type_slot_1 = tank_radio_1
+						special_type_slot_2 = smoke_launchers
+					}
+				}
+			}
+			else_if = {
+				limit = { tag = GER }
+				create_equipment_variant = {
+					name = "PzH 2000 自行榴弹炮"
+					type = modern_tank_artillery_chassis_1
+					allow_without_tech = yes
+					parent_version = 0
+					modules = {
+						turret_type_slot = nato_tank_turret_120_heavy
+						main_armament_slot = tank_heavy_howitzer
+						suspension_type_slot = tank_torsion_bar_suspension
+						armor_type_slot = tank_welded_armor
+						engine_type_slot = tank_diesel_engine
+						special_type_slot_1 = tank_radio_1
+						special_type_slot_2 = smoke_launchers
+					}
+				}
+			}
+			else_if = {
+				limit = { tag = FRA }
+				create_equipment_variant = {
+					name = "AuF1 GCT 自行榴弹炮"
+					type = modern_tank_artillery_chassis_1
+					allow_without_tech = yes
+					parent_version = 0
+					modules = {
+						turret_type_slot = nato_tank_turret_120_heavy
+						main_armament_slot = tank_heavy_howitzer
+						suspension_type_slot = tank_torsion_bar_suspension
+						armor_type_slot = tank_welded_armor
+						engine_type_slot = tank_diesel_engine
+						special_type_slot_1 = tank_radio_1
+						special_type_slot_2 = smoke_launchers
+					}
+				}
+			}
+			else_if = {
+				limit = { tag = KOR }
+				create_equipment_variant = {
+					name = "K9 雷霆"
+					type = modern_tank_artillery_chassis_1
+					allow_without_tech = yes
+					parent_version = 0
+					modules = {
+						turret_type_slot = nato_tank_turret_120_heavy
+						main_armament_slot = tank_heavy_howitzer
+						suspension_type_slot = tank_torsion_bar_suspension
+						armor_type_slot = tank_welded_armor
+						engine_type_slot = tank_diesel_engine
+						special_type_slot_1 = tank_radio_1
+						special_type_slot_2 = smoke_launchers
+					}
+				}
+			}
+			else_if = {
+				limit = { tag = JAP }
+				create_equipment_variant = {
+					name = "99式自走155毫米榴弹炮"
+					type = modern_tank_artillery_chassis_1
+					allow_without_tech = yes
+					parent_version = 0
+					modules = {
+						turret_type_slot = nato_tank_turret_120_heavy
+						main_armament_slot = tank_heavy_howitzer
+						suspension_type_slot = tank_torsion_bar_suspension
+						armor_type_slot = tank_welded_armor
+						engine_type_slot = tank_diesel_engine
+						special_type_slot_1 = tank_radio_1
+						special_type_slot_2 = smoke_launchers
+					}
+				}
+			}
+			else_if = {
+				limit = { tag = ITA }
+				create_equipment_variant = {
+					name = "M109L 自行榴弹炮"
+					type = modern_tank_artillery_chassis_1
+					allow_without_tech = yes
+					parent_version = 0
+					modules = {
+						turret_type_slot = nato_tank_turret_120_heavy
+						main_armament_slot = tank_heavy_howitzer
+						suspension_type_slot = tank_torsion_bar_suspension
+						armor_type_slot = tank_welded_armor
+						engine_type_slot = tank_diesel_engine
+						special_type_slot_1 = tank_radio_1
+						special_type_slot_2 = smoke_launchers
+					}
+				}
+			}
+			else = {
+				create_equipment_variant = {
+					name = "M109A5 自行榴弹炮"
+					type = modern_tank_artillery_chassis_1
+					allow_without_tech = yes
+					parent_version = 0
+					modules = {
+						turret_type_slot = nato_tank_turret_120_heavy
+						main_armament_slot = tank_heavy_howitzer
+						suspension_type_slot = tank_torsion_bar_suspension
+						armor_type_slot = tank_welded_armor
+						engine_type_slot = tank_diesel_engine
+						special_type_slot_1 = tank_radio_1
+						special_type_slot_2 = smoke_launchers
+					}
+				}
+			}
+		}
+	}
+}
+
+# Country scope. Airborne templates: weak coastal vanguard + full air-assault division.
+ms98_ensure_nato_airborne_templates = {
+	if = {
+		limit = { NOT = { has_country_flag = ms98_nato_airborne_templates_ready } }
+		set_country_flag = ms98_nato_airborne_templates_ready
+		set_technology = {
+			popup = no
+			paratroopers = 1
+		}
+		division_template = {
+			name = "北约空降先遣旅"
+			regiments = {
+				paratrooper = { x = 0 y = 0 }
+				paratrooper = { x = 0 y = 1 }
+				paratrooper = { x = 0 y = 2 }
+				paratrooper = { x = 1 y = 0 }
+			}
+			support = {
+				recon = { x = 0 y = 0 }
+			}
+		}
+		division_template = {
+			name = "北约空降突击师"
+			regiments = {
+				paratrooper = { x = 0 y = 0 }
+				paratrooper = { x = 0 y = 1 }
+				paratrooper = { x = 0 y = 2 }
+				paratrooper = { x = 1 y = 0 }
+				paratrooper = { x = 1 y = 1 }
+				paratrooper = { x = 1 y = 2 }
+				paratrooper = { x = 2 y = 0 }
+				paratrooper = { x = 2 y = 1 }
+			}
+			support = {
+				engineer = { x = 0 y = 0 }
+				recon = { x = 0 y = 1 }
+				artillery = { x = 0 y = 2 }
+				logistics_company = { x = 0 y = 3 }
+			}
+		}
+	}
+}
+
+# KOR scope. K1A1 + K9 high-performance armored division.
+ms98_ensure_kor_high_perf_armor = {
+	ms98_reg_ensure_templates_KOR = yes
+	ms98_ensure_nato_sp_artillery_variant = yes
+	if = {
+		limit = { NOT = { has_country_flag = ms98_kor_k1a1_ready } }
+		set_country_flag = ms98_kor_k1a1_ready
+		if = {
+			limit = { has_dlc = "No Step Back" }
+			create_equipment_variant = {
+				name = "K1A1 主战坦克"
+				type = medium_tank_chassis_2
+				allow_without_tech = yes
+				parent_version = 0
+				modules = {
+					turret_type_slot = nato_tank_turret_120_mbt
+					main_armament_slot = nato_tank_m256_120mm
+					suspension_type_slot = tank_torsion_bar_suspension
+					armor_type_slot = tank_welded_armor
+					engine_type_slot = tank_diesel_engine
+					special_type_slot_1 = tank_radio_1
+					special_type_slot_2 = armor_skirts
+					special_type_slot_3 = sloped_armor
+					special_type_slot_4 = smoke_launchers
+				}
+				upgrades = {
+					tank_nsb_engine_upgrade = 6
+					tank_nsb_armor_upgrade = 6
+				}
+			}
+		}
+		division_template = {
+			name = "韩军K1A1高性能装甲师"
+			regiments = {
+				medium_armor = { x = 0 y = 0 }
+				medium_armor = { x = 0 y = 1 }
+				medium_armor = { x = 0 y = 2 }
+				medium_armor = { x = 1 y = 0 }
+				medium_armor = { x = 1 y = 1 }
+				mechanized = { x = 2 y = 0 }
+				mechanized = { x = 2 y = 1 }
+				mechanized = { x = 2 y = 2 }
+				modern_sp_artillery_brigade = { x = 3 y = 0 }
+				modern_sp_artillery_brigade = { x = 3 y = 1 }
+			}
+			support = {
+				engineer = { x = 0 y = 0 }
+				recon = { x = 0 y = 1 }
+				logistics_company = { x = 0 y = 2 }
+				signal_company = { x = 0 y = 3 }
+			}
+		}
+	}
+}
+
+# ==============================================================================
+# Nightmare war-start surge (called once from ms98_nato_tianjin_main_landing)
+# ==============================================================================
+ms98_nightmare_war_start_surge = {
+	if = {
+		limit = {
+			has_global_flag = ms98_diff_nightmare
+			NOT = { has_global_flag = ms98_nightmare_surge_fired }
+			country_exists = USA
+			country_exists = PRC
+			USA = { has_war_with = PRC }
+		}
+		set_global_flag = ms98_nightmare_surge_fired
+
+		# 1. US wartime logistics depot: 8000 MBT + 100k rifles
+		USA = {
+			if = {
+				limit = { has_dlc = "No Step Back" }
+				add_equipment_to_stockpile = {
+					type = medium_tank_chassis_2
+					amount = 8000
+					producer = USA
+					variant_name = "M1A2 SEP 艾布拉姆斯"
+				}
+			}
+			else = {
+				add_equipment_to_stockpile = { type = medium_tank_equipment_3 amount = 8000 producer = USA }
+			}
+			add_equipment_to_stockpile = { type = infantry_equipment amount = 100000 producer = USA }
+			add_manpower = 400000
+		}
+
+		# 2. ROK: 15 high-performance armored divisions + 30 nine-two infantry divisions
+		if = {
+			limit = {
+				country_exists = KOR
+				KOR = { has_war_with = PRC }
+			}
+			KOR = {
+				ms98_ensure_kor_high_perf_armor = yes
+				add_manpower = 550000
+				525 = {
+					if = {
+						limit = { is_controlled_by = KOR }
+						create_unit = {
+							division = "division_template = \"韩军K1A1高性能装甲师\" start_experience_factor = 0.75 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+							owner = KOR
+							prioritize_location = 7125
+							count = 9
+						}
+						create_unit = {
+							division = "division_template = \"韩军主力步兵师\" start_experience_factor = 0.60 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+							owner = KOR
+							prioritize_location = 7125
+							count = 18
+						}
+					}
+				}
+				1031 = {
+					if = {
+						limit = { is_controlled_by = KOR }
+						create_unit = {
+							division = "division_template = \"韩军K1A1高性能装甲师\" start_experience_factor = 0.75 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+							owner = KOR
+							prioritize_location = 10115
+							count = 6
+						}
+						create_unit = {
+							division = "division_template = \"韩军主力步兵师\" start_experience_factor = 0.60 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+							owner = KOR
+							prioritize_location = 10115
+							count = 12
+						}
+					}
+				}
+			}
+		}
+
+		# 3. JAP: +30 nine-two infantry divisions
+		if = {
+			limit = {
+				country_exists = JAP
+				JAP = { has_war_with = PRC }
+			}
+			JAP = {
+				ms98_reg_ensure_templates_JAP = yes
+				add_manpower = 450000
+				282 = {
+					if = {
+						limit = { is_controlled_by = JAP }
+						create_unit = {
+							division = "division_template = \"自卫队本土守备师\" start_experience_factor = 0.60 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+							owner = JAP
+							prioritize_location = 13892
+							count = 12
+						}
+					}
+				}
+				528 = {
+					if = {
+						limit = { is_controlled_by = JAP }
+						create_unit = {
+							division = "division_template = \"自卫队本土守备师\" start_experience_factor = 0.60 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+							owner = JAP
+							prioritize_location = 14563
+							count = 10
+						}
+					}
+				}
+				531 = {
+					if = {
+						limit = { is_controlled_by = JAP }
+						create_unit = {
+							division = "division_template = \"自卫队本土守备师\" start_experience_factor = 0.60 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+							owner = JAP
+							prioritize_location = 16792
+							count = 8
+						}
+					}
+				}
+			}
+		}
+
+		# 4. PRK (PRC ally): +30 nine-two infantry divisions
+		if = {
+			limit = {
+				country_exists = PRK
+				PRK = {
+					NOT = { has_war_with = PRC }
+					NOT = { is_in_faction_with = USA }
+				}
+			}
+			PRK = {
+				ms98_reg_ensure_templates_PRK = yes
+				add_manpower = 450000
+				527 = {
+					if = {
+						limit = { is_controlled_by = PRK }
+						create_unit = {
+							division = "division_template = \"人民军步兵师\" start_experience_factor = 0.55 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+							owner = PRK
+							count = 20
+						}
+					}
+				}
+				1028 = {
+					if = {
+						limit = { is_controlled_by = PRK }
+						create_unit = {
+							division = "division_template = \"人民军步兵师\" start_experience_factor = 0.55 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+							owner = PRK
+							count = 10
+						}
+					}
+				}
+			}
+		}
+
+		# 5. Schedule the 3-wave airdrop and the follow-up amphibious link-up
+		PRC = {
+			country_event = { id = ms98_fsbj_ops.21 days = 15 }
+			country_event = { id = ms98_fsbj_ops.22 days = 22 }
+			country_event = { id = ms98_fsbj_ops.23 days = 29 }
+			country_event = { id = ms98_fsbj_ops.24 days = 34 }
+		}
+	}
+}
+
+# ==============================================================================
+# Nightmare airdrop waves (40 divisions total: 16 + 12 + 12)
+# ==============================================================================
+ms98_nato_nightmare_airdrop_prepare = {
+	every_country = {
+		limit = {
+			OR = {
+				tag = USA
+				tag = ENG
+				tag = FRA
+			}
+			has_war_with = PRC
+		}
+		ms98_ensure_nato_airborne_templates = yes
+	}
+	USA = {
+		add_manpower = 160000
+		add_timed_idea = {
+			idea = ms98_nato_beachhead_supply_idea
+			days = 180
+		}
+	}
+}
+
+# Wave 1 (D+15): weak vanguard brigades seize 8 coastal supply hubs (16 divisions)
+ms98_nato_nightmare_airdrop_wave_1 = {
+	if = {
+		limit = {
+			has_global_flag = ms98_diff_nightmare
+			country_exists = USA
+			country_exists = PRC
+			USA = { has_war_with = PRC }
+			NOT = { has_global_flag = ms98_war1_ended }
+		}
+		ms98_nato_nightmare_airdrop_prepare = yes
+		# 连云港
+		if = {
+			limit = { PRC = { controls_province = 1029 } }
+			USA = { set_province_controller = 1029 }
+			598 = {
+				create_unit = {
+					division = "division_template = \"北约空降先遣旅\" start_experience_factor = 0.50 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+					owner = USA
+					prioritize_location = 1029
+					allow_spawning_on_enemy_provs = yes
+					count = 2
+				}
+			}
+		}
+		# 南通
+		if = {
+			limit = { PRC = { controls_province = 4091 } }
+			USA = { set_province_controller = 4091 }
+			598 = {
+				create_unit = {
+					division = "division_template = \"北约空降先遣旅\" start_experience_factor = 0.50 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+					owner = USA
+					prioritize_location = 4091
+					allow_spawning_on_enemy_provs = yes
+					count = 2
+				}
+			}
+		}
+		# 温州
+		if = {
+			limit = { PRC = { controls_province = 1055 } }
+			USA = { set_province_controller = 1055 }
+			596 = {
+				create_unit = {
+					division = "division_template = \"北约空降先遣旅\" start_experience_factor = 0.50 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+					owner = USA
+					prioritize_location = 1055
+					allow_spawning_on_enemy_provs = yes
+					count = 2
+				}
+			}
+		}
+		# 厦门
+		if = {
+			limit = { PRC = { controls_province = 7071 } }
+			USA = { set_province_controller = 7071 }
+			595 = {
+				create_unit = {
+					division = "division_template = \"北约空降先遣旅\" start_experience_factor = 0.50 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+					owner = USA
+					prioritize_location = 7071
+					allow_spawning_on_enemy_provs = yes
+					count = 2
+				}
+			}
+		}
+		# 汕头
+		if = {
+			limit = { PRC = { controls_province = 9938 } }
+			USA = { set_province_controller = 9938 }
+			592 = {
+				create_unit = {
+					division = "division_template = \"北约空降先遣旅\" start_experience_factor = 0.50 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+					owner = USA
+					prioritize_location = 9938
+					allow_spawning_on_enemy_provs = yes
+					count = 2
+				}
+			}
+		}
+		# 深圳
+		if = {
+			limit = { PRC = { controls_province = 7108 } }
+			USA = { set_province_controller = 7108 }
+			592 = {
+				create_unit = {
+					division = "division_template = \"北约空降先遣旅\" start_experience_factor = 0.50 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+					owner = USA
+					prioritize_location = 7108
+					allow_spawning_on_enemy_provs = yes
+					count = 2
+				}
+			}
+		}
+		# 北海
+		if = {
+			limit = { PRC = { controls_province = 10004 } }
+			USA = { set_province_controller = 10004 }
+			599 = {
+				create_unit = {
+					division = "division_template = \"北约空降先遣旅\" start_experience_factor = 0.50 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+					owner = USA
+					prioritize_location = 10004
+					allow_spawning_on_enemy_provs = yes
+					count = 2
+				}
+			}
+		}
+		# 海口
+		if = {
+			limit = { PRC = { controls_province = 1070 } }
+			USA = { set_province_controller = 1070 }
+			591 = {
+				create_unit = {
+					division = "division_template = \"北约空降先遣旅\" start_experience_factor = 0.50 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+					owner = USA
+					prioritize_location = 1070
+					allow_spawning_on_enemy_provs = yes
+					count = 2
+				}
+			}
+		}
+	}
+}
+
+# Wave 2 (D+22): 韶关 / 赣州 / 吉安 / 南昌 (12 divisions)
+ms98_nato_nightmare_airdrop_wave_2 = {
+	if = {
+		limit = {
+			has_global_flag = ms98_diff_nightmare
+			country_exists = USA
+			country_exists = PRC
+			USA = { has_war_with = PRC }
+			NOT = { has_global_flag = ms98_war1_ended }
+		}
+		ms98_nato_nightmare_airdrop_prepare = yes
+		# 韶关
+		if = {
+			limit = { PRC = { controls_province = 1184 } }
+			USA = { set_province_controller = 1184 }
+			592 = {
+				create_unit = {
+					division = "division_template = \"北约空降突击师\" start_experience_factor = 0.70 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+					owner = USA
+					prioritize_location = 1184
+					allow_spawning_on_enemy_provs = yes
+					count = 3
+				}
+			}
+		}
+		# 赣州
+		if = {
+			limit = { PRC = { controls_province = 1099 } }
+			USA = { set_province_controller = 1099 }
+			600 = {
+				create_unit = {
+					division = "division_template = \"北约空降突击师\" start_experience_factor = 0.70 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+					owner = USA
+					prioritize_location = 1099
+					allow_spawning_on_enemy_provs = yes
+					count = 3
+				}
+			}
+		}
+		# 吉安
+		if = {
+			limit = { PRC = { controls_province = 1114 } }
+			USA = { set_province_controller = 1114 }
+			600 = {
+				create_unit = {
+					division = "division_template = \"北约空降突击师\" start_experience_factor = 0.70 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+					owner = USA
+					prioritize_location = 1114
+					allow_spawning_on_enemy_provs = yes
+					count = 3
+				}
+			}
+		}
+		# 南昌
+		if = {
+			limit = { PRC = { controls_province = 3992 } }
+			USA = { set_province_controller = 3992 }
+			600 = {
+				create_unit = {
+					division = "division_template = \"北约空降突击师\" start_experience_factor = 0.70 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+					owner = USA
+					prioritize_location = 3992
+					allow_spawning_on_enemy_provs = yes
+					count = 3
+				}
+			}
+		}
+	}
+}
+
+# Wave 3 (D+29): 金华 / 杭州 / 苏州 (12 divisions)
+ms98_nato_nightmare_airdrop_wave_3 = {
+	if = {
+		limit = {
+			has_global_flag = ms98_diff_nightmare
+			country_exists = USA
+			country_exists = PRC
+			USA = { has_war_with = PRC }
+			NOT = { has_global_flag = ms98_war1_ended }
+		}
+		ms98_nato_nightmare_airdrop_prepare = yes
+		# 金华
+		if = {
+			limit = { PRC = { controls_province = 1034 } }
+			USA = { set_province_controller = 1034 }
+			596 = {
+				create_unit = {
+					division = "division_template = \"北约空降突击师\" start_experience_factor = 0.70 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+					owner = USA
+					prioritize_location = 1034
+					allow_spawning_on_enemy_provs = yes
+					count = 4
+				}
+			}
+		}
+		# 杭州
+		if = {
+			limit = { PRC = { controls_province = 7191 } }
+			USA = { set_province_controller = 7191 }
+			596 = {
+				create_unit = {
+					division = "division_template = \"北约空降突击师\" start_experience_factor = 0.70 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+					owner = USA
+					prioritize_location = 7191
+					allow_spawning_on_enemy_provs = yes
+					count = 4
+				}
+			}
+		}
+		# 苏州
+		if = {
+			limit = { PRC = { controls_province = 10076 } }
+			USA = { set_province_controller = 10076 }
+			598 = {
+				create_unit = {
+					division = "division_template = \"北约空降突击师\" start_experience_factor = 0.70 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+					owner = USA
+					prioritize_location = 10076
+					allow_spawning_on_enemy_provs = yes
+					count = 4
+				}
+			}
+		}
+	}
+}
+
+# D+34: NATO army lands into coastal airheads that are still held
+ms98_nato_nightmare_airhead_linkup = {
+	if = {
+		limit = {
+			has_global_flag = ms98_diff_nightmare
+			country_exists = USA
+			country_exists = PRC
+			USA = { has_war_with = PRC }
+			NOT = { has_global_flag = ms98_war1_ended }
+		}
+		ms98_ensure_nato_expeditionary_templates = yes
+		ms98_grant_nato_amphibious_readiness = yes
+		# 杭州湾空降场
+		if = {
+			limit = { NOT = { PRC = { controls_province = 7191 } } }
+			596 = {
+				create_unit = {
+					division = "division_template = \"北约远征重装装甲师\" start_experience_factor = 0.70 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+					owner = USA
+					prioritize_location = 7191
+					allow_spawning_on_enemy_provs = no
+					count = 3
+				}
+				create_unit = {
+					division = "division_template = \"北约远征机械化师\" start_experience_factor = 0.70 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+					owner = USA
+					prioritize_location = 7191
+					allow_spawning_on_enemy_provs = no
+					count = 3
+				}
+			}
+		}
+		# 苏州 / 南通 长江口空降场
+		if = {
+			limit = {
+				OR = {
+					NOT = { PRC = { controls_province = 10076 } }
+					NOT = { PRC = { controls_province = 4091 } }
+				}
+			}
+			598 = {
+				create_unit = {
+					division = "division_template = \"北约远征重装装甲师\" start_experience_factor = 0.70 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+					owner = USA
+					prioritize_location = 10076
+					allow_spawning_on_enemy_provs = no
+					count = 3
+				}
+				create_unit = {
+					division = "division_template = \"北约远征机械化师\" start_experience_factor = 0.70 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+					owner = USA
+					prioritize_location = 4091
+					allow_spawning_on_enemy_provs = no
+					count = 3
+				}
+			}
+		}
+		# 厦门空降场
+		if = {
+			limit = { NOT = { PRC = { controls_province = 7071 } } }
+			595 = {
+				create_unit = {
+					division = "division_template = \"北约远征机械化师\" start_experience_factor = 0.70 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+					owner = USA
+					prioritize_location = 7071
+					allow_spawning_on_enemy_provs = no
+					count = 3
+				}
+			}
+		}
+		# 深圳 / 汕头空降场
+		if = {
+			limit = {
+				OR = {
+					NOT = { PRC = { controls_province = 7108 } }
+					NOT = { PRC = { controls_province = 9938 } }
+				}
+			}
+			592 = {
+				create_unit = {
+					division = "division_template = \"北约远征重装装甲师\" start_experience_factor = 0.70 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+					owner = USA
+					prioritize_location = 7108
+					allow_spawning_on_enemy_provs = no
+					count = 2
+				}
+				create_unit = {
+					division = "division_template = \"北约远征机械化师\" start_experience_factor = 0.70 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+					owner = USA
+					prioritize_location = 9938
+					allow_spawning_on_enemy_provs = no
+					count = 2
+				}
+			}
+		}
+	}
+}
