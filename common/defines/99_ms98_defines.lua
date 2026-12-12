@@ -43,8 +43,8 @@ NDefines.NMilitary.LAND_COMBAT_ORG_DAMAGE_MODIFIER = 0.033         -- global dam
 NDefines.NMilitary.LAND_AIR_COMBAT_STR_DAMAGE_MODIFIER = 0.025     -- air global strength damage modifier
 NDefines.NMilitary.LAND_AIR_COMBAT_ORG_DAMAGE_MODIFIER = 0.025     -- air global organization damage modifier
 NDefines.NMilitary.LAND_AIR_COMBAT_MAX_PLANES_PER_ENEMY_WIDTH = 3  -- how many CAS/TAC can enter a combat depending on enemy width there
-NDefines.NMilitary.LAND_COMBAT_STR_ARMOR_DEFLECTION_FACTOR = 0.25  -- damage reduction if armor outclassing enemy
-NDefines.NMilitary.LAND_COMBAT_ORG_ARMOR_DEFLECTION_FACTOR = 0.25  -- damage reduction if armor outclassing enemy
+NDefines.NMilitary.LAND_COMBAT_STR_ARMOR_DEFLECTION_FACTOR = 0.75  -- damage taken is multiplied by this when armor outclasses enemy piercing (lower = more reduction; vanilla 0.5)
+NDefines.NMilitary.LAND_COMBAT_ORG_ARMOR_DEFLECTION_FACTOR = 0.75  -- damage taken is multiplied by this when armor outclasses enemy piercing (lower = more reduction; vanilla 0.5)
 NDefines.NMilitary.LAND_COMBAT_COLLATERAL_FORT_FACTOR = 0.005      -- Factor to scale collateral damage to forts with.
 NDefines.NMilitary.LAND_COMBAT_COLLATERAL_INFRA_FACTOR = 0.0022    -- Factor to scale collateral damage to infra with.
 NDefines.NMilitary.LAND_COMBAT_FORT_DAMAGE_CHANCE = 5              -- chance to get a hit to damage on forts. (out of 100)

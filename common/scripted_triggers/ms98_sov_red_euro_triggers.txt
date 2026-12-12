@@ -1,0 +1,55 @@
+# 欧罗巴红色斗争：目标国是否可作为红色俄罗斯的外交/战争对象（ROOT = 红色俄罗斯）
+ms98_red_euro_free_target = {
+	exists = yes
+	is_subject = no
+	is_in_faction = no
+	NOT = { has_country_flag = ms98_edp_member }
+	NOT = { has_country_flag = ms98_red_euro_target }
+	NOT = { has_country_flag = ms98_red_euro_subdued }
+	NOT = { has_war_with = ROOT }
+}
+
+# 外高加索 / 波罗的海：成员已被红色俄罗斯收服（成为其附庸）或已不存在
+ms98_red_euro_caucasus_settled = {
+	OR = {
+		NOT = { country_exists = GEO }
+		GEO = { is_subject_of = ROOT }
+	}
+	OR = {
+		NOT = { country_exists = ARM }
+		ARM = { is_subject_of = ROOT }
+	}
+	OR = {
+		NOT = { country_exists = AZR }
+		AZR = { is_subject_of = ROOT }
+	}
+}
+
+ms98_red_euro_baltic_settled = {
+	OR = {
+		NOT = { country_exists = LIT }
+		LIT = { is_subject_of = ROOT }
+	}
+	OR = {
+		NOT = { country_exists = LAT }
+		LAT = { is_subject_of = ROOT }
+	}
+	OR = {
+		NOT = { country_exists = EST }
+		EST = { is_subject_of = ROOT }
+	}
+}
+
+# 欧洲防卫公约：可主导 / 可加入
+ms98_eu_edp_can_lead = {
+	exists = yes
+	is_subject = no
+	NOT = { has_government = communism }
+}
+
+ms98_eu_edp_can_join = {
+	exists = yes
+	is_subject = no
+	NOT = { has_government = communism }
+	NOT = { has_country_flag = ms98_edp_member }
+}

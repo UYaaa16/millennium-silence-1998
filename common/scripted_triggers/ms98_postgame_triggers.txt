@@ -1,0 +1,16 @@
+# All Millennium Silence content is over once War 2 has ended in any way:
+# scripted victory, or War 2 started and PRC and the USA are no longer at war (peace, capitulation or annexation)
+ms98_postgame_wargoals_unlocked = {
+	OR = {
+		has_global_flag = ms98_war2_ended
+		has_global_flag = ms98_war2_prc_victory
+		AND = {
+			has_global_flag = ms98_war2_started
+			OR = {
+				NOT = { country_exists = PRC }
+				NOT = { country_exists = USA }
+				NOT = { PRC = { has_war_with = USA } }
+			}
+		}
+	}
+}

@@ -1,0 +1,269 @@
+# =====================================================================
+# 欧罗巴红色斗争（红色俄罗斯）
+# =====================================================================
+SOV_red_euro_struggle_category = {
+
+	# ---------- 看向中亚：哈萨克斯坦 ----------
+	SOV_red_euro_invite_kazakhstan = {
+		icon = GFX_decision_generic_political_discourse
+		allowed = { original_tag = SOV }
+		visible = {
+			has_completed_focus = SOV_red_euro_look_central_asia
+		}
+		available = {
+			has_government = communism
+			country_exists = KAZ
+			custom_trigger_tooltip = {
+				tooltip = SOV_red_euro_target_free_tt
+				KAZ = { ms98_red_euro_free_target = yes }
+			}
+		}
+		cost = 50
+		fire_only_once = yes
+
+		complete_effect = {
+			custom_effect_tooltip = SOV_red_euro_invite_kazakhstan_effect_tt
+			KAZ = { country_event = { id = ms98_rus_euro.1 days = 1 } }
+		}
+
+		ai_will_do = { factor = 100 }
+	}
+
+	# ---------- 中亚兄弟之约：乌兹别克、吉尔吉斯、塔吉克、土库曼 ----------
+	SOV_red_euro_invite_central_asia = {
+		icon = GFX_decision_generic_political_discourse
+		allowed = { original_tag = SOV }
+		visible = {
+			has_completed_focus = SOV_red_euro_central_asia_brothers
+		}
+		available = {
+			has_government = communism
+			custom_trigger_tooltip = {
+				tooltip = SOV_red_euro_central_asia_free_tt
+				any_other_country = {
+					OR = { tag = UZB tag = KYR tag = TAJ tag = TMS }
+					ms98_red_euro_free_target = yes
+				}
+			}
+		}
+		cost = 75
+		fire_only_once = yes
+
+		complete_effect = {
+			custom_effect_tooltip = SOV_red_euro_invite_central_asia_effect_tt
+			hidden_effect = {
+				every_other_country = {
+					limit = {
+						OR = { tag = UZB tag = KYR tag = TAJ tag = TMS }
+						ms98_red_euro_free_target = yes
+					}
+					country_event = { id = ms98_rus_euro.3 days = 1 }
+				}
+			}
+		}
+
+		ai_will_do = { factor = 100 }
+	}
+
+	# ---------- 看向高加索：高加索战争 ----------
+	SOV_red_euro_caucasus_war = {
+		icon = GFX_decision_generic_operation
+		allowed = { original_tag = SOV }
+		visible = {
+			has_completed_focus = SOV_red_euro_look_caucasus
+		}
+		available = {
+			has_government = communism
+			custom_trigger_tooltip = {
+				tooltip = SOV_red_euro_caucasus_free_tt
+				any_other_country = {
+					OR = { tag = GEO tag = ARM tag = AZR }
+					ms98_red_euro_free_target = yes
+				}
+			}
+		}
+		cost = 50
+		fire_only_once = yes
+
+		complete_effect = {
+			set_global_flag = ms98_caucasus_war_declared
+			ms98_eu_vigilance_add_20 = yes
+			every_other_country = {
+				limit = {
+					OR = { tag = GEO tag = ARM tag = AZR }
+					ms98_red_euro_free_target = yes
+				}
+				set_country_flag = ms98_red_euro_target
+				ROOT = { declare_war_on = { target = PREV type = puppet_wargoal_focus } }
+			}
+			custom_effect_tooltip = SOV_red_euro_caucasus_war_start_tt
+			ms98_eu_vigilance_add_10 = yes
+			custom_effect_tooltip = SOV_red_euro_caucasus_war_victory_tt
+		}
+
+		ai_will_do = { factor = 80 }
+	}
+
+	# ---------- 白俄罗斯邀约（卢卡申科执政时） ----------
+	SOV_red_euro_invite_belarus = {
+		icon = GFX_decision_generic_nationalism
+		allowed = { original_tag = SOV }
+		visible = {
+			has_completed_focus = SOV_red_euro_belarus_invitation
+		}
+		available = {
+			has_government = communism
+			country_exists = BLR
+			BLR = {
+				has_country_leader = { character = ms98_BLR_alexander_lukashenko ruling_only = yes }
+				is_subject = no
+				NOT = { has_war_with = ROOT }
+				NOT = { has_country_flag = ms98_edp_member }
+				NOT = { has_country_flag = ms98_red_euro_member }
+			}
+		}
+		cost = 50
+		fire_only_once = yes
+
+		complete_effect = {
+			BLR = {
+				ms98_red_euro_convert_red = yes
+				ms98_red_euro_join_moscow_pact = yes
+				country_event = { id = ms98_rus_euro.10 days = 1 }
+			}
+			custom_effect_tooltip = SOV_red_euro_no_vigilance_tt
+		}
+
+		ai_will_do = { factor = 150 }
+	}
+
+	# ---------- 看向波罗的海（苏联派）：解放战争 ----------
+	SOV_red_euro_baltic_liberation = {
+		icon = GFX_decision_generic_operation
+		allowed = { original_tag = SOV }
+		visible = {
+			has_completed_focus = SOV_red_euro_look_baltic
+			NOT = { has_country_flag = SOV_red_path_new_red }
+		}
+		available = {
+			has_government = communism
+			custom_trigger_tooltip = {
+				tooltip = SOV_red_euro_baltic_free_tt
+				any_other_country = {
+					OR = { tag = LIT tag = LAT tag = EST }
+					ms98_red_euro_free_target = yes
+				}
+			}
+		}
+		cost = 50
+		fire_only_once = yes
+
+		complete_effect = {
+			set_global_flag = ms98_baltic_war_declared
+			every_other_country = {
+				limit = {
+					OR = { tag = LIT tag = LAT tag = EST }
+					ms98_red_euro_free_target = yes
+				}
+				ms98_red_euro_mark_target = yes
+			}
+			custom_effect_tooltip = SOV_red_euro_baltic_war_vigilance_tt
+			custom_effect_tooltip = SOV_red_euro_baltic_union_tt
+		}
+
+		ai_will_do = { factor = 80 }
+	}
+
+	# ---------- 看向波罗的海（新生红色派）：谈判 ----------
+	SOV_red_euro_baltic_negotiation = {
+		icon = GFX_decision_generic_political_discourse
+		allowed = { original_tag = SOV }
+		visible = {
+			has_completed_focus = SOV_red_euro_look_baltic
+			has_country_flag = SOV_red_path_new_red
+		}
+		available = {
+			has_government = communism
+			custom_trigger_tooltip = {
+				tooltip = SOV_red_euro_baltic_free_tt
+				any_other_country = {
+					OR = { tag = LIT tag = LAT tag = EST }
+					ms98_red_euro_free_target = yes
+				}
+			}
+		}
+		cost = 50
+		fire_only_once = yes
+
+		complete_effect = {
+			custom_effect_tooltip = SOV_red_euro_baltic_negotiation_effect_tt
+			hidden_effect = {
+				every_other_country = {
+					limit = {
+						OR = { tag = LIT tag = LAT tag = EST }
+						ms98_red_euro_free_target = yes
+					}
+					country_event = { id = ms98_rus_euro.5 days = 1 }
+				}
+			}
+			custom_effect_tooltip = SOV_red_euro_baltic_war_vigilance_tt
+		}
+
+		ai_will_do = { factor = 100 }
+	}
+
+	# ---------- 加里宁格勒：与联合国谈判收回（托管满一年且内战已结束） ----------
+	SOV_red_euro_reclaim_kaliningrad = {
+		icon = GFX_decision_generic_political_discourse
+		allowed = { original_tag = SOV }
+		visible = {
+			has_global_flag = ms98_kal_un_mandate
+		}
+		available = {
+			has_government = communism
+			has_global_flag = ms98_rus_cw_ended
+			country_exists = PRE
+			PRE = { has_country_flag = { flag = ms98_kal_un_zone days > 365 } }
+			763 = { is_owned_by = PRE }
+		}
+		cost = 100
+		fire_only_once = yes
+
+		complete_effect = {
+			ms98_kal_un_return_to_russia = yes
+			ms98_eu_vigilance_add_10 = yes
+		}
+
+		ai_will_do = { factor = 60 }
+	}
+}
+
+# =====================================================================
+# 波兰：加里宁格勒联合国托管申请（俄罗斯内战期间）
+# =====================================================================
+ms98_kal_un_category = {
+
+	ms98_kal_un_petition = {
+		icon = GFX_decision_generic_political_discourse
+		allowed = { tag = POL }
+		visible = {
+			has_global_flag = ms98_rus_cw_active
+		}
+		available = {
+			has_global_flag = ms98_rus_cw_active
+			country_exists = LIT
+			763 = {
+				OWNER = { original_tag = SOV }
+			}
+		}
+		cost = 50
+		fire_only_once = yes
+
+		complete_effect = {
+			custom_effect_tooltip = ms98_kal_un_petition_effect_tt
+			LIT = { country_event = { id = ms98_rus_euro.20 days = 2 } }
+		}
+
+		ai_will_do = { factor = 200 }
+	}
+}

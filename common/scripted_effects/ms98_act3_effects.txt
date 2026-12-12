@@ -49,6 +49,7 @@ ms98_trigger_war1_prc_victory = {
 		set_global_flag = ms98_war1_prc_victory
 		set_global_flag = ms98_war1_grade_total
 		if = { limit = { PRC = { has_war_with = SOV } } set_global_flag = ms98_prc_fought_sov }
+		if = { limit = { ms98_prc_occupies_siberia = yes } set_global_flag = ms98_war1_prc_took_siberia }
 		if = { limit = { PRC = { has_war_with = RAJ } } set_global_flag = ms98_prc_fought_raj }
 		if = { limit = { PRC = { has_war_with = PHI } } set_global_flag = ms98_prc_fought_phi }
 		if = { limit = { PRC = { has_war_with = MAL } } set_global_flag = ms98_prc_fought_mal }
@@ -200,6 +201,7 @@ ms98_trigger_war1_prc_strategic_victory = {
 		set_global_flag = ms98_war1_grade_strategic
 		set_global_flag = ms98_war1_limited_peace
 		if = { limit = { PRC = { has_war_with = SOV } } set_global_flag = ms98_prc_fought_sov }
+		if = { limit = { ms98_prc_occupies_siberia = yes } set_global_flag = ms98_war1_prc_took_siberia }
 		if = { limit = { PRC = { has_war_with = RAJ } } set_global_flag = ms98_prc_fought_raj }
 		if = { limit = { PRC = { has_war_with = PHI } } set_global_flag = ms98_prc_fought_phi }
 		if = { limit = { PRC = { has_war_with = MAL } } set_global_flag = ms98_prc_fought_mal }
@@ -335,6 +337,7 @@ ms98_trigger_war1_prc_limited_victory = {
 		set_global_flag = ms98_war1_grade_limited
 		set_global_flag = ms98_war1_limited_peace
 		if = { limit = { PRC = { has_war_with = SOV } } set_global_flag = ms98_prc_fought_sov }
+		if = { limit = { ms98_prc_occupies_siberia = yes } set_global_flag = ms98_war1_prc_took_siberia }
 		if = { limit = { PRC = { has_war_with = RAJ } } set_global_flag = ms98_prc_fought_raj }
 		if = { limit = { PRC = { has_war_with = PHI } } set_global_flag = ms98_prc_fought_phi }
 		if = { limit = { PRC = { has_war_with = MAL } } set_global_flag = ms98_prc_fought_mal }
@@ -439,6 +442,23 @@ ms98_war1_update_nato_metrics = {
 	subtract_from_variable = { global.ms98_war1_prc_resist_pct = surrender_progress }
 	multiply_variable = { global.ms98_war1_prc_resist_pct = 100 }
 	clamp_variable = { var = global.ms98_war1_prc_resist_pct min = 0 max = 100 }
+
+	# 战败进度：当前投降进度 / 战败线（常规 58%；北京与辽宁同时失守时降为 38%），满 100% 即触发第一战战败
+	set_variable = { global.ms98_war1_prc_surrender_pct = surrender_progress }
+	multiply_variable = { global.ms98_war1_prc_surrender_pct = 100 }
+	clamp_variable = { var = global.ms98_war1_prc_surrender_pct min = 0 max = 100 }
+	set_variable = { global.ms98_war1_defeat_line_pct = 58 }
+	if = {
+		limit = {
+			NOT = { controls_state = 608 }
+			NOT = { controls_state = 716 }
+		}
+		set_variable = { global.ms98_war1_defeat_line_pct = 38 }
+	}
+	set_variable = { global.ms98_war1_defeat_progress_pct = global.ms98_war1_prc_surrender_pct }
+	divide_variable = { global.ms98_war1_defeat_progress_pct = global.ms98_war1_defeat_line_pct }
+	multiply_variable = { global.ms98_war1_defeat_progress_pct = 100 }
+	clamp_variable = { var = global.ms98_war1_defeat_progress_pct min = 0 max = 100 }
 
 	if = {
 		limit = {

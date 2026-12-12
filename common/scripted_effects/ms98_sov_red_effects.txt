@@ -168,3 +168,26 @@ ms98_sov_red_bop_check_win = {
 		custom_effect_tooltip = SOV_red_bop_new_red_won_tt
 	}
 }
+
+# “确定未来的方向”之后：终结权力平衡，固化胜利派系的全面胜利效果
+ms98_sov_red_bop_conclude_soviet = {
+	if = {
+		limit = { has_power_balance = { id = SOV_red_power_balance } }
+		remove_power_balance = { id = SOV_red_power_balance }
+	}
+	if = {
+		limit = { NOT = { has_idea = ms98_sov_red_bop_soviet_triumph_idea } }
+		add_ideas = ms98_sov_red_bop_soviet_triumph_idea
+	}
+}
+
+ms98_sov_red_bop_conclude_new_red = {
+	if = {
+		limit = { has_power_balance = { id = SOV_red_power_balance } }
+		remove_power_balance = { id = SOV_red_power_balance }
+	}
+	if = {
+		limit = { NOT = { has_idea = ms98_sov_red_bop_new_red_triumph_idea } }
+		add_ideas = ms98_sov_red_bop_new_red_triumph_idea
+	}
+}

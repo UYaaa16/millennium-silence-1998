@@ -1,0 +1,862 @@
+# =====================================================================
+# 欧罗巴红色斗争（红色俄罗斯 · 整装待发再出发）
+#   global.ms98_eu_vigilance   欧盟警惕度 0-100
+#   >= 60 : 德/法/意牵头组建“欧洲防卫公约”（德荷比卢法意丹，英国不在其中）
+#   >= 80 : 邀请波兰、捷克、斯洛伐克、匈牙利、罗马尼亚、保加利亚加入
+#   被警惕度拉入公约的国家：红色俄罗斯无法通过战争获得（每周归还领土 / 解除附庸）
+# =====================================================================
+
+# 国策“整装待发再出发”：开启决议栏、警惕度、莫斯科苏维埃协定
+ms98_red_euro_open_struggle = {
+	set_country_flag = ms98_sov_red_struggle_active
+	save_global_event_target_as = ms98_red_russia
+	if = {
+		limit = { NOT = { has_global_flag = ms98_eu_vigilance_init } }
+		set_global_flag = ms98_eu_vigilance_init
+		set_variable = { global.ms98_eu_vigilance = 0 }
+	}
+	if = {
+		limit = {
+			is_in_faction = yes
+			is_faction_leader = no
+		}
+		leave_faction = yes
+	}
+	if = {
+		limit = { is_faction_leader = no }
+		create_faction_from_template = faction_template_ms98_msp
+	}
+	custom_effect_tooltip = SOV_red_euro_open_struggle_tt
+}
+
+# ---------------- 欧盟警惕度 ----------------
+ms98_eu_vigilance_add_5 = {
+	add_to_variable = { var = global.ms98_eu_vigilance value = 5 }
+	custom_effect_tooltip = ms98_eu_vigilance_up_5_tt
+	hidden_effect = { ms98_eu_vigilance_check = yes }
+}
+
+ms98_eu_vigilance_add_10 = {
+	add_to_variable = { var = global.ms98_eu_vigilance value = 10 }
+	custom_effect_tooltip = ms98_eu_vigilance_up_10_tt
+	hidden_effect = { ms98_eu_vigilance_check = yes }
+}
+
+ms98_eu_vigilance_add_20 = {
+	add_to_variable = { var = global.ms98_eu_vigilance value = 20 }
+	custom_effect_tooltip = ms98_eu_vigilance_up_20_tt
+	hidden_effect = { ms98_eu_vigilance_check = yes }
+}
+
+ms98_eu_vigilance_check = {
+	clamp_variable = { var = global.ms98_eu_vigilance min = 0 max = 100 }
+	if = {
+		limit = {
+			NOT = { has_global_flag = ms98_edp_formed }
+			check_variable = { global.ms98_eu_vigilance > 59 }
+		}
+		ms98_eu_edp_form = yes
+	}
+	if = {
+		limit = {
+			has_global_flag = ms98_edp_formed
+			NOT = { has_global_flag = ms98_edp_east_invited }
+			check_variable = { global.ms98_eu_vigilance > 79 }
+		}
+		ms98_eu_edp_invite_east = yes
+	}
+}
+
+# ---------------- 欧洲防卫公约 ----------------
+ms98_eu_edp_form = {
+	if = {
+		limit = { country_exists = GER GER = { ms98_eu_edp_can_lead = yes } }
+		GER = { save_global_event_target_as = ms98_edp_leader }
+		set_global_flag = ms98_edp_leader_set
+	}
+	else_if = {
+		limit = { country_exists = FRA FRA = { ms98_eu_edp_can_lead = yes } }
+		FRA = { save_global_event_target_as = ms98_edp_leader }
+		set_global_flag = ms98_edp_leader_set
+	}
+	else_if = {
+		limit = { country_exists = ITA ITA = { ms98_eu_edp_can_lead = yes } }
+		ITA = { save_global_event_target_as = ms98_edp_leader }
+		set_global_flag = ms98_edp_leader_set
+	}
+	if = {
+		limit = { has_global_flag = ms98_edp_leader_set }
+		set_global_flag = ms98_edp_formed
+		event_target:ms98_edp_leader = {
+			if = {
+				limit = { is_in_faction = yes }
+				leave_faction = yes
+			}
+			create_faction_from_template = faction_template_ms98_edp
+			set_country_flag = ms98_edp_member
+			ms98_eu_edp_mark_protected = yes
+		}
+		ms98_eu_edp_recruit_core = yes
+		news_event = { id = ms98_rus_euro.40 }
+	}
+}
+
+# 加入公约（THIS = 加入国）
+ms98_eu_edp_join = {
+	if = {
+		limit = { is_in_faction = yes }
+		leave_faction = yes
+	}
+	event_target:ms98_edp_leader = { add_to_faction = PREV }
+	set_country_flag = ms98_edp_member
+	ms98_eu_edp_mark_protected = yes
+}
+
+# 核心成员（当时未满足条件的成员每周重试）
+ms98_eu_edp_recruit_core = {
+	if = {
+		limit = { country_exists = GER GER = { ms98_eu_edp_can_join = yes } }
+		GER = { ms98_eu_edp_join = yes }
+	}
+	if = {
+		limit = { country_exists = FRA FRA = { ms98_eu_edp_can_join = yes } }
+		FRA = { ms98_eu_edp_join = yes }
+	}
+	if = {
+		limit = { country_exists = ITA ITA = { ms98_eu_edp_can_join = yes } }
+		ITA = { ms98_eu_edp_join = yes }
+	}
+	if = {
+		limit = { country_exists = HOL HOL = { ms98_eu_edp_can_join = yes } }
+		HOL = { ms98_eu_edp_join = yes }
+	}
+	if = {
+		limit = { country_exists = BEL BEL = { ms98_eu_edp_can_join = yes } }
+		BEL = { ms98_eu_edp_join = yes }
+	}
+	if = {
+		limit = { country_exists = LUX LUX = { ms98_eu_edp_can_join = yes } }
+		LUX = { ms98_eu_edp_join = yes }
+	}
+	if = {
+		limit = { country_exists = DEN DEN = { ms98_eu_edp_can_join = yes } }
+		DEN = { ms98_eu_edp_join = yes }
+	}
+}
+
+# 警惕度 >= 80：向东欧六国发出邀请
+ms98_eu_edp_invite_east = {
+	set_global_flag = ms98_edp_east_invited
+	if = {
+		limit = { country_exists = POL POL = { ms98_eu_edp_can_join = yes } }
+		POL = { country_event = { id = ms98_rus_euro.41 days = 1 } }
+	}
+	if = {
+		limit = { country_exists = CZE CZE = { ms98_eu_edp_can_join = yes } }
+		CZE = { country_event = { id = ms98_rus_euro.41 days = 1 } }
+	}
+	if = {
+		limit = { country_exists = SLO SLO = { ms98_eu_edp_can_join = yes } }
+		SLO = { country_event = { id = ms98_rus_euro.41 days = 1 } }
+	}
+	if = {
+		limit = { country_exists = HUN HUN = { ms98_eu_edp_can_join = yes } }
+		HUN = { country_event = { id = ms98_rus_euro.41 days = 1 } }
+	}
+	if = {
+		limit = { country_exists = ROM ROM = { ms98_eu_edp_can_join = yes } }
+		ROM = { country_event = { id = ms98_rus_euro.41 days = 1 } }
+	}
+	if = {
+		limit = { country_exists = BUL BUL = { ms98_eu_edp_can_join = yes } }
+		BUL = { country_event = { id = ms98_rus_euro.41 days = 1 } }
+	}
+}
+
+# 记录“受公约保护”的国家（全局旗标，国家被吞并后依然有效）
+ms98_eu_edp_mark_protected = {
+	if = {
+		limit = { tag = GER }
+		set_global_flag = ms98_edp_protected_GER
+	}
+	else_if = {
+		limit = { tag = FRA }
+		set_global_flag = ms98_edp_protected_FRA
+	}
+	else_if = {
+		limit = { tag = ITA }
+		set_global_flag = ms98_edp_protected_ITA
+	}
+	else_if = {
+		limit = { tag = HOL }
+		set_global_flag = ms98_edp_protected_HOL
+	}
+	else_if = {
+		limit = { tag = BEL }
+		set_global_flag = ms98_edp_protected_BEL
+	}
+	else_if = {
+		limit = { tag = LUX }
+		set_global_flag = ms98_edp_protected_LUX
+	}
+	else_if = {
+		limit = { tag = DEN }
+		set_global_flag = ms98_edp_protected_DEN
+	}
+	else_if = {
+		limit = { tag = POL }
+		set_global_flag = ms98_edp_protected_POL
+	}
+	else_if = {
+		limit = { tag = CZE }
+		set_global_flag = ms98_edp_protected_CZE
+	}
+	else_if = {
+		limit = { tag = SLO }
+		set_global_flag = ms98_edp_protected_SLO
+	}
+	else_if = {
+		limit = { tag = HUN }
+		set_global_flag = ms98_edp_protected_HUN
+	}
+	else_if = {
+		limit = { tag = ROM }
+		set_global_flag = ms98_edp_protected_ROM
+	}
+	else_if = {
+		limit = { tag = BUL }
+		set_global_flag = ms98_edp_protected_BUL
+	}
+}
+
+# 受保护国家不可被红色俄罗斯以战争获得（ROOT = 红色俄罗斯，每周执行）
+ms98_red_euro_enforce_edp_protection = {
+	if = {
+		limit = {
+			has_global_flag = ms98_edp_protected_GER
+			country_exists = GER
+			GER = { is_subject_of = ROOT }
+		}
+		end_puppet = GER
+	}
+	if = {
+		limit = {
+			has_global_flag = ms98_edp_protected_FRA
+			country_exists = FRA
+			FRA = { is_subject_of = ROOT }
+		}
+		end_puppet = FRA
+	}
+	if = {
+		limit = {
+			has_global_flag = ms98_edp_protected_ITA
+			country_exists = ITA
+			ITA = { is_subject_of = ROOT }
+		}
+		end_puppet = ITA
+	}
+	if = {
+		limit = {
+			has_global_flag = ms98_edp_protected_HOL
+			country_exists = HOL
+			HOL = { is_subject_of = ROOT }
+		}
+		end_puppet = HOL
+	}
+	if = {
+		limit = {
+			has_global_flag = ms98_edp_protected_BEL
+			country_exists = BEL
+			BEL = { is_subject_of = ROOT }
+		}
+		end_puppet = BEL
+	}
+	if = {
+		limit = {
+			has_global_flag = ms98_edp_protected_LUX
+			country_exists = LUX
+			LUX = { is_subject_of = ROOT }
+		}
+		end_puppet = LUX
+	}
+	if = {
+		limit = {
+			has_global_flag = ms98_edp_protected_DEN
+			country_exists = DEN
+			DEN = { is_subject_of = ROOT }
+		}
+		end_puppet = DEN
+	}
+	if = {
+		limit = {
+			has_global_flag = ms98_edp_protected_POL
+			country_exists = POL
+			POL = { is_subject_of = ROOT }
+		}
+		end_puppet = POL
+	}
+	if = {
+		limit = {
+			has_global_flag = ms98_edp_protected_CZE
+			country_exists = CZE
+			CZE = { is_subject_of = ROOT }
+		}
+		end_puppet = CZE
+	}
+	if = {
+		limit = {
+			has_global_flag = ms98_edp_protected_SLO
+			country_exists = SLO
+			SLO = { is_subject_of = ROOT }
+		}
+		end_puppet = SLO
+	}
+	if = {
+		limit = {
+			has_global_flag = ms98_edp_protected_HUN
+			country_exists = HUN
+			HUN = { is_subject_of = ROOT }
+		}
+		end_puppet = HUN
+	}
+	if = {
+		limit = {
+			has_global_flag = ms98_edp_protected_ROM
+			country_exists = ROM
+			ROM = { is_subject_of = ROOT }
+		}
+		end_puppet = ROM
+	}
+	if = {
+		limit = {
+			has_global_flag = ms98_edp_protected_BUL
+			country_exists = BUL
+			BUL = { is_subject_of = ROOT }
+		}
+		end_puppet = BUL
+	}
+	every_owned_state = {
+		limit = {
+			NOT = { is_core_of = ROOT }
+			OR = {
+				AND = { is_core_of = GER has_global_flag = ms98_edp_protected_GER }
+				AND = { is_core_of = FRA has_global_flag = ms98_edp_protected_FRA }
+				AND = { is_core_of = ITA has_global_flag = ms98_edp_protected_ITA }
+				AND = { is_core_of = HOL has_global_flag = ms98_edp_protected_HOL }
+				AND = { is_core_of = BEL has_global_flag = ms98_edp_protected_BEL }
+				AND = { is_core_of = LUX has_global_flag = ms98_edp_protected_LUX }
+				AND = { is_core_of = DEN has_global_flag = ms98_edp_protected_DEN }
+				AND = { is_core_of = POL has_global_flag = ms98_edp_protected_POL }
+				AND = { is_core_of = CZE has_global_flag = ms98_edp_protected_CZE }
+				AND = { is_core_of = SLO has_global_flag = ms98_edp_protected_SLO }
+				AND = { is_core_of = HUN has_global_flag = ms98_edp_protected_HUN }
+				AND = { is_core_of = ROM has_global_flag = ms98_edp_protected_ROM }
+				AND = { is_core_of = BUL has_global_flag = ms98_edp_protected_BUL }
+			}
+		}
+		if = {
+			limit = { is_core_of = GER has_global_flag = ms98_edp_protected_GER }
+			transfer_state_to = GER
+		}
+		else_if = {
+			limit = { is_core_of = FRA has_global_flag = ms98_edp_protected_FRA }
+			transfer_state_to = FRA
+		}
+		else_if = {
+			limit = { is_core_of = ITA has_global_flag = ms98_edp_protected_ITA }
+			transfer_state_to = ITA
+		}
+		else_if = {
+			limit = { is_core_of = HOL has_global_flag = ms98_edp_protected_HOL }
+			transfer_state_to = HOL
+		}
+		else_if = {
+			limit = { is_core_of = BEL has_global_flag = ms98_edp_protected_BEL }
+			transfer_state_to = BEL
+		}
+		else_if = {
+			limit = { is_core_of = LUX has_global_flag = ms98_edp_protected_LUX }
+			transfer_state_to = LUX
+		}
+		else_if = {
+			limit = { is_core_of = DEN has_global_flag = ms98_edp_protected_DEN }
+			transfer_state_to = DEN
+		}
+		else_if = {
+			limit = { is_core_of = POL has_global_flag = ms98_edp_protected_POL }
+			transfer_state_to = POL
+		}
+		else_if = {
+			limit = { is_core_of = CZE has_global_flag = ms98_edp_protected_CZE }
+			transfer_state_to = CZE
+		}
+		else_if = {
+			limit = { is_core_of = SLO has_global_flag = ms98_edp_protected_SLO }
+			transfer_state_to = SLO
+		}
+		else_if = {
+			limit = { is_core_of = HUN has_global_flag = ms98_edp_protected_HUN }
+			transfer_state_to = HUN
+		}
+		else_if = {
+			limit = { is_core_of = ROM has_global_flag = ms98_edp_protected_ROM }
+			transfer_state_to = ROM
+		}
+		else_if = {
+			limit = { is_core_of = BUL has_global_flag = ms98_edp_protected_BUL }
+			transfer_state_to = BUL
+		}
+	}
+}
+
+# ---------------- 赤化 / 收服 ----------------
+# THIS = 被赤化国家：共产主义执政；原苏共出身的现任领导人转为共产主义领袖
+ms98_red_euro_convert_red = {
+	set_politics = {
+		ruling_party = communism
+		elections_allowed = no
+	}
+	set_popularities = {
+		communism = 70
+		neutrality = 15
+		democratic = 10
+		fascism = 5
+	}
+	if = {
+		limit = {
+			tag = KAZ
+			has_country_leader = { character = ms98_KAZ_nursultan_nazarbayev ruling_only = no }
+		}
+		add_country_leader_role = {
+			character = ms98_KAZ_nursultan_nazarbayev
+			promote_leader = yes
+			country_leader = {
+				ideology = leninism
+				expire = "2050.1.1.1"
+			}
+		}
+	}
+	if = {
+		limit = {
+			tag = UZB
+			has_country_leader = { character = ms98_UZB_islam_karimov ruling_only = no }
+		}
+		add_country_leader_role = {
+			character = ms98_UZB_islam_karimov
+			promote_leader = yes
+			country_leader = {
+				ideology = leninism
+				expire = "2050.1.1.1"
+			}
+		}
+	}
+	if = {
+		limit = {
+			tag = KYR
+			has_country_leader = { character = ms98_KYR_askar_akayev ruling_only = no }
+		}
+		add_country_leader_role = {
+			character = ms98_KYR_askar_akayev
+			promote_leader = yes
+			country_leader = {
+				ideology = leninism
+				expire = "2050.1.1.1"
+			}
+		}
+	}
+	if = {
+		limit = {
+			tag = TAJ
+			has_country_leader = { character = ms98_TAJ_emomali_rahmon ruling_only = no }
+		}
+		add_country_leader_role = {
+			character = ms98_TAJ_emomali_rahmon
+			promote_leader = yes
+			country_leader = {
+				ideology = leninism
+				expire = "2050.1.1.1"
+			}
+		}
+	}
+	if = {
+		limit = {
+			tag = TMS
+			has_country_leader = { character = ms98_TMS_saparmurat_niyazov ruling_only = no }
+		}
+		add_country_leader_role = {
+			character = ms98_TMS_saparmurat_niyazov
+			promote_leader = yes
+			country_leader = {
+				ideology = leninism
+				expire = "2050.1.1.1"
+			}
+		}
+	}
+	if = {
+		limit = {
+			tag = AZR
+			has_country_leader = { character = ms98_AZR_heydar_aliyev ruling_only = no }
+		}
+		add_country_leader_role = {
+			character = ms98_AZR_heydar_aliyev
+			promote_leader = yes
+			country_leader = {
+				ideology = leninism
+				expire = "2050.1.1.1"
+			}
+		}
+	}
+	if = {
+		limit = {
+			tag = GEO
+			has_country_leader = { character = ms98_GEO_eduard_shevardnadze ruling_only = no }
+		}
+		add_country_leader_role = {
+			character = ms98_GEO_eduard_shevardnadze
+			promote_leader = yes
+			country_leader = {
+				ideology = leninism
+				expire = "2050.1.1.1"
+			}
+		}
+	}
+	if = {
+		limit = {
+			tag = BLR
+			has_country_leader = { character = ms98_BLR_alexander_lukashenko ruling_only = no }
+		}
+		add_country_leader_role = {
+			character = ms98_BLR_alexander_lukashenko
+			promote_leader = yes
+			country_leader = {
+				ideology = leninism
+				expire = "2050.1.1.1"
+			}
+		}
+	}
+}
+
+# THIS = 目标国：加入莫斯科苏维埃协定
+ms98_red_euro_join_moscow_pact = {
+	set_country_flag = ms98_red_euro_member
+	if = {
+		limit = { NOT = { is_in_faction_with = event_target:ms98_red_russia } }
+		if = {
+			limit = { is_in_faction = yes }
+			leave_faction = yes
+		}
+		event_target:ms98_red_russia = { add_to_faction = PREV }
+	}
+}
+
+# 拒绝后红色俄罗斯获得傀儡战争目标（THIS = 拒绝国）
+ms98_red_euro_mark_target = {
+	set_country_flag = ms98_red_euro_target
+	event_target:ms98_red_russia = { create_wargoal = { type = puppet_wargoal_focus target = PREV } }
+}
+
+# ---------------- 每周（ROOT = 红色俄罗斯） ----------------
+ms98_red_euro_weekly = {
+	# 哈萨克斯坦战争爆发：警惕度 +5（仅一次）
+	if = {
+		limit = {
+			has_global_flag = ms98_eu_kaz_refused
+			NOT = { has_global_flag = ms98_eu_kaz_war_counted }
+			country_exists = KAZ
+			has_war_with = KAZ
+		}
+		set_global_flag = ms98_eu_kaz_war_counted
+		ms98_eu_vigilance_add_5 = yes
+	}
+	# 对波罗的海国家开战：警惕度 +5（每国一次）
+	if = {
+		limit = {
+			NOT = { has_global_flag = ms98_eu_baltic_war_counted_LIT }
+			country_exists = LIT
+			has_war_with = LIT
+		}
+		set_global_flag = ms98_eu_baltic_war_counted_LIT
+		ms98_eu_vigilance_add_5 = yes
+	}
+	# 对波罗的海国家开战：警惕度 +5（每国一次）
+	if = {
+		limit = {
+			NOT = { has_global_flag = ms98_eu_baltic_war_counted_LAT }
+			country_exists = LAT
+			has_war_with = LAT
+		}
+		set_global_flag = ms98_eu_baltic_war_counted_LAT
+		ms98_eu_vigilance_add_5 = yes
+	}
+	# 对波罗的海国家开战：警惕度 +5（每国一次）
+	if = {
+		limit = {
+			NOT = { has_global_flag = ms98_eu_baltic_war_counted_EST }
+			country_exists = EST
+			has_war_with = EST
+		}
+		set_global_flag = ms98_eu_baltic_war_counted_EST
+		ms98_eu_vigilance_add_5 = yes
+	}
+
+	# 投降进度 > 50% 或已成为附庸：收为傀儡、赤化并加入莫斯科苏维埃协定
+	every_other_country = {
+		limit = {
+			has_country_flag = ms98_red_euro_target
+			OR = {
+				AND = {
+					has_war_with = ROOT
+					surrender_progress > 0.5
+				}
+				is_subject_of = ROOT
+			}
+		}
+		if = {
+			limit = { NOT = { is_subject_of = ROOT } }
+			ROOT = { puppet = PREV }
+		}
+		clr_country_flag = ms98_red_euro_target
+		set_country_flag = ms98_red_euro_subdued
+		ms98_red_euro_convert_red = yes
+		ms98_red_euro_join_moscow_pact = yes
+	}
+
+	# 高加索战争胜利：组建外高加索苏维埃联邦社会主义共和国，警惕度 +5
+	if = {
+		limit = {
+			has_global_flag = ms98_caucasus_war_declared
+			NOT = { has_global_flag = ms98_tcsfsr_founded }
+			NOT = {
+				any_other_country = {
+					has_country_flag = ms98_red_euro_target
+					OR = { tag = GEO tag = ARM tag = AZR }
+				}
+			}
+			ms98_red_euro_caucasus_settled = yes
+		}
+		ms98_red_euro_found_tcsfsr = yes
+	}
+
+	# 苏联派波罗的海战争胜利：组建波罗的海苏维埃联盟
+	if = {
+		limit = {
+			has_global_flag = ms98_baltic_war_declared
+			NOT = { has_global_flag = ms98_baltic_union_founded }
+			NOT = {
+				any_other_country = {
+					has_country_flag = ms98_red_euro_target
+					OR = { tag = LIT tag = LAT tag = EST }
+				}
+			}
+			ms98_red_euro_baltic_settled = yes
+		}
+		ms98_red_euro_found_baltic_union = yes
+	}
+
+	# 欧洲防卫公约：补招核心成员 + 保护条款
+	if = {
+		limit = { has_global_flag = ms98_edp_formed }
+		ms98_eu_edp_recruit_core = yes
+		ms98_red_euro_enforce_edp_protection = yes
+	}
+}
+
+# ---------------- 外高加索苏维埃联邦社会主义共和国（第比利斯为首府） ----------------
+
+ms98_red_euro_found_tcsfsr = {
+	set_global_flag = ms98_tcsfsr_founded
+	# 若成员已被红色俄罗斯直接吞并，以其核心州重新释放为附庸
+	if = {
+		limit = {
+			NOT = { country_exists = GEO }
+			any_owned_state = { is_core_of = GEO }
+		}
+		release_puppet = GEO
+	}
+	if = {
+		limit = {
+			NOT = { country_exists = ARM }
+			any_owned_state = { is_core_of = ARM }
+		}
+		release_puppet = ARM
+	}
+	if = {
+		limit = {
+			NOT = { country_exists = AZR }
+			any_owned_state = { is_core_of = AZR }
+		}
+		release_puppet = AZR
+	}
+	if = {
+		limit = { country_exists = GEO }
+		GEO = { save_global_event_target_as = ms98_tcsfsr_host }
+		set_global_flag = ms98_tcsfsr_host_set
+	}
+	else_if = {
+		limit = { country_exists = ARM }
+		ARM = { save_global_event_target_as = ms98_tcsfsr_host }
+		set_global_flag = ms98_tcsfsr_host_set
+	}
+	else_if = {
+		limit = { country_exists = AZR }
+		AZR = { save_global_event_target_as = ms98_tcsfsr_host }
+		set_global_flag = ms98_tcsfsr_host_set
+	}
+	if = {
+		limit = { has_global_flag = ms98_tcsfsr_host_set }
+		event_target:ms98_tcsfsr_host = {
+			if = {
+				limit = { NOT = { tag = GEO } country_exists = GEO }
+				annex_country = { target = GEO transfer_troops = yes }
+			}
+			if = {
+				limit = { NOT = { tag = ARM } country_exists = ARM }
+				annex_country = { target = ARM transfer_troops = yes }
+			}
+			if = {
+				limit = { NOT = { tag = AZR } country_exists = AZR }
+				annex_country = { target = AZR transfer_troops = yes }
+			}
+			every_state = {
+				limit = { OR = { is_core_of = GEO is_core_of = ARM is_core_of = AZR } }
+				add_core_of = PREV
+			}
+		}
+		every_owned_state = {
+			limit = {
+				NOT = { is_core_of = ROOT }
+				OR = { is_core_of = GEO is_core_of = ARM is_core_of = AZR }
+			}
+			event_target:ms98_tcsfsr_host = { transfer_state = PREV }
+		}
+		event_target:ms98_tcsfsr_host = {
+			set_cosmetic_tag = MS98_TCSFSR
+			ms98_red_euro_convert_red = yes
+			set_country_flag = ms98_red_euro_subdued
+			ms98_red_euro_join_moscow_pact = yes
+		}
+		ms98_eu_vigilance_add_5 = yes
+		news_event = { id = ms98_rus_euro.30 }
+	}
+}
+
+# ---------------- 波罗的海苏维埃联盟（苏联派，里加为首府） ----------------
+
+ms98_red_euro_found_baltic_union = {
+	set_global_flag = ms98_baltic_union_founded
+	# 若成员已被红色俄罗斯直接吞并，以其核心州重新释放为附庸
+	if = {
+		limit = {
+			NOT = { country_exists = LAT }
+			any_owned_state = { is_core_of = LAT }
+		}
+		release_puppet = LAT
+	}
+	if = {
+		limit = {
+			NOT = { country_exists = LIT }
+			any_owned_state = { is_core_of = LIT }
+		}
+		release_puppet = LIT
+	}
+	if = {
+		limit = {
+			NOT = { country_exists = EST }
+			any_owned_state = { is_core_of = EST }
+		}
+		release_puppet = EST
+	}
+	if = {
+		limit = { country_exists = LAT }
+		LAT = { save_global_event_target_as = ms98_baltic_union_host }
+		set_global_flag = ms98_baltic_union_host_set
+	}
+	else_if = {
+		limit = { country_exists = LIT }
+		LIT = { save_global_event_target_as = ms98_baltic_union_host }
+		set_global_flag = ms98_baltic_union_host_set
+	}
+	else_if = {
+		limit = { country_exists = EST }
+		EST = { save_global_event_target_as = ms98_baltic_union_host }
+		set_global_flag = ms98_baltic_union_host_set
+	}
+	if = {
+		limit = { has_global_flag = ms98_baltic_union_host_set }
+		event_target:ms98_baltic_union_host = {
+			if = {
+				limit = { NOT = { tag = LAT } country_exists = LAT }
+				annex_country = { target = LAT transfer_troops = yes }
+			}
+			if = {
+				limit = { NOT = { tag = LIT } country_exists = LIT }
+				annex_country = { target = LIT transfer_troops = yes }
+			}
+			if = {
+				limit = { NOT = { tag = EST } country_exists = EST }
+				annex_country = { target = EST transfer_troops = yes }
+			}
+			every_state = {
+				limit = { OR = { is_core_of = LAT is_core_of = LIT is_core_of = EST } }
+				add_core_of = PREV
+			}
+		}
+		every_owned_state = {
+			limit = {
+				NOT = { is_core_of = ROOT }
+				OR = { is_core_of = LAT is_core_of = LIT is_core_of = EST }
+			}
+			event_target:ms98_baltic_union_host = { transfer_state = PREV }
+		}
+		event_target:ms98_baltic_union_host = {
+			set_cosmetic_tag = MS98_BALTIC_SOVIET
+			ms98_red_euro_convert_red = yes
+			set_country_flag = ms98_red_euro_subdued
+			ms98_red_euro_join_moscow_pact = yes
+		}
+		news_event = { id = ms98_rus_euro.31 }
+	}
+}
+
+# ---------------- 加里宁格勒：联合国托管（俄罗斯内战期间，波兰与立陶宛联合申请） ----------------
+ms98_kal_un_take_over = {
+	set_global_flag = ms98_kal_un_mandate
+	763 = {
+		add_core_of = PRE
+		transfer_state_to = PRE
+	}
+	PRE = {
+		set_cosmetic_tag = MS98_KAL_UN
+		set_politics = {
+			ruling_party = neutrality
+			elections_allowed = no
+		}
+		set_popularities = {
+			neutrality = 80
+			democratic = 20
+			communism = 0
+			fascism = 0
+		}
+		set_country_flag = ms98_kal_un_zone
+	}
+	763 = { set_demilitarized_zone = yes }
+	news_event = { id = ms98_rus_euro.21 days = 1 }
+}
+
+# 红色俄罗斯经联合国谈判收回加里宁格勒（ROOT = 红色俄罗斯）
+ms98_kal_un_return_to_russia = {
+	clr_global_flag = ms98_kal_un_mandate
+	set_global_flag = ms98_kal_un_returned
+	763 = { set_demilitarized_zone = no }
+	if = {
+		limit = {
+			country_exists = PRE
+			PRE = { has_country_flag = ms98_kal_un_zone }
+		}
+		annex_country = { target = PRE transfer_troops = no }
+	}
+	if = {
+		limit = { 763 = { NOT = { is_owned_by = ROOT } } }
+		transfer_state = 763
+	}
+}

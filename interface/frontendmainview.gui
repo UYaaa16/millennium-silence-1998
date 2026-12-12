@@ -19,6 +19,20 @@ guiTypes = {
 			quadTextureSprite = "GFX_frontend_bg"
 			alwaystransparent = yes
 		}
+
+		# 指挥终端暗角：压暗四周与左侧，统一所有背景图的观感
+		containerWindowType = {
+			name = "ms98_mm_vignette_window"
+			position = { x = 0 y = 0 }
+			size = { width = 100% height = 100% }
+			clipping = no
+
+			background = {
+				name = "ms98_mm_vignette"
+				quadTextureSprite = "GFX_ms98_mm_vignette"
+				alwaystransparent = yes
+			}
+		}
 	}
 
 	containerWindowType = {
@@ -62,11 +76,27 @@ guiTypes = {
 		position = { x = -18 y = -18 }
 		Orientation = lower_right
 		Origo = lower_right
+		clipping = no
+
+		# 右下角 HUD 取景框 + 加密链路信号（动画）
+		iconType = {
+			name = "ms98_mm_corner_br"
+			spriteType = "GFX_ms98_mm_corner_br"
+			position = { x = 152 y = 6 }
+			alwaystransparent = yes
+		}
+
+		iconType = {
+			name = "ms98_mm_signal"
+			spriteType = "GFX_ms98_mm_signal_anim"
+			position = { x = -244 y = 4 }
+			alwaystransparent = yes
+		}
 
 		buttonType = {
 			name = "change_background_button"
 			position = { x = -90 y = -18 }
-			quadTextureSprite = "GFX_ms98_bg_btn"
+			quadTextureSprite = "GFX_ms98_mm_bg_btn"
 			buttonText = "CHANGE_BACKGROUND"
 			buttonFont = "hoi_18mbs"
 			Orientation = center
@@ -198,68 +228,154 @@ guiTypes = {
 		}
 	}
 
-	### MAIN MENU LEFT COMMAND SIDEBAR (Full-Height Translucent Glass + Mod Emblem + PLA Status Badge)
+	### MAIN MENU LEFT COMMAND SIDEBAR - 战略指挥终端（斜切玻璃面板 + 雷达环绕国徽 + 战区快讯轮播）
 	containerWindowType = {
 		name = "mainmenu_panel_upperleft"
-		position = { x = -404 y = 0 }
+		position = { x = -420 y = 0 }
 		show_position = { x = 0 y = 0 }
 		animation_type = decelerated
 		animation_time = 650
-		size = { width = 404 height = 100% }
+		size = { width = 420 height = 100% }
 		Orientation = upper_left
 		clipping = no
 
 		background = {
-			name = "ms98_sidebar_bg"
-			quadTextureSprite = "GFX_ms98_sidebar_bg"
+			name = "ms98_mm_sidebar"
+			quadTextureSprite = "GFX_ms98_mm_sidebar"
+			alwaystransparent = yes
+		}
+
+		iconType = {
+			name = "ms98_mm_header"
+			spriteType = "GFX_ms98_mm_header"
+			position = { x = 0 y = 0 }
 			alwaystransparent = yes
 		}
 
 		iconType = {
 			name = "frontend_game_logo"
-			spriteType = "GFX_ms98_mod_logo"
-			position = { x = 18 y = 24 }
+			spriteType = "GFX_ms98_mm_emblem"
+			position = { x = 106 y = 4 }
 			alwaystransparent = yes
 		}
 
 		iconType = {
-			name = "ms98_header_divider"
-			spriteType = "GFX_ms98_menu_divider"
-			position = { x = 26 y = 272 }
+			name = "ms98_mm_title"
+			spriteType = "GFX_ms98_mm_title"
+			position = { x = 16 y = 196 }
 			alwaystransparent = yes
 		}
 
 		containerWindowType = {
-			name = "ms98_sidebar_footer"
-			position = { x = 26 y = -24 }
-			size = { width = 316 height = 60 }
+			name = "ms98_mm_flash_ticker"
+			position = { x = 34 y = -24 }
+			size = { width = 344 height = 62 }
 			Orientation = lower_left
 			origo = lower_left
+			clipping = no
 
 			iconType = {
-				name = "ms98_footer_badge"
-				spriteType = "GFX_ms98_footer_badge"
+				name = "ms98_mm_ticker"
+				spriteType = "GFX_ms98_mm_ticker_anim"
 				position = { x = 0 y = 0 }
+				alwaystransparent = yes
+			}
+
+			iconType = {
+				name = "ms98_mm_photo_print"
+				spriteType = "GFX_ms98_mm_photo_print"
+				position = { x = 0 y = -232 }
 				alwaystransparent = yes
 			}
 		}
 	}
 
-	### MAIN MENU TOP-RIGHT MOD BADGE
+	### MAIN MENU TOP-RIGHT - 东亚战区实时态势屏（动态雷达扫描）
 	containerWindowType = {
 		name = "mainmenu_panel_upperright"
 		position = { x = 0 y = 0 }
-		show_position = { x = -280 y = 0 }
+		show_position = { x = -376 y = 0 }
 		animation_type = decelerated
 		animation_time = 650
-		size = { width = 280 height = 80 }
+		size = { width = 376 height = 520 }
 		Orientation = upper_right
 		clipping = no
 
 		iconType = {
+			name = "ms98_mm_corner_tr"
+			spriteType = "GFX_ms98_mm_corner_tr"
+			position = { x = 320 y = 6 }
+			alwaystransparent = yes
+		}
+
+		iconType = {
 			name = "ms98_top_right_ribbon"
-			spriteType = "GFX_ms98_top_right_ribbon"
-			position = { x = 4 y = 18 }
+			spriteType = "GFX_ms98_mm_ribbon"
+			position = { x = 8 y = 18 }
+			alwaystransparent = yes
+		}
+
+		iconType = {
+			name = "ms98_mm_intel_panel"
+			spriteType = "GFX_ms98_mm_intel_panel"
+			position = { x = 8 y = 58 }
+			alwaystransparent = yes
+		}
+
+		iconType = {
+			name = "ms98_mm_sat_photo"
+			spriteType = "GFX_ms98_mm_sat_photo"
+			position = { x = 28 y = 98 }
+			alwaystransparent = yes
+		}
+
+		iconType = {
+			name = "ms98_mm_scan"
+			spriteType = "GFX_ms98_mm_scan_anim"
+			position = { x = 28 y = 98 }
+			alwaystransparent = yes
+		}
+
+		iconType = {
+			name = "ms98_mm_live_dot"
+			spriteType = "GFX_ms98_mm_live_dot"
+			position = { x = 296 y = 69 }
+			alwaystransparent = yes
+		}
+
+		instantTextBoxType = {
+			name = "ms98_mm_intel_1"
+			position = { x = 38 y = 404 }
+			font = "hoi_16mbs"
+			borderSize = { x = 0 y = 0 }
+			text = "MS98_MM_INTEL_1"
+			maxWidth = 300
+			maxHeight = 20
+			format = left
+			alwaystransparent = yes
+		}
+
+		instantTextBoxType = {
+			name = "ms98_mm_intel_2"
+			position = { x = 38 y = 430 }
+			font = "hoi_16mbs"
+			borderSize = { x = 0 y = 0 }
+			text = "MS98_MM_INTEL_2"
+			maxWidth = 300
+			maxHeight = 20
+			format = left
+			alwaystransparent = yes
+		}
+
+		instantTextBoxType = {
+			name = "ms98_mm_intel_3"
+			position = { x = 38 y = 456 }
+			font = "hoi_16mbs"
+			borderSize = { x = 0 y = 0 }
+			text = "MS98_MM_INTEL_3"
+			maxWidth = 300
+			maxHeight = 20
+			format = left
 			alwaystransparent = yes
 		}
 
@@ -286,14 +402,14 @@ guiTypes = {
 	### SINGLE PLAYER SUBMENU (Docked inside the same left sidebar slot)
 	containerWindowType = {
 		name = "mainmenu_single_player"
-		position = { x = 0 y = 294 }
-		size = { width = 368 height = 430 }
+		position = { x = 0 y = 340 }
+		size = { width = 420 height = 280 }
 		Orientation = upper_left
 
 		ButtonType = {
 			name = "sp_continue_button"
-			position = { x = 26 y = 0 }
-			quadTextureSprite = "GFX_ms98_menu_btn_primary"
+			position = { x = 36 y = 0 }
+			quadTextureSprite = "GFX_ms98_mm_btn_cont"
 			buttonText = "FE_CONTINUE"
 			buttonFont = "hoi_20b"
 			clicksound = click_default
@@ -303,7 +419,7 @@ guiTypes = {
 		iconType = {
 			name = "sp_continue_flag_left"
 			quadTextureSprite = "GFX_flag_small2_not_masked"
-			position = { x = 42 y = 10 }
+			position = { x = 106 y = 12 }
 			Orientation = "UPPER_LEFT"
 			alwaystransparent = yes
 		}
@@ -311,7 +427,7 @@ guiTypes = {
 		iconType = {
 			name = "sp_continue_flag_left_overlay"
 			quadTextureSprite = "GFX_flag_small2_not_masked"
-			position = { x = 42 y = 10 }
+			position = { x = 106 y = 12 }
 			Orientation = "UPPER_LEFT"
 			alwaystransparent = yes
 		}
@@ -319,7 +435,7 @@ guiTypes = {
 		iconType = {
 			name = "sp_continue_flag_right"
 			quadTextureSprite = "GFX_flag_small2_not_masked"
-			position = { x = 284 y = 10 }
+			position = { x = 286 y = 12 }
 			Orientation = "UPPER_LEFT"
 			alwaystransparent = yes
 		}
@@ -327,15 +443,15 @@ guiTypes = {
 		iconType = {
 			name = "sp_continue_flag_right_overlay"
 			quadTextureSprite = "GFX_flag_small2_not_masked"
-			position = { x = 284 y = 10 }
+			position = { x = 286 y = 12 }
 			Orientation = "UPPER_LEFT"
 			alwaystransparent = yes
 		}
 
 		ButtonType = {
 			name = "sp_new_button"
-			position = { x = 26 y = 58 }
-			quadTextureSprite = "GFX_ms98_menu_btn_primary"
+			position = { x = 36 y = 48 }
+			quadTextureSprite = "GFX_ms98_mm_btn_new"
 			buttonText = "FE_NEW"
 			buttonFont = "hoi_20b"
 			clicksound = click_default
@@ -344,8 +460,8 @@ guiTypes = {
 
 		ButtonType = {
 			name = "sp_load_button"
-			position = { x = 26 y = 116 }
-			quadTextureSprite = "GFX_ms98_menu_btn"
+			position = { x = 36 y = 96 }
+			quadTextureSprite = "GFX_ms98_mm_btn_load"
 			buttonText = "MENU_BAR_LOAD"
 			buttonFont = "hoi_18mbs"
 			clicksound = click_default
@@ -354,8 +470,8 @@ guiTypes = {
 
 		ButtonType = {
 			name = "sp_tutorial_button"
-			position = { x = 26 y = 166 }
-			quadTextureSprite = "GFX_ms98_menu_btn"
+			position = { x = 36 y = 144 }
+			quadTextureSprite = "GFX_ms98_mm_btn_tut"
 			buttonText = "FE_TUTORIAL"
 			buttonFont = "hoi_18mbs"
 			clicksound = click_default
@@ -364,15 +480,15 @@ guiTypes = {
 
 		iconType = {
 			name = "ms98_sp_divider"
-			spriteType = "GFX_ms98_menu_divider"
-			position = { x = 26 y = 220 }
+			spriteType = "GFX_ms98_mm_divider"
+			position = { x = 36 y = 194 }
 			alwaystransparent = yes
 		}
 
 		ButtonType = {
 			name = "sp_back_button"
-			position = { x = 26 y = 242 }
-			quadTextureSprite = "GFX_ms98_menu_btn"
+			position = { x = 36 y = 210 }
+			quadTextureSprite = "GFX_ms98_mm_btn_back"
 			buttonText = "BACK"
 			buttonFont = "hoi_18mbs"
 			clicksound = click_close
@@ -381,22 +497,22 @@ guiTypes = {
 		}
 	}
 
-	### MAIN MENU BUTTON COLUMN (Docked inside the left command sidebar)
+	### MAIN MENU BUTTON COLUMN - 指令序列（每个按钮独立图标 + 作战代号）
 	containerWindowType = {
 		name = "mainmenu_panel_bottom"
-		position = { x = 0 y = 294 }
-		size = { width = 368 height = 450 }
+		position = { x = 0 y = 340 }
+		size = { width = 420 height = 400 }
 		Orientation = upper_left
 
 		positionType = {
 			name = "subscription_size"
-			position = { x = 368 y = 450 }
+			position = { x = 420 y = 400 }
 		}
 
 		ButtonType = {
 			name = "single_player_button"
-			position = { x = 26 y = 0 }
-			quadTextureSprite = "GFX_ms98_menu_btn_primary"
+			position = { x = 36 y = 0 }
+			quadTextureSprite = "GFX_ms98_mm_btn_sp"
 			font = "hoi_20b"
 			text = "FE_SINGLE_PLAYER"
 			clicksound = click_default
@@ -405,15 +521,15 @@ guiTypes = {
 
 		ButtonType = {
 			name = "multi_player_button"
-			position = { x = 26 y = 58 }
-			quadTextureSprite = "GFX_ms98_menu_btn"
+			position = { x = 36 y = 48 }
+			quadTextureSprite = "GFX_ms98_mm_btn_mp"
 			font = "hoi_18mbs"
 			text = "FE_MULTI_PLAYER"
 			clicksound = click_default
 			oversound = ui_menu_over
 		}
 
-		@warn_icon_x = 310
+		@warn_icon_x = 318
 		iconType = {
 			name = "single_player_button_warn"
 			position = { x = @warn_icon_x y = 10 }
@@ -422,8 +538,8 @@ guiTypes = {
 
 		ButtonType = {
 			name = "settings_button"
-			position = { x = 26 y = 108 }
-			quadTextureSprite = "GFX_ms98_menu_btn"
+			position = { x = 36 y = 96 }
+			quadTextureSprite = "GFX_ms98_mm_btn_opt"
 			buttonText = "OPTIONS"
 			buttonFont = "hoi_18mbs"
 			clicksound = click_default
@@ -432,8 +548,8 @@ guiTypes = {
 
 		buttonType = {
 			name = "career_profile_button"
-			position = { x = 26 y = 158 }
-			quadTextureSprite = "GFX_ms98_menu_btn"
+			position = { x = 36 y = 144 }
+			quadTextureSprite = "GFX_ms98_mm_btn_career"
 			buttonText = "MENU_BAR_CAREER_PROFILE"
 			buttonFont = "hoi_18mbs"
 			clicksound = click_default
@@ -442,17 +558,17 @@ guiTypes = {
 
 		iconType = {
 			name = "career_profile_button_star"
-			position = { x = -46 y = 178 }
+			position = { x = 316 y = 166 }
 			spriteType = "GFX_icon_best_in_career"
 			centerposition = yes
-			orientation = upper_right
+			orientation = upper_left
 			alwaysTransparent = yes
 		}
 
 		buttonType = {
 			name = "friends_button"
-			position = { x = 26 y = 208 }
-			quadTextureSprite = "GFX_ms98_menu_btn"
+			position = { x = 36 y = 192 }
+			quadTextureSprite = "GFX_ms98_mm_btn_friends"
 			buttonText = "MENU_BAR_FRIENDS"
 			buttonFont = "hoi_18mbs"
 			clicksound = click_default
@@ -461,8 +577,8 @@ guiTypes = {
 
 		ButtonType = {
 			name = "credits_button"
-			position = { x = 26 y = 258 }
-			quadTextureSprite = "GFX_ms98_menu_btn"
+			position = { x = 36 y = 240 }
+			quadTextureSprite = "GFX_ms98_mm_btn_credits"
 			buttonText = "FE_CREDITS"
 			buttonFont = "hoi_18mbs"
 			clicksound = click_default
@@ -471,23 +587,23 @@ guiTypes = {
 
 		iconType = {
 			name = "ms98_exit_divider"
-			position = { x = 26 y = 310 }
-			spriteType = "GFX_ms98_menu_divider"
+			position = { x = 36 y = 290 }
+			spriteType = "GFX_ms98_mm_divider"
 			alwaystransparent = yes
 		}
 
 		ButtonType = {
 			name = "nudge_button"
 			position = { x = -2500 y = -2500 }
-			quadTextureSprite = "GFX_ms98_menu_btn"
+			quadTextureSprite = "GFX_ms98_mm_btn_mp"
 			buttonText = "Nudge!"
 			buttonFont = "hoi_18mbs"
 		}
 
 		ButtonType = {
 			name = "exit_button"
-			position = { x = 26 y = 332 }
-			quadTextureSprite = "GFX_ms98_menu_btn"
+			position = { x = 36 y = 306 }
+			quadTextureSprite = "GFX_ms98_mm_btn_exit"
 			font = "hoi_18mbs"
 			text = "FE_EXIT"
 			clicksound = click_default
@@ -496,19 +612,19 @@ guiTypes = {
 
 		instantTextBoxType = {
 			name = "version_label"
-			position = { x = 26 y = 390 }
+			position = { x = 36 y = 362 }
 			textureFile = ""
 			font = "hoi_16mbs"
 			borderSize = { x = 0 y = 0 }
 			text = "ALPHA"
 			format = centre
-			maxWidth = 316
+			maxWidth = 340
 			maxHeight = 24
 		}
 
 		positionType = {
 			name = "version_label_subscription_position"
-			position = { x = 26 y = 390 }
+			position = { x = 36 y = 362 }
 		}
 
 		# Subscription banners preserved off-screen so active subscription never clutters sidebar

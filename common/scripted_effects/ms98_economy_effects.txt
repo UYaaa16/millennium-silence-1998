@@ -414,6 +414,36 @@ ms98_governance_init_country = {
 }
 
 ms98_calculate_gdp = {
+	# MS98 经济建筑计数（开发区 / 自贸港 / 税务稽查中心 / 国有银行）
+	hidden_effect = {
+		set_variable = { ms98_bld_ez = 0 }
+		set_variable = { ms98_bld_ftz = 0 }
+		set_variable = { ms98_bld_tax = 0 }
+		set_variable = { ms98_bld_bank = 0 }
+		every_controlled_state = {
+			add_to_variable = { PREV.ms98_bld_ez = building_level@ms98_economic_zone }
+			add_to_variable = { PREV.ms98_bld_ftz = building_level@ms98_free_trade_port }
+			add_to_variable = { PREV.ms98_bld_tax = building_level@ms98_tax_bureau }
+			add_to_variable = { PREV.ms98_bld_bank = building_level@ms98_state_bank }
+		}
+		# 加成百分比（供经济面板显示）
+		set_variable = { ms98_bld_ez_pct = ms98_bld_ez }
+		multiply_variable = { ms98_bld_ez_pct = 2 }
+		clamp_variable = { var = ms98_bld_ez_pct min = 0 max = 30 }
+		set_variable = { ms98_bld_ftz_pct = ms98_bld_ftz }
+		multiply_variable = { ms98_bld_ftz_pct = 5 }
+		clamp_variable = { var = ms98_bld_ftz_pct min = 0 max = 50 }
+		set_variable = { ms98_bld_tax_pct = ms98_bld_tax }
+		multiply_variable = { ms98_bld_tax_pct = 3 }
+		clamp_variable = { var = ms98_bld_tax_pct min = 0 max = 30 }
+		set_variable = { ms98_bld_bank_pct = ms98_bld_bank }
+		multiply_variable = { ms98_bld_bank_pct = 8 }
+		clamp_variable = { var = ms98_bld_bank_pct min = 0 max = 50 }
+		set_variable = { ms98_bld_bank_civ_pct = ms98_bld_bank }
+		multiply_variable = { ms98_bld_bank_civ_pct = 2 }
+		clamp_variable = { var = ms98_bld_bank_civ_pct min = 0 max = 20 }
+	}
+
 	# Split controlled domestic civilian factories (50B) vs trade-derived civilian factories (5B, 0.1x)
 	hidden_effect = {
 		set_variable = { ms98_dom_civ_count = 0 }
@@ -576,6 +606,12 @@ ms98_calculate_gdp = {
 		add_to_temp_variable = { t_mwto_gdp = 1.0 }
 		multiply_variable = { ms98_gdp_total_mult = t_mwto_gdp }
 	}
+
+	# 8. 经济技术开发区：每级 GDP +2%（上限 +30%）
+	set_temp_variable = { t_ez_mult = ms98_bld_ez_pct }
+	multiply_temp_variable = { t_ez_mult = 0.01 }
+	add_to_temp_variable = { t_ez_mult = 1.0 }
+	multiply_variable = { ms98_gdp_total_mult = t_ez_mult }
 
 	multiply_variable = { ms98_gdp = ms98_gdp_total_mult }
 	round_variable = ms98_gdp
@@ -839,6 +875,11 @@ ms98_econ_recalculate = {
 	else = {
 		multiply_variable = { ms98_tax_income = 0.011 }
 	}
+	# 国家税务稽查中心：每座税收 +3%（上限 +30%）
+	set_temp_variable = { t_tax_mult = ms98_bld_tax_pct }
+	multiply_temp_variable = { t_tax_mult = 0.01 }
+	add_to_temp_variable = { t_tax_mult = 1.0 }
+	multiply_variable = { ms98_tax_income = t_tax_mult }
 
 	# 3. Trade Income (linked to Trade Law; trade-derived civs count at 0.1x to prevent loop inflation)
 	set_variable = { ms98_trade_income = ms98_trade_civ_count }
@@ -867,6 +908,15 @@ ms98_econ_recalculate = {
 		}
 		add_to_variable = { ms98_trade_income = ms98_mwto_trade_income }
 	}
+
+	# 自由贸易港：每级外贸收入 +5%（上限 +50%），另每级固定 +0.25B/月
+	set_temp_variable = { t_ftz_mult = ms98_bld_ftz_pct }
+	multiply_temp_variable = { t_ftz_mult = 0.01 }
+	add_to_temp_variable = { t_ftz_mult = 1.0 }
+	multiply_variable = { ms98_trade_income = t_ftz_mult }
+	set_temp_variable = { t_ftz_flat = ms98_bld_ftz }
+	multiply_temp_variable = { t_ftz_flat = 0.25 }
+	add_to_variable = { ms98_trade_income = t_ftz_flat }
 
 	set_variable = { ms98_monthly_income = ms98_tax_income }
 	add_to_variable = { ms98_monthly_income = ms98_trade_income }
@@ -903,6 +953,16 @@ ms98_econ_recalculate = {
 
 	set_variable = { ms98_interest_expense = ms98_debt }
 	multiply_variable = { ms98_interest_expense = 0.005 }
+
+	# 国有商业银行：每座国债利息 -8%（上限 -50%）、民生公共支出 -2%（上限 -20%）
+	set_temp_variable = { t_bank_mult = ms98_bld_bank_pct }
+	multiply_temp_variable = { t_bank_mult = -0.01 }
+	add_to_temp_variable = { t_bank_mult = 1.0 }
+	multiply_variable = { ms98_interest_expense = t_bank_mult }
+	set_temp_variable = { t_bank_civ_mult = ms98_bld_bank_civ_pct }
+	multiply_temp_variable = { t_bank_civ_mult = -0.01 }
+	add_to_temp_variable = { t_bank_civ_mult = 1.0 }
+	multiply_variable = { ms98_civ_expense = t_bank_civ_mult }
 
 	set_variable = { ms98_monthly_expense = ms98_mil_expense }
 	add_to_variable = { ms98_monthly_expense = ms98_civ_expense }

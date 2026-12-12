@@ -1,0 +1,39 @@
+# 第一战战报：战败进度分级与战败线提示（显示于 ms98_war1_theater_category 描述）
+defined_text = {
+	name = GetMs98War1DefeatLevel
+	text = {
+		trigger = {
+			check_variable = { var = global.ms98_war1_defeat_progress_pct value = 80 compare = greater_than_or_equals }
+		}
+		localization_key = MS98_WAR1_DEFEAT_LEVEL_CRITICAL
+	}
+	text = {
+		trigger = {
+			check_variable = { var = global.ms98_war1_defeat_progress_pct value = 50 compare = greater_than_or_equals }
+		}
+		localization_key = MS98_WAR1_DEFEAT_LEVEL_SEVERE
+	}
+	text = {
+		trigger = {
+			check_variable = { var = global.ms98_war1_defeat_progress_pct value = 25 compare = greater_than_or_equals }
+		}
+		localization_key = MS98_WAR1_DEFEAT_LEVEL_STRAINED
+	}
+	text = {
+		localization_key = MS98_WAR1_DEFEAT_LEVEL_STABLE
+	}
+}
+
+defined_text = {
+	name = GetMs98War1DefeatLineNote
+	text = {
+		trigger = {
+			NOT = { controls_state = 608 }
+			NOT = { controls_state = 716 }
+		}
+		localization_key = MS98_WAR1_DEFEAT_LINE_LOWERED
+	}
+	text = {
+		localization_key = MS98_WAR1_DEFEAT_LINE_NORMAL
+	}
+}

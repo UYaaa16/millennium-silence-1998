@@ -1117,6 +1117,7 @@ ms98_mwto_recalculate = {
 					limit = { NOT = { has_dynamic_modifier = { modifier = ms98_mwto_trade_bloc_dm } } }
 					add_dynamic_modifier = { modifier = ms98_mwto_trade_bloc_dm }
 				}
+				force_update_dynamic_modifier = yes
 			}
 		}
 	}
@@ -1158,4 +1159,25 @@ ms98_mwto_boost_friendly_neutrals_4 = {
 	if = { limit = { check_variable = { var = global.ms98_ga_score_ARG value = 15 compare = greater_than_or_equals } check_variable = { var = global.ms98_ga_score_ARG value = 100 compare = less_than } } add_to_variable = { global.ms98_ga_score_ARG = 4 } }
 	if = { limit = { check_variable = { var = global.ms98_ga_score_MEX value = 15 compare = greater_than_or_equals } check_variable = { var = global.ms98_ga_score_MEX value = 100 compare = less_than } } add_to_variable = { global.ms98_ga_score_MEX = 4 } }
 	if = { limit = { check_variable = { var = global.ms98_ga_score_CAN value = 15 compare = greater_than_or_equals } check_variable = { var = global.ms98_ga_score_CAN value = 100 compare = less_than } } add_to_variable = { global.ms98_ga_score_CAN = 4 } }
+}
+
+# 多极世贸：与 FROM（目标中立国）签署最惠国贸易协定（决议立即生效与旧存档倒计时到期共用）
+ms98_mwto_sign_neutral_trade_with_from = {
+	FROM = {
+		clr_country_flag = ms98_mwto_neutral_trade_pending
+		set_country_flag = ms98_mwto_neutral_trade_signed
+		ms98_mwto_boost_target_swing_8 = yes
+		add_opinion_modifier = { target = PRC modifier = ms98_op_mwto_trade_pact }
+		add_opinion_modifier = { target = PRC modifier = ms98_op_mwto_trade_flow }
+	}
+	PRC = {
+		add_opinion_modifier = { target = FROM modifier = ms98_op_mwto_trade_pact }
+		add_opinion_modifier = { target = FROM modifier = ms98_op_mwto_trade_flow }
+		add_to_variable = { ms98_treasury = 12 }
+	}
+	ms98_ga_recalculate_all = yes
+	ms98_ga_check_all_thresholds = yes
+	ms98_ga_recalculate_all = yes
+	ms98_econ_recalculate = yes
+	custom_effect_tooltip = ms98_mwto_sign_neutral_trade_tt
 }

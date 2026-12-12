@@ -229,7 +229,6 @@ ms98_ga_trade_category = {
 				has_capitulated = no
 				NOT = { has_war_with = PRC }
 				NOT = { has_country_flag = ms98_mwto_neutral_trade_signed }
-				NOT = { has_country_flag = ms98_mwto_neutral_trade_pending }
 				ms98_mwto_target_is_eligible_neutral = yes
 			}
 		}
@@ -249,34 +248,18 @@ ms98_ga_trade_category = {
 		}
 
 		cost = 15
-		days_remove = 10
 
+		# 点击即生效：旧版 10 天倒计时期间 pending 标记会让 target_trigger 失效，决议被撤销、签约不生效
 		complete_effect = {
-			FROM = { set_country_flag = ms98_mwto_neutral_trade_pending }
+			ms98_mwto_sign_neutral_trade_with_from = yes
 		}
 
-		cancel_effect = {
-			FROM = { clr_country_flag = ms98_mwto_neutral_trade_pending }
-		}
-
+		# 兼容旧存档：旧版点击后仍在倒计时的决议到期时补发签约（新版点击不会走到这里）
 		remove_effect = {
-			FROM = {
-				clr_country_flag = ms98_mwto_neutral_trade_pending
-				set_country_flag = ms98_mwto_neutral_trade_signed
-				ms98_mwto_boost_target_swing_8 = yes
-				add_opinion_modifier = { target = PRC modifier = ms98_op_mwto_trade_pact }
-				add_opinion_modifier = { target = PRC modifier = ms98_op_mwto_trade_flow }
+			if = {
+				limit = { FROM = { NOT = { has_country_flag = ms98_mwto_neutral_trade_signed } } }
+				ms98_mwto_sign_neutral_trade_with_from = yes
 			}
-			PRC = {
-				add_opinion_modifier = { target = FROM modifier = ms98_op_mwto_trade_pact }
-				add_opinion_modifier = { target = FROM modifier = ms98_op_mwto_trade_flow }
-				add_to_variable = { ms98_treasury = 12 }
-			}
-			ms98_ga_recalculate_all = yes
-			ms98_ga_check_all_thresholds = yes
-			ms98_ga_recalculate_all = yes
-			ms98_econ_recalculate = yes
-			custom_effect_tooltip = ms98_mwto_sign_neutral_trade_tt
 		}
 
 		ai_will_do = { factor = 80 }

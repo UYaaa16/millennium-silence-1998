@@ -1,0 +1,230 @@
+add_namespace = ms98_rus_euro
+
+# =====================================================================
+# 欧罗巴红色斗争：邀约 / 回复 / 新闻
+#   邀约事件：ROOT = 被邀请国，FROM = 红色俄罗斯
+#   回复事件：ROOT = 红色俄罗斯，FROM = 被邀请国
+# =====================================================================
+
+# 1. 哈萨克斯坦：莫斯科的邀约（20% 接受 / 80% 拒绝）
+country_event = {
+	id = ms98_rus_euro.1
+	title = ms98_rus_euro.1.t
+	desc = ms98_rus_euro.1.d
+	picture = GFX_report_event_ms98_reportfit_world_kremlin_eve
+	is_triggered_only = yes
+
+	option = {
+		name = ms98_rus_euro.1.a
+		ai_chance = { factor = 20 }
+		ms98_red_euro_convert_red = yes
+		ms98_red_euro_join_moscow_pact = yes
+		FROM = { country_event = { id = ms98_rus_euro.2 } }
+	}
+	option = {
+		name = ms98_rus_euro.1.b
+		ai_chance = { factor = 80 }
+		FROM = { country_event = { id = ms98_rus_euro.4 } }
+	}
+}
+
+# 2. 红色俄罗斯：对方接受邀约
+country_event = {
+	id = ms98_rus_euro.2
+	title = ms98_rus_euro.2.t
+	desc = ms98_rus_euro.2.d
+	picture = GFX_report_event_ms98_parade50
+	is_triggered_only = yes
+
+	option = {
+		name = ms98_rus_euro.2.a
+		add_political_power = 25
+	}
+}
+
+# 3. 中亚四国：莫斯科的邀约（40% 接受 / 60% 拒绝）
+country_event = {
+	id = ms98_rus_euro.3
+	title = ms98_rus_euro.3.t
+	desc = ms98_rus_euro.3.d
+	picture = GFX_report_event_ms98_reportfit_world_kremlin_eve
+	is_triggered_only = yes
+
+	option = {
+		name = ms98_rus_euro.3.a
+		ai_chance = { factor = 40 }
+		ms98_red_euro_convert_red = yes
+		ms98_red_euro_join_moscow_pact = yes
+		FROM = { country_event = { id = ms98_rus_euro.2 } }
+	}
+	option = {
+		name = ms98_rus_euro.3.b
+		ai_chance = { factor = 60 }
+		FROM = { country_event = { id = ms98_rus_euro.4 } }
+	}
+}
+
+# 4. 红色俄罗斯：对方拒绝 —— 获得傀儡战争目标
+country_event = {
+	id = ms98_rus_euro.4
+	title = ms98_rus_euro.4.t
+	desc = ms98_rus_euro.4.d
+	picture = GFX_report_event_ms98_reportfit_news_rus_nato
+	is_triggered_only = yes
+
+	option = {
+		name = ms98_rus_euro.4.a
+		FROM = { ms98_red_euro_mark_target = yes }
+		if = {
+			limit = { FROM = { tag = KAZ } }
+			set_global_flag = ms98_eu_kaz_refused
+			ms98_eu_vigilance_add_10 = yes
+			custom_effect_tooltip = SOV_red_euro_kaz_war_vigilance_tt
+		}
+		else_if = {
+			limit = { FROM = { OR = { tag = UZB tag = KYR tag = TAJ tag = TMS } } }
+			ms98_eu_vigilance_add_5 = yes
+		}
+		else = {
+			custom_effect_tooltip = SOV_red_euro_baltic_war_vigilance_tt
+		}
+		custom_effect_tooltip = SOV_red_euro_surrender_puppet_tt
+	}
+}
+
+# 5. 波罗的海国家：莫斯科的谈判（新生红色派，20% 接受 / 80% 拒绝）
+country_event = {
+	id = ms98_rus_euro.5
+	title = ms98_rus_euro.5.t
+	desc = ms98_rus_euro.5.d
+	picture = GFX_report_event_ms98_reportfit_world_kremlin_eve
+	is_triggered_only = yes
+
+	option = {
+		name = ms98_rus_euro.5.a
+		ai_chance = { factor = 20 }
+		ms98_red_euro_convert_red = yes
+		ms98_red_euro_join_moscow_pact = yes
+		FROM = { country_event = { id = ms98_rus_euro.2 } }
+	}
+	option = {
+		name = ms98_rus_euro.5.b
+		ai_chance = { factor = 80 }
+		FROM = { country_event = { id = ms98_rus_euro.4 } }
+	}
+}
+
+# 10. 白俄罗斯：卢卡申科举起红旗
+country_event = {
+	id = ms98_rus_euro.10
+	title = ms98_rus_euro.10.t
+	desc = ms98_rus_euro.10.d
+	picture = GFX_report_event_ms98_parade50
+	is_triggered_only = yes
+
+	option = {
+		name = ms98_rus_euro.10.a
+		add_stability = 0.05
+	}
+}
+
+# 20. 立陶宛：波兰提议联合向联合国申请托管加里宁格勒（ROOT = 立陶宛，FROM = 波兰）
+country_event = {
+	id = ms98_rus_euro.20
+	title = ms98_rus_euro.20.t
+	desc = ms98_rus_euro.20.d
+	picture = GFX_report_event_ms98_reportfit_world_nato_east
+	is_triggered_only = yes
+
+	option = {
+		name = ms98_rus_euro.20.a
+		ai_chance = { factor = 100 }
+		ms98_kal_un_take_over = yes
+	}
+	option = {
+		name = ms98_rus_euro.20.b
+		ai_chance = { factor = 0 }
+		FROM = { add_political_power = 50 }
+	}
+}
+
+# 21. 全球新闻：联合国接管加里宁格勒
+news_event = {
+	id = ms98_rus_euro.21
+	title = ms98_rus_euro.21.t
+	desc = ms98_rus_euro.21.d
+	picture = GFX_report_event_ms98_world_nato_east
+	major = yes
+	is_triggered_only = yes
+
+	option = {
+		name = ms98_rus_euro.21.a
+	}
+}
+
+# 30. 全球新闻：外高加索苏维埃联邦社会主义共和国成立
+news_event = {
+	id = ms98_rus_euro.30
+	title = ms98_rus_euro.30.t
+	desc = ms98_rus_euro.30.d
+	picture = GFX_report_event_ms98_newsfit_parade50
+	major = yes
+	is_triggered_only = yes
+
+	option = {
+		name = ms98_rus_euro.30.a
+	}
+}
+
+# 31. 全球新闻：波罗的海苏维埃联盟成立
+news_event = {
+	id = ms98_rus_euro.31
+	title = ms98_rus_euro.31.t
+	desc = ms98_rus_euro.31.d
+	picture = GFX_report_event_ms98_newsfit_parade50
+	major = yes
+	is_triggered_only = yes
+
+	option = {
+		name = ms98_rus_euro.31.a
+	}
+}
+
+# 40. 全球新闻：欧洲防卫公约成立（欧盟警惕度 >= 60）
+news_event = {
+	id = ms98_rus_euro.40
+	title = ms98_rus_euro.40.t
+	desc = ms98_rus_euro.40.d
+	picture = GFX_report_event_ms98_world_euro_launch
+	major = yes
+	is_triggered_only = yes
+
+	option = {
+		name = ms98_rus_euro.40.a
+		trigger = { NOT = { has_country_flag = ms98_sov_red_struggle_active } }
+	}
+	option = {
+		name = ms98_rus_euro.40.b
+		trigger = { has_country_flag = ms98_sov_red_struggle_active }
+	}
+}
+
+# 41. 东欧国家：欧洲防卫公约的邀请（欧盟警惕度 >= 80）
+country_event = {
+	id = ms98_rus_euro.41
+	title = ms98_rus_euro.41.t
+	desc = ms98_rus_euro.41.d
+	picture = GFX_report_event_ms98_reportfit_world_euro_launch
+	is_triggered_only = yes
+
+	option = {
+		name = ms98_rus_euro.41.a
+		ai_chance = { factor = 85 }
+		trigger = { has_global_flag = ms98_edp_formed }
+		ms98_eu_edp_join = yes
+	}
+	option = {
+		name = ms98_rus_euro.41.b
+		ai_chance = { factor = 15 }
+	}
+}

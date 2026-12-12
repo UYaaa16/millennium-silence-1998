@@ -54,7 +54,7 @@ buildings = {
 
 	arms_factory = {
 		show_on_map = 6
-		base_cost = 35000
+		base_cost = 60000
 		base_cost_conversion = 20000
 		military_production = 1
 		disabled_in_dmz = yes
@@ -69,7 +69,7 @@ buildings = {
 
 	industrial_complex = {
 		show_on_map = 6
-		base_cost = 50000
+		base_cost = 72000
 		base_cost_conversion = 40000
 		general_production = 1
 		icon_frame = 1
@@ -721,6 +721,178 @@ buildings = {
 		}
 		state_modifiers = {
 			local_resource_gain_efficiency_per_infrastructure = 0.10
+		}
+	}
+
+	#### MS98 新功能建筑（图标帧 32-36，均不在地图上显示模型）
+
+	# 国家数据中心：互联网主干网 / 万亿次超算 / 移动云 三项科技各解锁 1 级
+	ms98_data_center = {
+		base_cost = 36000
+		icon_frame = 32
+		value = 3
+		show_on_map = 0
+		show_modifier = yes
+		disabled_in_dmz = yes
+		infrastructure_construction_effect = yes
+		level_cap = {
+			state_max = 3
+		}
+		country_modifiers = {
+			modifiers = {
+				research_speed_factor = 0.004
+				decryption_factor = 0.01
+			}
+		}
+	}
+
+	# C4ISR 联合指挥节点：光纤指挥网科技解锁，每地区 1 座
+	ms98_c4isr_node = {
+		base_cost = 48000
+		icon_frame = 33
+		value = 3
+		show_on_map = 0
+		show_modifier = yes
+		disabled_in_dmz = yes
+		infrastructure_construction_effect = yes
+		level_cap = {
+			state_max = 1
+		}
+		state_modifiers = {
+			army_speed_factor_for_controller = 0.10
+			local_supplies_for_controller = 1
+		}
+		country_modifiers = {
+			modifiers = {
+				planning_speed = 0.005
+				encryption_factor = 0.01
+			}
+		}
+	}
+
+	# 半导体晶圆厂：占用工业槽位，计算机科技逐级解锁（最多 3 级）
+	ms98_wafer_fab = {
+		base_cost = 52800
+		icon_frame = 34
+		value = 6
+		show_on_map = 0
+		show_modifier = yes
+		disabled_in_dmz = yes
+		infrastructure_construction_effect = yes
+		affects_energy = yes
+		level_cap = {
+			shares_slots = yes
+			state_max = 3
+		}
+		country_modifiers = {
+			modifiers = {
+				industrial_capacity_factory = 0.004
+				production_factory_efficiency_gain_factor = 0.005
+				research_speed_factor = 0.002
+			}
+		}
+	}
+
+	# 北斗卫星地面站：北斗导航 / 低轨卫星网 科技各解锁 1 级
+	ms98_satellite_station = {
+		base_cost = 28800
+		icon_frame = 35
+		value = 2
+		show_on_map = 0
+		show_modifier = yes
+		disabled_in_dmz = yes
+		infrastructure_construction_effect = yes
+		level_cap = {
+			state_max = 2
+		}
+		country_modifiers = {
+			modifiers = {
+				army_intel_factor = 0.02
+				navy_intel_factor = 0.02
+				airforce_intel_factor = 0.02
+			}
+		}
+	}
+
+	# 高铁枢纽站：完成国策「高速铁路规划」后解锁（隐藏科技 ms98_bld_hsr_hub_tech）
+	ms98_hsr_hub = {
+		base_cost = 43200
+		icon_frame = 36
+		value = 3
+		show_on_map = 0
+		show_modifier = yes
+		hide_if_missing_tech = yes
+		infrastructure_construction_effect = yes
+		level_cap = {
+			state_max = 1
+		}
+		state_modifiers = {
+			local_supplies = 2
+			army_speed_factor_for_controller = 0.10
+			state_production_speed_buildings_factor = 0.10
+			local_resources_factor = 0.05
+		}
+	}
+
+	#### MS98 经济建筑（图标帧 37-40）：开局即可建造，收益直接计入国民经济面板（见 ms98_economy_effects.txt）
+
+	# 经济技术开发区：每级名义 GDP +2%（全国合计上限 +30%）
+	ms98_economic_zone = {
+		base_cost = 43200
+		icon_frame = 37
+		value = 4
+		show_on_map = 0
+		show_modifier = yes
+		disabled_in_dmz = yes
+		infrastructure_construction_effect = yes
+		level_cap = {
+			state_max = 2
+		}
+		state_modifiers = {
+			local_resources_factor = 0.05
+		}
+	}
+
+	# 自由贸易港：仅沿海地区；每级外贸收入 +5%（上限 +50%）并额外 +0.25B/月
+	ms98_free_trade_port = {
+		base_cost = 36000
+		icon_frame = 38
+		value = 4
+		show_on_map = 0
+		show_modifier = yes
+		only_costal = yes
+		disabled_in_dmz = yes
+		infrastructure_construction_effect = yes
+		level_cap = {
+			state_max = 2
+		}
+	}
+
+	# 国家税务稽查中心：每座税收 +3%（上限 +30%）
+	ms98_tax_bureau = {
+		base_cost = 24000
+		icon_frame = 39
+		value = 3
+		show_on_map = 0
+		show_modifier = yes
+		disabled_in_dmz = yes
+		infrastructure_construction_effect = yes
+		level_cap = {
+			state_max = 1
+		}
+	}
+
+	# 国有商业银行：每座国债利息 -8%（上限 -50%）、民生公共支出 -2%（上限 -20%）
+	ms98_state_bank = {
+		base_cost = 28800
+		icon_frame = 40
+		value = 3
+		show_on_map = 0
+		show_modifier = yes
+		disabled_in_dmz = yes
+		infrastructure_construction_effect = yes
+		level_cap = {
+			state_max = 1
 		}
 	}
 }

@@ -315,7 +315,7 @@ focus_tree = {
 		icon = GFX_ms98_focus_sov_red_pol_cells
 		prerequisite = { focus = SOV_red_peoples_dream }
 		relative_position_id = SOV_red_peoples_dream
-		x = -6
+		x = -8
 		y = 1
 		cost = 5
 		ai_will_do = { factor = 140 }
@@ -335,7 +335,7 @@ focus_tree = {
 		icon = GFX_ms98_focus_sov_red_pol_vertical
 		prerequisite = { focus = SOV_red_pol_party_cells }
 		relative_position_id = SOV_red_peoples_dream
-		x = -6
+		x = -11
 		y = 2
 		cost = 5
 		ai_will_do = { factor = 140 }
@@ -353,10 +353,10 @@ focus_tree = {
 	focus = {
 		id = SOV_red_pol_workers_militia
 		icon = GFX_ms98_focus_sov_red_cw_barricade
-		prerequisite = { focus = SOV_red_pol_local_soviets }
+		prerequisite = { focus = SOV_red_pol_party_cells }
 		relative_position_id = SOV_red_peoples_dream
-		x = -6
-		y = 3
+		x = -5
+		y = 2
 		cost = 5
 		ai_will_do = { factor = 140 }
 		available = { has_government = communism }
@@ -373,10 +373,10 @@ focus_tree = {
 	focus = {
 		id = SOV_red_pol_ration_relief
 		icon = GFX_ms98_focus_sov_ruble_stabilization
-		prerequisite = { focus = SOV_red_pol_workers_militia }
+		prerequisite = { focus = SOV_red_pol_party_cells }
 		relative_position_id = SOV_red_peoples_dream
-		x = -6
-		y = 4
+		x = -9
+		y = 2
 		cost = 5
 		ai_will_do = { factor = 140 }
 		available = { has_government = communism }
@@ -393,10 +393,10 @@ focus_tree = {
 	focus = {
 		id = SOV_red_pol_oligarch_trials
 		icon = GFX_ms98_focus_sov_reclaim_oligarch_assets
-		prerequisite = { focus = SOV_red_pol_ration_relief }
+		prerequisite = { focus = SOV_red_pol_party_cells }
 		relative_position_id = SOV_red_peoples_dream
-		x = -6
-		y = 5
+		x = -7
+		y = 2
 		cost = 5
 		ai_will_do = { factor = 140 }
 		available = { has_government = communism }
@@ -414,9 +414,12 @@ focus_tree = {
 		id = SOV_red_pol_all_russian_congress
 		icon = GFX_ms98_focus_sov_duma_crisis
 		prerequisite = { focus = SOV_red_pol_oligarch_trials }
+		prerequisite = { focus = SOV_red_pol_local_soviets }
+		prerequisite = { focus = SOV_red_pol_ration_relief }
+		prerequisite = { focus = SOV_red_pol_workers_militia }
 		relative_position_id = SOV_red_peoples_dream
-		x = -6
-		y = 6
+		x = -8
+		y = 3
 		cost = 5
 		ai_will_do = { factor = 140 }
 		available = { has_government = communism }
@@ -436,8 +439,8 @@ focus_tree = {
 		icon = GFX_ms98_focus_sov_red_pol_purge
 		prerequisite = { focus = SOV_red_pol_all_russian_congress }
 		relative_position_id = SOV_red_peoples_dream
-		x = -6
-		y = 7
+		x = -9
+		y = 4
 		cost = 5
 		ai_will_do = { factor = 140 }
 		available = { has_government = communism }
@@ -458,10 +461,10 @@ focus_tree = {
 	focus = {
 		id = SOV_red_pol_party_leadership
 		icon = GFX_ms98_focus_sov_kremlin_handover
-		prerequisite = { focus = SOV_red_pol_end_faction_war }
+		prerequisite = { focus = SOV_red_pol_all_russian_congress }
 		relative_position_id = SOV_red_peoples_dream
-		x = -6
-		y = 8
+		x = -7
+		y = 4
 		cost = 5
 		ai_will_do = { factor = 140 }
 		available = { has_government = communism }
@@ -483,9 +486,10 @@ focus_tree = {
 		id = SOV_red_pol_red_road_debate
 		icon = GFX_ms98_focus_sov_kremlin_crossroads
 		prerequisite = { focus = SOV_red_pol_party_leadership }
+		prerequisite = { focus = SOV_red_pol_end_faction_war }
 		relative_position_id = SOV_red_peoples_dream
-		x = -6
-		y = 9
+		x = -8
+		y = 5
 		cost = 5
 		ai_will_do = { factor = 140 }
 		available = { has_government = communism }
@@ -511,8 +515,8 @@ focus_tree = {
 		prerequisite = { focus = SOV_red_pol_red_road_debate }
 		mutually_exclusive = { focus = SOV_red_pol_new_red_dream }
 		relative_position_id = SOV_red_peoples_dream
-		x = -7
-		y = 10
+		x = -10
+		y = 6
 		cost = 5
 		ai_will_do = { factor = 140 }
 		available = { has_government = communism }
@@ -532,8 +536,8 @@ focus_tree = {
 		prerequisite = { focus = SOV_red_pol_red_road_debate }
 		mutually_exclusive = { focus = SOV_red_pol_return_to_ussr }
 		relative_position_id = SOV_red_peoples_dream
-		x = -5
-		y = 10
+		x = -6
+		y = 6
 		cost = 5
 		ai_will_do = { factor = 140 }
 		available = { has_government = communism }
@@ -552,8 +556,8 @@ focus_tree = {
 		icon = GFX_focus_SOV_international_union_of_soviet_republics
 		prerequisite = { focus = SOV_red_pol_return_to_ussr }
 		relative_position_id = SOV_red_peoples_dream
-		x = -7
-		y = 11
+		x = -10
+		y = 7
 		cost = 5
 		ai_will_do = { factor = 140 }
 		available = { has_government = communism }
@@ -573,8 +577,8 @@ focus_tree = {
 		icon = GFX_focus_SOV_organization_centralization_discipline
 		prerequisite = { focus = SOV_red_pol_new_red_dream }
 		relative_position_id = SOV_red_peoples_dream
-		x = -5
-		y = 11
+		x = -6
+		y = 7
 		cost = 5
 		ai_will_do = { factor = 140 }
 		available = { has_government = communism }
@@ -594,8 +598,8 @@ focus_tree = {
 		icon = GFX_ms98_focus_sov_red_pol_constitution
 		prerequisite = { focus = SOV_red_pol_soviet_dream focus = SOV_red_pol_never_look_back }
 		relative_position_id = SOV_red_peoples_dream
-		x = -6
-		y = 12
+		x = -8
+		y = 8
 		cost = 5
 		ai_will_do = { factor = 140 }
 		available = {
@@ -634,7 +638,7 @@ focus_tree = {
 		prerequisite = { focus = SOV_red_pol_choose_future }
 		relative_position_id = SOV_red_peoples_dream
 		x = -6
-		y = 13
+		y = 9
 		cost = 5
 		ai_will_do = { factor = 140 }
 		available = { has_government = communism }
@@ -693,7 +697,7 @@ focus_tree = {
 		prerequisite = { focus = SOV_red_mil_stavka_reform }
 		relative_position_id = SOV_red_peoples_dream
 		x = 0
-		y = 2
+		y = 3
 		cost = 5
 		ai_will_do = { factor = 140 }
 		available = { has_government = communism }
@@ -725,7 +729,7 @@ focus_tree = {
 		prerequisite = { focus = SOV_red_mil_red_vpk }
 		relative_position_id = SOV_red_peoples_dream
 		x = 0
-		y = 3
+		y = 5
 		cost = 5
 		ai_will_do = { factor = 140 }
 		available = { has_government = communism }
@@ -767,7 +771,7 @@ focus_tree = {
 		prerequisite = { focus = SOV_red_mil_shock_armies }
 		relative_position_id = SOV_red_peoples_dream
 		x = 0
-		y = 4
+		y = 7
 		cost = 6
 		ai_will_do = { factor = 150 }
 		available = { has_government = communism }
@@ -805,7 +809,7 @@ focus_tree = {
 		icon = GFX_ms98_focus_sov_red_eco_cities
 		prerequisite = { focus = SOV_red_peoples_dream }
 		relative_position_id = SOV_red_peoples_dream
-		x = 5
+		x = 9
 		y = 1
 		cost = 5
 		ai_will_do = { factor = 140 }
@@ -849,8 +853,8 @@ focus_tree = {
 		icon = GFX_ms98_focus_sov_red_eco_oligarchs
 		prerequisite = { focus = SOV_red_eco_rebuild_cities }
 		relative_position_id = SOV_red_peoples_dream
-		x = 5
-		y = 2
+		x = 9
+		y = 3
 		cost = 5
 		ai_will_do = { factor = 140 }
 		available = { has_government = communism }
@@ -887,8 +891,8 @@ focus_tree = {
 		icon = GFX_ms98_focus_sov_red_eco_gosplan
 		prerequisite = { focus = SOV_red_eco_oligarch_liquidation }
 		relative_position_id = SOV_red_peoples_dream
-		x = 5
-		y = 3
+		x = 9
+		y = 6
 		cost = 5
 		ai_will_do = { factor = 140 }
 		available = { has_government = communism }
@@ -931,8 +935,8 @@ focus_tree = {
 		icon = GFX_ms98_focus_sov_red_eco_livelihood
 		prerequisite = { focus = SOV_red_eco_gosplan_revival }
 		relative_position_id = SOV_red_peoples_dream
-		x = 5
-		y = 4
+		x = 9
+		y = 9
 		cost = 6
 		ai_will_do = { factor = 150 }
 		available = { has_government = communism }
@@ -969,7 +973,7 @@ focus_tree = {
 		prerequisite = { focus = SOV_red_eco_peoples_livelihood }
 		relative_position_id = SOV_red_peoples_dream
 		x = 0
-		y = 14
+		y = 10
 		cost = 6
 		ai_will_do = { factor = 250 }
 		available = { has_government = communism }
@@ -1006,7 +1010,8 @@ focus_tree = {
 	}
 
 	# ==========================================================
-	# ACT III: EUROPEAN WAR BRANCH (UNLOCKED AFTER CONVERGENCE)
+	# ACT III: 欧罗巴红色斗争（红星重耀欧亚之后）
+	# 国策不直接给战争目标：整装待发开启决议栏“欧罗巴红色斗争”与欧盟警惕度
 	# ==========================================================
 	focus = {
 		id = SOV_red_euro_westward_directive
@@ -1017,7 +1022,7 @@ focus_tree = {
 		prerequisite = { focus = SOV_red_great_convergence }
 		relative_position_id = SOV_red_peoples_dream
 		x = 0
-		y = 15
+		y = 11
 		cost = 5
 		ai_will_do = { factor = 160 }
 		available = { has_government = communism }
@@ -1025,21 +1030,22 @@ focus_tree = {
 		cancel_if_invalid = yes
 		continue_if_invalid = no
 		available_if_capitulated = no
-		search_filters = { FOCUS_FILTER_WAR_SUPPORT }
+		search_filters = { FOCUS_FILTER_WAR_SUPPORT FOCUS_FILTER_POLITICAL }
 		completion_reward = {
 			add_war_support = 0.10
 			add_command_power = 50
 			army_experience = 50
+			ms98_red_euro_open_struggle = yes
 		}
 	}
 
 	focus = {
-		id = SOV_red_euro_belarus_ukraine_front
-		icon = GFX_ms98_focus_sov_red_euro_west_corridor
+		id = SOV_red_euro_look_central_asia
+		icon = GFX_focus_AFG_defender_of_central_asia
 		prerequisite = { focus = SOV_red_euro_westward_directive }
 		relative_position_id = SOV_red_peoples_dream
-		x = -3
-		y = 16
+		x = -4
+		y = 12
 		cost = 5
 		ai_will_do = { factor = 140 }
 		available = { has_government = communism }
@@ -1047,69 +1053,41 @@ focus_tree = {
 		cancel_if_invalid = yes
 		continue_if_invalid = no
 		available_if_capitulated = no
-		search_filters = { FOCUS_FILTER_ANNEXATION }
+		search_filters = { FOCUS_FILTER_POLITICAL }
 		completion_reward = {
-			if = {
-				limit = {
-					country_exists = BLR
-					BLR = { is_subject = no }
-					NOT = { is_in_faction_with = BLR }
-					NOT = { has_war_with = BLR }
-				}
-				create_wargoal = { type = topple_government target = BLR }
-			}
-			if = {
-				limit = {
-					country_exists = UKR
-					UKR = { is_subject = no }
-					NOT = { is_in_faction_with = UKR }
-					NOT = { has_war_with = UKR }
-				}
-				create_wargoal = { type = topple_government target = UKR }
-			}
+			add_political_power = 50
+			custom_effect_tooltip = SOV_red_euro_look_central_asia_tt
 		}
 	}
 
 	focus = {
-		id = SOV_red_euro_baltic_corridor
-		icon = GFX_ms98_focus_sov_red_euro_baltic
+		id = SOV_red_euro_central_asia_brothers
+		icon = GFX_focus_SOV_international_union_of_soviet_republics
+		prerequisite = { focus = SOV_red_euro_westward_directive }
+		relative_position_id = SOV_red_peoples_dream
+		x = -2
+		y = 12
+		cost = 5
+		ai_will_do = { factor = 140 }
+		available = { has_government = communism }
+		bypass = { }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			add_political_power = 50
+			custom_effect_tooltip = SOV_red_euro_central_asia_brothers_tt
+		}
+	}
+
+	focus = {
+		id = SOV_red_euro_look_caucasus
+		icon = GFX_focus_SOV_transcaucasian_republic
 		prerequisite = { focus = SOV_red_euro_westward_directive }
 		relative_position_id = SOV_red_peoples_dream
 		x = 0
-		y = 16
-		cost = 5
-		ai_will_do = { factor = 140 }
-		available = { has_government = communism }
-		bypass = { }
-		cancel_if_invalid = yes
-		continue_if_invalid = no
-		available_if_capitulated = no
-		search_filters = { FOCUS_FILTER_ANNEXATION }
-		completion_reward = {
-			navy_experience = 35
-			every_state = {
-				limit = {
-					OR = { state = 11 state = 12 state = 13 state = 189 state = 190 state = 191 state = 808 state = 809 state = 810 state = 811 state = 812 state = 813 state = 814 state = 815 }
-					NOT = { is_owned_by = ROOT }
-				}
-				add_claim_by = ROOT
-			}
-			add_doctrine_cost_reduction = {
-				name = SOV_red_euro_naval_doc
-				cost_reduction = 0.5
-				uses = 1
-				category = naval_doctrine
-			}
-		}
-	}
-
-	focus = {
-		id = SOV_red_euro_red_thunder_mobilization
-		icon = GFX_ms98_focus_sov_red_euro_red_thunder
-		prerequisite = { focus = SOV_red_euro_westward_directive }
-		relative_position_id = SOV_red_peoples_dream
-		x = 3
-		y = 16
+		y = 12
 		cost = 5
 		ai_will_do = { factor = 140 }
 		available = { has_government = communism }
@@ -1119,57 +1097,84 @@ focus_tree = {
 		available_if_capitulated = no
 		search_filters = { FOCUS_FILTER_WAR_SUPPORT }
 		completion_reward = {
-			if = {
-				limit = { NOT = { has_idea = ms98_sov_red_euro_offensive_idea } }
-				add_ideas = ms98_sov_red_euro_offensive_idea
-			}
-			add_tech_bonus = {
-				name = SOV_red_euro_mech_bonus
-				bonus = 0.75
-				uses = 2
-				category = armor
-			}
+			add_command_power = 25
+			army_experience = 25
+			custom_effect_tooltip = SOV_red_euro_look_caucasus_tt
 		}
 	}
 
 	focus = {
-		id = SOV_red_euro_march_to_atlantic
-		icon = GFX_ms98_focus_sov_red_euro_atlantic
-		prerequisite = { focus = SOV_red_euro_belarus_ukraine_front }
-		prerequisite = { focus = SOV_red_euro_baltic_corridor }
-		prerequisite = { focus = SOV_red_euro_red_thunder_mobilization }
+		id = SOV_red_euro_belarus_invitation
+		icon = GFX_ms98_focus_sov_red_euro_west_corridor
+		prerequisite = { focus = SOV_red_euro_westward_directive }
 		relative_position_id = SOV_red_peoples_dream
-		x = 0
-		y = 17
-		cost = 7
-		ai_will_do = { factor = 160 }
+		x = 2
+		y = 12
+		cost = 5
+		ai_will_do = { factor = 140 }
 		available = { has_government = communism }
 		bypass = { }
 		cancel_if_invalid = yes
 		continue_if_invalid = no
 		available_if_capitulated = no
-		search_filters = { FOCUS_FILTER_ANNEXATION }
+		search_filters = { FOCUS_FILTER_POLITICAL }
 		completion_reward = {
+			add_political_power = 50
+			custom_effect_tooltip = SOV_red_euro_belarus_invitation_tt
+		}
+	}
+
+	focus = {
+		id = SOV_red_euro_look_baltic
+		icon = GFX_ms98_focus_sov_red_euro_baltic
+		prerequisite = { focus = SOV_red_euro_westward_directive }
+		relative_position_id = SOV_red_peoples_dream
+		x = 4
+		y = 12
+		cost = 5
+		ai_will_do = { factor = 140 }
+		available = { has_government = communism }
+		bypass = { }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			navy_experience = 25
 			if = {
-				limit = {
-					country_exists = POL
-					POL = { is_subject = no }
-					NOT = { is_in_faction_with = POL }
-					NOT = { has_war_with = POL }
-				}
-				create_wargoal = { type = topple_government target = POL }
+				limit = { has_country_flag = SOV_red_path_new_red }
+				custom_effect_tooltip = SOV_red_euro_look_baltic_new_red_tt
 			}
-			if = {
-				limit = {
-					country_exists = GER
-					GER = { is_subject = no }
-					NOT = { is_in_faction_with = GER }
-					NOT = { has_war_with = GER }
-				}
-				create_wargoal = { type = topple_government target = GER }
+			else = {
+				custom_effect_tooltip = SOV_red_euro_look_baltic_soviet_tt
 			}
-			add_war_support = 0.10
-			news_event = { id = ms98_rus_red.5 }
+		}
+	}
+
+	# 五个分支完成后：看向乌克兰（后续内容待设计）
+	focus = {
+		id = SOV_red_euro_look_ukraine
+		icon = GFX_ms98_focus_sov_red_euro_red_thunder
+		prerequisite = { focus = SOV_red_euro_look_central_asia }
+		prerequisite = { focus = SOV_red_euro_central_asia_brothers }
+		prerequisite = { focus = SOV_red_euro_look_caucasus }
+		prerequisite = { focus = SOV_red_euro_belarus_invitation }
+		prerequisite = { focus = SOV_red_euro_look_baltic }
+		relative_position_id = SOV_red_peoples_dream
+		x = 0
+		y = 13
+		cost = 7
+		ai_will_do = { factor = 150 }
+		available = { has_government = communism }
+		bypass = { }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			set_country_flag = ms98_sov_red_euro_ukraine_unlocked
+			add_political_power = 75
+			custom_effect_tooltip = SOV_red_euro_look_ukraine_tt
 		}
 	}
 }

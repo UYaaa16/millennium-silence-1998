@@ -149,15 +149,18 @@ ms98_postwar2_bingtuan_category = {
 		allowed = { original_tag = PRC }
 		visible = {
 			OR = {
+				# 一战：无论大胜还是惨胜，只有停战时我方实际占领西伯利亚才可建团
 				AND = {
 					has_global_flag = ms98_war1_prc_victory
-					NOT = { has_global_flag = ms98_war1_limited_peace }
+					has_global_flag = ms98_war1_prc_took_siberia
 				}
-				has_global_flag = ms98_war2_prc_victory
-			}
-			OR = {
-				has_global_flag = ms98_prc_fought_sov
-				has_country_flag = ms98_marked_sib_bingtuan
+				AND = {
+					has_global_flag = ms98_war2_prc_victory
+					OR = {
+						has_global_flag = ms98_prc_fought_sov
+						has_country_flag = ms98_marked_sib_bingtuan
+					}
+				}
 			}
 			NOT = { SOV = { is_in_faction_with = PRC } }
 			NOT = { has_global_flag = ms98_pw2_sib_corps_done }
