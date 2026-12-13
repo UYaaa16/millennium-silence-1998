@@ -129,7 +129,6 @@ music = {
 	chance = {
 		factor = 9
 		modifier = { factor = 0 has_war = no }
-		modifier = { factor = 2.0 has_global_flag = ms98_fsbj_solar_blackout_active }
 	}
 }
 
@@ -171,5 +170,37 @@ music = {
 	chance = {
 		factor = 3
 		modifier = { factor = 0 has_war = no }
+	}
+}
+
+# 澳门回归专属：《七子之歌》——不进入随机曲库，只由澳门回归新闻事件播放
+music = {
+	song = "ms98_qizi_zhige_macau"
+	chance = {
+		factor = 0
+	}
+}
+
+# 人民海军专属：《月亮船》——不进入随机曲库，只由「伟大的人民海军」事件播放
+music = {
+	song = "ms98_yueliang_chuan_navy"
+	chance = {
+		factor = 0
+	}
+}
+
+# 洪水降临 / 庄宇之死与反攻号角专属曲：平时不随机，仅在洪水/反攻期间高权重播放（事件触发时亦立即播放）
+music = {
+	song = "ms98_flood_zhuang_yu"
+	chance = {
+		factor = 0
+		modifier = {
+			add = 20
+			has_war = yes
+			OR = {
+				has_idea = ms98_fsbj_pla_iron_counteroffensive_idea
+				has_idea = ms98_fsbj_global_blackout_idea
+			}
+		}
 	}
 }

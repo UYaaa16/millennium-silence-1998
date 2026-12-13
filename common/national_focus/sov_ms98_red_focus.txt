@@ -527,6 +527,8 @@ focus_tree = {
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		completion_reward = {
 			custom_effect_tooltip = SOV_red_bop_unlock_rebuild_soviet_will_tt
+			add_power_balance_value = { id = SOV_red_power_balance value = -0.20 }
+			ms98_sov_red_bop_check_win = yes
 			add_political_power = 30
 		}
 	}
@@ -548,6 +550,8 @@ focus_tree = {
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		completion_reward = {
 			custom_effect_tooltip = SOV_red_bop_unlock_break_with_past_tt
+			add_power_balance_value = { id = SOV_red_power_balance value = 0.20 }
+			ms98_sov_red_bop_check_win = yes
 			add_political_power = 30
 		}
 	}
@@ -568,6 +572,8 @@ focus_tree = {
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		completion_reward = {
 			custom_effect_tooltip = SOV_red_bop_unlock_restore_soviet_narrative_tt
+			add_power_balance_value = { id = SOV_red_power_balance value = -0.15 }
+			ms98_sov_red_bop_check_win = yes
 			add_war_support = 0.05
 			add_political_power = 40
 		}
@@ -589,6 +595,8 @@ focus_tree = {
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		completion_reward = {
 			custom_effect_tooltip = SOV_red_bop_unlock_new_horizons_tt
+			add_power_balance_value = { id = SOV_red_power_balance value = 0.15 }
+			ms98_sov_red_bop_check_win = yes
 			add_stability = 0.05
 			add_political_power = 40
 		}
@@ -710,7 +718,7 @@ focus_tree = {
 			random_owned_controlled_state = {
 				limit = { is_core_of = ROOT }
 				add_extra_state_shared_building_slots = 3
-				add_building_construction = { type = arms_factory level = 3 instant_build = yes }
+				add_building_construction = { type = arms_factory level = 2 instant_build = yes }
 			}
 			add_equipment_to_stockpile = { type = infantry_equipment amount = 10000 }
 			add_equipment_to_stockpile = { type = artillery_equipment amount = 500 }
@@ -829,14 +837,14 @@ focus_tree = {
 				219 = {
 					add_extra_state_shared_building_slots = 2
 					add_building_construction = { type = infrastructure level = 2 instant_build = yes }
-					add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
+					add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
 				}
 			}
 			else = {
 				random_owned_controlled_state = {
 					limit = { is_core_of = ROOT }
 					add_extra_state_shared_building_slots = 2
-					add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
+					add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
 				}
 			}
 			if = {
@@ -879,7 +887,7 @@ focus_tree = {
 				random_owned_controlled_state = {
 					limit = { is_core_of = ROOT }
 					add_extra_state_shared_building_slots = 3
-					add_building_construction = { type = industrial_complex level = 3 instant_build = yes }
+					add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
 				}
 				add_political_power = 100
 			}
@@ -917,8 +925,8 @@ focus_tree = {
 				random_owned_controlled_state = {
 					limit = { is_core_of = ROOT }
 					add_extra_state_shared_building_slots = 5
-					add_building_construction = { type = arms_factory level = 3 instant_build = yes }
-					add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
+					add_building_construction = { type = arms_factory level = 2 instant_build = yes }
+					add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
 				}
 			}
 			add_tech_bonus = {
@@ -995,6 +1003,20 @@ focus_tree = {
 			if = { limit = { has_idea = ms98_sov_red_debuff_fleeing_oligarchs } remove_ideas = ms98_sov_red_debuff_fleeing_oligarchs }
 			if = { limit = { has_idea = ms98_sov_red_debuff_destitution } remove_ideas = ms98_sov_red_debuff_destitution }
 			if = {
+				limit = { has_idea = ms98_sov_red_rebirth_idea }
+				swap_ideas = {
+					remove_idea = ms98_sov_red_rebirth_idea
+					add_idea = ms98_sov_red_reborn_superpower_idea
+				}
+			}
+			else_if = {
+				limit = { has_idea = ms98_sov_red_political_unity_idea }
+				swap_ideas = {
+					remove_idea = ms98_sov_red_political_unity_idea
+					add_idea = ms98_sov_red_reborn_superpower_idea
+				}
+			}
+			else_if = {
 				limit = { NOT = { has_idea = ms98_sov_red_reborn_superpower_idea } }
 				add_ideas = ms98_sov_red_reborn_superpower_idea
 			}

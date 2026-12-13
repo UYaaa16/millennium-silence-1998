@@ -8,8 +8,8 @@ PixelShader =
 	static const float HEIGHT_FOG_POW = 3.5;
 	static const float HEIGHT_FOG_MAX = 1.0;
 	
-	static const float FOW_TRANSPARENCY_MIN = 0.3;
-	static const float FOW_TRANSPARENCY_MAX = 0.62;
+	static const float FOW_TRANSPARENCY_MIN = 0.35;
+	static const float FOW_TRANSPARENCY_MAX = 0.68;
 	
 	static const float FOW_COLOR_MIN = 0.2;
 	static const float FOW_COLOR_MAX = 1.0;
@@ -17,8 +17,8 @@ PixelShader =
 	static const float FOW_NOISE_TILING = 0.01;
 	static const float FOW_NOISE_SPEED = 0.015;
 	
-	static const float3 BRIGHT_FOW_COLOR = float3(0.18, 0.24, 0.34);
-	static const float3 DARK_FOW_COLOR = float3(0.03, 0.05, 0.09);
+	static const float3 BRIGHT_FOW_COLOR = float3(0.11, 0.115, 0.128);
+	static const float3 DARK_FOW_COLOR = float3(0.022, 0.024, 0.028);
 	
 	static const float INTEL_CUTOFF = 0.7;
 	
@@ -72,14 +72,13 @@ PixelShader =
 		
 		float FOWColor = GetFOWColor( WorldPosition, NoiseTex );
 		
-		FogColorFactor = FOWColor * FOWTransparencyRemapped;
-		FogAlphaFactor = saturate(ToGamma(saturate(FogHeightFactor * FOWTransparencyRemapped)) + FOWExtra) * IntelFactor * FOWFadeFactor;
+		FogColorFactor = 0.0;
+		FogAlphaFactor = 0.0;
 	}
 	
 	float3 ApplyFOW( float3 Color, float FogColorFactor, float FogAlphaFactor )
 	{
-		float3 FogColor = lerp(DARK_FOW_COLOR, BRIGHT_FOW_COLOR, FogColorFactor);
-		return lerp(Color, FogColor, FogAlphaFactor);
+		return Color;
 	}
 	
 	float3 ApplyFOW( float3 Color, in sampler2D FOWTexture, float4 UV )

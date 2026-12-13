@@ -159,7 +159,6 @@ on_actions = {
 								OR = {
 									controls_state = 282
 									controls_state = 638
-									controls_state = 629
 								}
 							}
 						}
@@ -233,7 +232,7 @@ on_actions = {
 					create_country_leader = {
 						name = "ms98_PRC_d4_far_right_marshal"
 						desc = "ms98_PRC_d4_far_right_marshal_desc"
-						picture = "gfx/leaders/PRC/portrait_ms98_PRC_zhu_chenghu.png"
+						picture = "GFX_portrait_ms98_PRC_zhu_chenghu"
 						expire = "2020.1.1"
 						ideology = ms98_revanchist_communism
 						traits = { ms98_trait_zhu_chenghu }
@@ -253,7 +252,7 @@ on_actions = {
 					create_country_leader = {
 						name = "ms98_PRC_d4_far_right_marshal"
 						desc = "ms98_PRC_d4_far_right_marshal_desc"
-						picture = "gfx/leaders/PRC/portrait_ms98_PRC_zhu_chenghu.png"
+						picture = "GFX_portrait_ms98_PRC_zhu_chenghu"
 						expire = "2020.1.1"
 						ideology = ms98_ultranationalism
 						traits = { ms98_trait_zhu_chenghu }
@@ -317,14 +316,13 @@ on_actions = {
 				ms98_d2_restore_republic_name = yes
 			}
 
-			# 10. Active-save cleanup: shut down Post-NATO Global Alliance panel & USA rival faction after War 2 victory / Pacific Protectorate
+			# 10. Active-save cleanup: shut down Post-NATO Global Alliance panel & USA rival faction after War 2 victory
 			if = {
 				limit = {
 					OR = {
 						has_global_flag = ms98_war2_ended
 						has_global_flag = ms98_war2_prc_victory
 						has_global_flag = ms98_nato_totally_collapsed
-						has_global_flag = ms98_pw2_pac_usa_corps_done
 					}
 					OR = {
 						has_global_flag = ms98_ga_unlocked
@@ -335,10 +333,7 @@ on_actions = {
 								is_faction_leader = yes
 								NOT = { is_in_faction_with = PRC }
 							}
-							OR = {
-								has_global_flag = ms98_nato_totally_collapsed
-								has_global_flag = ms98_pw2_pac_usa_corps_done
-							}
+							has_global_flag = ms98_nato_totally_collapsed
 						}
 					}
 				}

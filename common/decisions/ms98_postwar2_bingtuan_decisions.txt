@@ -5,6 +5,7 @@ ms98_postwar2_bingtuan_category = {
 		allowed = { original_tag = PRC }
 		visible = {
 			has_war_with = SOV
+			NOT = { has_global_flag = ms98_war1_prc_victory }
 			NOT = { has_country_flag = ms98_marked_sib_bingtuan }
 			NOT = { has_global_flag = ms98_pw2_sib_corps_done }
 		}
@@ -149,12 +150,15 @@ ms98_postwar2_bingtuan_category = {
 		allowed = { original_tag = PRC }
 		visible = {
 			OR = {
-				# 一战：无论大胜还是惨胜，只有停战时我方实际占领西伯利亚才可建团
+				# 途径 1：一战（大胜/战略胜/有限胜）停战时已完成既定一战西伯利亚占领要求
 				AND = {
 					has_global_flag = ms98_war1_prc_victory
 					has_global_flag = ms98_war1_prc_took_siberia
 				}
+				# 途径 2：仅限一战战败后在二战打赢（一战无论直接打赢还是拖时间打赢，未在一战拿到则二战不再给予）
 				AND = {
+					has_global_flag = ms98_war1_prc_defeat
+					NOT = { has_global_flag = ms98_war1_prc_victory }
 					has_global_flag = ms98_war2_prc_victory
 					OR = {
 						has_global_flag = ms98_prc_fought_sov
@@ -322,28 +326,6 @@ ms98_postwar2_bingtuan_category = {
 				add_extra_state_shared_building_slots = 2
 				add_building_construction = { type = dockyard level = 2 instant_build = yes }
 			}
-		}
-	}
-
-	ms98_pw2_dec_create_haw_bingtuan = {
-		icon = GFX_decision_generic_construction
-		allowed = { original_tag = PRC }
-		visible = {
-			has_global_flag = ms98_war2_prc_victory
-			NOT = { has_global_flag = ms98_pw2_haw_corps_done }
-		}
-		available = {
-			is_subject = no
-			has_war = no
-		}
-		cost = 40
-		days_remove = 20
-		fire_only_once = yes
-		ai_will_do = { factor = 85 }
-		remove_effect = {
-			ms98_pw2_create_haw_bingtuan = yes
-			navy_experience = 40
-			add_fuel = 50000
 		}
 	}
 

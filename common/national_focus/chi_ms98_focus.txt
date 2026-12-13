@@ -170,7 +170,23 @@ focus_tree = {
 		available_if_capitulated = no
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		completion_reward = {
-			add_ideas = CHI_ms98_island_command_idea
+			if = {
+				limit = { has_idea = CHI_ms98_fortress_taiwan_idea }
+				swap_ideas = {
+					remove_idea = CHI_ms98_fortress_taiwan_idea
+					add_idea = CHI_ms98_island_command_idea
+				}
+			}
+			else_if = {
+				limit = { has_idea = CHI_ms98_pragmatic_shield_idea }
+				swap_ideas = {
+					remove_idea = CHI_ms98_pragmatic_shield_idea
+					add_idea = CHI_ms98_island_command_idea
+				}
+			}
+			else = {
+				add_ideas = CHI_ms98_island_command_idea
+			}
 			add_political_power = 75
 			if = {
 				limit = { NOT = { has_country_leader_with_trait = ms98_lt_focus_island_bastion_chief } }
@@ -216,7 +232,7 @@ focus_tree = {
 		available_if_capitulated = no
 		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_RESEARCH }
 		completion_reward = {
-			524 = { add_extra_state_shared_building_slots = 2 add_building_construction = { type = industrial_complex level = 2 instant_build = yes } }
+			524 = { add_extra_state_shared_building_slots = 2 add_building_construction = { type = industrial_complex level = 1 instant_build = yes } }
 			add_tech_bonus = { name = CHI_ms98_elec_bonus bonus = 0.75 uses = 2 category = electronics }
 		}
 	}
@@ -260,7 +276,7 @@ focus_tree = {
 		available_if_capitulated = no
 		search_filters = { FOCUS_FILTER_INDUSTRY }
 		completion_reward = {
-			524 = { add_extra_state_shared_building_slots = 2 add_building_construction = { type = arms_factory level = 2 instant_build = yes } }
+			524 = { add_extra_state_shared_building_slots = 2 add_building_construction = { type = arms_factory level = 1 instant_build = yes } }
 		}
 	}
 
@@ -462,7 +478,16 @@ focus_tree = {
 		available_if_capitulated = no
 		search_filters = { FOCUS_FILTER_INDUSTRY }
 		completion_reward = {
-			add_ideas = ms98_chi_war_island_fortress_idea
+			if = {
+				limit = { has_idea = CHI_ms98_strait_denial_idea }
+				swap_ideas = {
+					remove_idea = CHI_ms98_strait_denial_idea
+					add_idea = ms98_chi_war_island_fortress_idea
+				}
+			}
+			else = {
+				add_ideas = ms98_chi_war_island_fortress_idea
+			}
 			if = {
 				limit = { controls_state = 524 }
 				524 = { add_building_construction = { type = anti_air_building level = 2 instant_build = yes } }
@@ -548,7 +573,7 @@ focus_tree = {
 		completion_reward = {
 			random_owned_controlled_state = {
 				add_extra_state_shared_building_slots = 2
-				add_building_construction = { type = arms_factory level = 2 instant_build = yes }
+				add_building_construction = { type = arms_factory level = 1 instant_build = yes }
 			}
 		}
 	}
@@ -637,7 +662,7 @@ focus_tree = {
 			add_stability = 0.08
 			random_owned_controlled_state = {
 				add_extra_state_shared_building_slots = 2
-				add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
 			}
 		}
 	}
@@ -660,7 +685,7 @@ focus_tree = {
 			random_owned_controlled_state = {
 				limit = { is_coastal = yes }
 				add_extra_state_shared_building_slots = 2
-				add_building_construction = { type = dockyard level = 2 instant_build = yes }
+				add_building_construction = { type = dockyard level = 1 instant_build = yes }
 			}
 			air_experience = 30
 			navy_experience = 25
@@ -748,7 +773,7 @@ focus_tree = {
 		search_filters = { FOCUS_FILTER_RESEARCH FOCUS_FILTER_INDUSTRY }
 		completion_reward = {
 			add_tech_bonus = { name = chi_tsmc bonus = 1.0 uses = 2 category = electronics }
-			random_owned_controlled_state = { add_extra_state_shared_building_slots = 2 add_building_construction = { type = industrial_complex level = 2 instant_build = yes } }
+			random_owned_controlled_state = { add_extra_state_shared_building_slots = 2 add_building_construction = { type = industrial_complex level = 1 instant_build = yes } }
 		}
 	}
 
@@ -768,7 +793,7 @@ focus_tree = {
 		search_filters = { FOCUS_FILTER_NAVY_XP }
 		completion_reward = {
 			navy_experience = 45
-			random_owned_controlled_state = { limit = { is_coastal = yes } add_extra_state_shared_building_slots = 2 add_building_construction = { type = dockyard level = 2 instant_build = yes } }
+			random_owned_controlled_state = { limit = { is_coastal = yes } add_extra_state_shared_building_slots = 2 add_building_construction = { type = dockyard level = 1 instant_build = yes } }
 		}
 	}
 
@@ -829,7 +854,23 @@ focus_tree = {
 		available_if_capitulated = no
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		completion_reward = {
-			add_ideas = ms98_chi_postwar_silicon_porcupine_idea
+			if = {
+				limit = { has_idea = ms98_chi_war_island_fortress_idea }
+				swap_ideas = {
+					remove_idea = ms98_chi_war_island_fortress_idea
+					add_idea = ms98_chi_postwar_silicon_porcupine_idea
+				}
+			}
+			else_if = {
+				limit = { has_idea = CHI_ms98_strait_denial_idea }
+				swap_ideas = {
+					remove_idea = CHI_ms98_strait_denial_idea
+					add_idea = ms98_chi_postwar_silicon_porcupine_idea
+				}
+			}
+			else = {
+				add_ideas = ms98_chi_postwar_silicon_porcupine_idea
+			}
 			add_political_power = 100
 		}
 	}

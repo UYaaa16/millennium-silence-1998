@@ -21,15 +21,17 @@ ms98_ind_rank_recalculate = {
 	set_variable = { global.ms98_ind_world_nav = 0 }
 	set_variable = { global.ms98_ind_world_gdp = 0 }
 
-	# Pass 1: Collect live factory counts, GDP ($B = civ * 10), and overflow-proof sort key
+	# Pass 1: Collect live domestic factory counts (excluding trade civs), GDP, and overflow-proof sort key
 	every_country = {
 		limit = { exists = yes }
-		set_variable = { ms98_ind_total = num_of_factories }
-		set_variable = { ms98_ind_civ = num_of_civilian_factories }
+		ms98_calculate_gdp = yes
+
+		set_variable = { ms98_ind_civ = ms98_eff_dom_civ_count }
 		set_variable = { ms98_ind_mil = num_of_military_factories }
 		set_variable = { ms98_ind_nav = num_of_naval_factories }
-
-		ms98_calculate_gdp = yes
+		set_variable = { ms98_ind_total = ms98_ind_civ }
+		add_to_variable = { ms98_ind_total = ms98_ind_mil }
+		add_to_variable = { ms98_ind_total = ms98_ind_nav }
 
 		add_to_variable = { global.ms98_ind_world_total = ms98_ind_total }
 		add_to_variable = { global.ms98_ind_world_civ = ms98_ind_civ }

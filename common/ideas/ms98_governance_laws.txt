@@ -27,7 +27,14 @@ ideas = {
 				ms98_econ_recalculate = yes
 			}
 
-			ai_will_do = { factor = 1 }
+			ai_will_do = {
+				factor = 0
+				modifier = {
+					add = 40
+					has_idea = ms98_mil_minimal
+					has_war = no
+				}
+			}
 			cancel_if_invalid = no
 		}
 
@@ -49,7 +56,14 @@ ideas = {
 				ms98_econ_recalculate = yes
 			}
 
-			ai_will_do = { factor = 1 }
+			ai_will_do = {
+				factor = 0
+				modifier = {
+					add = 40
+					has_idea = ms98_mil_low
+					has_war = no
+				}
+			}
 			cancel_if_invalid = no
 		}
 
@@ -69,7 +83,31 @@ ideas = {
 				ms98_econ_recalculate = yes
 			}
 
-			ai_will_do = { factor = 1 }
+			ai_will_do = {
+				factor = 0
+				# 和平时期维持常规预算
+				modifier = {
+					add = 50
+					has_idea = ms98_mil_standard
+					has_war = no
+				}
+				# 局势紧张时由象征性/节制预算上调
+				modifier = {
+					add = 60
+					has_war = no
+					threat > 0.5
+					OR = {
+						has_idea = ms98_mil_minimal
+						has_idea = ms98_mil_low
+					}
+				}
+				# 战争结束后从战时总动员预算回落
+				modifier = {
+					add = 40
+					has_war = no
+					has_idea = ms98_mil_wartime
+				}
+			}
 			cancel_if_invalid = no
 		}
 
@@ -92,7 +130,17 @@ ideas = {
 				ms98_econ_recalculate = yes
 			}
 
-			ai_will_do = { factor = 1 }
+			ai_will_do = {
+				factor = 0
+				modifier = {
+					add = 150
+					has_war = yes
+				}
+				modifier = {
+					add = 60
+					has_idea = ms98_mil_high
+				}
+			}
 			cancel_if_invalid = no
 		}
 
@@ -103,10 +151,7 @@ ideas = {
 			level = 5
 
 			available = {
-				OR = {
-					has_war = yes
-					threat > 0.35
-				}
+				has_war = yes
 			}
 
 			modifier = {
@@ -122,7 +167,14 @@ ideas = {
 				ms98_econ_recalculate = yes
 			}
 
-			ai_will_do = { factor = 1 }
+			ai_will_do = {
+				factor = 0
+				modifier = {
+					add = 300
+					has_war = yes
+					has_war_support > 0.4
+				}
+			}
 			cancel_if_invalid = no
 		}
 	}
@@ -200,10 +252,17 @@ ideas = {
 
 			ai_will_do = {
 				factor = 0
+				# AI 至少要把福利维持在「适度现代福利」
 				modifier = {
-					add = 2
-					has_idea = ms98_welfare_basic
-					has_political_power > 250
+					add = 200
+					OR = {
+						has_idea = ms98_welfare_none
+						has_idea = ms98_welfare_basic
+					}
+				}
+				modifier = {
+					add = 100
+					has_idea = ms98_welfare_modest
 				}
 			}
 			cancel_if_invalid = no
@@ -232,9 +291,15 @@ ideas = {
 			ai_will_do = {
 				factor = 0
 				modifier = {
-					add = 2
+					add = 100
+					has_idea = ms98_welfare_generous
+				}
+				modifier = {
+					add = 120
 					has_idea = ms98_welfare_modest
-					has_political_power > 250
+					has_war = no
+					has_political_power > 400
+					has_stability > 0.5
 				}
 			}
 			cancel_if_invalid = no
@@ -268,9 +333,8 @@ ideas = {
 			ai_will_do = {
 				factor = 0
 				modifier = {
-					add = 1
-					has_idea = ms98_welfare_generous
-					has_political_power > 300
+					add = 30
+					has_idea = ms98_welfare_universal
 				}
 			}
 			cancel_if_invalid = no
@@ -305,9 +369,13 @@ ideas = {
 			ai_will_do = {
 				factor = 0
 				modifier = {
-					add = 1
+					add = 100
+					has_idea = ms98_corruption_negligible
+				}
+				modifier = {
+					add = 150
 					has_idea = ms98_corruption_low
-					has_political_power > 350
+					has_political_power > 400
 				}
 			}
 			cancel_if_invalid = no
@@ -318,6 +386,13 @@ ideas = {
 			cost = 250
 			removal_cost = -1
 			level = 4
+
+			available = {
+				custom_trigger_tooltip = {
+					tooltip = ms98_corruption_no_manual_worsen_tt
+					NOT = { has_idea = ms98_corruption_negligible }
+				}
+			}
 
 			modifier = {
 			}
@@ -332,7 +407,11 @@ ideas = {
 			ai_will_do = {
 				factor = 0
 				modifier = {
-					add = 2
+					add = 100
+					has_idea = ms98_corruption_low
+				}
+				modifier = {
+					add = 200
 					OR = {
 						has_idea = ms98_corruption_systemic
 						has_idea = ms98_corruption_high
@@ -348,6 +427,14 @@ ideas = {
 			cost = 200
 			removal_cost = -1
 			level = 3
+
+			available = {
+				custom_trigger_tooltip = {
+					tooltip = ms98_corruption_no_manual_worsen_tt
+					NOT = { has_idea = ms98_corruption_negligible }
+					NOT = { has_idea = ms98_corruption_low }
+				}
+			}
 
 			modifier = {
 				production_factory_max_efficiency_factor = -0.05
@@ -367,7 +454,7 @@ ideas = {
 			ai_will_do = {
 				factor = 0
 				modifier = {
-					add = 3
+					add = 150
 					OR = {
 						has_idea = ms98_corruption_systemic
 						has_idea = ms98_corruption_high
@@ -382,6 +469,15 @@ ideas = {
 			cost = 150
 			removal_cost = -1
 			level = 2
+
+			available = {
+				custom_trigger_tooltip = {
+					tooltip = ms98_corruption_no_manual_worsen_tt
+					NOT = { has_idea = ms98_corruption_negligible }
+					NOT = { has_idea = ms98_corruption_low }
+					NOT = { has_idea = ms98_corruption_moderate }
+				}
+			}
 
 			modifier = {
 				production_factory_max_efficiency_factor = -0.12
@@ -401,7 +497,7 @@ ideas = {
 			ai_will_do = {
 				factor = 0
 				modifier = {
-					add = 3
+					add = 100
 					has_idea = ms98_corruption_systemic
 				}
 			}
@@ -413,6 +509,13 @@ ideas = {
 			cost = 100
 			removal_cost = -1
 			level = 1
+
+			available = {
+				custom_trigger_tooltip = {
+					tooltip = ms98_corruption_no_manual_worsen_tt
+					always = no
+				}
+			}
 
 			modifier = {
 				production_factory_max_efficiency_factor = -0.20
@@ -503,10 +606,17 @@ ideas = {
 
 			ai_will_do = {
 				factor = 0
+				# AI 至少要把公共开支维持在「均衡公共开支」
 				modifier = {
-					add = 2
-					has_idea = ms98_social_low
-					has_political_power > 250
+					add = 200
+					OR = {
+						has_idea = ms98_social_minimal
+						has_idea = ms98_social_low
+					}
+				}
+				modifier = {
+					add = 100
+					has_idea = ms98_social_moderate
 				}
 			}
 			cancel_if_invalid = no
@@ -520,7 +630,7 @@ ideas = {
 
 			modifier = {
 				stability_factor = 0.10
-				production_speed_buildings_factor = 0.15
+				production_speed_buildings_factor = 0.10
 				consumer_goods_expected_value = 0.20
 				drift_defence_factor = 0.10
 			}
@@ -535,9 +645,15 @@ ideas = {
 			ai_will_do = {
 				factor = 0
 				modifier = {
-					add = 2
+					add = 100
+					has_idea = ms98_social_high
+				}
+				modifier = {
+					add = 120
 					has_idea = ms98_social_moderate
-					has_political_power > 250
+					has_war = no
+					has_political_power > 400
+					has_stability > 0.5
 				}
 			}
 			cancel_if_invalid = no
@@ -555,7 +671,7 @@ ideas = {
 
 			modifier = {
 				stability_factor = 0.20
-				production_speed_buildings_factor = 0.25
+				production_speed_buildings_factor = 0.20
 				consumer_goods_expected_value = 0.25
 				drift_defence_factor = 0.25
 			}
@@ -570,9 +686,8 @@ ideas = {
 			ai_will_do = {
 				factor = 0
 				modifier = {
-					add = 1
-					has_idea = ms98_social_high
-					has_political_power > 300
+					add = 30
+					has_idea = ms98_social_extensive
 				}
 			}
 			cancel_if_invalid = no

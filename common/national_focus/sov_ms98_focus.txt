@@ -172,7 +172,24 @@ focus_tree = {
 		available_if_capitulated = no
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		completion_reward = {
-			add_ideas = SOV_ms98_sovereign_vertical_idea
+			if = {
+				limit = { has_idea = SOV_ms98_siloviki_state_idea }
+				swap_ideas = {
+					remove_idea = SOV_ms98_siloviki_state_idea
+					add_idea = SOV_ms98_sovereign_vertical_idea
+				}
+			}
+			else_if = {
+				limit = { has_idea = SOV_ms98_eurasian_consensus_idea }
+				swap_ideas = {
+					remove_idea = SOV_ms98_eurasian_consensus_idea
+					add_idea = SOV_ms98_sovereign_vertical_idea
+				}
+			}
+			else_if = {
+				limit = { NOT = { has_idea = SOV_ms98_sovereign_vertical_idea } }
+				add_ideas = SOV_ms98_sovereign_vertical_idea
+			}
 			add_political_power = 75
 			if = {
 				limit = { NOT = { has_country_leader_with_trait = ms98_lt_focus_kremlin_consolidator } }
@@ -219,7 +236,7 @@ focus_tree = {
 		available_if_capitulated = no
 		search_filters = { FOCUS_FILTER_INDUSTRY }
 		completion_reward = {
-			219 = { add_extra_state_shared_building_slots = 2 add_building_construction = { type = industrial_complex level = 2 instant_build = yes } }
+			219 = { add_extra_state_shared_building_slots = 2 add_building_construction = { type = industrial_complex level = 1 instant_build = yes } }
 			653 = { add_extra_state_shared_building_slots = 2 add_building_construction = { type = industrial_complex level = 1 instant_build = yes } }
 		}
 	}
@@ -264,8 +281,8 @@ focus_tree = {
 		available_if_capitulated = no
 		search_filters = { FOCUS_FILTER_INDUSTRY }
 		completion_reward = {
-			217 = { add_extra_state_shared_building_slots = 2 add_building_construction = { type = arms_factory level = 2 instant_build = yes } }
-			219 = { add_extra_state_shared_building_slots = 2 add_building_construction = { type = arms_factory level = 2 instant_build = yes } }
+			217 = { add_extra_state_shared_building_slots = 2 add_building_construction = { type = arms_factory level = 1 instant_build = yes } }
+			219 = { add_extra_state_shared_building_slots = 2 add_building_construction = { type = arms_factory level = 1 instant_build = yes } }
 		}
 	}
 
@@ -376,7 +393,7 @@ focus_tree = {
 		search_filters = { FOCUS_FILTER_NAVY_XP FOCUS_FILTER_INDUSTRY }
 		completion_reward = {
 			navy_experience = 30
-			195 = { add_extra_state_shared_building_slots = 2 add_building_construction = { type = dockyard level = 2 instant_build = yes } }
+			195 = { add_extra_state_shared_building_slots = 2 add_building_construction = { type = dockyard level = 1 instant_build = yes } }
 			408 = { add_extra_state_shared_building_slots = 1 add_building_construction = { type = dockyard level = 1 instant_build = yes } }
 		}
 	}
@@ -576,7 +593,21 @@ focus_tree = {
 		available_if_capitulated = no
 		search_filters = { FOCUS_FILTER_ARMY_XP }
 		completion_reward = {
-			add_ideas = ms98_sov_war2_siberian_bear_idea
+			if = {
+				limit = { has_idea = ms98_fsbj_optical_retrofit_idea }
+				remove_ideas = ms98_fsbj_optical_retrofit_idea
+			}
+			if = {
+				limit = { has_idea = SOV_ms98_reformed_red_bear_idea }
+				swap_ideas = {
+					remove_idea = SOV_ms98_reformed_red_bear_idea
+					add_idea = ms98_sov_war2_siberian_bear_idea
+				}
+			}
+			else_if = {
+				limit = { NOT = { has_idea = ms98_sov_war2_siberian_bear_idea } }
+				add_ideas = ms98_sov_war2_siberian_bear_idea
+			}
 			army_experience = 45
 		}
 	}
@@ -598,7 +629,7 @@ focus_tree = {
 		completion_reward = {
 			random_owned_controlled_state = {
 				add_extra_state_shared_building_slots = 3
-				add_building_construction = { type = arms_factory level = 3 instant_build = yes }
+				add_building_construction = { type = arms_factory level = 2 instant_build = yes }
 			}
 		}
 	}
@@ -707,7 +738,7 @@ focus_tree = {
 		completion_reward = {
 			random_owned_controlled_state = {
 				add_extra_state_shared_building_slots = 2
-				add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
 				add_building_construction = { type = infrastructure level = 2 instant_build = yes }
 			}
 		}
@@ -793,7 +824,7 @@ focus_tree = {
 		available_if_capitulated = no
 		search_filters = { FOCUS_FILTER_INDUSTRY }
 		completion_reward = {
-			random_owned_controlled_state = { add_extra_state_shared_building_slots = 3 add_building_construction = { type = arms_factory level = 3 instant_build = yes } }
+			random_owned_controlled_state = { add_extra_state_shared_building_slots = 3 add_building_construction = { type = arms_factory level = 2 instant_build = yes } }
 		}
 	}
 
@@ -814,7 +845,24 @@ focus_tree = {
 		available_if_capitulated = no
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		completion_reward = {
-			add_ideas = ms98_sov_postwar_eurasian_colossus_idea
+			if = {
+				limit = { has_idea = ms98_sov_war2_siberian_bear_idea }
+				swap_ideas = {
+					remove_idea = ms98_sov_war2_siberian_bear_idea
+					add_idea = ms98_sov_postwar_eurasian_colossus_idea
+				}
+			}
+			else_if = {
+				limit = { has_idea = SOV_ms98_reformed_red_bear_idea }
+				swap_ideas = {
+					remove_idea = SOV_ms98_reformed_red_bear_idea
+					add_idea = ms98_sov_postwar_eurasian_colossus_idea
+				}
+			}
+			else_if = {
+				limit = { NOT = { has_idea = ms98_sov_postwar_eurasian_colossus_idea } }
+				add_ideas = ms98_sov_postwar_eurasian_colossus_idea
+			}
 			add_political_power = 120
 		}
 	}
@@ -867,11 +915,11 @@ focus_tree = {
 			add_ideas = ms98_sov_black_war_economy_idea
 			random_owned_controlled_state = {
 				add_extra_state_shared_building_slots = 4
-				add_building_construction = { type = arms_factory level = 4 instant_build = yes }
+				add_building_construction = { type = arms_factory level = 2 instant_build = yes }
 			}
 			random_owned_controlled_state = {
 				add_extra_state_shared_building_slots = 2
-				add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
 			}
 		}
 	}
@@ -896,11 +944,11 @@ focus_tree = {
 			add_equipment_to_stockpile = { type = artillery_equipment amount = 500 }
 			random_owned_controlled_state = {
 				add_extra_state_shared_building_slots = 3
-				add_building_construction = { type = arms_factory level = 3 instant_build = yes }
+				add_building_construction = { type = arms_factory level = 2 instant_build = yes }
 			}
 			random_owned_controlled_state = {
 				add_extra_state_shared_building_slots = 2
-				add_building_construction = { type = arms_factory level = 2 instant_build = yes }
+				add_building_construction = { type = arms_factory level = 1 instant_build = yes }
 			}
 		}
 	}
@@ -921,7 +969,17 @@ focus_tree = {
 		search_filters = { FOCUS_FILTER_RESEARCH }
 		completion_reward = {
 			add_research_slot = 1
-			add_ideas = ms98_sov_black_arsenal_idea
+			if = {
+				limit = { has_idea = ms98_sov_black_war_economy_idea }
+				swap_ideas = {
+					remove_idea = ms98_sov_black_war_economy_idea
+					add_idea = ms98_sov_black_arsenal_idea
+				}
+			}
+			else_if = {
+				limit = { NOT = { has_idea = ms98_sov_black_arsenal_idea } }
+				add_ideas = ms98_sov_black_arsenal_idea
+			}
 			add_tech_bonus = { name = SOV_black_tech_bonus bonus = 0.75 uses = 2 category = jet_technology category = rocketry }
 		}
 	}
@@ -1071,7 +1129,17 @@ focus_tree = {
 				limit = { 571 = { is_controlled_by = ROOT } }
 				571 = { add_building_construction = { type = infrastructure level = 2 instant_build = yes } }
 			}
-			add_ideas = ms98_sov_black_revanchism_idea
+			if = {
+				limit = { has_idea = ms98_sov_black_guard_idea }
+				swap_ideas = {
+					remove_idea = ms98_sov_black_guard_idea
+					add_idea = ms98_sov_black_revanchism_idea
+				}
+			}
+			else_if = {
+				limit = { NOT = { has_idea = ms98_sov_black_revanchism_idea } }
+				add_ideas = ms98_sov_black_revanchism_idea
+			}
 		}
 	}
 
@@ -1100,7 +1168,21 @@ focus_tree = {
 			}
 			if = {
 				limit = { has_idea = ms98_sov_black_regime_idea }
-				swap_ideas = { remove_idea = ms98_sov_black_regime_idea add_idea = ms98_sov_black_empire_hegemon_idea }
+				remove_ideas = ms98_sov_black_regime_idea
+			}
+			if = {
+				limit = { has_idea = ms98_sov_black_revanchism_idea }
+				swap_ideas = {
+					remove_idea = ms98_sov_black_revanchism_idea
+					add_idea = ms98_sov_black_empire_hegemon_idea
+				}
+			}
+			else_if = {
+				limit = { has_idea = ms98_sov_black_guard_idea }
+				swap_ideas = {
+					remove_idea = ms98_sov_black_guard_idea
+					add_idea = ms98_sov_black_empire_hegemon_idea
+				}
 			}
 			else_if = {
 				limit = { NOT = { has_idea = ms98_sov_black_empire_hegemon_idea } }

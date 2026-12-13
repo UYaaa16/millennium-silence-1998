@@ -170,7 +170,23 @@ focus_tree = {
 		available_if_capitulated = no
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		completion_reward = {
-			add_ideas = FRA_ms98_republican_resolve_idea
+			if = {
+				limit = { has_idea = FRA_ms98_gaullist_autonomy_idea }
+				swap_ideas = {
+					remove_idea = FRA_ms98_gaullist_autonomy_idea
+					add_idea = FRA_ms98_republican_resolve_idea
+				}
+			}
+			else_if = {
+				limit = { has_idea = FRA_ms98_european_pillar_idea }
+				swap_ideas = {
+					remove_idea = FRA_ms98_european_pillar_idea
+					add_idea = FRA_ms98_republican_resolve_idea
+				}
+			}
+			else = {
+				add_ideas = FRA_ms98_republican_resolve_idea
+			}
 			add_political_power = 75
 			if = {
 				limit = { NOT = { has_country_leader_with_trait = ms98_lt_focus_strategic_autonomist } }
@@ -196,7 +212,7 @@ focus_tree = {
 		available_if_capitulated = no
 		search_filters = { FOCUS_FILTER_INDUSTRY }
 		completion_reward = {
-			16 = { add_extra_state_shared_building_slots = 2 add_building_construction = { type = industrial_complex level = 2 instant_build = yes } }
+			16 = { add_extra_state_shared_building_slots = 2 add_building_construction = { type = industrial_complex level = 1 instant_build = yes } }
 		}
 	}
 
@@ -218,7 +234,7 @@ focus_tree = {
 		search_filters = { FOCUS_FILTER_INDUSTRY }
 		completion_reward = {
 			add_ideas = FRA_ms98_aerospace_champion_idea
-			19 = { add_extra_state_shared_building_slots = 2 add_building_construction = { type = arms_factory level = 2 instant_build = yes } }
+			19 = { add_extra_state_shared_building_slots = 2 add_building_construction = { type = arms_factory level = 1 instant_build = yes } }
 			16 = { add_extra_state_shared_building_slots = 1 add_building_construction = { type = arms_factory level = 1 instant_build = yes } }
 		}
 	}
@@ -285,7 +301,16 @@ focus_tree = {
 		available_if_capitulated = no
 		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_RESEARCH }
 		completion_reward = {
-			add_ideas = FRA_ms98_french_industrial_core_idea
+			if = {
+				limit = { has_idea = FRA_ms98_aerospace_champion_idea }
+				swap_ideas = {
+					remove_idea = FRA_ms98_aerospace_champion_idea
+					add_idea = FRA_ms98_french_industrial_core_idea
+				}
+			}
+			else = {
+				add_ideas = FRA_ms98_french_industrial_core_idea
+			}
 			add_tech_bonus = { name = FRA_ms98_ind_bonus bonus = 0.75 uses = 2 category = industry }
 		}
 	}
@@ -375,7 +400,7 @@ focus_tree = {
 		search_filters = { FOCUS_FILTER_NAVY_XP FOCUS_FILTER_INDUSTRY }
 		completion_reward = {
 			navy_experience = 35
-			21 = { add_extra_state_shared_building_slots = 2 add_building_construction = { type = dockyard level = 2 instant_build = yes } }
+			21 = { add_extra_state_shared_building_slots = 2 add_building_construction = { type = dockyard level = 1 instant_build = yes } }
 			14 = { add_extra_state_shared_building_slots = 1 add_building_construction = { type = dockyard level = 1 instant_build = yes } }
 			add_tech_bonus = { name = FRA_ms98_cv_bonus bonus = 0.75 uses = 1 category = cv_tech }
 		}
@@ -466,7 +491,16 @@ focus_tree = {
 		available_if_capitulated = no
 		search_filters = { FOCUS_FILTER_NAVY_XP }
 		completion_reward = {
-			add_ideas = ms98_fra_war_expedition_idea
+			if = {
+				limit = { has_idea = FRA_ms98_professional_force_idea }
+				swap_ideas = {
+					remove_idea = FRA_ms98_professional_force_idea
+					add_idea = ms98_fra_war_expedition_idea
+				}
+			}
+			else = {
+				add_ideas = ms98_fra_war_expedition_idea
+			}
 			navy_experience = 40
 		}
 	}
@@ -488,7 +522,7 @@ focus_tree = {
 		completion_reward = {
 			random_owned_controlled_state = {
 				add_extra_state_shared_building_slots = 3
-				add_building_construction = { type = arms_factory level = 3 instant_build = yes }
+				add_building_construction = { type = arms_factory level = 2 instant_build = yes }
 			}
 		}
 	}
@@ -639,7 +673,7 @@ focus_tree = {
 			add_stability = 0.08
 			random_owned_controlled_state = {
 				add_extra_state_shared_building_slots = 2
-				add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
 			}
 		}
 	}
@@ -662,7 +696,7 @@ focus_tree = {
 			random_owned_controlled_state = {
 				limit = { is_coastal = yes }
 				add_extra_state_shared_building_slots = 2
-				add_building_construction = { type = dockyard level = 2 instant_build = yes }
+				add_building_construction = { type = dockyard level = 1 instant_build = yes }
 			}
 			army_experience = 25
 			navy_experience = 25
@@ -751,7 +785,7 @@ focus_tree = {
 		search_filters = { FOCUS_FILTER_NAVY_XP FOCUS_FILTER_INDUSTRY }
 		completion_reward = {
 			navy_experience = 50
-			random_owned_controlled_state = { limit = { is_coastal = yes } add_extra_state_shared_building_slots = 2 add_building_construction = { type = dockyard level = 2 instant_build = yes } }
+			random_owned_controlled_state = { limit = { is_coastal = yes } add_extra_state_shared_building_slots = 2 add_building_construction = { type = dockyard level = 1 instant_build = yes } }
 			add_tech_bonus = { name = fra_cv2 bonus = 1.0 uses = 1 category = cv_tech }
 		}
 	}
@@ -771,7 +805,7 @@ focus_tree = {
 		available_if_capitulated = no
 		search_filters = { FOCUS_FILTER_INDUSTRY }
 		completion_reward = {
-			random_owned_controlled_state = { add_extra_state_shared_building_slots = 2 add_building_construction = { type = arms_factory level = 2 instant_build = yes } }
+			random_owned_controlled_state = { add_extra_state_shared_building_slots = 2 add_building_construction = { type = arms_factory level = 1 instant_build = yes } }
 			add_political_power = 60
 		}
 	}
@@ -855,7 +889,23 @@ focus_tree = {
 		available_if_capitulated = no
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		completion_reward = {
-			add_ideas = ms98_fra_postwar_european_pillar_idea
+			if = {
+				limit = { has_idea = ms98_fra_war_expedition_idea }
+				swap_ideas = {
+					remove_idea = ms98_fra_war_expedition_idea
+					add_idea = ms98_fra_postwar_european_pillar_idea
+				}
+			}
+			else_if = {
+				limit = { has_idea = FRA_ms98_professional_force_idea }
+				swap_ideas = {
+					remove_idea = FRA_ms98_professional_force_idea
+					add_idea = ms98_fra_postwar_european_pillar_idea
+				}
+			}
+			else = {
+				add_ideas = ms98_fra_postwar_european_pillar_idea
+			}
 			add_political_power = 120
 		}
 	}
@@ -1003,7 +1053,23 @@ focus_tree = {
 		available_if_capitulated = no
 		search_filters = { FOCUS_FILTER_INDUSTRY }
 		completion_reward = {
-			add_ideas = fra_ms98_p3_nuclear_sovereignty_idea
+			if = {
+				limit = { has_idea = FRA_ms98_french_industrial_core_idea }
+				swap_ideas = {
+					remove_idea = FRA_ms98_french_industrial_core_idea
+					add_idea = fra_ms98_p3_nuclear_sovereignty_idea
+				}
+			}
+			else_if = {
+				limit = { has_idea = FRA_ms98_aerospace_champion_idea }
+				swap_ideas = {
+					remove_idea = FRA_ms98_aerospace_champion_idea
+					add_idea = fra_ms98_p3_nuclear_sovereignty_idea
+				}
+			}
+			else = {
+				add_ideas = fra_ms98_p3_nuclear_sovereignty_idea
+			}
 		}
 	}
 
@@ -1082,7 +1148,30 @@ focus_tree = {
 		available_if_capitulated = no
 		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY FOCUS_FILTER_RESEARCH }
 		completion_reward = {
-			add_ideas = fra_ms98_p3_sovereign_tricolor_idea
+			if = {
+				limit = { has_idea = FRA_ms98_republican_resolve_idea }
+				swap_ideas = {
+					remove_idea = FRA_ms98_republican_resolve_idea
+					add_idea = fra_ms98_p3_sovereign_tricolor_idea
+				}
+			}
+			else_if = {
+				limit = { has_idea = FRA_ms98_gaullist_autonomy_idea }
+				swap_ideas = {
+					remove_idea = FRA_ms98_gaullist_autonomy_idea
+					add_idea = fra_ms98_p3_sovereign_tricolor_idea
+				}
+			}
+			else_if = {
+				limit = { has_idea = FRA_ms98_european_pillar_idea }
+				swap_ideas = {
+					remove_idea = FRA_ms98_european_pillar_idea
+					add_idea = fra_ms98_p3_sovereign_tricolor_idea
+				}
+			}
+			else = {
+				add_ideas = fra_ms98_p3_sovereign_tricolor_idea
+			}
 		}
 	}
 }

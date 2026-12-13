@@ -170,7 +170,23 @@ focus_tree = {
 		available_if_capitulated = no
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		completion_reward = {
-			add_ideas = JAP_ms98_reorganized_cabinet_idea
+			if = {
+				limit = { has_idea = JAP_ms98_normalized_security_idea }
+				swap_ideas = {
+					remove_idea = JAP_ms98_normalized_security_idea
+					add_idea = JAP_ms98_reorganized_cabinet_idea
+				}
+			}
+			else_if = {
+				limit = { has_idea = JAP_ms98_asian_creditor_idea }
+				swap_ideas = {
+					remove_idea = JAP_ms98_asian_creditor_idea
+					add_idea = JAP_ms98_reorganized_cabinet_idea
+				}
+			}
+			else = {
+				add_ideas = JAP_ms98_reorganized_cabinet_idea
+			}
 			add_political_power = 75
 			if = {
 				limit = { NOT = { has_country_leader_with_trait = ms98_lt_focus_heisei_modernizer } }
@@ -216,7 +232,7 @@ focus_tree = {
 		available_if_capitulated = no
 		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_RESEARCH }
 		completion_reward = {
-			282 = { add_extra_state_shared_building_slots = 2 add_building_construction = { type = industrial_complex level = 2 instant_build = yes } }
+			282 = { add_extra_state_shared_building_slots = 2 add_building_construction = { type = industrial_complex level = 1 instant_build = yes } }
 			add_tech_bonus = { name = JAP_ms98_elec_bonus bonus = 0.75 uses = 2 category = electronics }
 		}
 	}
@@ -238,7 +254,7 @@ focus_tree = {
 		available_if_capitulated = no
 		search_filters = { FOCUS_FILTER_INDUSTRY }
 		completion_reward = {
-			529 = { add_extra_state_shared_building_slots = 2 add_building_construction = { type = arms_factory level = 2 instant_build = yes } }
+			529 = { add_extra_state_shared_building_slots = 2 add_building_construction = { type = arms_factory level = 1 instant_build = yes } }
 			535 = { add_extra_state_shared_building_slots = 1 add_building_construction = { type = arms_factory level = 1 instant_build = yes } }
 		}
 	}
@@ -328,7 +344,7 @@ focus_tree = {
 		search_filters = { FOCUS_FILTER_NAVY_XP FOCUS_FILTER_INDUSTRY }
 		completion_reward = {
 			add_ideas = JAP_ms98_maritime_aegis_idea
-			529 = { add_extra_state_shared_building_slots = 2 add_building_construction = { type = dockyard level = 2 instant_build = yes } }
+			529 = { add_extra_state_shared_building_slots = 2 add_building_construction = { type = dockyard level = 1 instant_build = yes } }
 			531 = { add_extra_state_shared_building_slots = 1 add_building_construction = { type = dockyard level = 1 instant_build = yes } }
 			add_tech_bonus = { name = JAP_ms98_dd_bonus bonus = 0.75 uses = 1 category = dd_tech }
 		}
@@ -466,7 +482,16 @@ focus_tree = {
 		available_if_capitulated = no
 		search_filters = { FOCUS_FILTER_NAVY_XP }
 		completion_reward = {
-			add_ideas = ms98_jap_war_aegis_shield_idea
+			if = {
+				limit = { has_idea = JAP_ms98_maritime_aegis_idea }
+				swap_ideas = {
+					remove_idea = JAP_ms98_maritime_aegis_idea
+					add_idea = ms98_jap_war_aegis_shield_idea
+				}
+			}
+			else = {
+				add_ideas = ms98_jap_war_aegis_shield_idea
+			}
 			navy_experience = 45
 		}
 	}
@@ -508,7 +533,7 @@ focus_tree = {
 		completion_reward = {
 			random_owned_controlled_state = {
 				add_extra_state_shared_building_slots = 3
-				add_building_construction = { type = arms_factory level = 3 instant_build = yes }
+				add_building_construction = { type = arms_factory level = 2 instant_build = yes }
 			}
 		}
 	}
@@ -592,7 +617,7 @@ focus_tree = {
 			random_owned_controlled_state = {
 				limit = { is_coastal = yes }
 				add_extra_state_shared_building_slots = 3
-				add_building_construction = { type = dockyard level = 3 instant_build = yes }
+				add_building_construction = { type = dockyard level = 2 instant_build = yes }
 			}
 		}
 	}
@@ -641,7 +666,7 @@ focus_tree = {
 			add_stability = 0.08
 			random_owned_controlled_state = {
 				add_extra_state_shared_building_slots = 2
-				add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
 			}
 		}
 	}
@@ -664,7 +689,7 @@ focus_tree = {
 			random_owned_controlled_state = {
 				limit = { is_coastal = yes }
 				add_extra_state_shared_building_slots = 2
-				add_building_construction = { type = dockyard level = 2 instant_build = yes }
+				add_building_construction = { type = dockyard level = 1 instant_build = yes }
 			}
 			navy_experience = 40
 		}
@@ -751,7 +776,7 @@ focus_tree = {
 		search_filters = { FOCUS_FILTER_NAVY_XP FOCUS_FILTER_INDUSTRY }
 		completion_reward = {
 			navy_experience = 50
-			random_owned_controlled_state = { limit = { is_coastal = yes } add_extra_state_shared_building_slots = 2 add_building_construction = { type = dockyard level = 2 instant_build = yes } }
+			random_owned_controlled_state = { limit = { is_coastal = yes } add_extra_state_shared_building_slots = 2 add_building_construction = { type = dockyard level = 1 instant_build = yes } }
 			add_tech_bonus = { name = jap_izumo bonus = 1.0 uses = 1 category = cv_tech }
 		}
 	}
@@ -792,7 +817,7 @@ focus_tree = {
 		search_filters = { FOCUS_FILTER_ARMY_XP FOCUS_FILTER_INDUSTRY }
 		completion_reward = {
 			army_experience = 45
-			random_owned_controlled_state = { add_extra_state_shared_building_slots = 2 add_building_construction = { type = arms_factory level = 2 instant_build = yes } }
+			random_owned_controlled_state = { add_extra_state_shared_building_slots = 2 add_building_construction = { type = arms_factory level = 1 instant_build = yes } }
 		}
 	}
 
@@ -833,7 +858,23 @@ focus_tree = {
 		available_if_capitulated = no
 		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_NAVY_XP }
 		completion_reward = {
-			add_ideas = ms98_jap_postwar_pacific_bastion_idea
+			if = {
+				limit = { has_idea = ms98_jap_war_aegis_shield_idea }
+				swap_ideas = {
+					remove_idea = ms98_jap_war_aegis_shield_idea
+					add_idea = ms98_jap_postwar_pacific_bastion_idea
+				}
+			}
+			else_if = {
+				limit = { has_idea = JAP_ms98_maritime_aegis_idea }
+				swap_ideas = {
+					remove_idea = JAP_ms98_maritime_aegis_idea
+					add_idea = ms98_jap_postwar_pacific_bastion_idea
+				}
+			}
+			else = {
+				add_ideas = ms98_jap_postwar_pacific_bastion_idea
+			}
 			add_political_power = 100
 		}
 	}

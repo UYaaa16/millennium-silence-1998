@@ -15,7 +15,7 @@ ideas = {
 			}
 
 			modifier = {
-				production_speed_buildings_factor = 0.35
+				production_speed_buildings_factor = 0.25
 				industrial_capacity_factory = -0.40
 				industrial_capacity_dockyard = -0.40
 				production_factory_efficiency_gain_factor = -0.25
@@ -83,6 +83,15 @@ ideas = {
 			level = 4
 
 			available = {
+				custom_trigger_tooltip = {
+					tooltip = ms98_mob_req_mil_low_tt
+					OR = {
+						has_idea = ms98_mil_low
+						has_idea = ms98_mil_standard
+						has_idea = ms98_mil_high
+						has_idea = ms98_mil_wartime
+					}
+				}
 				has_war_support > 0.30
 			}
 
@@ -113,6 +122,14 @@ ideas = {
 			level = 3
 
 			available = {
+				custom_trigger_tooltip = {
+					tooltip = ms98_mob_req_mil_standard_tt
+					OR = {
+						has_idea = ms98_mil_standard
+						has_idea = ms98_mil_high
+						has_idea = ms98_mil_wartime
+					}
+				}
 				has_war_support > 0.60
 			}
 
@@ -146,6 +163,13 @@ ideas = {
 			level = 2
 
 			available = {
+				custom_trigger_tooltip = {
+					tooltip = ms98_mob_req_mil_high_tt
+					OR = {
+						has_idea = ms98_mil_high
+						has_idea = ms98_mil_wartime
+					}
+				}
 				has_war = yes
 				has_war_support > 0.80
 			}
@@ -176,6 +200,10 @@ ideas = {
 			level = 1
 
 			available = {
+				custom_trigger_tooltip = {
+					tooltip = ms98_mob_req_mil_wartime_tt
+					has_idea = ms98_mil_wartime
+				}
 				has_war = yes
 				surrender_progress > 0.10
 			}

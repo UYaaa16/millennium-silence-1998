@@ -27,6 +27,12 @@ country_event = {
 				factor = 2
 				has_political_power < 350
 			}
+			# AI 维持在均衡/适度档：有足够政治点数时宁可花钱维持也不降档
+			modifier = {
+				factor = 0.05
+				has_idea = ms98_social_moderate
+				has_political_power > 299
+			}
 		}
 		if = {
 			limit = { has_idea = ms98_social_extensive }
@@ -55,7 +61,7 @@ country_event = {
 			base = 65
 			modifier = {
 				factor = 0
-				has_political_power < 350
+				has_political_power < 300
 			}
 		}
 		add_political_power = -300
@@ -81,6 +87,12 @@ country_event = {
 				factor = 2
 				has_political_power < 350
 			}
+			# AI 维持在均衡/适度档：有足够政治点数时宁可花钱维持也不降档
+			modifier = {
+				factor = 0.05
+				has_idea = ms98_welfare_modest
+				has_political_power > 299
+			}
 		}
 		if = {
 			limit = { has_idea = ms98_welfare_universal }
@@ -105,7 +117,7 @@ country_event = {
 			base = 65
 			modifier = {
 				factor = 0
-				has_political_power < 350
+				has_political_power < 300
 			}
 		}
 		add_political_power = -300

@@ -1,0 +1,49 @@
+# =====================================================================
+# 选举类政府：所有选举制民主国家（自由民主 / 社会民主 / 现代保守）自动获得
+#   执政党每天 +0.05 支持率，此外社会民主主义、现代保守主义、自由民主主义、
+#   威权主义每天各 +0.03（执政党同属其中，合计 +0.08）。
+#   多党竞争使执政党支持率难以逼近 100%，民主国家很难达成「万众一心」。
+#   由 ms98_econ_monthly_tick 按当前政体自动切换 / 移除。
+# =====================================================================
+ideas = {
+	country = {
+		ms98_electoral_gov_democratic = {
+			picture = generic_democratic_drift_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				democratic_drift = 0.08
+				social_democracy_drift = 0.03
+				conservatism_group_drift = 0.03
+				neutrality_drift = 0.03
+			}
+		}
+
+		ms98_electoral_gov_social_democracy = {
+			picture = generic_democratic_drift_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				social_democracy_drift = 0.08
+				democratic_drift = 0.03
+				conservatism_group_drift = 0.03
+				neutrality_drift = 0.03
+			}
+		}
+
+		ms98_electoral_gov_conservatism_group = {
+			picture = generic_democratic_drift_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				conservatism_group_drift = 0.08
+				democratic_drift = 0.03
+				social_democracy_drift = 0.03
+				neutrality_drift = 0.03
+			}
+		}
+	}
+}

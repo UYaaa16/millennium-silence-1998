@@ -12,4 +12,51 @@ on_actions = {
 			}
 		}
 	}
+
+	# AI 红色俄罗斯权力平衡每周倾向推进（兼容内战动态 tag，仅 AI 生效）
+	on_weekly = {
+		effect = {
+			if = {
+				limit = {
+					original_tag = SOV
+					is_ai = yes
+					has_power_balance = { id = SOV_red_power_balance }
+					NOT = { has_country_flag = SOV_red_bop_soviet_won }
+					NOT = { has_country_flag = SOV_red_bop_new_red_won }
+				}
+				if = {
+					limit = { has_completed_focus = SOV_red_pol_soviet_dream }
+					add_power_balance_value = {
+						id = SOV_red_power_balance
+						value = -0.08
+					}
+					ms98_sov_red_bop_check_win = yes
+				}
+				else_if = {
+					limit = { has_completed_focus = SOV_red_pol_return_to_ussr }
+					add_power_balance_value = {
+						id = SOV_red_power_balance
+						value = -0.05
+					}
+					ms98_sov_red_bop_check_win = yes
+				}
+				else_if = {
+					limit = { has_completed_focus = SOV_red_pol_never_look_back }
+					add_power_balance_value = {
+						id = SOV_red_power_balance
+						value = 0.08
+					}
+					ms98_sov_red_bop_check_win = yes
+				}
+				else_if = {
+					limit = { has_completed_focus = SOV_red_pol_new_red_dream }
+					add_power_balance_value = {
+						id = SOV_red_power_balance
+						value = 0.05
+					}
+					ms98_sov_red_bop_check_win = yes
+				}
+			}
+		}
+	}
 }

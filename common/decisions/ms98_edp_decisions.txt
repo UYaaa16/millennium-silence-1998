@@ -1,0 +1,154 @@
+# =====================================================================
+# 欧洲防卫公约（欧防）决议组：仅公约领导国可用
+# =====================================================================
+ms98_edp_category = {
+
+	# ---------- 1. 欧防装甲集群 ----------
+	ms98_edp_mobilize_armor = {
+		icon = GFX_decision_generic_tank
+		allowed = { always = yes }
+		visible = {
+			has_country_flag = ms98_edp_member
+			is_faction_leader = yes
+		}
+		available = {
+			has_country_flag = ms98_edp_member
+			is_faction_leader = yes
+		}
+		cost = 100
+		days_remove = 120
+		fire_only_once = yes
+
+		complete_effect = {
+			ms98_eu_vigilance_sub_5 = yes
+		}
+
+		remove_effect = {
+			ms98_edp_mobilize_armor_reward = yes
+		}
+
+		ai_will_do = { factor = 80 }
+	}
+
+	# ---------- 2. 与俄罗斯谈判：外高加索问题 ----------
+	ms98_edp_negotiate_tcsfsr = {
+		icon = GFX_decision_generic_political_discourse
+		allowed = { always = yes }
+		visible = {
+			has_country_flag = ms98_edp_member
+			is_faction_leader = yes
+			has_global_flag = ms98_tcsfsr_founded
+		}
+		available = {
+			has_global_flag = ms98_tcsfsr_host_set
+			event_target:ms98_red_russia = {
+				exists = yes
+				NOT = { has_war_with = ROOT }
+			}
+			custom_trigger_tooltip = {
+				tooltip = ms98_edp_tcsfsr_is_puppet_tt
+				event_target:ms98_tcsfsr_host = {
+					exists = yes
+					is_subject_of = event_target:ms98_red_russia
+				}
+			}
+		}
+		cost = 50
+		fire_only_once = yes
+
+		complete_effect = {
+			custom_effect_tooltip = ms98_edp_negotiate_tcsfsr_effect_tt
+			country_event = { id = ms98_rus_euro.50 }
+			event_target:ms98_red_russia = { country_event = { id = ms98_rus_euro.51 days = 2 } }
+		}
+
+		ai_will_do = { factor = 60 }
+	}
+
+	# ---------- 3. 强化欧洲警惕 ----------
+	ms98_edp_raise_vigilance = {
+		icon = GFX_decision_generic_speech
+		allowed = { always = yes }
+		visible = {
+			has_country_flag = ms98_edp_member
+			is_faction_leader = yes
+		}
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = ms98_edp_formed_60_days_tt
+				has_global_flag = { flag = ms98_edp_formed days > 60 }
+			}
+		}
+		cost = 50
+		fire_only_once = yes
+
+		complete_effect = {
+			add_war_support = -0.05
+			add_stability = -0.05
+			ms98_eu_vigilance_add_10 = yes
+		}
+
+		ai_will_do = { factor = 40 }
+	}
+
+	# ---------- 4. 筹备欧洲联合军演 ----------
+	ms98_edp_joint_exercise = {
+		icon = GFX_decision_generic_army_support
+		allowed = { always = yes }
+		visible = {
+			has_country_flag = ms98_edp_member
+			is_faction_leader = yes
+		}
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = ms98_edp_russia_at_war_tt
+				any_country = {
+					has_country_flag = ms98_sov_red_struggle_active
+					exists = yes
+					has_war = yes
+				}
+			}
+		}
+		cost = 0
+		days_remove = 50
+		fire_only_once = yes
+
+		complete_effect = {
+			custom_effect_tooltip = ms98_edp_joint_exercise_start_tt
+		}
+
+		remove_effect = {
+			ms98_edp_joint_exercise_reward = yes
+		}
+
+		ai_will_do = { factor = 100 }
+	}
+
+	# ---------- 5. 欧洲风暴 ----------
+	ms98_edp_euro_storm = {
+		icon = GFX_decision_generic_operation
+		allowed = { always = yes }
+		visible = {
+			has_country_flag = ms98_edp_member
+			is_faction_leader = yes
+		}
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = ms98_edp_vigilance_over_90_tt
+				check_variable = { global.ms98_eu_vigilance > 90 }
+			}
+			event_target:ms98_red_russia = {
+				exists = yes
+				NOT = { has_war_with = ROOT }
+			}
+		}
+		cost = 0
+		fire_only_once = yes
+
+		complete_effect = {
+			ms98_edp_launch_euro_storm = yes
+		}
+
+		ai_will_do = { factor = 100 }
+	}
+}

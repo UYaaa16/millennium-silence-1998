@@ -414,17 +414,29 @@ ms98_governance_init_country = {
 }
 
 ms98_calculate_gdp = {
-	# MS98 经济建筑计数（开发区 / 自贸港 / 税务稽查中心 / 国有银行）
+	# MS98 经济建筑计数（开发区 / 自贸港 / 税务稽查中心 / 国有银行）与三类工厂总量及受损量
 	hidden_effect = {
 		set_variable = { ms98_bld_ez = 0 }
 		set_variable = { ms98_bld_ftz = 0 }
 		set_variable = { ms98_bld_tax = 0 }
 		set_variable = { ms98_bld_bank = 0 }
+		set_variable = { ms98_raw_dom_civ_count = 0 }
+		set_variable = { ms98_dmg_civ_count = 0 }
+		set_variable = { ms98_raw_dom_mil_count = 0 }
+		set_variable = { ms98_dmg_mil_count = 0 }
+		set_variable = { ms98_raw_dom_nav_count = 0 }
+		set_variable = { ms98_dmg_nav_count = 0 }
 		every_controlled_state = {
 			add_to_variable = { PREV.ms98_bld_ez = building_level@ms98_economic_zone }
 			add_to_variable = { PREV.ms98_bld_ftz = building_level@ms98_free_trade_port }
 			add_to_variable = { PREV.ms98_bld_tax = building_level@ms98_tax_bureau }
 			add_to_variable = { PREV.ms98_bld_bank = building_level@ms98_state_bank }
+			add_to_variable = { PREV.ms98_raw_dom_civ_count = building_level@industrial_complex }
+			add_to_variable = { PREV.ms98_dmg_civ_count = damaged_building_level@industrial_complex }
+			add_to_variable = { PREV.ms98_raw_dom_mil_count = building_level@arms_factory }
+			add_to_variable = { PREV.ms98_dmg_mil_count = damaged_building_level@arms_factory }
+			add_to_variable = { PREV.ms98_raw_dom_nav_count = building_level@dockyard }
+			add_to_variable = { PREV.ms98_dmg_nav_count = damaged_building_level@dockyard }
 		}
 		# 加成百分比（供经济面板显示）
 		set_variable = { ms98_bld_ez_pct = ms98_bld_ez }
@@ -444,33 +456,100 @@ ms98_calculate_gdp = {
 		clamp_variable = { var = ms98_bld_bank_civ_pct min = 0 max = 20 }
 	}
 
-	# Split controlled domestic civilian factories (50B) vs trade-derived civilian factories (5B, 0.1x)
-	hidden_effect = {
-		set_variable = { ms98_dom_civ_count = 0 }
-		every_controlled_state = {
-			add_to_variable = { PREV.ms98_dom_civ_count = industrial_complex_level }
+	# Split controlled domestic civilian factories (50B, intact only) vs trade-derived civilian factories (5B, 0.1x)
+	set_temp_variable = { t_total_civ = num_of_civilian_factories }
+	set_temp_variable = { t_intact_raw_civ = ms98_raw_dom_civ_count }
+	subtract_from_temp_variable = { t_intact_raw_civ = ms98_dmg_civ_count }
+	clamp_temp_variable = { var = t_intact_raw_civ min = 0 }
+
+	if = {
+		limit = { check_variable = { t_total_civ > ms98_raw_dom_civ_count } }
+		set_variable = { ms98_trade_civ_count = t_total_civ }
+		subtract_from_variable = { ms98_trade_civ_count = ms98_raw_dom_civ_count }
+		set_variable = { ms98_eff_dom_civ_count = ms98_raw_dom_civ_count }
+		set_variable = { ms98_dom_civ_count = t_intact_raw_civ }
+	}
+	else_if = {
+		limit = { check_variable = { t_total_civ < ms98_raw_dom_civ_count } }
+		set_variable = { ms98_trade_civ_count = 0 }
+		set_variable = { ms98_eff_dom_civ_count = t_total_civ }
+		if = {
+			limit = { check_variable = { ms98_raw_dom_civ_count > 0 } }
+			set_temp_variable = { t_civ_ratio = t_intact_raw_civ }
+			divide_temp_variable = { t_civ_ratio = ms98_raw_dom_civ_count }
+			set_variable = { ms98_dom_civ_count = t_total_civ }
+			multiply_variable = { ms98_dom_civ_count = t_civ_ratio }
+		}
+		else = {
+			set_variable = { ms98_dom_civ_count = 0 }
 		}
 	}
-	set_temp_variable = { t_total_civ = num_of_civilian_factories }
+	else = {
+		set_variable = { ms98_trade_civ_count = 0 }
+		set_variable = { ms98_eff_dom_civ_count = ms98_raw_dom_civ_count }
+		set_variable = { ms98_dom_civ_count = t_intact_raw_civ }
+	}
+	clamp_variable = { var = ms98_dom_civ_count min = 0 }
+
+	# Undamaged military factories for base GDP
+	set_temp_variable = { t_total_mil = num_of_military_factories }
+	set_temp_variable = { t_intact_raw_mil = ms98_raw_dom_mil_count }
+	subtract_from_temp_variable = { t_intact_raw_mil = ms98_dmg_mil_count }
+	clamp_temp_variable = { var = t_intact_raw_mil min = 0 }
 	if = {
-		limit = { check_variable = { t_total_civ > ms98_dom_civ_count } }
-		set_variable = { ms98_trade_civ_count = t_total_civ }
-		subtract_from_variable = { ms98_trade_civ_count = ms98_dom_civ_count }
+		limit = {
+			check_variable = { t_total_mil < ms98_raw_dom_mil_count }
+			check_variable = { ms98_raw_dom_mil_count > 0 }
+		}
+		set_temp_variable = { t_mil_ratio = t_intact_raw_mil }
+		divide_temp_variable = { t_mil_ratio = ms98_raw_dom_mil_count }
+		set_variable = { ms98_intact_mil_count = t_total_mil }
+		multiply_variable = { ms98_intact_mil_count = t_mil_ratio }
+	}
+	else_if = {
+		limit = { check_variable = { t_total_mil > ms98_raw_dom_mil_count } }
+		set_variable = { ms98_intact_mil_count = t_total_mil }
+		subtract_from_variable = { ms98_intact_mil_count = ms98_dmg_mil_count }
 	}
 	else = {
-		set_variable = { ms98_dom_civ_count = t_total_civ }
-		set_variable = { ms98_trade_civ_count = 0 }
+		set_variable = { ms98_intact_mil_count = t_intact_raw_mil }
 	}
+	clamp_variable = { var = ms98_intact_mil_count min = 0 }
 
-	# Base industrial GDP in $B USD: Domestic Civ * 50 + Trade Civ * 5 (0.1x) + Mil * 7.5 + Nav * 3
+	# Undamaged dockyards for base GDP
+	set_temp_variable = { t_total_nav = num_of_naval_factories }
+	set_temp_variable = { t_intact_raw_nav = ms98_raw_dom_nav_count }
+	subtract_from_temp_variable = { t_intact_raw_nav = ms98_dmg_nav_count }
+	clamp_temp_variable = { var = t_intact_raw_nav min = 0 }
+	if = {
+		limit = {
+			check_variable = { t_total_nav < ms98_raw_dom_nav_count }
+			check_variable = { ms98_raw_dom_nav_count > 0 }
+		}
+		set_temp_variable = { t_nav_ratio = t_intact_raw_nav }
+		divide_temp_variable = { t_nav_ratio = ms98_raw_dom_nav_count }
+		set_variable = { ms98_intact_nav_count = t_total_nav }
+		multiply_variable = { ms98_intact_nav_count = t_nav_ratio }
+	}
+	else_if = {
+		limit = { check_variable = { t_total_nav > ms98_raw_dom_nav_count } }
+		set_variable = { ms98_intact_nav_count = t_total_nav }
+		subtract_from_variable = { ms98_intact_nav_count = ms98_dmg_nav_count }
+	}
+	else = {
+		set_variable = { ms98_intact_nav_count = t_intact_raw_nav }
+	}
+	clamp_variable = { var = ms98_intact_nav_count min = 0 }
+
+	# Base industrial GDP in $B USD: Intact Domestic Civ * 50 + Trade Civ * 5 (0.1x) + Intact Mil * 7.5 + Intact Nav * 3
 	set_temp_variable = { t_civ = ms98_dom_civ_count }
 	multiply_temp_variable = { t_civ = 50 }
 	set_temp_variable = { t_trade_gdp = ms98_trade_civ_count }
 	multiply_temp_variable = { t_trade_gdp = 5 }
 	add_to_temp_variable = { t_civ = t_trade_gdp }
-	set_temp_variable = { t_mil = num_of_military_factories }
+	set_temp_variable = { t_mil = ms98_intact_mil_count }
 	multiply_temp_variable = { t_mil = 7.5 }
-	set_temp_variable = { t_nav = num_of_naval_factories }
+	set_temp_variable = { t_nav = ms98_intact_nav_count }
 	multiply_temp_variable = { t_nav = 3 }
 
 	set_variable = { ms98_gdp = t_civ }
@@ -1034,6 +1113,21 @@ ms98_econ_recalculate = {
 		add_to_variable = { ms98_econ_build_mod = -0.10 }
 		add_to_variable = { ms98_econ_stab_mod = -0.08 }
 	}
+	# panel button frames: 2 = currently selected policy (lit gold), 1 = idle
+	set_variable = { ms98_econ_tf1 = 1 }
+	set_variable = { ms98_econ_tf2 = 1 }
+	set_variable = { ms98_econ_tf3 = 1 }
+	set_variable = { ms98_econ_tf4 = 1 }
+	set_variable = { ms98_econ_mf1 = 1 }
+	set_variable = { ms98_econ_mf2 = 1 }
+	set_variable = { ms98_econ_mf3 = 1 }
+	if = { limit = { check_variable = { var = ms98_tax_level value = 1 compare = equals } } set_variable = { ms98_econ_tf1 = 2 } }
+	if = { limit = { check_variable = { var = ms98_tax_level value = 2 compare = equals } } set_variable = { ms98_econ_tf2 = 2 } }
+	if = { limit = { check_variable = { var = ms98_tax_level value = 3 compare = equals } } set_variable = { ms98_econ_tf3 = 2 } }
+	if = { limit = { check_variable = { var = ms98_tax_level value = 4 compare = equals } } set_variable = { ms98_econ_tf4 = 2 } }
+	if = { limit = { check_variable = { var = ms98_mil_budget_level value = 1 compare = equals } } set_variable = { ms98_econ_mf1 = 2 } }
+	if = { limit = { check_variable = { var = ms98_mil_budget_level value = 2 compare = equals } } set_variable = { ms98_econ_mf2 = 2 } }
+	if = { limit = { check_variable = { var = ms98_mil_budget_level value = 3 compare = equals } } set_variable = { ms98_econ_mf3 = 2 } }
 }
 
 ms98_econ_init_country = {
@@ -1070,6 +1164,24 @@ ms98_econ_monthly_tick = {
 		ms98_econ_init_country = yes
 	}
 	ms98_governance_monthly_tick = yes
+	# 全球工业增速校准：除中国、美国外的 AI 国家工厂建造速度降低，使世界工业约 20~25 年翻一番
+	if = {
+		limit = {
+			is_ai = yes
+			NOT = { tag = PRC }
+			NOT = { tag = USA }
+		}
+		if = {
+			limit = { NOT = { has_dynamic_modifier = { modifier = ms98_world_growth_calibration } } }
+			add_dynamic_modifier = { modifier = ms98_world_growth_calibration }
+		}
+	}
+	else_if = {
+		limit = { has_dynamic_modifier = { modifier = ms98_world_growth_calibration } }
+		remove_dynamic_modifier = { modifier = ms98_world_growth_calibration }
+	}
+	# 选举类政府：选举制民主国家多党竞争，执政党支持率难以逼近 100%
+	ms98_electoral_gov_update = yes
 	if = {
 		limit = {
 			tag = PRC
@@ -1255,5 +1367,46 @@ ms98_governance_check_downgrades = {
 			}
 			set_variable = { ms98_track_unity_tier = t_unity }
 		}
+	}
+}
+
+# 选举类政府民族精神：按当前政体切换（自由民主 / 社会民主 / 现代保守），非选举政体移除
+ms98_electoral_gov_update = {
+	if = {
+		limit = {
+			has_government = democratic
+			NOT = { has_idea = ms98_electoral_gov_democratic }
+		}
+		remove_ideas = ms98_electoral_gov_social_democracy
+		remove_ideas = ms98_electoral_gov_conservatism_group
+		add_ideas = ms98_electoral_gov_democratic
+	}
+	else_if = {
+		limit = {
+			has_government = social_democracy
+			NOT = { has_idea = ms98_electoral_gov_social_democracy }
+		}
+		remove_ideas = ms98_electoral_gov_democratic
+		remove_ideas = ms98_electoral_gov_conservatism_group
+		add_ideas = ms98_electoral_gov_social_democracy
+	}
+	else_if = {
+		limit = {
+			has_government = conservatism_group
+			NOT = { has_idea = ms98_electoral_gov_conservatism_group }
+		}
+		remove_ideas = ms98_electoral_gov_democratic
+		remove_ideas = ms98_electoral_gov_social_democracy
+		add_ideas = ms98_electoral_gov_conservatism_group
+	}
+	else_if = {
+		limit = {
+			NOT = { has_government = democratic }
+			NOT = { has_government = social_democracy }
+			NOT = { has_government = conservatism_group }
+		}
+		remove_ideas = ms98_electoral_gov_democratic
+		remove_ideas = ms98_electoral_gov_social_democracy
+		remove_ideas = ms98_electoral_gov_conservatism_group
 	}
 }

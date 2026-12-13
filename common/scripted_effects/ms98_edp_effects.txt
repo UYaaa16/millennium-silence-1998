@@ -1,0 +1,179 @@
+# =====================================================================
+# 欧洲防卫公约（欧防）决议组：公约领导国专用
+#   ROOT = 欧防领导国（决议执行者）
+#   event_target:ms98_red_russia = 红色俄罗斯
+# =====================================================================
+
+# ---------------- 欧盟警惕度：下降 ----------------
+ms98_eu_vigilance_sub_5 = {
+	add_to_variable = { var = global.ms98_eu_vigilance value = -5 }
+	custom_effect_tooltip = ms98_eu_vigilance_down_5_tt
+	hidden_effect = { ms98_eu_vigilance_check = yes }
+}
+
+ms98_eu_vigilance_sub_10 = {
+	add_to_variable = { var = global.ms98_eu_vigilance value = -10 }
+	custom_effect_tooltip = ms98_eu_vigilance_down_10_tt
+	hidden_effect = { ms98_eu_vigilance_check = yes }
+}
+
+# ---------------- 1. 欧防装甲师（THIS = 获得部队的国家） ----------------
+ms98_edp_ensure_armor_template = {
+	if = {
+		limit = { NOT = { has_country_flag = ms98_edp_armor_template_ready } }
+		set_country_flag = ms98_edp_armor_template_ready
+		division_template = {
+			name = "欧防装甲师"
+			regiments = {
+				medium_armor = { x = 0 y = 0 }
+				medium_armor = { x = 0 y = 1 }
+				medium_armor = { x = 0 y = 2 }
+				motorized = { x = 1 y = 0 }
+				motorized = { x = 1 y = 1 }
+				motorized = { x = 1 y = 2 }
+				motorized = { x = 1 y = 3 }
+				motorized = { x = 2 y = 0 }
+			}
+			support = {
+				mot_recon = { x = 0 y = 0 }
+				engineer = { x = 0 y = 1 }
+				logistics_company = { x = 0 y = 2 }
+			}
+		}
+	}
+}
+
+ms98_edp_spawn_armor_5 = {
+	ms98_edp_ensure_armor_template = yes
+	if = {
+		limit = { capital_scope = { is_controlled_by = PREV } }
+		capital_scope = {
+			create_unit = {
+				division = "division_template = \"欧防装甲师\" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+				owner = PREV
+				count = 5
+			}
+		}
+	}
+	else = {
+		random_owned_controlled_state = {
+			create_unit = {
+				division = "division_template = \"欧防装甲师\" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+				owner = PREV
+				count = 5
+			}
+		}
+	}
+}
+
+ms98_edp_mobilize_armor_reward = {
+	custom_effect_tooltip = ms98_edp_mobilize_armor_effect_tt
+	hidden_effect = {
+		every_country = {
+			limit = {
+				NOT = { tag = ROOT }
+				is_in_faction_with = ROOT
+			}
+			ms98_edp_spawn_armor_5 = yes
+		}
+		# 领导国：5 + 额外 5
+		ms98_edp_spawn_armor_5 = yes
+		ms98_edp_spawn_armor_5 = yes
+	}
+}
+
+# ---------------- 2. 与俄罗斯谈判：外高加索苏维埃（ROOT = 红色俄罗斯，FROM = 欧防领导国） ----------------
+ms98_edp_tcsfsr_release = {
+	if = {
+		limit = {
+			has_global_flag = ms98_tcsfsr_host_set
+			event_target:ms98_tcsfsr_host = { exists = yes }
+		}
+		event_target:ms98_tcsfsr_host = {
+			set_country_flag = ms98_tcsfsr_autonomous
+			if = {
+				limit = { is_subject_of = ROOT }
+				ROOT = { end_puppet = PREV }
+			}
+			# 解除傀儡后仍留在莫斯科苏维埃协定
+			if = {
+				limit = { NOT = { is_in_faction_with = ROOT } }
+				if = {
+					limit = { is_in_faction = yes }
+					leave_faction = yes
+				}
+				ROOT = { add_to_faction = PREV }
+			}
+		}
+	}
+}
+
+# ---------------- 4. 欧洲联合军演 ----------------
+ms98_edp_joint_exercise_reward = {
+	custom_effect_tooltip = ms98_edp_joint_exercise_effect_tt
+	hidden_effect = {
+		every_country = {
+			limit = {
+				OR = {
+					tag = ROOT
+					is_in_faction_with = ROOT
+				}
+				NOT = { has_idea = ms98_edp_joint_exercise_idea }
+			}
+			add_ideas = ms98_edp_joint_exercise_idea
+		}
+	}
+	ms98_eu_vigilance_add_10 = yes
+}
+
+# ---------------- 5. 欧洲风暴 ----------------
+ms98_edp_launch_euro_storm = {
+	set_global_flag = ms98_edp_euro_storm
+	# 乌克兰立即加入公约
+	if = {
+		limit = {
+			country_exists = UKR
+			UKR = {
+				is_subject = no
+				NOT = { has_war_with = ROOT }
+				NOT = { is_in_faction_with = ROOT }
+				NOT = { is_in_faction_with = event_target:ms98_red_russia }
+			}
+		}
+		UKR = {
+			if = {
+				limit = { is_in_faction = yes }
+				leave_faction = yes
+			}
+			ROOT = { add_to_faction = PREV }
+			set_country_flag = ms98_edp_member
+		}
+	}
+	custom_effect_tooltip = ms98_edp_euro_storm_effect_tt
+	# 公约领导国宣战，其余成员（含乌克兰）随即参战
+	if = {
+		limit = { NOT = { has_war_with = event_target:ms98_red_russia } }
+		declare_war_on = {
+			target = event_target:ms98_red_russia
+			type = topple_government
+		}
+	}
+	hidden_effect = {
+		every_country = {
+			limit = {
+				NOT = { tag = ROOT }
+				is_in_faction_with = ROOT
+				NOT = { has_war_with = event_target:ms98_red_russia }
+			}
+			declare_war_on = {
+				target = event_target:ms98_red_russia
+				type = topple_government
+			}
+		}
+		news_event = { id = ms98_rus_euro.55 days = 1 }
+		every_country = {
+			limit = { is_ai = no }
+			set_country_flag = ms98_se_euro_war_open
+		}
+	}
+}

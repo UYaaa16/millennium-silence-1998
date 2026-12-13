@@ -1,0 +1,746 @@
+# ==============================================================================
+# 千禧静默 1998 - 中国三大国家支柱初始化与渐进修正 scripted_effects
+# ==============================================================================
+
+ms98_init_prc_pillar_modifiers = {
+	if = {
+		limit = {
+			NOT = { has_country_flag = ms98_prc_pillars_initialized }
+		}
+		set_country_flag = ms98_prc_pillars_initialized
+
+		# 1. 治理与科教民生支柱（承接开局：条块分割与机构冗繁 + 核心技术卡脖子科研减成）
+		set_variable = { var = ms98_prc_gov_pp value = -0.15 }
+		set_variable = { var = ms98_prc_gov_pp_gain value = 0 }
+		set_variable = { var = ms98_prc_gov_stab value = 0 }
+		set_variable = { var = ms98_prc_gov_stab_w value = 0 }
+		set_variable = { var = ms98_prc_gov_ws value = 0 }
+		set_variable = { var = ms98_prc_gov_ws_w value = 0 }
+		set_variable = { var = ms98_prc_gov_research value = -0.05 }
+		set_variable = { var = ms98_prc_gov_trade value = 0 }
+		set_variable = { var = ms98_prc_gov_drift value = 0 }
+		set_variable = { var = ms98_prc_gov_adv_cost value = 0.20 }
+		set_variable = { var = ms98_prc_gov_eco_cost value = 0.20 }
+		set_variable = { var = ms98_prc_gov_trd_cost value = 0.15 }
+		set_variable = { var = ms98_prc_gov_mob_cost value = 0.15 }
+		set_variable = { var = ms98_prc_gov_mob_spd value = 0 }
+		set_variable = { var = ms98_prc_gov_conscr value = 0 }
+		set_variable = { var = ms98_prc_gov_pop value = 0 }
+		set_variable = { var = ms98_prc_gov_comp value = 0 }
+		set_variable = { var = ms98_prc_gov_diplo value = 0 }
+
+		# 2. 国民经济与工业体系支柱（承接开局：东西部失衡 + 配套卡脖子 + 冗繁行政消费品）
+		set_variable = { var = ms98_prc_econ_cg value = 0.05 }
+		set_variable = { var = ms98_prc_econ_ic_fac value = 0 }
+		set_variable = { var = ms98_prc_econ_ic_dock value = 0 }
+		set_variable = { var = ms98_prc_econ_eff_max value = 0 }
+		set_variable = { var = ms98_prc_econ_eff_gain value = -0.08 }
+		set_variable = { var = ms98_prc_econ_eff_start value = 0 }
+		set_variable = { var = ms98_prc_econ_line_keep value = -0.08 }
+		set_variable = { var = ms98_prc_econ_spd_all value = 0 }
+		set_variable = { var = ms98_prc_econ_spd_civ value = 0 }
+		set_variable = { var = ms98_prc_econ_spd_mil value = 0 }
+		set_variable = { var = ms98_prc_econ_spd_inf value = -0.12 }
+		set_variable = { var = ms98_prc_econ_spd_rail value = -0.12 }
+		set_variable = { var = ms98_prc_econ_spd_ref value = 0 }
+		set_variable = { var = ms98_prc_econ_slots value = -0.08 }
+		set_variable = { var = ms98_prc_econ_res value = -0.10 }
+		set_variable = { var = ms98_prc_econ_res_pen value = 0 }
+		set_variable = { var = ms98_prc_econ_fuel value = 0 }
+		set_variable = { var = ms98_prc_econ_sup_rng value = -0.10 }
+		set_variable = { var = ms98_prc_econ_conv value = 0 }
+		set_variable = { var = ms98_prc_econ_repair value = 0 }
+
+		# 3. 解放军现代化支柱（承接开局：海湾战争代差警醒 + 旧编制“军队经商”遗留）
+		set_variable = { var = ms98_prc_pla_org value = -0.14 }
+		set_variable = { var = ms98_prc_pla_morale value = -0.06 }
+		set_variable = { var = ms98_prc_pla_atk value = 0 }
+		set_variable = { var = ms98_prc_pla_def value = 0 }
+		set_variable = { var = ms98_prc_pla_core_def value = 0 }
+		set_variable = { var = ms98_prc_pla_brk value = 0 }
+		set_variable = { var = ms98_prc_pla_arm_atk value = 0 }
+		set_variable = { var = ms98_prc_pla_arm_def value = 0 }
+		set_variable = { var = ms98_prc_pla_arm_spd value = 0 }
+		set_variable = { var = ms98_prc_pla_mech_atk value = 0 }
+		set_variable = { var = ms98_prc_pla_plan_spd value = -0.15 }
+		set_variable = { var = ms98_prc_pla_max_plan value = 0 }
+		set_variable = { var = ms98_prc_pla_max_plan_f value = -0.10 }
+		set_variable = { var = ms98_prc_pla_coord value = -0.08 }
+		set_variable = { var = ms98_prc_pla_cp_mult value = -0.12 }
+		set_variable = { var = ms98_prc_pla_max_cp value = 0 }
+		set_variable = { var = ms98_prc_pla_train value = 0.12 }
+		set_variable = { var = ms98_prc_pla_sup_use value = 0.08 }
+		set_variable = { var = ms98_prc_pla_fuel_use value = 0 }
+		set_variable = { var = ms98_prc_pla_winter_att value = 0 }
+		set_variable = { var = ms98_prc_pla_dig_max value = 0 }
+		set_variable = { var = ms98_prc_pla_dig_spd value = 0 }
+		set_variable = { var = ms98_prc_pla_dig_f value = 0 }
+		set_variable = { var = ms98_prc_pla_land_doc value = 0.15 }
+		set_variable = { var = ms98_prc_pla_air_doc value = 0.15 }
+		set_variable = { var = ms98_prc_pla_nav_doc value = 0.15 }
+		set_variable = { var = ms98_prc_pla_xp_army value = -0.12 }
+		set_variable = { var = ms98_prc_pla_xp_air value = -0.10 }
+		set_variable = { var = ms98_prc_pla_xp_navy value = 0 }
+		set_variable = { var = ms98_prc_pla_air_sup value = 0 }
+		set_variable = { var = ms98_prc_pla_air_int value = 0 }
+		set_variable = { var = ms98_prc_pla_air_miss value = -0.10 }
+		set_variable = { var = ms98_prc_pla_air_atk value = 0 }
+		set_variable = { var = ms98_prc_pla_air_agi value = -0.06 }
+		set_variable = { var = ms98_prc_pla_air_det value = 0 }
+		set_variable = { var = ms98_prc_pla_air_night value = 0 }
+		set_variable = { var = ms98_prc_pla_air_weath value = 0 }
+		set_variable = { var = ms98_prc_pla_air_ace value = 0 }
+		set_variable = { var = ms98_prc_pla_cas_red value = 0 }
+		set_variable = { var = ms98_prc_pla_aa_hit value = 0 }
+		set_variable = { var = ms98_prc_pla_en_air_sup value = 0 }
+		set_variable = { var = ms98_prc_pla_nav_org value = 0 }
+		set_variable = { var = ms98_prc_pla_nav_coord value = 0 }
+		set_variable = { var = ms98_prc_pla_nav_hit value = 0 }
+		set_variable = { var = ms98_prc_pla_nav_det value = 0 }
+		set_variable = { var = ms98_prc_pla_spot value = 0 }
+		set_variable = { var = ms98_prc_pla_escort value = 0 }
+		set_variable = { var = ms98_prc_pla_nstk_atk value = 0 }
+		set_variable = { var = ms98_prc_pla_nstk_tgt value = 0 }
+		set_variable = { var = ms98_prc_pla_cv_atk value = 0 }
+		set_variable = { var = ms98_prc_pla_nav_rng value = 0 }
+		set_variable = { var = ms98_prc_pla_amphib value = 0 }
+		set_variable = { var = ms98_prc_pla_inv_cap value = 0 }
+		set_variable = { var = ms98_prc_pla_inv_pen value = 0 }
+		set_variable = { var = ms98_prc_pla_dec value = 0 }
+		set_variable = { var = ms98_prc_pla_enc value = 0 }
+		set_variable = { var = ms98_prc_pla_recon value = 0 }
+		set_variable = { var = ms98_prc_pla_intel value = 0 }
+		set_variable = { var = ms98_prc_pla_spd_aa value = 0 }
+		set_variable = { var = ms98_prc_pla_spd_rad value = 0 }
+		set_variable = { var = ms98_prc_pla_spd_bnk value = 0 }
+		set_variable = { var = ms98_prc_pla_spd_cbnk value = 0 }
+		set_variable = { var = ms98_prc_pla_spd_sup value = 0 }
+
+		add_dynamic_modifier = { modifier = ms98_prc_governance_dm }
+		add_dynamic_modifier = { modifier = ms98_prc_economy_dm }
+		add_dynamic_modifier = { modifier = ms98_prc_pla_dm }
+	}
+}
+
+# ==============================================================================
+# 治理支柱升级效果
+# ==============================================================================
+
+ms98_prc_apply_state_council_reform = {
+	ms98_init_prc_pillar_modifiers = yes
+	add_to_variable = { var = ms98_prc_gov_pp value = 0.25 }
+	add_to_variable = { var = ms98_prc_gov_pp_gain value = 0.10 }
+	add_to_variable = { var = ms98_prc_gov_adv_cost value = -0.25 }
+	add_to_variable = { var = ms98_prc_gov_eco_cost value = -0.25 }
+	add_to_variable = { var = ms98_prc_gov_trd_cost value = -0.15 }
+	add_to_variable = { var = ms98_prc_gov_mob_cost value = -0.15 }
+	add_to_variable = { var = ms98_prc_gov_stab value = 0.03 }
+	add_to_variable = { var = ms98_prc_econ_cg value = -0.08 }
+	custom_effect_tooltip = ms98_prc_apply_state_council_reform_tt
+}
+
+ms98_prc_apply_rule_of_law = {
+	ms98_init_prc_pillar_modifiers = yes
+	add_to_variable = { var = ms98_prc_gov_stab value = 0.06 }
+	add_to_variable = { var = ms98_prc_gov_stab_w value = 0.001 }
+	add_to_variable = { var = ms98_prc_gov_drift value = 0.20 }
+	add_to_variable = { var = ms98_prc_gov_pp value = 0.05 }
+	add_to_variable = { var = ms98_prc_gov_trd_cost value = -0.10 }
+	custom_effect_tooltip = ms98_prc_apply_rule_of_law_tt
+}
+
+ms98_prc_apply_education_1 = {
+	ms98_init_prc_pillar_modifiers = yes
+	add_to_variable = { var = ms98_prc_gov_research value = 0.06 }
+	add_to_variable = { var = ms98_prc_econ_eff_gain value = 0.05 }
+	add_to_variable = { var = ms98_prc_pla_xp_army value = 0.05 }
+	add_to_variable = { var = ms98_prc_econ_cg value = 0.02 }
+	custom_effect_tooltip = ms98_prc_apply_education_1_tt
+}
+
+ms98_prc_apply_education_2 = {
+	ms98_init_prc_pillar_modifiers = yes
+	add_to_variable = { var = ms98_prc_gov_research value = 0.05 }
+	add_to_variable = { var = ms98_prc_econ_eff_gain value = 0.04 }
+	add_to_variable = { var = ms98_prc_econ_eff_start value = 0.05 }
+	add_to_variable = { var = ms98_prc_pla_xp_army value = 0.04 }
+	add_to_variable = { var = ms98_prc_pla_xp_air value = 0.06 }
+	custom_effect_tooltip = ms98_prc_apply_education_2_tt
+}
+
+ms98_prc_apply_social_security = {
+	ms98_init_prc_pillar_modifiers = yes
+	add_to_variable = { var = ms98_prc_gov_stab value = 0.06 }
+	add_to_variable = { var = ms98_prc_gov_pop value = 0.15 }
+	add_to_variable = { var = ms98_prc_gov_conscr value = 0.05 }
+	add_to_variable = { var = ms98_prc_gov_mob_spd value = 0.08 }
+	add_to_variable = { var = ms98_prc_econ_cg value = 0.02 }
+	custom_effect_tooltip = ms98_prc_apply_social_security_tt
+}
+
+ms98_prc_apply_internet_wave = {
+	ms98_init_prc_pillar_modifiers = yes
+	add_to_variable = { var = ms98_prc_gov_research value = 0.04 }
+	add_to_variable = { var = ms98_prc_econ_ic_fac value = 0.04 }
+	add_to_variable = { var = ms98_prc_econ_eff_gain value = 0.04 }
+	add_to_variable = { var = ms98_prc_pla_dec value = 0.08 }
+	add_to_variable = { var = ms98_prc_pla_enc value = 0.08 }
+	custom_effect_tooltip = ms98_prc_apply_internet_wave_tt
+}
+
+ms98_prc_apply_parade_50th = {
+	ms98_init_prc_pillar_modifiers = yes
+	if = {
+		limit = { NOT = { has_country_flag = ms98_prc_parade_50th_applied } }
+		set_country_flag = ms98_prc_parade_50th_applied
+		add_to_variable = { var = ms98_prc_gov_ws value = 0.10 }
+		add_to_variable = { var = ms98_prc_gov_stab value = 0.05 }
+		add_to_variable = { var = ms98_prc_gov_mob_spd value = 0.08 }
+		add_to_variable = { var = ms98_prc_pla_morale value = 0.08 }
+		add_to_variable = { var = ms98_prc_pla_cp_mult value = 0.12 }
+		add_to_variable = { var = ms98_prc_pla_org value = 0.03 }
+	}
+	custom_effect_tooltip = ms98_prc_apply_parade_50th_tt
+}
+
+ms98_prc_apply_macau_integration = {
+	ms98_init_prc_pillar_modifiers = yes
+	add_to_variable = { var = ms98_prc_econ_cg value = -0.03 }
+	add_to_variable = { var = ms98_prc_gov_trade value = 0.15 }
+	add_to_variable = { var = ms98_prc_econ_ic_dock value = 0.08 }
+	add_to_variable = { var = ms98_prc_gov_stab value = 0.03 }
+	add_to_variable = { var = ms98_prc_gov_pp value = 0.06 }
+	custom_effect_tooltip = ms98_prc_apply_macau_integration_tt
+}
+
+ms98_prc_apply_y2k_immune = {
+	ms98_init_prc_pillar_modifiers = yes
+	if = {
+		limit = { NOT = { has_country_flag = ms98_prc_y2k_immune_applied } }
+		set_country_flag = ms98_prc_y2k_immune_applied
+		add_to_variable = { var = ms98_prc_gov_research value = 0.04 }
+		add_to_variable = { var = ms98_prc_gov_stab value = 0.03 }
+		add_to_variable = { var = ms98_prc_gov_pp value = 0.05 }
+		add_to_variable = { var = ms98_prc_econ_eff_gain value = 0.05 }
+		add_to_variable = { var = ms98_prc_pla_enc value = 0.10 }
+	}
+	custom_effect_tooltip = ms98_prc_apply_y2k_immune_tt
+}
+
+ms98_prc_apply_millennium_readiness = {
+	ms98_init_prc_pillar_modifiers = yes
+	add_to_variable = { var = ms98_prc_gov_pp value = 0.08 }
+	add_to_variable = { var = ms98_prc_gov_stab value = 0.04 }
+	add_to_variable = { var = ms98_prc_gov_ws value = 0.06 }
+	add_to_variable = { var = ms98_prc_econ_ic_fac value = 0.05 }
+	add_to_variable = { var = ms98_prc_pla_org value = 0.04 }
+	add_to_variable = { var = ms98_prc_pla_cp_mult value = 0.10 }
+	custom_effect_tooltip = ms98_prc_apply_millennium_readiness_tt
+}
+
+ms98_prc_apply_pre_consensus = {
+	ms98_init_prc_pillar_modifiers = yes
+	add_to_variable = { var = ms98_prc_gov_stab value = 0.04 }
+	add_to_variable = { var = ms98_prc_gov_pp_gain value = 0.12 }
+	add_to_variable = { var = ms98_prc_gov_research value = 0.03 }
+	custom_effect_tooltip = ms98_prc_apply_pre_consensus_tt
+}
+
+ms98_prc_apply_iw_xiaokang = {
+	ms98_init_prc_pillar_modifiers = yes
+	add_to_variable = { var = ms98_prc_gov_stab value = 0.06 }
+	add_to_variable = { var = ms98_prc_econ_cg value = -0.04 }
+	add_to_variable = { var = ms98_prc_econ_spd_inf value = 0.10 }
+	add_to_variable = { var = ms98_prc_gov_research value = 0.04 }
+	custom_effect_tooltip = ms98_prc_apply_iw_xiaokang_tt
+}
+
+ms98_prc_apply_iw_new_world = {
+	ms98_init_prc_pillar_modifiers = yes
+	add_to_variable = { var = ms98_prc_gov_pp value = 0.08 }
+	add_to_variable = { var = ms98_prc_gov_trade value = 0.20 }
+	add_to_variable = { var = ms98_prc_gov_diplo value = 0.20 }
+	add_to_variable = { var = ms98_prc_econ_cg value = -0.03 }
+	add_to_variable = { var = ms98_prc_gov_ws value = 0.05 }
+	custom_effect_tooltip = ms98_prc_apply_iw_new_world_tt
+}
+
+ms98_prc_apply_pax_sinica = {
+	ms98_init_prc_pillar_modifiers = yes
+	add_to_variable = { var = ms98_prc_gov_stab value = 0.08 }
+	add_to_variable = { var = ms98_prc_gov_pp value = 0.10 }
+	add_to_variable = { var = ms98_prc_econ_cg value = -0.05 }
+	add_to_variable = { var = ms98_prc_gov_research value = 0.04 }
+	add_to_variable = { var = ms98_prc_gov_comp value = 0.15 }
+	custom_effect_tooltip = ms98_prc_apply_pax_sinica_tt
+}
+
+ms98_prc_apply_millennium_dawn = {
+	ms98_init_prc_pillar_modifiers = yes
+	add_to_variable = { var = ms98_prc_econ_ic_fac value = 0.06 }
+	add_to_variable = { var = ms98_prc_econ_spd_all value = 0.12 }
+	add_to_variable = { var = ms98_prc_gov_research value = 0.06 }
+	add_to_variable = { var = ms98_prc_gov_stab value = 0.06 }
+	add_to_variable = { var = ms98_prc_gov_ws value = 0.06 }
+	custom_effect_tooltip = ms98_prc_apply_millennium_dawn_tt
+}
+
+# ==============================================================================
+# 经济与工业支柱升级效果
+# ==============================================================================
+
+ms98_prc_apply_asian_anchor = {
+	ms98_init_prc_pillar_modifiers = yes
+	add_to_variable = { var = ms98_prc_econ_cg value = -0.04 }
+	add_to_variable = { var = ms98_prc_econ_spd_all value = 0.04 }
+	add_to_variable = { var = ms98_prc_econ_ic_fac value = 0.05 }
+	add_to_variable = { var = ms98_prc_econ_res_pen value = -0.10 }
+	add_to_variable = { var = ms98_prc_gov_stab value = 0.05 }
+	add_to_variable = { var = ms98_prc_gov_pp value = 0.10 }
+	add_to_variable = { var = ms98_prc_gov_trade value = 0.25 }
+	custom_effect_tooltip = ms98_prc_apply_asian_anchor_tt
+}
+
+ms98_prc_apply_soe_market_1 = {
+	ms98_init_prc_pillar_modifiers = yes
+	set_country_flag = ms98_prc_soe_market_chosen
+	add_to_variable = { var = ms98_prc_econ_cg value = -0.06 }
+	add_to_variable = { var = ms98_prc_econ_ic_fac value = 0.08 }
+	add_to_variable = { var = ms98_prc_econ_eff_max value = 0.10 }
+	add_to_variable = { var = ms98_prc_econ_eff_gain value = 0.10 }
+	add_to_variable = { var = ms98_prc_econ_spd_civ value = 0.05 }
+	add_to_variable = { var = ms98_prc_econ_conv value = 0.15 }
+	add_to_variable = { var = ms98_prc_gov_research value = 0.03 }
+	add_to_variable = { var = ms98_prc_gov_trade value = 0.12 }
+	add_to_variable = { var = ms98_prc_gov_stab value = -0.03 }
+	add_to_variable = { var = ms98_prc_gov_mob_spd value = -0.05 }
+	custom_effect_tooltip = ms98_prc_apply_soe_market_1_tt
+}
+
+ms98_prc_apply_soe_public_1 = {
+	ms98_init_prc_pillar_modifiers = yes
+	set_country_flag = ms98_prc_soe_public_chosen
+	add_to_variable = { var = ms98_prc_gov_stab value = 0.06 }
+	add_to_variable = { var = ms98_prc_gov_ws value = 0.04 }
+	add_to_variable = { var = ms98_prc_econ_ic_fac value = 0.06 }
+	add_to_variable = { var = ms98_prc_econ_spd_mil value = 0.06 }
+	add_to_variable = { var = ms98_prc_econ_spd_inf value = 0.05 }
+	add_to_variable = { var = ms98_prc_econ_res value = 0.10 }
+	add_to_variable = { var = ms98_prc_econ_conv value = -0.15 }
+	add_to_variable = { var = ms98_prc_gov_mob_spd value = 0.10 }
+	add_to_variable = { var = ms98_prc_econ_cg value = 0.03 }
+	add_to_variable = { var = ms98_prc_gov_trade value = -0.08 }
+	custom_effect_tooltip = ms98_prc_apply_soe_public_1_tt
+}
+
+ms98_prc_apply_soe_2 = {
+	ms98_init_prc_pillar_modifiers = yes
+	if = {
+		limit = { has_country_flag = ms98_prc_soe_market_chosen }
+		add_to_variable = { var = ms98_prc_econ_cg value = -0.02 }
+		add_to_variable = { var = ms98_prc_econ_ic_fac value = 0.03 }
+		add_to_variable = { var = ms98_prc_econ_ic_dock value = 0.08 }
+		add_to_variable = { var = ms98_prc_econ_eff_max value = 0.03 }
+		add_to_variable = { var = ms98_prc_econ_eff_gain value = 0.03 }
+		add_to_variable = { var = ms98_prc_econ_eff_start value = 0.08 }
+		add_to_variable = { var = ms98_prc_econ_spd_civ value = 0.03 }
+		add_to_variable = { var = ms98_prc_gov_research value = 0.02 }
+		add_to_variable = { var = ms98_prc_gov_stab value = 0.03 }
+		custom_effect_tooltip = ms98_prc_apply_soe_market_2_tt
+	}
+	else = {
+		add_to_variable = { var = ms98_prc_gov_stab value = 0.02 }
+		add_to_variable = { var = ms98_prc_gov_ws value = 0.03 }
+		add_to_variable = { var = ms98_prc_econ_ic_fac value = 0.04 }
+		add_to_variable = { var = ms98_prc_econ_ic_dock value = 0.08 }
+		add_to_variable = { var = ms98_prc_econ_spd_mil value = 0.03 }
+		add_to_variable = { var = ms98_prc_econ_spd_inf value = 0.03 }
+		add_to_variable = { var = ms98_prc_econ_res value = 0.06 }
+		add_to_variable = { var = ms98_prc_econ_eff_max value = 0.06 }
+		add_to_variable = { var = ms98_prc_econ_cg value = -0.03 }
+		custom_effect_tooltip = ms98_prc_apply_soe_public_2_tt
+	}
+}
+
+ms98_prc_apply_autonomous_pivot = {
+	ms98_init_prc_pillar_modifiers = yes
+	add_to_variable = { var = ms98_prc_econ_res_pen value = -0.15 }
+	add_to_variable = { var = ms98_prc_econ_res value = 0.10 }
+	add_to_variable = { var = ms98_prc_econ_ic_fac value = 0.06 }
+	add_to_variable = { var = ms98_prc_econ_spd_ref value = 0.08 }
+	add_to_variable = { var = ms98_prc_gov_trade value = -0.08 }
+	custom_effect_tooltip = ms98_prc_apply_autonomous_pivot_tt
+}
+
+ms98_prc_apply_western_dev_1 = {
+	ms98_init_prc_pillar_modifiers = yes
+	add_to_variable = { var = ms98_prc_econ_spd_inf value = 0.18 }
+	add_to_variable = { var = ms98_prc_econ_spd_rail value = 0.18 }
+	add_to_variable = { var = ms98_prc_econ_res value = 0.16 }
+	add_to_variable = { var = ms98_prc_econ_sup_rng value = 0.16 }
+	add_to_variable = { var = ms98_prc_econ_slots value = 0.14 }
+	custom_effect_tooltip = ms98_prc_apply_western_dev_1_tt
+}
+
+ms98_prc_apply_western_dev_2 = {
+	ms98_init_prc_pillar_modifiers = yes
+	add_to_variable = { var = ms98_prc_econ_spd_inf value = 0.06 }
+	add_to_variable = { var = ms98_prc_econ_spd_rail value = 0.06 }
+	add_to_variable = { var = ms98_prc_econ_spd_ref value = 0.10 }
+	add_to_variable = { var = ms98_prc_econ_res value = 0.08 }
+	add_to_variable = { var = ms98_prc_econ_sup_rng value = 0.06 }
+	add_to_variable = { var = ms98_prc_econ_slots value = 0.05 }
+	add_to_variable = { var = ms98_prc_econ_fuel value = 0.10 }
+	custom_effect_tooltip = ms98_prc_apply_western_dev_2_tt
+}
+
+ms98_prc_clear_tech_bottleneck = {
+	ms98_init_prc_pillar_modifiers = yes
+	if = {
+		limit = { NOT = { has_country_flag = ms98_prc_tech_bottleneck_cleared } }
+		set_country_flag = ms98_prc_tech_bottleneck_cleared
+		add_to_variable = { var = ms98_prc_gov_research value = 0.05 }
+		add_to_variable = { var = ms98_prc_econ_eff_gain value = 0.08 }
+		add_to_variable = { var = ms98_prc_econ_line_keep value = 0.08 }
+		add_to_variable = { var = ms98_prc_pla_air_agi value = 0.06 }
+		add_to_variable = { var = ms98_prc_pla_xp_air value = 0.10 }
+	}
+}
+
+ms98_prc_apply_domestic_supply_chain = {
+	ms98_prc_clear_tech_bottleneck = yes
+	add_to_variable = { var = ms98_prc_gov_research value = 0.03 }
+	add_to_variable = { var = ms98_prc_econ_eff_gain value = 0.05 }
+	add_to_variable = { var = ms98_prc_econ_line_keep value = 0.08 }
+	add_to_variable = { var = ms98_prc_econ_res_pen value = -0.10 }
+	add_to_variable = { var = ms98_prc_econ_repair value = 0.12 }
+	custom_effect_tooltip = ms98_prc_apply_domestic_supply_chain_tt
+}
+
+ms98_prc_apply_macro_fusion_civil = {
+	ms98_init_prc_pillar_modifiers = yes
+	add_to_variable = { var = ms98_prc_econ_ic_fac value = 0.08 }
+	add_to_variable = { var = ms98_prc_econ_spd_all value = 0.05 }
+	add_to_variable = { var = ms98_prc_gov_research value = 0.04 }
+	add_to_variable = { var = ms98_prc_econ_res value = 0.10 }
+	add_to_variable = { var = ms98_prc_econ_fuel value = 0.12 }
+	add_to_variable = { var = ms98_prc_econ_cg value = 0.02 }
+	custom_effect_tooltip = ms98_prc_apply_macro_fusion_civil_tt
+}
+
+ms98_prc_apply_pre_industrial_base = {
+	ms98_init_prc_pillar_modifiers = yes
+	add_to_variable = { var = ms98_prc_econ_spd_all value = 0.04 }
+	add_to_variable = { var = ms98_prc_econ_ic_fac value = 0.05 }
+	add_to_variable = { var = ms98_prc_econ_res value = 0.06 }
+	custom_effect_tooltip = ms98_prc_apply_pre_industrial_base_tt
+}
+
+ms98_prc_apply_interwar_superpower_grid = {
+	ms98_init_prc_pillar_modifiers = yes
+	add_to_variable = { var = ms98_prc_econ_spd_all value = 0.10 }
+	add_to_variable = { var = ms98_prc_gov_research value = 0.05 }
+	add_to_variable = { var = ms98_prc_econ_ic_fac value = 0.05 }
+	add_to_variable = { var = ms98_prc_pla_org value = 0.06 }
+	add_to_variable = { var = ms98_prc_gov_stab value = 0.05 }
+	custom_effect_tooltip = ms98_prc_apply_interwar_superpower_grid_tt
+}
+
+ms98_prc_apply_iw_mcf = {
+	ms98_init_prc_pillar_modifiers = yes
+	add_to_variable = { var = ms98_prc_econ_ic_fac value = 0.04 }
+	add_to_variable = { var = ms98_prc_econ_eff_gain value = 0.06 }
+	custom_effect_tooltip = ms98_prc_apply_iw_mcf_tt
+}
+
+ms98_prc_apply_iw_decade_transform = {
+	ms98_init_prc_pillar_modifiers = yes
+	add_to_variable = { var = ms98_prc_econ_ic_fac value = 0.05 }
+	add_to_variable = { var = ms98_prc_econ_ic_dock value = 0.05 }
+	add_to_variable = { var = ms98_prc_econ_eff_max value = 0.04 }
+	add_to_variable = { var = ms98_prc_gov_research value = 0.04 }
+	custom_effect_tooltip = ms98_prc_apply_iw_decade_transform_tt
+}
+
+# ==============================================================================
+# 解放军现代化支柱升级效果
+# ==============================================================================
+
+ms98_prc_apply_gulf_wake_up = {
+	ms98_init_prc_pillar_modifiers = yes
+	if = {
+		limit = { NOT = { has_country_flag = ms98_prc_gulf_reform_1_done } }
+		set_country_flag = ms98_prc_gulf_reform_1_done
+		add_to_variable = { var = ms98_prc_pla_org value = 0.04 }
+		add_to_variable = { var = ms98_prc_pla_plan_spd value = 0.08 }
+		add_to_variable = { var = ms98_prc_pla_max_plan_f value = 0.05 }
+		add_to_variable = { var = ms98_prc_pla_coord value = 0.04 }
+		add_to_variable = { var = ms98_prc_pla_air_miss value = 0.05 }
+		add_to_variable = { var = ms98_prc_pla_land_doc value = -0.07 }
+		add_to_variable = { var = ms98_prc_pla_air_doc value = -0.07 }
+		add_to_variable = { var = ms98_prc_pla_nav_doc value = -0.08 }
+		add_to_variable = { var = ms98_prc_pla_xp_army value = 0.08 }
+		add_to_variable = { var = ms98_prc_pla_xp_air value = 0.08 }
+	}
+	custom_effect_tooltip = ms98_prc_apply_gulf_wake_up_tt
+}
+
+ms98_prc_apply_disarmament_500k = {
+	ms98_init_prc_pillar_modifiers = yes
+	add_to_variable = { var = ms98_prc_pla_org value = 0.08 }
+	add_to_variable = { var = ms98_prc_pla_morale value = 0.10 }
+	add_to_variable = { var = ms98_prc_pla_cp_mult value = 0.22 }
+	add_to_variable = { var = ms98_prc_pla_max_cp value = 20 }
+	add_to_variable = { var = ms98_prc_pla_train value = -0.18 }
+	add_to_variable = { var = ms98_prc_pla_sup_use value = -0.12 }
+	add_to_variable = { var = ms98_prc_pla_xp_army value = 0.14 }
+	custom_effect_tooltip = ms98_prc_apply_disarmament_500k_tt
+}
+
+ms98_prc_clear_gulf_shock_remaining = {
+	ms98_init_prc_pillar_modifiers = yes
+	if = {
+		limit = { NOT = { has_country_flag = ms98_prc_gulf_reform_1_done } }
+		set_country_flag = ms98_prc_gulf_reform_1_done
+		add_to_variable = { var = ms98_prc_pla_org value = 0.04 }
+		add_to_variable = { var = ms98_prc_pla_plan_spd value = 0.08 }
+		add_to_variable = { var = ms98_prc_pla_max_plan_f value = 0.05 }
+		add_to_variable = { var = ms98_prc_pla_coord value = 0.04 }
+		add_to_variable = { var = ms98_prc_pla_air_miss value = 0.05 }
+		add_to_variable = { var = ms98_prc_pla_land_doc value = -0.07 }
+		add_to_variable = { var = ms98_prc_pla_air_doc value = -0.07 }
+		add_to_variable = { var = ms98_prc_pla_nav_doc value = -0.08 }
+		add_to_variable = { var = ms98_prc_pla_xp_army value = 0.08 }
+		add_to_variable = { var = ms98_prc_pla_xp_air value = 0.08 }
+	}
+	if = {
+		limit = { NOT = { has_country_flag = ms98_prc_gulf_doctrine_done } }
+		set_country_flag = ms98_prc_gulf_doctrine_done
+		add_to_variable = { var = ms98_prc_pla_org value = 0.06 }
+		add_to_variable = { var = ms98_prc_pla_plan_spd value = 0.07 }
+		add_to_variable = { var = ms98_prc_pla_max_plan_f value = 0.05 }
+		add_to_variable = { var = ms98_prc_pla_coord value = 0.04 }
+		add_to_variable = { var = ms98_prc_pla_air_miss value = 0.05 }
+		add_to_variable = { var = ms98_prc_pla_land_doc value = -0.08 }
+		add_to_variable = { var = ms98_prc_pla_air_doc value = -0.08 }
+		add_to_variable = { var = ms98_prc_pla_nav_doc value = -0.07 }
+	}
+}
+
+ms98_prc_apply_doctrine_info = {
+	ms98_prc_clear_gulf_shock_remaining = yes
+	add_to_variable = { var = ms98_prc_pla_org value = 0.06 }
+	add_to_variable = { var = ms98_prc_pla_plan_spd value = 0.14 }
+	add_to_variable = { var = ms98_prc_pla_max_plan_f value = 0.08 }
+	add_to_variable = { var = ms98_prc_pla_coord value = 0.12 }
+	add_to_variable = { var = ms98_prc_pla_atk value = 0.06 }
+	add_to_variable = { var = ms98_prc_pla_brk value = 0.08 }
+	add_to_variable = { var = ms98_prc_pla_land_doc value = -0.10 }
+	add_to_variable = { var = ms98_prc_pla_sup_use value = 0.03 }
+	custom_effect_tooltip = ms98_prc_apply_doctrine_info_tt
+}
+
+ms98_prc_apply_doctrine_a2ad = {
+	ms98_prc_clear_gulf_shock_remaining = yes
+	add_to_variable = { var = ms98_prc_pla_nstk_atk value = 0.15 }
+	add_to_variable = { var = ms98_prc_pla_nstk_tgt value = 0.12 }
+	add_to_variable = { var = ms98_prc_pla_air_int value = 0.10 }
+	add_to_variable = { var = ms98_prc_pla_core_def value = 0.08 }
+	add_to_variable = { var = ms98_prc_pla_dig_spd value = 0.12 }
+	add_to_variable = { var = ms98_prc_pla_spd_cbnk value = 0.15 }
+	add_to_variable = { var = ms98_prc_pla_spd_aa value = 0.12 }
+	add_to_variable = { var = ms98_prc_pla_air_doc value = -0.10 }
+	custom_effect_tooltip = ms98_prc_apply_doctrine_a2ad_tt
+}
+
+ms98_prc_apply_ew_corps = {
+	ms98_init_prc_pillar_modifiers = yes
+	add_to_variable = { var = ms98_prc_pla_dec value = 0.15 }
+	add_to_variable = { var = ms98_prc_pla_enc value = 0.15 }
+	add_to_variable = { var = ms98_prc_pla_intel value = 0.15 }
+	add_to_variable = { var = ms98_prc_pla_recon value = 0.12 }
+	add_to_variable = { var = ms98_prc_pla_air_det value = 0.12 }
+	add_to_variable = { var = ms98_prc_pla_coord value = 0.08 }
+	add_to_variable = { var = ms98_prc_pla_cas_red value = 0.08 }
+	custom_effect_tooltip = ms98_prc_apply_ew_corps_tt
+}
+
+ms98_prc_apply_integrated_ad = {
+	ms98_init_prc_pillar_modifiers = yes
+	add_to_variable = { var = ms98_prc_pla_aa_hit value = 0.20 }
+	add_to_variable = { var = ms98_prc_pla_cas_red value = 0.12 }
+	add_to_variable = { var = ms98_prc_pla_air_int value = 0.08 }
+	add_to_variable = { var = ms98_prc_pla_spd_aa value = 0.12 }
+	add_to_variable = { var = ms98_prc_pla_spd_rad value = 0.12 }
+	custom_effect_tooltip = ms98_prc_apply_integrated_ad_tt
+}
+
+ms98_prc_apply_type99_armor = {
+	ms98_init_prc_pillar_modifiers = yes
+	add_to_variable = { var = ms98_prc_pla_arm_atk value = 0.10 }
+	add_to_variable = { var = ms98_prc_pla_arm_def value = 0.08 }
+	add_to_variable = { var = ms98_prc_pla_arm_spd value = 0.08 }
+	add_to_variable = { var = ms98_prc_pla_brk value = 0.08 }
+	add_to_variable = { var = ms98_prc_pla_fuel_use value = 0.06 }
+	custom_effect_tooltip = ms98_prc_apply_type99_armor_tt
+}
+
+ms98_prc_apply_j11_air_wing = {
+	ms98_init_prc_pillar_modifiers = yes
+	add_to_variable = { var = ms98_prc_pla_air_sup value = 0.12 }
+	add_to_variable = { var = ms98_prc_pla_air_atk value = 0.08 }
+	add_to_variable = { var = ms98_prc_pla_air_agi value = 0.08 }
+	add_to_variable = { var = ms98_prc_pla_air_ace value = 0.15 }
+	add_to_variable = { var = ms98_prc_pla_xp_air value = 0.12 }
+	custom_effect_tooltip = ms98_prc_apply_j11_air_wing_tt
+}
+
+ms98_prc_apply_coastal_missiles = {
+	ms98_init_prc_pillar_modifiers = yes
+	add_to_variable = { var = ms98_prc_pla_nstk_atk value = 0.14 }
+	add_to_variable = { var = ms98_prc_pla_nstk_tgt value = 0.12 }
+	add_to_variable = { var = ms98_prc_pla_nav_det value = 0.12 }
+	add_to_variable = { var = ms98_prc_pla_spot value = 0.12 }
+	add_to_variable = { var = ms98_prc_pla_spd_cbnk value = 0.12 }
+	custom_effect_tooltip = ms98_prc_apply_coastal_missiles_tt
+}
+
+ms98_prc_apply_northern_bastion = {
+	ms98_init_prc_pillar_modifiers = yes
+	add_to_variable = { var = ms98_prc_pla_winter_att value = -0.25 }
+	add_to_variable = { var = ms98_prc_pla_core_def value = 0.08 }
+	add_to_variable = { var = ms98_prc_pla_dig_spd value = 0.15 }
+	add_to_variable = { var = ms98_prc_pla_dig_f value = 0.12 }
+	add_to_variable = { var = ms98_prc_pla_spd_bnk value = 0.12 }
+	add_to_variable = { var = ms98_prc_pla_spd_sup value = 0.10 }
+	custom_effect_tooltip = ms98_prc_apply_northern_bastion_tt
+}
+
+ms98_prc_apply_high_energy_em = {
+	ms98_init_prc_pillar_modifiers = yes
+	add_to_variable = { var = ms98_prc_gov_research value = 0.05 }
+	add_to_variable = { var = ms98_prc_pla_dec value = 0.12 }
+	add_to_variable = { var = ms98_prc_pla_enc value = 0.10 }
+	add_to_variable = { var = ms98_prc_pla_air_atk value = 0.06 }
+	add_to_variable = { var = ms98_prc_pla_aa_hit value = 0.12 }
+	add_to_variable = { var = ms98_prc_econ_cg value = 0.02 }
+	custom_effect_tooltip = ms98_prc_apply_high_energy_em_tt
+}
+
+ms98_prc_apply_full_spectrum_plan = {
+	ms98_init_prc_pillar_modifiers = yes
+	add_to_variable = { var = ms98_prc_gov_research value = 0.04 }
+	add_to_variable = { var = ms98_prc_pla_org value = 0.05 }
+	add_to_variable = { var = ms98_prc_gov_ws value = 0.05 }
+	add_to_variable = { var = ms98_prc_pla_coord value = 0.10 }
+	add_to_variable = { var = ms98_prc_pla_cp_mult value = 0.12 }
+	add_to_variable = { var = ms98_prc_pla_recon value = 0.10 }
+	custom_effect_tooltip = ms98_prc_apply_full_spectrum_plan_tt
+}
+
+ms98_prc_apply_overseas_shield = {
+	ms98_init_prc_pillar_modifiers = yes
+	add_to_variable = { var = ms98_prc_gov_ws value = 0.04 }
+	add_to_variable = { var = ms98_prc_pla_nav_coord value = 0.10 }
+	add_to_variable = { var = ms98_prc_pla_escort value = 0.18 }
+	add_to_variable = { var = ms98_prc_pla_nav_org value = 0.08 }
+	add_to_variable = { var = ms98_prc_pla_xp_navy value = 0.12 }
+	custom_effect_tooltip = ms98_prc_apply_overseas_shield_tt
+}
+
+ms98_prc_apply_belgrade_fury = {
+	ms98_init_prc_pillar_modifiers = yes
+	add_to_variable = { var = ms98_prc_gov_ws value = 0.12 }
+	add_to_variable = { var = ms98_prc_gov_ws_w value = 0.002 }
+	add_to_variable = { var = ms98_prc_econ_spd_mil value = 0.08 }
+	add_to_variable = { var = ms98_prc_gov_research value = 0.04 }
+	add_to_variable = { var = ms98_prc_pla_xp_army value = 0.08 }
+	add_to_variable = { var = ms98_prc_pla_xp_air value = 0.08 }
+	add_to_variable = { var = ms98_prc_gov_trade value = -0.10 }
+	custom_effect_tooltip = ms98_prc_apply_belgrade_fury_tt
+}
+
+ms98_prc_apply_fsbj_optical = {
+	ms98_init_prc_pillar_modifiers = yes
+	add_to_variable = { var = ms98_prc_pla_def value = 0.08 }
+	add_to_variable = { var = ms98_prc_pla_dig_max value = 3.0 }
+	add_to_variable = { var = ms98_prc_pla_arm_def value = 0.10 }
+	add_to_variable = { var = ms98_prc_pla_plan_spd value = 0.10 }
+	custom_effect_tooltip = ms98_prc_apply_fsbj_optical_tt
+}
+
+ms98_prc_apply_fsbj_dawn = {
+	ms98_init_prc_pillar_modifiers = yes
+	add_to_variable = { var = ms98_prc_gov_stab value = 0.06 }
+	add_to_variable = { var = ms98_prc_gov_ws value = 0.06 }
+	add_to_variable = { var = ms98_prc_econ_ic_fac value = 0.05 }
+	add_to_variable = { var = ms98_prc_econ_spd_mil value = 0.08 }
+	add_to_variable = { var = ms98_prc_gov_research value = 0.05 }
+	add_to_variable = { var = ms98_prc_gov_pp_gain value = 0.20 }
+	custom_effect_tooltip = ms98_prc_apply_fsbj_dawn_tt
+}
+
+ms98_prc_apply_iw_beidou = {
+	ms98_init_prc_pillar_modifiers = yes
+	add_to_variable = { var = ms98_prc_pla_coord value = 0.06 }
+	add_to_variable = { var = ms98_prc_pla_recon value = 0.08 }
+	add_to_variable = { var = ms98_prc_pla_plan_spd value = 0.10 }
+	custom_effect_tooltip = ms98_prc_apply_iw_beidou_tt
+}
+
+ms98_prc_apply_iw_iron_wall = {
+	ms98_init_prc_pillar_modifiers = yes
+	add_to_variable = { var = ms98_prc_pla_org value = 0.06 }
+	add_to_variable = { var = ms98_prc_pla_coord value = 0.06 }
+	add_to_variable = { var = ms98_prc_pla_air_sup value = 0.06 }
+	add_to_variable = { var = ms98_prc_pla_nav_coord value = 0.06 }
+	add_to_variable = { var = ms98_prc_pla_max_plan value = 0.08 }
+	custom_effect_tooltip = ms98_prc_apply_iw_iron_wall_tt
+}
+
+ms98_prc_apply_war2_mobilization = {
+	ms98_init_prc_pillar_modifiers = yes
+	add_to_variable = { var = ms98_prc_gov_ws value = 0.08 }
+	add_to_variable = { var = ms98_prc_gov_mob_spd value = 0.20 }
+	add_to_variable = { var = ms98_prc_econ_spd_mil value = 0.12 }
+	add_to_variable = { var = ms98_prc_econ_ic_dock value = 0.06 }
+	add_to_variable = { var = ms98_prc_pla_cp_mult value = 0.20 }
+	add_to_variable = { var = ms98_prc_pla_max_cp value = 25 }
+	add_to_variable = { var = ms98_prc_econ_repair value = 0.20 }
+	custom_effect_tooltip = ms98_prc_apply_war2_mobilization_tt
+}
+
+ms98_prc_apply_war2_pacific_spear = {
+	ms98_init_prc_pillar_modifiers = yes
+	add_to_variable = { var = ms98_prc_pla_nav_hit value = 0.12 }
+	add_to_variable = { var = ms98_prc_pla_cv_atk value = 0.14 }
+	add_to_variable = { var = ms98_prc_pla_nav_rng value = 0.18 }
+	add_to_variable = { var = ms98_prc_pla_amphib value = 0.20 }
+	add_to_variable = { var = ms98_prc_pla_inv_cap value = 10 }
+	add_to_variable = { var = ms98_prc_pla_inv_pen value = -0.20 }
+	custom_effect_tooltip = ms98_prc_apply_war2_pacific_spear_tt
+}
+
+ms98_prc_apply_war2_ew_counter = {
+	ms98_init_prc_pillar_modifiers = yes
+	add_to_variable = { var = ms98_prc_pla_coord value = 0.16 }
+	add_to_variable = { var = ms98_prc_pla_recon value = 0.18 }
+	add_to_variable = { var = ms98_prc_pla_dec value = 0.18 }
+	add_to_variable = { var = ms98_prc_pla_enc value = 0.18 }
+	add_to_variable = { var = ms98_prc_pla_air_night value = -0.20 }
+	add_to_variable = { var = ms98_prc_pla_air_weath value = -0.18 }
+	add_to_variable = { var = ms98_prc_pla_en_air_sup value = -0.20 }
+	custom_effect_tooltip = ms98_prc_apply_war2_ew_counter_tt
+}
+
+ms98_prc_apply_war2_iron_storm = {
+	ms98_init_prc_pillar_modifiers = yes
+	add_to_variable = { var = ms98_prc_pla_arm_atk value = 0.14 }
+	add_to_variable = { var = ms98_prc_pla_arm_spd value = 0.10 }
+	add_to_variable = { var = ms98_prc_pla_mech_atk value = 0.12 }
+	add_to_variable = { var = ms98_prc_pla_brk value = 0.14 }
+	add_to_variable = { var = ms98_prc_econ_sup_rng value = 0.15 }
+	add_to_variable = { var = ms98_prc_pla_sup_use value = -0.12 }
+	add_to_variable = { var = ms98_prc_pla_winter_att value = -0.20 }
+	custom_effect_tooltip = ms98_prc_apply_war2_iron_storm_tt
+}

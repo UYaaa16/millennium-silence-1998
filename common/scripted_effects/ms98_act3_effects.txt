@@ -186,6 +186,8 @@ ms98_trigger_war1_prc_victory = {
 			ms98_create_north_india_bingtuan = yes
 			PRC = { country_event = { id = ms98_act3.60 days = 2 } }
 		}
+		# 锡金：全面胜利后恢复独立的锡金王国
+		ms98_prc_release_sikkim = yes
 	}
 }
 
@@ -1913,7 +1915,7 @@ ms98_prc_restore_post_war1_normal_leader = {
 			else = {
 				create_country_leader = {
 					name = "ms98_PRC_jiang_zemin"
-					picture = "gfx/leaders/PRC/portrait_ms98_PRC_jiang_zemin.png"
+					picture = "GFX_portrait_ms98_PRC_jiang_zemin"
 					expire = "2020.1.1.1"
 					ideology = ms98_chinese_socialism
 					traits = { ms98_lt_prc_three_represents }
@@ -1921,5 +1923,37 @@ ms98_prc_restore_post_war1_normal_leader = {
 			}
 		}
 		ms98_prc_cleanup_wartime_leaders = yes
+	}
+}
+
+# 一战全面胜利：锡金脱离印度，恢复独立的锡金王国（须在北印度兵团建立之后调用）
+ms98_prc_release_sikkim = {
+	985 = {
+		remove_core_of = RAJ
+		add_claim_by = RAJ
+		remove_core_of = KAS
+		add_core_of = SKK
+		set_demilitarized_zone = no
+	}
+	if = {
+		limit = { NOT = { country_exists = SKK } }
+		985 = { owner = { release = SKK } }
+	}
+	else_if = {
+		limit = { 985 = { NOT = { is_owned_by = SKK } } }
+		SKK = { transfer_state = 985 }
+	}
+	if = {
+		limit = { country_exists = SKK }
+		SKK = {
+			set_politics = { ruling_party = monarchism elections_allowed = no }
+			set_popularities = { monarchism = 55 neutrality = 20 democratic = 15 social_democracy = 10 }
+			recruit_character = ms98_SKK_wangchuk_namgyal
+			set_stability = 0.6
+			set_war_support = 0.3
+			add_opinion_modifier = { target = PRC modifier = ms98_skk_restored_by_prc }
+		}
+		PRC = { add_opinion_modifier = { target = SKK modifier = ms98_skk_restored_by_prc } }
+		news_event = { id = ms98_act3_news.9 days = 3 }
 	}
 }

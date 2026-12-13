@@ -28,3 +28,7 @@ NDefines_Graphics.NGraphics.MAP_MODE_TERRAIN_TRANSPARENCY = 0.42
 
 -- 1998 City Map-Icon Tier Scaling (vanilla tiers 0/9/20 map 1-8 dot, 10-19 medium sphere, 20+ large glowing sphere)
 NDefines_Graphics.NGraphics.VICTORY_POINT_MAP_ICON_MAX_VICTORY_POINTS_FOR_PERCENT = 30
+
+-- Disable visual Fog of War overlay by default across all zoom levels (vanilla: 400 / 350; keep fade_length >= 1.0 to avoid div-by-zero)
+NDefines_Graphics.NGraphics.DRAW_FOW_CUTOFF = 0.0
+NDefines_Graphics.NGraphics.DRAW_FOW_FADE_LENGTH = 1.0

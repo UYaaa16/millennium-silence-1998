@@ -228,3 +228,95 @@ country_event = {
 		ai_chance = { factor = 15 }
 	}
 }
+
+# 50. 欧防领导国：向莫斯科递交外高加索问题照会
+country_event = {
+	id = ms98_rus_euro.50
+	title = ms98_rus_euro.50.t
+	desc = ms98_rus_euro.50.d
+	picture = GFX_report_event_ms98_reportfit_world_euro_launch
+	is_triggered_only = yes
+
+	option = {
+		name = ms98_rus_euro.50.a
+	}
+}
+
+# 51. 红色俄罗斯：欧洲防卫公约的外高加索提案（FROM = 欧防领导国）
+country_event = {
+	id = ms98_rus_euro.51
+	title = ms98_rus_euro.51.t
+	desc = ms98_rus_euro.51.d
+	picture = GFX_report_event_ms98_reportfit_world_kremlin_eve
+	is_triggered_only = yes
+
+	# 接受：解除外高加索苏维埃的傀儡地位，但其仍留在莫斯科苏维埃协定
+	option = {
+		name = ms98_rus_euro.51.a
+		ai_chance = { factor = 40 }
+		custom_effect_tooltip = ms98_rus_euro.51.a_tt
+		hidden_effect = { ms98_edp_tcsfsr_release = yes }
+		ms98_eu_vigilance_sub_10 = yes
+		FROM = { country_event = { id = ms98_rus_euro.52 days = 1 } }
+	}
+	# 拒绝
+	option = {
+		name = ms98_rus_euro.51.b
+		ai_chance = { factor = 60 }
+		ms98_eu_vigilance_add_10 = yes
+		FROM = { country_event = { id = ms98_rus_euro.53 days = 1 } }
+	}
+}
+
+# 52. 欧防领导国：莫斯科接受提案
+country_event = {
+	id = ms98_rus_euro.52
+	title = ms98_rus_euro.52.t
+	desc = ms98_rus_euro.52.d
+	picture = GFX_report_event_ms98_reportfit_world_euro_launch
+	is_triggered_only = yes
+
+	option = {
+		name = ms98_rus_euro.52.a
+	}
+}
+
+# 53. 欧防领导国：莫斯科拒绝提案
+country_event = {
+	id = ms98_rus_euro.53
+	title = ms98_rus_euro.53.t
+	desc = ms98_rus_euro.53.d
+	picture = GFX_report_event_ms98_reportfit_news_rus_nato
+	is_triggered_only = yes
+
+	option = {
+		name = ms98_rus_euro.53.a
+	}
+}
+
+# 55. 全球新闻：欧洲大战（欧洲风暴）
+news_event = {
+	id = ms98_rus_euro.55
+	title = ms98_rus_euro.55.t
+	desc = ms98_rus_euro.55.d
+	picture = GFX_report_event_ms98_news_rus_nato
+	major = yes
+	is_triggered_only = yes
+
+	option = {
+		name = ms98_rus_euro.55.a
+		trigger = {
+			NOT = { has_country_flag = ms98_sov_red_struggle_active }
+			NOT = { is_in_faction_with = event_target:ms98_red_russia }
+		}
+	}
+	option = {
+		name = ms98_rus_euro.55.b
+		trigger = {
+			OR = {
+				has_country_flag = ms98_sov_red_struggle_active
+				is_in_faction_with = event_target:ms98_red_russia
+			}
+		}
+	}
+}

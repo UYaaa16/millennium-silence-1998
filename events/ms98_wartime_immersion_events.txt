@@ -301,3 +301,23 @@ news_event = {
 		name = ms98_war_story.11.a
 	}
 }
+
+# 12. 伟大的人民海军：一战中人民海军舰艇降至 40 艘以下（由 ms98_navy_requiem_on_actions 触发）
+country_event = {
+	id = ms98_war_story.12
+	title = ms98_war_story.12.t
+	desc = ms98_war_story.12.d
+	picture = GFX_report_event_ms98_yellow_sea
+
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	option = {
+		name = ms98_war_story.12.a
+		add_war_support = 0.05
+		hidden_effect = {
+			set_country_flag = { flag = ms98_war_bgm_cooldown days = 14 value = 1 }
+			scoped_play_song = "ms98_yueliang_chuan_navy"
+		}
+	}
+}

@@ -1,0 +1,118 @@
+# =====================================================================
+# 决议栏常驻判定
+#   配合决议栏的 visible_when_empty = yes 使用：
+#   只要栏内“还有决议可能出现或可能被执行”，决议栏就保持显示（即使暂时为空）；
+#   只有全部决议执行完毕、且不可能再有新决议时，决议栏才会消失。
+#   ms98_dd_<决议ID> = 该决议已被执行（在各决议的 complete_effect 中设置）
+#   has_decision = <决议ID> = 限时决议正在进行中
+# =====================================================================
+
+# 红色俄罗斯：欧罗巴红色斗争（5 个国策解锁的决议 + 加里宁格勒）
+ms98_sov_red_euro_has_pending = {
+	OR = {
+		NOT = { has_country_flag = ms98_dd_SOV_red_euro_invite_kazakhstan }
+		NOT = { has_country_flag = ms98_dd_SOV_red_euro_invite_central_asia }
+		AND = {
+			NOT = { has_country_flag = ms98_dd_SOV_red_euro_caucasus_war }
+			NOT = { has_global_flag = ms98_caucasus_war_declared }	# 兼容旧存档
+		}
+		NOT = { has_country_flag = ms98_dd_SOV_red_euro_invite_belarus }
+		# 波罗的海：苏联派“解放战争”与新生红色派“谈判”二选一
+		AND = {
+			NOT = { has_country_flag = ms98_dd_SOV_red_euro_baltic_liberation }
+			NOT = { has_country_flag = ms98_dd_SOV_red_euro_baltic_negotiation }
+			NOT = { has_global_flag = ms98_baltic_war_declared }	# 兼容旧存档
+		}
+		AND = {
+			has_global_flag = ms98_kal_un_mandate
+			NOT = { has_country_flag = ms98_dd_SOV_red_euro_reclaim_kaliningrad }
+		}
+	}
+}
+
+# 中国：缅甸行动
+ms98_prc_myanmar_has_pending = {
+	OR = {
+		AND = {
+			NOT = { has_global_flag = ms98_nmy_reorganized }
+			NOT = { has_country_flag = ms98_dd_ms98_prc_reorganize_nmy }
+		}
+		has_decision = ms98_prc_reorganize_nmy
+		NOT = { has_country_flag = ms98_dd_ms98_prc_spawn_nmy_army_1 }
+		has_decision = ms98_prc_spawn_nmy_army_1
+		NOT = { has_country_flag = ms98_dd_ms98_prc_spawn_nmy_army_2 }
+		has_decision = ms98_prc_spawn_nmy_army_2
+		AND = {
+			NOT = { has_global_flag = ms98_myanmar_civil_war_started }
+			NOT = { has_country_flag = ms98_dd_ms98_prc_launch_myanmar_civil_war }
+		}
+	}
+}
+
+# 中国：危机应对行动（雅加达撤侨 / 香港金融保卫战 / 千年虫 / 澳门交接）
+ms98_prc_crisis_ops_has_pending = {
+	OR = {
+		# 雅加达
+		NOT = { has_global_flag = ms98_ev_indonesia_may_fired }
+		has_country_flag = ms98_jakarta_crisis_active
+		has_decision = ms98_ops_jakarta_evac_bridge
+		# 香港
+		NOT = { has_global_flag = ms98_ev_hk_finance_fired }
+		has_country_flag = ms98_hk_attack_active
+		has_decision = ms98_ops_hk_speculator_counterattack
+		# 千年虫
+		NOT = { has_global_flag = ms98_ev_wto_blocked_fired }
+		AND = {
+			has_country_flag = ms98_y2k_alert_active
+			NOT = { has_country_flag = ms98_y2k_prepared }
+		}
+		has_decision = ms98_ops_y2k_national_patch
+		# 澳门（澳门尚未回到中国手中时仍可能出现）
+		AND = {
+			NOT = { has_country_flag = ms98_dd_ms98_ops_macau_handover_protocol }
+			729 = { NOT = { is_owned_by = PRC } }
+		}
+		has_decision = ms98_ops_macau_handover_protocol
+	}
+}
+
+# 中国：新世纪大工程（青藏铁路 / 汶川 / 四万亿 / 一带一路）
+ms98_prc_era_projects_has_pending = {
+	OR = {
+		# 青藏铁路
+		NOT = { has_global_flag = ms98_era_4_fired }
+		has_country_flag = ms98_era_tibet_rail_open
+		has_decision = ms98_era_dec_tibet_rail_permafrost
+		has_decision = ms98_era_dec_tibet_rail_finish
+		# 汶川
+		NOT = { has_global_flag = ms98_era_5_fired }
+		has_country_flag = ms98_era_wenchuan_active
+		has_decision = ms98_era_dec_wenchuan_airdrop
+		has_decision = ms98_era_dec_wenchuan_dam
+		has_decision = ms98_era_dec_wenchuan_rebuild
+		# 四万亿
+		NOT = { has_global_flag = ms98_era_7_fired }
+		AND = {
+			has_country_flag = ms98_era_4trillion_open
+			OR = {
+				NOT = { has_country_flag = ms98_dd_ms98_era_dec_4t_hsr }
+				NOT = { has_country_flag = ms98_dd_ms98_era_dec_4t_uhv }
+				NOT = { has_country_flag = ms98_dd_ms98_era_dec_4t_semicon }
+			}
+		}
+		has_decision = ms98_era_dec_4t_hsr
+		has_decision = ms98_era_dec_4t_uhv
+		has_decision = ms98_era_dec_4t_semicon
+		# 一带一路
+		NOT = { has_global_flag = ms98_era_11_fired }
+		AND = {
+			has_country_flag = ms98_era_bri_open
+			OR = {
+				NOT = { has_country_flag = ms98_dd_ms98_era_dec_bri_rail }
+				NOT = { has_country_flag = ms98_dd_ms98_era_dec_bri_ports }
+			}
+		}
+		has_decision = ms98_era_dec_bri_rail
+		has_decision = ms98_era_dec_bri_ports
+	}
+}

@@ -418,14 +418,7 @@ ms98_yandi_project_category = {
 				uses = 2
 				category = electronics
 			}
-			if = {
-				limit = { has_idea = ms98_core_tech_catchup }
-				remove_ideas = ms98_core_tech_catchup
-			}
-			if = {
-				limit = { has_idea = ms98_core_tech_bottleneck_1998 }
-				remove_ideas = ms98_core_tech_bottleneck_1998
-			}
+			ms98_prc_clear_tech_bottleneck = yes
 			add_ideas = ms98_yandi_orbital_dominance_idea
 			custom_effect_tooltip = ms98_yandi_commissioned_tt
 		}
@@ -461,6 +454,9 @@ ms98_crisis_ops_category = {
 			}
 			custom_effect_tooltip = ms98_hk_victory_tt
 		}
+		complete_effect = {
+			set_country_flag = ms98_dd_ms98_ops_hk_speculator_counterattack	# 决议已执行标记（决议栏常驻判定用）
+		}
 	}
 
 	ms98_ops_jakarta_evac_bridge = {
@@ -474,6 +470,7 @@ ms98_crisis_ops_category = {
 		fire_only_once = yes
 		ai_will_do = { factor = 95 }
 		complete_effect = {
+			set_country_flag = ms98_dd_ms98_ops_jakarta_evac_bridge	# 决议已执行标记（决议栏常驻判定用）
 			add_command_power = -20
 		}
 		remove_effect = {
@@ -507,7 +504,10 @@ ms98_crisis_ops_category = {
 				limit = { has_idea = ms98_y2k_bug_crisis_idea }
 				remove_ideas = ms98_y2k_bug_crisis_idea
 			}
-			add_ideas = ms98_y2k_immune_dividend_idea
+			ms98_prc_apply_y2k_immune = yes
+		}
+		complete_effect = {
+			set_country_flag = ms98_dd_ms98_ops_y2k_national_patch	# 决议已执行标记（决议栏常驻判定用）
 		}
 	}
 
@@ -538,6 +538,9 @@ ms98_crisis_ops_category = {
 				limit = { NOT = { has_global_flag = ms98_macau_handover_done } }
 				PRC = { country_event = { id = ms98_macau.5 } }
 			}
+		}
+		complete_effect = {
+			set_country_flag = ms98_dd_ms98_ops_macau_handover_protocol	# 决议已执行标记（决议栏常驻判定用）
 		}
 	}
 }

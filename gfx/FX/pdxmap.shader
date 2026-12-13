@@ -320,12 +320,12 @@ PixelShader =
 			diffuse.rgb = ApplySnow( diffuse.rgb, Input.prepos, normal, vMudSnow, SnowTexture, CityLightsAndSnowNoise, vGlossiness, vSnowAlpha );
 			diffuse.rgb = GetMudColor( diffuse.rgb, vMudSnow, Input.prepos, normal, vGlossiness, vSpec, MudDiffuseGloss, MudNormalSpec, TerrainColor.rgb, CityLightsAndSnowNoise );
 							
-			// MS98 Modern Dark Tactical Satellite Terrain Grade
+			// MS98 Dark Charcoal-Slate Tactical Satellite Terrain Grade (clean dark ground, no red mud)
 			float ms98Luma = dot( diffuse.rgb, LUMINANCE_VECTOR );
-			diffuse.rgb = lerp( diffuse.rgb, float3( ms98Luma, ms98Luma, ms98Luma ), 0.48f );
-			diffuse.rgb *= float3( 0.54f, 0.60f, 0.72f );
+			diffuse.rgb = lerp( diffuse.rgb, float3( ms98Luma, ms98Luma, ms98Luma ), 0.62f );
+			diffuse.rgb *= float3( 0.50f, 0.52f, 0.56f );
 			float ms98Relief = saturate( dot( normal, normalize( float3( 0.35f, 0.85f, 0.35f ) ) ) );
-			diffuse.rgb *= ( 0.78f + 0.44f * ms98Relief );
+			diffuse.rgb *= ( 0.72f + 0.52f * ms98Relief );
 
 			// Gradient Borders
 			float vBloomAlpha = 0.0f;
@@ -383,15 +383,20 @@ PixelShader =
 			float3 vOut = ComposeLightSnow(lightingProperties, diffuseLight, specularLight, vSnowAlpha);
 		
 			float ms98BorderMask = saturate( 1.0f - vBloomAlpha );
-			vOut = lerp( vOut, diffuse.rgb * 1.02f, BORDER_LIGHT_REMOVAL_FACTOR * ms98BorderMask );
-				
+			vOut = lerp( vOut, diffuse.rgb * 0.88f, BORDER_LIGHT_REMOVAL_FACTOR * ms98BorderMask );
+
+			// MS98 Post-Border Brooding Dark Grade (preserves clean charcoal terrain & crisp country hues)
+			float ms98OutLuma = dot( vOut, LUMINANCE_VECTOR );
+			vOut = max( float3( 0.0f, 0.0f, 0.0f ), lerp( float3( ms98OutLuma, ms98OutLuma, ms98OutLuma ), vOut, 1.20f ) );
+			vOut *= lerp( 0.68f, 1.00f, saturate( ms98OutLuma * 1.90f ) );
+
 			float3 vGlobeNormal = CalcGlobeNormal( Input.prepos.xz );
 			float vNightFactor = DayNightFactor( vGlobeNormal );
 
 		#ifndef LOW_END_GFX
 			float3 CityLights = tex2D( CityLightsAndSnowNoise, Input.prepos.xz * CITY_LIGHTS_TILING ).rgb;
-			float ms98CityGlow = max( vNightFactor, 0.22f );
-			vOut += CityLights * float3( 1.15f, 0.88f, 0.52f ) * CITY_LIGHTS_INTENSITY * CityLightsMask * ms98CityGlow;
+			float ms98CityGlow = max( vNightFactor, 0.26f );
+			vOut += CityLights * float3( 1.30f, 0.84f, 0.40f ) * CITY_LIGHTS_INTENSITY * CityLightsMask * ms98CityGlow;
 		#endif
 
 			float3 vFOW = ApplyFOW( vOut, ShadowMap, Input.vScreenCoord );

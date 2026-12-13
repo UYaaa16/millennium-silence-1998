@@ -1,0 +1,33 @@
+# Great People's Navy: fires ms98_war_story.12 once when China drops below 40 ships after the first war starts
+on_actions = {
+	on_daily_PRC = {
+		effect = {
+			if = {
+				limit = {
+					NOT = { has_global_flag = ms98_navy_requiem_fired }
+					OR = {
+						has_global_flag = ms98_fsbj_war_started
+						has_country_flag = ms98_prc_first_war_started
+						has_war_with = USA
+					}
+					NOT = { has_global_flag = ms98_war1_ended }
+					NOT = { has_global_flag = ms98_war2_started }
+					has_war = yes
+				}
+				# 先确认开战时舰队规模在 40 艘以上，避免开战当天就触发
+				if = {
+					limit = { has_navy_size = { size > 39 } }
+					if = {
+						limit = { NOT = { has_country_flag = ms98_navy_requiem_armed } }
+						set_country_flag = ms98_navy_requiem_armed
+					}
+				}
+				else_if = {
+					limit = { has_country_flag = ms98_navy_requiem_armed }
+					set_global_flag = ms98_navy_requiem_fired
+					country_event = { id = ms98_war_story.12 hours = 2 }
+				}
+			}
+		}
+	}
+}

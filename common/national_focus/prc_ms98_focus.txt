@@ -29,10 +29,7 @@ focus_tree = {
 		available_if_capitulated = no
 		completion_reward = {
 			add_political_power = 100
-			swap_ideas = {
-				remove_idea = ms98_bloated_bureaucracy_1998
-				add_idea = ms98_state_council_streamlined
-			}
+			ms98_prc_apply_state_council_reform = yes
 			if = {
 				limit = { NOT = { has_country_leader_with_trait = ms98_lt_focus_administrative_architect } }
 				add_country_leader_trait = ms98_lt_focus_administrative_architect
@@ -55,7 +52,7 @@ focus_tree = {
 		available_if_capitulated = no
 		completion_reward = {
 			add_stability = 0.05
-			add_ideas = ms98_rule_of_law_idea
+			ms98_prc_apply_rule_of_law = yes
 		}
 	}
 
@@ -73,7 +70,7 @@ focus_tree = {
 		continue_if_invalid = no
 		available_if_capitulated = no
 		completion_reward = {
-			add_ideas = ms98_education_science_boom
+			ms98_prc_apply_education_1 = yes
 			add_tech_bonus = {
 				name = PRC_ms98_edu_bonus
 				bonus = 0.5
@@ -97,7 +94,7 @@ focus_tree = {
 		continue_if_invalid = no
 		available_if_capitulated = no
 		completion_reward = {
-			add_ideas = ms98_social_security_net
+			ms98_prc_apply_social_security = yes
 		}
 	}
 
@@ -117,10 +114,7 @@ focus_tree = {
 		available_if_capitulated = no
 		completion_reward = {
 			add_research_slot = 1
-			swap_ideas = {
-				remove_idea = ms98_education_science_boom
-				add_idea = ms98_education_science_boom_2
-			}
+			ms98_prc_apply_education_2 = yes
 		}
 	}
 
@@ -139,7 +133,7 @@ focus_tree = {
 		continue_if_invalid = no
 		available_if_capitulated = no
 		completion_reward = {
-			add_ideas = ms98_internet_wave_idea
+			ms98_prc_apply_internet_wave = yes
 			add_tech_bonus = {
 				name = PRC_ms98_net_bonus
 				bonus = 0.75
@@ -166,7 +160,7 @@ focus_tree = {
 		continue_if_invalid = no
 		available_if_capitulated = no
 		completion_reward = {
-			add_ideas = ms98_parade_50th_pride
+			ms98_prc_apply_parade_50th = yes
 			army_experience = 35
 			air_experience = 25
 			add_war_support = 0.08
@@ -196,7 +190,7 @@ focus_tree = {
 		completion_reward = {
 			add_political_power = 75
 			add_stability = 0.04
-			add_ideas = ms98_pearl_river_integration_idea
+			ms98_prc_apply_macau_integration = yes
 			729 = {
 				add_claim_by = PRC
 			}
@@ -258,7 +252,7 @@ focus_tree = {
 				limit = { has_idea = ms98_afc_light_idea }
 				remove_ideas = ms98_afc_light_idea
 			}
-			add_ideas = ms98_asian_anchor_idea
+			ms98_prc_apply_asian_anchor = yes
 			326 = {
 				add_extra_state_shared_building_slots = 2
 				add_building_construction = {
@@ -307,10 +301,15 @@ focus_tree = {
 		continue_if_invalid = no
 		available_if_capitulated = no
 		completion_reward = {
-			swap_ideas = {
-				remove_idea = ms98_soe_pain_transition
-				add_idea = ms98_soe_market_boom
+			if = {
+				limit = { has_idea = ms98_soe_pain_transition }
+				remove_ideas = ms98_soe_pain_transition
 			}
+			else_if = {
+				limit = { has_idea = ms98_soe_burden_1998 }
+				remove_ideas = ms98_soe_burden_1998
+			}
+			ms98_prc_apply_soe_market_1 = yes
 			592 = {
 				add_extra_state_shared_building_slots = 2
 				add_building_construction = {
@@ -345,10 +344,15 @@ focus_tree = {
 		continue_if_invalid = no
 		available_if_capitulated = no
 		completion_reward = {
-			swap_ideas = {
-				remove_idea = ms98_soe_pain_transition
-				add_idea = ms98_soe_public_pillars
+			if = {
+				limit = { has_idea = ms98_soe_pain_transition }
+				remove_ideas = ms98_soe_pain_transition
 			}
+			else_if = {
+				limit = { has_idea = ms98_soe_burden_1998 }
+				remove_ideas = ms98_soe_burden_1998
+			}
+			ms98_prc_apply_soe_public_1 = yes
 			716 = {
 				add_extra_state_shared_building_slots = 2
 				add_building_construction = {
@@ -386,20 +390,7 @@ focus_tree = {
 		available_if_capitulated = no
 		completion_reward = {
 			add_stability = 0.05
-			if = {
-				limit = { has_idea = ms98_soe_market_boom }
-				swap_ideas = {
-					remove_idea = ms98_soe_market_boom
-					add_idea = ms98_soe_market_boom_2
-				}
-			}
-			else_if = {
-				limit = { has_idea = ms98_soe_public_pillars }
-				swap_ideas = {
-					remove_idea = ms98_soe_public_pillars
-					add_idea = ms98_soe_public_pillars_2
-				}
-			}
+			ms98_prc_apply_soe_2 = yes
 			add_tech_bonus = {
 				name = PRC_ms98_ind_bonus
 				bonus = 0.75
@@ -434,7 +425,7 @@ focus_tree = {
 				limit = { has_idea = ms98_wto_deadlock_shock_idea }
 				remove_ideas = ms98_wto_deadlock_shock_idea
 			}
-			add_ideas = ms98_autonomous_pivot_idea
+			ms98_prc_apply_autonomous_pivot = yes
 			if = {
 				limit = { NOT = { has_country_leader_with_trait = ms98_lt_focus_self_reliant_strategist } }
 				add_country_leader_trait = ms98_lt_focus_self_reliant_strategist
@@ -456,10 +447,7 @@ focus_tree = {
 		continue_if_invalid = no
 		available_if_capitulated = no
 		completion_reward = {
-			swap_ideas = {
-				remove_idea = ms98_regional_imbalance_1998
-				add_idea = ms98_western_dev_idea
-			}
+			ms98_prc_apply_western_dev_1 = yes
 			744 = {
 				add_extra_state_shared_building_slots = 2
 				add_building_construction = {
@@ -520,13 +508,7 @@ focus_tree = {
 		continue_if_invalid = no
 		available_if_capitulated = no
 		completion_reward = {
-			if = {
-				limit = { has_idea = ms98_core_tech_bottleneck_1998 }
-				swap_ideas = {
-					remove_idea = ms98_core_tech_bottleneck_1998
-					add_idea = ms98_core_tech_catchup
-				}
-			}
+			ms98_prc_apply_domestic_supply_chain = yes
 			607 = {
 				add_extra_state_shared_building_slots = 2
 				add_building_construction = {
@@ -560,10 +542,7 @@ focus_tree = {
 		continue_if_invalid = no
 		available_if_capitulated = no
 		completion_reward = {
-			swap_ideas = {
-				remove_idea = ms98_western_dev_idea
-				add_idea = ms98_western_dev_idea_2
-			}
+			ms98_prc_apply_western_dev_2 = yes
 			617 = {
 				add_building_construction = {
 					type = infrastructure
@@ -628,10 +607,7 @@ focus_tree = {
 			army_experience = 40
 			air_experience = 30
 			navy_experience = 20
-			swap_ideas = {
-				remove_idea = ms98_gulf_war_shock_1998
-				add_idea = ms98_gulf_war_reform_1
-			}
+			ms98_prc_apply_gulf_wake_up = yes
 		}
 	}
 
@@ -650,10 +626,7 @@ focus_tree = {
 		available_if_capitulated = no
 		completion_reward = {
 			add_command_power = 40
-			swap_ideas = {
-				remove_idea = ms98_pla_commercial_legacy_1998
-				add_idea = ms98_pla_streamlined_corps
-			}
+			ms98_prc_apply_disarmament_500k = yes
 			add_doctrine_cost_reduction = {
 				name = PRC_ms98_doc_red
 				cost_reduction = 0.5
@@ -687,7 +660,7 @@ focus_tree = {
 		continue_if_invalid = no
 		available_if_capitulated = no
 		completion_reward = {
-			add_ideas = ms98_ew_corps_idea
+			ms98_prc_apply_ew_corps = yes
 		}
 	}
 
@@ -705,7 +678,7 @@ focus_tree = {
 		continue_if_invalid = no
 		available_if_capitulated = no
 		completion_reward = {
-			add_ideas = ms98_homeland_air_shield_idea
+			ms98_prc_apply_integrated_ad = yes
 			608 = {
 				add_building_construction = {
 					type = anti_air_building
@@ -744,19 +717,7 @@ focus_tree = {
 		continue_if_invalid = no
 		available_if_capitulated = no
 		completion_reward = {
-			if = {
-				limit = { has_idea = ms98_gulf_war_reform_1 }
-				swap_ideas = {
-					remove_idea = ms98_gulf_war_reform_1
-					add_idea = ms98_pla_info_reform_idea
-				}
-			}
-			else = {
-				swap_ideas = {
-					remove_idea = ms98_gulf_war_shock_1998
-					add_idea = ms98_pla_info_reform_idea
-				}
-			}
+			ms98_prc_apply_doctrine_info = yes
 		}
 	}
 
@@ -776,19 +737,7 @@ focus_tree = {
 		continue_if_invalid = no
 		available_if_capitulated = no
 		completion_reward = {
-			if = {
-				limit = { has_idea = ms98_gulf_war_reform_1 }
-				swap_ideas = {
-					remove_idea = ms98_gulf_war_reform_1
-					add_idea = ms98_pla_a2ad_doctrine_idea
-				}
-			}
-			else = {
-				swap_ideas = {
-					remove_idea = ms98_gulf_war_shock_1998
-					add_idea = ms98_pla_a2ad_doctrine_idea
-				}
-			}
+			ms98_prc_apply_doctrine_a2ad = yes
 		}
 	}
 
@@ -809,7 +758,7 @@ focus_tree = {
 		continue_if_invalid = no
 		available_if_capitulated = no
 		completion_reward = {
-			add_ideas = ms98_type99_armor_corps_idea
+			ms98_prc_apply_type99_armor = yes
 			add_tech_bonus = {
 				name = PRC_ms98_armor_bonus
 				bonus = 0.75
@@ -837,7 +786,7 @@ focus_tree = {
 		continue_if_invalid = no
 		available_if_capitulated = no
 		completion_reward = {
-			add_ideas = ms98_j11_air_wing_idea
+			ms98_prc_apply_j11_air_wing = yes
 			add_tech_bonus = {
 				name = PRC_ms98_air_bonus
 				bonus = 0.75
@@ -865,7 +814,7 @@ focus_tree = {
 		continue_if_invalid = no
 		available_if_capitulated = no
 		completion_reward = {
-			add_ideas = ms98_coastal_missile_net_idea
+			ms98_prc_apply_coastal_missiles = yes
 			navy_experience = 30
 			609 = {
 				add_building_construction = {
@@ -902,7 +851,7 @@ focus_tree = {
 		continue_if_invalid = no
 		available_if_capitulated = no
 		completion_reward = {
-			add_ideas = ms98_northern_bastion_idea
+			ms98_prc_apply_northern_bastion = yes
 			714 = {
 				add_building_construction = {
 					type = air_base
@@ -1009,7 +958,7 @@ focus_tree = {
 		continue_if_invalid = no
 		available_if_capitulated = no
 		completion_reward = {
-			add_ideas = ms98_macro_fusion_civil_grid
+			ms98_prc_apply_macro_fusion_civil = yes
 			add_to_variable = { var = ms98_fusion_progress value = 20 }
 			clamp_variable = { var = ms98_fusion_progress min = 0 max = 100 }
 		}
@@ -1030,7 +979,7 @@ focus_tree = {
 		continue_if_invalid = no
 		available_if_capitulated = no
 		completion_reward = {
-			add_ideas = ms98_high_energy_em_prep
+			ms98_prc_apply_high_energy_em = yes
 			add_to_variable = { var = ms98_yandi_progress value = 20 }
 			clamp_variable = { var = ms98_yandi_progress min = 0 max = 100 }
 		}
@@ -1076,7 +1025,7 @@ focus_tree = {
 		continue_if_invalid = no
 		available_if_capitulated = no
 		completion_reward = {
-			add_ideas = ms98_full_spectrum_plan_idea
+			ms98_prc_apply_full_spectrum_plan = yes
 			set_country_flag = ms98_full_spectrum_theory_unlocked
 		}
 	}
@@ -1165,7 +1114,7 @@ focus_tree = {
 		continue_if_invalid = no
 		available_if_capitulated = no
 		completion_reward = {
-			add_ideas = ms98_overseas_shield_idea
+			ms98_prc_apply_overseas_shield = yes
 			navy_experience = 20
 		}
 	}
@@ -1190,7 +1139,7 @@ focus_tree = {
 		continue_if_invalid = no
 		available_if_capitulated = no
 		completion_reward = {
-			add_ideas = ms98_belgrade_fury_idea
+			ms98_prc_apply_belgrade_fury = yes
 			add_war_support = 0.10
 		}
 	}
@@ -1249,7 +1198,7 @@ focus_tree = {
 				limit = { has_idea = ms98_y2k_bug_crisis_idea }
 				remove_ideas = ms98_y2k_bug_crisis_idea
 			}
-			add_ideas = ms98_y2k_immune_dividend_idea
+			ms98_prc_apply_y2k_immune = yes
 		}
 	}
 
@@ -1271,7 +1220,7 @@ focus_tree = {
 			add_political_power = 120
 			add_stability = 0.05
 			add_war_support = 0.05
-			add_ideas = ms98_millennium_readiness_idea
+			ms98_prc_apply_millennium_readiness = yes
 			set_country_flag = ms98_act1_completed
 		}
 	}
@@ -1442,7 +1391,7 @@ focus_tree = {
 		x = 20
 		y = 7
 		cost = 3
-		ai_will_do = { factor = 100 }
+		ai_will_do = { factor = 1000 }
 		available = {
 			OR = {
 				date > 2000.12.31
@@ -1477,7 +1426,7 @@ focus_tree = {
 		available_if_capitulated = no
 		search_filters = { FOCUS_FILTER_ARMY_XP FOCUS_FILTER_RESEARCH }
 		completion_reward = {
-			add_ideas = ms98_fsbj_optical_retrofit_idea
+			ms98_prc_apply_fsbj_optical = yes
 			army_experience = 25
 		}
 	}
@@ -1567,7 +1516,7 @@ focus_tree = {
 		x = 20
 		y = 8
 		cost = 4
-		ai_will_do = { factor = 95 }
+		ai_will_do = { factor = 1500 }
 		available = { }
 		bypass = { }
 		cancel_if_invalid = yes
@@ -1593,7 +1542,7 @@ focus_tree = {
 		x = 20
 		y = 9
 		cost = 4
-		ai_will_do = { factor = 100 }
+		ai_will_do = { factor = 2000 }
 		available = { }
 		bypass = { }
 		cancel_if_invalid = yes
@@ -1620,7 +1569,7 @@ focus_tree = {
 		x = 20
 		y = 10
 		cost = 5
-		ai_will_do = { factor = 100 }
+		ai_will_do = { factor = 5000 }
 		available = {
 			custom_trigger_tooltip = {
 				tooltip = ms98_fsbj_flood_wait_45_tt
@@ -1785,7 +1734,7 @@ focus_tree = {
 		available_if_capitulated = no
 		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_RESEARCH }
 		completion_reward = {
-			add_ideas = ms98_fsbj_dawn_victory_idea
+			ms98_prc_apply_fsbj_dawn = yes
 			add_political_power = 120
 			if = {
 				limit = { NOT = { has_country_leader_with_trait = ms98_lt_focus_victor_of_silence } }
@@ -2124,7 +2073,16 @@ focus_tree = {
 		available_if_capitulated = no
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		completion_reward = {
-			add_ideas = ms98_v1_blue_water_dominance_idea
+			if = {
+				limit = { has_idea = ms98_v1_pacific_prosperity_idea }
+				swap_ideas = {
+					remove_idea = ms98_v1_pacific_prosperity_idea
+					add_idea = ms98_v1_blue_water_dominance_idea
+				}
+			}
+			else = {
+				add_ideas = ms98_v1_blue_water_dominance_idea
+			}
 			ms98_launch_war2_showdown = yes
 		}
 	}
@@ -2165,7 +2123,23 @@ focus_tree = {
 		available_if_capitulated = no
 		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_NAVY_XP }
 		completion_reward = {
-			add_ideas = ms98_v1_pacific_maritime_order_idea
+			if = {
+				limit = { has_idea = ms98_v1_blue_water_dominance_idea }
+				swap_ideas = {
+					remove_idea = ms98_v1_blue_water_dominance_idea
+					add_idea = ms98_v1_pacific_maritime_order_idea
+				}
+			}
+			else_if = {
+				limit = { has_idea = ms98_v1_pacific_prosperity_idea }
+				swap_ideas = {
+					remove_idea = ms98_v1_pacific_prosperity_idea
+					add_idea = ms98_v1_pacific_maritime_order_idea
+				}
+			}
+			else = {
+				add_ideas = ms98_v1_pacific_maritime_order_idea
+			}
 			add_political_power = 120
 		}
 	}
@@ -2530,7 +2504,20 @@ focus_tree = {
 		available_if_capitulated = no
 		search_filters = { FOCUS_FILTER_RESEARCH FOCUS_FILTER_POLITICAL }
 		completion_reward = {
-			add_ideas = ms98_v2_solar_civilization_idea
+			if = {
+				limit = { has_idea = ms98_v2_all_optical_supremacy_idea }
+				remove_ideas = ms98_v2_all_optical_supremacy_idea
+			}
+			if = {
+				limit = { has_idea = ms98_v2_macro_fusion_grid_idea }
+				swap_ideas = {
+					remove_idea = ms98_v2_macro_fusion_grid_idea
+					add_idea = ms98_v2_solar_civilization_idea
+				}
+			}
+			else = {
+				add_ideas = ms98_v2_solar_civilization_idea
+			}
 			add_political_power = 120
 			add_stability = 0.08
 		}
@@ -2683,7 +2670,16 @@ focus_tree = {
 		available_if_capitulated = no
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		completion_reward = {
-			add_ideas = ms98_v3_new_international_wave_idea
+			if = {
+				limit = { has_idea = ms98_v3_digital_planned_core_idea }
+				swap_ideas = {
+					remove_idea = ms98_v3_digital_planned_core_idea
+					add_idea = ms98_v3_new_international_wave_idea
+				}
+			}
+			else = {
+				add_ideas = ms98_v3_new_international_wave_idea
+			}
 			add_political_power = 60
 		}
 	}
@@ -2858,7 +2854,23 @@ focus_tree = {
 		available_if_capitulated = no
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		completion_reward = {
-			add_ideas = ms98_v3_eurasian_solidarity_idea
+			if = {
+				limit = { has_idea = ms98_v3_new_international_wave_idea }
+				swap_ideas = {
+					remove_idea = ms98_v3_new_international_wave_idea
+					add_idea = ms98_v3_eurasian_solidarity_idea
+				}
+			}
+			else_if = {
+				limit = { has_idea = ms98_v3_digital_planned_core_idea }
+				swap_ideas = {
+					remove_idea = ms98_v3_digital_planned_core_idea
+					add_idea = ms98_v3_eurasian_solidarity_idea
+				}
+			}
+			else = {
+				add_ideas = ms98_v3_eurasian_solidarity_idea
+			}
 			add_war_support = 0.06
 		}
 	}
@@ -3054,7 +3066,16 @@ focus_tree = {
 		available_if_capitulated = no
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		completion_reward = {
-			add_ideas = ms98_v4_preemptive_thunder_idea
+			if = {
+				limit = { has_idea = ms98_v4_hawk_war_cabinet_idea }
+				swap_ideas = {
+					remove_idea = ms98_v4_hawk_war_cabinet_idea
+					add_idea = ms98_v4_preemptive_thunder_idea
+				}
+			}
+			else = {
+				add_ideas = ms98_v4_preemptive_thunder_idea
+			}
 			add_tech_bonus = { name = ms98_v4_rocket_tech bonus = 1.0 uses = 2 category = rocketry }
 		}
 	}
@@ -3117,7 +3138,23 @@ focus_tree = {
 		available_if_capitulated = no
 		search_filters = { FOCUS_FILTER_NAVY_XP FOCUS_FILTER_WAR_SUPPORT }
 		completion_reward = {
-			add_ideas = ms98_v4_iron_a2ad_doctrine_idea
+			if = {
+				limit = { has_idea = ms98_v4_preemptive_thunder_idea }
+				swap_ideas = {
+					remove_idea = ms98_v4_preemptive_thunder_idea
+					add_idea = ms98_v4_iron_a2ad_doctrine_idea
+				}
+			}
+			else_if = {
+				limit = { has_idea = ms98_v4_hawk_war_cabinet_idea }
+				swap_ideas = {
+					remove_idea = ms98_v4_hawk_war_cabinet_idea
+					add_idea = ms98_v4_iron_a2ad_doctrine_idea
+				}
+			}
+			else = {
+				add_ideas = ms98_v4_iron_a2ad_doctrine_idea
+			}
 			navy_experience = 45
 		}
 	}
@@ -3631,7 +3668,24 @@ focus_tree = {
 		available_if_capitulated = no
 		search_filters = { FOCUS_FILTER_WAR_SUPPORT FOCUS_FILTER_INDUSTRY }
 		completion_reward = {
-			add_ideas = ms98_d1_black_dawn_shadow_idea
+			if = {
+				limit = { has_idea = ms98_d1_black_shield_junta_idea }
+				remove_ideas = ms98_d1_black_shield_junta_idea
+			}
+			if = {
+				limit = { has_idea = ms98_d1_shadow_decapitation_idea }
+				remove_ideas = ms98_d1_shadow_decapitation_idea
+			}
+			if = {
+				limit = { has_idea = ms98_d1_iron_curtain_idea }
+				swap_ideas = {
+					remove_idea = ms98_d1_iron_curtain_idea
+					add_idea = ms98_d1_black_dawn_shadow_idea
+				}
+			}
+			else = {
+				add_ideas = ms98_d1_black_dawn_shadow_idea
+			}
 		}
 	}
 
@@ -3656,7 +3710,16 @@ focus_tree = {
 		available_if_capitulated = no
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		completion_reward = {
-			add_ideas = ms98_d1_blood_oath_vengeance_idea
+			if = {
+				limit = { has_idea = ms98_d1_black_dawn_shadow_idea }
+				swap_ideas = {
+					remove_idea = ms98_d1_black_dawn_shadow_idea
+					add_idea = ms98_d1_blood_oath_vengeance_idea
+				}
+			}
+			else = {
+				add_ideas = ms98_d1_blood_oath_vengeance_idea
+			}
 			if = { limit = { has_idea = ms98_act3_bohai_treaty_shackles } remove_ideas = ms98_act3_bohai_treaty_shackles }
 			ms98_d1_spawn_black_shield_legions = yes
 			ms98_launch_war2_showdown = yes
@@ -4108,7 +4171,28 @@ focus_tree = {
 		available_if_capitulated = no
 		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_WAR_SUPPORT }
 		completion_reward = {
-			add_ideas = ms98_d2_peoples_mountain_forge_idea
+			if = {
+				limit = { has_idea = ms98_d2_third_front_bastion_idea }
+				remove_ideas = ms98_d2_third_front_bastion_idea
+			}
+			if = {
+				limit = { has_idea = ms98_d2_mountain_arsenal_idea }
+				remove_ideas = ms98_d2_mountain_arsenal_idea
+			}
+			if = {
+				limit = { has_idea = ms98_d2_digital_militia_idea }
+				remove_ideas = ms98_d2_digital_militia_idea
+			}
+			if = {
+				limit = { has_idea = ms98_d2_peoples_ocean_war_idea }
+				swap_ideas = {
+					remove_idea = ms98_d2_peoples_ocean_war_idea
+					add_idea = ms98_d2_peoples_mountain_forge_idea
+				}
+			}
+			else = {
+				add_ideas = ms98_d2_peoples_mountain_forge_idea
+			}
 			army_experience = 40
 		}
 	}
@@ -4460,7 +4544,16 @@ focus_tree = {
 		available_if_capitulated = no
 		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_RESEARCH }
 		completion_reward = {
-			add_ideas = ms98_d3_civil_military_giant_idea
+			if = {
+				limit = { has_idea = ms98_d3_shock_capital_boom_idea }
+				swap_ideas = {
+					remove_idea = ms98_d3_shock_capital_boom_idea
+					add_idea = ms98_d3_civil_military_giant_idea
+				}
+			}
+			else = {
+				add_ideas = ms98_d3_civil_military_giant_idea
+			}
 			random_owned_controlled_state = { add_extra_state_shared_building_slots = 2 add_building_construction = { type = arms_factory level = 2 instant_build = yes } }
 		}
 	}
@@ -4509,7 +4602,23 @@ focus_tree = {
 		available_if_capitulated = no
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		completion_reward = {
-			add_ideas = ms98_d3_sovereign_coup_surge_idea
+			if = {
+				limit = { has_idea = ms98_d3_civil_military_giant_idea }
+				swap_ideas = {
+					remove_idea = ms98_d3_civil_military_giant_idea
+					add_idea = ms98_d3_sovereign_coup_surge_idea
+				}
+			}
+			else_if = {
+				limit = { has_idea = ms98_d3_shock_capital_boom_idea }
+				swap_ideas = {
+					remove_idea = ms98_d3_shock_capital_boom_idea
+					add_idea = ms98_d3_sovereign_coup_surge_idea
+				}
+			}
+			else = {
+				add_ideas = ms98_d3_sovereign_coup_surge_idea
+			}
 			ms98_launch_war2_showdown = yes
 		}
 	}
@@ -4867,7 +4976,16 @@ focus_tree = {
 		available_if_capitulated = no
 		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_MANPOWER }
 		completion_reward = {
-			add_ideas = ms98_d4_left_red_vengeance_idea
+			if = {
+				limit = { has_idea = ms98_d4_forged_reunified_republic_idea }
+				swap_ideas = {
+					remove_idea = ms98_d4_forged_reunified_republic_idea
+					add_idea = ms98_d4_left_red_vengeance_idea
+				}
+			}
+			else = {
+				add_ideas = ms98_d4_left_red_vengeance_idea
+			}
 			add_manpower = 250000
 			army_experience = 45
 			random_owned_controlled_state = { add_extra_state_shared_building_slots = 3 add_building_construction = { type = arms_factory level = 3 instant_build = yes } }
@@ -4912,7 +5030,16 @@ focus_tree = {
 		available_if_capitulated = no
 		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_RESEARCH }
 		completion_reward = {
-			add_ideas = ms98_d4_center_demleft_republic_idea
+			if = {
+				limit = { has_idea = ms98_d4_forged_reunified_republic_idea }
+				swap_ideas = {
+					remove_idea = ms98_d4_forged_reunified_republic_idea
+					add_idea = ms98_d4_center_demleft_republic_idea
+				}
+			}
+			else = {
+				add_ideas = ms98_d4_center_demleft_republic_idea
+			}
 			random_owned_controlled_state = { add_extra_state_shared_building_slots = 3 add_building_construction = { type = industrial_complex level = 3 instant_build = yes } }
 			random_owned_controlled_state = { add_extra_state_shared_building_slots = 2 add_building_construction = { type = arms_factory level = 1 instant_build = yes } }
 			add_tech_bonus = { name = d4_demleft_ind bonus = 1.0 uses = 2 category = industry }
@@ -4957,7 +5084,16 @@ focus_tree = {
 		available_if_capitulated = no
 		search_filters = { FOCUS_FILTER_ARMY_XP FOCUS_FILTER_RESEARCH }
 		completion_reward = {
-			add_ideas = ms98_d4_right_iron_directorate_idea
+			if = {
+				limit = { has_idea = ms98_d4_forged_reunified_republic_idea }
+				swap_ideas = {
+					remove_idea = ms98_d4_forged_reunified_republic_idea
+					add_idea = ms98_d4_right_iron_directorate_idea
+				}
+			}
+			else = {
+				add_ideas = ms98_d4_right_iron_directorate_idea
+			}
 			army_experience = 50
 			add_tech_bonus = { name = d4_nuke_armor bonus = 1.0 uses = 2 category = armor }
 			add_tech_bonus = { name = d4_nuke bonus = 0.75 uses = 1 category = nuclear }
@@ -5075,7 +5211,7 @@ focus_tree = {
 		available_if_capitulated = no
 		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_WAR_SUPPORT FOCUS_FILTER_INDUSTRY }
 		completion_reward = {
-			add_ideas = ms98_prc_war2_grand_mobilization_idea
+			ms98_prc_apply_war2_mobilization = yes
 			add_political_power = 100
 			add_command_power = 40
 			random_owned_controlled_state = {
@@ -5121,7 +5257,7 @@ focus_tree = {
 		available_if_capitulated = no
 		search_filters = { FOCUS_FILTER_NAVY_XP }
 		completion_reward = {
-			add_ideas = ms98_prc_war2_pacific_spear_idea
+			ms98_prc_apply_war2_pacific_spear = yes
 			add_equipment_to_stockpile = { type = convoy amount = 180 }
 		}
 	}
@@ -5212,7 +5348,7 @@ focus_tree = {
 		available_if_capitulated = no
 		search_filters = { FOCUS_FILTER_RESEARCH }
 		completion_reward = {
-			add_ideas = ms98_prc_war2_ew_counter_idea
+			ms98_prc_apply_war2_ew_counter = yes
 			add_tech_bonus = { name = PRC_war2_ew bonus = 0.75 uses = 2 category = electronics }
 		}
 	}
@@ -5343,7 +5479,7 @@ focus_tree = {
 		search_filters = { FOCUS_FILTER_ARMY_XP }
 		completion_reward = {
 			army_experience = 45
-			add_ideas = ms98_prc_war2_iron_storm_idea
+			ms98_prc_apply_war2_iron_storm = yes
 		}
 	}
 
@@ -5793,7 +5929,7 @@ focus_tree = {
 		available_if_capitulated = no
 		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_INDUSTRY }
 		completion_reward = {
-			add_ideas = ms98_prc_interwar_superpower_grid_idea
+			ms98_prc_apply_interwar_superpower_grid = yes
 			add_political_power = 120
 			add_stability = 0.08
 			random_owned_controlled_state = {
@@ -5894,7 +6030,7 @@ focus_tree = {
 		available_if_capitulated = no
 		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY FOCUS_FILTER_RESEARCH }
 		completion_reward = {
-			add_ideas = prc_ms98_millennium_consensus_idea
+			ms98_prc_apply_pre_consensus = yes
 		}
 	}
 
@@ -6060,7 +6196,7 @@ focus_tree = {
 		available_if_capitulated = no
 		search_filters = { FOCUS_FILTER_INDUSTRY }
 		completion_reward = {
-			add_ideas = prc_ms98_new_century_industrial_base_idea
+			ms98_prc_apply_pre_industrial_base = yes
 			if = {
 				limit = { controls_state = 322 }
 				322 = {
@@ -6477,7 +6613,7 @@ focus_tree = {
 		available_if_capitulated = no
 		search_filters = { FOCUS_FILTER_RESEARCH FOCUS_FILTER_ARMY_XP }
 		completion_reward = {
-			add_ideas = prc_ms98_iw_beidou_c4isr_idea
+			ms98_prc_apply_iw_beidou = yes
 		}
 	}
 
@@ -6562,7 +6698,7 @@ focus_tree = {
 		available_if_capitulated = no
 		search_filters = { FOCUS_FILTER_INDUSTRY }
 		completion_reward = {
-			add_ideas = prc_ms98_iw_military_civil_fusion_idea
+			ms98_prc_apply_iw_mcf = yes
 			random_owned_controlled_state = {
 				limit = { is_core_of = PRC }
 				add_extra_state_shared_building_slots = 3
@@ -6587,7 +6723,7 @@ focus_tree = {
 		available_if_capitulated = no
 		search_filters = { FOCUS_FILTER_ARMY_XP FOCUS_FILTER_NAVY_XP FOCUS_FILTER_AIR_XP }
 		completion_reward = {
-			add_ideas = prc_ms98_iw_iron_great_wall_idea
+			ms98_prc_apply_iw_iron_wall = yes
 			add_war_support = 0.06
 		}
 	}
@@ -6834,7 +6970,7 @@ focus_tree = {
 		available_if_capitulated = no
 		search_filters = { FOCUS_FILTER_STABILITY FOCUS_FILTER_INDUSTRY FOCUS_FILTER_RESEARCH }
 		completion_reward = {
-			add_ideas = prc_ms98_iw_xiaokang_milestone_idea
+			ms98_prc_apply_iw_xiaokang = yes
 			random_owned_controlled_state = {
 				limit = { is_core_of = PRC }
 				add_extra_state_shared_building_slots = 2
@@ -7179,7 +7315,7 @@ focus_tree = {
 		available_if_capitulated = no
 		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_WAR_SUPPORT }
 		completion_reward = {
-			add_ideas = prc_ms98_iw_new_world_architecture_idea
+			ms98_prc_apply_iw_new_world = yes
 			hidden_effect = {
 				set_temp_variable = { ms98_fe_delta = 10 }
 				ms98_fe_ga_shift_all_by_temp = yes
@@ -7363,7 +7499,7 @@ focus_tree = {
 		available_if_capitulated = no
 		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_RESEARCH }
 		completion_reward = {
-			add_ideas = prc_ms98_iw_decade_of_transformation_idea
+			ms98_prc_apply_iw_decade_transform = yes
 			random_owned_controlled_state = {
 				limit = { is_core_of = PRC }
 				add_extra_state_shared_building_slots = 3
@@ -7397,7 +7533,7 @@ focus_tree = {
 		available_if_capitulated = no
 		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
 		completion_reward = {
-			add_ideas = prc_ms98_postwar2_pax_sinica_idea
+			ms98_prc_apply_pax_sinica = yes
 			add_political_power = 120
 		}
 	}
@@ -7669,7 +7805,7 @@ focus_tree = {
 		available_if_capitulated = no
 		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_INDUSTRY FOCUS_FILTER_RESEARCH }
 		completion_reward = {
-			add_ideas = prc_ms98_postwar2_millennium_dawn_idea
+			ms98_prc_apply_millennium_dawn = yes
 			add_political_power = 150
 			add_stability = 0.08
 		}

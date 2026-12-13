@@ -27,6 +27,16 @@ scripted_gui = {
 		parent_window_token = trade_tab
 		window_name = "ms98_trade_econ_panel_window"
 
+		properties = {
+			ms98_econ_tax_low_btn = { frame = ms98_econ_tf1 }
+			ms98_econ_tax_mid_btn = { frame = ms98_econ_tf2 }
+			ms98_econ_tax_high_btn = { frame = ms98_econ_tf3 }
+			ms98_econ_tax_extreme_btn = { frame = ms98_econ_tf4 }
+			ms98_econ_mil_low_btn = { frame = ms98_econ_mf1 }
+			ms98_econ_mil_mid_btn = { frame = ms98_econ_mf2 }
+			ms98_econ_mil_high_btn = { frame = ms98_econ_mf3 }
+		}
+
 		visible = {
 			NOT = { has_country_flag = ms98_econ_panel_hidden }
 		}
@@ -150,28 +160,7 @@ scripted_gui = {
 		}
 
 		triggers = {
-			ms98_econ_tax_low_btn_click_enabled = {
-				NOT = { check_variable = { var = ms98_tax_level value = 1 compare = equals } }
-			}
-			ms98_econ_tax_mid_btn_click_enabled = {
-				NOT = { check_variable = { var = ms98_tax_level value = 2 compare = equals } }
-			}
-			ms98_econ_tax_high_btn_click_enabled = {
-				NOT = { check_variable = { var = ms98_tax_level value = 3 compare = equals } }
-			}
-			ms98_econ_tax_extreme_btn_click_enabled = {
-				NOT = { check_variable = { var = ms98_tax_level value = 4 compare = equals } }
-			}
 
-			ms98_econ_mil_low_btn_click_enabled = {
-				NOT = { check_variable = { var = ms98_mil_budget_level value = 1 compare = equals } }
-			}
-			ms98_econ_mil_mid_btn_click_enabled = {
-				NOT = { check_variable = { var = ms98_mil_budget_level value = 2 compare = equals } }
-			}
-			ms98_econ_mil_high_btn_click_enabled = {
-				NOT = { check_variable = { var = ms98_mil_budget_level value = 3 compare = equals } }
-			}
 
 			ms98_econ_invest_civ_btn_click_enabled = {
 				check_variable = { var = ms98_treasury value = 40 compare = greater_than_or_equals }

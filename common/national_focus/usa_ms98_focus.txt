@@ -172,7 +172,24 @@ focus_tree = {
 		available_if_capitulated = no
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		completion_reward = {
-			add_ideas = USA_ms98_bipartisan_arsenal_idea
+			if = {
+				limit = { has_idea = USA_ms98_pax_americana_idea }
+				swap_ideas = {
+					remove_idea = USA_ms98_pax_americana_idea
+					add_idea = USA_ms98_bipartisan_arsenal_idea
+				}
+			}
+			else_if = {
+				limit = { has_idea = USA_ms98_pnac_primacy_idea }
+				swap_ideas = {
+					remove_idea = USA_ms98_pnac_primacy_idea
+					add_idea = USA_ms98_bipartisan_arsenal_idea
+				}
+			}
+			else_if = {
+				limit = { NOT = { has_idea = USA_ms98_bipartisan_arsenal_idea } }
+				add_ideas = USA_ms98_bipartisan_arsenal_idea
+			}
 			add_political_power = 75
 			if = {
 				limit = { NOT = { has_country_leader_with_trait = ms98_lt_focus_bipartisan_mandate } }
@@ -311,6 +328,10 @@ focus_tree = {
 		available_if_capitulated = no
 		search_filters = { FOCUS_FILTER_ARMY_XP FOCUS_FILTER_AIR_XP }
 		completion_reward = {
+			if = {
+				limit = { has_idea = ms98_fsbj_optical_retrofit_idea }
+				remove_ideas = ms98_fsbj_optical_retrofit_idea
+			}
 			add_ideas = USA_ms98_joint_force_rma_idea
 			add_doctrine_cost_reduction = { name = USA_ms98_air_doc cost_reduction = 0.5 uses = 2 category = air_doctrine }
 		}
@@ -582,7 +603,25 @@ focus_tree = {
 		available_if_capitulated = no
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		completion_reward = {
-			add_ideas = ms98_usa_war2_c4isr_v2_idea
+			if = {
+				limit = { has_idea = ms98_fsbj_nato_c4isr_dominance }
+				remove_ideas = ms98_fsbj_nato_c4isr_dominance
+			}
+			if = {
+				limit = { has_idea = ms98_fsbj_optical_retrofit_idea }
+				remove_ideas = ms98_fsbj_optical_retrofit_idea
+			}
+			if = {
+				limit = { has_idea = USA_ms98_joint_force_rma_idea }
+				swap_ideas = {
+					remove_idea = USA_ms98_joint_force_rma_idea
+					add_idea = ms98_usa_war2_c4isr_v2_idea
+				}
+			}
+			else_if = {
+				limit = { NOT = { has_idea = ms98_usa_war2_c4isr_v2_idea } }
+				add_ideas = ms98_usa_war2_c4isr_v2_idea
+			}
 			add_tech_bonus = { name = ms98_usa_w2_elec bonus = 1.0 uses = 2 category = electronics }
 		}
 	}
@@ -794,7 +833,32 @@ focus_tree = {
 		available_if_capitulated = no
 		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_WAR_SUPPORT }
 		completion_reward = {
-			add_ideas = ms98_usa_postwar_pentagon_reform_idea
+			if = {
+				limit = { has_idea = ms98_fsbj_nato_c4isr_dominance }
+				remove_ideas = ms98_fsbj_nato_c4isr_dominance
+			}
+			if = {
+				limit = { has_idea = ms98_fsbj_optical_retrofit_idea }
+				remove_ideas = ms98_fsbj_optical_retrofit_idea
+			}
+			if = {
+				limit = { has_idea = ms98_usa_war2_c4isr_v2_idea }
+				swap_ideas = {
+					remove_idea = ms98_usa_war2_c4isr_v2_idea
+					add_idea = ms98_usa_postwar_pentagon_reform_idea
+				}
+			}
+			else_if = {
+				limit = { has_idea = USA_ms98_joint_force_rma_idea }
+				swap_ideas = {
+					remove_idea = USA_ms98_joint_force_rma_idea
+					add_idea = ms98_usa_postwar_pentagon_reform_idea
+				}
+			}
+			else_if = {
+				limit = { NOT = { has_idea = ms98_usa_postwar_pentagon_reform_idea } }
+				add_ideas = ms98_usa_postwar_pentagon_reform_idea
+			}
 			add_war_support = 0.08
 		}
 	}
@@ -808,6 +872,11 @@ focus_tree = {
 		cost = 5
 		ai_will_do = { factor = 90 modifier = { factor = 0 date < 2005.1.1 } }
 		available = {
+			# 一战结束满 5 年后才能开启二战（与决议中的战间期一致）
+			custom_trigger_tooltip = {
+				tooltip = ms98_war2_five_years_after_war1_tt
+				has_global_flag = { flag = ms98_war1_ended days > 1825 }
+			}
 			custom_trigger_tooltip = {
 				tooltip = ms98_interwar_truce_ended_tt
 				NOT = { has_global_flag = ms98_interwar_truce_active }
@@ -866,7 +935,25 @@ focus_tree = {
 		available_if_capitulated = no
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		completion_reward = {
-			add_ideas = ms98_usa_war2_c4isr_v2_idea
+			if = {
+				limit = { has_idea = ms98_fsbj_nato_c4isr_dominance }
+				remove_ideas = ms98_fsbj_nato_c4isr_dominance
+			}
+			if = {
+				limit = { has_idea = ms98_fsbj_optical_retrofit_idea }
+				remove_ideas = ms98_fsbj_optical_retrofit_idea
+			}
+			if = {
+				limit = { has_idea = USA_ms98_joint_force_rma_idea }
+				swap_ideas = {
+					remove_idea = USA_ms98_joint_force_rma_idea
+					add_idea = ms98_usa_war2_c4isr_v2_idea
+				}
+			}
+			else_if = {
+				limit = { NOT = { has_idea = ms98_usa_war2_c4isr_v2_idea } }
+				add_ideas = ms98_usa_war2_c4isr_v2_idea
+			}
 			army_experience = 40
 		}
 	}
@@ -1073,7 +1160,31 @@ focus_tree = {
 		available_if_capitulated = no
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		completion_reward = {
-			add_ideas = ms98_usa_postwar_unipolar_hegemony_idea
+			if = {
+				limit = { has_idea = USA_ms98_bipartisan_arsenal_idea }
+				swap_ideas = {
+					remove_idea = USA_ms98_bipartisan_arsenal_idea
+					add_idea = ms98_usa_postwar_unipolar_hegemony_idea
+				}
+			}
+			else_if = {
+				limit = { has_idea = USA_ms98_pax_americana_idea }
+				swap_ideas = {
+					remove_idea = USA_ms98_pax_americana_idea
+					add_idea = ms98_usa_postwar_unipolar_hegemony_idea
+				}
+			}
+			else_if = {
+				limit = { has_idea = USA_ms98_pnac_primacy_idea }
+				swap_ideas = {
+					remove_idea = USA_ms98_pnac_primacy_idea
+					add_idea = ms98_usa_postwar_unipolar_hegemony_idea
+				}
+			}
+			else_if = {
+				limit = { NOT = { has_idea = ms98_usa_postwar_unipolar_hegemony_idea } }
+				add_ideas = ms98_usa_postwar_unipolar_hegemony_idea
+			}
 			add_command_power = 40
 		}
 	}
@@ -1087,6 +1198,11 @@ focus_tree = {
 		cost = 5
 		ai_will_do = { factor = 90 modifier = { factor = 0 date < 2005.1.1 } }
 		available = {
+			# 一战结束满 5 年后才能开启二战（与决议中的战间期一致）
+			custom_trigger_tooltip = {
+				tooltip = ms98_war2_five_years_after_war1_tt
+				has_global_flag = { flag = ms98_war1_ended days > 1825 }
+			}
 			custom_trigger_tooltip = {
 				tooltip = ms98_interwar_truce_ended_tt
 				NOT = { has_global_flag = ms98_interwar_truce_active }
@@ -1145,7 +1261,17 @@ focus_tree = {
 		available_if_capitulated = no
 		search_filters = { FOCUS_FILTER_NAVY_XP }
 		completion_reward = {
-			add_ideas = ms98_usa_war2_pacific_armada_idea
+			if = {
+				limit = { has_idea = ms98_usa_absolute_naval_supremacy_idea }
+				swap_ideas = {
+					remove_idea = ms98_usa_absolute_naval_supremacy_idea
+					add_idea = ms98_usa_war2_pacific_armada_idea
+				}
+			}
+			else_if = {
+				limit = { NOT = { has_idea = ms98_usa_war2_pacific_armada_idea } }
+				add_ideas = ms98_usa_war2_pacific_armada_idea
+			}
 			navy_experience = 50
 		}
 	}
@@ -1531,7 +1657,31 @@ focus_tree = {
 		available_if_capitulated = no
 		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_POLITICAL }
 		completion_reward = {
-			add_ideas = ms98_usa_interwar_new_decade_arsenal_idea
+			if = {
+				limit = { has_idea = USA_ms98_millennium_arsenal_idea }
+				swap_ideas = {
+					remove_idea = USA_ms98_millennium_arsenal_idea
+					add_idea = ms98_usa_interwar_new_decade_arsenal_idea
+				}
+			}
+			else_if = {
+				limit = { has_idea = USA_ms98_silicon_hegemony_idea }
+				swap_ideas = {
+					remove_idea = USA_ms98_silicon_hegemony_idea
+					add_idea = ms98_usa_interwar_new_decade_arsenal_idea
+				}
+			}
+			else_if = {
+				limit = { has_idea = ms98_usa_unipolar_hegemon_1998 }
+				swap_ideas = {
+					remove_idea = ms98_usa_unipolar_hegemon_1998
+					add_idea = ms98_usa_interwar_new_decade_arsenal_idea
+				}
+			}
+			else_if = {
+				limit = { NOT = { has_idea = ms98_usa_interwar_new_decade_arsenal_idea } }
+				add_ideas = ms98_usa_interwar_new_decade_arsenal_idea
+			}
 			random_owned_controlled_state = { add_extra_state_shared_building_slots = 3 add_building_construction = { type = arms_factory level = 3 instant_build = yes } }
 		}
 	}
@@ -1622,7 +1772,24 @@ focus_tree = {
 		available_if_capitulated = no
 		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_NAVY_XP }
 		completion_reward = {
-			add_ideas = usa_ms98_iw_fortress_america_idea
+			if = {
+				limit = { has_idea = ms98_usa_interwar_new_decade_arsenal_idea }
+				swap_ideas = {
+					remove_idea = ms98_usa_interwar_new_decade_arsenal_idea
+					add_idea = usa_ms98_iw_fortress_america_idea
+				}
+			}
+			else_if = {
+				limit = { has_idea = USA_ms98_millennium_arsenal_idea }
+				swap_ideas = {
+					remove_idea = USA_ms98_millennium_arsenal_idea
+					add_idea = usa_ms98_iw_fortress_america_idea
+				}
+			}
+			else_if = {
+				limit = { NOT = { has_idea = usa_ms98_iw_fortress_america_idea } }
+				add_ideas = usa_ms98_iw_fortress_america_idea
+			}
 		}
 	}
 
@@ -1904,7 +2071,31 @@ focus_tree = {
 		available_if_capitulated = no
 		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_INDUSTRY }
 		completion_reward = {
-			add_ideas = usa_ms98_postnato_free_world_idea
+			if = {
+				limit = { has_idea = USA_ms98_bipartisan_arsenal_idea }
+				swap_ideas = {
+					remove_idea = USA_ms98_bipartisan_arsenal_idea
+					add_idea = usa_ms98_postnato_free_world_idea
+				}
+			}
+			else_if = {
+				limit = { has_idea = USA_ms98_pax_americana_idea }
+				swap_ideas = {
+					remove_idea = USA_ms98_pax_americana_idea
+					add_idea = usa_ms98_postnato_free_world_idea
+				}
+			}
+			else_if = {
+				limit = { has_idea = USA_ms98_pnac_primacy_idea }
+				swap_ideas = {
+					remove_idea = USA_ms98_pnac_primacy_idea
+					add_idea = usa_ms98_postnato_free_world_idea
+				}
+			}
+			else_if = {
+				limit = { NOT = { has_idea = usa_ms98_postnato_free_world_idea } }
+				add_ideas = usa_ms98_postnato_free_world_idea
+			}
 			hidden_effect = {
 				set_temp_variable = { ms98_fe_delta = -10 }
 				ms98_fe_ga_shift_all_by_temp = yes

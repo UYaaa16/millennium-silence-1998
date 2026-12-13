@@ -16,17 +16,17 @@ static const float NIGHT_AMBIENT_BOOST = 3.0f; // can just be baked into the bel
 
 static const float3 DayAmbientMapPosX = float3(0.1, 0.1, 0.05);  // right
 static const float3 DayAmbientMapNegX = float3(0.15, 0.15, 0.15);  // left
-static const float3 DayAmbientMapPosY = float3(0.03, 0.03, 0.06);  // kills everything
+static const float3 DayAmbientMapPosY = float3(0.032, 0.034, 0.038);  // kills everything
 static const float3 DayAmbientMapNegY = float3(0.0, 0.0, 0.0);  // from under
-static const float3 DayAmbientMapPosZ = float3(0.0502, 0.05023, 0.1023);  // top
+static const float3 DayAmbientMapPosZ = float3(0.058, 0.062, 0.068);  // top
 static const float3 DayAmbientMapNegZ = float3(0.03, 0.033, 0.033);  // bottom
 
 static const float3 NightAmbientMapPosX = float3(0.2, 0.2, 0.2);  // right
 static const float3 NightAmbientMapNegX = float3(0.0, 0.0, 0.0);  // left
 static const float3 NightAmbientMapPosY = float3(0.01, 0.01, 0.01);  // kills everything
-static const float3 NightAmbientMapNegY = float3(0.0, 0.0, 0.1);  // from under
-static const float3 NightAmbientMapPosZ = float3(0.06, 0.1, 0.15);  // top
-static const float3 NightAmbientMapNegZ = float3(0.14, 0.14, 0.2);  // bottom
+static const float3 NightAmbientMapNegY = float3(0.02, 0.024, 0.032);  // from under
+static const float3 NightAmbientMapPosZ = float3(0.08, 0.088, 0.10);  // top
+static const float3 NightAmbientMapNegZ = float3(0.13, 0.14, 0.155);  // bottom
 
 // NOTE: regular unit ambient colors set from defines. this is night
 static const float3 NightAmbientPosX = float3(2.0, 2.0, 2.0);  // right
@@ -47,8 +47,8 @@ static const float MAP_SPECULAR_WIDTH			= 15.0;
 // ------------------    TERRAIN        -------------------------
 // --------------------------------------------------------------
 static const float CITY_LIGHTS_TILING 			= 0.09103;
-static const float CITY_LIGHTS_INTENSITY 		= 7.2;
-static const float CITY_LIGHTS_BLOOM_FACTOR 	= 0.55;
+static const float CITY_LIGHTS_INTENSITY 		= 8.2;
+static const float CITY_LIGHTS_BLOOM_FACTOR 	= 0.62;
 
 static const float TERRAIN_TILE_FREQ 			= 128.0f;
 static const float MAP_NUM_TILES 				= 4.0f;
@@ -75,7 +75,7 @@ static const float 	ICE_CAM_MAX 				= 350.0f;
 static const float 	SNOW_START_HEIGHT 			= 3.0f;
 static const float 	SNOW_RIDGE_START_HEIGHT 	= 11.0f;
 static const float 	SNOW_NORMAL_START 			= 0.7f;
-static const float3 SNOW_COLOR 					= float3( 0.32, 0.36, 0.46 );
+static const float3 SNOW_COLOR 					= float3( 0.34, 0.35, 0.37 );
 static const float3 SNOW_WATER_COLOR 			= float3( 0.3, 0.6, 1.0 );
 static const float 	SNOW_CLIFFS 				= 5.0f;
 static const float 	SNOW_SPEC_GLOSS_MULT 		= 0.2f;
@@ -84,10 +84,10 @@ static const float 	SNOW_NOISE_TILING  			= 0.06f;
 static const float 	SNOW_ICE_NOISE_TILING  		= 0.0625f;
 static const float 	SNOW_FROST_MIN_EFFECT  		= 0.4f;
 
-static const float3 ICE_COLOR 					= float3( 0.24f, 0.32f, 0.46f );
+static const float3 ICE_COLOR 					= float3( 0.21f, 0.23f, 0.26f );
 static const float 	ICE_NOISE_TILING  			= 0.1f; //0.068f;
 
-static const float WATER_COLOR_LIGHTNESS = 0.34;
+static const float WATER_COLOR_LIGHTNESS = 0.22;
 static const float WATER_RIPPLE_EFFECT = 0.0025;
 
 static const float COLORMAP_OVERLAY_STRENGTH 	= 0.75f;
@@ -149,10 +149,10 @@ static const float  WATER_HEIGHT_RECP_SQUARED = WATER_HEIGHT_RECP * WATER_HEIGHT
 // ------------------    FOG            -------------------------
 // --------------------------------------------------------------
 
-static const float3 FOG_COLOR 					= float3( 0.04, 0.08, 0.16 );
+static const float3 FOG_COLOR 					= float3( 0.048, 0.050, 0.058 );
 static const float 	FOG_BEGIN					= 1.0f;
 static const float 	FOG_END 					= 150.0f;
-static const float 	FOG_MAX 					= 0.24f; 
+static const float 	FOG_MAX 					= 0.28f; 
 
 //static const float 	FOG_MAX 					= 1000.7f;
 
@@ -192,7 +192,7 @@ static const float  SHADOW_WEIGHT_TREE   		= 0.7f;
 // ------------------    GRADIENT BORDERS   ---------------------
 // --------------------------------------------------------------
 
-static const float GB_CAM_MIN = 90.0f;
+static const float GB_CAM_MIN = 115.0f;
 static const float GB_CAM_MAX = 340.0f;
 static const float GB_CAM_MAX_FILLING_CLAMP = 0.86f; // 0 to 1 value for clamping the fill when camera is at max distance
 static const float GB_THRESHOLD = 0.05f; // interpolation time
@@ -202,8 +202,8 @@ static const float GB_OUTLINE_CUTOFF_SEA = 0.990f; // Magic number to balance cu
 static const float GB_OPACITY_NEAR = 0.95f; // Transparency when camera is near
 static const float GB_OPACITY_FAR = 0.86f;  // Transparency when camera is far
 static const float BORDER_NIGHT_DESATURATION_MAX = 0.12f; // how much border colors can get desaturated at night. 1.0f is full grey
-static const float BORDER_FOW_REMOVAL_FACTOR = 0.88f; // How much of the FOW that is removed from the borders. 1.0f is no FOW
-static const float BORDER_LIGHT_REMOVAL_FACTOR = 0.72f; // How much of the light calculations that are removed from the borders. 1.0f is no light
+static const float BORDER_FOW_REMOVAL_FACTOR = 0.82f; // How much of the FOW that is removed from the borders. 1.0f is no FOW
+static const float BORDER_LIGHT_REMOVAL_FACTOR = 0.64f; // How much of the light calculations that are removed from the borders. 1.0f is no light
 static const float GB_STRENGTH_CH1 = 1.0; // Opacity of bottom layer
 static const float GB_STRENGTH_CH2 = 1.0; // Opacity of top layer
 static const float GB_FIRST_LAYER_PRIORITY = 0.4; // Priority for first/second layer when both are active at the same pixel
@@ -242,7 +242,7 @@ static const float4 RIM_COLOR 		= float4( 0.3f, 0.3f, 0.3f, 0.0f );
 // --------------------------------------------------------------
 // -------------    MAP BORDER (PDXMESH)   ----------------------
 // --------------------------------------------------------------
-static const float3 BORDER_SUN_INTENSITY = float3(1.5, 1.5, 1.6);
+static const float3 BORDER_SUN_INTENSITY = float3(1.58, 1.46, 1.42);
 static const float3 BORDER_SUN_DIRECTION = float3(-0.2, 0.9, 0.1);
 //static const float3 BORDER_SUN_DIRECTION = float3(-0.1, 0.5, 0.0);
 //static const float3 BORDER_SUN_DIRECTION = float3(0.2, 0.5, 0.0);

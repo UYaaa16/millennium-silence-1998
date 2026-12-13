@@ -170,7 +170,23 @@ focus_tree = {
 		available_if_capitulated = no
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		completion_reward = {
-			add_ideas = KOR_ms98_seoul_resilience_idea
+			if = {
+				limit = { has_idea = KOR_ms98_sunshine_horizon_idea }
+				swap_ideas = {
+					remove_idea = KOR_ms98_sunshine_horizon_idea
+					add_idea = KOR_ms98_seoul_resilience_idea
+				}
+			}
+			else_if = {
+				limit = { has_idea = KOR_ms98_iron_armistice_idea }
+				swap_ideas = {
+					remove_idea = KOR_ms98_iron_armistice_idea
+					add_idea = KOR_ms98_seoul_resilience_idea
+				}
+			}
+			else = {
+				add_ideas = KOR_ms98_seoul_resilience_idea
+			}
 			add_political_power = 75
 			if = {
 				limit = { NOT = { has_country_leader_with_trait = ms98_lt_focus_han_river_steward } }
@@ -217,7 +233,7 @@ focus_tree = {
 		available_if_capitulated = no
 		search_filters = { FOCUS_FILTER_INDUSTRY }
 		completion_reward = {
-			525 = { add_extra_state_shared_building_slots = 2 add_building_construction = { type = industrial_complex level = 2 instant_build = yes } }
+			525 = { add_extra_state_shared_building_slots = 2 add_building_construction = { type = industrial_complex level = 1 instant_build = yes } }
 			1030 = { add_extra_state_shared_building_slots = 2 add_building_construction = { type = industrial_complex level = 1 instant_build = yes } }
 		}
 	}
@@ -263,7 +279,7 @@ focus_tree = {
 		available_if_capitulated = no
 		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_NAVY_XP }
 		completion_reward = {
-			1030 = { add_extra_state_shared_building_slots = 2 add_building_construction = { type = arms_factory level = 1 instant_build = yes } add_building_construction = { type = dockyard level = 2 instant_build = yes } }
+			1030 = { add_extra_state_shared_building_slots = 2 add_building_construction = { type = arms_factory level = 1 instant_build = yes } add_building_construction = { type = dockyard level = 1 instant_build = yes } }
 			1031 = { add_extra_state_shared_building_slots = 2 add_building_construction = { type = arms_factory level = 1 instant_build = yes } add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
 		}
 	}
@@ -352,7 +368,7 @@ focus_tree = {
 		search_filters = { FOCUS_FILTER_NAVY_XP FOCUS_FILTER_INDUSTRY }
 		completion_reward = {
 			navy_experience = 30
-			1029 = { add_extra_state_shared_building_slots = 2 add_building_construction = { type = dockyard level = 2 instant_build = yes } }
+			1029 = { add_extra_state_shared_building_slots = 2 add_building_construction = { type = dockyard level = 1 instant_build = yes } }
 			add_tech_bonus = { name = KOR_ms98_dd_bonus bonus = 0.75 uses = 2 category = dd_tech }
 		}
 	}
@@ -466,7 +482,16 @@ focus_tree = {
 		available_if_capitulated = no
 		search_filters = { FOCUS_FILTER_ARMY_XP }
 		completion_reward = {
-			add_ideas = ms98_kor_war_peninsula_shield_idea
+			if = {
+				limit = { has_idea = KOR_ms98_modern_rok_forces_idea }
+				swap_ideas = {
+					remove_idea = KOR_ms98_modern_rok_forces_idea
+					add_idea = ms98_kor_war_peninsula_shield_idea
+				}
+			}
+			else = {
+				add_ideas = ms98_kor_war_peninsula_shield_idea
+			}
 			if = {
 				limit = { controls_state = 525 }
 				525 = { add_building_construction = { type = anti_air_building level = 2 instant_build = yes } }
@@ -491,7 +516,7 @@ focus_tree = {
 		completion_reward = {
 			random_owned_controlled_state = {
 				add_extra_state_shared_building_slots = 3
-				add_building_construction = { type = arms_factory level = 3 instant_build = yes }
+				add_building_construction = { type = arms_factory level = 2 instant_build = yes }
 			}
 		}
 	}
@@ -642,7 +667,7 @@ focus_tree = {
 			add_stability = 0.08
 			random_owned_controlled_state = {
 				add_extra_state_shared_building_slots = 2
-				add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
 			}
 		}
 	}
@@ -664,7 +689,7 @@ focus_tree = {
 		completion_reward = {
 			random_owned_controlled_state = {
 				add_extra_state_shared_building_slots = 2
-				add_building_construction = { type = arms_factory level = 2 instant_build = yes }
+				add_building_construction = { type = arms_factory level = 1 instant_build = yes }
 			}
 			army_experience = 35
 		}
@@ -751,7 +776,7 @@ focus_tree = {
 		search_filters = { FOCUS_FILTER_ARMY_XP FOCUS_FILTER_INDUSTRY }
 		completion_reward = {
 			army_experience = 50
-			random_owned_controlled_state = { add_extra_state_shared_building_slots = 2 add_building_construction = { type = arms_factory level = 2 instant_build = yes } }
+			random_owned_controlled_state = { add_extra_state_shared_building_slots = 2 add_building_construction = { type = arms_factory level = 1 instant_build = yes } }
 			add_tech_bonus = { name = kor_k2 bonus = 1.0 uses = 1 category = armor }
 		}
 	}
@@ -772,7 +797,7 @@ focus_tree = {
 		search_filters = { FOCUS_FILTER_NAVY_XP FOCUS_FILTER_INDUSTRY }
 		completion_reward = {
 			navy_experience = 45
-			random_owned_controlled_state = { limit = { is_coastal = yes } add_extra_state_shared_building_slots = 2 add_building_construction = { type = dockyard level = 2 instant_build = yes } }
+			random_owned_controlled_state = { limit = { is_coastal = yes } add_extra_state_shared_building_slots = 2 add_building_construction = { type = dockyard level = 1 instant_build = yes } }
 		}
 	}
 
@@ -833,7 +858,23 @@ focus_tree = {
 		available_if_capitulated = no
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		completion_reward = {
-			add_ideas = ms98_kor_postwar_iron_vanguard_idea
+			if = {
+				limit = { has_idea = ms98_kor_war_peninsula_shield_idea }
+				swap_ideas = {
+					remove_idea = ms98_kor_war_peninsula_shield_idea
+					add_idea = ms98_kor_postwar_iron_vanguard_idea
+				}
+			}
+			else_if = {
+				limit = { has_idea = KOR_ms98_modern_rok_forces_idea }
+				swap_ideas = {
+					remove_idea = KOR_ms98_modern_rok_forces_idea
+					add_idea = ms98_kor_postwar_iron_vanguard_idea
+				}
+			}
+			else = {
+				add_ideas = ms98_kor_postwar_iron_vanguard_idea
+			}
 			add_political_power = 100
 		}
 	}

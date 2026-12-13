@@ -318,7 +318,7 @@ PixelShader =
 			float3 vEyeDir = normalize( Input.pos - vCamPos.xyz );
 			float3 reflection = reflect( vEyeDir, normal );
 
-			float vSpecularIntensity = 0.006f;
+			float vSpecularIntensity = 0.004f;
 			float vGlossiness = (spec/9.0f) * (1-vSpecMap); 
 			//float CubeMipmapIndex = GetEnvmapMipLevel(saturate(1.0f-vSpecMap)); 
 			
@@ -331,7 +331,7 @@ PixelShader =
 			float3 refractiveColor = tex2D( WaterRefraction, refractiveUV.xy - vRefractionDistortion ).rgb;
 		#endif
 
-			float fresnelBias = 0.5f; // CUBEMAP INTENSITY
+			float fresnelBias = 0.26f; // CUBEMAP INTENSITY
 			float fresnel = saturate( dot( -vEyeDir, normal ) ) * 0.5f;
 			fresnel = saturate( fresnelBias + ( 1.0f - fresnelBias ) * pow( 1.0f - fresnel, 10.0) );
 			refractiveColor = refractiveColor * ( 1.0f - fresnel ) + reflectiveColor * fresnel;
@@ -357,10 +357,11 @@ PixelShader =
 			// darkness offset -- summary: 
 			// when we fixed an old bug in the gradient border code, it made most mapmodes brighter. Players don't like that.
 			// Therefore we offset the water a bit to make it more like what they're used to.
-			// MS98 Deep Tactical Navy Ocean & Subtle Coastal Contour
-			float3 Darkness = float3( 0.015f, 0.032f, 0.062f );
-			refractiveColor = lerp( refractiveColor, Darkness, 0.48f );
-			refractiveColor += float3( 0.020f, 0.055f, 0.085f ) * waterShore * 0.45f;
+			// MS98 Abyssal Obsidian-Crimson Tactical Ocean Base
+			float ms98WaterLuma = dot( refractiveColor, LUMINANCE_VECTOR );
+			refractiveColor = lerp( refractiveColor, float3( ms98WaterLuma, ms98WaterLuma, ms98WaterLuma ), 0.72f );
+			float3 Darkness = float3( 0.018f, 0.009f, 0.013f );
+			refractiveColor = lerp( refractiveColor, Darkness, 0.66f );
 			
 			secondary_color_mask( refractiveColor, normal, 
 				Input.uv - vRefractionDistortion * 0.001, 
@@ -395,6 +396,13 @@ PixelShader =
 		#endif
 
 			float3 vOut = ComposeLight(lightingProperties, diffuseLight, specularLight);
+
+			// MS98 Post-Lighting Abyssal Obsidian-Crimson Sea & Subtle Scarlet Littoral Contour
+			float ms98SeaOutLuma = dot( vOut, LUMINANCE_VECTOR );
+			vOut = lerp( vOut, float3( ms98SeaOutLuma, ms98SeaOutLuma, ms98SeaOutLuma ), 0.68f );
+			vOut *= float3( 0.58f, 0.34f, 0.38f );
+			vOut = lerp( vOut, float3( 0.032f, 0.011f, 0.015f ), 0.42f );
+			vOut += float3( 0.085f, 0.014f, 0.018f ) * saturate( waterShore ) * 0.58f;
 		
 		#ifndef LOW_END_GFX
 			vOut = ApplyFOW( vOut, ShadowMap, Input.vScreenCoord );
