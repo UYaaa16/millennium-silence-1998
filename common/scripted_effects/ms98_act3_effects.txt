@@ -1574,6 +1574,63 @@ ms98_trigger_war2_final_victory = {
 	}
 }
 
+# Player lost both wars: scripted peace returns every normal PRC core state (Heilongjiang included,
+# Taiwan and Portuguese Macau excluded), then fires the two comedic "lost again" events
+ms98_trigger_war2_double_defeat_peace = {
+	if = {
+		limit = {
+			country_exists = PRC
+			NOT = { has_global_flag = ms98_war2_ended }
+		}
+		set_global_flag = ms98_war2_ended
+		set_global_flag = ms98_war2_prc_double_defeat
+
+		every_country = {
+			limit = {
+				NOT = { tag = PRC }
+				has_war_with = PRC
+			}
+			white_peace = PRC
+		}
+
+		if = {
+			limit = {
+				country_exists = PRK
+			}
+			every_country = {
+				limit = {
+					NOT = { tag = PRK }
+					has_war_with = PRK
+				}
+				white_peace = PRK
+			}
+		}
+
+		every_state = {
+			limit = {
+				is_core_of = PRC
+				NOT = { is_owned_by = PRC }
+				NOT = { state = 524 }
+				NOT = { is_owned_by = POR }
+			}
+			PRC = {
+				transfer_state = PREV
+				add_state_core = PREV
+			}
+		}
+
+		ms98_ga_shutdown_postwar2 = yes
+		every_country = {
+			limit = { OR = { tag = PRC tag = USA tag = SOV tag = ENG tag = FRA tag = GER tag = JAP tag = KOR tag = CHI tag = PRK } }
+			mark_focus_tree_layout_dirty = yes
+		}
+
+		PRC = {
+			country_event = { id = ms98_double_defeat.1 }
+		}
+	}
+}
+
 ms98_act3_enter_d3_capitalist_shanghai = {
 	PRC = {
 		if = {

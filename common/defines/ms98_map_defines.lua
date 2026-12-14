@@ -32,3 +32,8 @@ NDefines_Graphics.NGraphics.VICTORY_POINT_MAP_ICON_MAX_VICTORY_POINTS_FOR_PERCEN
 -- Disable visual Fog of War overlay by default across all zoom levels (vanilla: 400 / 350; keep fade_length >= 1.0 to avoid div-by-zero)
 NDefines_Graphics.NGraphics.DRAW_FOW_CUTOFF = 0.0
 NDefines_Graphics.NGraphics.DRAW_FOW_FADE_LENGTH = 1.0
+
+-- 1:1 China map: railway nodes are 3-4x denser than vanilla, so map trains are shorter (vanilla: 3 / 6 wagons) and
+-- wagons are scaled 0.55x in gfx/train_gfx_database/generic.txt; long trains overran short segments and hung off the track
+NDefines_Graphics.NGraphics.MIN_TRAIN_WAGON_COUNT = 2
+NDefines_Graphics.NGraphics.MAX_TRAIN_WAGON_COUNT = 4

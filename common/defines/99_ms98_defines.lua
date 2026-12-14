@@ -60,3 +60,10 @@ NDefines.NNavy.SUBMARINE_REVEAL_TORPEDO_FIRING_DETECTION_MULTIPLIER = 1.8
 -- Command cap: 24 -> 36 divisions per army (corps commander / field marshal)
 NDefines.NMilitary.CORPS_COMMANDER_DIVISIONS_CAP = 36
 NDefines.NMilitary.FIELD_MARSHAL_DIVISIONS_CAP = 36
+
+-- 15-level infrastructure overhaul (+10% construction speed per level, max +150%)
+NDefines.NProduction.INFRA_MAX_CONSTRUCTION_COST_EFFECT = 1.5
+NDefines.NMilitary.INFRASTRUCTURE_MOVEMENT_SPEED_IMPACT = -0.017
+NDefines.NBuildings.INFRASTRUCTURE_RESOURCE_BONUS = 0.05
+NDefines.NSupply.INFRA_TO_SUPPLY = 0.1
+NDefines.NSupply.SUPPLY_FROM_DAMAGED_INFRA = 0.05

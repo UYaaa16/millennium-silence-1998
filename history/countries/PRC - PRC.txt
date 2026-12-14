@@ -166,6 +166,7 @@ if = {
 		basic_medium_airframe = 1
 		iw_large_airframe = 1
 		basic_large_airframe = 1
+		ms98_air_p1_var_sweep = 1
 		early_bombs = 1
 		armor_piercing_bombs = 1
 		air_torpedoe_1 = 1
@@ -308,24 +309,44 @@ recruit_character = ms98_PRC_ma_xiaotian
 ### ==========================================================
 if = {
 	limit = { has_dlc = "No Step Back" }
+	# 1998 装甲主力：59/59-II 系约 6,000 辆（开局默认设计，按玩家设计图 59D主战 Mk1）
 	create_equipment_variant = {
-		name = "ZTZ-59D主战坦克"
+		name = "59D主战"
+		icon = "GFX_ms98_ico_59d"
 		type = medium_tank_chassis_0
 		parent_version = 0
-		obsolete = yes
 		modules = {
-			turret_type_slot = tank_medium_three_man_tank_turret
+			turret_type_slot = tank_medium_two_man_tank_turret
 			main_armament_slot = tank_medium_cannon
+			special_type_slot_1 = ms98_cold_war_tank_production
+			special_type_slot_2 = tank_radio_1
 			suspension_type_slot = tank_torsion_bar_suspension
-			armor_type_slot = tank_cast_armor
+			armor_type_slot = tank_riveted_armor
 			engine_type_slot = tank_diesel_engine
-			special_type_slot_1 = tank_radio_1
-			special_type_slot_2 = armor_skirts
-			special_type_slot_3 = sloped_armor
 		}
 		upgrades = {
-			tank_nsb_engine_upgrade = 4
-			tank_nsb_armor_upgrade = 4
+			tank_nsb_engine_upgrade = 0
+			tank_nsb_armor_upgrade = 2
+		}
+	}
+	# 69-II / 79 式约 500 辆：59 系改进型，105 毫米线膛炮 + 简易火控
+	create_equipment_variant = {
+		name = "ZTZ-79主战坦克"
+		icon = "GFX_ms98_ico_59d"
+		type = medium_tank_chassis_0
+		parent_version = 0
+		modules = {
+			turret_type_slot = tank_medium_two_man_tank_turret
+			main_armament_slot = tank_medium_cannon
+			special_type_slot_1 = tank_radio_1
+			special_type_slot_2 = smoke_launchers
+			suspension_type_slot = tank_torsion_bar_suspension
+			armor_type_slot = tank_riveted_armor
+			engine_type_slot = tank_diesel_engine
+		}
+		upgrades = {
+			tank_nsb_engine_upgrade = 2
+			tank_nsb_armor_upgrade = 3
 		}
 	}
 	create_equipment_variant = {
@@ -367,10 +388,68 @@ if = {
 			tank_nsb_armor_upgrade = 2
 		}
 	}
+	# 62 式轻型坦克约 800 辆：南方山地、水网地区快速机动部队
+	create_equipment_variant = {
+		name = "ZTQ-62轻型坦克"
+		type = light_tank_chassis_1
+		parent_version = 0
+		modules = {
+			turret_type_slot = tank_light_three_man_tank_turret
+			main_armament_slot = tank_small_cannon_2
+			suspension_type_slot = tank_torsion_bar_suspension
+			armor_type_slot = tank_riveted_armor
+			engine_type_slot = tank_diesel_engine
+			special_type_slot_1 = tank_radio_1
+		}
+		upgrades = {
+			tank_nsb_engine_upgrade = 2
+			tank_nsb_armor_upgrade = 1
+		}
+	}
 }
 
 if = {
 	limit = { has_dlc = "By Blood Alone" }
+	create_equipment_variant = {
+		name = "歼-6 老式战机"
+		type = small_plane_airframe_0
+		icon = "GFX_ms98_aico_j7e"
+		model = "ms98_pla_j7e_entity"
+		modules = {
+			fixed_main_weapon_slot = aircraft_cannon_1_1x
+			engine_type_slot = engine_1_1x
+			special_type_slot_1 = drop_tanks
+			aerodynamics_type_slot = ms98_aero_variable_sweep
+		}
+	}
+	create_equipment_variant = {
+		name = "歼-7 老式战机"
+		type = small_plane_airframe_0
+		icon = "GFX_ms98_aico_j7e"
+		model = "ms98_pla_j7e_entity"
+		modules = {
+			fixed_main_weapon_slot = aircraft_cannon_1_1x
+			fixed_auxiliary_weapon_slot_1 = light_mg_2x
+			engine_type_slot = engine_1_1x
+			special_type_slot_1 = drop_tanks
+			special_type_slot_2 = radio_navigation_1
+			aerodynamics_type_slot = ms98_aero_variable_sweep
+		}
+	}
+	create_equipment_variant = {
+		name = "强-5 老式强击机"
+		type = medium_plane_airframe_0
+		icon = "GFX_ms98_aico_q5"
+		model = "ms98_pla_q5_entity"
+		modules = {
+			fixed_main_weapon_slot = medium_bomb_bay
+			fixed_auxiliary_weapon_slot_1 = bomb_locks
+			engine_type_slot = engine_1_2x
+			special_type_slot_1 = armor_plate_medium
+			special_type_slot_2 = self_sealing_fuel_tanks_medium
+			aerodynamics_type_slot = ms98_aero_variable_sweep
+		}
+	}
 	create_equipment_variant = {
 		name = "歼-7E"
 		type = small_plane_airframe_0
@@ -380,6 +459,7 @@ if = {
 			engine_type_slot = engine_1_1x
 			special_type_slot_1 = drop_tanks
 			special_type_slot_2 = radio_navigation_1
+			aerodynamics_type_slot = ms98_aero_variable_sweep
 		}
 	}
 	create_equipment_variant = {
@@ -391,6 +471,7 @@ if = {
 			engine_type_slot = engine_2_2x
 			special_type_slot_1 = drop_tanks
 			special_type_slot_2 = radio_navigation_1
+			aerodynamics_type_slot = ms98_aero_variable_sweep
 		}
 	}
 	create_equipment_variant = {
@@ -403,6 +484,7 @@ if = {
 			engine_type_slot = engine_2_2x
 			special_type_slot_1 = self_sealing_fuel_tanks_small
 			special_type_slot_2 = radio_navigation_1
+			aerodynamics_type_slot = ms98_aero_variable_sweep
 		}
 	}
 	create_equipment_variant = {
@@ -414,6 +496,7 @@ if = {
 			engine_type_slot = engine_1_1x
 			special_type_slot_1 = armor_plate_small
 			special_type_slot_2 = self_sealing_fuel_tanks_small
+			aerodynamics_type_slot = ms98_aero_variable_sweep
 		}
 	}
 	create_equipment_variant = {
@@ -426,6 +509,7 @@ if = {
 			engine_type_slot = engine_2_2x
 			special_type_slot_1 = fuel_tanks_medium
 			special_type_slot_2 = self_sealing_fuel_tanks_medium
+			aerodynamics_type_slot = ms98_aero_variable_sweep
 		}
 	}
 	create_equipment_variant = {
@@ -437,6 +521,7 @@ if = {
 			engine_type_slot = engine_1_4x
 			special_type_slot_1 = self_sealing_fuel_tanks_large
 			special_type_slot_2 = radio_navigation_1
+			aerodynamics_type_slot = ms98_aero_variable_sweep
 		}
 	}
 	create_equipment_variant = {
@@ -448,6 +533,7 @@ if = {
 			engine_type_slot = engine_2_2x
 			special_type_slot_1 = drop_tanks
 			special_type_slot_2 = radio_navigation_1
+			aerodynamics_type_slot = ms98_aero_variable_sweep
 		}
 	}
 }

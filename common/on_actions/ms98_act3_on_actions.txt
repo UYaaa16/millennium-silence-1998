@@ -167,6 +167,29 @@ on_actions = {
 				ms98_trigger_war2_final_victory = yes
 			}
 
+			# 4b. War 2 Double Defeat Peace (player already lost War 1 and is now losing War 2)
+			if = {
+				limit = {
+					has_global_flag = ms98_war2_started
+					NOT = { has_global_flag = ms98_war2_ended }
+					has_global_flag = ms98_war1_prc_defeat
+					PRC = {
+						is_ai = no
+						has_war_with = USA
+						OR = {
+							has_capitulated = yes
+							surrender_progress > 0.58
+							AND = {
+								surrender_progress > 0.38
+								NOT = { controls_state = 608 }
+								NOT = { controls_state = 716 }
+							}
+						}
+					}
+				}
+				ms98_trigger_war2_double_defeat_peace = yes
+			}
+
 			# 5. Sync D4 Balance of Power Decision-Tab UI Bar
 			if = {
 				limit = {
