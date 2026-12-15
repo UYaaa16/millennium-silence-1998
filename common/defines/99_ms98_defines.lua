@@ -5,8 +5,8 @@ NDefines.NRaids.NUCLEAR_BOMB_PRODUCTION_SCALE = 999999999.0
 NDefines.NRaids.THERMONUCLEAR_BOMB_PRODUCTION_SCALE = 999999999.0
 NDefines.NBuildings.MAX_SHARED_SLOTS = 64
 NDefines.NProduction.CAPITAL_SHIP_MAX_NAV_FACTORIES_PER_LINE = 50
-NDefines.NProduction.BASE_FACTORY_SPEED_MIL = 2.25
-NDefines.NProduction.POWERED_FACTORY_SPEED_MIL = 2.25
+NDefines.NProduction.BASE_FACTORY_SPEED_MIL = 2.05
+NDefines.NProduction.POWERED_FACTORY_SPEED_MIL = 2.05
 
 -- Aggressive mobile warfare & anti-trench AI tuning
 NDefines.NAI.AGGRESSIVENESS_CHECK_BASE = 0.85
@@ -67,3 +67,26 @@ NDefines.NMilitary.INFRASTRUCTURE_MOVEMENT_SPEED_IMPACT = -0.017
 NDefines.NBuildings.INFRASTRUCTURE_RESOURCE_BONUS = 0.05
 NDefines.NSupply.INFRA_TO_SUPPLY = 0.1
 NDefines.NSupply.SUPPLY_FROM_DAMAGED_INFRA = 0.05
+
+-- Stability & War Support range -100% to +100% (neutral point at 0% via dynamic modifiers)
+NDefines.NCountry.MIN_STABILITY = -1.0
+NDefines.NCountry.MAX_STABILITY = 1.0
+NDefines.NCountry.MIN_WAR_SUPPORT = -1.0
+NDefines.NCountry.MAX_WAR_SUPPORT = 1.0
+NDefines.NCountry.DEFAULT_STABILITY = 0.125
+NDefines.NCountry.DEFAULT_WAR_SUPPORT = 0.125
+
+-- Modern rapid manpower mobilization & wartime/peacetime unit reinforcement (3x speed / 1/3 time, 2.5x equipment chunk)
+NDefines.NCountry.BASE_MOBILIZATION_SPEED = 0.03                        -- vanilla 0.01 (3x mobilization speed, 1/3 time)
+NDefines.NCountry.REINFORCEMENT_MANPOWER_DELIVERY_SPEED = 30.0          -- vanilla 10.0 (3x manpower delivery speed)
+NDefines.NCountry.REINFORCEMENT_MANPOWER_CHUNK = 0.3                    -- vanilla 0.1  (3x manpower chunk per delivery)
+NDefines.NCountry.REINFORCEMENT_EQUIPMENT_DELIVERY_SPEED = 0.9          -- vanilla 0.3  (3x equipment delivery speed)
+NDefines.NCountry.EQUIPMENT_UPGRADE_CHUNK_MAX_SIZE = 25                 -- vanilla 10   (2.5x periodic equipment replacement/upgrade chunk)
+NDefines.NCountry.REINFORCEMENT_DELIVERY_SPEED_MIN = 0.8                -- vanilla 0.6  (higher floor on distant/wartime fronts)
+NDefines.NMilitary.REINFORCEMENT_REQUEST_MAX_WAITING_DAYS = 5           -- vanilla 14   (~1/3 max waiting days before dispatch)
+NDefines.NMilitary.REINFORCEMENT_REQUEST_DAYS_FREQUENCY = 2             -- vanilla 7    (~1/3 days between reinforcement requests)
+NDefines.NResistance.GARRISON_MANPOWER_REINFORCEMENT_SPEED = 6000.0     -- vanilla 2000.0 (3x garrison manpower reinforcement)
+NDefines.NResistance.GARRISON_EQUIPMENT_DELIVERY_SPEED = 10.0           -- vanilla 4.0  (2.5x garrison equipment reinforcement)
+NDefines.NSupply.RAILWAY_DISTANCE_FACTOR_FOR_REINFORCEMENT_SPEED = 0.1  -- vanilla 0.3  (1/3 railway distance time factor)
+NDefines.NSupply.TRUCK_DISTANCE_FACTOR_FOR_REINFORCEMENT_SPEED = 0.0033 -- vanilla 0.01 (1/3 truck distance time factor)
+NDefines.NSupply.NAVAL_DISTANCE_FACTOR_FOR_REINFORCEMENT_SPEED = 0.027  -- vanilla 0.08 (1/3 naval distance time factor)

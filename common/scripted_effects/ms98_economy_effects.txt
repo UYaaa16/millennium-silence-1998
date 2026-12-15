@@ -1083,9 +1083,9 @@ ms98_econ_recalculate = {
 	}
 	else_if = {
 		limit = { check_variable = { var = ms98_tax_level value = 4 compare = equals } }
-		add_to_variable = { ms98_econ_cg_mod = 0.12 }
-		add_to_variable = { ms98_econ_build_mod = -0.10 }
-		add_to_variable = { ms98_econ_stab_mod = -0.12 }
+		add_to_variable = { ms98_econ_cg_mod = 0.18 }
+		add_to_variable = { ms98_econ_build_mod = -0.20 }
+		add_to_variable = { ms98_econ_stab_mod = -0.15 }
 	}
 
 	if = {
@@ -1408,5 +1408,24 @@ ms98_electoral_gov_update = {
 		remove_ideas = ms98_electoral_gov_democratic
 		remove_ideas = ms98_electoral_gov_social_democracy
 		remove_ideas = ms98_electoral_gov_conservatism_group
+	}
+}
+
+# 战后和平动员检索：处于“国家全面动员”或“全面卫国战争”等需开战动员状态且已恢复和平时，自动降级回“国家常态”
+ms98_check_peacetime_demobilization = {
+	if = {
+		limit = {
+			has_war = no
+			OR = {
+				has_idea = war_economy
+				has_idea = tot_economic_mobilisation
+				has_idea = ms98_total_patriotic_war_economy
+			}
+		}
+		add_ideas = civilian_economy
+		if = {
+			limit = { has_country_flag = ms98_econ_initialized }
+			ms98_econ_recalculate = yes
+		}
 	}
 }

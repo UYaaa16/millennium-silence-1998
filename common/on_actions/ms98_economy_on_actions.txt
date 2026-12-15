@@ -12,4 +12,36 @@ on_actions = {
 			ms98_econ_monthly_tick = yes
 		}
 	}
+
+	# 战后停战瞬间检查并降级超常态战时动员（覆盖脚本白和与和会）
+	on_peace = {
+		effect = {
+			ROOT = {
+				ms98_check_peacetime_demobilization = yes
+			}
+		}
+	}
+
+	on_peaceconference_ended = {
+		effect = {
+			every_country = {
+				limit = {
+					has_war = no
+					OR = {
+						has_idea = war_economy
+						has_idea = tot_economic_mobilisation
+						has_idea = ms98_total_patriotic_war_economy
+					}
+				}
+				ms98_check_peacetime_demobilization = yes
+			}
+		}
+	}
+
+	# 和平期每周兜底巡检，防止吞并/内战结束或旧存档残留战时动员
+	on_weekly = {
+		effect = {
+			ms98_check_peacetime_demobilization = yes
+		}
+	}
 }

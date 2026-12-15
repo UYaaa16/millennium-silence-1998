@@ -100,6 +100,12 @@ ideas = {
 						has_idea = ms98_mil_minimal
 						has_idea = ms98_mil_low
 					}
+					NOT = {
+						AND = {
+							original_tag = SOV
+							has_political_power < 350
+						}
+					}
 				}
 				# 战争结束后从战时总动员预算回落
 				modifier = {
@@ -252,12 +258,18 @@ ideas = {
 
 			ai_will_do = {
 				factor = 0
-				# AI 至少要把福利维持在「适度现代福利」
+				# AI 至少要把福利维持在「适度现代福利」（俄罗斯优先留 PP 点欧洲/复兴决议）
 				modifier = {
 					add = 200
 					OR = {
 						has_idea = ms98_welfare_none
 						has_idea = ms98_welfare_basic
+					}
+					NOT = {
+						AND = {
+							original_tag = SOV
+							has_political_power < 350
+						}
 					}
 				}
 				modifier = {
@@ -300,6 +312,12 @@ ideas = {
 					has_war = no
 					has_political_power > 400
 					has_stability > 0.5
+					NOT = {
+						AND = {
+							original_tag = SOV
+							has_political_power < 550
+						}
+					}
 				}
 			}
 			cancel_if_invalid = no
@@ -376,6 +394,12 @@ ideas = {
 					add = 150
 					has_idea = ms98_corruption_low
 					has_political_power > 400
+					NOT = {
+						AND = {
+							original_tag = SOV
+							has_political_power < 550
+						}
+					}
 				}
 			}
 			cancel_if_invalid = no
@@ -416,6 +440,12 @@ ideas = {
 						has_idea = ms98_corruption_systemic
 						has_idea = ms98_corruption_high
 						has_idea = ms98_corruption_moderate
+					}
+					NOT = {
+						AND = {
+							original_tag = SOV
+							has_political_power < 350
+						}
 					}
 				}
 			}
@@ -459,6 +489,12 @@ ideas = {
 						has_idea = ms98_corruption_systemic
 						has_idea = ms98_corruption_high
 					}
+					NOT = {
+						AND = {
+							original_tag = SOV
+							has_political_power < 350
+						}
+					}
 				}
 			}
 			cancel_if_invalid = no
@@ -499,6 +535,12 @@ ideas = {
 				modifier = {
 					add = 100
 					has_idea = ms98_corruption_systemic
+					NOT = {
+						AND = {
+							original_tag = SOV
+							has_political_power < 350
+						}
+					}
 				}
 			}
 			cancel_if_invalid = no
@@ -606,12 +648,18 @@ ideas = {
 
 			ai_will_do = {
 				factor = 0
-				# AI 至少要把公共开支维持在「均衡公共开支」
+				# AI 至少要把公共开支维持在「均衡公共开支」（俄罗斯优先留 PP 点欧洲/复兴决议）
 				modifier = {
 					add = 200
 					OR = {
 						has_idea = ms98_social_minimal
 						has_idea = ms98_social_low
+					}
+					NOT = {
+						AND = {
+							original_tag = SOV
+							has_political_power < 350
+						}
 					}
 				}
 				modifier = {
@@ -654,6 +702,12 @@ ideas = {
 					has_war = no
 					has_political_power > 400
 					has_stability > 0.5
+					NOT = {
+						AND = {
+							original_tag = SOV
+							has_political_power < 550
+						}
+					}
 				}
 			}
 			cancel_if_invalid = no

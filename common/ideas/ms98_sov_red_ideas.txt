@@ -58,29 +58,23 @@ ideas = {
 		}
 
 		# ==========================================================
-		# POST-CIVIL-WAR 8 DEBUFFS
-		# Exact Combined Totals:
-		#   army_attack_factor                       = -0.45 (-45%)
-		#   industrial_capacity_factory              = -0.70 (-70%)
-		#   production_factory_max_efficiency_factor = -0.40 (-40%)
-		#   stability_factor                         = -0.60 (-60%)
-		#   war_support_factor                       = -0.50 (-50%)
-		#   production_speed_buildings_factor        = -0.70 (-70%)
-		# Largest 2: ms98_sov_red_debuff_nightmare & ms98_sov_red_debuff_political_chaos
+		# POST-CIVIL-WAR 8 DEBUFFS (Specialized 2+2+2+2 Scheme)
+		#   Middle (Military 2): nightmare, political_chaos
+		#   Left   (Politics 2): party_paralysis, collapsed_state
+		#   Right  (Economy 2):  ruined_cities, destitution
+		#   Outer Manchuria Negotiations 2 (+ Right fallbacks):
+		#                        industry_collapse, fleeing_oligarchs
 		# ==========================================================
 		ms98_sov_red_debuff_nightmare = {
 			picture = ms98_sov_collapse_spiral_idea
 			allowed = { always = no }
 			removal_cost = -1
 			modifier = {
-				army_attack_factor = -0.15
-				industrial_capacity_factory = -0.12
-				production_factory_max_efficiency_factor = -0.08
-				stability_factor = -0.15
-				war_support_factor = -0.15
-				production_speed_buildings_factor = -0.14
-				army_org_factor = -0.15
-				mobilization_speed = -0.20
+				army_attack_factor = -0.25
+				army_defence_factor = -0.15
+				army_org_factor = -0.25
+				war_support_factor = -0.25
+				mobilization_speed = -0.30
 			}
 		}
 
@@ -89,13 +83,12 @@ ideas = {
 			allowed = { always = no }
 			removal_cost = -1
 			modifier = {
-				army_attack_factor = -0.10
-				industrial_capacity_factory = -0.10
-				production_factory_max_efficiency_factor = -0.06
-				stability_factor = -0.15
-				war_support_factor = -0.12
-				production_speed_buildings_factor = -0.12
-				political_power_factor = -0.25
+				army_attack_factor = -0.15
+				army_org_regain = -0.20
+				max_planning = -0.20
+				planning_speed = -0.25
+				command_power_gain_mult = -0.25
+				war_support_factor = -0.10
 			}
 		}
 
@@ -104,12 +97,9 @@ ideas = {
 			allowed = { always = no }
 			removal_cost = -1
 			modifier = {
-				army_attack_factor = -0.03
-				industrial_capacity_factory = -0.10
-				production_factory_max_efficiency_factor = -0.05
-				stability_factor = -0.05
-				war_support_factor = -0.04
-				production_speed_buildings_factor = -0.12
+				production_speed_buildings_factor = -0.45
+				industry_repair_factor = -0.35
+				local_resources_factor = -0.20
 			}
 		}
 
@@ -118,13 +108,10 @@ ideas = {
 			allowed = { always = no }
 			removal_cost = -1
 			modifier = {
-				army_attack_factor = -0.05
-				industrial_capacity_factory = -0.06
-				production_factory_max_efficiency_factor = -0.04
-				stability_factor = -0.07
-				war_support_factor = -0.06
-				production_speed_buildings_factor = -0.07
-				conscription_factor = -0.20
+				stability_factor = -0.30
+				political_power_factor = -0.35
+				war_support_factor = -0.15
+				drift_defence_factor = -0.50
 			}
 		}
 
@@ -133,12 +120,9 @@ ideas = {
 			allowed = { always = no }
 			removal_cost = -1
 			modifier = {
-				army_attack_factor = -0.04
-				industrial_capacity_factory = -0.04
-				production_factory_max_efficiency_factor = -0.03
-				stability_factor = -0.06
-				war_support_factor = -0.05
-				production_speed_buildings_factor = -0.05
+				political_power_factor = -0.25
+				stability_factor = -0.15
+				conscription_factor = -0.20
 				command_power_gain_mult = -0.20
 			}
 		}
@@ -148,13 +132,10 @@ ideas = {
 			allowed = { always = no }
 			removal_cost = -1
 			modifier = {
-				army_attack_factor = -0.03
-				industrial_capacity_factory = -0.14
-				production_factory_max_efficiency_factor = -0.08
-				stability_factor = -0.03
-				war_support_factor = -0.02
-				production_speed_buildings_factor = -0.10
-				line_change_production_efficiency_factor = -0.15
+				industrial_capacity_factory = -0.40
+				industrial_capacity_dockyard = -0.30
+				production_factory_max_efficiency_factor = -0.30
+				line_change_production_efficiency_factor = -0.25
 			}
 		}
 
@@ -163,13 +144,10 @@ ideas = {
 			allowed = { always = no }
 			removal_cost = -1
 			modifier = {
-				army_attack_factor = -0.02
-				industrial_capacity_factory = -0.08
-				production_factory_max_efficiency_factor = -0.04
-				stability_factor = -0.04
-				war_support_factor = -0.02
-				production_speed_buildings_factor = -0.06
-				consumer_goods_factor = 0.15
+				consumer_goods_factor = 0.20
+				production_speed_buildings_factor = -0.25
+				industrial_capacity_factory = -0.20
+				production_factory_efficiency_gain_factor = -0.25
 			}
 		}
 
@@ -178,13 +156,9 @@ ideas = {
 			allowed = { always = no }
 			removal_cost = -1
 			modifier = {
-				army_attack_factor = -0.03
-				industrial_capacity_factory = -0.06
-				production_factory_max_efficiency_factor = -0.02
-				stability_factor = -0.05
-				war_support_factor = -0.04
-				production_speed_buildings_factor = -0.04
-				monthly_population = -0.25
+				consumer_goods_factor = 0.25
+				monthly_population = -0.35
+				stability_factor = -0.15
 			}
 		}
 
@@ -196,13 +170,11 @@ ideas = {
 			allowed = { always = no }
 			removal_cost = -1
 			modifier = {
-				army_attack_factor = -0.10
-				industrial_capacity_factory = -0.08
-				production_factory_max_efficiency_factor = -0.05
-				stability_factor = -0.10
-				war_support_factor = -0.10
-				production_speed_buildings_factor = -0.09
-				army_org_factor = -0.10
+				army_attack_factor = -0.15
+				army_defence_factor = -0.10
+				army_org_factor = -0.15
+				war_support_factor = -0.15
+				mobilization_speed = -0.15
 			}
 		}
 
@@ -211,12 +183,10 @@ ideas = {
 			allowed = { always = no }
 			removal_cost = -1
 			modifier = {
-				army_attack_factor = -0.05
-				industrial_capacity_factory = -0.04
-				production_factory_max_efficiency_factor = -0.02
-				stability_factor = -0.05
-				war_support_factor = -0.05
-				production_speed_buildings_factor = -0.04
+				army_attack_factor = -0.07
+				army_defence_factor = -0.05
+				army_org_factor = -0.07
+				war_support_factor = -0.07
 			}
 		}
 
@@ -225,13 +195,12 @@ ideas = {
 			allowed = { always = no }
 			removal_cost = -1
 			modifier = {
-				army_attack_factor = -0.05
-				industrial_capacity_factory = -0.05
-				production_factory_max_efficiency_factor = -0.03
-				stability_factor = -0.07
-				war_support_factor = -0.06
-				production_speed_buildings_factor = -0.06
-				political_power_factor = -0.12
+				army_attack_factor = -0.08
+				army_org_regain = -0.10
+				max_planning = -0.10
+				planning_speed = -0.12
+				command_power_gain_mult = -0.12
+				war_support_factor = -0.05
 			}
 		}
 

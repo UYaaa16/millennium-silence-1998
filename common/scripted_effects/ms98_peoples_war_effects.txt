@@ -33,7 +33,7 @@ ms98_pw_spawn_10_inland_infantry = {
 		}
 		division_template = {
 			name = "人民战争动员步兵师"
-			is_locked = no
+			is_locked = yes
 			regiments = {
 				infantry = { x = 0 y = 0 }
 				infantry = { x = 0 y = 1 }
@@ -232,7 +232,7 @@ ms98_pw_spawn_10_frontline_armor = {
 		}
 		division_template = {
 			name = "人民紧急武装装甲军"
-			is_locked = no
+			is_locked = yes
 			regiments = {
 				medium_armor = { x = 0 y = 0 }
 				medium_armor = { x = 0 y = 1 }
@@ -260,4 +260,32 @@ ms98_pw_spawn_10_frontline_armor = {
 	ms98_pw_spawn_one_frontline_armor_div = yes
 	ms98_pw_spawn_one_frontline_armor_div = yes
 	ms98_pw_spawn_one_frontline_armor_div = yes
+}
+
+ms98_pw_unlock_templates = {
+	if = {
+		limit = { NOT = { has_country_flag = ms98_pw_templates_unlocked } }
+		set_country_flag = ms98_pw_templates_unlocked
+		if = {
+			limit = { has_template = "人民战争动员步兵师" }
+			set_division_template_lock = {
+				division_template = "人民战争动员步兵师"
+				is_locked = no
+			}
+		}
+		if = {
+			limit = { has_template = "人民紧急武装装甲军" }
+			set_division_template_lock = {
+				division_template = "人民紧急武装装甲军"
+				is_locked = no
+			}
+		}
+		if = {
+			limit = { has_template = "全人民战争步兵师" }
+			set_division_template_lock = {
+				division_template = "全人民战争步兵师"
+				is_locked = no
+			}
+		}
+	}
 }

@@ -172,8 +172,14 @@ technologies = {
 
 	ms98_inf_t1_modular_armor = {
 		category_light_infantry = {
-			defense = 0.08
+			defense = 0.10
 			max_organisation = 3
+		}
+		infantry = {
+			soft_attack = 0.05
+		}
+		motorized = {
+			soft_attack = 0.05
 		}
 		path = {
 			leads_to_tech = ms98_inf_t2_thermal
@@ -198,7 +204,13 @@ technologies = {
 	ms98_inf_t2_thermal = {
 		land_night_attack = 0.10
 		category_light_infantry = {
-			recon = 0.10
+			recon = 0.15
+		}
+		infantry = {
+			soft_attack = 0.05
+		}
+		motorized = {
+			soft_attack = 0.05
 		}
 		path = {
 			leads_to_tech = night_vision
@@ -227,7 +239,13 @@ technologies = {
 	night_vision = {
 		land_night_attack = 0.15
 		category_light_infantry = {
-			breakthrough = 0.06
+			breakthrough = 0.12
+		}
+		infantry = {
+			soft_attack = 0.05
+		}
+		motorized = {
+			soft_attack = 0.05
 		}
 		path = {
 			leads_to_tech = infantry_at
@@ -255,8 +273,8 @@ technologies = {
 
 	infantry_at = {
 		category_light_infantry = {
-			hard_attack = 0.20
-			ap_attack = 0.25
+			hard_attack = 0.35
+			ap_attack = 0.40
 		}
 		path = {
 			leads_to_tech = ms98_inf_t5_info_sniper
@@ -284,7 +302,7 @@ technologies = {
 
 	ms98_inf_t5_info_sniper = {
 		category_light_infantry = {
-			soft_attack = 0.08
+			soft_attack = 0.12
 			breakthrough = 0.05
 			initiative = 0.05
 		}
@@ -313,10 +331,11 @@ technologies = {
 	}
 
 	ms98_inf_t6_tactical_chain = {
-		coordination_bonus = 0.05
-		max_planning = 0.05
+		coordination_bonus = 0.10
+		max_planning = 0.10
 		category_all_infantry = {
 			max_organisation = 4
+			entrenchment = 2
 		}
 		path = {
 			leads_to_tech = ms98_inf_t7_mil_cloud
@@ -342,7 +361,7 @@ technologies = {
 	}
 
 	ms98_inf_t7_mil_cloud = {
-		planning_speed = 0.10
+		planning_speed = 0.20
 		coordination_bonus = 0.05
 		intel_from_combat_factor = 0.10
 		path = {
@@ -373,7 +392,7 @@ technologies = {
 		category_all_infantry = {
 			air_attack = 0.25
 		}
-		cas_damage_reduction = 0.10
+		cas_damage_reduction = 0.20
 		path = {
 			leads_to_tech = ms98_inf_t9_soldier_uav
 			research_cost_coeff = 1
@@ -400,7 +419,7 @@ technologies = {
 	ms98_inf_t9_soldier_uav = {
 		category_all_infantry = {
 			recon = 0.15
-			soft_attack = 0.10
+			soft_attack = 0.20
 			breakthrough = 0.08
 		}
 		path = {
@@ -430,8 +449,8 @@ technologies = {
 		coordination_bonus = 0.08
 		land_night_attack = 0.10
 		category_all_infantry = {
-			soft_attack = 0.08
-			defense = 0.08
+			soft_attack = 0.15
+			defense = 0.15
 		}
 		path = {
 			leads_to_tech = ms98_inf_exoskeleton_2010
@@ -464,6 +483,7 @@ technologies = {
 	infantry_weapons = {
 		enable_equipments = {
 			infantry_equipment_0
+			infantry_equipment_0b
 		}
 		enable_equipment_modules = {
 			tank_heavy_machine_gun
@@ -711,7 +731,7 @@ technologies = {
 
 	ms98_inf_a9_digital_platform = {
 		enable_equipments = {
-			infantry_equipment_5
+			ms98_ugv_equipment_2
 		}
 		category_all_infantry = {
 			soft_attack = 0.10
@@ -782,7 +802,7 @@ technologies = {
 
 	ms98_inf_b1_body_armor = {
 		category_light_infantry = {
-			defense = 0.08
+			defense = 0.15
 			max_organisation = 2
 		}
 		path = {
@@ -807,8 +827,14 @@ technologies = {
 
 	ms98_inf_b2_custom_kit = {
 		category_light_infantry = {
-			defense = 0.06
-			breakthrough = 0.06
+			defense = 0.03
+			breakthrough = 0.03
+		}
+		infantry = {
+			soft_attack = 0.05
+		}
+		motorized = {
+			soft_attack = 0.05
 		}
 		attrition = -0.05
 		path = {
@@ -840,6 +866,12 @@ technologies = {
 			max_organisation = 4
 			default_morale = 0.05
 		}
+		motorized = {
+			soft_attack = 0.075
+		}
+		mechanized = {
+			soft_attack = 0.075
+		}
 		path = {
 			leads_to_tech = ms98_inf_b4_eff_training
 			research_cost_coeff = 1
@@ -866,9 +898,18 @@ technologies = {
 	ms98_inf_b4_eff_training = {
 		experience_loss_factor = -0.10
 		category_all_infantry = {
-			max_organisation = 4
+			max_organisation = 5
 		}
-		army_org_regain = 0.05
+		infantry = {
+			soft_attack = 0.05
+		}
+		motorized = {
+			soft_attack = 0.05
+		}
+		mechanized = {
+			soft_attack = 0.05
+		}
+		army_org_regain = 0.10
 		path = {
 			leads_to_tech = ms98_inf_b5_heavy_demo
 			research_cost_coeff = 1
@@ -894,7 +935,7 @@ technologies = {
 
 	ms98_inf_b5_heavy_demo = {
 		category_light_infantry = {
-			hard_attack = 0.15
+			hard_attack = 0.25
 			ap_attack = 0.20
 			fort = { attack = 0.15 }
 		}
@@ -924,9 +965,15 @@ technologies = {
 
 	ms98_inf_b6_thermobaric_1 = {
 		category_light_infantry = {
-			soft_attack = 0.12
+			soft_attack = 0.25
 			urban = { attack = 0.15 }
 			fort = { attack = 0.10 }
+		}
+		on_research_complete = {
+			hidden_effect = {
+				add_ideas = ms98_inf_b6_thermobaric_1_cost_idea
+			}
+			custom_effect_tooltip = ms98_inf_thermobaric_cost_tt
 		}
 		path = {
 			leads_to_tech = ms98_inf_b7_thermobaric_2
@@ -954,9 +1001,15 @@ technologies = {
 
 	ms98_inf_b7_thermobaric_2 = {
 		category_light_infantry = {
-			soft_attack = 0.12
+			soft_attack = 0.35
 			breakthrough = 0.10
 			urban = { attack = 0.15 }
+		}
+		on_research_complete = {
+			hidden_effect = {
+				add_ideas = ms98_inf_b7_thermobaric_2_cost_idea
+			}
+			custom_effect_tooltip = ms98_inf_thermobaric_cost_tt
 		}
 		path = {
 			leads_to_tech = ms98_inf_b8_ew_corps
@@ -986,7 +1039,7 @@ technologies = {
 		coordination_bonus = 0.06
 		category_all_infantry = {
 			initiative = 0.10
-			recon = 0.10
+			recon = 0.15
 		}
 		path = {
 			leads_to_tech = ms98_inf_b9_jamming_unit
@@ -1013,10 +1066,10 @@ technologies = {
 	}
 
 	ms98_inf_b9_jamming_unit = {
-		cas_damage_reduction = 0.12
+		cas_damage_reduction = 0.15
 		category_all_infantry = {
 			defense = 0.08
-			breakthrough = 0.08
+			breakthrough = 0.20
 		}
 		research_cost = 1.5
 		start_year = 2016
@@ -1071,14 +1124,6 @@ technologies = {
 		folder = {
 			name = prc_infantry_folder
 			position = { x = 1 y = 0 }
-		}
-		folder = {
-			name = support_folder
-			position = { x = 7 y = 9 }
-		}
-		folder = {
-			name = prc_support_folder
-			position = { x = 7 y = 9 }
 		}
 		categories = {
 			motorized_equipment

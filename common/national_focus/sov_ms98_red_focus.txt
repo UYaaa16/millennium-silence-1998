@@ -326,6 +326,8 @@ focus_tree = {
 		available_if_capitulated = no
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		completion_reward = {
+			if = { limit = { has_idea = ms98_sov_red_debuff_party_paralysis } remove_ideas = ms98_sov_red_debuff_party_paralysis }
+			ms98_sov_red_recalc_order_offsets = yes
 			add_stability = 0.05
 			add_political_power = 50
 		}
@@ -450,8 +452,6 @@ focus_tree = {
 		available_if_capitulated = no
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		completion_reward = {
-			if = { limit = { has_idea = ms98_sov_red_debuff_political_chaos } remove_ideas = ms98_sov_red_debuff_political_chaos }
-			if = { limit = { has_idea = ms98_sov_red_debuff_political_chaos_2 } remove_ideas = ms98_sov_red_debuff_political_chaos_2 }
 			set_country_flag = ms98_sov_red_stab_offset_active
 			ms98_sov_red_recalc_order_offsets = yes
 			custom_effect_tooltip = SOV_red_pol_end_faction_war_tt
@@ -474,7 +474,6 @@ focus_tree = {
 		available_if_capitulated = no
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		completion_reward = {
-			if = { limit = { has_idea = ms98_sov_red_debuff_party_paralysis } remove_ideas = ms98_sov_red_debuff_party_paralysis }
 			if = { limit = { has_idea = ms98_sov_red_debuff_collapsed_state } remove_ideas = ms98_sov_red_debuff_collapsed_state }
 			set_country_flag = ms98_sov_red_ws_offset_active
 			ms98_sov_red_recalc_order_offsets = yes
@@ -689,6 +688,14 @@ focus_tree = {
 					add_idea = ms98_sov_red_debuff_nightmare_2
 				}
 			}
+			if = {
+				limit = { has_idea = ms98_sov_red_debuff_political_chaos }
+				swap_ideas = {
+					remove_idea = ms98_sov_red_debuff_political_chaos
+					add_idea = ms98_sov_red_debuff_political_chaos_2
+				}
+			}
+			ms98_sov_red_recalc_order_offsets = yes
 			army_experience = 50
 			add_doctrine_cost_reduction = {
 				name = SOV_red_mil_stavka_doc
@@ -761,6 +768,9 @@ focus_tree = {
 					add_idea = ms98_sov_red_debuff_nightmare_3
 				}
 			}
+			if = { limit = { has_idea = ms98_sov_red_debuff_political_chaos_2 } remove_ideas = ms98_sov_red_debuff_political_chaos_2 }
+			if = { limit = { has_idea = ms98_sov_red_debuff_political_chaos } remove_ideas = ms98_sov_red_debuff_political_chaos }
+			ms98_sov_red_recalc_order_offsets = yes
 			army_experience = 50
 			ms98_rus_cw_ensure_red_guard_tpl = yes
 			capital_scope = {
@@ -805,6 +815,7 @@ focus_tree = {
 				limit = { NOT = { has_idea = ms98_sov_red_steel_army_idea } }
 				add_ideas = ms98_sov_red_steel_army_idea
 			}
+			ms98_sov_red_recalc_order_offsets = yes
 			add_war_support = 0.08
 		}
 	}
@@ -958,6 +969,7 @@ focus_tree = {
 				limit = { has_idea = ms98_sov_red_debuff_destitution }
 				remove_ideas = ms98_sov_red_debuff_destitution
 			}
+			ms98_sov_red_recalc_order_offsets = yes
 			if = {
 				limit = { NOT = { has_idea = ms98_sov_red_planned_revival_idea } }
 				add_ideas = ms98_sov_red_planned_revival_idea

@@ -24,7 +24,18 @@ on_actions = {
 				}
 				else = {
 					set_country_flag = ms98_prc_first_war_finished
+					ms98_pw_unlock_templates = yes
 				}
+			}
+			if = {
+				limit = {
+					NOT = { has_country_flag = ms98_pw_templates_unlocked }
+					OR = {
+						has_global_flag = ms98_war1_ended
+						has_country_flag = ms98_prc_first_war_finished
+					}
+				}
+				ms98_pw_unlock_templates = yes
 			}
 			if = {
 				limit = {

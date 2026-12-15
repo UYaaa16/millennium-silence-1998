@@ -144,7 +144,7 @@ ms98_eu_edp_recruit_core = {
 	}
 }
 
-# 警惕度 >= 80：向东欧六国发出邀请
+# 警惕度 >= 80：向东欧七国（含波兰、摩尔多瓦）发出邀请；AI 成员同步兜底补招
 ms98_eu_edp_invite_east = {
 	set_global_flag = ms98_edp_east_invited
 	if = {
@@ -170,6 +170,42 @@ ms98_eu_edp_invite_east = {
 	if = {
 		limit = { country_exists = BUL BUL = { ms98_eu_edp_can_join = yes } }
 		BUL = { country_event = { id = ms98_rus_euro.41 days = 1 } }
+	}
+	if = {
+		limit = { country_exists = MOL MOL = { ms98_eu_edp_can_join = yes } }
+		MOL = { country_event = { id = ms98_rus_euro.41 days = 1 } }
+	}
+}
+
+# 东欧七国每周补招（确保波兰、摩尔多瓦等 AI 成员在警惕度达标后不会遗漏）
+ms98_eu_edp_recruit_east = {
+	if = {
+		limit = { country_exists = POL POL = { is_ai = yes ms98_eu_edp_can_join = yes } }
+		POL = { ms98_eu_edp_join = yes }
+	}
+	if = {
+		limit = { country_exists = CZE CZE = { is_ai = yes ms98_eu_edp_can_join = yes } }
+		CZE = { ms98_eu_edp_join = yes }
+	}
+	if = {
+		limit = { country_exists = SLO SLO = { is_ai = yes ms98_eu_edp_can_join = yes } }
+		SLO = { ms98_eu_edp_join = yes }
+	}
+	if = {
+		limit = { country_exists = HUN HUN = { is_ai = yes ms98_eu_edp_can_join = yes } }
+		HUN = { ms98_eu_edp_join = yes }
+	}
+	if = {
+		limit = { country_exists = ROM ROM = { is_ai = yes ms98_eu_edp_can_join = yes } }
+		ROM = { ms98_eu_edp_join = yes }
+	}
+	if = {
+		limit = { country_exists = BUL BUL = { is_ai = yes ms98_eu_edp_can_join = yes } }
+		BUL = { ms98_eu_edp_join = yes }
+	}
+	if = {
+		limit = { country_exists = MOL MOL = { is_ai = yes ms98_eu_edp_can_join = yes } }
+		MOL = { ms98_eu_edp_join = yes }
 	}
 }
 
@@ -226,6 +262,10 @@ ms98_eu_edp_mark_protected = {
 	else_if = {
 		limit = { tag = BUL }
 		set_global_flag = ms98_edp_protected_BUL
+	}
+	else_if = {
+		limit = { tag = MOL }
+		set_global_flag = ms98_edp_protected_MOL
 	}
 }
 
@@ -335,6 +375,14 @@ ms98_red_euro_enforce_edp_protection = {
 		}
 		end_puppet = BUL
 	}
+	if = {
+		limit = {
+			has_global_flag = ms98_edp_protected_MOL
+			country_exists = MOL
+			MOL = { is_subject_of = ROOT }
+		}
+		end_puppet = MOL
+	}
 	every_owned_state = {
 		limit = {
 			NOT = { is_core_of = ROOT }
@@ -352,6 +400,7 @@ ms98_red_euro_enforce_edp_protection = {
 				AND = { is_core_of = HUN has_global_flag = ms98_edp_protected_HUN }
 				AND = { is_core_of = ROM has_global_flag = ms98_edp_protected_ROM }
 				AND = { is_core_of = BUL has_global_flag = ms98_edp_protected_BUL }
+				AND = { is_core_of = MOL has_global_flag = ms98_edp_protected_MOL }
 			}
 		}
 		if = {
@@ -405,6 +454,10 @@ ms98_red_euro_enforce_edp_protection = {
 		else_if = {
 			limit = { is_core_of = BUL has_global_flag = ms98_edp_protected_BUL }
 			transfer_state_to = BUL
+		}
+		else_if = {
+			limit = { is_core_of = MOL has_global_flag = ms98_edp_protected_MOL }
+			transfer_state_to = MOL
 		}
 	}
 }
@@ -653,10 +706,15 @@ ms98_red_euro_weekly = {
 		ms98_red_euro_found_baltic_union = yes
 	}
 
-	# 欧洲防卫公约：补招核心成员 + 保护条款
+	# 欧盟警惕度每周兜底检查 + 欧洲防卫公约补招核心/东欧成员 + 保护条款
+	ms98_eu_vigilance_check = yes
 	if = {
 		limit = { has_global_flag = ms98_edp_formed }
 		ms98_eu_edp_recruit_core = yes
+		if = {
+			limit = { has_global_flag = ms98_edp_east_invited }
+			ms98_eu_edp_recruit_east = yes
+		}
 		ms98_red_euro_enforce_edp_protection = yes
 	}
 }

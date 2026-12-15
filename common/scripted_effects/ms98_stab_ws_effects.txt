@@ -1,0 +1,60 @@
+ms98_recalc_stab_ws_dm = {
+	if = {
+		limit = { NOT = { has_dynamic_modifier = { modifier = ms98_stability_scale_dm } } }
+		add_dynamic_modifier = { modifier = ms98_stability_scale_dm }
+	}
+	if = {
+		limit = { NOT = { has_dynamic_modifier = { modifier = ms98_war_support_scale_dm } } }
+		add_dynamic_modifier = { modifier = ms98_war_support_scale_dm }
+	}
+
+	# Stability scaling around 0% (-1.0 .. +1.0)
+	set_temp_variable = { t_s = stability }
+	clamp_temp_variable = { var = t_s min = -1.0 max = 1.0 }
+	if = {
+		limit = { check_variable = { t_s < 0 } }
+		set_variable = { ms98_stab_dm_fac = t_s }
+		multiply_variable = { ms98_stab_dm_fac = 0.50 }
+		set_variable = { ms98_stab_dm_dock = t_s }
+		multiply_variable = { ms98_stab_dm_dock = 0.50 }
+		set_variable = { ms98_stab_dm_cg = 0 }
+		set_variable = { ms98_stab_dm_pp = t_s }
+		multiply_variable = { ms98_stab_dm_pp = 0.20 }
+	}
+	else = {
+		set_variable = { ms98_stab_dm_fac = t_s }
+		multiply_variable = { ms98_stab_dm_fac = 0.20 }
+		set_variable = { ms98_stab_dm_dock = t_s }
+		multiply_variable = { ms98_stab_dm_dock = 0.20 }
+		set_variable = { ms98_stab_dm_cg = t_s }
+		multiply_variable = { ms98_stab_dm_cg = -0.20 }
+		set_variable = { ms98_stab_dm_pp = t_s }
+		multiply_variable = { ms98_stab_dm_pp = 0.10 }
+	}
+
+	# War Support scaling around 0% (-1.0 .. +1.0)
+	set_temp_variable = { t_w = has_war_support }
+	clamp_temp_variable = { var = t_w min = -1.0 max = 1.0 }
+	if = {
+		limit = { check_variable = { t_w < 0 } }
+		set_variable = { ms98_ws_dm_mob = t_w }
+		multiply_variable = { ms98_ws_dm_mob = 0.50 }
+		set_variable = { ms98_ws_dm_atk = 0 }
+		set_variable = { ms98_ws_dm_def = 0 }
+		set_variable = { ms98_ws_dm_cp = t_w }
+		multiply_variable = { ms98_ws_dm_cp = 0.95 }
+		set_variable = { ms98_ws_dm_surr = t_w }
+		multiply_variable = { ms98_ws_dm_surr = 0.30 }
+	}
+	else = {
+		set_variable = { ms98_ws_dm_mob = t_w }
+		multiply_variable = { ms98_ws_dm_mob = 0.30 }
+		set_variable = { ms98_ws_dm_atk = t_w }
+		multiply_variable = { ms98_ws_dm_atk = 0.10 }
+		set_variable = { ms98_ws_dm_def = t_w }
+		multiply_variable = { ms98_ws_dm_def = 0.10 }
+		set_variable = { ms98_ws_dm_cp = t_w }
+		multiply_variable = { ms98_ws_dm_cp = 0.50 }
+		set_variable = { ms98_ws_dm_surr = 0 }
+	}
+}
