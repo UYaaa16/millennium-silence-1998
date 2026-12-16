@@ -53,26 +53,29 @@ ms98_rus_cw_begin_collapse = {
 }
 
 ms98_rus_cw_death_of_united_russia = {
-	if = {
-		limit = { NOT = { has_global_flag = ms98_rus_cw_ur_dead } }
-		set_global_flag = ms98_rus_cw_ur_dead
-		SOV = {
-			if = {
-				limit = { has_idea = ms98_sov_collapse_spiral_idea }
-				remove_ideas = ms98_sov_collapse_spiral_idea
+	# hidden: immediate-effect tooltips render black in event descriptions
+	hidden_effect = {
+		if = {
+			limit = { NOT = { has_global_flag = ms98_rus_cw_ur_dead } }
+			set_global_flag = ms98_rus_cw_ur_dead
+			SOV = {
+				if = {
+					limit = { has_idea = ms98_sov_collapse_spiral_idea }
+					remove_ideas = ms98_sov_collapse_spiral_idea
+				}
+				if = {
+					limit = { NOT = { has_idea = ms98_sov_death_of_ur_idea } }
+					add_ideas = ms98_sov_death_of_ur_idea
+				}
+				set_popularities = {
+					communism = 50
+					fascism = 50
+					neutrality = 0
+					democratic = 0
+				}
 			}
-			if = {
-				limit = { NOT = { has_idea = ms98_sov_death_of_ur_idea } }
-				add_ideas = ms98_sov_death_of_ur_idea
-			}
-			set_popularities = {
-				communism = 50
-				fascism = 50
-				neutrality = 0
-				democratic = 0
-			}
+			news_event = { id = ms98_rus_cw.3 }
 		}
-		news_event = { id = ms98_rus_cw.3 }
 	}
 }
 

@@ -1,24 +1,20 @@
 technologies = {
 
+	@1960 = 0
+	@1980 = 2
+	@1985 = 4
+	@1990 = 6
+	@1995 = 8
+	@1998 = 10
+	@2003 = 12
+	@2006 = 14
+	@2008 = 16
+	@2010 = 18
 
-	@1918 = 0
-	@1934 = 2
-	@1935 = 3
-	@1936 = 4
-	@1937 = 5
-	@1938 = 5
-	@1939 = 7
-	@1940 = 7
-	@1941 = 8
-	@1942 = 9
-	@1943 = 10
-	@1944 = 11
-	@1945 = 12
-	@1946 = 20
-
-	### GERMAN TANK NAMES IN COMMENTS SO YOU CAN FIND STUFF MORE EASILY
-	gwtank_chassis = { #Leichttraktor
-
+	# ==========================================================
+	# 1: 第一代主战坦克 (1960)
+	# ==========================================================
+	gwtank_chassis = {
 		show_equipment_icon = yes
 
 		enable_equipments = {
@@ -26,6 +22,10 @@ technologies = {
 			medium_tank_destroyer_chassis_0
 			medium_tank_artillery_chassis_0
 			medium_tank_aa_chassis_0
+			light_tank_chassis_0
+			light_tank_destroyer_chassis_0
+			light_tank_artillery_chassis_0
+			light_tank_aa_chassis_0
 		}
 		enable_equipment_modules = {
 			tank_torsion_bar_suspension
@@ -54,7 +54,6 @@ technologies = {
 			wet_ammo_storage
 			smoke_launchers
 			expanded_fuel_tank
-			ms98_cold_war_tank_production
 		}
 		enable_subunits = {
 			light_armor
@@ -62,517 +61,83 @@ technologies = {
 			heavy_armor
 		}
 		on_research_complete_limit = {
-			NOT = {	has_template_containing_unit = light_armor }
-			NOT = {	has_template_containing_unit = heavy_armor }
-			NOT = {	has_template_containing_unit = medium_armor }
+			NOT = { has_template_containing_unit = light_armor }
+			NOT = { has_template_containing_unit = heavy_armor }
+			NOT = { has_template_containing_unit = medium_armor }
 		}
 		on_research_complete = {
 			hidden_effect = {
 				if = {
-					limit = {
-						has_tech = motorised_infantry
-					}
-
+					limit = { has_tech = motorised_infantry }
 					load_oob = "unlock_tanks_mot"
 				}
 				if = {
-					limit = {
-						NOT = { has_tech = motorised_infantry }
-					}
-
+					limit = { NOT = { has_tech = motorised_infantry } }
 					load_oob = "unlock_tanks"
 				}
 			}
-
 			custom_effect_tooltip = UNLOCK_DIVISION_TEMPLATE
 		}
 
-		path = {
-			leads_to_tech = basic_light_tank_chassis
-			research_cost_coeff = 1
-		}
+		path = { leads_to_tech = ms98_arm_cold_war_prod research_cost_coeff = 1 }
+		path = { leads_to_tech = basic_medium_tank_chassis research_cost_coeff = 1 }
+		path = { leads_to_tech = ms98_arm_fcs_optical research_cost_coeff = 1 }
+		path = { leads_to_tech = ms98_arm_fcs_inject research_cost_coeff = 1 }
+		path = { leads_to_tech = ms98_arm_lt_multirole research_cost_coeff = 1 }
+		path = { leads_to_tech = ms98_arm_lt_applied research_cost_coeff = 1 }
 
-		path = {
-			leads_to_tech = basic_heavy_tank_chassis
-			research_cost_coeff = 1
-		}
-
-		path = {
-			leads_to_tech = basic_medium_tank_chassis
-			research_cost_coeff = 1
-		}
-
-		path = {
-			leads_to_tech = sp_armored_advanced_flamethrower_tech
-			research_cost_coeff = 1
-		}
-
-		research_cost = 2
-		start_year = 1990
+		research_cost = 1.5
+		start_year = 1960
 		folder = {
 			name = nsb_armour_folder
-			position = { x = 2 y = 0 }
+			position = { x = 9 y = @1960 }
 		}
 		folder = {
 			name = prc_nsb_armour_folder
-			position = { x = 2 y = 0 }
+			position = { x = 9 y = @1960 }
 		}
 
-		ai_will_do = {
-			factor = 1
-
-			modifier = {
-				factor = 2
-				is_major = yes
-			}
-
-			modifier = {
-				factor = 1.2
-				date > 1996.1.1
-			}
-
-			modifier = {
-				factor = 1.2
-				date > 1997.1.1
-			}
-
-			modifier = {
-				factor = 1.2
-				date > 1998.1.1
-			}
-		}
-
+		ai_will_do = { factor = 10 }
 		categories = {
 			armor
-			mio_cat_tech_all_armor_and_modules
 			cat_light_armor
-			mio_cat_tech_light_armor_and_modules
-		}
-		special_project_specialization = { specialization_land }
-	}
-
-	basic_light_tank_chassis = { #Panzer I
-
-		enable_equipments = {
-			light_tank_chassis_1
-			light_tank_destroyer_chassis_1
-			light_tank_artillery_chassis_1
-			light_tank_aa_chassis_1
-		}
-		enable_subunits = {
-			light_armor
-		}
-
-		on_research_complete_limit = {
-			NOT = {	has_template_containing_unit = light_armor }
-			NOT = {	has_template_containing_unit = heavy_armor }
-			NOT = {	has_template_containing_unit = medium_armor }
-		}
-		on_research_complete = {
-			hidden_effect = {
-				if = {
-					limit = {
-						has_tech = motorised_infantry
-					}
-
-					load_oob = "unlock_tanks_mot"
-				}
-				if = {
-					limit = {
-						NOT = { has_tech = motorised_infantry }
-					}
-
-					load_oob = "unlock_tanks"
-				}
-
-				if = { #Italian templates
-					limit = {
-						original_tag = ITA
-						has_completed_focus = ITA_italian_tankettes
-					}
-					ITA_add_improved_light_tank_templates = yes
-				}
-			}
-
-			custom_effect_tooltip = UNLOCK_DIVISION_TEMPLATE
-		}
-
-		path = {
-			leads_to_tech = improved_light_tank_chassis
-			research_cost_coeff = 1
-		}
-
-		research_cost = 2
-		start_year = 1993
-		folder = {
-			name = nsb_armour_folder
-			position = { x = -1 y = 2 }
-		}
-		folder = {
-			name = prc_nsb_armour_folder
-			position = { x = -1 y = 2 }
-		}
-
-		ai_will_do = {
-			factor = 1
-
-			modifier = {
-				factor = 2
-				is_major = yes
-			}
-
-			modifier = {
-				factor = 1.1
-				date > 1996.1.1
-			}
-
-			modifier = {
-				factor = 1.1
-				date > 1997.1.1
-			}
-
-			modifier = {
-				factor = 1.1
-				date > 1998.1.1
-			}
-		}
-
-		categories = {
-			armor
+			cat_medium_armor
 			mio_cat_tech_all_armor_and_modules
-			cat_light_armor
-			mio_cat_tech_light_armor_and_modules
 		}
 		special_project_specialization = { specialization_land }
 	}
 
-	improved_light_tank_chassis = { #Panzer II
-
-		enable_equipments = {
-			light_tank_chassis_2
-			light_tank_destroyer_chassis_2
-			light_tank_artillery_chassis_2
-			light_tank_aa_chassis_2
-		}
-
-		path = {
-			leads_to_tech = advanced_light_tank_chassis
-			research_cost_coeff = 1
-		}
-
-		path = {
-			leads_to_tech = amphibious_tank_chassis
-			research_cost_coeff = 1
-		}
-
-		research_cost = 2
-		start_year = 1994
-
-		folder = {
-			name = nsb_armour_folder
-			position = { x = -1 y = 4 }
-		}
-		folder = {
-			name = prc_nsb_armour_folder
-			position = { x = -1 y = 4 }
-		}
-
-		ai_will_do = {
-			factor = 1
-
-			modifier = {
-				factor = 2
-				is_major = yes
-				NOT = {
-					AND = {
-						tag = JAP
-						num_of_military_factories < 50
-					}
-				}
-			}
-			modifier = {
-				is_major = yes
-				not = { tag = JAP }
-				has_war = yes
-				factor = 10 #you are embarassing yourself
-			}
-			modifier = {
-				tag = SOV
-				factor = 3
-			}
-			modifier = {
-				factor = 8
-				# Matilda II was designed and entered production in 1937
-				tag = ENG
-				date > 1994.9.1
-			}
-			modifier = {
-				factor = 8
-				# M3 Stuart entered production in 1941
-				tag = USA
-				date > 1999.9.1
-			}
-
-			modifier = {
-				factor = 1.1
-				date > 1996.1.1
-			}
-
-			modifier = {
-				factor = 1.1
-				date > 1997.1.1
-			}
-
-			modifier = {
-				factor = 1.1
-				date > 1998.1.1
-			}
-		}
-
-		on_research_complete = {
-			if = { #Italian templates
-				limit = {
-					original_tag = ITA
-					has_completed_focus = ITA_italian_tankettes
-				}
-				ITA_add_improved_light_tank_templates = yes
-			}
-			IF = { #Hungarian templates
-				limit = {
-					original_tag = HUN
-					has_completed_focus = wuw_HUN_the_toldi
-				}
-				#38M Toldi
-				create_equipment_variant = {
-					name = "38M Toldi"
-					type = light_tank_chassis_2
-					parent_version = 0
-					modules = {
-						main_armament_slot = tank_small_cannon_2
-						turret_type_slot = tank_light_fixed_superstructure_turret
-						suspension_type_slot = tank_torsion_bar_suspension
-						armor_type_slot = tank_riveted_armor
-						engine_type_slot = tank_gasoline_engine
-						special_type_slot_2 = tank_radio_1
-					}
-					upgrades = {
-						tank_nsb_engine_upgrade = 3
-						tank_nsb_armor_upgrade = 2
-					}
-					#icon = "GFX_ITA_improved_light_tank_medium"
-				}
-			}
-		}
-
-		categories = {
-			armor
-			mio_cat_tech_all_armor_and_modules
-			cat_light_armor
-			mio_cat_tech_light_armor_and_modules
-		}
-		special_project_specialization = { specialization_land }
-	}
-
-
-
-	amphibious_tank_chassis = { #SchwimmPanzer II
-
-		enable_equipments = {
-			amphibious_tank_chassis_1
-		}
-
-		enable_subunits = {
-			amphibious_armor
-		}
-
-		path = {
-			leads_to_tech = amphibious_drive
-			research_cost_coeff = 1
-		}
-
-		allow_branch = {
-			has_dlc = "Man the Guns"
-		}
-
-		research_cost = 2
-		start_year = 1997
-
-		folder = {
-			name = nsb_armour_folder
-			position = { x = -4 y = 5 }
-		}
-		folder = {
-			name = prc_nsb_armour_folder
-			position = { x = -4 y = 5 }
-		}
-
-		ai_will_do = {
-			factor = 0.5
-
-			modifier = {
-				factor = 2
-				is_major = yes
-				NOT = {
-					TAG = GER
-				}
-			}
-			modifier = {
-				factor = 0.1
-				original_tag = GER #germany should never bother with this
-			}
-			modifier = {
-				OR = {
-					original_tag = USA
-					original_tag = JAP
-				}
-				factor = 2
-			}
-			modifier = {
-				not = {
-					any_controlled_state = {
-						is_coastal = yes
-					}
-				}
-				factor = 0
-			}
-		}
-
-		categories = {
-			armor
-			mio_cat_tech_all_armor_and_modules
-			tp_tech
-			mio_cat_tech_light_armor_and_modules
-		}
-		special_project_specialization = { specialization_land }
-	}
-
-	amphibious_drive = { #SchwimmPanzer II
-
-
+	# ==========================================================
+	# 2: 冷战生产技术 (1980)
+	# ==========================================================
+	ms98_arm_cold_war_prod = {
 		enable_equipment_modules = {
-			amphibious_drive
+			ms98_cold_war_tank_production
 		}
-
-		enable_equipments = {
-			light_tank_amphibious_chassis_0
-			medium_tank_amphibious_chassis_0
-			heavy_tank_amphibious_chassis_0
-			light_tank_amphibious_chassis_1
-			medium_tank_amphibious_chassis_1
-			heavy_tank_amphibious_chassis_1
-			light_tank_amphibious_chassis_2
-			medium_tank_amphibious_chassis_2
-			heavy_tank_amphibious_chassis_2
-			light_tank_amphibious_chassis_3
-			medium_tank_amphibious_chassis_3
-			heavy_tank_amphibious_chassis_3
-		}
-
-		research_cost = 2
-		start_year = 2000
-
+		research_cost = 1.0
+		start_year = 1980
 		folder = {
 			name = nsb_armour_folder
-			position = { x = -4 y = 8 }
+			position = { x = 1 y = @1980 }
 		}
 		folder = {
 			name = prc_nsb_armour_folder
-			position = { x = -4 y = 8 }
+			position = { x = 1 y = @1980 }
 		}
-
-		ai_will_do = {
-			factor = 0.5
-
-			modifier = {
-				factor = 2
-				is_major = yes
-			}
-			modifier = {
-				OR = {
-					original_tag = USA
-					original_tag = JAP
-				}
-				factor = 2
-			}
-			modifier = {
-				not = {
-					any_controlled_state = {
-						is_coastal = yes
-					}
-				}
-				factor = 0
-			}
-		}
-
+		ai_will_do = { factor = 2 }
 		categories = {
 			armor
 			mio_cat_tech_all_armor_and_modules
-			tp_tech
-			mio_cat_tech_light_armor_and_modules
 		}
 		special_project_specialization = { specialization_land }
 	}
 
-	advanced_light_tank_chassis = { #Leopard
-
-		enable_equipments = {
-			light_tank_chassis_3
-			light_tank_destroyer_chassis_3
-			light_tank_artillery_chassis_3
-			light_tank_aa_chassis_3
-		}
-
-		research_cost = 2
-		start_year = 2000
-
-		folder = {
-			name = nsb_armour_folder
-			position = { x = -1 y = 8 }
-		}
-		folder = {
-			name = prc_nsb_armour_folder
-			position = { x = -1 y = 8 }
-		}
-
-		ai_will_do = {
-			factor = 0.5
-			modifier = {
-				is_major = no
-				factor = 2  # Minors prefer light tanks
-			}
-			modifier = {
-				factor = 8
-				# M24 Chaffee was designed and entered production in 1943
-				tag = USA
-				date > 2002.3.1
-			}
-
-			modifier = {
-				factor = 1.1
-				date > 2001.1.1
-			}
-
-			modifier = {
-				factor = 1.1
-				date > 2002.1.1
-			}
-
-			modifier = {
-				factor = 1.1
-				date > 2004.1.1
-			}
-		}
-
-		categories = {
-			armor
-			mio_cat_tech_all_armor_and_modules
-			cat_light_armor
-			mio_cat_tech_light_armor_and_modules
-		}
-		special_project_specialization = { specialization_land }
-	}
-
-	basic_medium_tank_chassis = { #Panzer III
+	# ==========================================================
+	# A1 ~ A7: 主战坦克主线 (1980 ~ 1998)
+	# ==========================================================
+	# A1: 第二代主战坦克 (1980)
+	basic_medium_tank_chassis = {
+		show_equipment_icon = yes
 
 		enable_equipments = {
 			medium_tank_chassis_1
@@ -580,137 +145,80 @@ technologies = {
 			medium_tank_artillery_chassis_1
 			medium_tank_aa_chassis_1
 		}
-
 		enable_subunits = {
 			medium_armor
 		}
-
 		on_research_complete_limit = {
-			NOT = {	has_template_containing_unit = light_armor }
-			NOT = {	has_template_containing_unit = heavy_armor }
-			NOT = {	has_template_containing_unit = medium_armor }
+			NOT = { has_template_containing_unit = light_armor }
+			NOT = { has_template_containing_unit = heavy_armor }
+			NOT = { has_template_containing_unit = medium_armor }
 		}
 		on_research_complete = {
 			hidden_effect = {
 				if = {
-					limit = {
-						has_tech = motorised_infantry
-					}
-
+					limit = { has_tech = motorised_infantry }
 					load_oob = "unlock_tanks_mot"
 				}
 				if = {
-					limit = {
-						NOT = { has_tech = motorised_infantry }
-					}
-
+					limit = { NOT = { has_tech = motorised_infantry } }
 					load_oob = "unlock_tanks"
 				}
 			}
-
 			custom_effect_tooltip = UNLOCK_DIVISION_TEMPLATE
 		}
 
-		path = {
-			leads_to_tech = improved_medium_tank_chassis
-			research_cost_coeff = 1
-		}
+		path = { leads_to_tech = ms98_arm_adv_mbt_prot research_cost_coeff = 1 }
 
-		research_cost = 2
-		start_year = 1997
-
+		research_cost = 1.5
+		start_year = 1980
 		folder = {
 			name = nsb_armour_folder
-			position = { x = 2 y = @1937 }
+			position = { x = 5 y = @1980 }
 		}
 		folder = {
 			name = prc_nsb_armour_folder
-			position = { x = 2 y = @1937 }
+			position = { x = 5 y = @1980 }
 		}
-
-		ai_will_do = {
-			base = 2
-
-			modifier = {
-				factor = 1.1
-				date > 1998.1.1
-			}
-
-			modifier = {
-				factor = 1.1
-				date > 1999.1.1
-			}
-
-			modifier = {
-				factor = 1.1
-				date > 2000.1.1
-			}
-
-			modifier = {
-				factor = 1.1
-				date > 2001.1.1
-			}
-
-			modifier = {
-				factor = 3
-				is_major = yes
-				NOT = {
-					AND = {
-						tag = JAP
-						num_of_military_factories < 50
-					}
-				}
-				date > 1997.1.1
-			}
-
-			modifier = {
-				factor = 1.5
-				tag = SOV
-			}
-
-			modifier = {
-				factor = 4
-				# M3 Lee was designed and entered production in 1940-1941
-				tag = USA
-				date > 1999.3.1
-			}
-
-			modifier = {
-				factor = 15.0
-				tag = GER
-				has_completed_focus = GER_advanced_panzer_research
-				has_tech_bonus = {
-				    category = cat_medium_armor
-				}
-			}
-
-			modifier = { #Use the research bonus from the focus!
-				factor = 0.5
-				tag = GER
-				NOT = {
-					has_completed_focus = GER_advanced_panzer_research
-				}
-			}
-
-			modifier = {
-				factor = 6
-				# Crusader was designed and entered production in 1939
-				tag = ENG
-				date > 1997.11.1
-			}
-		}
-
+		ai_will_do = { factor = 8 }
 		categories = {
 			armor
-			mio_cat_tech_all_armor_and_modules
 			cat_medium_armor
+			mio_cat_tech_all_armor_and_modules
 			mio_cat_tech_medium_armor_and_modules
 		}
 		special_project_specialization = { specialization_land }
 	}
 
+	# A2: 进阶主战坦克防护 (1985) — 给予装甲营 5% 软攻
+	ms98_arm_adv_mbt_prot = {
+		category_all_armor = {
+			soft_attack = 0.05
+		}
 
-	improved_medium_tank_chassis = { #Panzer IV
+		path = { leads_to_tech = improved_medium_tank_chassis research_cost_coeff = 1 }
+
+		research_cost = 1.25
+		start_year = 1985
+		folder = {
+			name = nsb_armour_folder
+			position = { x = 5 y = @1985 }
+		}
+		folder = {
+			name = prc_nsb_armour_folder
+			position = { x = 5 y = @1985 }
+		}
+		ai_will_do = { factor = 5 }
+		categories = {
+			armor
+			cat_medium_armor
+			mio_cat_tech_all_armor_and_modules
+		}
+		special_project_specialization = { specialization_land }
+	}
+
+	# A3: 初代第三代主战坦克 (1990)
+	improved_medium_tank_chassis = {
+		show_equipment_icon = yes
 
 		enable_equipments = {
 			medium_tank_chassis_2
@@ -719,158 +227,108 @@ technologies = {
 			medium_tank_aa_chassis_2
 		}
 
-		path = {
-			leads_to_tech = advanced_medium_tank_chassis
-			research_cost_coeff = 1
-		}
+		path = { leads_to_tech = ms98_arm_mod_excellent_fcs research_cost_coeff = 1 }
+		path = { leads_to_tech = ms98_arm_mod_aps research_cost_coeff = 1 }
+		path = { leads_to_tech = ms98_arm_mod_gen3_engine research_cost_coeff = 1 }
 
-		research_cost = 2
-		start_year = 1998
-
+		research_cost = 1.8
+		start_year = 1990
 		folder = {
 			name = nsb_armour_folder
-			position = { x = 2 y = @1940 }
+			position = { x = 5 y = @1990 }
 		}
 		folder = {
 			name = prc_nsb_armour_folder
-			position = { x = 2 y = @1940 }
+			position = { x = 5 y = @1990 }
 		}
-
-		on_research_complete = {
-			if = { #Italian templates
-				limit = {
-					original_tag = ITA
-					OR = {
-						has_completed_focus = ITA_end_fiat_ansaldo_duopoly
-						has_completed_focus = ITA_modernize_ansaldo_facilities
-					}
-				}
-				ITA_add_improved_medium_tank_templates = yes
-			}
-			IF = { #Hungarian templates
-				limit = {
-					original_tag = HUN
-					has_completed_focus = wuw_HUN_the_turan
-				}
-				#40M Turán
-				create_equipment_variant = {
-					name = "40M Turán"
-					type = medium_tank_chassis_2
-					parent_version = 0
-					modules = {
-						main_armament_slot = tank_medium_cannon_2
-						turret_type_slot = tank_medium_two_man_tank_turret
-						suspension_type_slot = tank_bogie_suspension
-						armor_type_slot = tank_welded_armor
-						engine_type_slot = tank_gasoline_engine
-						special_type_slot_1 = additional_machine_guns
-						special_type_slot_2 = additional_machine_guns
-					}
-					upgrades = {
-						tank_nsb_engine_upgrade = 3
-						tank_nsb_armor_upgrade = 3
-					}
-					#icon = "GFX_ITA_basic_medium_tank_medium"
-				}
-			}
-			IF = { #Hungarian templates
-				limit = {
-					original_tag = HUN
-					has_completed_focus = wuw_HUN_assault_gun_focus
-				}
-				# 40M Nimród
-				create_equipment_variant = {
-					name = "40M Nimród"
-					type = medium_tank_aa_chassis_2
-					parent_version = 0
-					modules = {
-						main_armament_slot = tank_anti_air_cannon_2
-						turret_type_slot = tank_medium_two_man_tank_turret
-						suspension_type_slot = tank_torsion_bar_suspension
-						armor_type_slot = tank_riveted_armor
-						engine_type_slot = tank_gasoline_engine
-						special_type_slot_1 = auto_loader
-						special_type_slot_2 = secondary_turret_small_cannon
-					}
-					upgrades = {
-						tank_nsb_engine_upgrade = 6
-						tank_nsb_armor_upgrade = 2
-					}
-					#icon = "GFX_ITA_advanced_medium_spaa_medium"
-				}
-			}
-		}
-
-		ai_will_do = {
-			factor = 2
-
-			modifier = {
-				factor = 2
-				is_major = yes
-				NOT = {
-					AND = {
-						tag = JAP
-						num_of_military_factories < 50
-					}
-				}
-			}
-
-			modifier = {
-				factor = 2
-				tag = GER
-			}
-
-			modifier = {
-				factor = 3
-				tag = SOV
-				date > 1999.3.1
-			}
-
-			modifier = {
-				factor = 6
-				# M4 Sherman was entered production in late 1941
-				tag = USA
-				date > 2000.6.1
-			}
-
-			modifier = {
-				factor = 6
-				# Cromwell was designed and entered production in 1942-1944
-				tag = ENG
-				date > 2001.9.1
-			}
-
-			modifier = {
-				factor = 1.1
-				date > 2000.1.1
-			}
-
-			modifier = {
-				factor = 1.1
-				date > 2001.1.1
-			}
-
-			modifier = {
-				factor = 1.1
-				date > 2002.1.1
-			}
-
-			modifier = {
-				factor = 1.1
-				date > 2004.1.1
-			}
-		}
-
+		ai_will_do = { factor = 8 }
 		categories = {
 			armor
-			mio_cat_tech_all_armor_and_modules
 			cat_medium_armor
+			mio_cat_tech_all_armor_and_modules
 			mio_cat_tech_medium_armor_and_modules
 		}
 		special_project_specialization = { specialization_land }
 	}
 
-	advanced_medium_tank_chassis = { #Panther
+	# A4: 优秀火控 (1995)
+	ms98_arm_mod_excellent_fcs = {
+		enable_equipment_modules = {
+			ms98_tank_fcs_excellent
+		}
+		path = { leads_to_tech = advanced_medium_tank_chassis research_cost_coeff = 1 }
+
+		research_cost = 1.25
+		start_year = 1995
+		folder = {
+			name = nsb_armour_folder
+			position = { x = 3 y = @1995 }
+		}
+		folder = {
+			name = prc_nsb_armour_folder
+			position = { x = 3 y = @1995 }
+		}
+		ai_will_do = { factor = 5 }
+		categories = {
+			armor
+			mio_cat_tech_all_armor_and_modules
+		}
+		special_project_specialization = { specialization_land }
+	}
+
+	# A5: 主动防御系统 (1995)
+	ms98_arm_mod_aps = {
+		enable_equipment_modules = {
+			ms98_tank_aps
+		}
+		path = { leads_to_tech = advanced_medium_tank_chassis research_cost_coeff = 1 }
+
+		research_cost = 1.25
+		start_year = 1995
+		folder = {
+			name = nsb_armour_folder
+			position = { x = 5 y = @1995 }
+		}
+		folder = {
+			name = prc_nsb_armour_folder
+			position = { x = 5 y = @1995 }
+		}
+		ai_will_do = { factor = 5 }
+		categories = {
+			armor
+			mio_cat_tech_all_armor_and_modules
+		}
+		special_project_specialization = { specialization_land }
+	}
+
+	# A6: 第三代主战坦克发动机 (1995)
+	ms98_arm_mod_gen3_engine = {
+		enable_equipment_modules = {
+			ms98_tank_engine_gen3
+		}
+		path = { leads_to_tech = advanced_medium_tank_chassis research_cost_coeff = 1 }
+
+		research_cost = 1.25
+		start_year = 1995
+		folder = {
+			name = nsb_armour_folder
+			position = { x = 7 y = @1995 }
+		}
+		folder = {
+			name = prc_nsb_armour_folder
+			position = { x = 7 y = @1995 }
+		}
+		ai_will_do = { factor = 5 }
+		categories = {
+			armor
+			mio_cat_tech_all_armor_and_modules
+		}
+		special_project_specialization = { specialization_land }
+	}
+
+	# A7: 第三代主战坦克 (1998)
+	advanced_medium_tank_chassis = {
+		show_equipment_icon = yes
 
 		enable_equipments = {
 			medium_tank_chassis_3
@@ -879,128 +337,125 @@ technologies = {
 			medium_tank_aa_chassis_3
 		}
 
-		path = {
-			leads_to_tech = main_battle_tank_chassis
-			research_cost_coeff = 1
-		}
+		path = { leads_to_tech = ms98_arm_hybrid_powerpack research_cost_coeff = 1 }
+		path = { leads_to_tech = ms98_arm_unmanned_net research_cost_coeff = 1 }
+		path = { leads_to_tech = ms98_arm_aesa_radar research_cost_coeff = 1 }
+		path = { leads_to_tech = ms98_arm_mod_ap_boost research_cost_coeff = 1 }
+		path = { leads_to_tech = ms98_arm_mod_super_armor research_cost_coeff = 1 }
 
-		research_cost = 2
-		start_year = 2002
-
+		research_cost = 2.0
+		start_year = 1998
 		folder = {
 			name = nsb_armour_folder
-			position = { x = 2 y = @1943 }
+			position = { x = 5 y = @1998 }
 		}
 		folder = {
 			name = prc_nsb_armour_folder
-			position = { x = 2 y = @1943 }
+			position = { x = 5 y = @1998 }
 		}
-
-		on_research_complete = {
-			if = { #Italian templates
-				limit = {
-					original_tag = ITA
-					has_completed_focus = ITA_ferrea_mole_ferreo_cuore
-				}
-				ITA_add_advanced_medium_tank_templates = yes
-			}
-			IF = { #Hungarian templates
-				limit = {
-					original_tag = HUN
-					has_completed_focus = wuw_HUN_the_turan
-				}
-				#43M Turán III
-				create_equipment_variant = {
-					name = "43M Turán III"
-					type = medium_tank_chassis_3
-					parent_version = 0
-					modules = {
-						main_armament_slot = tank_medium_cannon_2
-						turret_type_slot = tank_medium_three_man_tank_turret
-						suspension_type_slot = tank_bogie_suspension
-						armor_type_slot = tank_welded_armor
-						engine_type_slot = tank_gasoline_engine
-						special_type_slot_1 = secondary_turret_hmg
-						special_type_slot_2 = additional_machine_guns
-					}
-					upgrades = {
-						tank_nsb_engine_upgrade = 3
-						tank_nsb_armor_upgrade = 7
-					}
-					#icon = "GFX_ITA_basic_medium_tank_medium"
-				}
-			}
-			IF = { #Hungarian templates
-				limit = {
-					original_tag = HUN
-					has_completed_focus = wuw_HUN_assault_gun_focus
-				}
-				# 43M Zrínyi
-				create_equipment_variant = {
-					name = "43M Zrínyi"
-					type = medium_tank_artillery_chassis_3
-					parent_version = 0
-					modules = {
-						main_armament_slot = tank_medium_howitzer_2
-						turret_type_slot = tank_medium_one_man_tank_turret
-						suspension_type_slot = tank_torsion_bar_suspension
-						armor_type_slot = tank_riveted_armor
-						engine_type_slot = tank_gasoline_engine
-					}
-					upgrades = {
-						tank_nsb_engine_upgrade = 3
-						tank_nsb_armor_upgrade = 3
-					}
-					#icon = "GFX_ITA_advanced_medium_art_medium"
-				}
-			}
-		}
-
-		ai_will_do = {
-			factor = 1
-
-			modifier = {
-				factor = 1.2
-				date > "2004.1.1"
-			}
-
-			modifier = {
-				factor = 1.2
-				date > "2006.1.1"
-			}
-
-			modifier = {
-				factor = 1.2
-				date > "2008.1.1"
-			}
-			modifier = {
-				factor = 5.0
-				tag = GER
-				date > "2001.6.1"
-				has_completed_focus = GER_expand_kummersdorfs_capacity
-				has_tech_bonus = {
-				    category = cat_medium_armor
-				}
-			}
-
-			modifier = {
-				factor = 6
-				# Comet was designed and entered production in 1943-1944
-				tag = ENG
-				date > 2002.6.1
-			}
-		}
-
+		ai_will_do = { factor = 10 }
 		categories = {
 			armor
-			mio_cat_tech_all_armor_and_modules
 			cat_medium_armor
+			mio_cat_tech_all_armor_and_modules
 			mio_cat_tech_medium_armor_and_modules
 		}
 		special_project_specialization = { specialization_land }
 	}
 
-	main_battle_tank_chassis = { #E-50
+	# ==========================================================
+	# B1 ~ B7: 第四代无人中枢分支 (2003 ~ 2010)
+	# ==========================================================
+	# B1: 柴油电混引擎 (2003)
+	ms98_arm_hybrid_powerpack = {
+		enable_equipment_modules = {
+			ms98_tank_engine_hybrid
+		}
+		XOR = {
+			ms98_arm_mod_ap_boost
+			ms98_arm_mod_super_armor
+		}
+		path = { leads_to_tech = main_battle_tank_chassis research_cost_coeff = 1 }
+
+		research_cost = 1.5
+		start_year = 2003
+		folder = {
+			name = nsb_armour_folder
+			position = { x = 0 y = @2003 }
+		}
+		folder = {
+			name = prc_nsb_armour_folder
+			position = { x = 0 y = @2003 }
+		}
+		ai_will_do = { factor = 4 }
+		categories = {
+			armor
+			mio_cat_tech_all_armor_and_modules
+		}
+		special_project_specialization = { specialization_land }
+	}
+
+	# B2: 无人作战平台网络 (2003)
+	ms98_arm_unmanned_net = {
+		enable_equipment_modules = {
+			ms98_tank_unmanned_net
+		}
+		XOR = {
+			ms98_arm_mod_ap_boost
+			ms98_arm_mod_super_armor
+		}
+		path = { leads_to_tech = main_battle_tank_chassis research_cost_coeff = 1 }
+
+		research_cost = 1.5
+		start_year = 2003
+		folder = {
+			name = nsb_armour_folder
+			position = { x = 2 y = @2003 }
+		}
+		folder = {
+			name = prc_nsb_armour_folder
+			position = { x = 2 y = @2003 }
+		}
+		ai_will_do = { factor = 4 }
+		categories = {
+			armor
+			mio_cat_tech_all_armor_and_modules
+		}
+		special_project_specialization = { specialization_land }
+	}
+
+	# B3: 四面相控车载雷达 (2003)
+	ms98_arm_aesa_radar = {
+		enable_equipment_modules = {
+			ms98_tank_aesa_radar
+		}
+		XOR = {
+			ms98_arm_mod_ap_boost
+			ms98_arm_mod_super_armor
+		}
+		path = { leads_to_tech = main_battle_tank_chassis research_cost_coeff = 1 }
+
+		research_cost = 1.5
+		start_year = 2003
+		folder = {
+			name = nsb_armour_folder
+			position = { x = 4 y = @2003 }
+		}
+		folder = {
+			name = prc_nsb_armour_folder
+			position = { x = 4 y = @2003 }
+		}
+		ai_will_do = { factor = 4 }
+		categories = {
+			armor
+			mio_cat_tech_all_armor_and_modules
+		}
+		special_project_specialization = { specialization_land }
+	}
+
+	# B4: 实验型无人中枢作战坦克 (2006) — 与 C3 互斥
+	main_battle_tank_chassis = {
+		show_equipment_icon = yes
 
 		enable_equipments = {
 			modern_tank_chassis_1
@@ -1012,1629 +467,1467 @@ technologies = {
 			modern_armor
 		}
 
-		research_cost = 2.5
-		start_year = 2006
-
-		path = {
-			leads_to_tech = ms98_arm_hybrid_powerpack
-			research_cost_coeff = 1
+		# 与另一条第四代主战坦克路线互斥（99A→99B ⟷ 验证型超坦→ZTZ-100）
+		XOR = {
+			ms98_arm_gen4_super_proto
+			ms98_arm_mod_130mm_gun
+			ms98_arm_mod_loitering
+			ms98_arm_gen4_super_mbt
 		}
 
+		path = { leads_to_tech = ms98_arm_mod_unmanned_turret research_cost_coeff = 1 }
+		path = { leads_to_tech = ms98_arm_mod_adv_aps research_cost_coeff = 1 }
+
+		research_cost = 2.2
+		start_year = 2006
 		folder = {
 			name = nsb_armour_folder
-			position = { x = 2 y = @1945 }
+			position = { x = 2 y = @2006 }
 		}
 		folder = {
 			name = prc_nsb_armour_folder
-			position = { x = 2 y = @1945 }
+			position = { x = 2 y = @2006 }
 		}
-
-		ai_will_do = {
-			factor = 1
-
-			modifier = {
-				factor = 2
-				date > 2008.1.1
-			}
-
-			modifier = {
-				factor = 2
-				date > 2008.1.1
-			}
-
-			modifier = {
-				factor = 2
-				date > 2009.1.1
-			}
-
-			modifier = {
-				factor = 6
-				# Centurion was designed and entered production in 1945-1946
-				tag = ENG
-				date > 2004.9.1
-			}
-		}
-
+		ai_will_do = { factor = 6 }
 		categories = {
 			armor
-			mio_cat_tech_all_armor_and_modules
 			cat_medium_armor
+			mio_cat_tech_all_armor_and_modules
 			mio_cat_tech_medium_armor_and_modules
 		}
 		special_project_specialization = { specialization_land }
 	}
 
-
-	basic_heavy_tank_chassis = { #Grosstraktor
-
-		enable_equipments = {
-			heavy_tank_chassis_1
-			heavy_tank_destroyer_chassis_1
-			heavy_tank_artillery_chassis_1
-			heavy_tank_aa_chassis_1
+	# B5: 无人炮塔 (2008)
+	ms98_arm_mod_unmanned_turret = {
+		enable_equipment_modules = {
+			ms98_tank_unmanned_turret
+		}
+		# 与另一条第四代主战坦克路线互斥（99A→99B ⟷ 验证型超坦→ZTZ-100）
+		XOR = {
+			ms98_arm_gen4_super_proto
+			ms98_arm_mod_130mm_gun
+			ms98_arm_mod_loitering
+			ms98_arm_gen4_super_mbt
 		}
 
-		enable_subunits = {
-			heavy_armor
-		}
+		path = { leads_to_tech = ms98_arm_unmanned_mbt_2010 research_cost_coeff = 1 }
 
-		on_research_complete_limit = {
-			NOT = {	has_template_containing_unit = light_armor }
-			NOT = {	has_template_containing_unit = heavy_armor }
-			NOT = {	has_template_containing_unit = medium_armor }
-		}
-		on_research_complete = {
-			hidden_effect = {
-				if = {
-					limit = {
-						has_tech = motorised_infantry
-					}
-
-					load_oob = "unlock_tanks_mot"
-				}
-				if = {
-					limit = {
-						NOT = { has_tech = motorised_infantry }
-					}
-
-					load_oob = "unlock_tanks"
-				}
-			}
-
-			custom_effect_tooltip = UNLOCK_DIVISION_TEMPLATE
-		}
-
-		path = {
-			leads_to_tech = improved_heavy_tank_chassis
-			research_cost_coeff = 1
-		}
-
-		research_cost = 2
-		start_year = 1993
-
+		research_cost = 1.8
+		start_year = 2008
 		folder = {
 			name = nsb_armour_folder
-			position = { x = 5 y = 2 }
+			position = { x = 1 y = @2008 }
 		}
 		folder = {
 			name = prc_nsb_armour_folder
-			position = { x = 5 y = 2 }
+			position = { x = 1 y = @2008 }
 		}
-
-		ai_will_do = {
-			factor = 0.8
-
-			modifier = {
-				factor = 1.2
-				date > "1996.1.1"
-			}
-
-			modifier = {
-				factor = 1.2
-				date > "1997.1.1"
-			}
-
-			modifier = {
-				factor = 1.2
-				date > "1998.1.1"
-			}
-			modifier = {
-				tag = FRA
-				factor = 3
-			}
-			modifier = {
-				tag = SOV
-				factor = 5
-			}
-			modifier = {
-				tag = JAP
-				num_of_military_factories < 100
-				factor = 0
-			}
-		}
-
+		ai_will_do = { factor = 5 }
 		categories = {
 			armor
 			mio_cat_tech_all_armor_and_modules
-			cat_heavy_armor
-			mio_cat_tech_heavy_armor_and_modules
 		}
 		special_project_specialization = { specialization_land }
 	}
 
-	improved_heavy_tank_chassis = { #Tiger
+	# B6: 高阶主动拦截系统 (2008)
+	ms98_arm_mod_adv_aps = {
+		enable_equipment_modules = {
+			ms98_tank_aps_adv
+		}
+		# 与另一条第四代主战坦克路线互斥（99A→99B ⟷ 验证型超坦→ZTZ-100）
+		XOR = {
+			ms98_arm_gen4_super_proto
+			ms98_arm_mod_130mm_gun
+			ms98_arm_mod_loitering
+			ms98_arm_gen4_super_mbt
+		}
 
+		path = { leads_to_tech = ms98_arm_unmanned_mbt_2010 research_cost_coeff = 1 }
+
+		research_cost = 1.8
+		start_year = 2008
+		folder = {
+			name = nsb_armour_folder
+			position = { x = 3 y = @2008 }
+		}
+		folder = {
+			name = prc_nsb_armour_folder
+			position = { x = 3 y = @2008 }
+		}
+		ai_will_do = { factor = 5 }
+		categories = {
+			armor
+			mio_cat_tech_all_armor_and_modules
+		}
+		special_project_specialization = { specialization_land }
+	}
+
+	# B7: 无人中枢作战坦克 (2010)
+	ms98_arm_unmanned_mbt_2010 = {
+		show_equipment_icon = yes
+
+		enable_equipments = {
+			modern_tank_chassis_2
+		}
+		category_all_armor = {
+			hard_attack = 0.12
+			soft_attack = 0.12
+			breakthrough = 0.15
+		}
+		ms98_ugv_assault_battalion = {
+			hard_attack = 0.15
+			breakthrough = 0.15
+			armor_value = 0.15
+		}
+
+		# 与另一条第四代主战坦克路线互斥（99A→99B ⟷ 验证型超坦→ZTZ-100）
+		XOR = {
+			ms98_arm_gen4_super_proto
+			ms98_arm_mod_130mm_gun
+			ms98_arm_mod_loitering
+			ms98_arm_gen4_super_mbt
+		}
+
+		research_cost = 2.5
+		start_year = 2010
+		folder = {
+			name = nsb_armour_folder
+			position = { x = 2 y = @2010 }
+		}
+		folder = {
+			name = prc_nsb_armour_folder
+			position = { x = 2 y = @2010 }
+		}
+		ai_will_do = { factor = 4 }
+		categories = {
+			armor
+			cat_medium_armor
+			mio_cat_tech_all_armor_and_modules
+		}
+		special_project_specialization = { specialization_land }
+	}
+
+	# ==========================================================
+	# C1 ~ C6: 第四代重装超作战分支 (2003 ~ 2010)
+	# ==========================================================
+	# C1: 全面提升穿甲模块 (2003)
+	ms98_arm_mod_ap_boost = {
+		enable_equipment_modules = {
+			ms98_tank_ap_boost
+		}
+		XOR = {
+			ms98_arm_hybrid_powerpack
+			ms98_arm_unmanned_net
+			ms98_arm_aesa_radar
+		}
+		path = { leads_to_tech = ms98_arm_gen4_super_proto research_cost_coeff = 1 }
+
+		research_cost = 1.5
+		start_year = 2003
+		folder = {
+			name = nsb_armour_folder
+			position = { x = 6 y = @2003 }
+		}
+		folder = {
+			name = prc_nsb_armour_folder
+			position = { x = 6 y = @2003 }
+		}
+		ai_will_do = { factor = 4 }
+		categories = {
+			armor
+			mio_cat_tech_all_armor_and_modules
+		}
+		special_project_specialization = { specialization_land }
+	}
+
+	# C2: 绝对重优势装甲 (2003)
+	ms98_arm_mod_super_armor = {
+		enable_equipment_modules = {
+			ms98_tank_super_armor
+		}
+		XOR = {
+			ms98_arm_hybrid_powerpack
+			ms98_arm_unmanned_net
+			ms98_arm_aesa_radar
+		}
+		path = { leads_to_tech = ms98_arm_gen4_super_proto research_cost_coeff = 1 }
+
+		research_cost = 1.5
+		start_year = 2003
+		folder = {
+			name = nsb_armour_folder
+			position = { x = 8 y = @2003 }
+		}
+		folder = {
+			name = prc_nsb_armour_folder
+			position = { x = 8 y = @2003 }
+		}
+		ai_will_do = { factor = 4 }
+		categories = {
+			armor
+			mio_cat_tech_all_armor_and_modules
+		}
+		special_project_specialization = { specialization_land }
+	}
+
+	# C3: 甲弹对抗型·验证型第四代超作战坦克 (2006) — 与 B4 互斥
+	ms98_arm_gen4_super_proto = {
+		show_equipment_icon = yes
+
+		enable_equipments = {
+			modern_tank_chassis_super_1
+		}
+		enable_subunits = {
+			modern_armor
+		}
+
+		# 与另一条第四代主战坦克路线互斥（99A→99B ⟷ 验证型超坦→ZTZ-100）
+		XOR = {
+			main_battle_tank_chassis
+			ms98_arm_mod_unmanned_turret
+			ms98_arm_mod_adv_aps
+			ms98_arm_unmanned_mbt_2010
+		}
+
+		path = { leads_to_tech = ms98_arm_mod_130mm_gun research_cost_coeff = 1 }
+		path = { leads_to_tech = ms98_arm_mod_loitering research_cost_coeff = 1 }
+
+		research_cost = 2.2
+		start_year = 2006
+		folder = {
+			name = nsb_armour_folder
+			position = { x = 7 y = @2006 }
+		}
+		folder = {
+			name = prc_nsb_armour_folder
+			position = { x = 7 y = @2006 }
+		}
+		ai_will_do = { factor = 5 }
+		categories = {
+			armor
+			cat_medium_armor
+			mio_cat_tech_all_armor_and_modules
+		}
+		special_project_specialization = { specialization_land }
+	}
+
+	# C4: 130毫米滑膛炮 (2008)
+	ms98_arm_mod_130mm_gun = {
+		enable_equipment_modules = {
+			ms98_tank_gun_130mm
+		}
+		# 与另一条第四代主战坦克路线互斥（99A→99B ⟷ 验证型超坦→ZTZ-100）
+		XOR = {
+			main_battle_tank_chassis
+			ms98_arm_mod_unmanned_turret
+			ms98_arm_mod_adv_aps
+			ms98_arm_unmanned_mbt_2010
+		}
+
+		path = { leads_to_tech = ms98_arm_gen4_super_mbt research_cost_coeff = 1 }
+
+		research_cost = 1.8
+		start_year = 2008
+		folder = {
+			name = nsb_armour_folder
+			position = { x = 6 y = @2008 }
+		}
+		folder = {
+			name = prc_nsb_armour_folder
+			position = { x = 6 y = @2008 }
+		}
+		ai_will_do = { factor = 5 }
+		categories = {
+			armor
+			mio_cat_tech_all_armor_and_modules
+		}
+		special_project_specialization = { specialization_land }
+	}
+
+	# C5: 巡飞弹坦克作战模块 (2008)
+	ms98_arm_mod_loitering = {
+		enable_equipment_modules = {
+			ms98_tank_loitering_munition
+		}
+		# 与另一条第四代主战坦克路线互斥（99A→99B ⟷ 验证型超坦→ZTZ-100）
+		XOR = {
+			main_battle_tank_chassis
+			ms98_arm_mod_unmanned_turret
+			ms98_arm_mod_adv_aps
+			ms98_arm_unmanned_mbt_2010
+		}
+
+		path = { leads_to_tech = ms98_arm_gen4_super_mbt research_cost_coeff = 1 }
+
+		research_cost = 1.8
+		start_year = 2008
+		folder = {
+			name = nsb_armour_folder
+			position = { x = 8 y = @2008 }
+		}
+		folder = {
+			name = prc_nsb_armour_folder
+			position = { x = 8 y = @2008 }
+		}
+		ai_will_do = { factor = 5 }
+		categories = {
+			armor
+			mio_cat_tech_all_armor_and_modules
+		}
+		special_project_specialization = { specialization_land }
+	}
+
+	# C6: 第四代超作战坦克 (2010)
+	ms98_arm_gen4_super_mbt = {
+		show_equipment_icon = yes
+
+		enable_equipments = {
+			modern_tank_chassis_3
+		}
+		category_all_armor = {
+			hard_attack = 0.15
+			armor_value = 0.12
+			defense = 0.12
+		}
+
+		# 与另一条第四代主战坦克路线互斥（99A→99B ⟷ 验证型超坦→ZTZ-100）
+		XOR = {
+			main_battle_tank_chassis
+			ms98_arm_mod_unmanned_turret
+			ms98_arm_mod_adv_aps
+			ms98_arm_unmanned_mbt_2010
+		}
+
+		research_cost = 2.5
+		start_year = 2010
+		folder = {
+			name = nsb_armour_folder
+			position = { x = 7 y = @2010 }
+		}
+		folder = {
+			name = prc_nsb_armour_folder
+			position = { x = 7 y = @2010 }
+		}
+		ai_will_do = { factor = 4 }
+		categories = {
+			armor
+			cat_medium_armor
+			mio_cat_tech_all_armor_and_modules
+		}
+		special_project_specialization = { specialization_land }
+	}
+
+	# ==========================================================
+	# D1 ~ D5: 测距与火控线 (1980 ~ 1998)
+	# ==========================================================
+	# D1: 光学测距 (1980)
+	ms98_arm_fcs_optical = {
+		enable_equipment_modules = {
+			ms98_tank_optical_rf
+		}
+		path = { leads_to_tech = ms98_arm_fcs_laser research_cost_coeff = 1 }
+
+		research_cost = 1.0
+		start_year = 1980
+		folder = {
+			name = nsb_armour_folder
+			position = { x = 9 y = @1980 }
+		}
+		folder = {
+			name = prc_nsb_armour_folder
+			position = { x = 9 y = @1980 }
+		}
+		ai_will_do = { factor = 4 }
+		categories = {
+			armor
+			mio_cat_tech_all_armor_and_modules
+		}
+		special_project_specialization = { specialization_land }
+	}
+
+	# D2: 注入型火控 (1980)
+	ms98_arm_fcs_inject = {
+		enable_equipment_modules = {
+			ms98_tank_inject_fcs
+		}
+		path = { leads_to_tech = ms98_arm_fcs_director research_cost_coeff = 1 }
+
+		research_cost = 1.0
+		start_year = 1980
+		folder = {
+			name = nsb_armour_folder
+			position = { x = 11 y = @1980 }
+		}
+		folder = {
+			name = prc_nsb_armour_folder
+			position = { x = 11 y = @1980 }
+		}
+		ai_will_do = { factor = 4 }
+		categories = {
+			armor
+			mio_cat_tech_all_armor_and_modules
+		}
+		special_project_specialization = { specialization_land }
+	}
+
+	# D3: 激光测距 (1990)
+	ms98_arm_fcs_laser = {
+		enable_equipment_modules = {
+			ms98_tank_laser_rf
+		}
+		path = { leads_to_tech = ms98_arm_fcs_modern_main research_cost_coeff = 1 }
+
+		research_cost = 1.25
+		start_year = 1990
+		folder = {
+			name = nsb_armour_folder
+			position = { x = 9 y = @1990 }
+		}
+		folder = {
+			name = prc_nsb_armour_folder
+			position = { x = 9 y = @1990 }
+		}
+		ai_will_do = { factor = 4 }
+		categories = {
+			armor
+			mio_cat_tech_all_armor_and_modules
+		}
+		special_project_specialization = { specialization_land }
+	}
+
+	# D4: 指挥仪级火控 (1990)
+	ms98_arm_fcs_director = {
+		enable_equipment_modules = {
+			ms98_tank_director_fcs
+		}
+		path = { leads_to_tech = ms98_arm_fcs_modern_main research_cost_coeff = 1 }
+
+		research_cost = 1.25
+		start_year = 1990
+		folder = {
+			name = nsb_armour_folder
+			position = { x = 11 y = @1990 }
+		}
+		folder = {
+			name = prc_nsb_armour_folder
+			position = { x = 11 y = @1990 }
+		}
+		ai_will_do = { factor = 4 }
+		categories = {
+			armor
+			mio_cat_tech_all_armor_and_modules
+		}
+		special_project_specialization = { specialization_land }
+	}
+
+	# D5: 现代化坦克主控系统 (1998)
+	ms98_arm_fcs_modern_main = {
+		enable_equipment_modules = {
+			ms98_tank_modern_fcs
+		}
+
+		research_cost = 1.5
+		start_year = 1998
+		folder = {
+			name = nsb_armour_folder
+			position = { x = 10 y = @1998 }
+		}
+		folder = {
+			name = prc_nsb_armour_folder
+			position = { x = 10 y = @1998 }
+		}
+		ai_will_do = { factor = 5 }
+		categories = {
+			armor
+			mio_cat_tech_all_armor_and_modules
+		}
+		special_project_specialization = { specialization_land }
+	}
+
+	# ==========================================================
+	# E1 ~ E13: 轻型坦克线 (1980 ~ 2010)
+	# ==========================================================
+	# E1: 多用途轻坦 (1980) — 轻型坦克营 +15% 山地/+15% 森林/+20% 城市移速
+	ms98_arm_lt_multirole = {
+		light_armor = {
+			mountain = { movement = 0.15 }
+			forest = { movement = 0.15 }
+			urban = { movement = 0.20 }
+		}
+		path = { leads_to_tech = basic_light_tank_chassis research_cost_coeff = 1 }
+
+		research_cost = 1.0
+		start_year = 1980
+		folder = {
+			name = nsb_armour_folder
+			position = { x = 14 y = @1980 }
+		}
+		folder = {
+			name = prc_nsb_armour_folder
+			position = { x = 14 y = @1980 }
+		}
+		ai_will_do = { factor = 4 }
+		categories = {
+			armor
+			cat_light_armor
+			mio_cat_tech_all_armor_and_modules
+			mio_cat_tech_light_armor_and_modules
+		}
+		special_project_specialization = { specialization_land }
+	}
+
+	# E2: 轻型坦克应用化 (1980) — 轻型坦克营 +20% 丛林/+30% 沼泽移速
+	ms98_arm_lt_applied = {
+		light_armor = {
+			jungle = { movement = 0.20 }
+			marsh = { movement = 0.30 }
+		}
+		path = { leads_to_tech = basic_light_tank_chassis research_cost_coeff = 1 }
+
+		research_cost = 1.0
+		start_year = 1980
+		folder = {
+			name = nsb_armour_folder
+			position = { x = 16 y = @1980 }
+		}
+		folder = {
+			name = prc_nsb_armour_folder
+			position = { x = 16 y = @1980 }
+		}
+		ai_will_do = { factor = 4 }
+		categories = {
+			armor
+			cat_light_armor
+			mio_cat_tech_all_armor_and_modules
+			mio_cat_tech_light_armor_and_modules
+		}
+		special_project_specialization = { specialization_land }
+	}
+
+	# E3: 第二代轻型坦克 (1985)
+	basic_light_tank_chassis = {
+		show_equipment_icon = yes
+
+		enable_equipments = {
+			light_tank_chassis_1
+			light_tank_destroyer_chassis_1
+			light_tank_artillery_chassis_1
+			light_tank_aa_chassis_1
+		}
+		enable_subunits = {
+			light_armor
+		}
+		on_research_complete_limit = {
+			NOT = { has_template_containing_unit = light_armor }
+			NOT = { has_template_containing_unit = heavy_armor }
+			NOT = { has_template_containing_unit = medium_armor }
+		}
+		on_research_complete = {
+			hidden_effect = {
+				if = {
+					limit = { has_tech = motorised_infantry }
+					load_oob = "unlock_tanks_mot"
+				}
+				if = {
+					limit = { NOT = { has_tech = motorised_infantry } }
+					load_oob = "unlock_tanks"
+				}
+			}
+			custom_effect_tooltip = UNLOCK_DIVISION_TEMPLATE
+		}
+
+		path = { leads_to_tech = ms98_arm_lt_reliability research_cost_coeff = 1 }
+		path = { leads_to_tech = ms98_arm_lt_special_armor research_cost_coeff = 1 }
+		path = { leads_to_tech = ms98_arm_lt_fast_engine research_cost_coeff = 1 }
+
+		research_cost = 1.5
+		start_year = 1985
+		folder = {
+			name = nsb_armour_folder
+			position = { x = 15 y = @1985 }
+		}
+		folder = {
+			name = prc_nsb_armour_folder
+			position = { x = 15 y = @1985 }
+		}
+		ai_will_do = { factor = 6 }
+		categories = {
+			armor
+			cat_light_armor
+			mio_cat_tech_all_armor_and_modules
+			mio_cat_tech_light_armor_and_modules
+		}
+		special_project_specialization = { specialization_land }
+	}
+
+	# E4: 轻型可靠化挂件 (1990)
+	ms98_arm_lt_reliability = {
+		enable_equipment_modules = {
+			ms98_lt_reliability_kit
+		}
+		path = { leads_to_tech = improved_light_tank_chassis research_cost_coeff = 1 }
+
+		research_cost = 1.25
+		start_year = 1990
+		folder = {
+			name = nsb_armour_folder
+			position = { x = 13 y = @1990 }
+		}
+		folder = {
+			name = prc_nsb_armour_folder
+			position = { x = 13 y = @1990 }
+		}
+		ai_will_do = { factor = 4 }
+		categories = {
+			armor
+			cat_light_armor
+			mio_cat_tech_all_armor_and_modules
+			mio_cat_tech_light_armor_and_modules
+		}
+		special_project_specialization = { specialization_land }
+	}
+
+	# E5: 轻型特化装甲 (1990)
+	ms98_arm_lt_special_armor = {
+		enable_equipment_modules = {
+			ms98_lt_special_armor
+		}
+		path = { leads_to_tech = improved_light_tank_chassis research_cost_coeff = 1 }
+
+		research_cost = 1.25
+		start_year = 1990
+		folder = {
+			name = nsb_armour_folder
+			position = { x = 15 y = @1990 }
+		}
+		folder = {
+			name = prc_nsb_armour_folder
+			position = { x = 15 y = @1990 }
+		}
+		ai_will_do = { factor = 4 }
+		categories = {
+			armor
+			cat_light_armor
+			mio_cat_tech_all_armor_and_modules
+			mio_cat_tech_light_armor_and_modules
+		}
+		special_project_specialization = { specialization_land }
+	}
+
+	# E6: 高速轻型引擎 (1990)
+	ms98_arm_lt_fast_engine = {
+		enable_equipment_modules = {
+			ms98_lt_highspeed_engine
+		}
+		path = { leads_to_tech = improved_light_tank_chassis research_cost_coeff = 1 }
+
+		research_cost = 1.25
+		start_year = 1990
+		folder = {
+			name = nsb_armour_folder
+			position = { x = 17 y = @1990 }
+		}
+		folder = {
+			name = prc_nsb_armour_folder
+			position = { x = 17 y = @1990 }
+		}
+		ai_will_do = { factor = 4 }
+		categories = {
+			armor
+			cat_light_armor
+			mio_cat_tech_all_armor_and_modules
+			mio_cat_tech_light_armor_and_modules
+		}
+		special_project_specialization = { specialization_land }
+	}
+
+	# E7: 初期第三代轻型坦克 (1995)
+	improved_light_tank_chassis = {
+		show_equipment_icon = yes
+
+		enable_equipments = {
+			light_tank_chassis_2
+			light_tank_destroyer_chassis_2
+			light_tank_artillery_chassis_2
+			light_tank_aa_chassis_2
+		}
+
+		path = { leads_to_tech = ms98_arm_lt_terrain_boost research_cost_coeff = 1 }
+
+		research_cost = 1.6
+		start_year = 1995
+		folder = {
+			name = nsb_armour_folder
+			position = { x = 15 y = @1995 }
+		}
+		folder = {
+			name = prc_nsb_armour_folder
+			position = { x = 15 y = @1995 }
+		}
+		ai_will_do = { factor = 5 }
+		categories = {
+			armor
+			cat_light_armor
+			mio_cat_tech_all_armor_and_modules
+			mio_cat_tech_light_armor_and_modules
+		}
+		special_project_specialization = { specialization_land }
+	}
+
+	# E8: 轻型坦克地形增强 (1998) — 山地/丘陵/沼泽/城市/丛林 各 +15% 攻击
+	ms98_arm_lt_terrain_boost = {
+		light_armor = {
+			mountain = { attack = 0.15 }
+			hills = { attack = 0.15 }
+			marsh = { attack = 0.15 }
+			urban = { attack = 0.15 }
+			jungle = { attack = 0.15 }
+		}
+		path = { leads_to_tech = advanced_light_tank_chassis research_cost_coeff = 1 }
+
+		research_cost = 1.5
+		start_year = 1998
+		folder = {
+			name = nsb_armour_folder
+			position = { x = 15 y = @1998 }
+		}
+		folder = {
+			name = prc_nsb_armour_folder
+			position = { x = 15 y = @1998 }
+		}
+		ai_will_do = { factor = 4 }
+		categories = {
+			armor
+			cat_light_armor
+			mio_cat_tech_all_armor_and_modules
+			mio_cat_tech_light_armor_and_modules
+		}
+		special_project_specialization = { specialization_land }
+	}
+
+	# E9: 第三代作战式轻型坦克 (2003)
+	advanced_light_tank_chassis = {
+		show_equipment_icon = yes
+
+		enable_equipments = {
+			light_tank_chassis_3
+			light_tank_destroyer_chassis_3
+			light_tank_artillery_chassis_3
+			light_tank_aa_chassis_3
+		}
+
+		path = { leads_to_tech = ms98_arm_lt_boost_engine research_cost_coeff = 1 }
+		path = { leads_to_tech = ms98_arm_lt_allterrain research_cost_coeff = 1 }
+
+		research_cost = 1.8
+		start_year = 2003
+		folder = {
+			name = nsb_armour_folder
+			position = { x = 15 y = @2003 }
+		}
+		folder = {
+			name = prc_nsb_armour_folder
+			position = { x = 15 y = @2003 }
+		}
+		ai_will_do = { factor = 5 }
+		categories = {
+			armor
+			cat_light_armor
+			mio_cat_tech_all_armor_and_modules
+			mio_cat_tech_light_armor_and_modules
+		}
+		special_project_specialization = { specialization_land }
+	}
+
+	# E10: 加速型轻坦引擎 (2006)
+	ms98_arm_lt_boost_engine = {
+		enable_equipment_modules = {
+			ms98_lt_boost_engine
+		}
+		path = { leads_to_tech = ms98_arm_lt_gen4_chassis research_cost_coeff = 1 }
+
+		research_cost = 1.5
+		start_year = 2006
+		folder = {
+			name = nsb_armour_folder
+			position = { x = 14 y = @2006 }
+		}
+		folder = {
+			name = prc_nsb_armour_folder
+			position = { x = 14 y = @2006 }
+		}
+		ai_will_do = { factor = 4 }
+		categories = {
+			armor
+			cat_light_armor
+			mio_cat_tech_all_armor_and_modules
+			mio_cat_tech_light_armor_and_modules
+		}
+		special_project_specialization = { specialization_land }
+	}
+
+	# E11: 全地形作战轻坦 (2006) — 轻型坦克营 +20% 城市进攻, +10% 城市防御, +10% 城市移速
+	ms98_arm_lt_allterrain = {
+		light_armor = {
+			urban = {
+				attack = 0.20
+				defence = 0.10
+				movement = 0.10
+			}
+		}
+		path = { leads_to_tech = ms98_arm_lt_gen4_chassis research_cost_coeff = 1 }
+
+		research_cost = 1.5
+		start_year = 2006
+		folder = {
+			name = nsb_armour_folder
+			position = { x = 16 y = @2006 }
+		}
+		folder = {
+			name = prc_nsb_armour_folder
+			position = { x = 16 y = @2006 }
+		}
+		ai_will_do = { factor = 4 }
+		categories = {
+			armor
+			cat_light_armor
+			mio_cat_tech_all_armor_and_modules
+			mio_cat_tech_light_armor_and_modules
+		}
+		special_project_specialization = { specialization_land }
+	}
+
+	# E12: 第四代轻型作战坦克 (2008)
+	ms98_arm_lt_gen4_chassis = {
+		show_equipment_icon = yes
+
+		enable_equipments = {
+			light_tank_chassis_4
+		}
+
+		path = { leads_to_tech = ms98_arm_lt_unmanned_turret research_cost_coeff = 1 }
+
+		research_cost = 2.0
+		start_year = 2008
+		folder = {
+			name = nsb_armour_folder
+			position = { x = 15 y = @2008 }
+		}
+		folder = {
+			name = prc_nsb_armour_folder
+			position = { x = 15 y = @2008 }
+		}
+		ai_will_do = { factor = 5 }
+		categories = {
+			armor
+			cat_light_armor
+			mio_cat_tech_all_armor_and_modules
+			mio_cat_tech_light_armor_and_modules
+		}
+		special_project_specialization = { specialization_land }
+	}
+
+	# E13: 轻型无人炮塔 (2010)
+	ms98_arm_lt_unmanned_turret = {
+		enable_equipment_modules = {
+			ms98_lt_unmanned_turret
+		}
+
+		research_cost = 2.0
+		start_year = 2010
+		folder = {
+			name = nsb_armour_folder
+			position = { x = 15 y = @2010 }
+		}
+		folder = {
+			name = prc_nsb_armour_folder
+			position = { x = 15 y = @2010 }
+		}
+		ai_will_do = { factor = 4 }
+		categories = {
+			armor
+			cat_light_armor
+			mio_cat_tech_all_armor_and_modules
+			mio_cat_tech_light_armor_and_modules
+		}
+		special_project_specialization = { specialization_land }
+	}
+
+	# ==========================================================
+	# F1 ~ F9: 坦克制造工艺独立纵列 (1980 ~ 2010)
+	# ==========================================================
+	# F1: 初级坦克生产工艺 (1980)
+	ms98_arm_mfg_1 = {
+		category_all_armor = { reliability = 0.02 }
+		on_research_complete = {
+			hidden_effect = { add_ideas = ms98_arm_mfg_1_idea }
+			custom_effect_tooltip = ms98_arm_mfg_cost_2_tt
+		}
+		path = { leads_to_tech = ms98_arm_mfg_2 research_cost_coeff = 1 }
+
+		research_cost = 1.0
+		start_year = 1980
+		folder = {
+			name = nsb_armour_folder
+			position = { x = 0 y = @1980 }
+		}
+		folder = {
+			name = prc_nsb_armour_folder
+			position = { x = 0 y = @1980 }
+		}
+		ai_will_do = { factor = 3 }
+		categories = { armor mio_cat_tech_all_armor_and_modules }
+		special_project_specialization = { specialization_land }
+	}
+
+	# F2: 高精度焊接生产工艺 (1985)
+	ms98_arm_mfg_2 = {
+		category_all_armor = { armor_value = 0.03 }
+		on_research_complete = {
+			hidden_effect = { add_ideas = ms98_arm_mfg_2_idea }
+			custom_effect_tooltip = ms98_arm_mfg_cost_2_tt
+		}
+		path = { leads_to_tech = ms98_arm_mfg_3 research_cost_coeff = 1 }
+
+		research_cost = 1.0
+		start_year = 1985
+		folder = {
+			name = nsb_armour_folder
+			position = { x = 0 y = @1985 }
+		}
+		folder = {
+			name = prc_nsb_armour_folder
+			position = { x = 0 y = @1985 }
+		}
+		ai_will_do = { factor = 3 }
+		categories = { armor mio_cat_tech_all_armor_and_modules }
+		special_project_specialization = { specialization_land }
+	}
+
+	# F3: 车身一体封装工艺 (1990)
+	ms98_arm_mfg_3 = {
+		category_all_armor = { defense = 0.03 reliability = 0.02 }
+		on_research_complete = {
+			hidden_effect = { add_ideas = ms98_arm_mfg_3_idea }
+			custom_effect_tooltip = ms98_arm_mfg_cost_2_tt
+		}
+		path = { leads_to_tech = ms98_arm_mfg_4 research_cost_coeff = 1 }
+
+		research_cost = 1.25
+		start_year = 1990
+		folder = {
+			name = nsb_armour_folder
+			position = { x = 0 y = @1990 }
+		}
+		folder = {
+			name = prc_nsb_armour_folder
+			position = { x = 0 y = @1990 }
+		}
+		ai_will_do = { factor = 3 }
+		categories = { armor mio_cat_tech_all_armor_and_modules }
+		special_project_specialization = { specialization_land }
+	}
+
+	# F4: 模块化复合生产工艺 (1995)
+	ms98_arm_mfg_4 = {
+		category_all_armor = { armor_value = 0.03 max_organisation = 2 }
+		on_research_complete = {
+			hidden_effect = { add_ideas = ms98_arm_mfg_4_idea }
+			custom_effect_tooltip = ms98_arm_mfg_cost_2_tt
+		}
+		path = { leads_to_tech = ms98_arm_mfg_5 research_cost_coeff = 1 }
+
+		research_cost = 1.25
+		start_year = 1995
+		folder = {
+			name = nsb_armour_folder
+			position = { x = 0 y = @1995 }
+		}
+		folder = {
+			name = prc_nsb_armour_folder
+			position = { x = 0 y = @1995 }
+		}
+		ai_will_do = { factor = 3 }
+		categories = { armor mio_cat_tech_all_armor_and_modules }
+		special_project_specialization = { specialization_land }
+	}
+
+	# F5: 精密加工生产工艺 (1998)
+	ms98_arm_mfg_5 = {
+		category_all_armor = { hard_attack = 0.03 soft_attack = 0.03 }
+		on_research_complete = {
+			hidden_effect = { add_ideas = ms98_arm_mfg_5_idea }
+			custom_effect_tooltip = ms98_arm_mfg_cost_2_tt
+		}
+		path = { leads_to_tech = ms98_arm_mfg_6 research_cost_coeff = 1 }
+
+		research_cost = 1.25
+		start_year = 1998
+		folder = {
+			name = nsb_armour_folder
+			position = { x = 0 y = @1998 }
+		}
+		folder = {
+			name = prc_nsb_armour_folder
+			position = { x = 0 y = @1998 }
+		}
+		ai_will_do = { factor = 3 }
+		categories = { armor mio_cat_tech_all_armor_and_modules }
+		special_project_specialization = { specialization_land }
+	}
+
+	# F6: 激光加工生产工艺 (2003)
+	ms98_arm_mfg_6 = {
+		category_all_armor = { reliability = 0.03 breakthrough = 0.04 }
+		on_research_complete = {
+			hidden_effect = { add_ideas = ms98_arm_mfg_6_idea }
+			custom_effect_tooltip = ms98_arm_mfg_cost_2_tt
+		}
+		path = { leads_to_tech = ms98_arm_mfg_7 research_cost_coeff = 1 }
+
+		research_cost = 1.5
+		start_year = 2003
+		folder = {
+			name = nsb_armour_folder
+			position = { x = 0 y = @2003 }
+		}
+		folder = {
+			name = prc_nsb_armour_folder
+			position = { x = 0 y = @2003 }
+		}
+		ai_will_do = { factor = 3 }
+		categories = { armor mio_cat_tech_all_armor_and_modules }
+		special_project_specialization = { specialization_land }
+	}
+
+	# F7: 数字孪生工艺 (2006)
+	ms98_arm_mfg_7 = {
+		category_all_armor = { reliability = 0.04 defense = 0.04 }
+		on_research_complete = {
+			hidden_effect = { add_ideas = ms98_arm_mfg_7_idea }
+			custom_effect_tooltip = ms98_arm_mfg_cost_2_tt
+		}
+		path = { leads_to_tech = ms98_arm_mfg_8 research_cost_coeff = 1 }
+
+		research_cost = 1.5
+		start_year = 2006
+		folder = {
+			name = nsb_armour_folder
+			position = { x = 0 y = @2006 }
+		}
+		folder = {
+			name = prc_nsb_armour_folder
+			position = { x = 0 y = @2006 }
+		}
+		ai_will_do = { factor = 3 }
+		categories = { armor mio_cat_tech_all_armor_and_modules }
+		special_project_specialization = { specialization_land }
+	}
+
+	# F8: 结构及共型一体工艺 (2008)
+	ms98_arm_mfg_8 = {
+		category_all_armor = { armor_value = 0.05 breakthrough = 0.05 }
+		on_research_complete = {
+			hidden_effect = { add_ideas = ms98_arm_mfg_8_idea }
+			custom_effect_tooltip = ms98_arm_mfg_cost_2_tt
+		}
+		path = { leads_to_tech = ms98_arm_mfg_9 research_cost_coeff = 1 }
+
+		research_cost = 1.8
+		start_year = 2008
+		folder = {
+			name = nsb_armour_folder
+			position = { x = 0 y = @2008 }
+		}
+		folder = {
+			name = prc_nsb_armour_folder
+			position = { x = 0 y = @2008 }
+		}
+		ai_will_do = { factor = 3 }
+		categories = { armor mio_cat_tech_all_armor_and_modules }
+		special_project_specialization = { specialization_land }
+	}
+
+	# F9: 全面技术应用工艺 (2010)
+	ms98_arm_mfg_9 = {
+		category_all_armor = { hard_attack = 0.05 soft_attack = 0.05 reliability = 0.04 }
+		on_research_complete = {
+			hidden_effect = { add_ideas = ms98_arm_mfg_9_idea }
+			custom_effect_tooltip = ms98_arm_mfg_cost_2_tt
+		}
+
+		research_cost = 2.0
+		start_year = 2010
+		folder = {
+			name = nsb_armour_folder
+			position = { x = 0 y = @2010 }
+		}
+		folder = {
+			name = prc_nsb_armour_folder
+			position = { x = 0 y = @2010 }
+		}
+		ai_will_do = { factor = 3 }
+		categories = { armor mio_cat_tech_all_armor_and_modules }
+		special_project_specialization = { specialization_land }
+	}
+
+	# ==========================================================
+	# G1 ~ G6: 装甲双连升级与运用线 (1980 ~ 2008)
+	# ==========================================================
+	# G1: 装甲双连升级 — 解锁 1~4 级引擎与装甲升级 (1980)
+	armor_tech_1 = {
+		enable_equipment_modules = {
+			tank_welded_armor
+		}
+		on_research_complete = {
+			custom_effect_tooltip = armor_tech_1_tt
+		}
+		show_effect_as_desc = yes
+
+		path = { leads_to_tech = armor_tech_2 research_cost_coeff = 1 }
+		path = { leads_to_tech = ms98_arm_eff_usage research_cost_coeff = 1 }
+
+		research_cost = 1.0
+		start_year = 1980
+		folder = {
+			name = nsb_armour_folder
+			position = { x = 0 y = @1980 }
+		}
+		folder = {
+			name = prc_nsb_armour_folder
+			position = { x = 0 y = @1980 }
+		}
+		ai_will_do = { factor = 8 }
+		categories = {
+			armor
+			mio_cat_tech_all_armor_and_modules
+		}
+		special_project_specialization = { specialization_land }
+	}
+
+	# G2: 装甲双连升级二 — 解锁 5~10 级引擎与装甲升级 (1995)
+	armor_tech_2 = {
+		enable_equipment_modules = {
+			armor_skirts
+		}
+		on_research_complete = {
+			custom_effect_tooltip = armor_tech_2_tt
+		}
+		show_effect_as_desc = yes
+
+		path = { leads_to_tech = armor_tech_3 research_cost_coeff = 1 }
+
+		research_cost = 1.5
+		start_year = 1995
+		folder = {
+			name = nsb_armour_folder
+			position = { x = 0 y = @1995 }
+		}
+		folder = {
+			name = prc_nsb_armour_folder
+			position = { x = 0 y = @1995 }
+		}
+		ai_will_do = { factor = 8 }
+		categories = {
+			armor
+			mio_cat_tech_all_armor_and_modules
+		}
+		special_project_specialization = { specialization_land }
+	}
+
+	# G3: 装甲双连升级三 — 解锁 11~20 级装甲与引擎升级 (2003)
+	armor_tech_3 = {
+		enable_equipment_modules = {
+			lc_armored_skirts
+		}
+		on_research_complete = {
+			custom_effect_tooltip = armor_tech_3_tt
+		}
+		show_effect_as_desc = yes
+
+		path = { leads_to_tech = armor_tech_4 research_cost_coeff = 1 }
+
+		research_cost = 1.8
+		start_year = 2003
+		folder = {
+			name = nsb_armour_folder
+			position = { x = 0 y = @2003 }
+		}
+		folder = {
+			name = prc_nsb_armour_folder
+			position = { x = 0 y = @2003 }
+		}
+		ai_will_do = { factor = 8 }
+		categories = {
+			armor
+			mio_cat_tech_all_armor_and_modules
+		}
+		special_project_specialization = { specialization_land }
+	}
+
+	# G4: 装甲双连升级四 — 解锁 21~30 级装甲升级 (2008)
+	armor_tech_4 = {
+		on_research_complete = {
+			custom_effect_tooltip = armor_tech_4_tt
+		}
+		show_effect_as_desc = yes
+
+		research_cost = 2.0
+		start_year = 2008
+		folder = {
+			name = nsb_armour_folder
+			position = { x = 0 y = @2008 }
+		}
+		folder = {
+			name = prc_nsb_armour_folder
+			position = { x = 0 y = @2008 }
+		}
+		ai_will_do = { factor = 8 }
+		categories = {
+			armor
+			mio_cat_tech_all_armor_and_modules
+		}
+		special_project_specialization = { specialization_land }
+	}
+
+	# G5: 高效装甲运用 — 所有装甲营统一增加 7.5% 各地形攻击 (1990)
+	ms98_arm_eff_usage = {
+		category_all_armor = {
+			plains   = { attack = 0.075 }
+			forest   = { attack = 0.075 }
+			hills    = { attack = 0.075 }
+			mountain = { attack = 0.075 }
+			urban    = { attack = 0.075 }
+			jungle   = { attack = 0.075 }
+			marsh    = { attack = 0.075 }
+			desert   = { attack = 0.075 }
+		}
+
+		path = { leads_to_tech = ms98_arm_terrain_exp research_cost_coeff = 1 }
+
+		research_cost = 1.5
+		start_year = 1990
+		folder = {
+			name = nsb_armour_folder
+			position = { x = 2 y = @1990 }
+		}
+		folder = {
+			name = prc_nsb_armour_folder
+			position = { x = 2 y = @1990 }
+		}
+		ai_will_do = { factor = 6 }
+		categories = {
+			armor
+			mio_cat_tech_all_armor_and_modules
+		}
+		special_project_specialization = { specialization_land }
+	}
+
+	# G6: 装甲地形经验 — 所有装甲营统一增加 5% 各地形移速 (1998)
+	ms98_arm_terrain_exp = {
+		category_all_armor = {
+			plains   = { movement = 0.05 }
+			forest   = { movement = 0.05 }
+			hills    = { movement = 0.05 }
+			mountain = { movement = 0.05 }
+			urban    = { movement = 0.05 }
+			jungle   = { movement = 0.05 }
+			marsh    = { movement = 0.05 }
+			desert   = { movement = 0.05 }
+		}
+
+		research_cost = 1.5
+		start_year = 1998
+		folder = {
+			name = nsb_armour_folder
+			position = { x = 2 y = @1998 }
+		}
+		folder = {
+			name = prc_nsb_armour_folder
+			position = { x = 2 y = @1998 }
+		}
+		ai_will_do = { factor = 6 }
+		categories = {
+			armor
+			mio_cat_tech_all_armor_and_modules
+		}
+		special_project_specialization = { specialization_land }
+	}
+
+	# ==========================================================
+	# HIDDEN LEGACY / COMPATIBILITY TECHS (NO FOLDER)
+	# ==========================================================
+	amphibious_tank_chassis = {
+		allow = { always = no }
+		enable_equipments = { amphibious_tank_chassis_1 }
+		enable_subunits = { amphibious_armor }
+		research_cost = 1.5
+		start_year = 1994
+		categories = { armor cat_light_armor }
+	}
+
+	amphibious_drive = {
+		allow = { always = no }
+		enable_equipment_modules = { amphibious_drive }
+		research_cost = 1.0
+		start_year = 1994
+		categories = { armor }
+	}
+
+	basic_heavy_tank_chassis = {
+		allow = { always = no }
+		enable_equipments = {
+			heavy_tank_chassis_0
+			heavy_tank_chassis_1
+			heavy_tank_destroyer_chassis_0
+			heavy_tank_artillery_chassis_0
+			heavy_tank_aa_chassis_0
+			heavy_tank_destroyer_chassis_1
+			heavy_tank_artillery_chassis_1
+			heavy_tank_aa_chassis_1
+		}
+		enable_subunits = { heavy_armor }
+		research_cost = 1.5
+		start_year = 1990
+		categories = { armor cat_heavy_armor }
+	}
+
+	improved_heavy_tank_chassis = {
+		allow = { always = no }
 		enable_equipments = {
 			heavy_tank_chassis_2
 			heavy_tank_destroyer_chassis_2
 			heavy_tank_artillery_chassis_2
 			heavy_tank_aa_chassis_2
 		}
-
-		path = {
-			leads_to_tech = advanced_heavy_tank_chassis
-			research_cost_coeff = 1
-		}
-
-		path = {
-			leads_to_tech = super_heavy_tank_chassis
-			research_cost_coeff = 1
-		}
-
-		research_cost = 2.5
+		research_cost = 1.5
 		start_year = 1998
-
-		folder = {
-			name = nsb_armour_folder
-			position = { x = 5 y = @1940 }
-		}
-		folder = {
-			name = prc_nsb_armour_folder
-			position = { x = 5 y = @1940 }
-		}
-
-		on_research_complete = {
-			if = { #Italian templates
-				limit = {
-					original_tag = ITA
-					OR = {
-						has_completed_focus = ITA_end_fiat_ansaldo_duopoly
-						has_completed_focus = ITA_modernize_ansaldo_facilities
-					}
-				}
-				ITA_add_improved_heavy_tank_templates = yes
-			}
-		}
-
-		ai_will_do = {
-			factor = 0.8
-			modifier = {
-				tag = JAP
-				num_of_military_factories < 100
-				factor = 0
-			}
-			modifier = {
-				factor = 1.2
-				date > "2001.1.1"
-			}
-
-			modifier = {
-				factor = 1.2
-				date > "2002.1.1"
-			}
-
-			modifier = {
-				factor = 1.2
-				date > "2004.1.1"
-			}
-			modifier = {
-				tag = SOV
-				factor = 5
-			}
-			modifier = {
-				factor = 5.0
-				tag = GER
-				has_completed_focus = GER_expand_kummersdorfs_capacity
-				has_tech_bonus = {
-				    category = cat_heavy_armor
-				}
-			}
-		}
-
-		categories = {
-			armor
-			mio_cat_tech_all_armor_and_modules
-			cat_heavy_armor
-			mio_cat_tech_heavy_armor_and_modules
-		}
-		special_project_specialization = { specialization_land }
+		categories = { armor cat_heavy_armor }
 	}
 
-
-	advanced_heavy_tank_chassis = { #King Tiger
-
+	advanced_heavy_tank_chassis = {
+		allow = { always = no }
 		enable_equipments = {
 			heavy_tank_chassis_3
 			heavy_tank_destroyer_chassis_3
 			heavy_tank_artillery_chassis_3
 			heavy_tank_aa_chassis_3
 		}
-
-		path = {
-			leads_to_tech = main_battle_tank_chassis
-			research_cost_coeff = 1
-		}
-
-		research_cost = 2.5
+		research_cost = 2.0
 		start_year = 2002
-
-		folder = {
-			name = nsb_armour_folder
-			position = { x = 5 y = @1943 }
-		}
-		folder = {
-			name = prc_nsb_armour_folder
-			position = { x = 5 y = @1943 }
-		}
-
-		on_research_complete = {
-			if = { #Italian templates
-				limit = {
-					original_tag = ITA
-					has_completed_focus = ITA_ferrea_mole_ferreo_cuore
-				}
-				ITA_add_advanced_heavy_tank_templates = yes
-			}
-		}
-
-		ai_will_do = {
-			factor = 0.8
-
-			modifier = {
-				factor = 1.2
-				date > "2004.1.1"
-			}
-
-			modifier = {
-				factor = 1.2
-				date > "2006.1.1"
-			}
-
-			modifier = {
-				factor = 1.2
-				date > "2008.1.1"
-			}
-			modifier = {
-				tag = SOV
-				factor = 5
-			}
-
-			modifier = {
-				factor = 8
-				# M26 Pershing entered production in 1944
-				tag = USA
-				date > 2004.1.1
-			}
-		}
-
-		categories = {
-			armor
-			mio_cat_tech_all_armor_and_modules
-			cat_heavy_armor
-			mio_cat_tech_heavy_armor_and_modules
-		}
-		special_project_specialization = { specialization_land }
+		categories = { armor cat_heavy_armor }
 	}
 
-	super_heavy_tank_chassis = { #Maus
-
+	super_heavy_tank_chassis = {
+		allow = { always = no }
 		enable_equipments = {
 			super_heavy_tank_chassis_1
 			super_heavy_tank_destroyer_chassis_1
 			super_heavy_tank_artillery_chassis_1
 			super_heavy_tank_aa_chassis_1
 		}
-
-		enable_subunits = {
-			super_heavy_armor
-		}
-
-		enable_equipment_modules = {
-			tank_super_heavy_cannon
-		}
-
-		research_cost = 3
+		enable_equipment_modules = { tank_super_heavy_cannon }
+		enable_subunits = { super_heavy_armor }
+		research_cost = 2.0
 		start_year = 2000
-		folder = {
-			name = nsb_armour_folder
-			position = { x = 9 y = @1941 }
-		}
-		folder = {
-			name = prc_nsb_armour_folder
-			position = { x = 9 y = @1941 }
-		}
-
-		path = {
-			leads_to_tech = sp_armored_lc_high_impact_obliterator_cannon_tech
-			research_cost_coeff = 1
-		}
-
-		path = {
-			leads_to_tech = sp_armored_lc_naval_engine_conversion_tech
-			research_cost_coeff = 1
-		}
-
-		path = {
-			leads_to_tech = sp_armored_lc_transmission_improvements_tech
-			research_cost_coeff = 1
-		}
-
-		path = {
-			leads_to_tech = sp_armored_lc_specialized_field_manuals_tech
-			research_cost_coeff = 1
-		}
-
-		on_research_complete = {
-			if = { #Italian templates
-				limit = {
-					original_tag = ITA
-				}
-				if = {
-					limit = {
-						has_completed_focus = ITA_capo_supremo
-					}
-					ITA_add_il_duce_sh_tank_template_and_production = yes
-				}
-				else_if = {
-					limit = {
-						has_completed_focus = ITA_modern_musculus
-					}
-					ITA_add_modern_musculus_sh_tank_template_and_production = yes
-				}
-				else_if = {
-					limit = {
-						has_completed_focus = ITA_a_time_for_war
-					}
-					ITA_add_hand_of_god_sh_tank_template_and_production = yes
-				}
-			}
-
-			IF = { #Japanese templates
-				limit = {
-					original_tag = JAP
-					has_completed_focus = JAP_the_ultimate_tank
-				}
-				#O-I
-				create_equipment_variant = {
-					name = "O-I"
-					type = super_heavy_tank_chassis_1
-					parent_version = 0
-					design_team = mio:JAP_mitsubishi_heavy_industries_organization
-					modules = {
-						main_armament_slot = tank_super_heavy_cannon
-						turret_type_slot = tank_super_heavy_four_man_tank_turret
-						suspension_type_slot = tank_christie_suspension
-						armor_type_slot = tank_cast_armor
-						engine_type_slot = tank_gasoline_engine
-						special_type_slot_1 = secondary_turret_hmg
-						special_type_slot_2 = additional_machine_guns
-						special_type_slot_3 = squeezebore_adaptor
-					}
-					upgrades = {
-						tank_nsb_engine_upgrade = 5
-						tank_nsb_armor_upgrade = 8
-					}
-					icon = "GFX_JAP_improved_heavy_tank_medium"
-				}
-			}
-
-			if = {
-				limit = {
-					has_dlc = "Gotterdammerung"
-				}
-				custom_effect_tooltip = {
-					localization_key = SP_UNLOCK_PROJECT
-					PROJECT = sp_land_land_cruiser
-				}
-			}
-		}
-
-		ai_will_do = {
-			base = 0
-			modifier = {
-				add = 1
-				date > 2002.9.1
-				NOT = { has_government = democratic }
-				num_of_military_factories > 150
-			}
-			modifier = {
-				add = 2
-				original_tag = GER
-				date > 2004.5.1
-				surrender_progress < 0.1
-				has_government = fascism
-				has_war_with = SOV
-			}
-			modifier = {
-				factor = 10
-				tag = GER
-				is_historical_focus_on = yes 
-			}
-		}
-
-		categories = {
-			armor
-			mio_cat_tech_all_armor_and_modules
-			cat_heavy_armor
-			mio_cat_tech_heavy_armor_and_modules
-		}
-		special_project_specialization = { specialization_land }
-	}
-
-	armor_tech_1 = {
-		enable_equipment_modules = {
-			tank_welded_armor
-		}
-
-		path = {
-			leads_to_tech = armor_tech_2
-			research_cost_coeff = 1
-		}
-
-		on_research_complete = {
-			custom_effect_tooltip = armor_tech_1_tt
-		}
-		show_effect_as_desc = yes
-
-		research_cost = 1
-		start_year = 1994
-		folder = {
-			name = nsb_armour_folder
-			position = { x = 3 y = @1935 }
-		}
-		folder = {
-			name = prc_nsb_armour_folder
-			position = { x = 3 y = @1935 }
-		}
-
-		ai_will_do = {
-			factor = 1
-
-			modifier = {
-				factor = 10
-				is_major = yes
-			}
-			modifier = {
-				has_war = yes
-				factor = 10
-			}
-
-			modifier = {
-				factor = 1.1
-				date > "1996.1.1"
-			}
-
-			modifier = {
-				factor = 1.5
-				date > "1997.1.1"
-			}
-
-			modifier = {
-				factor = 2
-				date > "1998.1.1"
-			}
-		}
-
-		categories = {
-			armor
-			mio_cat_tech_all_armor_and_modules
-			mio_cat_tech_light_armor_and_modules
-			mio_cat_tech_medium_armor_and_modules
-			mio_cat_tech_heavy_armor_and_modules
-		}
-		special_project_specialization = { specialization_land }
-	}
-
-	armor_tech_2 = {
-
-		enable_equipment_modules = {
-			armor_skirts
-		}
-		path = {
-			leads_to_tech = armor_tech_3
-			research_cost_coeff = 1
-		}
-
-		on_research_complete = {
-			custom_effect_tooltip = armor_tech_2_tt
-		}
-		show_effect_as_desc = yes
-
-		research_cost = 1
-		start_year = 1997
-		folder = {
-			name = nsb_armour_folder
-			position = { x = 3 y = @1938 }
-		}
-		folder = {
-			name = prc_nsb_armour_folder
-			position = { x = 3 y = @1938 }
-		}
-
-		ai_will_do = {
-			factor = 1
-
-			modifier = {
-				factor = 4
-				is_major = yes
-			}
-			modifier = {
-				has_war = yes
-				factor = 2
-			}
-
-			modifier = {
-				factor = 1.1
-				date > "1997.1.1"
-			}
-
-			modifier = {
-				factor = 1.5
-				date > "1998.1.1"
-			}
-
-			modifier = {
-				factor = 2
-				date > "1999.1.1"
-			}
-		}
-
-		categories = {
-			armor
-			mio_cat_tech_all_armor_and_modules
-			mio_cat_tech_light_armor_and_modules
-			mio_cat_tech_medium_armor_and_modules
-			mio_cat_tech_heavy_armor_and_modules
-		}
-		special_project_specialization = { specialization_land }
-	}
-
-	armor_tech_3 = {
-
-		enable_equipment_modules = {
-			lc_armored_skirts #Module for Land Cruiser
-		}
-
-		path = {
-			leads_to_tech = armor_tech_4
-			research_cost_coeff = 1
-		}
-
-		on_research_complete = {
-			custom_effect_tooltip = armor_tech_3_tt
-		}
-		show_effect_as_desc = yes
-
-		research_cost = 1
-		start_year = 2000
-		folder = {
-			name = nsb_armour_folder
-			position = { x = 3 y = @1941 }
-		}
-		folder = {
-			name = prc_nsb_armour_folder
-			position = { x = 3 y = @1941 }
-		}
-
-		ai_will_do = {
-			factor = 1
-
-			modifier = {
-				factor = 2
-				is_major = yes
-			}
-			modifier = {
-				has_war = yes
-				factor = 2
-			}
-
-			modifier = {
-				factor = 1.1
-				date > "2000.1.1"
-			}
-
-			modifier = {
-				factor = 1.5
-				date > "2001.1.1"
-			}
-
-			modifier = {
-				factor = 2
-				date > "2002.1.1"
-			}
-		}
-
-		categories = {
-			armor
-			mio_cat_tech_all_armor_and_modules
-			mio_cat_tech_light_armor_and_modules
-			mio_cat_tech_medium_armor_and_modules
-			mio_cat_tech_heavy_armor_and_modules
-		}
-		special_project_specialization = { specialization_land }
-	}
-
-	armor_tech_4 = {
-
-		research_cost = 1
-		start_year = 2004
-
-		path = {
-			leads_to_tech = ms98_arm_active_protection
-			research_cost_coeff = 1
-		}
-		folder = {
-			name = nsb_armour_folder
-			position = { x = 3 y = @1944 }
-		}
-		folder = {
-			name = prc_nsb_armour_folder
-			position = { x = 3 y = @1944 }
-		}
-
-		on_research_complete = {
-			custom_effect_tooltip = armor_tech_4_tt
-		}
-		show_effect_as_desc = yes
-
-		ai_will_do = {
-			factor = 1
-
-			modifier = {
-				factor = 2
-				is_major = yes
-			}
-			modifier = {
-				has_war = yes
-				factor = 2
-			}
-
-			modifier = {
-				factor = 1.1
-				date > "2004.1.1"
-			}
-
-			modifier = {
-				factor = 1.5
-				date > "2006.1.1"
-			}
-
-			modifier = {
-				factor = 2
-				date > "2008.1.1"
-			}
-		}
-
-		categories = {
-			armor
-			mio_cat_tech_all_armor_and_modules
-			mio_cat_tech_light_armor_and_modules
-			mio_cat_tech_medium_armor_and_modules
-			mio_cat_tech_heavy_armor_and_modules
-		}
-		special_project_specialization = { specialization_land }
+		categories = { armor cat_heavy_armor }
 	}
 
 	engine_tech_1 = {
-
-
-		path = {
-			leads_to_tech = engine_tech_2
-			research_cost_coeff = 1
-		}
-		on_research_complete = {
-			custom_effect_tooltip = engine_tech_1_tt
-		}
-		show_effect_as_desc = yes
-		research_cost = 1
+		allow = { always = no }
+		research_cost = 1.0
 		start_year = 1993
-		folder = {
-			name = nsb_armour_folder
-			position = { x = 2 y = @1935 }
-		}
-		folder = {
-			name = prc_nsb_armour_folder
-			position = { x = 2 y = @1935 }
-		}
-
-		ai_will_do = {
-			factor = 1
-
-			modifier = {
-				factor = 2
-				is_major = yes
-			}
-			modifier = {
-				has_war = yes
-				factor = 2
-			}
-
-			modifier = {
-				factor = 1.1
-				date > "1996.1.1"
-			}
-
-			modifier = {
-				factor = 1.5
-				date > "1997.1.1"
-			}
-
-			modifier = {
-				factor = 2
-				date > "1998.1.1"
-			}
-		}
-
-		categories = {
-			armor
-			mio_cat_tech_all_armor_and_modules
-			mio_cat_tech_light_armor_and_modules
-			mio_cat_tech_medium_armor_and_modules
-			mio_cat_tech_heavy_armor_and_modules
-		}
-		special_project_specialization = { specialization_land }
+		categories = { armor }
 	}
 
 	engine_tech_2 = {
-
-
-		path = {
-			leads_to_tech = engine_tech_3
-			research_cost_coeff = 1
-		}
-
-		on_research_complete = {
-			custom_effect_tooltip = engine_tech_2_tt
-		}
-		show_effect_as_desc = yes
-
-		research_cost = 1
+		allow = { always = no }
+		research_cost = 1.0
 		start_year = 1997
-		folder = {
-			name = nsb_armour_folder
-			position = { x = 2 y = @1938 }
-		}
-		folder = {
-			name = prc_nsb_armour_folder
-			position = { x = 2 y = @1938 }
-		}
-
-		ai_will_do = {
-			factor = 1
-
-			modifier = {
-				factor = 2
-				is_major = yes
-			}
-			modifier = {
-				has_war = yes
-				factor = 2
-			}
-
-			modifier = {
-				factor = 1.1
-				date > "1997.1.1"
-			}
-
-			modifier = {
-				factor = 1.5
-				date > "1998.1.1"
-			}
-
-			modifier = {
-				factor = 2
-				date > "1999.1.1"
-			}
-		}
-
-		categories = {
-			armor
-			mio_cat_tech_all_armor_and_modules
-			mio_cat_tech_light_armor_and_modules
-			mio_cat_tech_medium_armor_and_modules
-			mio_cat_tech_heavy_armor_and_modules
-		}
-		special_project_specialization = { specialization_land }
+		categories = { armor }
 	}
 
 	engine_tech_3 = {
-
-
-		path = {
-			leads_to_tech = engine_tech_4
-			research_cost_coeff = 1
-		}
-		on_research_complete = {
-			custom_effect_tooltip = engine_tech_3_tt
-		}
-		show_effect_as_desc = yes
-		research_cost = 1
+		allow = { always = no }
+		research_cost = 1.0
 		start_year = 2000
-		folder = {
-			name = nsb_armour_folder
-			position = { x = 2 y = @1941 }
-		}
-		folder = {
-			name = prc_nsb_armour_folder
-			position = { x = 2 y = @1941 }
-		}
-
-		ai_will_do = {
-			factor = 1
-
-			modifier = {
-				factor = 2
-				is_major = yes
-			}
-			modifier = {
-				has_war = yes
-				factor = 2
-			}
-
-			modifier = {
-				factor = 1.1
-				date > "2000.1.1"
-			}
-
-			modifier = {
-				factor = 1.5
-				date > "2001.1.1"
-			}
-
-			modifier = {
-				factor = 2
-				date > "2002.1.1"
-			}
-		}
-
-		categories = {
-			armor
-			mio_cat_tech_all_armor_and_modules
-			mio_cat_tech_light_armor_and_modules
-			mio_cat_tech_medium_armor_and_modules
-			mio_cat_tech_heavy_armor_and_modules
-		}
-		special_project_specialization = { specialization_land }
+		categories = { armor }
 	}
 
 	engine_tech_4 = {
-
-		research_cost = 1
+		allow = { always = no }
+		research_cost = 1.0
 		start_year = 2004
-		folder = {
-			name = nsb_armour_folder
-			position = { x = 2 y = @1944 }
-		}
-		folder = {
-			name = prc_nsb_armour_folder
-			position = { x = 2 y = @1944 }
-		}
-		on_research_complete = {
-			custom_effect_tooltip = engine_tech_4_tt
-		}
-		show_effect_as_desc = yes
-		ai_will_do = {
-			factor = 1
-
-			modifier = {
-				factor = 2
-				is_major = yes
-			}
-			modifier = {
-				has_war = yes
-				factor = 2
-			}
-
-			modifier = {
-				factor = 1.1
-				date > "2004.1.1"
-			}
-
-			modifier = {
-				factor = 1.5
-				date > "2006.1.1"
-			}
-
-			modifier = {
-				factor = 2
-				date > "2008.1.1"
-			}
-		}
-
-		categories = {
-			armor
-			mio_cat_tech_all_armor_and_modules
-			mio_cat_tech_light_armor_and_modules
-			mio_cat_tech_medium_armor_and_modules
-			mio_cat_tech_heavy_armor_and_modules
-		}
-		special_project_specialization = { specialization_land }
+		categories = { armor }
 	}
 
 	NOR_rikstanken_tech = {
-
-		allow = { always = no } #Only obtained through Rikstanken Event
-
-		enable_equipment_modules = {
-			NOR_rikstanken_turret
-			NOR_tank_rikstanken_armor
-		}
-
-		path = {
-		}
-
-		on_research_complete = {
-
-		}
-
-		show_effect_as_desc = no
-
-		research_cost = 1
+		allow = { always = no }
+		enable_equipment_modules = { NOR_tank_rikstanken_armor }
+		research_cost = 1.0
 		start_year = 1994
-
-
-		categories = {
-			armor
-		}
+		categories = { armor }
 	}
 
-
-	########################
-	### SPECIAL PROJECTS ###
-	########################
-
 	sp_armored_advanced_flamethrower_tech = {
-
 		allow = {
-			ROOT = {
-				is_special_project_completed = sp:sp_land_flamethrower_tank
-			}
+			is_special_project_completed = sp:sp_land_flamethrower_tank
 		}
-
-		is_special_project_tech = yes
-
-		research_cost = 1
+		enable_equipment_modules = { advanced_flamethrower }
+		research_cost = 1.0
 		start_year = 2000
-
-		folder = {
-			name = nsb_armour_folder
-			position = { x = 12 y = @1941 }
-		}
-		folder = {
-			name = prc_nsb_armour_folder
-			position = { x = 12 y = @1941 }
-		}
-
-		enable_equipment_modules = {
-			advanced_flamethrower
-		}
-
-		light_flame_tank = {
-			forest = {
-				attack = 0.05
-			}
-			hills = {
-				attack = 0.05
-			}
-			jungle = {
-				attack = 0.05
-			}
-			#urban = {
-			#	attack = 0.05
-			#}
-			#fort = {
-			#	attack = 0.05
-			#}
-		}
-
-		medium_flame_tank = {
-			forest = {
-				attack = 0.05
-			}
-			hills = {
-				attack = 0.05
-			}
-			jungle = {
-				attack = 0.05
-			}
-			#urban = {
-			#	attack = 0.05
-			#}
-			#fort = {
-			#	attack = 0.05
-			#}
-		}
-
-		heavy_flame_tank = {
-			forest = {
-				attack = 0.05
-			}
-			hills = {
-				attack = 0.05
-			}
-			jungle = {
-				attack = 0.05
-			}
-			#urban = {
-			#	attack = 0.05
-			#}
-			#fort = {
-			#	attack = 0.05
-			#}
-		}
-
-		show_effect_as_desc = yes
-		ai_will_do = {
-			factor = 2
-
-			modifier = {
-				factor = 2
-				is_major = yes
-			}
-			modifier = {
-				has_war = yes
-				factor = 2
-			}
-
-			modifier = {
-				factor = 1.1
-				date > "2002.1.1"
-			}
-
-			modifier = {
-				factor = 1.1
-				date > "2004.1.1"
-			}
-
-			modifier = {
-				factor = 1.1
-				date > "2006.1.1"
-			}
-		}
-
-		categories = {
-			armor
-			mio_cat_tech_all_armor_and_modules
-			mio_cat_tech_light_armor_and_modules
-			mio_cat_tech_medium_armor_and_modules
-			mio_cat_tech_heavy_armor_and_modules
-		}
-		special_project_specialization = { specialization_land }
+		categories = { armor }
 	}
 
 	sp_armored_lc_naval_engine_conversion_tech = {
-		allow_branch = {
-			 has_dlc = "Gotterdammerung"
-		}
-
-		allow = {
-			ROOT = {
-				is_special_project_completed = sp:sp_land_land_cruiser
-			}
-		}
-
-		path = {
-			leads_to_tech = sp_armored_lc_weapon_fire_control_tech
-			research_cost_coeff = 1
-		}
-
-		is_special_project_tech = yes
-
-		land_cruiser = {
-			maximum_speed  = 0.05
-			supply_consumption  = -0.02
-		}
-
-		super_heavy_armor = {
-			maximum_speed  = 0.05
-			supply_consumption  = -0.02
-		}
-
-		research_cost = 1
+		allow = { always = no }
+		research_cost = 1.0
 		start_year = 2002
-
-		folder = {
-			name = nsb_armour_folder
-			position = { x = 7 y = @1943 }
-		}
-		folder = {
-			name = prc_nsb_armour_folder
-			position = { x = 7 y = @1943 }
-		}
-
-		folder = {
-			name = armour_folder
-			position = { x = 7 y = @1943 }
-		}
-		folder = {
-			name = prc_armour_folder
-			position = { x = 7 y = @1943 }
-		}
-
-		show_effect_as_desc = yes
-		ai_will_do = {
-			factor = 1
-
-			modifier = {
-				factor = 2
-				is_major = yes
-			}
-			modifier = {
-				has_war = yes
-				factor = 2
-			}
-
-			modifier = {
-				factor = 1.1
-				date > "2004.1.1"
-			}
-
-			modifier = {
-				factor = 1.1
-				date > "2006.1.1"
-			}
-		}
-
-		categories = {
-			armor
-			mio_cat_tech_all_armor_and_modules
-			cat_heavy_armor
-			mio_cat_tech_heavy_armor_and_modules
-		}
-		special_project_specialization = { specialization_land }
+		categories = { armor }
 	}
 
 	sp_armored_lc_transmission_improvements_tech = {
-		allow_branch = {
-			 has_dlc = "Gotterdammerung"
-		}
-
-		allow = {
-			ROOT = {
-				is_special_project_completed = sp:sp_land_land_cruiser
-			}
-		}
-
-		path = {
-			leads_to_tech = sp_armored_lc_weapon_fire_control_tech
-			research_cost_coeff = 1
-		}
-
-		is_special_project_tech = yes
-
-		land_cruiser = {
-			reliability = 0.05
-			supply_consumption = -0.02
-
-			forest = {
-				movement = 0.2
-			}
-			hills = {
-				movement = 0.2
-			}
-			mountain = 	{
-				movement = 0.2
-			}
-			jungle = {
-				movement = 0.2
-			}
-		}
-
-		super_heavy_armor = {
-			reliability = 0.05
-			supply_consumption = -0.02
-
-			forest = {
-				movement = 0.2
-			}
-			jungle = {
-				movement = 0.2
-			}
-		}
-
-		research_cost = 1
+		allow = { always = no }
+		research_cost = 1.0
 		start_year = 2002
-
-		folder = {
-			name = nsb_armour_folder
-			position = { x = 9 y = @1943 }
-		}
-		folder = {
-			name = prc_nsb_armour_folder
-			position = { x = 9 y = @1943 }
-		}
-
-		folder = {
-			name = armour_folder
-			position = { x = 9 y = @1943 }
-		}
-		folder = {
-			name = prc_armour_folder
-			position = { x = 9 y = @1943 }
-		}
-
-		show_effect_as_desc = yes
-		ai_will_do = {
-			factor = 1
-
-			modifier = {
-				factor = 2
-				is_major = yes
-			}
-			modifier = {
-				has_war = yes
-				factor = 2
-			}
-
-			modifier = {
-				factor = 1.1
-				date > "2004.1.1"
-			}
-
-			modifier = {
-				factor = 1.1
-				date > "2006.1.1"
-			}
-		}
-
-		categories = {
-			armor
-			mio_cat_tech_all_armor_and_modules
-			cat_heavy_armor
-			mio_cat_tech_heavy_armor_and_modules
-		}
-		special_project_specialization = { specialization_land }
+		categories = { armor }
 	}
 
 	sp_armored_lc_specialized_field_manuals_tech = {
-		allow_branch = {
-			 has_dlc = "Gotterdammerung"
-		}
-
-		allow = {
-			ROOT = {
-				is_special_project_completed = sp:sp_land_land_cruiser
-			}
-		}
-
-		path = {
-			leads_to_tech = sp_armored_lc_weapon_fire_control_tech
-			research_cost_coeff = 1
-		}
-
-		is_special_project_tech = yes
-
-		land_cruiser = {
-			entrenchment = 0.05
-			max_strength = 0.05
-			max_organisation = 10
-		}
-
-		research_cost = 1
+		allow = { always = no }
+		research_cost = 1.0
 		start_year = 2002
-
-		folder = {
-			name = nsb_armour_folder
-			position = { x = 11 y = @1943 }
-		}
-		folder = {
-			name = prc_nsb_armour_folder
-			position = { x = 11 y = @1943 }
-		}
-
-		folder = {
-			name = armour_folder
-			position = { x = 11 y = @1943 }
-		}
-		folder = {
-			name = prc_armour_folder
-			position = { x = 11 y = @1943 }
-		}
-
-		show_effect_as_desc = yes
-		ai_will_do = {
-			factor = 1
-
-			modifier = {
-				factor = 2
-				is_major = yes
-			}
-			modifier = {
-				has_war = yes
-				factor = 2
-			}
-
-			modifier = {
-				factor = 1.1
-				date > "2004.1.1"
-			}
-
-			modifier = {
-				factor = 1.1
-				date > "2006.1.1"
-			}
-		}
-
-		categories = {
-			armor
-			mio_cat_tech_all_armor_and_modules
-			cat_heavy_armor
-			mio_cat_tech_heavy_armor_and_modules
-		}
-		special_project_specialization = { specialization_land }
+		categories = { armor }
 	}
 
 	sp_armored_lc_weapon_fire_control_tech = {
-		allow_branch = {
-			 has_dlc = "Gotterdammerung"
-		}
-
-		allow = {
-			ROOT = {
-				is_special_project_completed = sp:sp_land_land_cruiser
-			}
-		}
-
-		is_special_project_tech = yes
-
-		land_cruiser = {
-			breakthrough = 0.1
-			defense = 0.1
-		}
-
-		research_cost = 1
+		allow = { always = no }
+		research_cost = 1.0
 		start_year = 2006
-
-		folder = {
-			name = nsb_armour_folder
-			position = { x = 9 y = @1945 }
-		}
-		folder = {
-			name = prc_nsb_armour_folder
-			position = { x = 9 y = @1945 }
-		}
-
-		folder = {
-			name = armour_folder
-			position = { x = 9 y = @1945 }
-		}
-		folder = {
-			name = prc_armour_folder
-			position = { x = 9 y = @1945 }
-		}
-
-		show_effect_as_desc = yes
-		ai_will_do = {
-			factor = 1
-
-			modifier = {
-				factor = 2
-				is_major = yes
-			}
-			modifier = {
-				has_war = yes
-				factor = 2
-			}
-
-			modifier = {
-				factor = 1.1
-				date > "2004.1.1"
-			}
-
-			modifier = {
-				factor = 1.1
-				date > "2006.1.1"
-			}
-		}
-
-		categories = {
-			armor
-			mio_cat_tech_all_armor_and_modules
-			cat_heavy_armor
-			mio_cat_tech_heavy_armor_and_modules
-		}
-		special_project_specialization = { specialization_land }
+		categories = { armor }
 	}
 
 	sp_armored_lc_high_impact_obliterator_cannon_tech = {
-		allow_branch = {
-			 has_dlc = "Gotterdammerung"
-		}
-
-		allow = {
-			ROOT = {
-				is_special_project_completed = sp:sp_land_land_cruiser
-			}
-		}
-
-		is_special_project_tech = yes
-
-		research_cost = 1
+		allow = { always = no }
+		enable_equipment_modules = { lc_high_impact_obliterator_cannon }
+		research_cost = 1.0
 		start_year = 2002
-
-		folder = {
-			name = nsb_armour_folder
-			position = { x = 13 y = @1943 }
-		}
-		folder = {
-			name = prc_nsb_armour_folder
-			position = { x = 13 y = @1943 }
-		}
-
-		enable_equipment_modules = {
-			lc_high_impact_obliterator_cannon
-		}
-
-		show_effect_as_desc = yes
-		ai_will_do = {
-			factor = 1
-
-			modifier = {
-				factor = 2
-				is_major = yes
-			}
-			modifier = {
-				has_war = yes
-				factor = 2
-			}
-
-			modifier = {
-				factor = 1.1
-				date > "2004.1.1"
-			}
-
-			modifier = {
-				factor = 1.1
-				date > "2006.1.1"
-			}
-		}
-
-		categories = {
-			armor
-			mio_cat_tech_all_armor_and_modules
-			cat_heavy_armor
-			mio_cat_tech_heavy_armor_and_modules
-		}
-		special_project_specialization = { specialization_land }
+		categories = { armor }
 	}
 
-
-	# === MS98 EXPANDED TECHS START ===
 	ms98_arm_active_protection = {
-		research_cost = 2
+		allow = { always = no }
+		research_cost = 2.0
 		start_year = 2006
-
-		category_all_armor = {
-			defense = 0.12
-			armor_value = 0.12
-		}
-
-		folder = {
-			name = nsb_armour_folder
-			position = { x = 3 y = 13 }
-		}
-		folder = {
-			name = prc_nsb_armour_folder
-			position = { x = 3 y = 13 }
-		}
-		categories = {
-			armor
-			mio_cat_tech_all_armor_and_modules
-		}
-		ai_will_do = { factor = 3 }
-	}
-
-	ms98_arm_hybrid_powerpack = {
-		research_cost = 2.5
-		start_year = 2008
-
-		category_all_armor = {
-			maximum_speed = 0.10
-			reliability = 0.08
-			breakthrough = 0.10
-		}
-
-		path = {
-			leads_to_tech = ms98_arm_gen4_mbt_net
-			research_cost_coeff = 1
-		}
-
-		folder = {
-			name = nsb_armour_folder
-			position = { x = 2 y = 14 }
-		}
-		folder = {
-			name = prc_nsb_armour_folder
-			position = { x = 2 y = 14 }
-		}
-		categories = {
-			armor
-			mio_cat_tech_all_armor_and_modules
-		}
-		ai_will_do = { factor = 3 }
+		categories = { armor }
 	}
 
 	ms98_arm_gen4_mbt_net = {
-		enable_equipments = {
-			modern_tank_chassis_2
-		}
+		allow = { always = no }
 		research_cost = 2.5
 		start_year = 2009
-
-		category_all_armor = {
-			hard_attack = 0.15
-			soft_attack = 0.12
-			breakthrough = 0.15
-		}
-		ms98_ugv_assault_battalion = {
-			hard_attack = 0.15
-			breakthrough = 0.15
-			armor_value = 0.15
-		}
-
-		path = {
-			leads_to_tech = ms98_arm_unmanned_mbt_2010
-			research_cost_coeff = 1
-		}
-		folder = {
-			name = nsb_armour_folder
-			position = { x = 2 y = 16 }
-		}
-		folder = {
-			name = prc_nsb_armour_folder
-			position = { x = 2 y = 16 }
-		}
-		categories = {
-			armor
-			mio_cat_tech_all_armor_and_modules
-		}
-		ai_will_do = { factor = 3 }
-	}
-	# === MS98 EXPANDED TECHS END ===
-
-
-	ms98_arm_unmanned_mbt_2010 = {
-		enable_equipments = {
-			modern_tank_chassis_3
-		}
-		research_cost = 2.5
-		start_year = 2010
-
-		category_all_armor = {
-			hard_attack = 0.15
-			soft_attack = 0.12
-			breakthrough = 0.15
-		}
-		ms98_ugv_assault_battalion = {
-			hard_attack = 0.15
-			breakthrough = 0.15
-			armor_value = 0.15
-		}
-
-		folder = {
-			name = nsb_armour_folder
-			position = { x = 2 y = 18 }
-		}
-		folder = {
-			name = prc_nsb_armour_folder
-			position = { x = 2 y = 18 }
-		}
-		categories = {
-			armor
-			mio_cat_tech_all_armor_and_modules
-		}
-		ai_will_do = {
-			base = 2
-		}
+		categories = { armor }
 	}
 }

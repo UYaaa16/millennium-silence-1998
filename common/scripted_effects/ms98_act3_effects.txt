@@ -1064,13 +1064,54 @@ ms98_act3_shatter_china_d4 = {
 				limit = { country_exists = MAN }
 				MAN = {
 					set_capital = { state = 716 }
-					set_cosmetic_tag = MS98_D4_MAN
+					# Russia takes the Northeast under trusteeship: MAN becomes a Russian puppet
+					if = {
+						limit = { country_exists = SOV }
+						set_cosmetic_tag = MS98_D4_MAN_RUS
+						SOV = { puppet = MAN }
+						add_dynamic_modifier = { modifier = ms98_d4_rus_trusteeship_dm }
+					}
+					else = { set_cosmetic_tag = MS98_D4_MAN }
 					set_politics = { ruling_party = neutrality elections_allowed = no }
 					if = { limit = { has_character = ms98_d4_MAN_leader } promote_character = ms98_d4_MAN_leader }
 					add_manpower = 120000
 					add_equipment_to_stockpile = { type = infantry_equipment amount = 12000 }
 					ms98_act3_spawn_warlord_garrison = yes
 				}
+			}
+
+			# 1b. MEN (MS98_D4_MEN_MON): Mongolian Inner Mongolia Trusteeship - Inner Mongolia under a Mongolian puppet
+			#     (falls back to the North China authority if Mongolia is gone)
+			every_state = {
+				limit = {
+					is_owned_by = PRC
+					state = 621
+				}
+				add_core_of = PRC
+				if = {
+					limit = { country_exists = MON }
+					add_core_of = MEN
+					add_claim_by = MON
+					MEN = { transfer_state = PREV }
+				}
+				else = {
+					add_core_of = SHX
+					SHX = { transfer_state = PREV }
+				}
+			}
+			if = {
+				limit = { country_exists = MEN country_exists = MON }
+				MEN = {
+					set_capital = { state = 621 }
+					set_cosmetic_tag = MS98_D4_MEN_MON
+					set_politics = { ruling_party = neutrality elections_allowed = no }
+					if = { limit = { has_character = ms98_d4_MEN_leader } promote_character = ms98_d4_MEN_leader }
+					add_dynamic_modifier = { modifier = ms98_d4_mon_trusteeship_dm }
+					add_manpower = 40000
+					add_equipment_to_stockpile = { type = infantry_equipment amount = 6000 }
+					ms98_act3_spawn_warlord_garrison = yes
+				}
+				MON = { puppet = MEN }
 			}
 
 			# 2. GXC (MS98_D4_GXC): Southeast Coastal Free Trade League
@@ -1123,7 +1164,7 @@ ms98_act3_shatter_china_d4 = {
 			every_state = {
 				limit = {
 					is_owned_by = PRC
-					OR = { state = 597 state = 608 state = 609 state = 614 state = 615 state = 621 }
+					OR = { state = 597 state = 608 state = 609 state = 614 state = 615 }
 				}
 				add_core_of = PRC
 				add_core_of = SHX

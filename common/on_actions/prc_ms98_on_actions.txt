@@ -56,20 +56,12 @@ on_actions = {
 						iw_medium_airframe = 1
 						iw_large_airframe = 1
 						early_bombs = 1
-						armor_piercing_bombs = 1
 						air_torpedoe_1 = 1
 						aa_lmg = 1
 						engines_1 = 1
-						engines_2 = 1
-						range_improvements = 1
+						survivability_studies = 1
+						ms98_air_p1_var_sweep = 1
 						aircraft_construction = 1
-					}
-					if = {
-						limit = { has_dlc = "La Resistance" }
-						set_technology = {
-							popup = no
-							photo_reconnaisance = 1
-						}
 					}
 				}
 				else = {
@@ -102,19 +94,20 @@ on_actions = {
 					set_technology = {
 						popup = no
 						gwtank_chassis = 1
-						basic_light_tank_chassis = 1
-						improved_light_tank_chassis = 1
 						basic_heavy_tank_chassis = 1
+						ms98_arm_mfg_1 = 1
 						armor_tech_1 = 1
 						engine_tech_1 = 1
+					}
+					if = {
+						limit = { NOT = { has_idea = ms98_arm_mfg_1_idea } }
+						add_ideas = ms98_arm_mfg_1_idea
 					}
 				}
 				else = {
 					set_technology = {
 						popup = no
 						gwtank = 1
-						basic_light_tank = 1
-						improved_light_tank = 1
 						basic_heavy_tank = 1
 					}
 				}
@@ -242,15 +235,6 @@ on_actions = {
 					set_technology = {
 						popup = no
 						basic_medium_tank = 1
-					}
-				}
-				if = {
-					limit = { has_dlc = "By Blood Alone" }
-					set_technology = {
-						popup = no
-						aa_hmg = 1
-						aa_cannon_1 = 1
-						survivability_studies = 1
 					}
 				}
 				if = {
