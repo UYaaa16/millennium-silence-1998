@@ -36,10 +36,27 @@ ms98_act3_cleanup_war1_spirits = {
 			limit = { has_idea = ms98_fsbj_8for1_nato_attrition_idea }
 			remove_ideas = ms98_fsbj_8for1_nato_attrition_idea
 		}
+		if = {
+			limit = { has_idea = ms98_nato_endless_war_idea }
+			remove_ideas = ms98_nato_endless_war_idea
+		}
 	}
 	if = {
 		limit = { country_exists = PRC }
-		PRC = { ms98_pw_unlock_templates = yes }
+		PRC = {
+			ms98_pw_unlock_templates = yes
+			if = {
+				limit = { has_idea = ms98_prc_chongqing_bastion_idea }
+				remove_ideas = ms98_prc_chongqing_bastion_idea
+			}
+			if = {
+				limit = {
+					has_country_flag = ms98_prc_chongqing_resistance
+					608 = { is_owned_by = PRC }
+				}
+				set_capital = { state = 608 }
+			}
+		}
 	}
 }
 
@@ -460,6 +477,24 @@ ms98_war1_update_nato_metrics = {
 			NOT = { controls_state = 716 }
 		}
 		set_variable = { global.ms98_war1_defeat_line_pct = 38 }
+	}
+	if = {
+		limit = { has_country_flag = ms98_prc_chongqing_resistance }
+		set_variable = { global.ms98_war1_defeat_line_pct = 88 }
+		every_country = {
+			limit = {
+				OR = {
+					tag = USA
+					is_in_faction_with = USA
+				}
+				has_war_with = PRC
+				NOT = { tag = PRC }
+				NOT = { is_in_faction_with = PRC }
+				NOT = { is_subject_of = PRC }
+				NOT = { has_idea = ms98_nato_endless_war_idea }
+			}
+			add_ideas = ms98_nato_endless_war_idea
+		}
 	}
 	set_variable = { global.ms98_war1_defeat_progress_pct = global.ms98_war1_prc_surrender_pct }
 	divide_variable = { global.ms98_war1_defeat_progress_pct = global.ms98_war1_defeat_line_pct }
@@ -886,6 +921,86 @@ ms98_act3_snapshot_defeat_state = {
 			}
 			set_country_flag = ms98_defeat_snap_d3_ready
 		}
+	}
+}
+
+ms98_prc_enter_chongqing_resistance = {
+	if = {
+		limit = {
+			country_exists = PRC
+			NOT = { has_global_flag = ms98_war1_ended }
+			NOT = { has_country_flag = ms98_prc_chongqing_resistance }
+		}
+		PRC = {
+			set_country_flag = ms98_prc_chongqing_resistance
+			if = {
+				limit = { 1037 = { is_owned_and_controlled_by = PRC } }
+				set_capital = { state = 1037 }
+			}
+			else_if = {
+				limit = { 605 = { is_owned_and_controlled_by = PRC } }
+				set_capital = { state = 605 }
+			}
+			if = {
+				limit = { NOT = { has_idea = ms98_prc_chongqing_bastion_idea } }
+				add_ideas = ms98_prc_chongqing_bastion_idea
+			}
+			add_war_support = 0.10
+			add_political_power = 40
+			if = {
+				limit = { controls_state = 1037 }
+				1037 = {
+					add_extra_state_shared_building_slots = 3
+					add_building_construction = { type = arms_factory level = 2 instant_build = yes }
+					add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+					add_building_construction = { type = bunker level = 2 instant_build = yes province = 6999 }
+					add_building_construction = { type = bunker level = 2 instant_build = yes province = 1200 }
+					add_building_construction = { type = bunker level = 2 instant_build = yes province = 1202 }
+				}
+			}
+			if = {
+				limit = { controls_state = 605 }
+				605 = {
+					add_extra_state_shared_building_slots = 3
+					add_building_construction = { type = arms_factory level = 2 instant_build = yes }
+					add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+					add_building_construction = { type = bunker level = 2 instant_build = yes province = 4925 }
+					add_building_construction = { type = bunker level = 2 instant_build = yes province = 1203 }
+					add_building_construction = { type = bunker level = 2 instant_build = yes province = 1257 }
+				}
+			}
+			if = {
+				limit = { controls_state = 744 }
+				744 = {
+					add_extra_state_shared_building_slots = 2
+					add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+					add_building_construction = { type = bunker level = 2 instant_build = yes province = 7301 }
+				}
+			}
+			if = {
+				limit = { controls_state = 603 }
+				603 = {
+					add_extra_state_shared_building_slots = 1
+					add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+					add_building_construction = { type = bunker level = 2 instant_build = yes province = 4504 }
+				}
+			}
+			ms98_war1_update_nato_metrics = yes
+		}
+		every_country = {
+			limit = {
+				OR = {
+					tag = USA
+					is_in_faction_with = USA
+				}
+				NOT = { tag = PRC }
+				NOT = { is_in_faction_with = PRC }
+				NOT = { is_subject_of = PRC }
+				NOT = { has_idea = ms98_nato_endless_war_idea }
+			}
+			add_ideas = ms98_nato_endless_war_idea
+		}
+		news_event = { id = ms98_act3_news.10 hours = 4 }
 	}
 }
 

@@ -4,6 +4,7 @@ NDefines.NDiplomacy.TENSION_TIME_SCALE_START_DATE = "1998.1.1.12"
 NDefines.NRaids.NUCLEAR_BOMB_PRODUCTION_SCALE = 999999999.0
 NDefines.NRaids.THERMONUCLEAR_BOMB_PRODUCTION_SCALE = 999999999.0
 NDefines.NBuildings.MAX_SHARED_SLOTS = 64
+NDefines.NProduction.MAX_CIV_FACTORIES_PER_LINE = 25
 NDefines.NProduction.CAPITAL_SHIP_MAX_NAV_FACTORIES_PER_LINE = 50
 NDefines.NProduction.BASE_FACTORY_SPEED_MIL = 2.05
 NDefines.NProduction.POWERED_FACTORY_SPEED_MIL = 2.05
@@ -90,3 +91,9 @@ NDefines.NResistance.GARRISON_EQUIPMENT_DELIVERY_SPEED = 10.0           -- vanil
 NDefines.NSupply.RAILWAY_DISTANCE_FACTOR_FOR_REINFORCEMENT_SPEED = 0.1  -- vanilla 0.3  (1/3 railway distance time factor)
 NDefines.NSupply.TRUCK_DISTANCE_FACTOR_FOR_REINFORCEMENT_SPEED = 0.0033 -- vanilla 0.01 (1/3 truck distance time factor)
 NDefines.NSupply.NAVAL_DISTANCE_FACTOR_FOR_REINFORCEMENT_SPEED = 0.027  -- vanilla 0.08 (1/3 naval distance time factor)
+
+-- Modern air wing sizing (40 combat aircraft per wing, 20 strategic bombers per wing)
+NDefines.NAir.AIR_WING_AVERAGE_SIZE = 40                        -- vanilla 100 (matches 40-plane combat wing baseline)
+NDefines.NAir.ACE_WING_SIZE = 40                                -- vanilla 100 (keeps ace bonus scaling aligned to 40-plane wings)
+NDefines.NAir.AIR_SPOTTER_NORMALIZED_AIRWING_SIZE = 40          -- vanilla 100 (full 40-plane wing gives 100% detection efficiency)
+

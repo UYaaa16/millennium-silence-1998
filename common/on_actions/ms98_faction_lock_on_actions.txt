@@ -1,0 +1,64 @@
+# MS98: Block manual diplomatic faction inviting, joining, and creation for all countries.
+# Scripted add_to_faction / create_faction in focuses, events, decisions, and on_actions remain unaffected.
+on_actions = {
+	on_startup = {
+		effect = {
+			every_country = {
+				set_rule = {
+					can_join_factions = no
+					can_create_factions = no
+				}
+			}
+		}
+	}
+
+	on_weekly = {
+		effect = {
+			if = {
+				limit = {
+					OR = {
+						has_rule = can_join_factions
+						has_rule = can_create_factions
+					}
+				}
+				set_rule = {
+					can_join_factions = no
+					can_create_factions = no
+				}
+			}
+		}
+	}
+
+	on_release_as_free = {
+		effect = {
+			ROOT = {
+				set_rule = {
+					can_join_factions = no
+					can_create_factions = no
+				}
+			}
+		}
+	}
+
+	on_release_as_puppet = {
+		effect = {
+			ROOT = {
+				set_rule = {
+					can_join_factions = no
+					can_create_factions = no
+				}
+			}
+		}
+	}
+
+	on_civil_war_end = {
+		effect = {
+			ROOT = {
+				set_rule = {
+					can_join_factions = no
+					can_create_factions = no
+				}
+			}
+		}
+	}
+}

@@ -478,4 +478,205 @@ ms98_war1_theater_category = {
 			factor = 0
 		}
 	}
+
+	# === 陪都抗战：四川盆地与西部山地防御决议 ===
+	ms98_chongqing_fortify_western_passes = {
+		icon = GFX_decision_generic_construction
+		allowed = { tag = PRC }
+		visible = {
+			has_country_flag = ms98_prc_chongqing_resistance
+			NOT = { has_global_flag = ms98_war1_ended }
+			has_war_with = USA
+		}
+		available = {
+			OR = {
+				controls_state = 1037
+				controls_state = 605
+			}
+		}
+		cost = 25
+		days_remove = 14
+		fire_only_once = yes
+
+		remove_effect = {
+			if = {
+				limit = { controls_state = 1037 }
+				1037 = {
+					add_building_construction = { type = infrastructure level = 1 instant_build = yes }
+					add_building_construction = { type = bunker level = 2 instant_build = yes province = 6999 }
+					add_building_construction = { type = bunker level = 2 instant_build = yes province = 1200 }
+					add_building_construction = { type = bunker level = 2 instant_build = yes province = 1202 }
+				}
+			}
+			if = {
+				limit = { controls_state = 605 }
+				605 = {
+					add_building_construction = { type = infrastructure level = 1 instant_build = yes }
+					add_building_construction = { type = bunker level = 2 instant_build = yes province = 4925 }
+					add_building_construction = { type = bunker level = 2 instant_build = yes province = 1203 }
+					add_building_construction = { type = bunker level = 2 instant_build = yes province = 1257 }
+					add_building_construction = { type = bunker level = 2 instant_build = yes province = 1367 }
+					add_building_construction = { type = bunker level = 2 instant_build = yes province = 1383 }
+				}
+			}
+			if = {
+				limit = { controls_state = 744 }
+				744 = {
+					add_building_construction = { type = bunker level = 2 instant_build = yes province = 7301 }
+					add_building_construction = { type = bunker level = 2 instant_build = yes province = 20088 }
+					add_building_construction = { type = bunker level = 2 instant_build = yes province = 1567 }
+				}
+			}
+			if = {
+				limit = { controls_state = 603 }
+				603 = {
+					add_building_construction = { type = bunker level = 2 instant_build = yes province = 4504 }
+					add_building_construction = { type = bunker level = 2 instant_build = yes province = 1469 }
+					add_building_construction = { type = bunker level = 2 instant_build = yes province = 1474 }
+				}
+			}
+			if = {
+				limit = { controls_state = 325 }
+				325 = {
+					add_building_construction = { type = bunker level = 2 instant_build = yes province = 1319 }
+					add_building_construction = { type = bunker level = 2 instant_build = yes province = 7965 }
+					add_building_construction = { type = bunker level = 2 instant_build = yes province = 1497 }
+				}
+			}
+			if = {
+				limit = { controls_state = 283 }
+				283 = {
+					add_building_construction = { type = bunker level = 2 instant_build = yes province = 2022 }
+					add_building_construction = { type = bunker level = 2 instant_build = yes province = 7971 }
+				}
+			}
+		}
+
+		ai_will_do = {
+			factor = 0
+		}
+	}
+
+	ms98_chongqing_mountain_militia = {
+		icon = GFX_decision_generic_army_support
+		allowed = { tag = PRC }
+		visible = {
+			has_country_flag = ms98_prc_chongqing_resistance
+			NOT = { has_global_flag = ms98_war1_ended }
+			has_war_with = USA
+		}
+		available = {
+			OR = {
+				controls_state = 1037
+				controls_state = 605
+			}
+		}
+		custom_cost_trigger = {
+			has_political_power > 24
+			command_power > 24
+		}
+		custom_cost_text = ms98_chongqing_pp25_cp25_cost
+		days_remove = 10
+		fire_only_once = yes
+
+		complete_effect = {
+			hidden_effect = {
+				add_political_power = -25
+				add_command_power = -25
+			}
+		}
+
+		remove_effect = {
+			if = {
+				limit = { NOT = { has_template = "西南山地守备师" } }
+				division_template = {
+					name = "西南山地守备师"
+					is_locked = yes
+					regiments = {
+						mountaineers = { x = 0 y = 0 }
+						mountaineers = { x = 0 y = 1 }
+						mountaineers = { x = 0 y = 2 }
+						mountaineers = { x = 1 y = 0 }
+						mountaineers = { x = 1 y = 1 }
+						mountaineers = { x = 1 y = 2 }
+					}
+					support = {
+						engineer = { x = 0 y = 0 }
+						artillery = { x = 0 y = 1 }
+						anti_air = { x = 0 y = 2 }
+					}
+				}
+			}
+			if = {
+				limit = {
+					controls_state = 1037
+					controls_state = 605
+				}
+				1037 = {
+					create_unit = {
+						division = "division_template = \"西南山地守备师\" start_experience_factor = 0.40 start_equipment_factor = 0.90 start_manpower_factor = 1.0"
+						owner = PRC
+						allow_spawning_on_enemy_provs = no
+						count = 4
+					}
+				}
+				605 = {
+					create_unit = {
+						division = "division_template = \"西南山地守备师\" start_experience_factor = 0.40 start_equipment_factor = 0.90 start_manpower_factor = 1.0"
+						owner = PRC
+						allow_spawning_on_enemy_provs = no
+						count = 4
+					}
+				}
+			}
+			else_if = {
+				limit = { controls_state = 1037 }
+				1037 = {
+					create_unit = {
+						division = "division_template = \"西南山地守备师\" start_experience_factor = 0.40 start_equipment_factor = 0.90 start_manpower_factor = 1.0"
+						owner = PRC
+						allow_spawning_on_enemy_provs = no
+						count = 8
+					}
+				}
+			}
+			else_if = {
+				limit = { controls_state = 605 }
+				605 = {
+					create_unit = {
+						division = "division_template = \"西南山地守备师\" start_experience_factor = 0.40 start_equipment_factor = 0.90 start_manpower_factor = 1.0"
+						owner = PRC
+						allow_spawning_on_enemy_provs = no
+						count = 8
+					}
+				}
+			}
+		}
+
+		ai_will_do = {
+			factor = 0
+		}
+	}
+
+	ms98_chongqing_accept_peace_late = {
+		icon = GFX_decision_generic_prepare_civil_war
+		allowed = { tag = PRC }
+		visible = {
+			has_country_flag = ms98_prc_chongqing_resistance
+			NOT = { has_global_flag = ms98_war1_ended }
+			has_war_with = USA
+		}
+		available = { always = yes }
+		cost = 0
+		fire_only_once = yes
+
+		complete_effect = {
+			custom_effect_tooltip = ms98_chongqing_accept_peace_tt
+			ms98_trigger_war1_prc_defeat = yes
+		}
+
+		ai_will_do = {
+			factor = 0
+		}
+	}
 }

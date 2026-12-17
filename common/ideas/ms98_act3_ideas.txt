@@ -456,5 +456,53 @@ ideas = {
 				army_core_defence_factor = 0.05
 			}
 		}
+
+		ms98_prc_chongqing_bastion_idea = {
+			picture = ms98_asian_anchor_idea
+			removal_cost = -1
+			allowed = { always = yes }
+			modifier = {
+				surrender_limit = 0.25
+				army_core_defence_factor = 0.18
+				dig_in_speed_factor = 0.25
+				max_dig_in = 5
+				supply_consumption_factor = -0.15
+				army_org_regain = 0.12
+				terrain_penalty_reduction = 0.15
+				land_bunker_effectiveness_factor = 0.15
+				production_speed_bunker_factor = 0.30
+			}
+		}
+
+		ms98_nato_endless_war_idea = {
+			picture = ms98_fsbj_ew_blindness_idea
+			removal_cost = -1
+			allowed = { always = yes }
+			cancel = {
+				OR = {
+					has_global_flag = ms98_war1_ended
+					PRC = { NOT = { has_country_flag = ms98_prc_chongqing_resistance } }
+					tag = PRC
+					is_in_faction_with = PRC
+					is_subject_of = PRC
+					AND = {
+						NOT = { tag = USA }
+						NOT = { is_in_faction_with = USA }
+					}
+				}
+			}
+			modifier = {
+				war_support_weekly = -0.004
+				stability_weekly = -0.002
+				war_support_factor = -0.15
+				stability_factor = -0.10
+				political_power_factor = -0.15
+				consumer_goods_factor = 0.12
+				attrition = 0.20
+				supply_consumption_factor = 0.20
+				army_morale_factor = -0.15
+				army_attack_factor = -0.10
+			}
+		}
 	}
 }

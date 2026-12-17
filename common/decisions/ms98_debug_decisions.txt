@@ -2,6 +2,264 @@
 # Millennium Silence 1998 - Modular Debug Control Center
 # ==============================================================================
 
+ms98_debug_latest_category = {
+	ms98_dbg_west_dev_open = {
+		icon = GFX_decision_generic_industry
+		visible = {
+			is_ai = no
+			tag = PRC
+			OR = {
+				is_debug = yes
+				has_global_flag = ms98_debug_panel_enabled
+			}
+		}
+		available = { always = yes }
+		cost = 0
+		days_re_enable = 0
+		complete_effect = {
+			PRC = {
+				if = {
+					limit = { NOT = { has_completed_focus = PRC_ms98_western_development_proposal } }
+					complete_national_focus = PRC_ms98_western_development_proposal
+				}
+				ms98_wd_unlock = yes
+				add_to_variable = { ms98_treasury = 300 }
+				ms98_econ_recalculate = yes
+				set_country_flag = ms98_wd_open
+				ms98_wd_recalc = yes
+			}
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	ms98_dbg_west_dev_boost_tick = {
+		icon = GFX_decision_generic_operation
+		visible = {
+			is_ai = no
+			tag = PRC
+			OR = {
+				is_debug = yes
+				has_global_flag = ms98_debug_panel_enabled
+			}
+		}
+		available = { always = yes }
+		cost = 0
+		days_re_enable = 0
+		complete_effect = {
+			PRC = {
+				ms98_wd_unlock = yes
+				add_to_variable = { ms98_wd_intel = 200 }
+				add_to_variable = { ms98_treasury = 500 }
+				ms98_econ_recalculate = yes
+				ms98_wd_monthly_tick = yes
+				ms98_wd_recalc = yes
+			}
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	ms98_dbg_west_dev_events_menu = {
+		icon = GFX_decision_generic_political_discourse
+		visible = {
+			is_ai = no
+			tag = PRC
+			OR = {
+				is_debug = yes
+				has_global_flag = ms98_debug_panel_enabled
+			}
+		}
+		available = { always = yes }
+		cost = 0
+		days_re_enable = 0
+		complete_effect = {
+			PRC = { country_event = { id = ms98_debug.40 } }
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	ms98_dbg_chongqing_choice_event = {
+		icon = GFX_decision_generic_prepare_civil_war
+		visible = {
+			is_ai = no
+			OR = {
+				is_debug = yes
+				has_global_flag = ms98_debug_panel_enabled
+			}
+		}
+		available = { always = yes }
+		cost = 0
+		days_re_enable = 0
+		complete_effect = {
+			clr_global_flag = ms98_war1_ended
+			PRC = {
+				clr_country_flag = ms98_prc_chongqing_resistance
+				country_event = { id = ms98_act3.70 }
+			}
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	ms98_dbg_chongqing_enter_now = {
+		icon = GFX_decision_generic_fortification
+		visible = {
+			is_ai = no
+			OR = {
+				is_debug = yes
+				has_global_flag = ms98_debug_panel_enabled
+			}
+		}
+		available = { always = yes }
+		cost = 0
+		days_re_enable = 0
+		complete_effect = {
+			clr_global_flag = ms98_war1_ended
+			PRC = {
+				clr_country_flag = ms98_prc_chongqing_resistance
+			}
+			ms98_prc_enter_chongqing_resistance = yes
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	ms98_dbg_chongqing_reset = {
+		icon = GFX_decision_generic_welfare
+		visible = {
+			is_ai = no
+			OR = {
+				is_debug = yes
+				has_global_flag = ms98_debug_panel_enabled
+			}
+		}
+		available = { always = yes }
+		cost = 0
+		days_re_enable = 0
+		complete_effect = {
+			PRC = {
+				clr_country_flag = ms98_prc_chongqing_resistance
+				if = {
+					limit = { has_idea = ms98_prc_chongqing_bastion_idea }
+					remove_ideas = ms98_prc_chongqing_bastion_idea
+				}
+				if = {
+					limit = { 608 = { is_owned_and_controlled_by = PRC } }
+					set_capital = { state = 608 }
+				}
+			}
+			every_country = {
+				limit = { has_idea = ms98_nato_endless_war_idea }
+				remove_ideas = ms98_nato_endless_war_idea
+			}
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	ms98_dbg_sov_red_enter_act2 = {
+		icon = GFX_decision_generic_nationalism
+		visible = {
+			is_ai = no
+			OR = {
+				is_debug = yes
+				has_global_flag = ms98_debug_panel_enabled
+			}
+		}
+		available = { country_exists = SOV }
+		cost = 0
+		days_re_enable = 0
+		complete_effect = {
+			set_global_flag = ms98_rus_cw_ended
+			SOV = {
+				set_politics = {
+					ruling_party = communism
+					elections_allowed = no
+				}
+				set_cosmetic_tag = MS98_SOV_SECOND_COMMUNIST
+				clr_country_flag = ms98_sov_red_era_returned_fired
+				add_political_power = 300
+				country_event = { id = ms98_rus_red.1 }
+			}
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	ms98_dbg_sov_red_euro_struggle = {
+		icon = GFX_decision_generic_army_support
+		visible = {
+			is_ai = no
+			OR = {
+				is_debug = yes
+				has_global_flag = ms98_debug_panel_enabled
+			}
+		}
+		available = { country_exists = SOV }
+		cost = 0
+		days_re_enable = 0
+		complete_effect = {
+			SOV = {
+				ms98_red_euro_open_struggle = yes
+				add_political_power = 300
+			}
+			country_event = { id = ms98_debug.41 }
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	ms98_dbg_edp_form_and_east = {
+		icon = GFX_decision_generic_political_discourse
+		visible = {
+			is_ai = no
+			OR = {
+				is_debug = yes
+				has_global_flag = ms98_debug_panel_enabled
+			}
+		}
+		available = { always = yes }
+		cost = 0
+		days_re_enable = 0
+		complete_effect = {
+			set_global_flag = ms98_eu_vigilance_init
+			set_variable = { var = global.ms98_eu_vigilance value = 85 }
+			ms98_eu_vigilance_check = yes
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	ms98_dbg_city_fall_menu = {
+		icon = GFX_decision_generic_ignite_civil_war
+		visible = {
+			is_ai = no
+			OR = {
+				is_debug = yes
+				has_global_flag = ms98_debug_panel_enabled
+			}
+		}
+		available = { always = yes }
+		cost = 0
+		days_re_enable = 0
+		complete_effect = {
+			country_event = { id = ms98_debug.42 }
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	ms98_dbg_modern_systems_menu = {
+		icon = GFX_decision_generic_research
+		visible = {
+			is_ai = no
+			OR = {
+				is_debug = yes
+				has_global_flag = ms98_debug_panel_enabled
+			}
+		}
+		available = { always = yes }
+		cost = 0
+		days_re_enable = 0
+		complete_effect = {
+			country_event = { id = ms98_debug.43 }
+		}
+		ai_will_do = { factor = 0 }
+	}
+}
+
 ms98_debug_map_category = {
 	ms98_dbg_map_take_outer_manchuria = {
 		icon = GFX_decision_generic_nationalism
@@ -299,6 +557,39 @@ ms98_debug_sandbox_category = {
 			else = {
 				add_equipment_to_stockpile = { type = medium_tank_equipment_1 amount = 600 producer = PRC }
 			}
+		}
+
+		ai_will_do = { factor = 0 }
+	}
+
+	ms98_dbg_sandbox_modern_arsenal = {
+		icon = GFX_decision_generic_army_support
+
+		visible = {
+			is_ai = no
+			OR = {
+				is_debug = yes
+				has_global_flag = ms98_debug_panel_enabled
+			}
+		}
+
+		available = {
+			always = yes
+		}
+
+		cost = 0
+		days_re_enable = 0
+
+		complete_effect = {
+			add_equipment_to_stockpile = { type = mechanized_equipment_1 amount = 500 }
+			add_equipment_to_stockpile = { type = mechanized_equipment_3 amount = 300 }
+			add_equipment_to_stockpile = { type = amphibious_mechanized_equipment_1 amount = 200 }
+			add_equipment_to_stockpile = { type = ms98_atgm_equipment_1 amount = 800 }
+			add_equipment_to_stockpile = { type = anti_air_equipment_1 amount = 800 }
+			add_equipment_to_stockpile = { type = rocket_artillery_equipment_1 amount = 500 }
+			add_equipment_to_stockpile = { type = ms98_ugv_equipment_1 amount = 300 }
+			add_equipment_to_stockpile = { type = ms98_uav_equipment_1 amount = 400 }
+			add_equipment_to_stockpile = { type = train_equipment_1 amount = 100 }
 		}
 
 		ai_will_do = { factor = 0 }
@@ -1556,90 +1847,6 @@ ms98_debug_routes_category = {
 }
 
 ms98_debug_new_systems_category = {
-	ms98_dbg_tw_a2ad_ready = {
-		icon = GFX_decision_generic_operation
-		visible = {
-			is_ai = no
-			OR = {
-				is_debug = yes
-				has_global_flag = ms98_debug_panel_enabled
-			}
-		}
-		available = { always = yes }
-		cost = 0
-		days_re_enable = 0
-		complete_effect = {
-			PRC = {
-				set_variable = { var = ms98_tw_a2ad_prep value = 4 }
-				set_country_flag = ms98_tw_dec_df_a2ad_done
-				set_country_flag = ms98_tw_dec_strait_mining_done
-				set_country_flag = ms98_tw_dec_civilian_roro_done
-				set_country_flag = ms98_tw_dec_sead_air_corridor_done
-				add_equipment_to_stockpile = { type = convoy amount = 200 producer = PRC }
-				add_mines = { region = 76 amount = 550 }
-				add_timed_idea = { idea = ms98_tw_roro_sealift_idea days = 180 }
-				add_timed_idea = { idea = ms98_tw_shore_anti_ship_idea days = 180 }
-				country_event = { id = ms98_tw_a2ad.1 }
-			}
-		}
-		ai_will_do = { factor = 0 }
-	}
-
-	ms98_dbg_varyag_start = {
-		icon = GFX_decision_generic_construction
-		visible = {
-			is_ai = no
-			OR = {
-				is_debug = yes
-				has_global_flag = ms98_debug_panel_enabled
-			}
-		}
-		available = { always = yes }
-		cost = 0
-		days_re_enable = 0
-		complete_effect = {
-			PRC = {
-				clr_country_flag = ms98_varyag_purchased
-				clr_country_flag = ms98_varyag_departed
-				clr_country_flag = ms98_varyag_bosphorus_blocked
-				clr_country_flag = ms98_varyag_bosphorus_cleared
-				clr_country_flag = ms98_varyag_aegean_saved
-				clr_country_flag = ms98_varyag_arrived_dalian
-				clr_country_flag = ms98_varyag_commissioned
-				set_country_flag = ms98_varyag_chain_started
-				country_event = { id = ms98_varyag.1 }
-			}
-		}
-		ai_will_do = { factor = 0 }
-	}
-
-	ms98_dbg_varyag_instant_liaoning = {
-		icon = GFX_decision_generic_industry
-		visible = {
-			is_ai = no
-			OR = {
-				is_debug = yes
-				has_global_flag = ms98_debug_panel_enabled
-			}
-		}
-		available = { always = yes }
-		cost = 0
-		days_re_enable = 0
-		complete_effect = {
-			PRC = {
-				set_country_flag = ms98_varyag_chain_started
-				set_country_flag = ms98_varyag_purchased
-				set_country_flag = ms98_varyag_departed
-				set_country_flag = ms98_varyag_bosphorus_cleared
-				set_country_flag = ms98_varyag_aegean_saved
-				set_country_flag = ms98_varyag_arrived_dalian
-				set_country_flag = ms98_varyag_commissioned
-				country_event = { id = ms98_varyag.6 }
-			}
-		}
-		ai_will_do = { factor = 0 }
-	}
-
 	ms98_dbg_cw_init_all = {
 		icon = GFX_decision_generic_nationalism
 		visible = {
@@ -2089,6 +2296,92 @@ ms98_debug_new_systems_category = {
 					mark_focus_tree_layout_dirty = yes
 					change_tag_from = ROOT
 				}
+			}
+		}
+		ai_will_do = { factor = 0 }
+	}
+}
+
+ms98_debug_regional_category = {
+	ms98_dbg_tw_a2ad_ready = {
+		icon = GFX_decision_generic_operation
+		visible = {
+			is_ai = no
+			OR = {
+				is_debug = yes
+				has_global_flag = ms98_debug_panel_enabled
+			}
+		}
+		available = { always = yes }
+		cost = 0
+		days_re_enable = 0
+		complete_effect = {
+			PRC = {
+				set_variable = { var = ms98_tw_a2ad_prep value = 4 }
+				set_country_flag = ms98_tw_dec_df_a2ad_done
+				set_country_flag = ms98_tw_dec_strait_mining_done
+				set_country_flag = ms98_tw_dec_civilian_roro_done
+				set_country_flag = ms98_tw_dec_sead_air_corridor_done
+				add_equipment_to_stockpile = { type = convoy amount = 200 producer = PRC }
+				add_mines = { region = 76 amount = 550 }
+				add_timed_idea = { idea = ms98_tw_roro_sealift_idea days = 180 }
+				add_timed_idea = { idea = ms98_tw_shore_anti_ship_idea days = 180 }
+				country_event = { id = ms98_tw_a2ad.1 }
+			}
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	ms98_dbg_varyag_start = {
+		icon = GFX_decision_generic_construction
+		visible = {
+			is_ai = no
+			OR = {
+				is_debug = yes
+				has_global_flag = ms98_debug_panel_enabled
+			}
+		}
+		available = { always = yes }
+		cost = 0
+		days_re_enable = 0
+		complete_effect = {
+			PRC = {
+				clr_country_flag = ms98_varyag_purchased
+				clr_country_flag = ms98_varyag_departed
+				clr_country_flag = ms98_varyag_bosphorus_blocked
+				clr_country_flag = ms98_varyag_bosphorus_cleared
+				clr_country_flag = ms98_varyag_aegean_saved
+				clr_country_flag = ms98_varyag_arrived_dalian
+				clr_country_flag = ms98_varyag_commissioned
+				set_country_flag = ms98_varyag_chain_started
+				country_event = { id = ms98_varyag.1 }
+			}
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	ms98_dbg_varyag_instant_liaoning = {
+		icon = GFX_decision_generic_industry
+		visible = {
+			is_ai = no
+			OR = {
+				is_debug = yes
+				has_global_flag = ms98_debug_panel_enabled
+			}
+		}
+		available = { always = yes }
+		cost = 0
+		days_re_enable = 0
+		complete_effect = {
+			PRC = {
+				set_country_flag = ms98_varyag_chain_started
+				set_country_flag = ms98_varyag_purchased
+				set_country_flag = ms98_varyag_departed
+				set_country_flag = ms98_varyag_bosphorus_cleared
+				set_country_flag = ms98_varyag_aegean_saved
+				set_country_flag = ms98_varyag_arrived_dalian
+				set_country_flag = ms98_varyag_commissioned
+				country_event = { id = ms98_varyag.6 }
 			}
 		}
 		ai_will_do = { factor = 0 }

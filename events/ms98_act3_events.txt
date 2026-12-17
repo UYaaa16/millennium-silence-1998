@@ -857,3 +857,57 @@ news_event = {
 		trigger = { tag = SKK }
 	}
 }
+
+# ==============================================================================
+# 10. 第一战危局抉择：接受《渤海城下停战协定》或迁都重庆依托西部山地死战
+# ==============================================================================
+country_event = {
+	id = ms98_act3.70
+	title = ms98_act3.70.t
+	desc = ms98_act3.70.d
+	picture = GFX_report_event_ms98_fsbj_bohai_armistice
+
+	is_triggered_only = yes
+
+	# 选项 A：拒绝屈辱和约！迁都重庆，依托四川盆地与西部群山抗战到底
+	option = {
+		name = ms98_act3.70.a
+		trigger = {
+			OR = {
+				controls_state = 1037
+				controls_state = 605
+			}
+		}
+		ai_chance = { base = 0 }
+		custom_effect_tooltip = ms98_chongqing_resistance_tt
+		ms98_prc_enter_chongqing_resistance = yes
+	}
+
+	# 选项 B：接受停战条约，面对战后政局危局（进入 D1-D4 路线）
+	option = {
+		name = ms98_act3.70.b
+		ai_chance = { base = 100 }
+		custom_effect_tooltip = ms98_chongqing_accept_peace_tt
+		ms98_trigger_war1_prc_defeat = yes
+	}
+}
+
+# 全球新闻：北京当局拒绝停战并宣布国民政府与军委机关西迁重庆死守大后方
+news_event = {
+	id = ms98_act3_news.10
+	title = ms98_act3_news.10.t
+	desc = ms98_act3_news.10.d
+	picture = GFX_report_event_ms98_newsfit_fsbj_tank_advance
+	major = yes
+	is_triggered_only = yes
+
+	option = {
+		name = ms98_act3_news.10.a
+		trigger = { tag = PRC }
+	}
+	option = {
+		name = ms98_act3_news.10.b
+		trigger = { NOT = { tag = PRC } }
+	}
+}
+

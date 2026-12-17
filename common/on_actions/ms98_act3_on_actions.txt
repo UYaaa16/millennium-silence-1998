@@ -73,13 +73,15 @@ on_actions = {
 				ms98_nato_force_beachhead_sync = yes
 			}
 
-			# 1. War 1 Defeat Interception (prevents vanilla Game Over and enters Act III Defeat Routes)
+			# 1. War 1 Defeat Interception (offers player Chongqing relocation before entering Act III Defeat/D4)
 			if = {
 				limit = {
 					has_global_flag = ms98_fsbj_war_started
 					NOT = { has_global_flag = ms98_war1_ended }
 					PRC = {
 						has_war_with = USA
+						NOT = { has_country_flag = ms98_prc_chongqing_resistance }
+						NOT = { has_country_flag = ms98_war1_defeat_choice_offered }
 						OR = {
 							surrender_progress > 0.58
 							AND = {
@@ -87,6 +89,44 @@ on_actions = {
 								NOT = { controls_state = 608 }
 								NOT = { controls_state = 716 }
 							}
+						}
+					}
+				}
+				if = {
+					limit = {
+						PRC = {
+							is_ai = no
+							OR = {
+								controls_state = 1037
+								controls_state = 605
+							}
+						}
+					}
+					PRC = {
+						set_country_flag = ms98_war1_defeat_choice_offered
+						country_event = { id = ms98_act3.70 }
+					}
+				}
+				else = {
+					ms98_trigger_war1_prc_defeat = yes
+				}
+			}
+
+			# 1b. Chongqing Last-Stand Fallback: force defeat/D4 if both Chongqing (1037) & Sichuan (605) fall, or >88% surrender
+			if = {
+				limit = {
+					has_global_flag = ms98_fsbj_war_started
+					NOT = { has_global_flag = ms98_war1_ended }
+					PRC = {
+						has_war_with = USA
+						has_country_flag = ms98_prc_chongqing_resistance
+						OR = {
+							AND = {
+								NOT = { controls_state = 1037 }
+								NOT = { controls_state = 605 }
+							}
+							surrender_progress > 0.88
+							has_capitulated = yes
 						}
 					}
 				}
@@ -447,9 +487,19 @@ on_actions = {
 		}
 	}
 
-	# Fallback: if PRC capitulates in any war against USA/KOR, KOR annexes PRK
+	# Fallback: if PRC capitulates in any war against USA/KOR, prevent Game Over during War 1 Chongqing last-stand & KOR annexes PRK
 	on_capitulation = {
 		effect = {
+			if = {
+				limit = {
+					ROOT = {
+						tag = PRC
+						has_country_flag = ms98_prc_chongqing_resistance
+					}
+					NOT = { has_global_flag = ms98_war1_ended }
+				}
+				ms98_trigger_war1_prc_defeat = yes
+			}
 			if = {
 				limit = {
 					ROOT = { tag = PRC }

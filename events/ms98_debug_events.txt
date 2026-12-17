@@ -530,6 +530,214 @@ country_event = {
 }
 
 # ==============================================================================
+# 40. 西部大开发指挥中心 14 篇系统事件分组预览菜单
+# ==============================================================================
+country_event = {
+	id = ms98_debug.40
+	title = ms98_debug.40.t
+	desc = ms98_debug.40.d
+	picture = GFX_report_event_ms98_belt_road
+
+	is_triggered_only = yes
+
+	option = {
+		name = ms98_debug.40.a
+		ai_chance = { factor = 0 }
+		PRC = {
+			country_event = { id = ms98_west_dev.1 }
+			country_event = { id = ms98_west_dev.2 hours = 1 }
+			country_event = { id = ms98_west_dev.3 hours = 2 }
+		}
+	}
+
+	option = {
+		name = ms98_debug.40.b
+		ai_chance = { factor = 0 }
+		PRC = {
+			country_event = { id = ms98_west_dev.4 }
+			country_event = { id = ms98_west_dev.5 hours = 1 }
+			country_event = { id = ms98_west_dev.6 hours = 2 }
+			country_event = { id = ms98_west_dev.7 hours = 3 }
+			country_event = { id = ms98_west_dev.8 hours = 4 }
+		}
+	}
+
+	option = {
+		name = ms98_debug.40.c
+		ai_chance = { factor = 0 }
+		PRC = {
+			country_event = { id = ms98_west_dev.9 }
+			country_event = { id = ms98_west_dev.10 hours = 1 }
+			country_event = { id = ms98_west_dev.11 hours = 2 }
+		}
+	}
+
+	option = {
+		name = ms98_debug.40.d_opt
+		ai_chance = { factor = 0 }
+		PRC = {
+			country_event = { id = ms98_west_dev.12 }
+			country_event = { id = ms98_west_dev.13 hours = 1 }
+			country_event = { id = ms98_west_dev.14 hours = 2 }
+		}
+	}
+
+	option = {
+		name = ms98_debug.40.e
+		ai_chance = { factor = 0 }
+	}
+}
+
+# ==============================================================================
+# 41. 红色俄罗斯 / 欧洲防卫公约视角快切菜单
+# ==============================================================================
+country_event = {
+	id = ms98_debug.41
+	title = ms98_debug.41.t
+	desc = ms98_debug.41.d
+	picture = GFX_report_event_ms98_parade50
+
+	is_triggered_only = yes
+
+	option = {
+		name = ms98_debug.41.a
+		ai_chance = { factor = 0 }
+		if = {
+			limit = { country_exists = SOV }
+			SOV = {
+				mark_focus_tree_layout_dirty = yes
+				change_tag_from = ROOT
+			}
+		}
+	}
+
+	option = {
+		name = ms98_debug.41.b
+		ai_chance = { factor = 0 }
+		if = {
+			limit = { country_exists = GER }
+			GER = {
+				mark_focus_tree_layout_dirty = yes
+				change_tag_from = ROOT
+			}
+		}
+	}
+
+	option = {
+		name = ms98_debug.41.c
+		ai_chance = { factor = 0 }
+		if = {
+			limit = { country_exists = PRC }
+			PRC = {
+				mark_focus_tree_layout_dirty = yes
+				change_tag_from = ROOT
+			}
+		}
+	}
+
+	option = {
+		name = ms98_debug.41.d_opt
+		ai_chance = { factor = 0 }
+	}
+}
+
+# ==============================================================================
+# 42. 12 城市沦陷事件抽样预览菜单
+# ==============================================================================
+country_event = {
+	id = ms98_debug.42
+	title = ms98_debug.42.t
+	desc = ms98_debug.42.d
+	picture = GFX_report_event_ms98_1998_beijing
+
+	is_triggered_only = yes
+
+	option = {
+		name = ms98_debug.42.a
+		ai_chance = { factor = 0 }
+		PRC = {
+			country_event = { id = ms98_city_fall.1 }
+			country_event = { id = ms98_city_fall.2 hours = 1 }
+			country_event = { id = ms98_city_fall.3 hours = 2 }
+			country_event = { id = ms98_city_fall.4 hours = 3 }
+		}
+	}
+
+	option = {
+		name = ms98_debug.42.b
+		ai_chance = { factor = 0 }
+		PRC = {
+			country_event = { id = ms98_city_fall.5 }
+			country_event = { id = ms98_city_fall.6 hours = 1 }
+			country_event = { id = ms98_city_fall.7 hours = 2 }
+			country_event = { id = ms98_city_fall.8 hours = 3 }
+		}
+	}
+
+	option = {
+		name = ms98_debug.42.c
+		ai_chance = { factor = 0 }
+		PRC = {
+			country_event = { id = ms98_city_fall.9 }
+			country_event = { id = ms98_city_fall.10 hours = 1 }
+			country_event = { id = ms98_city_fall.11 hours = 2 }
+			country_event = { id = ms98_city_fall.12 hours = 3 }
+		}
+	}
+
+	option = {
+		name = ms98_debug.42.d_opt
+		ai_chance = { factor = 0 }
+	}
+}
+
+# ==============================================================================
+# 43. 新机制专项测试（负稳定度 / 战后自动复员 / 人民战争固定编制解锁）
+# ==============================================================================
+country_event = {
+	id = ms98_debug.43
+	title = ms98_debug.43.t
+	desc = ms98_debug.43.d
+	picture = GFX_report_event_ms98_fsbj_tank_advance
+
+	is_triggered_only = yes
+
+	option = {
+		name = ms98_debug.43.a
+		ai_chance = { factor = 0 }
+		add_stability = -0.50
+		add_war_support = -0.50
+	}
+
+	option = {
+		name = ms98_debug.43.b
+		ai_chance = { factor = 0 }
+		add_stability = 0.50
+		add_war_support = 0.50
+	}
+
+	option = {
+		name = ms98_debug.43.c
+		ai_chance = { factor = 0 }
+		add_ideas = tot_economic_mobilisation
+	}
+
+	option = {
+		name = ms98_debug.43.d_opt
+		ai_chance = { factor = 0 }
+		PRC = {
+			clr_country_flag = ms98_pw_templates_unlocked
+			ms98_pw_unlock_templates = yes
+		}
+	}
+
+	option = {
+		name = ms98_debug.43.e
+		ai_chance = { factor = 0 }
+	}
+}
+
+# ==============================================================================
 # 100. Console Toggle Event (event ms98_debug.100) for Non-Debug Mode
 # ==============================================================================
 country_event = {
