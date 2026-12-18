@@ -1521,7 +1521,10 @@ ms98_launch_war2_showdown = {
 
 		# Ensure USA & Pacific allies ready for War 2 (respecting Interwar Cold War sphere locks)
 		if = {
-			limit = { USA = { is_faction_leader = yes } }
+			limit = {
+				NOT = { has_global_flag = ms98_multiplayer_mode_enabled }
+				USA = { is_faction_leader = yes }
+			}
 			every_country = {
 				limit = {
 					OR = { tag = AST tag = PHI tag = JAP tag = KOR tag = VIN tag = RAJ tag = PAK tag = BAN }
@@ -1557,6 +1560,7 @@ ms98_launch_war2_showdown = {
 		}
 		if = {
 			limit = {
+				NOT = { has_global_flag = ms98_multiplayer_mode_enabled }
 				has_global_flag = ms98_cw_prc_won_mideast
 				country_exists = PAK
 				PAK = {
@@ -1602,28 +1606,31 @@ ms98_launch_war2_showdown = {
 				}
 			}
 		}
-		every_country = {
-			limit = {
-				is_in_faction_with = USA
-				NOT = { tag = USA }
-				NOT = { has_war_with = PRC }
+		if = {
+			limit = { NOT = { has_global_flag = ms98_multiplayer_mode_enabled } }
+			every_country = {
+				limit = {
+					is_in_faction_with = USA
+					NOT = { tag = USA }
+					NOT = { has_war_with = PRC }
+				}
+				add_to_war = {
+					targeted_alliance = USA
+					enemy = PRC
+					hostility_reason = asked_to_join
+				}
 			}
-			add_to_war = {
-				targeted_alliance = USA
-				enemy = PRC
-				hostility_reason = asked_to_join
-			}
-		}
-		every_country = {
-			limit = {
-				is_in_faction_with = PRC
-				NOT = { tag = PRC }
-				NOT = { has_war_with = USA }
-			}
-			add_to_war = {
-				targeted_alliance = PRC
-				enemy = USA
-				hostility_reason = asked_to_join
+			every_country = {
+				limit = {
+					is_in_faction_with = PRC
+					NOT = { tag = PRC }
+					NOT = { has_war_with = USA }
+				}
+				add_to_war = {
+					targeted_alliance = PRC
+					enemy = USA
+					hostility_reason = asked_to_join
+				}
 			}
 		}
 

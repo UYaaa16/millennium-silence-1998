@@ -1,0 +1,429 @@
+add_namespace = ms98_euro_diplo
+
+# ==============================================================================
+# INTERACTIVE EUROPEAN DIPLOMATIC ULTIMATUM CHAINS (27 EVENTS: 9 x 3)
+# ==============================================================================
+
+# 1. GER -> AUS (.1 target, .2 GER compliance, .3 GER defiance)
+country_event = {
+	id = ms98_euro_diplo.1
+	title = ms98_euro_diplo.1.t
+	desc = ms98_euro_diplo.1.d
+	picture = GFX_report_event_ms98_wext_10
+	is_triggered_only = yes
+	option = {
+		name = ms98_euro_diplo.1.a
+		ai_chance = { base = 25 }
+		GER = {
+			annex_country = { target = AUS transfer_troops = yes }
+			country_event = { id = ms98_euro_diplo.2 days = 1 }
+		}
+	}
+	option = {
+		name = ms98_euro_diplo.1.b
+		ai_chance = { base = 75 }
+		add_war_support = 0.08
+		GER = { country_event = { id = ms98_euro_diplo.3 days = 1 } }
+	}
+}
+country_event = {
+	id = ms98_euro_diplo.2
+	title = ms98_euro_diplo.2.t
+	desc = ms98_euro_diplo.2.d
+	picture = GFX_report_event_ms98_world_euro_launch
+	is_triggered_only = yes
+	option = {
+		name = ms98_euro_diplo.2.a
+		add_political_power = 60
+		add_stability = 0.03
+	}
+}
+country_event = {
+	id = ms98_euro_diplo.3
+	title = ms98_euro_diplo.3.t
+	desc = ms98_euro_diplo.3.d
+	picture = GFX_report_event_ms98_fsbj_armor_clash
+	is_triggered_only = yes
+	option = {
+		name = ms98_euro_diplo.3.a
+		add_war_support = 0.05
+		add_political_power = 25
+	}
+}
+
+# 2. FRA -> BEL (Wallonia State 34) (.4 target, .5 FRA compliance, .6 FRA defiance)
+country_event = {
+	id = ms98_euro_diplo.4
+	title = ms98_euro_diplo.4.t
+	desc = ms98_euro_diplo.4.d
+	picture = GFX_report_event_ms98_wext_8
+	is_triggered_only = yes
+	option = {
+		name = ms98_euro_diplo.4.a
+		ai_chance = { base = 25 }
+		FRA = {
+			transfer_state = 34
+			add_state_core = 34
+			country_event = { id = ms98_euro_diplo.5 days = 1 }
+		}
+	}
+	option = {
+		name = ms98_euro_diplo.4.b
+		ai_chance = { base = 75 }
+		add_war_support = 0.08
+		FRA = { country_event = { id = ms98_euro_diplo.6 days = 1 } }
+	}
+}
+country_event = {
+	id = ms98_euro_diplo.5
+	title = ms98_euro_diplo.5.t
+	desc = ms98_euro_diplo.5.d
+	picture = GFX_report_event_ms98_world_euro_launch
+	is_triggered_only = yes
+	option = {
+		name = ms98_euro_diplo.5.a
+		add_political_power = 60
+		add_stability = 0.03
+	}
+}
+country_event = {
+	id = ms98_euro_diplo.6
+	title = ms98_euro_diplo.6.t
+	desc = ms98_euro_diplo.6.d
+	picture = GFX_report_event_ms98_fsbj_armor_clash
+	is_triggered_only = yes
+	option = {
+		name = ms98_euro_diplo.6.a
+		add_war_support = 0.05
+		add_political_power = 25
+	}
+}
+
+# 3. ENG -> IRE (.7 target, .8 ENG compliance, .9 ENG defiance)
+country_event = {
+	id = ms98_euro_diplo.7
+	title = ms98_euro_diplo.7.t
+	desc = ms98_euro_diplo.7.d
+	picture = GFX_report_event_ms98_wext_3
+	is_triggered_only = yes
+	option = {
+		name = ms98_euro_diplo.7.a
+		ai_chance = { base = 20 }
+		ENG = {
+			puppet = IRE
+			country_event = { id = ms98_euro_diplo.8 days = 1 }
+		}
+	}
+	option = {
+		name = ms98_euro_diplo.7.b
+		ai_chance = { base = 80 }
+		add_war_support = 0.08
+		ENG = { country_event = { id = ms98_euro_diplo.9 days = 1 } }
+	}
+}
+country_event = {
+	id = ms98_euro_diplo.8
+	title = ms98_euro_diplo.8.t
+	desc = ms98_euro_diplo.8.d
+	picture = GFX_report_event_ms98_wext_3
+	is_triggered_only = yes
+	option = {
+		name = ms98_euro_diplo.8.a
+		add_political_power = 60
+		add_stability = 0.03
+	}
+}
+country_event = {
+	id = ms98_euro_diplo.9
+	title = ms98_euro_diplo.9.t
+	desc = ms98_euro_diplo.9.d
+	picture = GFX_report_event_ms98_wext_19
+	is_triggered_only = yes
+	option = {
+		name = ms98_euro_diplo.9.a
+		add_war_support = 0.05
+		add_political_power = 25
+	}
+}
+
+# 4. ITA -> ALB (.10 target, .11 ITA compliance, .12 ITA defiance)
+country_event = {
+	id = ms98_euro_diplo.10
+	title = ms98_euro_diplo.10.t
+	desc = ms98_euro_diplo.10.d
+	picture = GFX_report_event_ms98_world_kosovo_air
+	is_triggered_only = yes
+	option = {
+		name = ms98_euro_diplo.10.a
+		ai_chance = { base = 35 }
+		ITA = {
+			puppet = ALB
+			country_event = { id = ms98_euro_diplo.11 days = 1 }
+		}
+	}
+	option = {
+		name = ms98_euro_diplo.10.b
+		ai_chance = { base = 65 }
+		add_war_support = 0.08
+		ITA = { country_event = { id = ms98_euro_diplo.12 days = 1 } }
+	}
+}
+country_event = {
+	id = ms98_euro_diplo.11
+	title = ms98_euro_diplo.11.t
+	desc = ms98_euro_diplo.11.d
+	picture = GFX_report_event_ms98_world_euro_launch
+	is_triggered_only = yes
+	option = {
+		name = ms98_euro_diplo.11.a
+		add_political_power = 60
+		add_stability = 0.03
+	}
+}
+country_event = {
+	id = ms98_euro_diplo.12
+	title = ms98_euro_diplo.12.t
+	desc = ms98_euro_diplo.12.d
+	picture = GFX_report_event_ms98_fsbj_armor_clash
+	is_triggered_only = yes
+	option = {
+		name = ms98_euro_diplo.12.a
+		add_war_support = 0.05
+		add_political_power = 25
+	}
+}
+
+# 5. POL -> LIT (.13 target, .14 POL compliance, .15 POL defiance)
+country_event = {
+	id = ms98_euro_diplo.13
+	title = ms98_euro_diplo.13.t
+	desc = ms98_euro_diplo.13.d
+	picture = GFX_report_event_ms98_world_nato_east
+	is_triggered_only = yes
+	option = {
+		name = ms98_euro_diplo.13.a
+		ai_chance = { base = 30 }
+		POL = {
+			puppet = LIT
+			country_event = { id = ms98_euro_diplo.14 days = 1 }
+		}
+	}
+	option = {
+		name = ms98_euro_diplo.13.b
+		ai_chance = { base = 70 }
+		add_war_support = 0.08
+		POL = { country_event = { id = ms98_euro_diplo.15 days = 1 } }
+	}
+}
+country_event = {
+	id = ms98_euro_diplo.14
+	title = ms98_euro_diplo.14.t
+	desc = ms98_euro_diplo.14.d
+	picture = GFX_report_event_ms98_world_nato_east
+	is_triggered_only = yes
+	option = {
+		name = ms98_euro_diplo.14.a
+		add_political_power = 60
+		add_stability = 0.03
+	}
+}
+country_event = {
+	id = ms98_euro_diplo.15
+	title = ms98_euro_diplo.15.t
+	desc = ms98_euro_diplo.15.d
+	picture = GFX_report_event_ms98_fsbj_armor_clash
+	is_triggered_only = yes
+	option = {
+		name = ms98_euro_diplo.15.a
+		add_war_support = 0.05
+		add_political_power = 25
+	}
+}
+
+# 6. SPR -> POR (.16 target, .17 SPR compliance, .18 SPR defiance)
+country_event = {
+	id = ms98_euro_diplo.16
+	title = ms98_euro_diplo.16.t
+	desc = ms98_euro_diplo.16.d
+	picture = GFX_report_event_ms98_world_euro_launch
+	is_triggered_only = yes
+	option = {
+		name = ms98_euro_diplo.16.a
+		ai_chance = { base = 25 }
+		SPR = {
+			puppet = POR
+			country_event = { id = ms98_euro_diplo.17 days = 1 }
+		}
+	}
+	option = {
+		name = ms98_euro_diplo.16.b
+		ai_chance = { base = 75 }
+		add_war_support = 0.08
+		SPR = { country_event = { id = ms98_euro_diplo.18 days = 1 } }
+	}
+}
+country_event = {
+	id = ms98_euro_diplo.17
+	title = ms98_euro_diplo.17.t
+	desc = ms98_euro_diplo.17.d
+	picture = GFX_report_event_ms98_world_euro_launch
+	is_triggered_only = yes
+	option = {
+		name = ms98_euro_diplo.17.a
+		add_political_power = 60
+		add_stability = 0.03
+	}
+}
+country_event = {
+	id = ms98_euro_diplo.18
+	title = ms98_euro_diplo.18.t
+	desc = ms98_euro_diplo.18.d
+	picture = GFX_report_event_ms98_fsbj_armor_clash
+	is_triggered_only = yes
+	option = {
+		name = ms98_euro_diplo.18.a
+		add_war_support = 0.05
+		add_political_power = 25
+	}
+}
+
+# 7. YUG -> BOS (.19 target, .20 YUG compliance, .21 YUG defiance)
+country_event = {
+	id = ms98_euro_diplo.19
+	title = ms98_euro_diplo.19.t
+	desc = ms98_euro_diplo.19.d
+	picture = GFX_report_event_ms98_belgrade
+	is_triggered_only = yes
+	option = {
+		name = ms98_euro_diplo.19.a
+		ai_chance = { base = 25 }
+		YUG = {
+			puppet = BOS
+			country_event = { id = ms98_euro_diplo.20 days = 1 }
+		}
+	}
+	option = {
+		name = ms98_euro_diplo.19.b
+		ai_chance = { base = 75 }
+		add_war_support = 0.08
+		YUG = { country_event = { id = ms98_euro_diplo.21 days = 1 } }
+	}
+}
+country_event = {
+	id = ms98_euro_diplo.20
+	title = ms98_euro_diplo.20.t
+	desc = ms98_euro_diplo.20.d
+	picture = GFX_report_event_ms98_belgrade
+	is_triggered_only = yes
+	option = {
+		name = ms98_euro_diplo.20.a
+		add_political_power = 60
+		add_stability = 0.03
+	}
+}
+country_event = {
+	id = ms98_euro_diplo.21
+	title = ms98_euro_diplo.21.t
+	desc = ms98_euro_diplo.21.d
+	picture = GFX_report_event_ms98_world_kosovo_air
+	is_triggered_only = yes
+	option = {
+		name = ms98_euro_diplo.21.a
+		add_war_support = 0.05
+		add_political_power = 25
+	}
+}
+
+# 8. SWE -> NOR (.22 target, .23 SWE compliance, .24 SWE defiance)
+country_event = {
+	id = ms98_euro_diplo.22
+	title = ms98_euro_diplo.22.t
+	desc = ms98_euro_diplo.22.d
+	picture = GFX_report_event_ms98_wext_8
+	is_triggered_only = yes
+	option = {
+		name = ms98_euro_diplo.22.a
+		ai_chance = { base = 25 }
+		SWE = {
+			puppet = NOR
+			country_event = { id = ms98_euro_diplo.23 days = 1 }
+		}
+	}
+	option = {
+		name = ms98_euro_diplo.22.b
+		ai_chance = { base = 75 }
+		add_war_support = 0.08
+		SWE = { country_event = { id = ms98_euro_diplo.24 days = 1 } }
+	}
+}
+country_event = {
+	id = ms98_euro_diplo.23
+	title = ms98_euro_diplo.23.t
+	desc = ms98_euro_diplo.23.d
+	picture = GFX_report_event_ms98_wext_8
+	is_triggered_only = yes
+	option = {
+		name = ms98_euro_diplo.23.a
+		add_political_power = 60
+		add_stability = 0.03
+	}
+}
+country_event = {
+	id = ms98_euro_diplo.24
+	title = ms98_euro_diplo.24.t
+	desc = ms98_euro_diplo.24.d
+	picture = GFX_report_event_ms98_wext_19
+	is_triggered_only = yes
+	option = {
+		name = ms98_euro_diplo.24.a
+		add_war_support = 0.05
+		add_political_power = 25
+	}
+}
+
+# 9. UKR -> MOL (.25 target, .26 UKR compliance, .27 UKR defiance)
+country_event = {
+	id = ms98_euro_diplo.25
+	title = ms98_euro_diplo.25.t
+	desc = ms98_euro_diplo.25.d
+	picture = GFX_report_event_ms98_news_rus_nato
+	is_triggered_only = yes
+	option = {
+		name = ms98_euro_diplo.25.a
+		ai_chance = { base = 35 }
+		UKR = {
+			puppet = MOL
+			country_event = { id = ms98_euro_diplo.26 days = 1 }
+		}
+	}
+	option = {
+		name = ms98_euro_diplo.25.b
+		ai_chance = { base = 65 }
+		add_war_support = 0.08
+		UKR = { country_event = { id = ms98_euro_diplo.27 days = 1 } }
+	}
+}
+country_event = {
+	id = ms98_euro_diplo.26
+	title = ms98_euro_diplo.26.t
+	desc = ms98_euro_diplo.26.d
+	picture = GFX_report_event_ms98_world_kremlin_eve
+	is_triggered_only = yes
+	option = {
+		name = ms98_euro_diplo.26.a
+		add_political_power = 60
+		add_stability = 0.03
+	}
+}
+country_event = {
+	id = ms98_euro_diplo.27
+	title = ms98_euro_diplo.27.t
+	desc = ms98_euro_diplo.27.d
+	picture = GFX_report_event_ms98_fsbj_armor_clash
+	is_triggered_only = yes
+	option = {
+		name = ms98_euro_diplo.27.a
+		add_war_support = 0.05
+		add_political_power = 25
+	}
+}

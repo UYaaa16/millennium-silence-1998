@@ -1,0 +1,620 @@
+focus_tree = {
+	id = pol_ms98_focus_tree
+
+	country = {
+		factor = 0
+		modifier = {
+			add = 10
+			tag = POL
+		}
+	}
+
+	default = no
+	continuous_focus_position = { x = 0 y = 0 }
+
+	# ==============================================================================
+	# I. 1998-1999 转型改革与维斯瓦河工业重组 (非对称阶梯纵深 x=2..12, y=0..3)
+	# ==============================================================================
+	focus = {
+		id = POL_ms98_third_republic_momentum
+		icon = GFX_ms98_focus_ger_berlin_republic_dawn
+		x = 7
+		y = 0
+		cost = 6
+		ai_will_do = { factor = 60 }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			add_political_power = 85
+			add_stability = 0.04
+			add_to_variable = { ms98_domestic_reform_score = 15 }
+			custom_effect_tooltip = ms98_reform_score_plus_15_tt
+		}
+	}
+
+	focus = {
+		id = POL_ms98_gdansk_silesia_restructure
+		icon = GFX_ms98_focus_ger_build_up_east_reform
+		x = 4
+		y = 1
+		prerequisite = { focus = POL_ms98_third_republic_momentum }
+		cost = 7
+		ai_will_do = { factor = 75 }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			if = {
+				limit = { has_idea = ms98_pol_soe_shock_1998 }
+				remove_ideas = ms98_pol_soe_shock_1998
+			}
+			add_to_variable = { ms98_domestic_reform_score = 15 }
+			custom_effect_tooltip = ms98_reform_score_plus_15_tt
+			63 = { add_extra_state_shared_building_slots = 2 add_building_construction = { type = industrial_complex level = 2 instant_build = yes } }
+		}
+	}
+
+	focus = {
+		id = POL_ms98_standardize_arsenal
+		icon = GFX_ms98_focus_eng_bae_systems_merger
+		x = 11
+		y = 1
+		prerequisite = { focus = POL_ms98_third_republic_momentum }
+		cost = 7
+		ai_will_do = { factor = 75 }
+		search_filters = { FOCUS_FILTER_WAR_SUPPORT }
+		completion_reward = {
+			if = {
+				limit = { has_idea = ms98_pol_soviet_legacy_gear_1998 }
+				remove_ideas = ms98_pol_soviet_legacy_gear_1998
+			}
+			add_to_variable = { ms98_domestic_reform_score = 15 }
+			custom_effect_tooltip = ms98_reform_score_plus_15_tt
+			10 = { add_extra_state_shared_building_slots = 2 add_building_construction = { type = arms_factory level = 2 instant_build = yes } }
+		}
+	}
+
+	focus = {
+		id = POL_ms98_vistula_industrial_belt
+		icon = GFX_ms98_focus_ger_mittelstand_innovation_surge
+		x = 2
+		y = 2
+		prerequisite = { focus = POL_ms98_gdansk_silesia_restructure }
+		cost = 6
+		ai_will_do = { factor = 55 }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			66 = { add_extra_state_shared_building_slots = 3 add_building_construction = { type = industrial_complex level = 2 instant_build = yes } }
+			add_tech_bonus = { name = POL_ms98_vistula_industrial_belt bonus = 0.50 uses = 1 category = industry }
+			add_to_variable = { ms98_domestic_reform_score = 15 }
+			custom_effect_tooltip = ms98_reform_score_plus_15_tt
+		}
+	}
+
+	focus = {
+		id = POL_ms98_gdynia_baltic_yards
+		icon = GFX_ms98_focus_ger_baltic_nordic_naval_guard
+		x = 6
+		y = 2
+		prerequisite = { focus = POL_ms98_gdansk_silesia_restructure }
+		prerequisite = { focus = POL_ms98_standardize_arsenal }
+		cost = 6
+		ai_will_do = { factor = 55 }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			63 = { add_extra_state_shared_building_slots = 2 add_building_construction = { type = dockyard level = 2 instant_build = yes } }
+			navy_experience = 20
+		}
+	}
+
+	focus = {
+		id = POL_ms98_silesian_heavy_foundry
+		icon = GFX_ms98_focus_sov_vpk_arsenal_restart
+		x = 12
+		y = 2
+		prerequisite = { focus = POL_ms98_standardize_arsenal }
+		cost = 6
+		ai_will_do = { factor = 55 }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			67 = { add_extra_state_shared_building_slots = 3 add_building_construction = { type = arms_factory level = 2 instant_build = yes } }
+		}
+	}
+
+	focus = {
+		id = POL_ms98_warsaw_tech_academy
+		icon = GFX_ms98_focus_fra_paris_tech_corridor
+		x = 4
+		y = 3
+		prerequisite = { focus = POL_ms98_vistula_industrial_belt }
+		prerequisite = { focus = POL_ms98_gdynia_baltic_yards }
+		cost = 6
+		ai_will_do = { factor = 55 }
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		completion_reward = {
+			add_research_slot = 1
+		}
+	}
+
+	focus = {
+		id = POL_ms98_trans_polish_logistics
+		icon = GFX_ms98_focus_ger_trans_european_autobahn
+		x = 10
+		y = 3
+		prerequisite = { focus = POL_ms98_gdynia_baltic_yards }
+		prerequisite = { focus = POL_ms98_silesian_heavy_foundry }
+		cost = 6
+		ai_will_do = { factor = 55 }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			10 = { add_building_construction = { type = infrastructure level = 2 instant_build = yes } }
+			66 = { add_building_construction = { type = infrastructure level = 2 instant_build = yes } }
+		}
+	}
+
+	# ==============================================================================
+	# II. 嵌入式东翼防务侧翼 (由标准军工线向右延展 x=15..18, y=2..4)
+	# ==============================================================================
+	focus = {
+		id = POL_ms98_military_overhaul
+		icon = GFX_ms98_focus_eng_strategic_defence_review
+		x = 16
+		y = 2
+		prerequisite = { focus = POL_ms98_standardize_arsenal }
+		cost = 5
+		ai_will_do = { factor = 50 }
+		search_filters = { FOCUS_FILTER_WAR_SUPPORT }
+		completion_reward = {
+			army_experience = 25
+			air_experience = 20
+			navy_experience = 15
+		}
+	}
+
+	focus = {
+		id = POL_ms98_twardy_armor_modernization
+		icon = GFX_ms98_focus_sov_vdv_and_t90_corps
+		x = 15
+		y = 3
+		prerequisite = { focus = POL_ms98_military_overhaul }
+		cost = 6
+		ai_will_do = { factor = 50 }
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		completion_reward = {
+			add_tech_bonus = { name = POL_ms98_twardy_armor_modernization bonus = 0.75 uses = 2 category = armor }
+		}
+	}
+
+	focus = {
+		id = POL_ms98_air_defense_shield
+		icon = GFX_ms98_focus_ger_luftwaffe_eurofighter_wing
+		x = 18
+		y = 3
+		prerequisite = { focus = POL_ms98_military_overhaul }
+		cost = 6
+		ai_will_do = { factor = 50 }
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		completion_reward = {
+			add_tech_bonus = { name = POL_ms98_air_defense_shield bonus = 0.75 uses = 2 category = air_equipment }
+		}
+	}
+
+	focus = {
+		id = POL_ms98_grom_and_airmobile
+		icon = GFX_ms98_focus_eng_joint_rapid_reaction_force
+		x = 17
+		y = 4
+		prerequisite = { focus = POL_ms98_twardy_armor_modernization }
+		prerequisite = { focus = POL_ms98_air_defense_shield }
+		cost = 6
+		ai_will_do = { factor = 55 }
+		search_filters = { FOCUS_FILTER_WAR_SUPPORT }
+		completion_reward = {
+			add_doctrine_cost_reduction = { name = POL_ms98_grom_and_airmobile cost_reduction = 0.50 uses = 2 category = land_doctrine }
+		}
+	}
+
+	# ==============================================================================
+	# III. 华沙安全抉择门槛 (1999.3 + 改革度 >= 60, x=7, y=4 -> 三线分化 y=5..9)
+	# ==============================================================================
+	focus = {
+		id = POL_ms98_warsaw_security_crossroads
+		icon = GFX_ms98_focus_ger_bundestag_1998_turn
+		x = 7
+		y = 4
+		prerequisite = { focus = POL_ms98_warsaw_tech_academy }
+		prerequisite = { focus = POL_ms98_trans_polish_logistics }
+		available = {
+			date > 1999.3.1
+			check_variable = { var = ms98_domestic_reform_score value = 60 compare = greater_than_or_equals }
+		}
+		cost = 6
+		ai_will_do = { factor = 60 }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			add_political_power = 90
+			add_ideas = ms98_euro_b1_reform_push_idea
+			set_country_flag = ms98_pol_stage2_unlocked
+			mark_focus_tree_layout_dirty = yes
+			custom_effect_tooltip = ms98_unlock_stage2_focus_tt
+			country_event = { id = ms98_euro_regime.5 days = 1 }
+		}
+	}
+
+	# --- Route A: 大西洋东翼堡垒 (二阶段隐藏 -> 三阶段深化) ---
+	focus = {
+		id = POL_ms98_western_anchor_choice
+		icon = GFX_ms98_focus_fra_common_security_charter
+		allow_branch = {
+			has_country_flag = ms98_pol_stage2_unlocked
+		}
+		x = 3
+		y = 5
+		prerequisite = { focus = POL_ms98_warsaw_security_crossroads }
+		mutually_exclusive = { focus = POL_ms98_marshals_intermarium focus = POL_ms98_warsaw_red_revival }
+		cost = 6
+		ai_will_do = {
+			factor = 50
+			modifier = { factor = 3 is_historical_focus_on = yes }
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			add_popularity = { ideology = democratic popularity = 0.14 }
+			add_stability = 0.05
+		}
+	}
+
+	focus = {
+		id = POL_ms98_visegrad_defense_cord
+		icon = GFX_ms98_focus_ger_eu_rapid_corps_leadership
+		x = 1
+		y = 6
+		prerequisite = { focus = POL_ms98_western_anchor_choice }
+		cost = 7
+		ai_will_do = { factor = 50 }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			set_politics = { ruling_party = democratic elections_allowed = yes }
+			if = {
+				limit = { has_global_flag = ms98_multiplayer_mode_enabled is_in_faction = no }
+				create_faction = "Visegrad_Security_Shield"
+			}
+			if = {
+				limit = { is_faction_leader = yes }
+				every_country = {
+					limit = { OR = { tag = CZE tag = SLO tag = HUN } is_in_faction = no is_subject = no NOT = { has_war_with = POL } }
+					POL = { add_to_faction = PREV }
+				}
+			}
+			set_country_flag = ms98_pol_route_a
+			mark_focus_tree_layout_dirty = yes
+			custom_effect_tooltip = ms98_unlock_stage3_focus_tt
+			country_event = { id = ms98_euro_regime.113 days = 1 }
+		}
+	}
+
+	focus = {
+		id = POL_ms98_baltic_forward_shield
+		icon = GFX_ms98_focus_ger_crisis_reaction_forces_krk
+		allow_branch = {
+			has_country_flag = ms98_pol_route_a
+		}
+		x = 3
+		y = 7
+		prerequisite = { focus = POL_ms98_visegrad_defense_cord }
+		cost = 6
+		ai_will_do = { factor = 50 }
+		search_filters = { FOCUS_FILTER_WAR_SUPPORT }
+		completion_reward = {
+			every_country = {
+				limit = { OR = { tag = LIT tag = LAT tag = EST } NOT = { has_war_with = POL } }
+				POL = { give_guarantee = PREV }
+			}
+			army_experience = 25
+		}
+	}
+
+	focus = {
+		id = POL_ms98_s3_a_visegrad_armor_pool
+		icon = GFX_ms98_focus_sov_vdv_and_t90_corps
+		x = 1
+		y = 8
+		prerequisite = { focus = POL_ms98_baltic_forward_shield }
+		cost = 6
+		ai_will_do = { factor = 55 }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			66 = { add_extra_state_shared_building_slots = 2 add_building_construction = { type = arms_factory level = 2 instant_build = yes } }
+		}
+	}
+
+	focus = {
+		id = POL_ms98_s3_a_suwalki_fortresses
+		icon = GFX_ms98_focus_ger_bundeswehr_out_of_area
+		x = 4
+		y = 8
+		prerequisite = { focus = POL_ms98_baltic_forward_shield }
+		cost = 6
+		ai_will_do = { factor = 55 }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			97 = { add_building_construction = { type = bunker level = 3 instant_build = yes } }
+			add_manpower = 60000
+		}
+	}
+
+	focus = {
+		id = POL_ms98_atlantic_eastern_bulwark
+		icon = GFX_ms98_focus_ger_eurozone_anchor_pact
+		x = 2
+		y = 9
+		prerequisite = { focus = POL_ms98_s3_a_visegrad_armor_pool }
+		prerequisite = { focus = POL_ms98_s3_a_suwalki_fortresses }
+		cost = 7
+		ai_will_do = { factor = 60 }
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_WAR_SUPPORT }
+		completion_reward = {
+			add_ideas = ms98_pol_atlantic_bulwark_idea
+		}
+	}
+
+	# --- Route B: 元帅海间联邦 (二阶段隐藏 -> 三阶段深化) ---
+	focus = {
+		id = POL_ms98_marshals_intermarium
+		icon = GFX_ms98_focus_ger_millennium_mitteleuropa
+		allow_branch = {
+			has_country_flag = ms98_pol_stage2_unlocked
+		}
+		x = 8
+		y = 5
+		prerequisite = { focus = POL_ms98_warsaw_security_crossroads }
+		mutually_exclusive = { focus = POL_ms98_western_anchor_choice focus = POL_ms98_warsaw_red_revival }
+		cost = 6
+		ai_will_do = {
+			factor = 40
+			modifier = { factor = 0.2 is_historical_focus_on = yes }
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			add_popularity = { ideology = neutrality popularity = 0.20 }
+			add_war_support = 0.08
+		}
+	}
+
+	focus = {
+		id = POL_ms98_wings_of_hussaria
+		icon = GFX_ms98_focus_ger_leopard2_a5_panzerkorps
+		x = 7
+		y = 6
+		prerequisite = { focus = POL_ms98_marshals_intermarium }
+		cost = 7
+		ai_will_do = { factor = 55 }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			add_popularity = { ideology = neutrality popularity = 0.18 }
+			set_politics = { ruling_party = neutrality elections_allowed = no }
+			10 = { add_extra_state_shared_building_slots = 3 add_building_construction = { type = arms_factory level = 3 instant_build = yes } }
+			add_manpower = 150000
+			set_country_flag = ms98_pol_route_b
+			mark_focus_tree_layout_dirty = yes
+			custom_effect_tooltip = ms98_unlock_stage3_focus_tt
+			country_event = { id = ms98_euro_regime.114 days = 1 }
+		}
+	}
+
+	focus = {
+		id = POL_ms98_lithuania_belarus_union
+		icon = GFX_ms98_focus_sov_pristina_dash_doctrine
+		allow_branch = {
+			has_country_flag = ms98_pol_route_b
+		}
+		x = 6
+		y = 7
+		prerequisite = { focus = POL_ms98_wings_of_hussaria }
+		available = { date > 2000.1.1 }
+		cost = 6
+		ai_will_do = { factor = 55 }
+		search_filters = { FOCUS_FILTER_ANNEXATION }
+		completion_reward = {
+			if = { limit = { country_exists = LIT NOT = { has_war_with = LIT } } create_wargoal = { type = annex_everything target = LIT } }
+			if = { limit = { country_exists = BLR NOT = { has_war_with = BLR } } create_wargoal = { type = annex_everything target = BLR } }
+			if = {
+				limit = {
+					country_exists = LIT
+					NOT = { is_in_faction_with = LIT }
+					NOT = { has_war_with = LIT }
+					NOT = { has_country_flag = ms98_pol_lit_ultimatum_sent }
+				}
+				set_country_flag = ms98_pol_lit_ultimatum_sent
+				LIT = { country_event = { id = ms98_euro_diplo.13 days = 3 } }
+			}
+		}
+	}
+
+	focus = {
+		id = POL_ms98_carpathian_integration
+		icon = GFX_ms98_focus_ger_bundeswehr_out_of_area
+		allow_branch = {
+			has_country_flag = ms98_pol_route_b
+		}
+		x = 9
+		y = 7
+		prerequisite = { focus = POL_ms98_wings_of_hussaria }
+		available = { date > 2000.1.1 }
+		cost = 6
+		ai_will_do = { factor = 55 }
+		search_filters = { FOCUS_FILTER_ANNEXATION }
+		completion_reward = {
+			if = { limit = { country_exists = SLO NOT = { has_war_with = SLO } } create_wargoal = { type = annex_everything target = SLO } }
+			if = { limit = { country_exists = CZE NOT = { has_war_with = CZE } } create_wargoal = { type = annex_everything target = CZE } }
+		}
+	}
+
+	focus = {
+		id = POL_ms98_black_sea_corridor
+		icon = GFX_ms98_focus_sov_vdv_and_t90_corps
+		x = 8
+		y = 8
+		prerequisite = { focus = POL_ms98_lithuania_belarus_union }
+		prerequisite = { focus = POL_ms98_carpathian_integration }
+		available = { date > 2000.1.1 }
+		cost = 6
+		ai_will_do = { factor = 55 }
+		search_filters = { FOCUS_FILTER_ANNEXATION }
+		completion_reward = {
+			if = { limit = { country_exists = UKR NOT = { has_war_with = UKR } NOT = { is_in_faction_with = UKR } } create_wargoal = { type = puppet_wargoal_focus target = UKR } }
+			if = { limit = { country_exists = LAT NOT = { has_war_with = LAT } } create_wargoal = { type = annex_everything target = LAT } }
+		}
+	}
+
+	focus = {
+		id = POL_ms98_s3_b_warsaw_command_corps
+		icon = GFX_ms98_focus_eng_joint_rapid_reaction_force
+		x = 6
+		y = 9
+		prerequisite = { focus = POL_ms98_black_sea_corridor }
+		cost = 6
+		ai_will_do = { factor = 60 }
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		completion_reward = {
+			army_experience = 40
+			add_war_support = 0.08
+		}
+	}
+
+	focus = {
+		id = POL_ms98_s3_b_intermarium_rail_net
+		icon = GFX_ms98_focus_ger_trans_european_autobahn
+		x = 9
+		y = 9
+		prerequisite = { focus = POL_ms98_black_sea_corridor }
+		cost = 6
+		ai_will_do = { factor = 60 }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			67 = { add_extra_state_shared_building_slots = 3 add_building_construction = { type = arms_factory level = 2 instant_build = yes } }
+		}
+	}
+
+	focus = {
+		id = POL_ms98_proclaim_intermarium
+		icon = GFX_ms98_focus_eng_global_britain_doctrine
+		x = 7
+		y = 10
+		prerequisite = { focus = POL_ms98_s3_b_warsaw_command_corps }
+		prerequisite = { focus = POL_ms98_s3_b_intermarium_rail_net }
+		cost = 7
+		ai_will_do = { factor = 70 }
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_WAR_SUPPORT }
+		completion_reward = {
+			add_ideas = ms98_pol_intermarium_federation_idea
+			set_country_flag = ms98_pol_can_form_intermarium
+		}
+	}
+
+	# --- Route C: 红色华沙复兴阵线 (二阶段隐藏 -> 三阶段深化) ---
+	focus = {
+		id = POL_ms98_warsaw_red_revival
+		icon = GFX_ms98_focus_sov_duma_crisis
+		allow_branch = {
+			has_country_flag = ms98_pol_stage2_unlocked
+		}
+		x = 12
+		y = 5
+		prerequisite = { focus = POL_ms98_warsaw_security_crossroads }
+		mutually_exclusive = { focus = POL_ms98_western_anchor_choice focus = POL_ms98_marshals_intermarium }
+		cost = 6
+		ai_will_do = {
+			factor = 35
+			modifier = { factor = 0.1 is_historical_focus_on = yes }
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			add_popularity = { ideology = communism popularity = 0.22 }
+			add_war_support = 0.06
+		}
+	}
+
+	focus = {
+		id = POL_ms98_peoples_industrial_union
+		icon = GFX_ms98_focus_sov_reclaim_oligarch_assets
+		x = 14
+		y = 6
+		prerequisite = { focus = POL_ms98_warsaw_red_revival }
+		cost = 7
+		ai_will_do = { factor = 55 }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			add_popularity = { ideology = communism popularity = 0.18 }
+			set_politics = { ruling_party = communism elections_allowed = no }
+			67 = { add_extra_state_shared_building_slots = 3 add_building_construction = { type = arms_factory level = 3 instant_build = yes } }
+			add_manpower = 120000
+			set_country_flag = ms98_pol_route_c
+			mark_focus_tree_layout_dirty = yes
+			custom_effect_tooltip = ms98_unlock_stage3_focus_tt
+			country_event = { id = ms98_euro_regime.115 days = 1 }
+		}
+	}
+
+	focus = {
+		id = POL_ms98_eastern_socialist_front
+		icon = GFX_ms98_focus_sov_russian_army_rebuild
+		allow_branch = {
+			has_country_flag = ms98_pol_route_c
+		}
+		x = 12
+		y = 7
+		prerequisite = { focus = POL_ms98_peoples_industrial_union }
+		available = { date > 2000.1.1 }
+		cost = 6
+		ai_will_do = { factor = 55 }
+		search_filters = { FOCUS_FILTER_ANNEXATION }
+		completion_reward = {
+			if = { limit = { country_exists = SLO NOT = { has_war_with = SLO } } create_wargoal = { type = puppet_wargoal_focus target = SLO } }
+			if = { limit = { country_exists = CZE NOT = { has_war_with = CZE } } create_wargoal = { type = puppet_wargoal_focus target = CZE } }
+			if = { limit = { country_exists = BLR NOT = { has_war_with = BLR } } create_wargoal = { type = puppet_wargoal_focus target = BLR } }
+		}
+	}
+
+	focus = {
+		id = POL_ms98_s3_c_silesian_miners_corps
+		icon = GFX_ms98_focus_sov_vpk_arsenal_restart
+		x = 11
+		y = 8
+		prerequisite = { focus = POL_ms98_eastern_socialist_front }
+		cost = 6
+		ai_will_do = { factor = 55 }
+		search_filters = { FOCUS_FILTER_MANPOWER }
+		completion_reward = {
+			add_manpower = 100000
+			add_equipment_to_stockpile = { type = infantry_equipment amount = 6000 producer = POL }
+		}
+	}
+
+	focus = {
+		id = POL_ms98_s3_c_baltic_red_dockyards
+		icon = GFX_ms98_focus_ger_baltic_nordic_naval_guard
+		x = 14
+		y = 8
+		prerequisite = { focus = POL_ms98_eastern_socialist_front }
+		cost = 6
+		ai_will_do = { factor = 55 }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			63 = { add_extra_state_shared_building_slots = 3 add_building_construction = { type = dockyard level = 2 instant_build = yes } }
+		}
+	}
+
+	focus = {
+		id = POL_ms98_red_warsaw_banner
+		icon = GFX_ms98_focus_sov_union_state_revival
+		x = 13
+		y = 9
+		prerequisite = { focus = POL_ms98_s3_c_silesian_miners_corps }
+		prerequisite = { focus = POL_ms98_s3_c_baltic_red_dockyards }
+		cost = 7
+		ai_will_do = { factor = 60 }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			add_ideas = ms98_pol_red_warsaw_idea
+			set_country_flag = ms98_pol_can_form_intermarium
+		}
+	}
+}

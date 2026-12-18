@@ -1,0 +1,590 @@
+focus_tree = {
+	id = spr_ms98_focus
+	country = {
+		factor = 0
+		modifier = {
+			add = 10
+			tag = SPR
+		}
+	}
+	default = no
+
+	# ==============================================================================
+	# 一、1998-1999 蒙克洛亚整顿与右倾半岛经济线 (非对称 x=6..14, y=0..4)
+	# ==============================================================================
+	focus = {
+		id = SPR_ms98_moncloa_crossroads
+		icon = GFX_ms98_focus_fra_cohabitation_crossroads
+		x = 10
+		y = 0
+		cost = 6
+		ai_will_do = { factor = 15 }
+		completion_reward = {
+			add_political_power = 80
+			add_stability = 0.04
+			add_to_variable = { ms98_domestic_reform_score = 15 }
+			custom_effect_tooltip = ms98_reform_score_plus_15_tt
+		}
+	}
+
+	focus = {
+		id = SPR_ms98_catalan_castile_rail
+		icon = GFX_ms98_focus_fra_tgv_and_energy_grid
+		prerequisite = { focus = SPR_ms98_moncloa_crossroads }
+		x = 7
+		y = 1
+		cost = 6
+		ai_will_do = { factor = 12 }
+		completion_reward = {
+			add_to_variable = { ms98_domestic_reform_score = 15 }
+			custom_effect_tooltip = ms98_reform_score_plus_15_tt
+			41 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+				add_building_construction = { type = infrastructure level = 2 instant_build = yes }
+			}
+			165 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+			}
+		}
+	}
+
+	focus = {
+		id = SPR_ms98_cni_antiterror_command
+		icon = GFX_ms98_focus_ger_berlin_chancellery_order
+		prerequisite = { focus = SPR_ms98_moncloa_crossroads }
+		x = 13
+		y = 1
+		cost = 7
+		ai_will_do = { factor = 15 }
+		completion_reward = {
+			if = {
+				limit = { has_idea = ms98_spr_eta_separatist_shadow_1998 }
+				remove_ideas = ms98_spr_eta_separatist_shadow_1998
+			}
+			add_to_variable = { ms98_domestic_reform_score = 15 }
+			custom_effect_tooltip = ms98_reform_score_plus_15_tt
+			add_stability = 0.06
+			add_political_power = 50
+		}
+	}
+
+	focus = {
+		id = SPR_ms98_andalusia_industrial_corridor
+		icon = GFX_ms98_focus_fra_dirigiste_industrial_shield
+		prerequisite = { focus = SPR_ms98_catalan_castile_rail }
+		x = 6
+		y = 2
+		cost = 6
+		ai_will_do = { factor = 12 }
+		completion_reward = {
+			169 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
+			}
+			171 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+			}
+		}
+	}
+
+	focus = {
+		id = SPR_ms98_labor_market_overhaul
+		icon = GFX_ms98_focus_ger_mittelstand_innovation_surge
+		prerequisite = { focus = SPR_ms98_cni_antiterror_command }
+		x = 14
+		y = 2
+		cost = 7
+		ai_will_do = { factor = 14 }
+		completion_reward = {
+			if = {
+				limit = { has_idea = ms98_spr_structural_unemployment_1998 }
+				remove_ideas = ms98_spr_structural_unemployment_1998
+			}
+			add_to_variable = { ms98_domestic_reform_score = 15 }
+			custom_effect_tooltip = ms98_reform_score_plus_15_tt
+			add_stability = 0.04
+		}
+	}
+
+	focus = {
+		id = SPR_ms98_casa_aerospace_hub
+		icon = GFX_ms98_focus_fra_state_aerospace_consolidation
+		prerequisite = { focus = SPR_ms98_andalusia_industrial_corridor }
+		prerequisite = { focus = SPR_ms98_cni_antiterror_command }
+		x = 9
+		y = 3
+		cost = 6
+		ai_will_do = { factor = 12 }
+		completion_reward = {
+			41 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = arms_factory level = 2 instant_build = yes }
+			}
+			add_research_slot = 1
+		}
+	}
+
+	focus = {
+		id = SPR_ms98_iberian_fiscal_anchor
+		icon = GFX_ms98_focus_fra_euro_convergence_engine
+		prerequisite = { focus = SPR_ms98_casa_aerospace_hub }
+		prerequisite = { focus = SPR_ms98_labor_market_overhaul }
+		x = 11
+		y = 4
+		cost = 6
+		ai_will_do = { factor = 12 }
+		completion_reward = {
+			add_political_power = 90
+			add_stability = 0.05
+		}
+	}
+
+	# ==============================================================================
+	# 二、左侧双海舰队与空地武装侧翼 (x=0..3, y=1..4)
+	# ==============================================================================
+	focus = {
+		id = SPR_ms98_pizarro_leopardo_armor
+		icon = GFX_ms98_focus_fra_leclerc_and_projection
+		x = 1
+		y = 1
+		cost = 6
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_tech_bonus = { name = SPR_ms98_armor_tech bonus = 1.0 uses = 2 category = armor }
+			army_experience = 25
+		}
+	}
+
+	focus = {
+		id = SPR_ms98_eurofighter_ejercito_aire
+		icon = GFX_ms98_focus_fra_rafale_omnirole_wing
+		x = 3
+		y = 1
+		cost = 6
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_tech_bonus = { name = SPR_ms98_air_tech bonus = 1.0 uses = 2 category = air_equipment }
+			air_experience = 25
+		}
+	}
+
+	focus = {
+		id = SPR_ms98_bazan_f100_frigate_yards
+		icon = GFX_ms98_focus_fra_charles_de_gaulle_taskforce
+		prerequisite = { focus = SPR_ms98_pizarro_leopardo_armor focus = SPR_ms98_eurofighter_ejercito_aire }
+		x = 2
+		y = 2
+		cost = 6
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			169 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = dockyard level = 2 instant_build = yes }
+			}
+			navy_experience = 35
+		}
+	}
+
+	focus = {
+		id = SPR_ms98_gibraltar_straits_shield
+		icon = GFX_ms98_focus_fra_dga_c4isr_network
+		prerequisite = { focus = SPR_ms98_bazan_f100_frigate_yards }
+		x = 1
+		y = 3
+		cost = 6
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_equipment_to_stockpile = { type = infantry_equipment amount = 5000 producer = SPR }
+			add_manpower = 30000
+		}
+	}
+
+	# ==============================================================================
+	# 三、主权大辩论门槛与伊比利亚政体转向 (1999.3 + 改革度 >= 60, y=5..10)
+	# ==============================================================================
+	focus = {
+		id = SPR_ms98_sovereignty_debate
+		icon = GFX_ms98_focus_fra_elysee_european_vision
+		prerequisite = { focus = SPR_ms98_iberian_fiscal_anchor }
+		available = {
+			date > 1999.3.1
+			check_variable = { var = ms98_domestic_reform_score value = 60 compare = greater_than_or_equals }
+		}
+		x = 10
+		y = 5
+		cost = 6
+		ai_will_do = { factor = 14 }
+		completion_reward = {
+			add_political_power = 75
+			add_war_support = 0.05
+			set_country_flag = ms98_spr_stage2_unlocked
+			mark_focus_tree_layout_dirty = yes
+			custom_effect_tooltip = ms98_unlock_stage2_focus_tt
+			country_event = { id = ms98_euro_regime.6 days = 1 }
+		}
+	}
+
+	# 分支 A：欧洲宪政伊比利亚核心 (二阶段隐藏 -> 三阶段深化)
+	focus = {
+		id = SPR_ms98_euro_mediterranean_pact
+		icon = GFX_ms98_focus_fra_euro_integration_drive
+		allow_branch = {
+			has_country_flag = ms98_spr_stage2_unlocked
+		}
+		prerequisite = { focus = SPR_ms98_sovereignty_debate }
+		mutually_exclusive = { focus = SPR_ms98_hispanidad_restoration focus = SPR_ms98_red_iberian_commune }
+		x = 5
+		y = 6
+		cost = 6
+		ai_will_do = { factor = 12 }
+		completion_reward = {
+			add_popularity = { ideology = social_democracy popularity = 0.14 }
+			add_stability = 0.05
+		}
+	}
+
+	focus = {
+		id = SPR_ms98_lisbon_madrid_axis
+		icon = GFX_ms98_focus_fra_common_security_charter
+		prerequisite = { focus = SPR_ms98_euro_mediterranean_pact }
+		x = 4
+		y = 7
+		cost = 7
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			set_politics = { ruling_party = social_democracy elections_allowed = yes }
+			add_popularity = { ideology = social_democracy popularity = 0.12 }
+			POR = { add_opinion_modifier = { target = SPR modifier = huge_increase } }
+			165 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
+			}
+			set_country_flag = ms98_spr_route_a
+			mark_focus_tree_layout_dirty = yes
+			custom_effect_tooltip = ms98_unlock_stage3_focus_tt
+			country_event = { id = ms98_euro_regime.116 days = 1 }
+		}
+	}
+
+	focus = {
+		id = SPR_ms98_maghreb_energy_bridge
+		icon = GFX_ms98_focus_fra_paris_tech_corridor
+		allow_branch = {
+			has_country_flag = ms98_spr_route_a
+		}
+		prerequisite = { focus = SPR_ms98_lisbon_madrid_axis }
+		x = 6
+		y = 8
+		cost = 6
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_resource = { type = oil amount = 12 state = 169 }
+			add_political_power = 60
+		}
+	}
+
+	focus = {
+		id = SPR_ms98_s3_a_highspeed_grid
+		icon = GFX_ms98_focus_fra_tgv_and_energy_grid
+		prerequisite = { focus = SPR_ms98_maghreb_energy_bridge }
+		x = 3
+		y = 9
+		cost = 6
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			41 = { add_extra_state_shared_building_slots = 2 add_building_construction = { type = industrial_complex level = 2 instant_build = yes } }
+		}
+	}
+
+	focus = {
+		id = SPR_ms98_s3_a_atlantic_ferrol_yards
+		icon = GFX_ms98_focus_fra_charles_de_gaulle_taskforce
+		prerequisite = { focus = SPR_ms98_maghreb_energy_bridge }
+		x = 6
+		y = 9
+		cost = 6
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			171 = { add_extra_state_shared_building_slots = 2 add_building_construction = { type = dockyard level = 2 instant_build = yes } }
+			navy_experience = 30
+		}
+	}
+
+	focus = {
+		id = SPR_ms98_european_south_bastion
+		icon = GFX_ms98_focus_fra_elysee_defense_mandate
+		prerequisite = { focus = SPR_ms98_s3_a_highspeed_grid }
+		prerequisite = { focus = SPR_ms98_s3_a_atlantic_ferrol_yards }
+		x = 5
+		y = 10
+		cost = 7
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_ideas = ms98_spr_iberian_pillar_idea
+			add_stability = 0.08
+		}
+	}
+
+	# 分支 B：帝国王冠与海峡收复 (二阶段隐藏 -> 三阶段深化)
+	focus = {
+		id = SPR_ms98_hispanidad_restoration
+		icon = GFX_ms98_focus_ger_millennium_mitteleuropa
+		allow_branch = {
+			has_country_flag = ms98_spr_stage2_unlocked
+		}
+		prerequisite = { focus = SPR_ms98_sovereignty_debate }
+		mutually_exclusive = { focus = SPR_ms98_euro_mediterranean_pact focus = SPR_ms98_red_iberian_commune }
+		x = 10
+		y = 6
+		cost = 6
+		ai_will_do = { factor = 5 }
+		completion_reward = {
+			add_popularity = { ideology = fascism popularity = 0.18 }
+			add_war_support = 0.08
+		}
+	}
+
+	focus = {
+		id = SPR_ms98_reclaim_the_rock
+		icon = GFX_ms98_focus_eng_amphibious_commando_corps
+		prerequisite = { focus = SPR_ms98_hispanidad_restoration }
+		x = 9
+		y = 7
+		cost = 7
+		ai_will_do = { factor = 6 }
+		completion_reward = {
+			set_politics = { ruling_party = fascism elections_allowed = no }
+			add_popularity = { ideology = fascism popularity = 0.16 }
+			if = {
+				limit = { is_in_faction = yes }
+				leave_faction = yes
+			}
+			create_faction = ms98_hispanidad_order
+			add_state_claim = 118
+			set_country_flag = ms98_spr_route_b
+			mark_focus_tree_layout_dirty = yes
+			custom_effect_tooltip = ms98_unlock_stage3_focus_tt
+			country_event = { id = ms98_euro_regime.117 days = 1 }
+		}
+	}
+
+	focus = {
+		id = SPR_ms98_iberian_crown_unification
+		icon = GFX_ms98_focus_ger_leopard2_a5_panzerkorps
+		allow_branch = {
+			has_country_flag = ms98_spr_route_b
+		}
+		prerequisite = { focus = SPR_ms98_reclaim_the_rock }
+		available = { date > 2000.1.1 }
+		x = 11
+		y = 8
+		cost = 6
+		ai_will_do = { factor = 6 }
+		completion_reward = {
+			add_state_claim = 112
+			add_state_claim = 179
+			add_state_claim = 180
+			add_state_claim = 181
+			if = {
+				limit = { POR = { exists = yes NOT = { is_in_faction_with = SPR } } }
+				create_wargoal = { type = annex_everything target = POR }
+			}
+			if = {
+				limit = {
+					country_exists = POR
+					NOT = { is_in_faction_with = POR }
+					NOT = { has_war_with = POR }
+					NOT = { has_country_flag = ms98_spr_por_ultimatum_sent }
+				}
+				set_country_flag = ms98_spr_por_ultimatum_sent
+				POR = { country_event = { id = ms98_euro_diplo.16 days = 3 } }
+			}
+		}
+	}
+
+	focus = {
+		id = SPR_ms98_s3_b_strait_citadels
+		icon = GFX_ms98_focus_fra_dga_c4isr_network
+		prerequisite = { focus = SPR_ms98_iberian_crown_unification }
+		x = 9
+		y = 9
+		cost = 6
+		ai_will_do = { factor = 8 }
+		completion_reward = {
+			169 = { add_extra_state_shared_building_slots = 3 add_building_construction = { type = arms_factory level = 2 instant_build = yes } }
+		}
+	}
+
+	focus = {
+		id = SPR_ms98_s3_b_tercio_armored_reform
+		icon = GFX_ms98_focus_fra_leclerc_and_projection
+		prerequisite = { focus = SPR_ms98_iberian_crown_unification }
+		x = 12
+		y = 9
+		cost = 6
+		ai_will_do = { factor = 8 }
+		completion_reward = {
+			army_experience = 35
+			add_manpower = 80000
+		}
+	}
+
+	focus = {
+		id = SPR_ms98_hispanic_imperium_reborn
+		icon = GFX_ms98_focus_ger_bundeswehr_out_of_area
+		prerequisite = { focus = SPR_ms98_s3_b_strait_citadels }
+		prerequisite = { focus = SPR_ms98_s3_b_tercio_armored_reform }
+		x = 10
+		y = 10
+		cost = 7
+		ai_will_do = { factor = 6 }
+		completion_reward = {
+			add_ideas = ms98_spr_hispanidad_imperium_idea
+			add_war_support = 0.12
+		}
+	}
+
+	# 分支 C：第三西班牙红色人民阵线 (二阶段隐藏 -> 三阶段深化)
+	focus = {
+		id = SPR_ms98_red_iberian_commune
+		icon = GFX_ms98_focus_sov_duma_crisis
+		allow_branch = {
+			has_country_flag = ms98_spr_stage2_unlocked
+		}
+		prerequisite = { focus = SPR_ms98_sovereignty_debate }
+		mutually_exclusive = { focus = SPR_ms98_euro_mediterranean_pact focus = SPR_ms98_hispanidad_restoration }
+		x = 15
+		y = 6
+		cost = 6
+		ai_will_do = { factor = 4 }
+		completion_reward = {
+			add_popularity = { ideology = communism popularity = 0.20 }
+			add_war_support = 0.06
+		}
+	}
+
+	focus = {
+		id = SPR_ms98_barcelona_workers_councils
+		icon = GFX_ms98_focus_sov_vpk_arsenal_restart
+		prerequisite = { focus = SPR_ms98_red_iberian_commune }
+		x = 16
+		y = 7
+		cost = 7
+		ai_will_do = { factor = 5 }
+		completion_reward = {
+			set_politics = { ruling_party = communism elections_allowed = no }
+			add_popularity = { ideology = communism popularity = 0.16 }
+			if = {
+				limit = { is_in_faction = yes }
+				leave_faction = yes
+			}
+			create_faction = ms98_iberian_peoples_front
+			165 = {
+				add_extra_state_shared_building_slots = 3
+				add_building_construction = { type = arms_factory level = 2 instant_build = yes }
+			}
+			add_manpower = 40000
+			set_country_flag = ms98_spr_route_c
+			mark_focus_tree_layout_dirty = yes
+			custom_effect_tooltip = ms98_unlock_stage3_focus_tt
+			country_event = { id = ms98_euro_regime.118 days = 1 }
+		}
+	}
+
+	focus = {
+		id = SPR_ms98_liberate_tagus_workers
+		icon = GFX_ms98_focus_sov_russian_army_rebuild
+		allow_branch = {
+			has_country_flag = ms98_spr_route_c
+		}
+		prerequisite = { focus = SPR_ms98_barcelona_workers_councils }
+		available = { date > 2000.1.1 }
+		x = 14
+		y = 8
+		cost = 6
+		ai_will_do = { factor = 5 }
+		completion_reward = {
+			add_state_claim = 112
+			if = {
+				limit = { POR = { exists = yes NOT = { is_in_faction_with = SPR } } }
+				create_wargoal = { type = annex_everything target = POR }
+			}
+			if = {
+				limit = {
+					country_exists = POR
+					NOT = { is_in_faction_with = POR }
+					NOT = { has_war_with = POR }
+					NOT = { has_country_flag = ms98_spr_por_ultimatum_sent }
+				}
+				set_country_flag = ms98_spr_por_ultimatum_sent
+				POR = { country_event = { id = ms98_euro_diplo.16 days = 3 } }
+			}
+		}
+	}
+
+	focus = {
+		id = SPR_ms98_s3_c_asturias_steel_syndicate
+		icon = GFX_ms98_focus_sov_reclaim_oligarch_assets
+		prerequisite = { focus = SPR_ms98_liberate_tagus_workers }
+		x = 14
+		y = 9
+		cost = 6
+		ai_will_do = { factor = 6 }
+		completion_reward = {
+			174 = { add_extra_state_shared_building_slots = 3 add_building_construction = { type = arms_factory level = 2 instant_build = yes } }
+		}
+	}
+
+	focus = {
+		id = SPR_ms98_s3_c_international_brigades
+		icon = GFX_ms98_focus_sov_vdv_and_t90_corps
+		prerequisite = { focus = SPR_ms98_liberate_tagus_workers }
+		x = 17
+		y = 9
+		cost = 6
+		ai_will_do = { factor = 6 }
+		completion_reward = {
+			add_manpower = 90000
+			add_equipment_to_stockpile = { type = infantry_equipment amount = 6000 producer = SPR }
+		}
+	}
+
+	focus = {
+		id = SPR_ms98_third_republic_banner
+		icon = GFX_ms98_focus_sov_union_state_revival
+		prerequisite = { focus = SPR_ms98_s3_c_asturias_steel_syndicate }
+		prerequisite = { focus = SPR_ms98_s3_c_international_brigades }
+		x = 15
+		y = 10
+		cost = 7
+		ai_will_do = { factor = 6 }
+		completion_reward = {
+			add_ideas = ms98_spr_third_republic_idea
+			add_war_support = 0.10
+		}
+	}
+
+	focus = {
+		id = SPR_ms98_iberian_century_verdict
+		icon = GFX_ms98_focus_fra_multipolar_tricolor
+		allow_branch = {
+			OR = {
+				has_country_flag = ms98_spr_route_a
+				has_country_flag = ms98_spr_route_b
+				has_country_flag = ms98_spr_route_c
+			}
+		}
+		prerequisite = { focus = SPR_ms98_european_south_bastion focus = SPR_ms98_hispanic_imperium_reborn focus = SPR_ms98_third_republic_banner }
+		x = 10
+		y = 11
+		cost = 6
+		ai_will_do = { factor = 15 }
+		completion_reward = {
+			add_political_power = 120
+			add_stability = 0.08
+		}
+	}
+}

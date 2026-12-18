@@ -1,0 +1,178 @@
+political_actions = {
+	ms98_enable_multiplayer_mode = {
+		icon = GFX_decision_generic_political_discourse
+
+		visible = {
+			is_ai = no
+			NOT = { has_global_flag = ms98_multiplayer_mode_enabled }
+		}
+
+		available = {
+			always = yes
+		}
+
+		cost = 0
+		fire_only_once = yes
+
+		complete_effect = {
+			set_global_flag = ms98_multiplayer_mode_enabled
+			custom_effect_tooltip = ms98_enable_multiplayer_mode_tt
+			hidden_effect = {
+				set_global_flag = ms98_nato_wave1_fired
+				set_global_flag = ms98_nato_wave2_fired
+				set_global_flag = ms98_nato_wave3_fired
+				set_global_flag = ms98_nato_wave4_fired
+				set_global_flag = ms98_nato_wave5_fired
+				set_global_flag = ms98_nato_wave6_fired
+				if = {
+					limit = {
+						country_exists = USA
+						USA = { is_in_faction = yes }
+					}
+					every_country = {
+						limit = {
+							NOT = { tag = USA }
+							is_in_faction_with = USA
+						}
+						set_country_flag = ms98_mp_ex_nato_member
+					}
+					if = {
+						limit = { USA = { is_faction_leader = yes } }
+						every_country = {
+							limit = {
+								NOT = { tag = USA }
+								is_in_faction_with = USA
+							}
+							leave_faction = yes
+						}
+						USA = { dismantle_faction = yes }
+					}
+					else = {
+						random_country = {
+							limit = {
+								is_in_faction_with = USA
+								is_faction_leader = yes
+							}
+							save_event_target_as = ms98_mp_nato_leader
+						}
+						every_country = {
+							limit = {
+								is_in_faction_with = USA
+								NOT = { tag = event_target:ms98_mp_nato_leader }
+							}
+							leave_faction = yes
+						}
+						event_target:ms98_mp_nato_leader = {
+							dismantle_faction = yes
+						}
+					}
+				}
+				if = {
+					limit = {
+						country_exists = USA
+						country_exists = PRC
+						USA = { has_war_with = PRC }
+					}
+					every_country = {
+						limit = {
+							has_country_flag = ms98_mp_ex_nato_member
+							has_war_with = PRC
+						}
+						white_peace = PRC
+					}
+				}
+				every_country = {
+					limit = { has_country_flag = ms98_mp_ex_nato_member }
+					clr_country_flag = ms98_mp_ex_nato_member
+				}
+				every_country = {
+					limit = { is_ai = yes }
+					set_rule = {
+						can_join_factions = yes
+						can_create_factions = no
+					}
+				}
+				every_country = {
+					limit = { is_ai = no }
+					set_rule = {
+						can_create_factions = yes
+						can_join_factions = yes
+					}
+					if = {
+						limit = { date > 2000.12.31 }
+						set_global_flag = ms98_mp_2001_wargoal_unlocked
+						add_ideas = ms98_mp_post2001_wargoal_unlocked_idea
+						set_rule = {
+							can_only_justify_war_on_threat_country = no
+							can_declare_war_on_same_ideology = yes
+						}
+					}
+					else = {
+						add_ideas = ms98_mp_pre2001_wargoal_lock_idea
+					}
+				}
+			}
+		}
+
+		ai_will_do = {
+			factor = 0
+		}
+	}
+
+	ms98_mp_leave_faction = {
+		icon = GFX_decision_generic_political_discourse
+
+		visible = {
+			has_global_flag = ms98_multiplayer_mode_enabled
+			is_ai = no
+			is_in_faction = yes
+			is_faction_leader = no
+		}
+
+		available = {
+			is_in_faction = yes
+		}
+
+		cost = 0
+
+		complete_effect = {
+			leave_faction = yes
+		}
+
+		ai_will_do = {
+			factor = 0
+		}
+	}
+
+	ms98_mp_dismantle_faction = {
+		icon = GFX_decision_generic_political_discourse
+
+		visible = {
+			has_global_flag = ms98_multiplayer_mode_enabled
+			is_ai = no
+			is_in_faction = yes
+			is_faction_leader = yes
+		}
+
+		available = {
+			is_in_faction = yes
+		}
+
+		cost = 0
+
+		complete_effect = {
+			every_country = {
+				limit = {
+					NOT = { tag = ROOT }
+					is_in_faction_with = ROOT
+				}
+				leave_faction = yes
+			}
+			dismantle_faction = yes
+		}
+
+		ai_will_do = {
+			factor = 0
+		}
+	}
+}

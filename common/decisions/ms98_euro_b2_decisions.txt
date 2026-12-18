@@ -1,0 +1,406 @@
+ms98_euro_b2_strategy_category = {
+	# ------------------------------------------------------------------------------
+	# 早期内政整顿互动改革循环 (推进 ms98_domestic_reform_score)
+	# ------------------------------------------------------------------------------
+	ms98_euro_b2_ref_fiscal_audit = {
+		icon = GFX_decision_generic_political_actions
+		visible = {
+			check_variable = { var = ms98_domestic_reform_score value = 100 compare = less_than }
+		}
+		cost = 35
+		days_remove = 45
+		days_re_enable = 60
+		modifier = {
+			consumer_goods_factor = 0.04
+		}
+		remove_effect = {
+			add_to_variable = { ms98_domestic_reform_score = 20 }
+			custom_effect_tooltip = ms98_reform_score_plus_20_tt
+			add_stability = 0.03
+		}
+		ai_will_do = { factor = 18 }
+	}
+
+	ms98_euro_b2_ref_industrial_modernization = {
+		icon = GFX_decision_generic_industry
+		visible = {
+			check_variable = { var = ms98_domestic_reform_score value = 100 compare = less_than }
+		}
+		cost = 40
+		days_remove = 55
+		days_re_enable = 75
+		modifier = {
+			production_speed_buildings_factor = 0.10
+		}
+		remove_effect = {
+			add_to_variable = { ms98_domestic_reform_score = 20 }
+			custom_effect_tooltip = ms98_reform_score_plus_20_tt
+			random_owned_controlled_state = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+			}
+		}
+		ai_will_do = { factor = 18 }
+	}
+
+	ms98_euro_b2_ref_social_compact = {
+		icon = GFX_decision_generic_political_actions
+		visible = {
+			check_variable = { var = ms98_domestic_reform_score value = 100 compare = less_than }
+		}
+		cost = 35
+		days_remove = 50
+		days_re_enable = 70
+		modifier = {
+			political_power_gain = -0.10
+		}
+		remove_effect = {
+			add_to_variable = { ms98_domestic_reform_score = 20 }
+			custom_effect_tooltip = ms98_reform_score_plus_20_tt
+			add_stability = 0.04
+			add_war_support = 0.03
+		}
+		ai_will_do = { factor = 18 }
+	}
+
+	ms98_euro_b2_ref_defense_lobby = {
+		icon = GFX_decision_generic_military_parade
+		visible = {
+			check_variable = { var = ms98_domestic_reform_score value = 100 compare = less_than }
+		}
+		cost = 45
+		days_remove = 50
+		days_re_enable = 75
+		remove_effect = {
+			add_to_variable = { ms98_domestic_reform_score = 20 }
+			custom_effect_tooltip = ms98_reform_score_plus_20_tt
+			army_experience = 15
+			add_war_support = 0.05
+		}
+		ai_will_do = { factor = 18 }
+	}
+
+	ms98_euro_b2_domestic_renaissance_dec = {
+		icon = GFX_decision_generic_industry
+		available = {
+			check_variable = { var = ms98_domestic_reform_score value = 80 compare = greater_than_or_equals }
+		}
+		cost = 50
+		fire_only_once = yes
+		complete_effect = {
+			add_political_power = 100
+			add_stability = 0.06
+			capital_scope = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+				add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+			}
+		}
+		ai_will_do = { factor = 30 }
+	}
+
+	# ------------------------------------------------------------------------------
+	# 共享第二批国家动员与产业债券决议
+	# ------------------------------------------------------------------------------
+	ms98_euro_b2_perimeter_mobilization = {
+		icon = GFX_decision_generic_military_parade
+		cost = 50
+		days_remove = 90
+		fire_only_once = no
+		days_re_enable = 180
+
+		available = {
+			OR = {
+				has_war = yes
+				threat > 0.25
+			}
+		}
+
+		complete_effect = {
+			add_manpower = 40000
+			add_war_support = 0.04
+		}
+
+		modifier = {
+			training_time_factor = -0.15
+			mobilization_speed = 0.20
+		}
+
+		ai_will_do = { factor = 5 }
+	}
+
+	ms98_euro_b2_industrial_bonds = {
+		icon = GFX_decision_generic_industry
+		cost = 40
+		days_remove = 120
+		fire_only_once = no
+		days_re_enable = 180
+
+		complete_effect = {
+			add_political_power = -20
+		}
+
+		modifier = {
+			production_speed_buildings_factor = 0.12
+			industrial_capacity_factory = 0.08
+		}
+
+		ai_will_do = { factor = 6 }
+	}
+
+	# ------------------------------------------------------------------------------
+	# 五国专属内政除错/改革决议
+	# ------------------------------------------------------------------------------
+	ms98_eng_northern_relief_dec = {
+		icon = GFX_decision_generic_industry
+		allowed = { tag = ENG }
+		visible = { has_idea = ms98_eng_deindustrialized_north_1998 }
+		available = { check_variable = { var = ms98_domestic_reform_score value = 40 compare = greater_than_or_equals } }
+		cost = 60
+		days_remove = 60
+		fire_only_once = yes
+
+		remove_effect = {
+			remove_ideas = ms98_eng_deindustrialized_north_1998
+			130 = { add_building_construction = { type = industrial_complex level = 1 instant_build = yes } }
+		}
+
+		ai_will_do = { factor = 15 }
+	}
+
+	ms98_spr_antiterror_sweep_dec = {
+		icon = GFX_decision_generic_political_actions
+		allowed = { tag = SPR }
+		visible = { has_idea = ms98_spr_eta_separatist_shadow_1998 }
+		available = { check_variable = { var = ms98_domestic_reform_score value = 40 compare = greater_than_or_equals } }
+		cost = 60
+		days_remove = 60
+		fire_only_once = yes
+
+		remove_effect = {
+			remove_ideas = ms98_spr_eta_separatist_shadow_1998
+			add_stability = 0.06
+		}
+
+		ai_will_do = { factor = 15 }
+	}
+
+	ms98_yug_blockade_runner_dec = {
+		icon = GFX_decision_generic_industry
+		allowed = { tag = YUG }
+		visible = { has_idea = ms98_yug_sanctions_isolation_1998 }
+		available = { check_variable = { var = ms98_domestic_reform_score value = 40 compare = greater_than_or_equals } }
+		cost = 60
+		days_remove = 75
+		fire_only_once = yes
+
+		remove_effect = {
+			remove_ideas = ms98_yug_sanctions_isolation_1998
+			add_political_power = 50
+		}
+
+		ai_will_do = { factor = 15 }
+	}
+
+	ms98_swe_total_defense_drill_dec = {
+		icon = GFX_decision_generic_military_parade
+		allowed = { tag = SWE }
+		visible = { has_idea = ms98_swe_neutrality_complacency_1998 }
+		available = { check_variable = { var = ms98_domestic_reform_score value = 40 compare = greater_than_or_equals } }
+		cost = 50
+		days_remove = 60
+		fire_only_once = yes
+
+		remove_effect = {
+			remove_ideas = ms98_swe_neutrality_complacency_1998
+			add_war_support = 0.08
+		}
+
+		ai_will_do = { factor = 15 }
+	}
+
+	ms98_ukr_anticorruption_audit_dec = {
+		icon = GFX_decision_generic_political_actions
+		allowed = { tag = UKR }
+		visible = { has_idea = ms98_ukr_oligarch_asset_drain_1998 }
+		available = { check_variable = { var = ms98_domestic_reform_score value = 40 compare = greater_than_or_equals } }
+		cost = 60
+		days_remove = 75
+		fire_only_once = yes
+
+		remove_effect = {
+			remove_ideas = ms98_ukr_oligarch_asset_drain_1998
+			add_stability = 0.05
+		}
+
+		ai_will_do = { factor = 15 }
+	}
+
+	# ------------------------------------------------------------------------------
+	# 五国区域霸权可成立国家决议 (Formable Nations)
+	# ------------------------------------------------------------------------------
+	ms98_eng_form_imperial_federation = {
+		icon = GFX_decision_eng_imperial_federation
+		allowed = { tag = ENG }
+		visible = {
+			tag = ENG
+			NOT = { has_cosmetic_tag = MS98_ENG_IMPERIAL_FEDERATION }
+		}
+		available = {
+			controls_state = 126
+			controls_state = 113
+			controls_state = 118
+		}
+		cost = 75
+		fire_only_once = yes
+
+		complete_effect = {
+			set_cosmetic_tag = MS98_ENG_IMPERIAL_FEDERATION
+			add_state_core = 113
+			add_state_core = 134
+			add_state_core = 135
+			add_political_power = 120
+			add_stability = 0.08
+			hidden_effect = { news_event = { id = ms98_euro_news.105 days = 1 } }
+		}
+
+		ai_will_do = { factor = 20 }
+	}
+
+	ms98_spr_form_iberian_union = {
+		icon = GFX_decision_eng_imperial_federation
+		allowed = { tag = SPR }
+		visible = {
+			tag = SPR
+			NOT = { has_cosmetic_tag = MS98_SPR_IBERIAN_UNION }
+		}
+		available = {
+			controls_state = 41
+			controls_state = 112
+			controls_state = 165
+		}
+		cost = 75
+		fire_only_once = yes
+
+		complete_effect = {
+			set_cosmetic_tag = MS98_SPR_IBERIAN_UNION
+			add_state_core = 112
+			add_state_core = 179
+			add_state_core = 180
+			add_state_core = 181
+			add_state_core = 118
+			add_political_power = 120
+			add_stability = 0.08
+			hidden_effect = { news_event = { id = ms98_euro_news.106 days = 1 } }
+		}
+
+		ai_will_do = { factor = 20 }
+	}
+
+	ms98_yug_form_greater_yugoslavia = {
+		icon = GFX_decision_eng_imperial_federation
+		allowed = { tag = YUG }
+		visible = {
+			tag = YUG
+			NOT = { has_cosmetic_tag = MS98_YUG_GREATER_YUGOSLAVIA }
+		}
+		available = {
+			controls_state = 107
+			controls_state = 104
+			controls_state = 109
+			controls_state = 106
+		}
+		cost = 75
+		fire_only_once = yes
+
+		complete_effect = {
+			set_cosmetic_tag = MS98_YUG_GREATER_YUGOSLAVIA
+			add_state_core = 102
+			add_state_core = 103
+			add_state_core = 104
+			add_state_core = 106
+			add_state_core = 109
+			add_state_core = 163
+			add_state_core = 736
+			add_state_core = 804
+			add_state_core = 852
+			add_state_core = 853
+			add_state_core = 970
+			add_political_power = 120
+			add_war_support = 0.10
+			hidden_effect = { news_event = { id = ms98_euro_news.107 days = 1 } }
+		}
+
+		ai_will_do = { factor = 20 }
+	}
+
+	ms98_swe_form_kalmar_union = {
+		icon = GFX_decision_eng_imperial_federation
+		allowed = { tag = SWE }
+		visible = {
+			tag = SWE
+			NOT = { has_cosmetic_tag = MS98_SWE_KALMAR_UNION }
+		}
+		available = {
+			controls_state = 141
+			controls_state = 110
+			controls_state = 111
+		}
+		cost = 75
+		fire_only_once = yes
+
+		complete_effect = {
+			set_cosmetic_tag = MS98_SWE_KALMAR_UNION
+			add_state_core = 110
+			add_state_core = 142
+			add_state_core = 143
+			add_state_core = 144
+			add_state_core = 111
+			add_state_core = 145
+			add_state_core = 148
+			add_state_core = 149
+			add_state_core = 150
+			add_state_core = 37
+			add_state_core = 99
+			add_political_power = 120
+			add_stability = 0.08
+			hidden_effect = { news_event = { id = ms98_euro_news.108 days = 1 } }
+		}
+
+		ai_will_do = { factor = 20 }
+	}
+
+	ms98_ukr_form_kyivan_rus = {
+		icon = GFX_decision_eng_imperial_federation
+		allowed = { tag = UKR }
+		visible = {
+			tag = UKR
+			NOT = { has_cosmetic_tag = MS98_UKR_KYIVAN_RUS }
+		}
+		available = {
+			controls_state = 202
+			controls_state = 206
+			controls_state = 78
+		}
+		cost = 75
+		fire_only_once = yes
+
+		complete_effect = {
+			set_cosmetic_tag = MS98_UKR_KYIVAN_RUS
+			add_state_core = 78
+			add_state_core = 194
+			add_state_core = 204
+			add_state_core = 206
+			add_state_core = 207
+			add_state_core = 241
+			add_state_core = 94
+			add_state_core = 95
+			add_state_core = 96
+			add_political_power = 120
+			add_war_support = 0.10
+			hidden_effect = { news_event = { id = ms98_euro_news.109 days = 1 } }
+		}
+
+		ai_will_do = { factor = 20 }
+	}
+}

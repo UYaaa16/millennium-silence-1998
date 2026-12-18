@@ -1,0 +1,393 @@
+ms98_euro_b1_strategy_category = {
+	# --- Early-Game Interactive Domestic Reform Loop ---
+	ms98_euro_b1_ref_fiscal_audit = {
+		icon = GFX_decision_generic_construction
+		visible = {
+			check_variable = { var = ms98_domestic_reform_score value = 100 compare = less_than }
+		}
+		cost = 35
+		days_remove = 45
+		days_re_enable = 60
+		modifier = {
+			consumer_goods_factor = 0.04
+		}
+		remove_effect = {
+			add_to_variable = { ms98_domestic_reform_score = 20 }
+			custom_effect_tooltip = ms98_reform_score_plus_20_tt
+			add_stability = 0.03
+		}
+		ai_will_do = { factor = 18 }
+	}
+
+	ms98_euro_b1_ref_industrial_modernization = {
+		icon = GFX_decision_generic_industry
+		visible = {
+			check_variable = { var = ms98_domestic_reform_score value = 100 compare = less_than }
+		}
+		cost = 40
+		days_remove = 55
+		days_re_enable = 75
+		modifier = {
+			production_speed_buildings_factor = 0.10
+		}
+		remove_effect = {
+			add_to_variable = { ms98_domestic_reform_score = 20 }
+			custom_effect_tooltip = ms98_reform_score_plus_20_tt
+			random_owned_controlled_state = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = industrial_complex
+					level = 1
+					instant_build = yes
+				}
+			}
+		}
+		ai_will_do = { factor = 18 }
+	}
+
+	ms98_euro_b1_ref_social_compact = {
+		icon = GFX_decision_generic_political_discourse
+		visible = {
+			check_variable = { var = ms98_domestic_reform_score value = 100 compare = less_than }
+		}
+		cost = 35
+		days_remove = 50
+		days_re_enable = 70
+		modifier = {
+			political_power_gain = -0.10
+		}
+		remove_effect = {
+			add_to_variable = { ms98_domestic_reform_score = 20 }
+			custom_effect_tooltip = ms98_reform_score_plus_20_tt
+			add_stability = 0.04
+			add_war_support = 0.03
+		}
+		ai_will_do = { factor = 18 }
+	}
+
+	ms98_euro_b1_ref_defense_lobby = {
+		icon = GFX_decision_generic_prepare_civil_war
+		visible = {
+			check_variable = { var = ms98_domestic_reform_score value = 100 compare = less_than }
+		}
+		cost = 45
+		days_remove = 50
+		days_re_enable = 75
+		remove_effect = {
+			add_to_variable = { ms98_domestic_reform_score = 20 }
+			custom_effect_tooltip = ms98_reform_score_plus_20_tt
+			army_experience = 15
+			add_war_support = 0.05
+		}
+		ai_will_do = { factor = 18 }
+	}
+
+	ms98_euro_b1_domestic_renaissance_dec = {
+		icon = GFX_decision_generic_industry
+		available = {
+			check_variable = { var = ms98_domestic_reform_score value = 80 compare = greater_than_or_equals }
+		}
+		cost = 50
+		fire_only_once = yes
+		complete_effect = {
+			add_political_power = 100
+			add_stability = 0.06
+			capital_scope = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+				add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+			}
+		}
+		ai_will_do = { factor = 30 }
+	}
+
+	# --- Shared Domestic & Military Decisions ---
+	ms98_euro_b1_emergency_industrial_stimulus = {
+		icon = GFX_decision_generic_industry
+		available = {
+			has_political_power > 74
+		}
+		cost = 75
+		days_re_enable = 180
+		complete_effect = {
+			add_timed_idea = {
+				idea = ms98_euro_b1_reform_push_idea
+				days = 150
+			}
+			random_owned_controlled_state = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = industrial_complex
+					level = 1
+					instant_build = yes
+				}
+			}
+		}
+		ai_will_do = { factor = 10 }
+	}
+
+	ms98_euro_b1_reserve_mobilization = {
+		icon = GFX_decision_generic_prepare_civil_war
+		available = {
+			has_command_power > 24
+		}
+		cost = 35
+		custom_cost_trigger = {
+			command_power > 24
+		}
+		custom_cost_text = decision_cost_CP_25
+		days_re_enable = 180
+		complete_effect = {
+			add_command_power = -25
+			add_manpower = 80000
+			army_experience = 20
+			add_equipment_to_stockpile = {
+				type = infantry_equipment
+				amount = 1500
+			}
+		}
+		ai_will_do = { factor = 10 }
+	}
+
+	# --- Germany Specific Decisions & Formable ---
+	ms98_ger_alleviate_east_debt = {
+		icon = GFX_decision_generic_construction
+		visible = {
+			tag = GER
+			has_idea = ms98_ger_unification_burden_1998
+		}
+		available = {
+			check_variable = { var = ms98_domestic_reform_score value = 40 compare = greater_than_or_equals }
+		}
+		cost = 60
+		days_remove = 45
+		fire_only_once = yes
+		remove_effect = {
+			remove_ideas = ms98_ger_unification_burden_1998
+			add_stability = 0.04
+		}
+		ai_will_do = { factor = 30 }
+	}
+
+	ms98_ger_form_mitteleuropa = {
+		icon = GFX_decision_eng_imperial_federation
+		visible = {
+			tag = GER
+			has_country_flag = ms98_ger_can_form_mitteleuropa
+		}
+		available = {
+			controls_state = 51
+			controls_state = 52
+			OR = {
+				controls_state = 4
+				controls_state = 9
+				controls_state = 10
+				controls_state = 7
+			}
+		}
+		cost = 100
+		fire_only_once = yes
+		complete_effect = {
+			set_cosmetic_tag = MS98_GER_MITTELEUROPA
+			every_state = {
+				limit = {
+					OR = {
+						state = 4 state = 152 state = 153 state = 848 state = 975 state = 976
+						state = 9 state = 69 state = 72 state = 74 state = 75 state = 972
+						state = 7 state = 35 state = 36 state = 695
+						state = 6 state = 34 state = 977 state = 980 state = 8
+						state = 10 state = 5 state = 63 state = 66 state = 67 state = 68
+						state = 37 state = 99 state = 910 state = 911 state = 912
+					}
+					NOT = { is_core_of = GER }
+				}
+				add_core_of = GER
+			}
+			add_political_power = 150
+			add_stability = 0.10
+			hidden_effect = { news_event = { id = ms98_euro_news.101 days = 1 } }
+		}
+		ai_will_do = { factor = 100 }
+	}
+
+	# --- France Specific Decisions & Formable ---
+	ms98_fra_break_elysee_gridlock = {
+		icon = GFX_decision_generic_political_discourse
+		visible = {
+			tag = FRA
+			has_idea = ms98_fra_cohabitation_deadlock_1998
+		}
+		available = {
+			check_variable = { var = ms98_domestic_reform_score value = 40 compare = greater_than_or_equals }
+		}
+		cost = 60
+		days_remove = 45
+		fire_only_once = yes
+		remove_effect = {
+			remove_ideas = ms98_fra_cohabitation_deadlock_1998
+			add_political_power = 50
+		}
+		ai_will_do = { factor = 30 }
+	}
+
+	ms98_fra_form_grand_empire = {
+		icon = GFX_decision_eng_imperial_federation
+		visible = {
+			tag = FRA
+			has_country_flag = ms98_fra_can_form_grand_empire
+		}
+		available = {
+			controls_state = 16
+			OR = {
+				controls_state = 6
+				controls_state = 34
+				controls_state = 8
+				controls_state = 3
+				controls_state = 41
+				controls_state = 2
+			}
+		}
+		cost = 100
+		fire_only_once = yes
+		complete_effect = {
+			set_cosmetic_tag = MS98_FRA_GRAND_EMPIRE
+			every_state = {
+				limit = {
+					OR = {
+						state = 6 state = 34 state = 977 state = 980 state = 8
+						state = 3 state = 151 state = 845 state = 846 state = 847
+						state = 7 state = 35 state = 36
+						state = 158 state = 157 state = 2 state = 114
+						state = 41 state = 165 state = 166 state = 167
+					}
+					NOT = { is_core_of = FRA }
+				}
+				add_core_of = FRA
+			}
+			add_political_power = 150
+			add_war_support = 0.10
+			hidden_effect = { news_event = { id = ms98_euro_news.102 days = 1 } }
+		}
+		ai_will_do = { factor = 100 }
+	}
+
+	# --- Italy Specific Decisions & Formable ---
+	ms98_ita_mafia_asset_seizure = {
+		icon = GFX_decision_generic_arrest
+		visible = {
+			tag = ITA
+			has_idea = ms98_ita_north_south_mafia_1998
+		}
+		available = {
+			check_variable = { var = ms98_domestic_reform_score value = 40 compare = greater_than_or_equals }
+		}
+		cost = 60
+		days_remove = 45
+		fire_only_once = yes
+		remove_effect = {
+			remove_ideas = ms98_ita_north_south_mafia_1998
+			117 = { add_extra_state_shared_building_slots = 1 add_building_construction = { type = industrial_complex level = 1 instant_build = yes } }
+		}
+		ai_will_do = { factor = 30 }
+	}
+
+	ms98_ita_form_new_rome = {
+		icon = GFX_decision_eng_imperial_federation
+		visible = {
+			tag = ITA
+			has_country_flag = ms98_ita_can_form_new_rome
+		}
+		available = {
+			controls_state = 2
+			OR = {
+				controls_state = 44
+				controls_state = 47
+				controls_state = 109
+				controls_state = 448
+				controls_state = 458
+			}
+		}
+		cost = 100
+		fire_only_once = yes
+		complete_effect = {
+			set_cosmetic_tag = MS98_ITA_NEW_ROME
+			every_state = {
+				limit = {
+					OR = {
+						state = 44 state = 805 state = 934
+						state = 102 state = 736 state = 853 state = 103 state = 109 state = 163 state = 852
+						state = 47 state = 164 state = 182 state = 184 state = 185 state = 186 state = 187 state = 731
+						state = 273 state = 448 state = 449 state = 450 state = 451 state = 661 state = 662 state = 663
+						state = 458 state = 665
+					}
+					NOT = { is_core_of = ITA }
+				}
+				add_core_of = ITA
+			}
+			add_political_power = 150
+			add_war_support = 0.12
+			hidden_effect = { news_event = { id = ms98_euro_news.103 days = 1 } }
+		}
+		ai_will_do = { factor = 100 }
+	}
+
+	# --- Poland Specific Decisions & Formable ---
+	ms98_pol_accelerate_nato_rearm = {
+		icon = GFX_decision_generic_tank
+		visible = {
+			tag = POL
+			has_idea = ms98_pol_soviet_legacy_gear_1998
+		}
+		available = {
+			check_variable = { var = ms98_domestic_reform_score value = 40 compare = greater_than_or_equals }
+		}
+		cost = 60
+		days_remove = 45
+		fire_only_once = yes
+		remove_effect = {
+			remove_ideas = ms98_pol_soviet_legacy_gear_1998
+			army_experience = 25
+		}
+		ai_will_do = { factor = 30 }
+	}
+
+	ms98_pol_form_intermarium = {
+		icon = GFX_decision_eng_imperial_federation
+		visible = {
+			tag = POL
+			has_country_flag = ms98_pol_can_form_intermarium
+		}
+		available = {
+			controls_state = 10
+			OR = {
+				controls_state = 11
+				controls_state = 206
+				controls_state = 202
+				controls_state = 9
+				controls_state = 70
+			}
+		}
+		cost = 100
+		fire_only_once = yes
+		complete_effect = {
+			set_cosmetic_tag = MS98_POL_INTERMARIUM
+			every_state = {
+				limit = {
+					OR = {
+						state = 11 state = 188 state = 189 state = 784 state = 814 state = 815
+						state = 194 state = 204 state = 206 state = 207 state = 241 state = 94 state = 95 state = 96
+						state = 12 state = 190 state = 808 state = 809 state = 810
+						state = 70 state = 71 state = 664 state = 9 state = 69 state = 72 state = 74 state = 75 state = 972
+						state = 89 state = 91 state = 93 state = 199 state = 201 state = 202
+					}
+					NOT = { is_core_of = POL }
+				}
+				add_core_of = POL
+			}
+			add_political_power = 150
+			add_stability = 0.10
+			hidden_effect = { news_event = { id = ms98_euro_news.104 days = 1 } }
+		}
+		ai_will_do = { factor = 100 }
+	}
+}

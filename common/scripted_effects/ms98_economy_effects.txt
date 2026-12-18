@@ -729,6 +729,7 @@ ms98_governance_update_auto_laws = {
 	}
 
 	set_temp_variable = { t_auto_changed = 0 }
+	set_temp_variable = { t_cur_stab = stability }
 
 	# A. National Social Unity auto-upgrade & auto-downgrade (with Tier 1 recovery hysteresis)
 	if = {
@@ -758,14 +759,14 @@ ms98_governance_update_auto_laws = {
 		limit = {
 			OR = {
 				AND = {
-					check_variable = { party_popularity@ruling_party < 0.25 }
-					has_stability < 0.50
+					check_variable = { party_popularity@ruling_party < 0.20 }
+					check_variable = { t_cur_stab < -0.20 }
 				}
 				AND = {
 					has_idea = ms98_unity_divided
 					OR = {
-						NOT = { check_variable = { party_popularity@ruling_party > 0.25 } }
-						has_stability < 0.75
+						check_variable = { party_popularity@ruling_party < 0.20 }
+						check_variable = { t_cur_stab < 0.0 }
 					}
 				}
 			}

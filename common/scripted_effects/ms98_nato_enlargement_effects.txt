@@ -446,80 +446,83 @@ ms98_nato_enlargement_wave_6 = {
 # Declare NATO (USA + all NATO faction allies including Russia) vs PRC war for Act II
 ms98_fsbj_declare_nato_war = {
 	if = {
-		limit = {
-			country_exists = PRC
-			PRC = { is_in_faction = no }
-		}
-		PRC = { create_faction_from_template = faction_template_ms98_edto }
-	}
-	if = {
-		limit = {
-			country_exists = PRC
-			PRC = { is_faction_leader = yes }
-			country_exists = PRK
-			PRK = {
-				is_in_faction = no
-				is_subject = no
-				NOT = { has_war_with = PRC }
-			}
-		}
-		PRC = { add_to_faction = PRK }
-	}
-	if = {
-		limit = {
-			country_exists = PRC
-			PRC = { is_faction_leader = yes }
-			country_exists = NMY
-			NMY = {
-				OR = {
-					has_global_flag = ms98_nmy_reorganized
-					has_country_flag = ms98_nmy_won_civil_war
-					has_government = communism
-				}
-				is_in_faction = no
-				is_subject = no
-				NOT = { has_war_with = PRC }
-			}
-		}
-		PRC = { add_to_faction = NMY }
-	}
-	if = {
-		limit = {
-			country_exists = USA
-			USA = { is_faction_leader = yes }
-			country_exists = MON
-			MON = {
-				is_in_faction = no
-				is_subject = no
-				NOT = { has_war_with = USA }
-			}
-		}
-		USA = { add_to_faction = MON }
-	}
-	if = {
-		limit = {
-			country_exists = USA
-			USA = { is_faction_leader = yes }
-		}
-		every_country = {
+		limit = { NOT = { has_global_flag = ms98_multiplayer_mode_enabled } }
+		if = {
 			limit = {
-				OR = {
-					tag = SOV
-					tag = JAP
-					tag = KOR
-					tag = CHI
-					tag = VIN
-					tag = RAJ
-					tag = PHI
-					tag = PAK
-					tag = BAN
-					tag = AST
-				}
-				is_in_faction = no
-				is_subject = no
-				NOT = { has_war_with = USA }
+				country_exists = PRC
+				PRC = { is_in_faction = no }
 			}
-			USA = { add_to_faction = PREV }
+			PRC = { create_faction_from_template = faction_template_ms98_edto }
+		}
+		if = {
+			limit = {
+				country_exists = PRC
+				PRC = { is_faction_leader = yes }
+				country_exists = PRK
+				PRK = {
+					is_in_faction = no
+					is_subject = no
+					NOT = { has_war_with = PRC }
+				}
+			}
+			PRC = { add_to_faction = PRK }
+		}
+		if = {
+			limit = {
+				country_exists = PRC
+				PRC = { is_faction_leader = yes }
+				country_exists = NMY
+				NMY = {
+					OR = {
+						has_global_flag = ms98_nmy_reorganized
+						has_country_flag = ms98_nmy_won_civil_war
+						has_government = communism
+					}
+					is_in_faction = no
+					is_subject = no
+					NOT = { has_war_with = PRC }
+				}
+			}
+			PRC = { add_to_faction = NMY }
+		}
+		if = {
+			limit = {
+				country_exists = USA
+				USA = { is_faction_leader = yes }
+				country_exists = MON
+				MON = {
+					is_in_faction = no
+					is_subject = no
+					NOT = { has_war_with = USA }
+				}
+			}
+			USA = { add_to_faction = MON }
+		}
+		if = {
+			limit = {
+				country_exists = USA
+				USA = { is_faction_leader = yes }
+			}
+			every_country = {
+				limit = {
+					OR = {
+						tag = SOV
+						tag = JAP
+						tag = KOR
+						tag = CHI
+						tag = VIN
+						tag = RAJ
+						tag = PHI
+						tag = PAK
+						tag = BAN
+						tag = AST
+					}
+					is_in_faction = no
+					is_subject = no
+					NOT = { has_war_with = USA }
+				}
+				USA = { add_to_faction = PREV }
+			}
 		}
 	}
 	if = {
@@ -541,28 +544,31 @@ ms98_fsbj_declare_nato_war = {
 			country_exists = PRC
 			USA = { has_war_with = PRC }
 		}
-		every_country = {
-			limit = {
-				is_in_faction_with = USA
-				NOT = { tag = USA }
-				NOT = { has_war_with = PRC }
+		if = {
+			limit = { NOT = { has_global_flag = ms98_multiplayer_mode_enabled } }
+			every_country = {
+				limit = {
+					is_in_faction_with = USA
+					NOT = { tag = USA }
+					NOT = { has_war_with = PRC }
+				}
+				add_to_war = {
+					targeted_alliance = USA
+					enemy = PRC
+					hostility_reason = asked_to_join
+				}
 			}
-			add_to_war = {
-				targeted_alliance = USA
-				enemy = PRC
-				hostility_reason = asked_to_join
-			}
-		}
-		every_country = {
-			limit = {
-				is_in_faction_with = PRC
-				NOT = { tag = PRC }
-				NOT = { has_war_with = USA }
-			}
-			add_to_war = {
-				targeted_alliance = PRC
-				enemy = USA
-				hostility_reason = asked_to_join
+			every_country = {
+				limit = {
+					is_in_faction_with = PRC
+					NOT = { tag = PRC }
+					NOT = { has_war_with = USA }
+				}
+				add_to_war = {
+					targeted_alliance = PRC
+					enemy = USA
+					hostility_reason = asked_to_join
+				}
 			}
 		}
 		set_global_flag = ms98_fsbj_war_started
@@ -572,7 +578,10 @@ ms98_fsbj_declare_nato_war = {
 		play_song = "ms98_synth_war_outbreak"
 		ms98_apply_challenge_difficulty_to_nato = yes
 		ms98_nato_tianjin_main_landing = yes
-		ms98_sov_liaoning_offensive_launch = yes
+		if = {
+			limit = { NOT = { has_global_flag = ms98_multiplayer_mode_enabled } }
+			ms98_sov_liaoning_offensive_launch = yes
+		}
 		if = {
 			limit = { NOT = { has_global_flag = ms98_fsbj_war_ops_scheduled } }
 			set_global_flag = ms98_fsbj_war_ops_scheduled
@@ -669,6 +678,7 @@ ms98_sov_2000_zhirinovsky_inauguration = {
 ms98_sov_zhirinovsky_join_nato = {
 	if = {
 		limit = {
+			NOT = { has_global_flag = ms98_multiplayer_mode_enabled }
 			NOT = { has_global_flag = ms98_sov_joined_nato_2000 }
 			country_exists = SOV
 			country_exists = USA

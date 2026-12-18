@@ -43,7 +43,10 @@ on_actions = {
 				set_global_flag = ms98_forced_beachhead_fix_v1
 				ms98_apply_challenge_difficulty_to_nato = yes
 				ms98_nato_tianjin_main_landing = yes
-				ms98_sov_liaoning_offensive_launch = yes
+				if = {
+					limit = { NOT = { has_global_flag = ms98_multiplayer_mode_enabled } }
+					ms98_sov_liaoning_offensive_launch = yes
+				}
 				if = {
 					limit = { NOT = { has_global_flag = ms98_fsbj_war_ops_scheduled } }
 					set_global_flag = ms98_fsbj_war_ops_scheduled

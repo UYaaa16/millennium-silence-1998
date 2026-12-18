@@ -1,0 +1,154 @@
+on_actions = {
+	on_startup = {
+		effect = {
+			ENG = {
+				if = { limit = { NOT = { has_variable = ms98_domestic_reform_score } } set_variable = { ms98_domestic_reform_score = 0 } }
+				if = { limit = { NOT = { has_idea = ms98_eng_city_financial_hub_1998 } } add_ideas = ms98_eng_city_financial_hub_1998 }
+				if = { limit = { NOT = { has_idea = ms98_eng_royal_navy_expedition_1998 } } add_ideas = ms98_eng_royal_navy_expedition_1998 }
+				if = { limit = { NOT = { has_idea = ms98_eng_deindustrialized_north_1998 } } add_ideas = ms98_eng_deindustrialized_north_1998 }
+				if = { limit = { NOT = { has_idea = ms98_eng_devolution_strains_1998 } } add_ideas = ms98_eng_devolution_strains_1998 }
+			}
+			SPR = {
+				if = { limit = { NOT = { has_variable = ms98_domestic_reform_score } } set_variable = { ms98_domestic_reform_score = 0 } }
+				if = { limit = { NOT = { has_idea = ms98_spr_mediterranean_growth_1998 } } add_ideas = ms98_spr_mediterranean_growth_1998 }
+				if = { limit = { NOT = { has_idea = ms98_spr_tercio_legion_heritage_1998 } } add_ideas = ms98_spr_tercio_legion_heritage_1998 }
+				if = { limit = { NOT = { has_idea = ms98_spr_eta_separatist_shadow_1998 } } add_ideas = ms98_spr_eta_separatist_shadow_1998 }
+				if = { limit = { NOT = { has_idea = ms98_spr_structural_unemployment_1998 } } add_ideas = ms98_spr_structural_unemployment_1998 }
+			}
+			YUG = {
+				if = { limit = { NOT = { has_variable = ms98_domestic_reform_score } } set_variable = { ms98_domestic_reform_score = 0 } }
+				if = { limit = { NOT = { has_idea = ms98_yug_total_defense_doctrine_1998 } } add_ideas = ms98_yug_total_defense_doctrine_1998 }
+				if = { limit = { NOT = { has_idea = ms98_yug_zastava_jugoimport_1998 } } add_ideas = ms98_yug_zastava_jugoimport_1998 }
+				if = { limit = { NOT = { has_idea = ms98_yug_sanctions_isolation_1998 } } add_ideas = ms98_yug_sanctions_isolation_1998 }
+				if = { limit = { NOT = { has_idea = ms98_yug_kosovo_tinderbox_1998 } } add_ideas = ms98_yug_kosovo_tinderbox_1998 }
+			}
+			SWE = {
+				if = { limit = { NOT = { has_variable = ms98_domestic_reform_score } } set_variable = { ms98_domestic_reform_score = 0 } }
+				if = { limit = { NOT = { has_idea = ms98_swe_saab_bofors_arsenal_1998 } } add_ideas = ms98_swe_saab_bofors_arsenal_1998 }
+				if = { limit = { NOT = { has_idea = ms98_swe_nordic_welfare_consensus_1998 } } add_ideas = ms98_swe_nordic_welfare_consensus_1998 }
+				if = { limit = { NOT = { has_idea = ms98_swe_neutrality_complacency_1998 } } add_ideas = ms98_swe_neutrality_complacency_1998 }
+				if = { limit = { NOT = { has_idea = ms98_swe_small_population_base_1998 } } add_ideas = ms98_swe_small_population_base_1998 }
+			}
+			UKR = {
+				if = { limit = { NOT = { has_variable = ms98_domestic_reform_score } } set_variable = { ms98_domestic_reform_score = 0 } }
+				if = { limit = { NOT = { has_idea = ms98_ukr_soviet_mic_giant_1998 } } add_ideas = ms98_ukr_soviet_mic_giant_1998 }
+				if = { limit = { NOT = { has_idea = ms98_ukr_black_earth_granary_1998 } } add_ideas = ms98_ukr_black_earth_granary_1998 }
+				if = { limit = { NOT = { has_idea = ms98_ukr_oligarch_asset_drain_1998 } } add_ideas = ms98_ukr_oligarch_asset_drain_1998 }
+				if = { limit = { NOT = { has_idea = ms98_ukr_east_west_faultline_1998 } } add_ideas = ms98_ukr_east_west_faultline_1998 }
+			}
+		}
+	}
+
+	on_daily = {
+		effect = {
+			# 第二批欧洲边缘跨国主线：《旧大陆的边缘火线：从北海到第聂伯的世纪阵痛》
+			if = {
+				limit = {
+					date > 1998.6.14
+					NOT = { has_global_flag = ms98_euro_b2_arc_1_fired }
+				}
+				set_global_flag = ms98_euro_b2_arc_1_fired
+				every_country = {
+					limit = {
+						OR = { tag = ENG tag = SPR tag = YUG tag = SWE tag = UKR }
+					}
+					country_event = { id = ms98_euro_b2_arc.1 days = 1 }
+				}
+			}
+			if = {
+				limit = {
+					date > 1998.11.9
+					NOT = { has_global_flag = ms98_euro_b2_arc_2_fired }
+				}
+				set_global_flag = ms98_euro_b2_arc_2_fired
+				every_country = {
+					limit = {
+						OR = { tag = ENG tag = SPR tag = YUG tag = SWE tag = UKR }
+					}
+					country_event = { id = ms98_euro_b2_arc.2 days = 1 }
+				}
+			}
+			if = {
+				limit = {
+					date > 1999.4.1
+					NOT = { has_global_flag = ms98_euro_b2_arc_3_fired }
+				}
+				set_global_flag = ms98_euro_b2_arc_3_fired
+				every_country = {
+					limit = {
+						OR = { tag = ENG tag = SPR tag = YUG tag = SWE tag = UKR }
+					}
+					country_event = { id = ms98_euro_b2_arc.3 days = 1 }
+				}
+			}
+			if = {
+				limit = {
+					date > 1999.10.19
+					NOT = { has_global_flag = ms98_euro_b2_arc_4_fired }
+				}
+				set_global_flag = ms98_euro_b2_arc_4_fired
+				every_country = {
+					limit = {
+						OR = { tag = ENG tag = SPR tag = YUG tag = SWE tag = UKR }
+					}
+					country_event = { id = ms98_euro_b2_arc.4 days = 1 }
+				}
+			}
+			if = {
+				limit = {
+					date > 2000.6.9
+					NOT = { has_global_flag = ms98_euro_b2_arc_5_fired }
+				}
+				set_global_flag = ms98_euro_b2_arc_5_fired
+				every_country = {
+					limit = {
+						OR = { tag = ENG tag = SPR tag = YUG tag = SWE tag = UKR }
+					}
+					country_event = { id = ms98_euro_b2_arc.5 days = 1 }
+				}
+			}
+
+			# 五国独立长篇故事链首章触发
+			if = {
+				limit = {
+					date > 1998.3.11
+					NOT = { has_global_flag = ms98_eng_story_started }
+				}
+				set_global_flag = ms98_eng_story_started
+				ENG = { country_event = { id = ms98_eng_story.1 days = 1 } }
+			}
+			if = {
+				limit = {
+					date > 1998.3.21
+					NOT = { has_global_flag = ms98_spr_story_started }
+				}
+				set_global_flag = ms98_spr_story_started
+				SPR = { country_event = { id = ms98_spr_story.1 days = 1 } }
+			}
+			if = {
+				limit = {
+					date > 1998.4.1
+					NOT = { has_global_flag = ms98_yug_story_started }
+				}
+				set_global_flag = ms98_yug_story_started
+				YUG = { country_event = { id = ms98_yug_story.1 days = 1 } }
+			}
+			if = {
+				limit = {
+					date > 1998.4.10
+					NOT = { has_global_flag = ms98_swe_story_started }
+				}
+				set_global_flag = ms98_swe_story_started
+				SWE = { country_event = { id = ms98_swe_story.1 days = 1 } }
+			}
+			if = {
+				limit = {
+					date > 1998.4.19
+					NOT = { has_global_flag = ms98_ukr_story_started }
+				}
+				set_global_flag = ms98_ukr_story_started
+				UKR = { country_event = { id = ms98_ukr_story.1 days = 1 } }
+			}
+		}
+	}
+}

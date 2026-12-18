@@ -30,6 +30,8 @@ focus_tree = {
 		completion_reward = {
 			add_political_power = 90
 			add_stability = 0.04
+			add_to_variable = { ms98_domestic_reform_score = 15 }
+			custom_effect_tooltip = ms98_reform_score_plus_15_tt
 		}
 	}
 
@@ -188,6 +190,8 @@ focus_tree = {
 				add_ideas = FRA_ms98_republican_resolve_idea
 			}
 			add_political_power = 75
+			add_to_variable = { ms98_domestic_reform_score = 15 }
+			custom_effect_tooltip = ms98_reform_score_plus_15_tt
 			if = {
 				limit = { NOT = { has_country_leader_with_trait = ms98_lt_focus_strategic_autonomist } }
 				add_country_leader_trait = ms98_lt_focus_strategic_autonomist
@@ -429,16 +433,60 @@ focus_tree = {
 	}
 
 	focus = {
+		id = FRA_ms98_b1_fiscal_discipline
+		icon = GFX_ms98_focus_fra_dirigiste_industrial_shield
+		x = 3
+		y = 5
+		prerequisite = { focus = FRA_ms98_dirigiste_industrial_shield }
+		cost = 7
+		ai_will_do = { factor = 70 }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			if = {
+				limit = { has_idea = ms98_fra_welfare_deficit_1998 }
+				remove_ideas = ms98_fra_welfare_deficit_1998
+			}
+			add_to_variable = { ms98_domestic_reform_score = 20 }
+			custom_effect_tooltip = ms98_reform_score_plus_20_tt
+			16 = { add_extra_state_shared_building_slots = 2 add_building_construction = { type = industrial_complex level = 2 instant_build = yes } }
+		}
+	}
+
+	focus = {
+		id = FRA_ms98_b1_break_cohabitation
+		icon = GFX_ms98_focus_fra_elysee_european_vision
+		x = 15
+		y = 4
+		prerequisite = { focus = FRA_ms98_common_security_charter focus = FRA_ms98_dga_c4isr_network }
+		cost = 7
+		ai_will_do = { factor = 70 }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			if = {
+				limit = { has_idea = ms98_fra_cohabitation_deadlock_1998 }
+				remove_ideas = ms98_fra_cohabitation_deadlock_1998
+			}
+			add_political_power = 70
+			add_to_variable = { ms98_domestic_reform_score = 20 }
+			custom_effect_tooltip = ms98_reform_score_plus_20_tt
+		}
+	}
+
+	focus = {
 		id = FRA_ms98_multipolar_tricolor
 		icon = GFX_ms98_focus_fra_multipolar_tricolor
 		x = 10
 		y = 5
-		prerequisite = { focus = FRA_ms98_elysee_defense_mandate focus = FRA_ms98_dirigiste_industrial_shield focus = FRA_ms98_dga_c4isr_network }
+		prerequisite = { focus = FRA_ms98_elysee_defense_mandate }
+		prerequisite = { focus = FRA_ms98_b1_fiscal_discipline focus = FRA_ms98_b1_break_cohabitation }
 		cost = 6
 		ai_will_do = {
 			factor = 50
 		}
-		available = { }
+		available = {
+			date > 1999.3.1
+			check_variable = { var = ms98_domestic_reform_score value = 60 compare = greater_than_or_equals }
+		}
 		bypass = { }
 		cancel_if_invalid = yes
 		continue_if_invalid = no
@@ -448,6 +496,10 @@ focus_tree = {
 			add_research_slot = 1
 			add_political_power = 100
 			add_war_support = 0.08
+			set_country_flag = ms98_fra_stage2_unlocked
+			mark_focus_tree_layout_dirty = yes
+			custom_effect_tooltip = ms98_unlock_stage2_focus_tt
+			country_event = { id = ms98_euro_regime.2 days = 1 }
 		}
 	}
 
@@ -1172,6 +1224,367 @@ focus_tree = {
 			else = {
 				add_ideas = fra_ms98_p3_sovereign_tricolor_idea
 			}
+		}
+	}
+
+	# ==============================================================================
+	# STAGE 2 & STAGE 3 HIDDEN BRANCHES (allow_branch + mark_focus_tree_layout_dirty)
+	# ==============================================================================
+	focus = {
+		id = FRA_ms98_b1_elysee_reform_verdict
+		icon = GFX_ms98_focus_fra_euro_convergence_engine
+		allow_branch = {
+			has_country_flag = ms98_fra_stage2_unlocked
+		}
+		x = 31
+		y = 1
+		prerequisite = { focus = FRA_ms98_multipolar_tricolor }
+		cost = 6
+		ai_will_do = { factor = 70 }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			add_political_power = 80
+			add_stability = 0.04
+		}
+	}
+
+	# --- Route A: Gaullist Multipolar Independence (Stage 2 Turn -> Hidden Stage 3) ---
+	focus = {
+		id = FRA_ms98_b1_gaullist_renaissance
+		icon = GFX_ms98_focus_fra_gaullist_autonomy
+		x = 26
+		y = 2
+		prerequisite = { focus = FRA_ms98_b1_elysee_reform_verdict }
+		mutually_exclusive = { focus = FRA_ms98_b1_national_front_coup focus = FRA_ms98_b1_paris_commune_uprising }
+		cost = 6
+		ai_will_do = {
+			factor = 50
+			modifier = { factor = 3 is_historical_focus_on = yes }
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			add_popularity = { ideology = democratic popularity = 0.14 }
+			add_ideas = ms98_euro_b1_reform_push_idea
+		}
+	}
+
+	focus = {
+		id = FRA_ms98_b1_mediterranean_pact
+		icon = GFX_ms98_focus_fra_charles_de_gaulle_taskforce
+		x = 25
+		y = 3
+		prerequisite = { focus = FRA_ms98_b1_gaullist_renaissance }
+		cost = 7
+		ai_will_do = { factor = 50 }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			navy_experience = 25
+			if = {
+				limit = { has_global_flag = ms98_multiplayer_mode_enabled is_in_faction = no }
+				create_faction = "Latin_Mediterranean_Union"
+			}
+			if = {
+				limit = { is_faction_leader = yes }
+				every_country = {
+					limit = { OR = { tag = BEL tag = LUX tag = SPR tag = ITA } is_in_faction = no is_subject = no NOT = { has_war_with = FRA } }
+					FRA = { add_to_faction = PREV }
+				}
+			}
+			set_country_flag = ms98_fra_route_a
+			mark_focus_tree_layout_dirty = yes
+			custom_effect_tooltip = ms98_unlock_stage3_focus_tt
+			country_event = { id = ms98_euro_regime.104 days = 1 }
+		}
+	}
+
+	focus = {
+		id = FRA_ms98_b1_maghreb_stabilization
+		icon = GFX_ms98_focus_fra_francophone_security_net
+		allow_branch = {
+			has_country_flag = ms98_fra_route_a
+		}
+		x = 26
+		y = 4
+		prerequisite = { focus = FRA_ms98_b1_mediterranean_pact }
+		available = { date > 2000.1.1 }
+		cost = 6
+		ai_will_do = { factor = 50 }
+		search_filters = { FOCUS_FILTER_ANNEXATION }
+		completion_reward = {
+			if = { limit = { country_exists = TUN NOT = { has_war_with = TUN } } create_wargoal = { type = puppet_wargoal_focus target = TUN } }
+			if = { limit = { country_exists = LBA NOT = { has_war_with = LBA } } create_wargoal = { type = puppet_wargoal_focus target = LBA } }
+		}
+	}
+
+	focus = {
+		id = FRA_ms98_b1_med_fleet_expansion
+		icon = GFX_ms98_focus_fra_charles_de_gaulle_taskforce
+		x = 24
+		y = 5
+		prerequisite = { focus = FRA_ms98_b1_maghreb_stabilization }
+		cost = 6
+		ai_will_do = { factor = 55 }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			14 = { add_extra_state_shared_building_slots = 2 add_building_construction = { type = dockyard level = 2 instant_build = yes } }
+			navy_experience = 30
+		}
+	}
+
+	focus = {
+		id = FRA_ms98_b1_francophone_industry
+		icon = GFX_ms98_focus_fra_paris_tech_corridor
+		x = 27
+		y = 5
+		prerequisite = { focus = FRA_ms98_b1_maghreb_stabilization }
+		cost = 6
+		ai_will_do = { factor = 55 }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			16 = { add_extra_state_shared_building_slots = 2 add_building_construction = { type = industrial_complex level = 2 instant_build = yes } }
+			add_tech_bonus = { name = FRA_ms98_b1_francophone_tech bonus = 1.0 uses = 1 category = air_equipment }
+		}
+	}
+
+	focus = {
+		id = FRA_ms98_b1_multipolar_france
+		icon = GFX_ms98_focus_fra_multipolar_tricolor
+		x = 25
+		y = 6
+		prerequisite = { focus = FRA_ms98_b1_med_fleet_expansion }
+		prerequisite = { focus = FRA_ms98_b1_francophone_industry }
+		cost = 7
+		ai_will_do = { factor = 60 }
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_WAR_SUPPORT }
+		completion_reward = {
+			add_ideas = ms98_fra_multipolar_gaullist_idea
+		}
+	}
+
+	# --- Route B: Natural Frontiers / National Front (Stage 2 Turn -> Hidden Stage 3) ---
+	focus = {
+		id = FRA_ms98_b1_national_front_coup
+		icon = GFX_ms98_focus_fra_elysee_defense_mandate
+		x = 31
+		y = 2
+		prerequisite = { focus = FRA_ms98_b1_elysee_reform_verdict }
+		mutually_exclusive = { focus = FRA_ms98_b1_gaullist_renaissance focus = FRA_ms98_b1_paris_commune_uprising }
+		cost = 6
+		ai_will_do = {
+			factor = 40
+			modifier = { factor = 0.2 is_historical_focus_on = yes }
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			add_popularity = { ideology = fascism popularity = 0.18 }
+			add_war_support = 0.08
+		}
+	}
+
+	focus = {
+		id = FRA_ms98_b1_leclerc_armored_rearm
+		icon = GFX_ms98_focus_fra_leclerc_and_projection
+		x = 32
+		y = 3
+		prerequisite = { focus = FRA_ms98_b1_national_front_coup }
+		cost = 7
+		ai_will_do = { factor = 50 }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			add_popularity = { ideology = fascism popularity = 0.20 }
+			set_politics = { ruling_party = fascism elections_allowed = no }
+			15 = { add_extra_state_shared_building_slots = 3 add_building_construction = { type = arms_factory level = 3 instant_build = yes } }
+			army_experience = 30
+			set_country_flag = ms98_fra_route_b
+			mark_focus_tree_layout_dirty = yes
+			custom_effect_tooltip = ms98_unlock_stage3_focus_tt
+			country_event = { id = ms98_euro_regime.105 days = 1 }
+		}
+	}
+
+	focus = {
+		id = FRA_ms98_b1_wallonia_romandy_claim
+		icon = GFX_ms98_focus_fra_rafale_omnirole_wing
+		allow_branch = {
+			has_country_flag = ms98_fra_route_b
+		}
+		x = 30
+		y = 4
+		prerequisite = { focus = FRA_ms98_b1_leclerc_armored_rearm }
+		available = { date > 2000.1.1 }
+		cost = 6
+		ai_will_do = { factor = 50 }
+		search_filters = { FOCUS_FILTER_ANNEXATION }
+		completion_reward = {
+			if = { limit = { country_exists = BEL NOT = { has_war_with = BEL } } create_wargoal = { type = annex_everything target = BEL } }
+			if = { limit = { country_exists = LUX NOT = { has_war_with = LUX } } create_wargoal = { type = annex_everything target = LUX } }
+			if = { limit = { country_exists = SWI NOT = { has_war_with = SWI } } create_wargoal = { type = annex_everything target = SWI } }
+			if = {
+				limit = {
+					country_exists = BEL
+					NOT = { is_in_faction_with = BEL }
+					NOT = { has_war_with = BEL }
+					NOT = { has_country_flag = ms98_fra_bel_ultimatum_sent }
+				}
+				set_country_flag = ms98_fra_bel_ultimatum_sent
+				BEL = { country_event = { id = ms98_euro_diplo.4 days = 3 } }
+			}
+		}
+	}
+
+	focus = {
+		id = FRA_ms98_b1_latin_hegemony_war
+		icon = GFX_ms98_focus_fra_professionnalisation_armees
+		allow_branch = {
+			has_country_flag = ms98_fra_route_b
+		}
+		x = 33
+		y = 4
+		prerequisite = { focus = FRA_ms98_b1_leclerc_armored_rearm }
+		available = { date > 2000.1.1 }
+		cost = 7
+		ai_will_do = { factor = 50 }
+		search_filters = { FOCUS_FILTER_ANNEXATION }
+		completion_reward = {
+			if = { limit = { country_exists = ITA NOT = { has_war_with = ITA } NOT = { is_in_faction_with = ITA } } create_wargoal = { type = puppet_wargoal_focus target = ITA } }
+			if = { limit = { country_exists = SPR NOT = { has_war_with = SPR } NOT = { is_in_faction_with = SPR } } create_wargoal = { type = puppet_wargoal_focus target = SPR } }
+		}
+	}
+
+	focus = {
+		id = FRA_ms98_b1_imperial_war_economy
+		icon = GFX_ms98_focus_fra_dga_c4isr_network
+		x = 31
+		y = 5
+		prerequisite = { focus = FRA_ms98_b1_wallonia_romandy_claim }
+		prerequisite = { focus = FRA_ms98_b1_latin_hegemony_war }
+		cost = 6
+		ai_will_do = { factor = 55 }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			17 = { add_extra_state_shared_building_slots = 3 add_building_construction = { type = arms_factory level = 2 instant_build = yes } }
+			add_manpower = 100000
+		}
+	}
+
+	focus = {
+		id = FRA_ms98_b1_natural_frontiers_empire
+		icon = GFX_ms98_focus_fra_iw_restored
+		x = 32
+		y = 6
+		prerequisite = { focus = FRA_ms98_b1_imperial_war_economy }
+		cost = 7
+		ai_will_do = { factor = 60 }
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_WAR_SUPPORT }
+		completion_reward = {
+			add_ideas = ms98_fra_natural_frontiers_idea
+			set_country_flag = ms98_fra_can_form_grand_empire
+		}
+	}
+
+	# --- Route C: New Paris Commune (Stage 2 Turn -> Hidden Stage 3) ---
+	focus = {
+		id = FRA_ms98_b1_paris_commune_uprising
+		icon = GFX_ms98_focus_sov_duma_crisis
+		x = 36
+		y = 2
+		prerequisite = { focus = FRA_ms98_b1_elysee_reform_verdict }
+		mutually_exclusive = { focus = FRA_ms98_b1_gaullist_renaissance focus = FRA_ms98_b1_national_front_coup }
+		cost = 6
+		ai_will_do = {
+			factor = 35
+			modifier = { factor = 0.1 is_historical_focus_on = yes }
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			add_popularity = { ideology = communism popularity = 0.20 }
+			add_war_support = 0.06
+		}
+	}
+
+	focus = {
+		id = FRA_ms98_b1_state_arsenal_communes
+		icon = GFX_ms98_focus_fra_state_aerospace_consolidation
+		x = 37
+		y = 3
+		prerequisite = { focus = FRA_ms98_b1_paris_commune_uprising }
+		cost = 7
+		ai_will_do = { factor = 50 }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			add_popularity = { ideology = communism popularity = 0.20 }
+			set_politics = { ruling_party = communism elections_allowed = no }
+			14 = { add_extra_state_shared_building_slots = 3 add_building_construction = { type = arms_factory level = 3 instant_build = yes } }
+			add_manpower = 120000
+			set_country_flag = ms98_fra_route_c
+			mark_focus_tree_layout_dirty = yes
+			custom_effect_tooltip = ms98_unlock_stage3_focus_tt
+			country_event = { id = ms98_euro_regime.106 days = 1 }
+		}
+	}
+
+	focus = {
+		id = FRA_ms98_b1_latin_workers_liberation
+		icon = GFX_ms98_focus_sov_russian_army_rebuild
+		allow_branch = {
+			has_country_flag = ms98_fra_route_c
+		}
+		x = 36
+		y = 4
+		prerequisite = { focus = FRA_ms98_b1_state_arsenal_communes }
+		available = { date > 2000.1.1 }
+		cost = 6
+		ai_will_do = { factor = 50 }
+		search_filters = { FOCUS_FILTER_ANNEXATION }
+		completion_reward = {
+			if = { limit = { country_exists = BEL NOT = { has_war_with = BEL } } create_wargoal = { type = puppet_wargoal_focus target = BEL } }
+			if = { limit = { country_exists = SPR NOT = { has_war_with = SPR } } create_wargoal = { type = puppet_wargoal_focus target = SPR } }
+			if = { limit = { country_exists = ITA NOT = { has_war_with = ITA } } create_wargoal = { type = puppet_wargoal_focus target = ITA } }
+		}
+	}
+
+	focus = {
+		id = FRA_ms98_b1_peoples_air_wing
+		icon = GFX_ms98_focus_fra_rafale_omnirole_wing
+		x = 35
+		y = 5
+		prerequisite = { focus = FRA_ms98_b1_latin_workers_liberation }
+		cost = 6
+		ai_will_do = { factor = 55 }
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		completion_reward = {
+			air_experience = 35
+			add_tech_bonus = { name = FRA_ms98_b1_red_air_tech bonus = 1.0 uses = 1 category = air_equipment }
+		}
+	}
+
+	focus = {
+		id = FRA_ms98_b1_commune_heavy_yards
+		icon = GFX_ms98_focus_sov_pacific_northern_fleets
+		x = 38
+		y = 5
+		prerequisite = { focus = FRA_ms98_b1_latin_workers_liberation }
+		cost = 6
+		ai_will_do = { factor = 55 }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			18 = { add_extra_state_shared_building_slots = 3 add_building_construction = { type = arms_factory level = 2 instant_build = yes } }
+		}
+	}
+
+	focus = {
+		id = FRA_ms98_b1_latin_red_commune
+		icon = GFX_ms98_focus_sov_union_state_revival
+		x = 37
+		y = 6
+		prerequisite = { focus = FRA_ms98_b1_peoples_air_wing }
+		prerequisite = { focus = FRA_ms98_b1_commune_heavy_yards }
+		cost = 7
+		ai_will_do = { factor = 60 }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			add_ideas = ms98_fra_paris_commune_reborn_idea
+			set_country_flag = ms98_fra_can_form_grand_empire
 		}
 	}
 }

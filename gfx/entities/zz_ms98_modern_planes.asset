@@ -552,6 +552,31 @@ entity = {
 }
 
 entity = {
+	name = "ms98_pla_h10_entity"
+	pdxmesh = "ms98_pla_h10_mesh"
+	state = { name = "bomb" animation = "idle"
+		event = { time = 0 node = "bomb" particle = "bomb_particle" keep_particle = yes sound = { soundeffect = "airplane_bomb" } }
+	}
+	state = { name = "firebomb" animation = "idle"
+		event = { time = 0 node = "bomb" particle = "napalm_particle" keep_particle = yes sound = { soundeffect = "airplane_bomb" } }
+	}
+	state = { name = "supply" animation = "idle"
+		event = { time = 0 node = "bomb" particle = "supply_drop_particle" keep_particle = yes }
+	}
+	state = { name = "idle" animation = "idle"
+		event = { trigger_once = yes sound = { soundeffect = "airplane_heavy_idle_01" } }
+	}
+	state = { name = "crash" animation = "idle"
+		event = { time = 0 node = "engine1" particle = "explosion_particle" keep_particle = yes sound = { soundeffect = "airplane_crash" } }
+		event = { time = 0 node = "engine2" particle = "explosion_particle" keep_particle = yes sound = { soundeffect = "airplane_crash" } }
+	}
+	state = { name = "explode" animation = "idle"
+		event = { time = 0 particle = "vehicle_explode_effect" keep_particle = yes }
+	}
+	scale = 0.105
+}
+
+entity = {
 	name = "ms98_pla_md22_entity"
 	pdxmesh = "ms98_pla_md22_mesh"
 	state = { name = "bomb" animation = "idle"
@@ -916,7 +941,7 @@ entity = { clone = "ms98_pla_h6k_entity"     name = "PRC_ms98_lp_2_entity" }
 entity = { clone = "ms98_pla_h6n_entity"     name = "PRC_ms98_lp_3_entity" }
 entity = { clone = "ms98_pla_h6n_entity"     name = "PRC_ms98_lp_4_entity" }
 entity = { clone = "ms98_pla_h20_entity"     name = "PRC_ms98_lp_5_entity" }
-entity = { clone = "ms98_pla_h20_entity"     name = "PRC_ms98_lp_6_entity" }
+entity = { clone = "ms98_pla_h10_entity"     name = "PRC_ms98_lp_6_entity" }
 entity = { clone = "ms98_pla_md22_entity"    name = "PRC_ms98_lp_7_entity" }
 
 # CHI / SOV Tier Sprites
@@ -949,7 +974,7 @@ entity = { clone = "ms98_pla_h6k_entity"     name = "CHI_ms98_lp_2_entity" }
 entity = { clone = "ms98_pla_h6n_entity"     name = "CHI_ms98_lp_3_entity" }
 entity = { clone = "ms98_pla_h6n_entity"     name = "CHI_ms98_lp_4_entity" }
 entity = { clone = "ms98_pla_h20_entity"     name = "CHI_ms98_lp_5_entity" }
-entity = { clone = "ms98_pla_h20_entity"     name = "CHI_ms98_lp_6_entity" }
+entity = { clone = "ms98_pla_h10_entity"     name = "CHI_ms98_lp_6_entity" }
 entity = { clone = "ms98_pla_md22_entity"    name = "CHI_ms98_lp_7_entity" }
 
 entity = { clone = "ms98_rus_su27_entity"    name = "SOV_ms98_sp_0_entity" }

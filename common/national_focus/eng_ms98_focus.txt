@@ -30,6 +30,9 @@ focus_tree = {
 		completion_reward = {
 			add_political_power = 90
 			add_stability = 0.03
+			add_to_variable = { ms98_domestic_reform_score = 15 }
+			custom_effect_tooltip = ms98_reform_score_plus_15_tt
+			country_event = { id = ms98_eng_story.1 days = 2 }
 		}
 	}
 
@@ -190,6 +193,8 @@ focus_tree = {
 				add_ideas = ENG_ms98_whitehall_consensus_idea
 			}
 			add_political_power = 75
+			add_to_variable = { ms98_domestic_reform_score = 15 }
+			custom_effect_tooltip = ms98_reform_score_plus_15_tt
 			if = {
 				limit = { NOT = { has_country_leader_with_trait = ms98_lt_focus_global_broker } }
 				add_country_leader_trait = ms98_lt_focus_global_broker
@@ -431,16 +436,66 @@ focus_tree = {
 	}
 
 	focus = {
+		id = ENG_ms98_b2_good_friday_settlement
+		icon = GFX_ms98_focus_eng_devolution_and_whitehall
+		prerequisite = { focus = ENG_ms98_amphibious_commando_corps focus = ENG_ms98_desert_fox_contingency }
+		x = 7
+		y = 4
+		cost = 7
+		ai_will_do = { factor = 12 }
+		completion_reward = {
+			if = {
+				limit = { has_idea = ms98_eng_devolution_strains_1998 }
+				remove_ideas = ms98_eng_devolution_strains_1998
+			}
+			add_to_variable = { ms98_domestic_reform_score = 20 }
+			custom_effect_tooltip = ms98_reform_score_plus_20_tt
+			add_stability = 0.06
+			add_political_power = 60
+		}
+	}
+
+	focus = {
+		id = ENG_ms98_b2_northern_reindustrialization
+		icon = GFX_ms98_focus_eng_north_sea_energy_rail
+		prerequisite = { focus = ENG_ms98_maritime_trade_hub }
+		x = 20
+		y = 5
+		cost = 7
+		ai_will_do = { factor = 12 }
+		completion_reward = {
+			if = {
+				limit = { has_idea = ms98_eng_deindustrialized_north_1998 }
+				remove_ideas = ms98_eng_deindustrialized_north_1998
+			}
+			add_to_variable = { ms98_domestic_reform_score = 20 }
+			custom_effect_tooltip = ms98_reform_score_plus_20_tt
+			130 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
+			}
+			131 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+			}
+		}
+	}
+
+	focus = {
 		id = ENG_ms98_millennium_crown_watch
 		icon = GFX_ms98_focus_eng_millennium_crown_watch
 		x = 12
 		y = 5
-		prerequisite = { focus = ENG_ms98_global_britain_doctrine focus = ENG_ms98_maritime_trade_hub focus = ENG_ms98_amphibious_commando_corps }
+		prerequisite = { focus = ENG_ms98_global_britain_doctrine }
+		prerequisite = { focus = ENG_ms98_b2_good_friday_settlement focus = ENG_ms98_b2_northern_reindustrialization }
 		cost = 6
 		ai_will_do = {
 			factor = 50
 		}
-		available = { }
+		available = {
+			date > 1999.3.1
+			check_variable = { var = ms98_domestic_reform_score value = 60 compare = greater_than_or_equals }
+		}
 		bypass = { }
 		cancel_if_invalid = yes
 		continue_if_invalid = no
@@ -450,6 +505,10 @@ focus_tree = {
 			add_research_slot = 1
 			add_political_power = 90
 			add_war_support = 0.08
+			set_country_flag = ms98_eng_stage2_unlocked
+			mark_focus_tree_layout_dirty = yes
+			custom_effect_tooltip = ms98_unlock_stage2_focus_tt
+			country_event = { id = ms98_euro_regime.3 days = 1 }
 		}
 	}
 
@@ -1169,6 +1228,383 @@ focus_tree = {
 			else = {
 				add_ideas = eng_ms98_p3_lion_endures_idea
 			}
+		}
+	}
+
+	# ==============================================================================
+	# STAGE 2 & STAGE 3 HIDDEN BRANCHES (allow_branch + mark_focus_tree_layout_dirty)
+	# ==============================================================================
+	focus = {
+		id = ENG_ms98_b2_whitehall_reform_verdict
+		icon = GFX_ms98_focus_eng_british_aerospace_electronics
+		allow_branch = {
+			has_country_flag = ms98_eng_stage2_unlocked
+		}
+		prerequisite = { focus = ENG_ms98_millennium_crown_watch }
+		x = 31
+		y = 1
+		cost = 6
+		ai_will_do = { factor = 14 }
+		completion_reward = {
+			add_political_power = 80
+			add_stability = 0.04
+		}
+	}
+
+	# --- 路线一：帝国联邦与王室威权 (Stage 2 -> Hidden Stage 3) ---
+	focus = {
+		id = ENG_ms98_b2_crown_imperial_charter
+		icon = GFX_ms98_focus_eng_millennium_crown_watch
+		prerequisite = { focus = ENG_ms98_b2_whitehall_reform_verdict }
+		mutually_exclusive = { focus = ENG_ms98_b2_european_third_way_turn focus = ENG_ms98_b2_red_albion_charter }
+		x = 26
+		y = 2
+		cost = 6
+		ai_will_do = { factor = 6 }
+		completion_reward = {
+			add_popularity = { ideology = monarchism popularity = 0.15 }
+			add_war_support = 0.06
+		}
+	}
+
+	focus = {
+		id = ENG_ms98_b2_reclaim_celtic_sea
+		icon = GFX_ms98_focus_eng_amphibious_commando_corps
+		prerequisite = { focus = ENG_ms98_b2_crown_imperial_charter }
+		x = 25
+		y = 3
+		cost = 7
+		ai_will_do = { factor = 6 }
+		completion_reward = {
+			set_politics = { ruling_party = monarchism elections_allowed = no }
+			add_popularity = { ideology = monarchism popularity = 0.15 }
+			add_state_claim = 113
+			add_state_claim = 134
+			add_state_claim = 135
+			add_political_power = 50
+			set_country_flag = ms98_eng_route_a
+			mark_focus_tree_layout_dirty = yes
+			custom_effect_tooltip = ms98_unlock_stage3_focus_tt
+			country_event = { id = ms98_euro_regime.107 days = 1 }
+		}
+	}
+
+	focus = {
+		id = ENG_ms98_b2_atlantic_dominions_pact
+		icon = GFX_ms98_focus_eng_atlantic_special_pact
+		allow_branch = {
+			has_country_flag = ms98_eng_route_a
+		}
+		prerequisite = { focus = ENG_ms98_b2_reclaim_celtic_sea }
+		available = { date > 2000.1.1 }
+		x = 26
+		y = 4
+		cost = 6
+		ai_will_do = { factor = 6 }
+		completion_reward = {
+			126 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = dockyard level = 2 instant_build = yes }
+			}
+			navy_experience = 35
+			if = {
+				limit = { IRE = { exists = yes NOT = { is_in_faction_with = ENG } } }
+				create_wargoal = { type = annex_everything target = IRE }
+			}
+			if = {
+				limit = {
+					country_exists = IRE
+					NOT = { is_in_faction_with = ENG }
+					NOT = { has_war_with = IRE }
+					NOT = { has_country_flag = ms98_eng_ire_ultimatum_sent }
+				}
+				set_country_flag = ms98_eng_ire_ultimatum_sent
+				IRE = { country_event = { id = ms98_euro_diplo.7 days = 3 } }
+			}
+		}
+	}
+
+	focus = {
+		id = ENG_ms98_b2_royal_home_fleet_surge
+		icon = GFX_ms98_focus_eng_royal_navy_future_carriers
+		prerequisite = { focus = ENG_ms98_b2_atlantic_dominions_pact }
+		x = 24
+		y = 5
+		cost = 6
+		ai_will_do = { factor = 8 }
+		completion_reward = {
+			127 = { add_extra_state_shared_building_slots = 2 add_building_construction = { type = dockyard level = 2 instant_build = yes } }
+			add_tech_bonus = { name = ENG_ms98_b2_fleet_tech bonus = 1.0 uses = 1 category = naval_equipment }
+		}
+	}
+
+	focus = {
+		id = ENG_ms98_b2_commonwealth_manpower_act
+		icon = GFX_ms98_focus_eng_joint_rapid_reaction_force
+		prerequisite = { focus = ENG_ms98_b2_atlantic_dominions_pact }
+		x = 27
+		y = 5
+		cost = 6
+		ai_will_do = { factor = 8 }
+		completion_reward = {
+			add_manpower = 90000
+			army_experience = 25
+		}
+	}
+
+	focus = {
+		id = ENG_ms98_b2_imperial_federation_triumph
+		icon = GFX_ms98_focus_eng_royal_navy_future_carriers
+		prerequisite = { focus = ENG_ms98_b2_royal_home_fleet_surge }
+		prerequisite = { focus = ENG_ms98_b2_commonwealth_manpower_act }
+		x = 25
+		y = 6
+		cost = 7
+		ai_will_do = { factor = 8 }
+		completion_reward = {
+			add_ideas = ms98_eng_imperial_federation_idea
+			add_war_support = 0.10
+		}
+	}
+
+	# --- 路线二：欧陆第三条道路 (Stage 2 -> Hidden Stage 3) ---
+	focus = {
+		id = ENG_ms98_b2_european_third_way_turn
+		icon = GFX_ms98_focus_eng_european_third_way
+		prerequisite = { focus = ENG_ms98_b2_whitehall_reform_verdict }
+		mutually_exclusive = { focus = ENG_ms98_b2_crown_imperial_charter focus = ENG_ms98_b2_red_albion_charter }
+		x = 31
+		y = 2
+		cost = 6
+		ai_will_do = { factor = 14 }
+		completion_reward = {
+			add_popularity = { ideology = social_democracy popularity = 0.14 }
+			add_stability = 0.05
+		}
+	}
+
+	focus = {
+		id = ENG_ms98_b2_st_malo_defense_pillar
+		icon = GFX_ms98_focus_eng_st_malo_defense_accord
+		prerequisite = { focus = ENG_ms98_b2_european_third_way_turn }
+		x = 32
+		y = 3
+		cost = 7
+		ai_will_do = { factor = 12 }
+		completion_reward = {
+			set_politics = { ruling_party = social_democracy elections_allowed = yes }
+			add_popularity = { ideology = social_democracy popularity = 0.12 }
+			FRA = { add_opinion_modifier = { target = ENG modifier = huge_increase } }
+			127 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = arms_factory level = 2 instant_build = yes }
+			}
+			add_tech_bonus = { name = ENG_ms98_b2_st_malo_tech bonus = 1.0 uses = 1 category = air_equipment }
+			set_country_flag = ms98_eng_route_b
+			mark_focus_tree_layout_dirty = yes
+			custom_effect_tooltip = ms98_unlock_stage3_focus_tt
+			country_event = { id = ms98_euro_regime.108 days = 1 }
+		}
+	}
+
+	focus = {
+		id = ENG_ms98_b2_city_aerospace_nexus
+		icon = GFX_ms98_focus_eng_bae_systems_merger
+		allow_branch = {
+			has_country_flag = ms98_eng_route_b
+		}
+		prerequisite = { focus = ENG_ms98_b2_st_malo_defense_pillar }
+		x = 31
+		y = 4
+		cost = 6
+		ai_will_do = { factor = 12 }
+		completion_reward = {
+			128 = {
+				add_extra_state_shared_building_slots = 3
+				add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
+				add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+			}
+		}
+	}
+
+	focus = {
+		id = ENG_ms98_b2_channel_defense_web
+		icon = GFX_ms98_focus_eng_typhoon_and_raf_strike
+		prerequisite = { focus = ENG_ms98_b2_city_aerospace_nexus }
+		x = 30
+		y = 5
+		cost = 6
+		ai_will_do = { factor = 12 }
+		completion_reward = {
+			air_experience = 30
+			126 = { add_building_construction = { type = air_base level = 2 instant_build = yes } }
+		}
+	}
+
+	focus = {
+		id = ENG_ms98_b2_north_sea_tech_hub
+		icon = GFX_ms98_focus_eng_north_sea_energy_rail
+		prerequisite = { focus = ENG_ms98_b2_city_aerospace_nexus }
+		x = 33
+		y = 5
+		cost = 6
+		ai_will_do = { factor = 12 }
+		completion_reward = {
+			add_tech_bonus = { name = ENG_ms98_b2_ns_tech bonus = 1.0 uses = 2 category = industry }
+		}
+	}
+
+	focus = {
+		id = ENG_ms98_b2_global_britain_synthesis
+		icon = GFX_ms98_focus_eng_global_britain_doctrine
+		prerequisite = { focus = ENG_ms98_b2_channel_defense_web }
+		prerequisite = { focus = ENG_ms98_b2_north_sea_tech_hub }
+		x = 31
+		y = 6
+		cost = 7
+		ai_will_do = { factor = 12 }
+		completion_reward = {
+			add_ideas = ms98_eng_third_way_europe_idea
+			add_research_slot = 1
+		}
+	}
+
+	# --- 路线三：赤色阿尔比恩公社 (Stage 2 -> Hidden Stage 3) ---
+	focus = {
+		id = ENG_ms98_b2_red_albion_charter
+		icon = GFX_ms98_focus_eng_maritime_trade_hub
+		prerequisite = { focus = ENG_ms98_b2_whitehall_reform_verdict }
+		mutually_exclusive = { focus = ENG_ms98_b2_crown_imperial_charter focus = ENG_ms98_b2_european_third_way_turn }
+		x = 36
+		y = 2
+		cost = 6
+		ai_will_do = { factor = 5 }
+		completion_reward = {
+			add_popularity = { ideology = communism popularity = 0.20 }
+			add_war_support = 0.06
+		}
+	}
+
+	focus = {
+		id = ENG_ms98_b2_nationalize_north_sea_yards
+		icon = GFX_ms98_focus_eng_city_of_london_engine
+		prerequisite = { focus = ENG_ms98_b2_red_albion_charter }
+		x = 37
+		y = 3
+		cost = 7
+		ai_will_do = { factor = 5 }
+		completion_reward = {
+			set_politics = { ruling_party = communism elections_allowed = no }
+			add_popularity = { ideology = communism popularity = 0.18 }
+			if = {
+				limit = { is_in_faction = yes }
+				leave_faction = yes
+			}
+			create_faction = ms98_red_albion_faction
+			132 = {
+				add_extra_state_shared_building_slots = 3
+				add_building_construction = { type = arms_factory level = 2 instant_build = yes }
+				add_building_construction = { type = dockyard level = 1 instant_build = yes }
+			}
+			set_country_flag = ms98_eng_route_c
+			mark_focus_tree_layout_dirty = yes
+			custom_effect_tooltip = ms98_unlock_stage3_focus_tt
+			country_event = { id = ms98_euro_regime.109 days = 1 }
+		}
+	}
+
+	focus = {
+		id = ENG_ms98_b2_peoples_royal_dockyards
+		icon = GFX_ms98_focus_eng_joint_rapid_reaction_force
+		allow_branch = {
+			has_country_flag = ms98_eng_route_c
+		}
+		prerequisite = { focus = ENG_ms98_b2_nationalize_north_sea_yards }
+		available = { date > 2000.1.1 }
+		x = 36
+		y = 4
+		cost = 6
+		ai_will_do = { factor = 5 }
+		completion_reward = {
+			add_manpower = 65000
+			add_equipment_to_stockpile = { type = infantry_equipment amount = 6000 producer = ENG }
+		}
+	}
+
+	focus = {
+		id = ENG_ms98_b2_red_clyde_armories
+		icon = GFX_ms98_focus_sov_vpk_arsenal_restart
+		prerequisite = { focus = ENG_ms98_b2_peoples_royal_dockyards }
+		x = 35
+		y = 5
+		cost = 6
+		ai_will_do = { factor = 6 }
+		completion_reward = {
+			133 = { add_extra_state_shared_building_slots = 3 add_building_construction = { type = arms_factory level = 2 instant_build = yes } }
+		}
+	}
+
+	focus = {
+		id = ENG_ms98_b2_albion_liberation_fleet
+		icon = GFX_ms98_focus_eng_amphibious_commando_corps
+		prerequisite = { focus = ENG_ms98_b2_peoples_royal_dockyards }
+		x = 38
+		y = 5
+		cost = 6
+		ai_will_do = { factor = 6 }
+		completion_reward = {
+			navy_experience = 35
+			if = {
+				limit = { IRE = { exists = yes NOT = { is_in_faction_with = ENG } } }
+				create_wargoal = { type = puppet_wargoal_focus target = IRE }
+			}
+			if = {
+				limit = {
+					country_exists = IRE
+					NOT = { is_in_faction_with = ENG }
+					NOT = { has_war_with = IRE }
+					NOT = { has_country_flag = ms98_eng_ire_ultimatum_sent }
+				}
+				set_country_flag = ms98_eng_ire_ultimatum_sent
+				IRE = { country_event = { id = ms98_euro_diplo.7 days = 3 } }
+			}
+		}
+	}
+
+	focus = {
+		id = ENG_ms98_b2_albion_workers_fortress
+		icon = GFX_ms98_focus_eng_strategic_defence_review
+		prerequisite = { focus = ENG_ms98_b2_red_clyde_armories }
+		prerequisite = { focus = ENG_ms98_b2_albion_liberation_fleet }
+		x = 37
+		y = 6
+		cost = 7
+		ai_will_do = { factor = 6 }
+		completion_reward = {
+			add_ideas = ms98_eng_red_albion_idea
+			add_war_support = 0.12
+		}
+	}
+
+	focus = {
+		id = ENG_ms98_b2_millennium_island_verdict
+		icon = GFX_ms98_focus_eng_typhoon_and_raf_strike
+		allow_branch = {
+			OR = {
+				has_country_flag = ms98_eng_route_a
+				has_country_flag = ms98_eng_route_b
+				has_country_flag = ms98_eng_route_c
+			}
+		}
+		prerequisite = { focus = ENG_ms98_b2_imperial_federation_triumph focus = ENG_ms98_b2_global_britain_synthesis focus = ENG_ms98_b2_albion_workers_fortress }
+		x = 31
+		y = 7
+		cost = 6
+		ai_will_do = { factor = 15 }
+		completion_reward = {
+			add_political_power = 120
+			add_stability = 0.08
+			add_war_support = 0.08
 		}
 	}
 }

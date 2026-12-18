@@ -1,0 +1,633 @@
+focus_tree = {
+	id = ita_ms98_focus_tree
+
+	country = {
+		factor = 0
+		modifier = {
+			add = 10
+			tag = ITA
+		}
+	}
+
+	default = no
+	continuous_focus_position = { x = 0 y = 0 }
+
+	# ==============================================================================
+	# I. 1998-1999 内政改革与南意清理级联 (非对称扇形 x=4..14, y=0..3)
+	# ==============================================================================
+	focus = {
+		id = ITA_ms98_72nd_republic_dawn
+		icon = GFX_ms98_focus_ger_eurozone_anchor_pact
+		x = 9
+		y = 0
+		cost = 6
+		ai_will_do = { factor = 60 }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			add_political_power = 85
+			add_stability = 0.04
+			add_to_variable = { ms98_domestic_reform_score = 15 }
+			custom_effect_tooltip = ms98_reform_score_plus_15_tt
+		}
+	}
+
+	focus = {
+		id = ITA_ms98_constitutional_reform
+		icon = GFX_ms98_focus_fra_cohabitation_crossroads
+		x = 6
+		y = 1
+		prerequisite = { focus = ITA_ms98_72nd_republic_dawn }
+		cost = 7
+		ai_will_do = { factor = 75 }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			if = {
+				limit = { has_idea = ms98_ita_revolving_cabinets_1998 }
+				remove_ideas = ms98_ita_revolving_cabinets_1998
+			}
+			add_political_power = 65
+			add_to_variable = { ms98_domestic_reform_score = 15 }
+			custom_effect_tooltip = ms98_reform_score_plus_15_tt
+		}
+	}
+
+	focus = {
+		id = ITA_ms98_operation_clean_south
+		icon = GFX_ms98_focus_ger_berlin_chancellery_order
+		x = 12
+		y = 1
+		prerequisite = { focus = ITA_ms98_72nd_republic_dawn }
+		cost = 7
+		ai_will_do = { factor = 75 }
+		search_filters = { FOCUS_FILTER_STABILITY FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			if = {
+				limit = { has_idea = ms98_ita_north_south_mafia_1998 }
+				remove_ideas = ms98_ita_north_south_mafia_1998
+			}
+			add_to_variable = { ms98_domestic_reform_score = 15 }
+			custom_effect_tooltip = ms98_reform_score_plus_15_tt
+			117 = { add_extra_state_shared_building_slots = 2 add_building_construction = { type = industrial_complex level = 2 instant_build = yes } }
+		}
+	}
+
+	focus = {
+		id = ITA_ms98_turin_milan_corridor
+		icon = GFX_ms98_focus_ger_ruhr_baden_high_tech
+		x = 4
+		y = 2
+		prerequisite = { focus = ITA_ms98_constitutional_reform }
+		cost = 6
+		ai_will_do = { factor = 55 }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			158 = { add_extra_state_shared_building_slots = 3 add_building_construction = { type = industrial_complex level = 2 instant_build = yes } }
+			add_tech_bonus = { name = ITA_ms98_turin_milan_corridor bonus = 0.50 uses = 1 category = industry }
+			add_to_variable = { ms98_domestic_reform_score = 15 }
+			custom_effect_tooltip = ms98_reform_score_plus_15_tt
+		}
+	}
+
+	focus = {
+		id = ITA_ms98_fincantieri_shipyards
+		icon = GFX_ms98_focus_eng_royal_navy_future_carriers
+		x = 9
+		y = 2
+		prerequisite = { focus = ITA_ms98_constitutional_reform }
+		prerequisite = { focus = ITA_ms98_operation_clean_south }
+		cost = 6
+		ai_will_do = { factor = 55 }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			157 = { add_extra_state_shared_building_slots = 3 add_building_construction = { type = dockyard level = 3 instant_build = yes } }
+			navy_experience = 25
+		}
+	}
+
+	focus = {
+		id = ITA_ms98_mezzogiorno_rails
+		icon = GFX_ms98_focus_fra_tgv_and_energy_grid
+		x = 14
+		y = 2
+		prerequisite = { focus = ITA_ms98_operation_clean_south }
+		cost = 6
+		ai_will_do = { factor = 55 }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			156 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = infrastructure level = 2 instant_build = yes }
+				add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+			}
+		}
+	}
+
+	focus = {
+		id = ITA_ms98_finmeccanica_consortium
+		icon = GFX_ms98_focus_fra_state_aerospace_consolidation
+		x = 6
+		y = 3
+		prerequisite = { focus = ITA_ms98_turin_milan_corridor }
+		prerequisite = { focus = ITA_ms98_fincantieri_shipyards }
+		cost = 6
+		ai_will_do = { factor = 55 }
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		completion_reward = {
+			add_research_slot = 1
+		}
+	}
+
+	focus = {
+		id = ITA_ms98_mediterranean_energy_hub
+		icon = GFX_ms98_focus_eng_north_sea_energy_rail
+		x = 12
+		y = 3
+		prerequisite = { focus = ITA_ms98_fincantieri_shipyards }
+		prerequisite = { focus = ITA_ms98_mezzogiorno_rails }
+		cost = 6
+		ai_will_do = { factor = 55 }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			2 = { add_extra_state_shared_building_slots = 2 add_building_construction = { type = industrial_complex level = 2 instant_build = yes } }
+			add_fuel = 15000
+		}
+	}
+
+	# ==============================================================================
+	# II. 嵌入式军事现代化侧翼 (连接自都灵-米兰走廊, x=0..3, y=3..5)
+	# ==============================================================================
+	focus = {
+		id = ITA_ms98_armed_forces_modernization
+		icon = GFX_ms98_focus_eng_strategic_defence_review
+		x = 2
+		y = 3
+		prerequisite = { focus = ITA_ms98_turin_milan_corridor }
+		cost = 5
+		ai_will_do = { factor = 50 }
+		search_filters = { FOCUS_FILTER_WAR_SUPPORT }
+		completion_reward = {
+			army_experience = 25
+			navy_experience = 25
+			air_experience = 25
+		}
+	}
+
+	focus = {
+		id = ITA_ms98_ariete_armored_corps
+		icon = GFX_ms98_focus_ger_krauss_maffei_defence_hub
+		x = 0
+		y = 4
+		prerequisite = { focus = ITA_ms98_armed_forces_modernization }
+		cost = 6
+		ai_will_do = { factor = 50 }
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		completion_reward = {
+			add_tech_bonus = { name = ITA_ms98_ariete_armored_corps bonus = 0.75 uses = 2 category = armor }
+		}
+	}
+
+	focus = {
+		id = ITA_ms98_garibaldi_naval_air
+		icon = GFX_ms98_focus_fra_rafale_omnirole_wing
+		x = 3
+		y = 4
+		prerequisite = { focus = ITA_ms98_armed_forces_modernization }
+		cost = 6
+		ai_will_do = { factor = 50 }
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		completion_reward = {
+			add_tech_bonus = { name = ITA_ms98_garibaldi_naval_air bonus = 0.75 uses = 2 category = air_equipment }
+		}
+	}
+
+	focus = {
+		id = ITA_ms98_san_marco_marines
+		icon = GFX_ms98_focus_eng_amphibious_commando_corps
+		x = 1
+		y = 5
+		prerequisite = { focus = ITA_ms98_ariete_armored_corps }
+		prerequisite = { focus = ITA_ms98_garibaldi_naval_air }
+		cost = 6
+		ai_will_do = { factor = 55 }
+		search_filters = { FOCUS_FILTER_WAR_SUPPORT }
+		completion_reward = {
+			add_doctrine_cost_reduction = { name = ITA_ms98_san_marco_marines cost_reduction = 0.50 uses = 2 category = land_doctrine }
+		}
+	}
+
+	# ==============================================================================
+	# III. 政体转向枢纽门槛 (1999.3 + 改革度 >= 60, x=9, y=4 -> 分岔 y=5..9)
+	# ==============================================================================
+	focus = {
+		id = ITA_ms98_rome_crossroads
+		icon = GFX_ms98_focus_ger_bundestag_1998_turn
+		x = 9
+		y = 4
+		prerequisite = { focus = ITA_ms98_finmeccanica_consortium }
+		prerequisite = { focus = ITA_ms98_mediterranean_energy_hub }
+		available = {
+			date > 1999.3.1
+			check_variable = { var = ms98_domestic_reform_score value = 60 compare = greater_than_or_equals }
+		}
+		cost = 6
+		ai_will_do = { factor = 60 }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			add_political_power = 90
+			add_ideas = ms98_euro_b1_reform_push_idea
+			set_country_flag = ms98_ita_stage2_unlocked
+			mark_focus_tree_layout_dirty = yes
+			custom_effect_tooltip = ms98_unlock_stage2_focus_tt
+			country_event = { id = ms98_euro_regime.4 days = 1 }
+		}
+	}
+
+	# --- Route A: 民主地中海共和国 (二阶段隐藏 -> 三阶段深化) ---
+	focus = {
+		id = ITA_ms98_republican_consensus
+		icon = GFX_ms98_focus_fra_euro_integration_drive
+		allow_branch = {
+			has_country_flag = ms98_ita_stage2_unlocked
+		}
+		x = 5
+		y = 5
+		prerequisite = { focus = ITA_ms98_rome_crossroads }
+		mutually_exclusive = { focus = ITA_ms98_new_rome_awakening focus = ITA_ms98_bologna_red_surge }
+		cost = 6
+		ai_will_do = {
+			factor = 50
+			modifier = { factor = 3 is_historical_focus_on = yes }
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			add_popularity = { ideology = democratic popularity = 0.14 }
+			add_stability = 0.05
+		}
+	}
+
+	focus = {
+		id = ITA_ms98_southern_euro_bloc
+		icon = GFX_ms98_focus_eng_maritime_trade_hub
+		x = 3
+		y = 6
+		prerequisite = { focus = ITA_ms98_republican_consensus }
+		cost = 7
+		ai_will_do = { factor = 50 }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			set_politics = { ruling_party = democratic elections_allowed = yes }
+			if = {
+				limit = { has_global_flag = ms98_multiplayer_mode_enabled is_in_faction = no }
+				create_faction = "Mediterranean_Entente"
+			}
+			if = {
+				limit = { is_faction_leader = yes }
+				every_country = {
+					limit = { OR = { tag = GRE tag = SPR tag = POR } is_in_faction = no is_subject = no NOT = { has_war_with = ITA } }
+					ITA = { add_to_faction = PREV }
+				}
+			}
+			set_country_flag = ms98_ita_route_a
+			mark_focus_tree_layout_dirty = yes
+			custom_effect_tooltip = ms98_unlock_stage3_focus_tt
+			country_event = { id = ms98_euro_regime.110 days = 1 }
+		}
+	}
+
+	focus = {
+		id = ITA_ms98_adriatic_stabilization
+		icon = GFX_ms98_focus_fra_common_security_charter
+		allow_branch = {
+			has_country_flag = ms98_ita_route_a
+		}
+		x = 5
+		y = 7
+		prerequisite = { focus = ITA_ms98_southern_euro_bloc }
+		available = { date > 2000.1.1 }
+		cost = 6
+		ai_will_do = { factor = 50 }
+		search_filters = { FOCUS_FILTER_ANNEXATION }
+		completion_reward = {
+			if = { limit = { country_exists = ALB NOT = { has_war_with = ALB } } create_wargoal = { type = puppet_wargoal_focus target = ALB } }
+			if = { limit = { country_exists = LBA NOT = { has_war_with = LBA } } create_wargoal = { type = puppet_wargoal_focus target = LBA } }
+		}
+	}
+
+	focus = {
+		id = ITA_ms98_s3_a_med_rail_accord
+		icon = GFX_ms98_focus_fra_tgv_and_energy_grid
+		x = 3
+		y = 8
+		prerequisite = { focus = ITA_ms98_adriatic_stabilization }
+		cost = 6
+		ai_will_do = { factor = 55 }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			117 = { add_extra_state_shared_building_slots = 2 add_building_construction = { type = industrial_complex level = 2 instant_build = yes } }
+		}
+	}
+
+	focus = {
+		id = ITA_ms98_s3_a_aegean_maritime_guard
+		icon = GFX_ms98_focus_eng_royal_navy_future_carriers
+		x = 6
+		y = 8
+		prerequisite = { focus = ITA_ms98_adriatic_stabilization }
+		cost = 6
+		ai_will_do = { factor = 55 }
+		search_filters = { FOCUS_FILTER_NAVY_XP }
+		completion_reward = {
+			navy_experience = 35
+			115 = { add_extra_state_shared_building_slots = 2 add_building_construction = { type = dockyard level = 2 instant_build = yes } }
+		}
+	}
+
+	focus = {
+		id = ITA_ms98_mediterranean_anchor
+		icon = GFX_ms98_focus_fra_euro_convergence_engine
+		x = 4
+		y = 9
+		prerequisite = { focus = ITA_ms98_s3_a_med_rail_accord }
+		prerequisite = { focus = ITA_ms98_s3_a_aegean_maritime_guard }
+		cost = 7
+		ai_will_do = { factor = 60 }
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			add_ideas = ms98_ita_med_republic_anchor_idea
+		}
+	}
+
+	# --- Route B: 新罗马海权秩序 (二阶段隐藏 -> 三阶段深化) ---
+	focus = {
+		id = ITA_ms98_new_rome_awakening
+		icon = GFX_ms98_focus_eng_millennium_crown_watch
+		allow_branch = {
+			has_country_flag = ms98_ita_stage2_unlocked
+		}
+		x = 10
+		y = 5
+		prerequisite = { focus = ITA_ms98_rome_crossroads }
+		mutually_exclusive = { focus = ITA_ms98_republican_consensus focus = ITA_ms98_bologna_red_surge }
+		cost = 6
+		ai_will_do = {
+			factor = 40
+			modifier = { factor = 0.2 is_historical_focus_on = yes }
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			add_popularity = { ideology = fascism popularity = 0.20 }
+			add_war_support = 0.08
+		}
+	}
+
+	focus = {
+		id = ITA_ms98_legions_reborn
+		icon = GFX_ms98_focus_ger_leopard2_a5_panzerkorps
+		x = 9
+		y = 6
+		prerequisite = { focus = ITA_ms98_new_rome_awakening }
+		cost = 7
+		ai_will_do = { factor = 55 }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			add_popularity = { ideology = fascism popularity = 0.18 }
+			set_politics = { ruling_party = fascism elections_allowed = no }
+			2 = { add_extra_state_shared_building_slots = 3 add_building_construction = { type = arms_factory level = 3 instant_build = yes } }
+			add_manpower = 150000
+			set_country_flag = ms98_ita_route_b
+			mark_focus_tree_layout_dirty = yes
+			custom_effect_tooltip = ms98_unlock_stage3_focus_tt
+			country_event = { id = ms98_euro_regime.111 days = 1 }
+		}
+	}
+
+	focus = {
+		id = ITA_ms98_adriatic_reclamation
+		icon = GFX_ms98_focus_eng_amphibious_commando_corps
+		allow_branch = {
+			has_country_flag = ms98_ita_route_b
+		}
+		x = 8
+		y = 7
+		prerequisite = { focus = ITA_ms98_legions_reborn }
+		available = { date > 2000.1.1 }
+		cost = 6
+		ai_will_do = { factor = 55 }
+		search_filters = { FOCUS_FILTER_ANNEXATION }
+		completion_reward = {
+			if = { limit = { country_exists = ALB NOT = { has_war_with = ALB } } create_wargoal = { type = annex_everything target = ALB } }
+			if = { limit = { country_exists = SLV NOT = { has_war_with = SLV } } create_wargoal = { type = annex_everything target = SLV } }
+			if = { limit = { country_exists = CRO NOT = { has_war_with = CRO } } create_wargoal = { type = annex_everything target = CRO } }
+			if = {
+				limit = {
+					country_exists = ALB
+					NOT = { is_in_faction_with = ALB }
+					NOT = { has_war_with = ALB }
+					NOT = { has_country_flag = ms98_ita_alb_ultimatum_sent }
+				}
+				set_country_flag = ms98_ita_alb_ultimatum_sent
+				ALB = { country_event = { id = ms98_euro_diplo.10 days = 3 } }
+			}
+		}
+	}
+
+	focus = {
+		id = ITA_ms98_fourth_shore_return
+		icon = GFX_ms98_focus_fra_charles_de_gaulle_taskforce
+		allow_branch = {
+			has_country_flag = ms98_ita_route_b
+		}
+		x = 11
+		y = 7
+		prerequisite = { focus = ITA_ms98_legions_reborn }
+		available = { date > 2000.1.1 }
+		cost = 6
+		ai_will_do = { factor = 55 }
+		search_filters = { FOCUS_FILTER_ANNEXATION }
+		completion_reward = {
+			if = { limit = { country_exists = LBA NOT = { has_war_with = LBA } } create_wargoal = { type = annex_everything target = LBA } }
+			if = { limit = { country_exists = TUN NOT = { has_war_with = TUN } } create_wargoal = { type = annex_everything target = TUN } }
+		}
+	}
+
+	focus = {
+		id = ITA_ms98_aegean_hegemony
+		icon = GFX_ms98_focus_eng_typhoon_and_raf_strike
+		x = 10
+		y = 8
+		prerequisite = { focus = ITA_ms98_adriatic_reclamation }
+		prerequisite = { focus = ITA_ms98_fourth_shore_return }
+		available = { date > 2000.1.1 }
+		cost = 6
+		ai_will_do = { factor = 55 }
+		search_filters = { FOCUS_FILTER_ANNEXATION }
+		completion_reward = {
+			if = { limit = { country_exists = GRE NOT = { has_war_with = GRE } } create_wargoal = { type = annex_everything target = GRE } }
+			if = { limit = { country_exists = YUG NOT = { has_war_with = YUG } } create_wargoal = { type = puppet_wargoal_focus target = YUG } }
+		}
+	}
+
+	focus = {
+		id = ITA_ms98_s3_b_imperial_arsenals
+		icon = GFX_ms98_focus_ger_krauss_maffei_defence_hub
+		x = 8
+		y = 9
+		prerequisite = { focus = ITA_ms98_aegean_hegemony }
+		cost = 6
+		ai_will_do = { factor = 60 }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			158 = { add_extra_state_shared_building_slots = 3 add_building_construction = { type = arms_factory level = 3 instant_build = yes } }
+		}
+	}
+
+	focus = {
+		id = ITA_ms98_s3_b_mare_nostrum_navy
+		icon = GFX_ms98_focus_fra_charles_de_gaulle_taskforce
+		x = 11
+		y = 9
+		prerequisite = { focus = ITA_ms98_aegean_hegemony }
+		cost = 6
+		ai_will_do = { factor = 60 }
+		search_filters = { FOCUS_FILTER_NAVY_XP }
+		completion_reward = {
+			156 = { add_extra_state_shared_building_slots = 2 add_building_construction = { type = dockyard level = 2 instant_build = yes } }
+			navy_experience = 40
+		}
+	}
+
+	focus = {
+		id = ITA_ms98_proclaim_new_rome
+		icon = GFX_ms98_focus_eng_global_britain_doctrine
+		x = 9
+		y = 10
+		prerequisite = { focus = ITA_ms98_s3_b_imperial_arsenals }
+		prerequisite = { focus = ITA_ms98_s3_b_mare_nostrum_navy }
+		cost = 7
+		ai_will_do = { factor = 70 }
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_WAR_SUPPORT }
+		completion_reward = {
+			add_ideas = ms98_ita_new_rome_legions_idea
+			set_country_flag = ms98_ita_can_form_new_rome
+		}
+	}
+
+	# --- Route C: 赤色亚平宁工人共和国 (二阶段隐藏 -> 三阶段深化) ---
+	focus = {
+		id = ITA_ms98_bologna_red_surge
+		icon = GFX_ms98_focus_sov_kremlin_crossroads
+		allow_branch = {
+			has_country_flag = ms98_ita_stage2_unlocked
+		}
+		x = 14
+		y = 5
+		prerequisite = { focus = ITA_ms98_rome_crossroads }
+		mutually_exclusive = { focus = ITA_ms98_republican_consensus focus = ITA_ms98_new_rome_awakening }
+		cost = 6
+		ai_will_do = {
+			factor = 35
+			modifier = { factor = 0.1 is_historical_focus_on = yes }
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			add_popularity = { ideology = communism popularity = 0.22 }
+			add_war_support = 0.06
+		}
+	}
+
+	focus = {
+		id = ITA_ms98_turin_workers_councils
+		icon = GFX_ms98_focus_sov_reclaim_oligarch_assets
+		x = 16
+		y = 6
+		prerequisite = { focus = ITA_ms98_bologna_red_surge }
+		cost = 7
+		ai_will_do = { factor = 55 }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			add_popularity = { ideology = communism popularity = 0.18 }
+			set_politics = { ruling_party = communism elections_allowed = no }
+			158 = { add_extra_state_shared_building_slots = 3 add_building_construction = { type = arms_factory level = 3 instant_build = yes } }
+			add_manpower = 120000
+			set_country_flag = ms98_ita_route_c
+			mark_focus_tree_layout_dirty = yes
+			custom_effect_tooltip = ms98_unlock_stage3_focus_tt
+			country_event = { id = ms98_euro_regime.112 days = 1 }
+		}
+	}
+
+	focus = {
+		id = ITA_ms98_red_mediterranean_liberation
+		icon = GFX_ms98_focus_sov_pacific_northern_fleets
+		allow_branch = {
+			has_country_flag = ms98_ita_route_c
+		}
+		x = 14
+		y = 7
+		prerequisite = { focus = ITA_ms98_turin_workers_councils }
+		available = { date > 2000.1.1 }
+		cost = 6
+		ai_will_do = { factor = 55 }
+		search_filters = { FOCUS_FILTER_ANNEXATION }
+		completion_reward = {
+			if = { limit = { country_exists = GRE NOT = { has_war_with = GRE } } create_wargoal = { type = puppet_wargoal_focus target = GRE } }
+			if = { limit = { country_exists = ALB NOT = { has_war_with = ALB } } create_wargoal = { type = puppet_wargoal_focus target = ALB } }
+			if = { limit = { country_exists = LBA NOT = { has_war_with = LBA } } create_wargoal = { type = puppet_wargoal_focus target = LBA } }
+			if = {
+				limit = {
+					country_exists = ALB
+					NOT = { is_in_faction_with = ALB }
+					NOT = { has_war_with = ALB }
+					NOT = { has_country_flag = ms98_ita_alb_ultimatum_sent }
+				}
+				set_country_flag = ms98_ita_alb_ultimatum_sent
+				ALB = { country_event = { id = ms98_euro_diplo.10 days = 3 } }
+			}
+		}
+	}
+
+	focus = {
+		id = ITA_ms98_s3_c_red_shipyards
+		icon = GFX_ms98_focus_sov_pacific_northern_fleets
+		x = 13
+		y = 8
+		prerequisite = { focus = ITA_ms98_red_mediterranean_liberation }
+		cost = 6
+		ai_will_do = { factor = 55 }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			157 = { add_extra_state_shared_building_slots = 3 add_building_construction = { type = dockyard level = 2 instant_build = yes } }
+		}
+	}
+
+	focus = {
+		id = ITA_ms98_s3_c_workers_international
+		icon = GFX_ms98_focus_sov_russian_army_rebuild
+		x = 16
+		y = 8
+		prerequisite = { focus = ITA_ms98_red_mediterranean_liberation }
+		cost = 6
+		ai_will_do = { factor = 55 }
+		search_filters = { FOCUS_FILTER_MANPOWER }
+		completion_reward = {
+			add_manpower = 100000
+			army_experience = 30
+		}
+	}
+
+	focus = {
+		id = ITA_ms98_red_apennine_victory
+		icon = GFX_ms98_focus_sov_union_state_revival
+		x = 15
+		y = 9
+		prerequisite = { focus = ITA_ms98_s3_c_red_shipyards }
+		prerequisite = { focus = ITA_ms98_s3_c_workers_international }
+		cost = 7
+		ai_will_do = { factor = 60 }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			add_ideas = ms98_ita_red_apennine_idea
+			set_country_flag = ms98_ita_can_form_new_rome
+		}
+	}
+}

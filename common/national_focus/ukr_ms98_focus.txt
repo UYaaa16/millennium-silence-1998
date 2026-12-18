@@ -1,0 +1,583 @@
+focus_tree = {
+	id = ukr_ms98_focus
+	country = {
+		factor = 0
+		modifier = {
+			add = 10
+			tag = UKR
+		}
+	}
+	default = no
+
+	# ==============================================================================
+	# 一、1998-1999 第聂伯东西岸裂谷与跨河重整线 (非对称 x=5..15, y=0..4)
+	# ==============================================================================
+	focus = {
+		id = UKR_ms98_kyiv_millennium_crossroads
+		icon = GFX_ms98_focus_sov_kremlin_crossroads
+		x = 10
+		y = 0
+		cost = 6
+		ai_will_do = { factor = 15 }
+		completion_reward = {
+			add_political_power = 85
+			add_stability = 0.04
+			add_to_variable = { ms98_domestic_reform_score = 15 }
+			custom_effect_tooltip = ms98_reform_score_plus_15_tt
+		}
+	}
+
+	focus = {
+		id = UKR_ms98_dnieper_constitutional_compact
+		icon = GFX_ms98_focus_sov_primakov_consensus
+		prerequisite = { focus = UKR_ms98_kyiv_millennium_crossroads }
+		x = 6
+		y = 1
+		cost = 7
+		ai_will_do = { factor = 15 }
+		completion_reward = {
+			if = {
+				limit = { has_idea = ms98_ukr_east_west_faultline_1998 }
+				remove_ideas = ms98_ukr_east_west_faultline_1998
+			}
+			add_to_variable = { ms98_domestic_reform_score = 15 }
+			custom_effect_tooltip = ms98_reform_score_plus_15_tt
+			add_stability = 0.06
+		}
+	}
+
+	focus = {
+		id = UKR_ms98_kharkiv_dnipro_vpk_audit
+		icon = GFX_ms98_focus_sov_reclaim_oligarch_assets
+		prerequisite = { focus = UKR_ms98_kyiv_millennium_crossroads }
+		x = 14
+		y = 1
+		cost = 7
+		ai_will_do = { factor = 15 }
+		completion_reward = {
+			if = {
+				limit = { has_idea = ms98_ukr_oligarch_asset_drain_1998 }
+				remove_ideas = ms98_ukr_oligarch_asset_drain_1998
+			}
+			add_to_variable = { ms98_domestic_reform_score = 15 }
+			custom_effect_tooltip = ms98_reform_score_plus_15_tt
+			221 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = arms_factory level = 2 instant_build = yes }
+			}
+		}
+	}
+
+	focus = {
+		id = UKR_ms98_black_earth_agro_logistics
+		icon = GFX_ms98_focus_sov_siberia_rail_revival
+		prerequisite = { focus = UKR_ms98_dnieper_constitutional_compact }
+		x = 5
+		y = 2
+		cost = 6
+		ai_will_do = { factor = 12 }
+		completion_reward = {
+			add_to_variable = { ms98_domestic_reform_score = 15 }
+			custom_effect_tooltip = ms98_reform_score_plus_15_tt
+			202 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
+			}
+			226 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+			}
+		}
+	}
+
+	focus = {
+		id = UKR_ms98_mykolaiv_black_sea_yards
+		icon = GFX_ms98_focus_sov_pacific_northern_fleets
+		prerequisite = { focus = UKR_ms98_kharkiv_dnipro_vpk_audit }
+		x = 15
+		y = 2
+		cost = 6
+		ai_will_do = { factor = 12 }
+		completion_reward = {
+			197 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = dockyard level = 2 instant_build = yes }
+			}
+			192 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+			}
+		}
+	}
+
+	focus = {
+		id = UKR_ms98_yuzhmash_antonov_consortium
+		icon = GFX_ms98_focus_sov_vpk_arsenal_restart
+		prerequisite = { focus = UKR_ms98_black_earth_agro_logistics }
+		prerequisite = { focus = UKR_ms98_mykolaiv_black_sea_yards }
+		x = 11
+		y = 3
+		cost = 6
+		ai_will_do = { factor = 12 }
+		completion_reward = {
+			add_research_slot = 1
+			226 = { add_building_construction = { type = arms_factory level = 2 instant_build = yes } }
+		}
+	}
+
+	focus = {
+		id = UKR_ms98_hryvnia_fiscal_shield
+		icon = GFX_ms98_focus_sov_ruble_stabilization
+		prerequisite = { focus = UKR_ms98_yuzhmash_antonov_consortium }
+		x = 10
+		y = 4
+		cost = 6
+		ai_will_do = { factor = 12 }
+		completion_reward = {
+			add_political_power = 90
+			add_stability = 0.05
+		}
+	}
+
+	# ==============================================================================
+	# 二、左下第聂伯兵工厂军工翼 (x=0..3, y=2..4)
+	# ==============================================================================
+	focus = {
+		id = UKR_ms98_malyshev_t84_oplot_corps
+		icon = GFX_ms98_focus_sov_vdv_and_t90_corps
+		x = 1
+		y = 2
+		cost = 6
+		ai_will_do = { factor = 12 }
+		completion_reward = {
+			add_tech_bonus = { name = UKR_ms98_armor_tech bonus = 1.0 uses = 2 category = armor }
+			army_experience = 30
+		}
+	}
+
+	focus = {
+		id = UKR_ms98_antonov_an70_airlift
+		icon = GFX_ms98_focus_sov_sukhoi_flanker_doctrine
+		x = 3
+		y = 2
+		cost = 6
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_tech_bonus = { name = UKR_ms98_air_tech bonus = 1.0 uses = 2 category = air_equipment }
+			air_experience = 25
+		}
+	}
+
+	focus = {
+		id = UKR_ms98_yuzhmash_tactical_rockets
+		icon = GFX_ms98_focus_sov_arctic_missile_shield
+		prerequisite = { focus = UKR_ms98_malyshev_t84_oplot_corps focus = UKR_ms98_antonov_an70_airlift }
+		x = 2
+		y = 3
+		cost = 6
+		ai_will_do = { factor = 12 }
+		completion_reward = {
+			add_tech_bonus = { name = UKR_ms98_arty_tech bonus = 1.0 uses = 2 category = artillery }
+			add_equipment_to_stockpile = { type = artillery_equipment amount = 450 producer = UKR }
+		}
+	}
+
+	focus = {
+		id = UKR_ms98_sevastopol_odesa_coastal_guard
+		icon = GFX_ms98_focus_sov_pacific_northern_fleets
+		prerequisite = { focus = UKR_ms98_yuzhmash_tactical_rockets }
+		x = 1
+		y = 4
+		cost = 6
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			137 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = dockyard level = 2 instant_build = yes }
+			}
+			navy_experience = 30
+		}
+	}
+
+	# ==============================================================================
+	# 三、东欧地缘抉择门槛与三向扩张线 (1999.3 + 改革度 >= 60, y=5..10)
+	# ==============================================================================
+	focus = {
+		id = UKR_ms98_dnieper_geopolitical_choice
+		icon = GFX_ms98_focus_usa_nato_eastward_lockin
+		prerequisite = { focus = UKR_ms98_hryvnia_fiscal_shield }
+		available = {
+			date > 1999.3.1
+			check_variable = { var = ms98_domestic_reform_score value = 60 compare = greater_than_or_equals }
+		}
+		x = 10
+		y = 5
+		cost = 6
+		ai_will_do = { factor = 14 }
+		completion_reward = {
+			add_political_power = 75
+			add_war_support = 0.05
+			set_country_flag = ms98_ukr_stage2_unlocked
+			mark_focus_tree_layout_dirty = yes
+			custom_effect_tooltip = ms98_unlock_stage2_focus_tt
+			country_event = { id = ms98_euro_regime.9 days = 1 }
+		}
+	}
+
+	# 分支 A：欧美防务盾牌与西方一体化 (二阶段隐藏 -> 三阶段深化)
+	focus = {
+		id = UKR_ms98_euro_atlantic_charter
+		icon = GFX_ms98_focus_usa_democratic_internationalism
+		allow_branch = {
+			has_country_flag = ms98_ukr_stage2_unlocked
+		}
+		prerequisite = { focus = UKR_ms98_dnieper_geopolitical_choice }
+		mutually_exclusive = { focus = UKR_ms98_eastern_slavic_union_line focus = UKR_ms98_sovereign_kyivan_power }
+		x = 5
+		y = 6
+		cost = 6
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_popularity = { ideology = democratic popularity = 0.14 }
+			USA = { add_opinion_modifier = { target = UKR modifier = large_increase } }
+		}
+	}
+
+	focus = {
+		id = UKR_ms98_lviv_polish_logistics_gate
+		icon = GFX_ms98_focus_ger_eu_rapid_corps_leadership
+		prerequisite = { focus = UKR_ms98_euro_atlantic_charter }
+		x = 4
+		y = 7
+		cost = 7
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			set_politics = { ruling_party = democratic elections_allowed = yes }
+			add_popularity = { ideology = democratic popularity = 0.12 }
+			POL = { add_opinion_modifier = { target = UKR modifier = huge_increase } }
+			91 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = infrastructure level = 2 instant_build = yes }
+			}
+			set_country_flag = ms98_ukr_route_a
+			mark_focus_tree_layout_dirty = yes
+			custom_effect_tooltip = ms98_unlock_stage3_focus_tt
+			country_event = { id = ms98_euro_regime.125 days = 1 }
+		}
+	}
+
+	focus = {
+		id = UKR_ms98_western_standards_army_drill
+		icon = GFX_ms98_focus_usa_rma_joint_vision_2010
+		allow_branch = {
+			has_country_flag = ms98_ukr_route_a
+		}
+		prerequisite = { focus = UKR_ms98_lviv_polish_logistics_gate }
+		x = 6
+		y = 8
+		cost = 6
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			army_experience = 40
+			add_tech_bonus = { name = UKR_ms98_doctrine_tech bonus = 1.0 uses = 1 category = land_doctrine }
+		}
+	}
+
+	focus = {
+		id = UKR_ms98_s3_a_carpathian_radar
+		icon = GFX_ms98_focus_usa_dotcom_industrial_boom
+		prerequisite = { focus = UKR_ms98_western_standards_army_drill }
+		x = 3
+		y = 9
+		cost = 6
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			202 = { add_extra_state_shared_building_slots = 2 add_building_construction = { type = industrial_complex level = 2 instant_build = yes } }
+		}
+	}
+
+	focus = {
+		id = UKR_ms98_s3_a_kyiv_modern_armor
+		icon = GFX_ms98_focus_usa_digitized_heavy_divisions
+		prerequisite = { focus = UKR_ms98_western_standards_army_drill }
+		x = 6
+		y = 9
+		cost = 6
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			221 = { add_extra_state_shared_building_slots = 2 add_building_construction = { type = arms_factory level = 2 instant_build = yes } }
+		}
+	}
+
+	focus = {
+		id = UKR_ms98_carpathian_atlantic_shield
+		icon = GFX_ms98_focus_usa_american_century_eve
+		prerequisite = { focus = UKR_ms98_s3_a_carpathian_radar }
+		prerequisite = { focus = UKR_ms98_s3_a_kyiv_modern_armor }
+		x = 5
+		y = 10
+		cost = 7
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_ideas = ms98_ukr_euro_atlantic_shield_idea
+			add_stability = 0.08
+		}
+	}
+
+	# 分支 B：东斯拉夫红星工业联盟 (二阶段隐藏 -> 三阶段深化)
+	focus = {
+		id = UKR_ms98_eastern_slavic_union_line
+		icon = GFX_ms98_focus_sov_union_state_revival
+		allow_branch = {
+			has_country_flag = ms98_ukr_stage2_unlocked
+		}
+		prerequisite = { focus = UKR_ms98_dnieper_geopolitical_choice }
+		mutually_exclusive = { focus = UKR_ms98_euro_atlantic_charter focus = UKR_ms98_sovereign_kyivan_power }
+		x = 10
+		y = 6
+		cost = 6
+		ai_will_do = { factor = 8 }
+		completion_reward = {
+			add_popularity = { ideology = communism popularity = 0.18 }
+			add_war_support = 0.05
+		}
+	}
+
+	focus = {
+		id = UKR_ms98_donbas_heavy_metallurgy_pact
+		icon = GFX_ms98_focus_sov_northern_resource_fortress
+		prerequisite = { focus = UKR_ms98_eastern_slavic_union_line }
+		x = 11
+		y = 7
+		cost = 7
+		ai_will_do = { factor = 8 }
+		completion_reward = {
+			set_politics = { ruling_party = communism elections_allowed = no }
+			add_popularity = { ideology = communism popularity = 0.14 }
+			if = {
+				limit = { is_in_faction = yes }
+				leave_faction = yes
+			}
+			create_faction = ms98_eastern_slavic_bloc
+			227 = {
+				add_extra_state_shared_building_slots = 3
+				add_building_construction = { type = arms_factory level = 2 instant_build = yes }
+			}
+			228 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
+			}
+			set_country_flag = ms98_ukr_route_b
+			mark_focus_tree_layout_dirty = yes
+			custom_effect_tooltip = ms98_unlock_stage3_focus_tt
+			country_event = { id = ms98_euro_regime.126 days = 1 }
+		}
+	}
+
+	focus = {
+		id = UKR_ms98_minsk_kyiv_rail_treaty
+		icon = GFX_ms98_focus_sov_kremlin_handover
+		allow_branch = {
+			has_country_flag = ms98_ukr_route_b
+		}
+		prerequisite = { focus = UKR_ms98_donbas_heavy_metallurgy_pact }
+		x = 9
+		y = 8
+		cost = 6
+		ai_will_do = { factor = 8 }
+		completion_reward = {
+			BLR = { add_opinion_modifier = { target = UKR modifier = huge_increase } }
+			SOV = { add_opinion_modifier = { target = UKR modifier = large_increase } }
+			add_political_power = 80
+		}
+	}
+
+	focus = {
+		id = UKR_ms98_s3_b_kharkiv_turbine_hub
+		icon = GFX_ms98_focus_sov_vpk_arsenal_restart
+		prerequisite = { focus = UKR_ms98_minsk_kyiv_rail_treaty }
+		x = 8
+		y = 9
+		cost = 6
+		ai_will_do = { factor = 8 }
+		completion_reward = {
+			221 = { add_extra_state_shared_building_slots = 2 add_building_construction = { type = arms_factory level = 2 instant_build = yes } }
+		}
+	}
+
+	focus = {
+		id = UKR_ms98_s3_b_dnieper_red_guard
+		icon = GFX_ms98_focus_sov_russian_army_rebuild
+		prerequisite = { focus = UKR_ms98_minsk_kyiv_rail_treaty }
+		x = 11
+		y = 9
+		cost = 6
+		ai_will_do = { factor = 8 }
+		completion_reward = {
+			add_manpower = 80000
+			army_experience = 30
+		}
+	}
+
+	focus = {
+		id = UKR_ms98_dnieper_socialist_arsenal
+		icon = GFX_ms98_focus_sov_duma_crisis
+		prerequisite = { focus = UKR_ms98_s3_b_kharkiv_turbine_hub }
+		prerequisite = { focus = UKR_ms98_s3_b_dnieper_red_guard }
+		x = 10
+		y = 10
+		cost = 7
+		ai_will_do = { factor = 8 }
+		completion_reward = {
+			add_ideas = ms98_ukr_eastern_slavic_union_idea
+			add_manpower = 60000
+		}
+	}
+
+	# 分支 C：基辅主权霸权与大罗斯扩张 (二阶段隐藏 -> 三阶段深化)
+	focus = {
+		id = UKR_ms98_sovereign_kyivan_power
+		icon = GFX_ms98_focus_sov_siloviki_ascendancy
+		allow_branch = {
+			has_country_flag = ms98_ukr_stage2_unlocked
+		}
+		prerequisite = { focus = UKR_ms98_dnieper_geopolitical_choice }
+		mutually_exclusive = { focus = UKR_ms98_euro_atlantic_charter focus = UKR_ms98_eastern_slavic_union_line }
+		x = 15
+		y = 6
+		cost = 6
+		ai_will_do = { factor = 5 }
+		completion_reward = {
+			add_popularity = { ideology = fascism popularity = 0.18 }
+			add_war_support = 0.08
+		}
+	}
+
+	focus = {
+		id = UKR_ms98_dniester_black_sea_push
+		icon = GFX_ms98_focus_sov_russian_army_rebuild
+		prerequisite = { focus = UKR_ms98_sovereign_kyivan_power }
+		available = { date > 2000.1.1 }
+		x = 17
+		y = 7
+		cost = 7
+		ai_will_do = { factor = 5 }
+		completion_reward = {
+			set_politics = { ruling_party = fascism elections_allowed = no }
+			add_popularity = { ideology = fascism popularity = 0.16 }
+			if = {
+				limit = { is_in_faction = yes }
+				leave_faction = yes
+			}
+			create_faction = ms98_kyivan_axis
+			add_state_claim = 78
+			if = {
+				limit = { MOL = { exists = yes NOT = { is_in_faction_with = UKR } } }
+				create_wargoal = { type = annex_everything target = MOL }
+			}
+			if = {
+				limit = {
+					country_exists = MOL
+					NOT = { is_in_faction_with = MOL }
+					NOT = { has_war_with = MOL }
+					NOT = { has_country_flag = ms98_ukr_mol_ultimatum_sent }
+				}
+				set_country_flag = ms98_ukr_mol_ultimatum_sent
+				MOL = { country_event = { id = ms98_euro_diplo.25 days = 3 } }
+			}
+			set_country_flag = ms98_ukr_route_c
+			mark_focus_tree_layout_dirty = yes
+			custom_effect_tooltip = ms98_unlock_stage3_focus_tt
+			country_event = { id = ms98_euro_regime.127 days = 1 }
+		}
+	}
+
+	focus = {
+		id = UKR_ms98_reclaim_pripyat_marshes
+		icon = GFX_ms98_focus_sov_vdv_and_t90_corps
+		allow_branch = {
+			has_country_flag = ms98_ukr_route_c
+		}
+		prerequisite = { focus = UKR_ms98_dniester_black_sea_push }
+		available = { date > 2000.1.1 }
+		x = 15
+		y = 8
+		cost = 6
+		ai_will_do = { factor = 5 }
+		completion_reward = {
+			add_state_claim = 194
+			add_state_claim = 204
+			add_state_claim = 206
+			add_state_claim = 207
+			add_state_claim = 241
+			if = {
+				limit = { BLR = { exists = yes NOT = { is_in_faction_with = UKR } } }
+				create_wargoal = { type = annex_everything target = BLR }
+			}
+		}
+	}
+
+	focus = {
+		id = UKR_ms98_s3_c_odesa_strike_fleet
+		icon = GFX_ms98_focus_sov_pacific_northern_fleets
+		prerequisite = { focus = UKR_ms98_reclaim_pripyat_marshes }
+		x = 14
+		y = 9
+		cost = 6
+		ai_will_do = { factor = 6 }
+		completion_reward = {
+			192 = { add_extra_state_shared_building_slots = 2 add_building_construction = { type = dockyard level = 2 instant_build = yes } }
+			navy_experience = 35
+		}
+	}
+
+	focus = {
+		id = UKR_ms98_s3_c_steppe_mechanized_army
+		icon = GFX_ms98_focus_sov_vdv_and_t90_corps
+		prerequisite = { focus = UKR_ms98_reclaim_pripyat_marshes }
+		x = 17
+		y = 9
+		cost = 6
+		ai_will_do = { factor = 6 }
+		completion_reward = {
+			army_experience = 35
+			add_manpower = 90000
+		}
+	}
+
+	focus = {
+		id = UKR_ms98_kyivan_fortress_state
+		icon = GFX_ms98_focus_sov_chechen_iron_fist
+		prerequisite = { focus = UKR_ms98_s3_c_odesa_strike_fleet }
+		prerequisite = { focus = UKR_ms98_s3_c_steppe_mechanized_army }
+		x = 16
+		y = 10
+		cost = 7
+		ai_will_do = { factor = 6 }
+		completion_reward = {
+			add_ideas = ms98_ukr_kyivan_fortress_idea
+			add_war_support = 0.12
+		}
+	}
+
+	focus = {
+		id = UKR_ms98_trident_millennium_settlement
+		icon = GFX_ms98_focus_sov_pristina_dash_doctrine
+		allow_branch = {
+			OR = {
+				has_country_flag = ms98_ukr_route_a
+				has_country_flag = ms98_ukr_route_b
+				has_country_flag = ms98_ukr_route_c
+			}
+		}
+		prerequisite = { focus = UKR_ms98_carpathian_atlantic_shield focus = UKR_ms98_dnieper_socialist_arsenal focus = UKR_ms98_kyivan_fortress_state }
+		x = 10
+		y = 11
+		cost = 6
+		ai_will_do = { factor = 15 }
+		completion_reward = {
+			add_political_power = 120
+			add_stability = 0.08
+		}
+	}
+}

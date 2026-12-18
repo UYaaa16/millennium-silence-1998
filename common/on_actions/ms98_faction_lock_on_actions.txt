@@ -12,10 +12,83 @@ on_actions = {
 		}
 	}
 
+	on_daily = {
+		effect = {
+			if = {
+				limit = { has_global_flag = ms98_multiplayer_mode_enabled }
+				if = {
+					limit = {
+						date > 2000.12.31
+						NOT = { has_global_flag = ms98_mp_2001_wargoal_unlocked }
+					}
+					set_global_flag = ms98_mp_2001_wargoal_unlocked
+					every_country = {
+						limit = { has_idea = ms98_mp_pre2001_wargoal_lock_idea }
+						remove_ideas = ms98_mp_pre2001_wargoal_lock_idea
+					}
+					every_country = {
+						limit = { is_ai = no }
+						if = {
+							limit = { has_idea = ms98_mp_pre2001_wargoal_lock_idea }
+							remove_ideas = ms98_mp_pre2001_wargoal_lock_idea
+						}
+						if = {
+							limit = { NOT = { has_idea = ms98_mp_post2001_wargoal_unlocked_idea } }
+							add_ideas = ms98_mp_post2001_wargoal_unlocked_idea
+						}
+						set_rule = {
+							can_create_factions = yes
+							can_join_factions = yes
+							can_only_justify_war_on_threat_country = no
+							can_declare_war_on_same_ideology = yes
+						}
+					}
+				}
+				if = {
+					limit = { is_ai = no }
+					if = {
+						limit = {
+							OR = {
+								NOT = { has_rule = can_create_factions }
+								NOT = { has_rule = can_join_factions }
+							}
+						}
+						set_rule = {
+							can_create_factions = yes
+							can_join_factions = yes
+						}
+					}
+					if = {
+						limit = { date > 2000.12.31 }
+						if = {
+							limit = { has_idea = ms98_mp_pre2001_wargoal_lock_idea }
+							remove_ideas = ms98_mp_pre2001_wargoal_lock_idea
+						}
+						if = {
+							limit = { NOT = { has_idea = ms98_mp_post2001_wargoal_unlocked_idea } }
+							add_ideas = ms98_mp_post2001_wargoal_unlocked_idea
+							set_rule = {
+								can_only_justify_war_on_threat_country = no
+								can_declare_war_on_same_ideology = yes
+							}
+						}
+					}
+					else = {
+						if = {
+							limit = { NOT = { has_idea = ms98_mp_pre2001_wargoal_lock_idea } }
+							add_ideas = ms98_mp_pre2001_wargoal_lock_idea
+						}
+					}
+				}
+			}
+		}
+	}
+
 	on_weekly = {
 		effect = {
 			if = {
 				limit = {
+					NOT = { has_global_flag = ms98_multiplayer_mode_enabled }
 					OR = {
 						has_rule = can_join_factions
 						has_rule = can_create_factions
@@ -31,10 +104,30 @@ on_actions = {
 
 	on_release_as_free = {
 		effect = {
-			ROOT = {
-				set_rule = {
-					can_join_factions = no
-					can_create_factions = no
+			if = {
+				limit = { NOT = { has_global_flag = ms98_multiplayer_mode_enabled } }
+				ROOT = {
+					set_rule = {
+						can_join_factions = no
+						can_create_factions = no
+					}
+				}
+			}
+			else = {
+				ROOT = {
+					if = {
+						limit = { is_ai = no }
+						set_rule = {
+							can_create_factions = yes
+							can_join_factions = yes
+						}
+					}
+					else = {
+						set_rule = {
+							can_join_factions = yes
+							can_create_factions = no
+						}
+					}
 				}
 			}
 		}
@@ -42,10 +135,30 @@ on_actions = {
 
 	on_release_as_puppet = {
 		effect = {
-			ROOT = {
-				set_rule = {
-					can_join_factions = no
-					can_create_factions = no
+			if = {
+				limit = { NOT = { has_global_flag = ms98_multiplayer_mode_enabled } }
+				ROOT = {
+					set_rule = {
+						can_join_factions = no
+						can_create_factions = no
+					}
+				}
+			}
+			else = {
+				ROOT = {
+					if = {
+						limit = { is_ai = no }
+						set_rule = {
+							can_create_factions = yes
+							can_join_factions = yes
+						}
+					}
+					else = {
+						set_rule = {
+							can_join_factions = yes
+							can_create_factions = no
+						}
+					}
 				}
 			}
 		}
@@ -53,10 +166,30 @@ on_actions = {
 
 	on_civil_war_end = {
 		effect = {
-			ROOT = {
-				set_rule = {
-					can_join_factions = no
-					can_create_factions = no
+			if = {
+				limit = { NOT = { has_global_flag = ms98_multiplayer_mode_enabled } }
+				ROOT = {
+					set_rule = {
+						can_join_factions = no
+						can_create_factions = no
+					}
+				}
+			}
+			else = {
+				ROOT = {
+					if = {
+						limit = { is_ai = no }
+						set_rule = {
+							can_create_factions = yes
+							can_join_factions = yes
+						}
+					}
+					else = {
+						set_rule = {
+							can_join_factions = yes
+							can_create_factions = no
+						}
+					}
 				}
 			}
 		}
