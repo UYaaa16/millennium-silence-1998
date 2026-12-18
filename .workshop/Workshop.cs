@@ -381,7 +381,7 @@ public static class WS
         HGrad(g, new RectangleF(0, 0, w, h), Color.FromArgb(160, 6, 3, 4), Color.FromArgb(40, 6, 3, 4));
         Scan(g, new RectangleF(0, 0, w, h), 50);
         // two schedule blocks like a C4ISR duty roster
-        Block(g, new RectangleF(44, 56, 540, 190), "MON — FRI", "周一至周五", "北京时间 10:00 — 11:00", "固定普更一次", false);
+        Block(g, new RectangleF(44, 56, 540, 190), "MON — FRI", "周一至周五", "北京时间 10:00 — 11:00", "每天固定普更一次", false);
         Block(g, new RectangleF(616, 56, 540, 190), "SAT — SUN", "周六 · 周日", "时间随机", "大更一至两次", true);
         T(g, "UPDATE ROSTER  //  BEIJING TIME", MONO, FontStyle.Bold, 14, 3, 44, 22, RedHot, false);
         T(g, "作者在线 = 正在更新 ing……", SANS, FontStyle.Bold, 15, 1, w - 44, 22, Color.FromArgb(220, Paper), false, StringAlignment.Far);
