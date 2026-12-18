@@ -261,7 +261,7 @@ public static class WS
         T(g, "FULL-SPECTRUM JAMMING", MONO, FontStyle.Bold, 20, 8, 62, 356, Color.FromArgb(220, Gold));
         using (var b = new SolidBrush(RedHot)) g.FillRectangle(b, 62, 396, 70, 4);
         using (var b = new SolidBrush(Color.FromArgb(110, RedHot))) g.FillRectangle(b, 140, 397, 420, 2);
-        Para(g, "改编自刘慈欣小说《全频带阻塞干扰》\n1998 年 1 月 1 日开局 · 三幕主线一直推进到 2025 年", 21, 60, 414, 640, Color.FromArgb(235, Paper));
+        Para(g, "改编自刘慈欣小说《全频带阻塞干扰》\n1998 年 1 月 1 日开局 · 三幕主线一直推进到 2018 年", 21, 60, 414, 640, Color.FromArgb(235, Paper));
         string[] chips = { "三幕主线", "1:1 中国", "现代三军", "国家机器", "列强棋局" };
         float cx = 62; for (int i = 0; i < chips.Length; i++) { Chip(g, chips[i], cx, 494, i == 0); cx += ChipW(g, chips[i]) + 10; }
 
@@ -452,7 +452,7 @@ public static class WS
         Section(4, "子模组", "SUBMODS  //  OPTIONAL", "crisis_ops2.jpg", 0.5f, 0.4f, 1.0f);
         Section(5, "社群与开源", "COMMUNITY  &  SOURCE", "territories_integration.jpg", 0.5f, 0.55f, 1.0f);
 
-        Card("story", "STORYLINE  //  1998 — 2025", "三幕主线", "从和平改革到全频带阻塞干扰",
+        Card("story", "STORYLINE  //  1998 — 2018", "三幕主线", "从和平改革到全频带阻塞干扰",
             new[] { "第一幕 · 澳门回归、九八抗洪、千年虫", "第二幕 · 炎帝空间站与北约倒计时", "战间期冷战 → 第三幕 · 最终之战" },
             new[] { new Pan("macau_handover.jpg", "ACT I · 1998", 0.42f, 0.5f, 1.0f), new Pan("fsbj_crisis.jpg", "ACT II · 2000 阻塞", 0.5f, 0.45f, 1.1f, true), new Pan("honorguard.jpg", "INTERWAR", 0.55f, 0.45f, 1.3f), new Pan("j20_parade.jpg", "ACT III", 0.55f, 0.5f, 1.0f) },
             "REC  CAM-02", "2000-01-01  00:00:00  //  Y2K");
@@ -460,7 +460,7 @@ public static class WS
             new[] { "按真实省界与河流重绘中国省份", "城市、铁路干线与补给枢纽按 1998 年铺设", "全球工业、基建与资源按 1998 年数据重编" },
             new[] { new Pan("korea_night.jpg", "ISS 夜景 · 东亚", 0.42f, 0.6f, 1.25f) },
             "REC  SAT-03", "N38°00'  E124°00'  //  ORBIT");
-        Card("forces", "MODERN FORCES  //  1998 — 2025", "现代三军", "歼-7E 到歼-50 · 053H3 到 004",
+        Card("forces", "MODERN FORCES  //  1998 — 2018", "现代三军", "歼-7E 到歼-50 · 053H3 到 004",
             new[] { "海空全系 3D 模型 · 北约 1:1 V3 同场对抗", "1990—2010 真实装备科技树与生产线", "真实音效、士兵语音与照片将领" },
             new[] { new Pan("j10_maks.jpg", "AIR · 歼-10", 0.36f, 0.45f, 1.0f), new Pan("d1_black_shield.jpg", "LAND · 99 式", 0.5f, 0.5f, 1.0f), new Pan("sea_yueyang.jpg", "SEA · 岳阳舰", 0.42f, 0.5f, 1.25f) },
             "REC  CAM-04", "1999-10-01  10:21:15");
