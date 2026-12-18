@@ -1,0 +1,373 @@
+scripted_gui = {
+	ms98_flood_op_cat_ui = {
+		context_type = decision_category
+		window_name = "ms98_flood_op_cat_window"
+	}
+
+	ms98_flood_topbar_gui = {
+		context_type = player_context
+		parent_window_name = "topbar"
+		window_name = "ms98_flood_topbar_window"
+
+		visible = {
+			original_tag = PRC
+			has_country_flag = ms98_flood_op_unlocked
+			NOT = { has_global_flag = ms98_war1_ended }
+		}
+
+		effects = {
+			ms98_flood_topbar_toggle_btn_click = {
+				if = {
+					limit = { has_country_flag = ms98_flood_op_gui_open }
+					clr_country_flag = ms98_flood_op_gui_open
+				}
+				else = {
+					ms98_flood_refresh_targets = yes
+					set_country_flag = ms98_flood_op_gui_open
+				}
+			}
+		}
+	}
+
+	ms98_flood_op_main_gui = {
+		context_type = player_context
+		window_name = "ms98_flood_op_main_window"
+		dirty = ms98_flood_dirty
+
+		visible = {
+			original_tag = PRC
+			has_country_flag = ms98_flood_op_unlocked
+			has_country_flag = ms98_flood_op_gui_open
+			NOT = { has_global_flag = ms98_war1_ended }
+		}
+
+		properties = {
+			ms98_fl_st_283 = {
+				frame = ms98_fl_f_283
+			}
+			ms98_fl_nd_283 = {
+				frame = ms98_fl_nf_283
+			}
+			ms98_fl_st_322 = {
+				frame = ms98_fl_f_322
+			}
+			ms98_fl_nd_322 = {
+				frame = ms98_fl_nf_322
+			}
+			ms98_fl_st_325 = {
+				frame = ms98_fl_f_325
+			}
+			ms98_fl_nd_325 = {
+				frame = ms98_fl_nf_325
+			}
+			ms98_fl_st_326 = {
+				frame = ms98_fl_f_326
+			}
+			ms98_fl_nd_326 = {
+				frame = ms98_fl_nf_326
+			}
+			ms98_fl_st_328 = {
+				frame = ms98_fl_f_328
+			}
+			ms98_fl_nd_328 = {
+				frame = ms98_fl_nf_328
+			}
+			ms98_fl_st_591 = {
+				frame = ms98_fl_f_591
+			}
+			ms98_fl_nd_591 = {
+				frame = ms98_fl_nf_591
+			}
+			ms98_fl_st_592 = {
+				frame = ms98_fl_f_592
+			}
+			ms98_fl_nd_592 = {
+				frame = ms98_fl_nf_592
+			}
+			ms98_fl_st_595 = {
+				frame = ms98_fl_f_595
+			}
+			ms98_fl_nd_595 = {
+				frame = ms98_fl_nf_595
+			}
+			ms98_fl_st_596 = {
+				frame = ms98_fl_f_596
+			}
+			ms98_fl_nd_596 = {
+				frame = ms98_fl_nf_596
+			}
+			ms98_fl_st_597 = {
+				frame = ms98_fl_f_597
+			}
+			ms98_fl_nd_597 = {
+				frame = ms98_fl_nf_597
+			}
+			ms98_fl_st_598 = {
+				frame = ms98_fl_f_598
+			}
+			ms98_fl_nd_598 = {
+				frame = ms98_fl_nf_598
+			}
+			ms98_fl_st_599 = {
+				frame = ms98_fl_f_599
+			}
+			ms98_fl_nd_599 = {
+				frame = ms98_fl_nf_599
+			}
+			ms98_fl_st_600 = {
+				frame = ms98_fl_f_600
+			}
+			ms98_fl_nd_600 = {
+				frame = ms98_fl_nf_600
+			}
+			ms98_fl_st_602 = {
+				frame = ms98_fl_f_602
+			}
+			ms98_fl_nd_602 = {
+				frame = ms98_fl_nf_602
+			}
+			ms98_fl_st_603 = {
+				frame = ms98_fl_f_603
+			}
+			ms98_fl_nd_603 = {
+				frame = ms98_fl_nf_603
+			}
+			ms98_fl_st_604 = {
+				frame = ms98_fl_f_604
+			}
+			ms98_fl_nd_604 = {
+				frame = ms98_fl_nf_604
+			}
+			ms98_fl_st_605 = {
+				frame = ms98_fl_f_605
+			}
+			ms98_fl_nd_605 = {
+				frame = ms98_fl_nf_605
+			}
+			ms98_fl_st_606 = {
+				frame = ms98_fl_f_606
+			}
+			ms98_fl_nd_606 = {
+				frame = ms98_fl_nf_606
+			}
+			ms98_fl_st_607 = {
+				frame = ms98_fl_f_607
+			}
+			ms98_fl_nd_607 = {
+				frame = ms98_fl_nf_607
+			}
+			ms98_fl_st_608 = {
+				frame = ms98_fl_f_608
+			}
+			ms98_fl_nd_608 = {
+				frame = ms98_fl_nf_608
+			}
+			ms98_fl_st_609 = {
+				frame = ms98_fl_f_609
+			}
+			ms98_fl_nd_609 = {
+				frame = ms98_fl_nf_609
+			}
+			ms98_fl_st_613 = {
+				frame = ms98_fl_f_613
+			}
+			ms98_fl_nd_613 = {
+				frame = ms98_fl_nf_613
+			}
+			ms98_fl_st_614 = {
+				frame = ms98_fl_f_614
+			}
+			ms98_fl_nd_614 = {
+				frame = ms98_fl_nf_614
+			}
+			ms98_fl_st_615 = {
+				frame = ms98_fl_f_615
+			}
+			ms98_fl_nd_615 = {
+				frame = ms98_fl_nf_615
+			}
+			ms98_fl_st_616 = {
+				frame = ms98_fl_f_616
+			}
+			ms98_fl_nd_616 = {
+				frame = ms98_fl_nf_616
+			}
+			ms98_fl_st_617 = {
+				frame = ms98_fl_f_617
+			}
+			ms98_fl_nd_617 = {
+				frame = ms98_fl_nf_617
+			}
+			ms98_fl_st_620 = {
+				frame = ms98_fl_f_620
+			}
+			ms98_fl_nd_620 = {
+				frame = ms98_fl_nf_620
+			}
+			ms98_fl_st_621 = {
+				frame = ms98_fl_f_621
+			}
+			ms98_fl_nd_621 = {
+				frame = ms98_fl_nf_621
+			}
+			ms98_fl_st_714 = {
+				frame = ms98_fl_f_714
+			}
+			ms98_fl_nd_714 = {
+				frame = ms98_fl_nf_714
+			}
+			ms98_fl_st_716 = {
+				frame = ms98_fl_f_716
+			}
+			ms98_fl_nd_716 = {
+				frame = ms98_fl_nf_716
+			}
+			ms98_fl_st_729 = {
+				frame = ms98_fl_f_729
+			}
+			ms98_fl_nd_729 = {
+				frame = ms98_fl_nf_729
+			}
+			ms98_fl_st_744 = {
+				frame = ms98_fl_f_744
+			}
+			ms98_fl_nd_744 = {
+				frame = ms98_fl_nf_744
+			}
+			ms98_fl_st_1037 = {
+				frame = ms98_fl_f_1037
+			}
+			ms98_fl_nd_1037 = {
+				frame = ms98_fl_nf_1037
+			}
+		}
+
+		effects = {
+			ms98_flood_close_btn_click = {
+				clr_country_flag = ms98_flood_op_gui_open
+			}
+
+			ms98_flood_refresh_btn_click = {
+				ms98_flood_refresh_targets = yes
+			}
+
+			ms98_fl_deploy_btn_click = {
+				ms98_fl_deploy_selected = yes
+			}
+
+			ms98_fl_next_target_btn_click = {
+				ms98_fl_select_next_deployable = yes
+			}
+
+			ms98_fl_sel_283_btn_click = {
+				ms98_fl_select_283 = yes
+			}
+			ms98_fl_sel_322_btn_click = {
+				ms98_fl_select_322 = yes
+			}
+			ms98_fl_sel_325_btn_click = {
+				ms98_fl_select_325 = yes
+			}
+			ms98_fl_sel_326_btn_click = {
+				ms98_fl_select_326 = yes
+			}
+			ms98_fl_sel_328_btn_click = {
+				ms98_fl_select_328 = yes
+			}
+			ms98_fl_sel_591_btn_click = {
+				ms98_fl_select_591 = yes
+			}
+			ms98_fl_sel_592_btn_click = {
+				ms98_fl_select_592 = yes
+			}
+			ms98_fl_sel_595_btn_click = {
+				ms98_fl_select_595 = yes
+			}
+			ms98_fl_sel_596_btn_click = {
+				ms98_fl_select_596 = yes
+			}
+			ms98_fl_sel_597_btn_click = {
+				ms98_fl_select_597 = yes
+			}
+			ms98_fl_sel_598_btn_click = {
+				ms98_fl_select_598 = yes
+			}
+			ms98_fl_sel_599_btn_click = {
+				ms98_fl_select_599 = yes
+			}
+			ms98_fl_sel_600_btn_click = {
+				ms98_fl_select_600 = yes
+			}
+			ms98_fl_sel_602_btn_click = {
+				ms98_fl_select_602 = yes
+			}
+			ms98_fl_sel_603_btn_click = {
+				ms98_fl_select_603 = yes
+			}
+			ms98_fl_sel_604_btn_click = {
+				ms98_fl_select_604 = yes
+			}
+			ms98_fl_sel_605_btn_click = {
+				ms98_fl_select_605 = yes
+			}
+			ms98_fl_sel_606_btn_click = {
+				ms98_fl_select_606 = yes
+			}
+			ms98_fl_sel_607_btn_click = {
+				ms98_fl_select_607 = yes
+			}
+			ms98_fl_sel_608_btn_click = {
+				ms98_fl_select_608 = yes
+			}
+			ms98_fl_sel_609_btn_click = {
+				ms98_fl_select_609 = yes
+			}
+			ms98_fl_sel_613_btn_click = {
+				ms98_fl_select_613 = yes
+			}
+			ms98_fl_sel_614_btn_click = {
+				ms98_fl_select_614 = yes
+			}
+			ms98_fl_sel_615_btn_click = {
+				ms98_fl_select_615 = yes
+			}
+			ms98_fl_sel_616_btn_click = {
+				ms98_fl_select_616 = yes
+			}
+			ms98_fl_sel_617_btn_click = {
+				ms98_fl_select_617 = yes
+			}
+			ms98_fl_sel_620_btn_click = {
+				ms98_fl_select_620 = yes
+			}
+			ms98_fl_sel_621_btn_click = {
+				ms98_fl_select_621 = yes
+			}
+			ms98_fl_sel_714_btn_click = {
+				ms98_fl_select_714 = yes
+			}
+			ms98_fl_sel_716_btn_click = {
+				ms98_fl_select_716 = yes
+			}
+			ms98_fl_sel_729_btn_click = {
+				ms98_fl_select_729 = yes
+			}
+			ms98_fl_sel_744_btn_click = {
+				ms98_fl_select_744 = yes
+			}
+			ms98_fl_sel_1037_btn_click = {
+				ms98_fl_select_1037 = yes
+			}
+		}
+
+		triggers = {
+			ms98_fl_deploy_btn_click_enabled = {
+				ms98_fl_can_deploy_sel = yes
+			}
+
+			ms98_fl_next_target_btn_click_enabled = {
+				check_variable = { var = ms98_flood_target_count value = 0 compare = greater_than }
+			}
+		}
+	}
+}

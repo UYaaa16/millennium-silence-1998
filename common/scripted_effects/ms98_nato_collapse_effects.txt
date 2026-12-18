@@ -392,7 +392,11 @@ ms98_nato_stage2_total_dissolution = {
 			limit = {
 				OR = {
 					tag = FRA tag = GER tag = ITA tag = POL tag = SPR
-					tag = TUR tag = GRE tag = JAP tag = AST
+					tag = TUR tag = GRE tag = AST
+					AND = {
+						tag = JAP
+						NOT = { has_country_flag = ms98_jap_eastern_bloc_anchored }
+					}
 				}
 			}
 			add_stability = -0.10

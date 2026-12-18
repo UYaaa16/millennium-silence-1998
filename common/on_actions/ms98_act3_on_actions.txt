@@ -183,28 +183,39 @@ on_actions = {
 				ms98_launch_war2_showdown = yes
 			}
 
-			# 4. War 2 Final Victory Detection
+			# 3b. War 2 Japan Conquest -> Immediate Provisional Regulatory Government
+			if = {
+				limit = {
+					has_global_flag = ms98_war2_started
+					NOT = { has_global_flag = ms98_war2_jap_provisional_established }
+					JAP = {
+						exists = yes
+						has_war_with = PRC
+					}
+					OR = {
+						JAP = { has_capitulated = yes }
+						AND = {
+							282 = { ms98_state_held_by_eastern_bloc = yes }
+							531 = { ms98_state_held_by_eastern_bloc = yes }
+							OR = {
+								536 = { ms98_state_held_by_eastern_bloc = yes }
+								528 = { ms98_state_held_by_eastern_bloc = yes }
+								JAP = { surrender_progress > 0.55 }
+							}
+						}
+					}
+				}
+				ms98_war2_establish_jap_provisional_gov = yes
+			}
+
+			# 4. War 2 Final Victory Detection (Standard Pacific Island Chain + Japan Core Occupation)
 			if = {
 				limit = {
 					has_global_flag = ms98_war2_started
 					NOT = { has_global_flag = ms98_war2_ended }
 					PRC = {
 						has_war_with = USA
-						controls_state = 608
-						controls_state = 609
-						controls_state = 613
-						controls_state = 716
-						controls_state = 524
-						OR = {
-							USA = { has_capitulated = yes }
-							AND = {
-								controls_state = 526
-								OR = {
-									controls_state = 282
-									controls_state = 638
-								}
-							}
-						}
+						ms98_war2_standard_victory_met = yes
 					}
 				}
 				ms98_trigger_war2_final_victory = yes
@@ -241,33 +252,74 @@ on_actions = {
 				ms98_d4_bop_refresh_ui = yes
 			}
 
-			# 6. Auto-sync D4 saves to Democratic-Left center (democratic) unless already shifted to Left/Right extremes
+			# 6. Auto-sync D4 saves: keep MAN/MEN, merge GXC/XSM/SHX/TIB into PRC, switch center gov to neutrality, DMZ Shanghai & PRD
 			if = {
 				limit = {
 					has_power_balance = { id = PRC_d4_power_balance }
-					NOT = { has_country_flag = ms98_d4_demleft_v3_installed }
+					NOT = { has_country_flag = ms98_d4_neutral_v4_installed }
 				}
 				set_country_flag = ms98_d4_demleft_v3_installed
+				set_country_flag = ms98_d4_neutral_v4_installed
+				if = {
+					limit = { country_exists = GXC }
+					PRC = { annex_country = { target = GXC transfer_troops = yes } }
+				}
+				if = {
+					limit = { country_exists = XSM }
+					PRC = { annex_country = { target = XSM transfer_troops = yes } }
+				}
+				if = {
+					limit = { country_exists = SHX }
+					PRC = { annex_country = { target = SHX transfer_troops = yes } }
+				}
+				if = {
+					limit = { country_exists = TIB }
+					PRC = { annex_country = { target = TIB transfer_troops = yes } }
+				}
+				if = {
+					limit = { owns_state = 608 }
+					set_capital = { state = 608 }
+				}
+				if = {
+					limit = {
+						NOT = { has_global_flag = ms98_war2_started }
+						NOT = { has_country_flag = ms98_d4_reunified }
+					}
+					every_state = {
+						limit = {
+							is_owned_by = PRC
+							state = 716
+						}
+						set_demilitarized_zone = no
+					}
+					every_state = {
+						limit = {
+							is_owned_by = PRC
+							OR = { state = 613 state = 592 state = 326 state = 729 state = 609 state = 597 }
+						}
+						set_demilitarized_zone = yes
+					}
+				}
 				if = {
 					limit = {
 						power_balance_value = { id = PRC_d4_power_balance value > -0.65 }
 						power_balance_value = { id = PRC_d4_power_balance value < 0.65 }
 					}
 					set_politics = {
-						ruling_party = democratic
-						elections_allowed = yes
+						ruling_party = neutrality
+						elections_allowed = no
 					}
 					set_popularities = {
-						democratic = 58
+						neutrality = 58
 						communism = 20
 						fascism = 16
-						neutrality = 6
+						democratic = 6
 					}
 					if = {
 						limit = { has_character = ms98_PRC_wen_jiabao }
 						promote_character = {
 							character = ms98_PRC_wen_jiabao
-							ideology = ms98_democratic_left
+							ideology = centrism
 						}
 					}
 					else = {
@@ -276,12 +328,12 @@ on_actions = {
 							desc = "ms98_PRC_wen_jiabao_leader_desc"
 							picture = "gfx/leaders/PRC/portrait_ms98_PRC_wen_jiabao.png"
 							expire = "2020.1.1"
-							ideology = ms98_democratic_left
+							ideology = centrism
 							traits = { ms98_trait_wen_jiabao }
 						}
 					}
 					set_party_name = {
-						ideology = democratic
+						ideology = neutrality
 						long_name = PRC_d4_dem_left_party_long
 						name = PRC_d4_dem_left_party
 					}
@@ -329,6 +381,83 @@ on_actions = {
 						name = PRC_d4_ultranat_party
 					}
 					set_cosmetic_tag = MS98_PRC_D4_FAR_RIGHT
+				}
+			}
+
+			# 6b. Sync D4 v5 Rework: remove legacy BOP, enforce Tianjin (609) & Qingdao/Shandong (597) DMZ
+			if = {
+				limit = {
+					has_country_flag = ms98_route_d4
+					NOT = { has_country_flag = ms98_d4_dmz_v5_installed }
+				}
+				set_country_flag = ms98_d4_dmz_v5_installed
+				if = {
+					limit = { has_power_balance = { id = PRC_d4_power_balance } }
+					remove_power_balance = { id = PRC_d4_power_balance }
+				}
+				if = {
+					limit = {
+						NOT = { has_global_flag = ms98_war2_started }
+						NOT = { has_country_flag = ms98_d4_reunified }
+					}
+					every_state = {
+						limit = {
+							is_owned_by = PRC
+							OR = { state = 613 state = 592 state = 326 state = 729 state = 609 state = 597 }
+						}
+						set_demilitarized_zone = yes
+					}
+				}
+				mark_focus_tree_layout_dirty = yes
+			}
+
+			# 6c. Sync D4 MEN leader & party name on active saves (replaces generic 1936 Nalan Linge)
+			if = {
+				limit = {
+					country_exists = MEN
+					MEN = {
+						has_cosmetic_tag = MS98_D4_MEN_MON
+						NOT = { has_country_flag = ms98_d4_men_leader_v2_synced }
+					}
+				}
+				MEN = {
+					set_country_flag = ms98_d4_men_leader_v2_synced
+					set_party_name = {
+						ideology = neutrality
+						long_name = MS98_D4_MEN_MON_neutrality_party_long
+						name = MS98_D4_MEN_MON_neutrality_party
+					}
+					set_party_name = {
+						ideology = democratic
+						long_name = MS98_D4_MEN_MON_democratic_party_long
+						name = MS98_D4_MEN_MON_democratic_party
+					}
+					set_politics = {
+						ruling_party = neutrality
+						elections_allowed = no
+					}
+					set_popularities = {
+						neutrality = 62
+						democratic = 24
+						communism = 8
+						fascism = 6
+					}
+					if = {
+						limit = { has_character = ms98_d4_MEN_leader }
+						promote_character = {
+							character = ms98_d4_MEN_leader
+							ideology = oligarchism
+						}
+					}
+					else = {
+						create_country_leader = {
+							name = "ms98_d4_MEN_leader"
+							picture = "gfx/leaders/MEN/portrait_ms98_MEN_elbegdorj.png"
+							expire = "2020.1.1"
+							ideology = oligarchism
+							traits = { ms98_lt_regional_garrison_commander }
+						}
+					}
 				}
 			}
 
@@ -438,6 +567,7 @@ on_actions = {
 						AND = {
 							has_global_flag = ms98_d4_shattered
 							NOT = { country_exists = MAN }
+							NOT = { country_exists = MEN }
 							NOT = { country_exists = SHX }
 							NOT = { country_exists = GXC }
 							NOT = { country_exists = XSM }
@@ -445,6 +575,7 @@ on_actions = {
 							owns_state = 613
 							owns_state = 592
 							owns_state = 716
+							owns_state = 621
 							owns_state = 322
 						}
 					}
@@ -453,6 +584,19 @@ on_actions = {
 				clr_global_flag = ms98_d4_shattered
 				set_country_flag = ms98_wonder_china_shield_scheduled
 				country_event = { id = ms98_wonder.10 days = 15 }
+			}
+
+			# 14. Eastern Bloc Guardrail for Post-Conquest Japan
+			if = {
+				limit = {
+					country_exists = JAP
+					JAP = {
+						has_country_flag = ms98_jap_eastern_bloc_anchored
+						NOT = { has_war_with = PRC }
+						NOT = { is_in_faction_with = PRC }
+					}
+				}
+				ms98_ensure_jap_in_eastern_bloc = yes
 			}
 		}
 	}
@@ -490,6 +634,30 @@ on_actions = {
 	# Fallback: if PRC capitulates in any war against USA/KOR, prevent Game Over during War 1 Chongqing last-stand & KOR annexes PRK
 	on_capitulation = {
 		effect = {
+			if = {
+				limit = {
+					has_global_flag = ms98_war2_started
+					NOT = { has_global_flag = ms98_war2_jap_provisional_established }
+					ROOT = { tag = JAP }
+					OR = {
+						FROM = { tag = PRC }
+						FROM = { is_in_faction_with = PRC }
+						JAP = { has_war_with = PRC }
+					}
+				}
+				ms98_war2_establish_jap_provisional_gov = yes
+			}
+			if = {
+				limit = {
+					has_global_flag = ms98_war2_started
+					NOT = { has_global_flag = ms98_war2_ended }
+					ROOT = { tag = USA }
+					USA = { has_war_with = PRC }
+				}
+				set_global_flag = ms98_war2_victory_via_us_landing
+				set_global_flag = ms98_war2_prc_conquered_jap
+				ms98_trigger_war2_final_victory = yes
+			}
 			if = {
 				limit = {
 					ROOT = {

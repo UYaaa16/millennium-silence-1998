@@ -1,0 +1,202 @@
+# ==============================================================================
+# Millennium Silence 1998 - Republic of India Proxy War Focus Tree (RAJ)
+# ==============================================================================
+
+focus_tree = {
+	id = raj_ms98_civil_war_focus_tree
+
+	country = {
+		factor = 0
+		modifier = {
+			add = 10
+			tag = RAJ
+			has_country_flag = ms98_raj_proxy_war_tree_active
+		}
+	}
+
+	default = no
+	continuous_focus_position = { x = 50 y = 700 }
+
+	focus = {
+		id = RAJ_ms98_emergency_ordinance
+		icon = GFX_goal_generic_defence
+		x = 6
+		y = 0
+		cost = 3
+		ai_will_do = { factor = 150 }
+		available = { always = yes }
+		bypass = { }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			add_political_power = 90
+			add_war_support = 0.08
+			add_manpower = 200000
+		}
+	}
+
+	focus = {
+		id = RAJ_ms98_mobilize_central_reserves
+		icon = GFX_goal_generic_small_arms
+		prerequisite = { focus = RAJ_ms98_emergency_ordinance }
+		relative_position_id = RAJ_ms98_emergency_ordinance
+		x = -2
+		y = 1
+		cost = 4
+		ai_will_do = { factor = 120 }
+		available = { always = yes }
+		bypass = { }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		completion_reward = {
+			ms98_reg_ensure_templates_RAJ = yes
+			capital_scope = {
+				create_unit = {
+					division = "division_template = \"印军山地边防步兵师\" start_experience_factor = 0.45 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+					owner = RAJ
+					allow_spawning_on_enemy_provs = no
+					count = 4
+				}
+			}
+			add_equipment_to_stockpile = { type = infantry_equipment amount = 6000 }
+		}
+	}
+
+	focus = {
+		id = RAJ_ms98_american_airlift_bridge
+		icon = GFX_goal_generic_positive_trade_relations
+		prerequisite = { focus = RAJ_ms98_emergency_ordinance }
+		relative_position_id = RAJ_ms98_emergency_ordinance
+		x = 2
+		y = 1
+		cost = 4
+		ai_will_do = { factor = 120 }
+		available = { always = yes }
+		bypass = { }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			random_owned_controlled_state = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = arms_factory level = 2 instant_build = yes }
+			}
+			add_equipment_to_stockpile = { type = artillery_equipment amount = 350 }
+			add_equipment_to_stockpile = { type = support_equipment amount = 300 }
+		}
+	}
+
+	focus = {
+		id = RAJ_ms98_operation_green_hunt
+		icon = GFX_goal_generic_attack_allies
+		prerequisite = { focus = RAJ_ms98_mobilize_central_reserves }
+		relative_position_id = RAJ_ms98_emergency_ordinance
+		x = -2
+		y = 2
+		cost = 4
+		ai_will_do = { factor = 130 }
+		available = { always = yes }
+		bypass = { }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		completion_reward = {
+			army_experience = 35
+			if = {
+				limit = { has_idea = ms98_raj_counterinsurgency_mobilization_idea }
+				swap_ideas = {
+					remove_idea = ms98_raj_counterinsurgency_mobilization_idea
+					add_idea = ms98_raj_counterinsurgency_t2_idea
+				}
+			}
+			else_if = {
+				limit = { NOT = { has_idea = ms98_raj_counterinsurgency_t2_idea } }
+				add_ideas = ms98_raj_counterinsurgency_t2_idea
+			}
+		}
+	}
+
+	focus = {
+		id = RAJ_ms98_deccan_armor_corps
+		icon = GFX_goal_generic_production
+		prerequisite = { focus = RAJ_ms98_american_airlift_bridge }
+		relative_position_id = RAJ_ms98_emergency_ordinance
+		x = 2
+		y = 2
+		cost = 4
+		ai_will_do = { factor = 140 }
+		available = { always = yes }
+		bypass = { }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		completion_reward = {
+			ms98_reg_ensure_templates_RAJ = yes
+			capital_scope = {
+				create_unit = {
+					division = "division_template = \"印军北方装甲师\" start_experience_factor = 0.50 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+					owner = RAJ
+					allow_spawning_on_enemy_provs = no
+					count = 3
+				}
+			}
+			add_command_power = 35
+		}
+	}
+
+	focus = {
+		id = RAJ_ms98_push_into_red_corridor
+		icon = GFX_goal_generic_major_war
+		prerequisite = { focus = RAJ_ms98_operation_green_hunt }
+		prerequisite = { focus = RAJ_ms98_deccan_armor_corps }
+		relative_position_id = RAJ_ms98_emergency_ordinance
+		x = 0
+		y = 3
+		cost = 5
+		ai_will_do = { factor = 150 }
+		available = { has_war_with = KAS }
+		bypass = { has_global_flag = ms98_india_proxy_raj_won }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_WAR_SUPPORT FOCUS_FILTER_ARMY_XP }
+		completion_reward = {
+			add_war_support = 0.10
+			add_command_power = 50
+			add_equipment_to_stockpile = { type = infantry_equipment amount = 10000 }
+			add_equipment_to_stockpile = { type = artillery_equipment amount = 500 }
+		}
+	}
+
+	focus = {
+		id = RAJ_ms98_republic_preserved
+		icon = GFX_goal_generic_major_alliance
+		prerequisite = { focus = RAJ_ms98_push_into_red_corridor }
+		relative_position_id = RAJ_ms98_emergency_ordinance
+		x = 0
+		y = 4
+		cost = 5
+		ai_will_do = { factor = 150 }
+		available = { has_global_flag = ms98_india_proxy_raj_won }
+		bypass = { }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
+		completion_reward = {
+			add_political_power = 120
+			add_stability = 0.15
+			random_owned_controlled_state = {
+				add_extra_state_shared_building_slots = 3
+				add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
+			}
+		}
+	}
+}

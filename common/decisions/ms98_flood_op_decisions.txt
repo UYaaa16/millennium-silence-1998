@@ -1,0 +1,79 @@
+ms98_flood_op_category = {
+	ms98_dec_flood_experiment = {
+		icon = GFX_decision_hol_inundate_water_lines
+		allowed = {
+			original_tag = PRC
+		}
+		visible = {
+			has_country_flag = ms98_flood_trial_category_unlocked
+			NOT = { has_country_flag = ms98_flood_op_unlocked }
+			NOT = { has_global_flag = ms98_war1_ended }
+		}
+		available = {
+			has_political_power > 34
+		}
+		cost = 35
+		days_remove = 30
+		fire_only_once = yes
+		remove_effect = {
+			set_country_flag = ms98_flood_op_unlocked
+			set_country_flag = ms98_flood_op_gui_open
+			if = {
+				limit = {
+					check_variable = { var = ms98_flood_click_count value = 0 compare = less_than }
+				}
+				set_variable = { var = ms98_flood_click_count value = 0 }
+			}
+			ms98_flood_refresh_targets = yes
+			country_event = { id = ms98_flood.1 }
+		}
+		ai_will_do = {
+			factor = 100
+		}
+	}
+
+	ms98_dec_open_flood_gui = {
+		icon = GFX_decision_hol_inundate_water_lines
+		allowed = {
+			original_tag = PRC
+		}
+		visible = {
+			has_country_flag = ms98_flood_op_unlocked
+			NOT = { has_global_flag = ms98_war1_ended }
+		}
+		available = {
+			always = yes
+		}
+		cost = 0
+		days_re_enable = 0
+		complete_effect = {
+			if = {
+				limit = { has_country_flag = ms98_flood_op_gui_open }
+				clr_country_flag = ms98_flood_op_gui_open
+			}
+			else = {
+				ms98_flood_refresh_targets = yes
+				set_country_flag = ms98_flood_op_gui_open
+			}
+		}
+		ai_will_do = {
+			factor = 0
+		}
+	}
+
+	ms98_dec_flood_disaster_status = {
+		icon = GFX_decision_generic_scorched_earth
+		allowed = {
+			original_tag = PRC
+		}
+		visible = {
+			check_variable = { var = ms98_flood_disaster_days_left value = 0 compare = greater_than }
+		}
+		available = {
+			always = no
+		}
+		ai_will_do = {
+			factor = 0
+		}
+	}
+}

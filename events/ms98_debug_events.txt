@@ -837,3 +837,454 @@ country_event = {
 		ai_chance = { factor = 0 }
 	}
 }
+
+# ==============================================================================
+# 44. Post-War 2 Victory & Ending Branches Menu
+# ==============================================================================
+country_event = {
+	id = ms98_debug.44
+	title = ms98_debug.44.t
+	desc = ms98_debug.44.d
+	picture = GFX_report_event_ms98_parade50
+
+	is_triggered_only = yes
+
+	option = {
+		name = ms98_debug.44.a
+		ai_chance = { factor = 0 }
+		clr_global_flag = ms98_war2_ended
+		clr_global_flag = ms98_war2_prc_victory
+		clr_global_flag = ms98_war2_victory_via_us_landing
+		ms98_trigger_war2_final_victory = yes
+	}
+
+	option = {
+		name = ms98_debug.44.b
+		ai_chance = { factor = 0 }
+		set_global_flag = ms98_war2_started
+		set_global_flag = ms98_war2_victory_via_us_landing
+		clr_global_flag = ms98_war2_ended
+		clr_global_flag = ms98_war2_prc_victory
+		ms98_trigger_war2_final_victory = yes
+	}
+
+	option = {
+		name = ms98_debug.44.c
+		ai_chance = { factor = 0 }
+		set_global_flag = ms98_war1_prc_defeat
+		set_global_flag = ms98_war2_started
+		clr_global_flag = ms98_war2_ended
+		clr_global_flag = ms98_war2_prc_double_defeat
+		ms98_trigger_war2_double_defeat_peace = yes
+	}
+
+	option = {
+		name = ms98_debug.44.d_opt
+		ai_chance = { factor = 0 }
+		set_global_flag = ms98_war2_started
+		clr_global_flag = ms98_war2_jap_provisional_established
+		ms98_war2_establish_jap_provisional_gov = yes
+	}
+
+	option = {
+		name = ms98_debug.44.e
+		ai_chance = { factor = 0 }
+	}
+}
+
+# ==============================================================================
+# 45. NATO Stage 2 Total Dissolution & USA Post-Collapse Regimes Menu
+# ==============================================================================
+country_event = {
+	id = ms98_debug.45
+	title = ms98_debug.45.t
+	desc = ms98_debug.45.d
+	picture = GFX_report_event_ms98_fsbj_ultimatum
+
+	is_triggered_only = yes
+
+	option = {
+		name = ms98_debug.45.a
+		ai_chance = { factor = 0 }
+		clr_global_flag = ms98_nato_totally_collapsed
+		ms98_nato_stage2_total_dissolution = yes
+	}
+
+	option = {
+		name = ms98_debug.45.b
+		ai_chance = { factor = 0 }
+		clr_global_flag = ms98_nato_totally_collapsed
+		ms98_nato_stage2_total_dissolution = yes
+		if = {
+			limit = { country_exists = USA }
+			USA = {
+				set_politics = {
+					ruling_party = neutrality
+					elections_allowed = no
+				}
+				set_popularities = {
+					neutrality = 52
+					democratic = 24
+					fascism = 14
+					communism = 10
+				}
+				set_party_name = {
+					ideology = neutrality
+					long_name = USA_col_neutrality_party_long
+					name = USA_col_neutrality_party
+				}
+				ms98_usa_install_collapse_leader = yes
+			}
+		}
+	}
+
+	option = {
+		name = ms98_debug.45.c
+		ai_chance = { factor = 0 }
+		clr_global_flag = ms98_nato_totally_collapsed
+		ms98_nato_stage2_total_dissolution = yes
+		if = {
+			limit = { country_exists = USA }
+			USA = {
+				set_politics = {
+					ruling_party = fascism
+					elections_allowed = no
+				}
+				set_popularities = {
+					fascism = 52
+					democratic = 24
+					neutrality = 14
+					communism = 10
+				}
+				set_party_name = {
+					ideology = fascism
+					long_name = USA_col_fascism_party_long
+					name = USA_col_fascism_party
+				}
+				ms98_usa_install_collapse_leader = yes
+			}
+		}
+	}
+
+	option = {
+		name = ms98_debug.45.d_opt
+		ai_chance = { factor = 0 }
+		clr_global_flag = ms98_nato_totally_collapsed
+		ms98_nato_stage2_total_dissolution = yes
+		if = {
+			limit = { country_exists = USA }
+			USA = {
+				set_politics = {
+					ruling_party = communism
+					elections_allowed = no
+				}
+				set_popularities = {
+					communism = 52
+					democratic = 26
+					neutrality = 14
+					fascism = 8
+				}
+				set_party_name = {
+					ideology = communism
+					long_name = USA_col_communism_party_long
+					name = USA_col_communism_party
+				}
+				ms98_usa_install_collapse_leader = yes
+			}
+		}
+	}
+
+	option = {
+		name = ms98_debug.45.e
+		ai_chance = { factor = 0 }
+		clr_global_flag = ms98_nato_totally_collapsed
+		ms98_nato_stage2_total_dissolution = yes
+		if = {
+			limit = { country_exists = USA }
+			USA = {
+				country_event = { id = ms98_nato_col.11 }
+				mark_focus_tree_layout_dirty = yes
+				change_tag_from = ROOT
+			}
+		}
+	}
+}
+
+# ==============================================================================
+# 46. Post-War 2 Global Bingtuan & Protectorates Menu
+# ==============================================================================
+country_event = {
+	id = ms98_debug.46
+	title = ms98_debug.46.t
+	desc = ms98_debug.46.d
+	picture = GFX_report_event_ms98_parade50
+
+	is_triggered_only = yes
+
+	option = {
+		name = ms98_debug.46.a
+		ai_chance = { factor = 0 }
+		set_global_flag = ms98_war1_ended
+		set_global_flag = ms98_war1_prc_victory
+		set_global_flag = ms98_war2_started
+		set_global_flag = ms98_war2_ended
+		set_global_flag = ms98_war2_prc_victory
+		set_global_flag = ms98_prc_fought_sov
+		set_global_flag = ms98_prc_fought_raj
+		set_global_flag = ms98_prc_fought_phi
+		set_global_flag = ms98_prc_fought_mal
+		PRC = {
+			set_country_flag = ms98_marked_sib_bingtuan
+			set_country_flag = ms98_marked_phi_bingtuan
+			set_country_flag = ms98_marked_mal_protectorate
+			add_political_power = 500
+			add_command_power = 100
+			country_event = { id = ms98_pw2_corps.1 }
+		}
+		if = {
+			limit = { NOT = { has_variable = global.ms98_pw2_corps_count } }
+			set_variable = { var = global.ms98_pw2_corps_count value = 0 }
+		}
+		mark_focus_tree_layout_dirty = yes
+	}
+
+	option = {
+		name = ms98_debug.46.b
+		ai_chance = { factor = 0 }
+		ms98_dbg_create_all_pw2_bingtuans = yes
+	}
+
+	option = {
+		name = ms98_debug.46.c
+		ai_chance = { factor = 0 }
+		clr_global_flag = ms98_pw2_jap_corps_done
+		clr_global_flag = ms98_pw2_pac_corps_done
+		clr_global_flag = ms98_pw2_sib_corps_done
+		clr_global_flag = ms98_pw2_cas_corps_done
+		clr_global_flag = ms98_pw2_phi_corps_done
+		clr_global_flag = ms98_pw2_mal_corps_done
+		clr_global_flag = ms98_pw2_ast_corps_done
+		clr_global_flag = ms98_war2_jap_provisional_established
+		set_variable = { var = global.ms98_pw2_corps_count value = 0 }
+	}
+
+	option = {
+		name = ms98_debug.46.d_opt
+		ai_chance = { factor = 0 }
+	}
+}
+
+# ==============================================================================
+# 47. War 3 Multi-Scenario Launcher Menu
+# ==============================================================================
+country_event = {
+	id = ms98_debug.47
+	title = ms98_debug.47.t
+	desc = ms98_debug.47.d
+	picture = GFX_report_event_ms98_fsbj_tank_advance
+
+	is_triggered_only = yes
+
+	option = {
+		name = ms98_debug.47.a
+		ai_chance = { factor = 0 }
+		set_global_flag = ms98_war1_ended
+		set_global_flag = ms98_war2_ended
+		set_global_flag = ms98_war2_prc_victory
+		set_global_flag = ms98_war3_started
+		clr_global_flag = ms98_interwar_truce_active
+		if = {
+			limit = { country_exists = PRC }
+			PRC = {
+				add_war_support = 0.25
+				add_stability = 0.15
+				mark_focus_tree_layout_dirty = yes
+			}
+		}
+		if = {
+			limit = { country_exists = USA }
+			USA = {
+				add_war_support = 0.25
+				add_stability = 0.15
+				mark_focus_tree_layout_dirty = yes
+			}
+			if = {
+				limit = {
+					country_exists = PRC
+					NOT = { PRC = { has_war_with = USA } }
+				}
+				PRC = {
+					declare_war_on = { target = USA type = annex_everything }
+				}
+				every_country = {
+					limit = {
+						NOT = { tag = PRC }
+						NOT = { tag = USA }
+						OR = {
+							is_in_faction_with = PRC
+							is_subject_of = PRC
+						}
+						NOT = { has_war_with = USA }
+					}
+					declare_war_on = { target = USA type = annex_everything }
+				}
+			}
+		}
+	}
+
+	option = {
+		name = ms98_debug.47.b
+		ai_chance = { factor = 0 }
+		set_global_flag = ms98_war1_ended
+		set_global_flag = ms98_war2_ended
+		set_global_flag = ms98_war3_started
+		clr_global_flag = ms98_interwar_truce_active
+		ms98_dbg_prepare_and_launch_euro_storm = yes
+		if = {
+			limit = {
+				country_exists = PRC
+				country_exists = USA
+				NOT = { PRC = { has_war_with = USA } }
+			}
+			PRC = {
+				declare_war_on = { target = USA type = annex_everything }
+			}
+		}
+		if = {
+			limit = {
+				has_global_flag = ms98_edp_leader_set
+				country_exists = PRC
+			}
+			if = {
+				limit = {
+					event_target:ms98_edp_leader = {
+						exists = yes
+						NOT = { has_war_with = PRC }
+					}
+				}
+				PRC = {
+					declare_war_on = { target = event_target:ms98_edp_leader type = annex_everything }
+				}
+			}
+		}
+	}
+
+	option = {
+		name = ms98_debug.47.c
+		ai_chance = { factor = 0 }
+		set_global_flag = ms98_war1_ended
+		set_global_flag = ms98_war2_ended
+		set_global_flag = ms98_war3_started
+		clr_global_flag = ms98_interwar_truce_active
+		if = {
+			limit = { country_exists = SOV }
+			SOV = {
+				set_politics = {
+					ruling_party = communism
+					elections_allowed = no
+				}
+				set_cosmetic_tag = MS98_SOV_SECOND_COMMUNIST
+				if = {
+					limit = { is_in_faction_with = PRC }
+					leave_faction = yes
+				}
+				ms98_red_euro_open_struggle = yes
+			}
+			if = {
+				limit = {
+					country_exists = PRC
+					NOT = { PRC = { has_war_with = SOV } }
+				}
+				PRC = {
+					declare_war_on = { target = SOV type = annex_everything }
+				}
+			}
+		}
+	}
+
+	option = {
+		name = ms98_debug.47.d_opt
+		ai_chance = { factor = 0 }
+		every_country = {
+			limit = { is_ai = no }
+			set_country_flag = ms98_se_euro_war_open
+		}
+	}
+
+	option = {
+		name = ms98_debug.47.e
+		ai_chance = { factor = 0 }
+	}
+}
+
+# ==============================================================================
+# 48. War 3 & Post-War 2 Major Country Tag Switcher
+# ==============================================================================
+country_event = {
+	id = ms98_debug.48
+	title = ms98_debug.48.t
+	desc = ms98_debug.48.d
+	picture = GFX_report_event_ms98_parade50
+
+	is_triggered_only = yes
+
+	option = {
+		name = ms98_debug.48.a
+		ai_chance = { factor = 0 }
+		if = {
+			limit = { country_exists = PRC }
+			PRC = {
+				mark_focus_tree_layout_dirty = yes
+				change_tag_from = ROOT
+			}
+		}
+	}
+
+	option = {
+		name = ms98_debug.48.b
+		ai_chance = { factor = 0 }
+		if = {
+			limit = { country_exists = USA }
+			USA = {
+				mark_focus_tree_layout_dirty = yes
+				change_tag_from = ROOT
+			}
+		}
+	}
+
+	option = {
+		name = ms98_debug.48.c
+		ai_chance = { factor = 0 }
+		if = {
+			limit = { country_exists = SOV }
+			SOV = {
+				mark_focus_tree_layout_dirty = yes
+				change_tag_from = ROOT
+			}
+		}
+	}
+
+	option = {
+		name = ms98_debug.48.d_opt
+		ai_chance = { factor = 0 }
+		if = {
+			limit = { country_exists = GER }
+			GER = {
+				mark_focus_tree_layout_dirty = yes
+				change_tag_from = ROOT
+			}
+		}
+	}
+
+	option = {
+		name = ms98_debug.48.e
+		ai_chance = { factor = 0 }
+		if = {
+			limit = { country_exists = JAP }
+			JAP = {
+				mark_focus_tree_layout_dirty = yes
+				change_tag_from = ROOT
+			}
+		}
+	}
+}

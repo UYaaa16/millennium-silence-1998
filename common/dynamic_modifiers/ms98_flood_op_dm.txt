@@ -1,0 +1,22 @@
+ms98_flood_state_dm = {
+	enable = { always = yes }
+	remove_trigger = { has_global_flag = ms98_war1_ended }
+	icon = GFX_modifiers_flooded_icon
+
+	army_armor_attack_factor = -0.70
+	air_cas_present_factor = -0.50
+	ground_attack_factor = -0.50
+	local_supplies = -0.30
+}
+
+ms98_flood_disaster_dm = {
+	enable = {
+		check_variable = { var = ms98_flood_disaster_days_left value = 0 compare = greater_than }
+	}
+	icon = GFX_idea_ms98_flood_98_active_idea
+
+	production_factory_max_efficiency_factor = ms98_flood_dis_cap_mod
+	industrial_capacity_factory = ms98_flood_dis_out_mod
+	production_speed_buildings_factor = ms98_flood_dis_bld_mod
+	stability_factor = ms98_flood_dis_stab_mod
+}

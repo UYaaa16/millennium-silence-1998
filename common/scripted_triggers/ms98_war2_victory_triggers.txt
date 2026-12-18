@@ -1,0 +1,48 @@
+ms98_is_us_mainland_state = {
+	is_owned_by = USA
+	is_core_of = USA
+	is_on_continent = north_america
+	NOT = { state = 686 }
+	NOT = { state = 650 }
+}
+
+ms98_prc_has_troops_on_us_mainland = {
+	OR = {
+		has_global_flag = ms98_dbg_force_us_landing_timer
+		any_state = {
+			ms98_is_us_mainland_state = yes
+			OR = {
+				is_controlled_by = PRC
+				controller = { is_in_faction_with = PRC }
+				PRC = { divisions_in_state = { state = PREV size > 0 } }
+			}
+		}
+	}
+}
+
+ms98_state_held_by_eastern_bloc = {
+	OR = {
+		is_controlled_by = PRC
+		controller = { is_in_faction_with = PRC }
+	}
+}
+
+ms98_war2_standard_victory_met = {
+	608 = { ms98_state_held_by_eastern_bloc = yes }
+	609 = { ms98_state_held_by_eastern_bloc = yes }
+	613 = { ms98_state_held_by_eastern_bloc = yes }
+	716 = { ms98_state_held_by_eastern_bloc = yes }
+	524 = { ms98_state_held_by_eastern_bloc = yes }
+	526 = { ms98_state_held_by_eastern_bloc = yes }
+	645 = { ms98_state_held_by_eastern_bloc = yes }
+	638 = { ms98_state_held_by_eastern_bloc = yes }
+	646 = { ms98_state_held_by_eastern_bloc = yes }
+	OR = {
+		has_global_flag = ms98_war2_jap_provisional_established
+		AND = {
+			282 = { ms98_state_held_by_eastern_bloc = yes }
+			531 = { ms98_state_held_by_eastern_bloc = yes }
+			536 = { ms98_state_held_by_eastern_bloc = yes }
+		}
+	}
+}

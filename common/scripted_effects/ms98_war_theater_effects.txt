@@ -639,6 +639,35 @@ ms98_ensure_nato_expeditionary_templates = {
 			}
 		}
 	}
+	if = {
+		limit = {
+			country_exists = SOV
+			SOV = { NOT = { has_country_flag = ms98_sov_line_inf_template_ready } }
+		}
+		SOV = {
+			set_country_flag = ms98_sov_line_inf_template_ready
+			division_template = {
+				name = "俄军边防步兵师"
+				regiments = {
+					infantry = { x = 0 y = 0 }
+					infantry = { x = 0 y = 1 }
+					infantry = { x = 0 y = 2 }
+					infantry = { x = 1 y = 0 }
+					infantry = { x = 1 y = 1 }
+					infantry = { x = 1 y = 2 }
+					infantry = { x = 2 y = 0 }
+					infantry = { x = 2 y = 1 }
+					infantry = { x = 2 y = 2 }
+					artillery_brigade = { x = 3 y = 0 }
+				}
+				support = {
+					engineer = { x = 0 y = 0 }
+					artillery = { x = 0 y = 1 }
+					anti_air = { x = 0 y = 2 }
+				}
+			}
+		}
+	}
 }
 
 ms98_grant_nato_amphibious_readiness = {
@@ -2832,13 +2861,13 @@ ms98_sov_liaoning_offensive_launch = {
 				idea = ms98_sov_liaoning_blitz_idea
 				days = 210
 			}
-			add_manpower = 750000
+			add_manpower = 1200000
 			add_fuel = 100000
 			add_equipment_to_stockpile = { type = train_equipment amount = 200 }
 			add_equipment_to_stockpile = { type = motorized_equipment amount = 7000 }
 			add_equipment_to_stockpile = { type = support_equipment amount = 4500 }
-			add_equipment_to_stockpile = { type = artillery_equipment amount = 3200 }
-			add_equipment_to_stockpile = { type = infantry_equipment amount = 60000 }
+			add_equipment_to_stockpile = { type = artillery_equipment amount = 4500 }
+			add_equipment_to_stockpile = { type = infantry_equipment amount = 100000 }
 			add_equipment_to_stockpile = { type = convoy amount = 250 }
 		}
 
@@ -3138,6 +3167,60 @@ ms98_sov_liaoning_offensive_launch = {
 			}
 		}
 
+		# Regular Line-Holding Infantry Baseline (+26): NE +16 | Mongolia/Transbaikal +10
+		657 = {
+			create_unit = { division = "division_template = \"俄军边防步兵师\" start_experience_factor = 0.25 start_equipment_factor = 1.0 start_manpower_factor = 1.0" owner = SOV prioritize_location = 20414 allow_spawning_on_enemy_provs = yes count = 1 }
+			create_unit = { division = "division_template = \"俄军边防步兵师\" start_experience_factor = 0.25 start_equipment_factor = 1.0 start_manpower_factor = 1.0" owner = SOV prioritize_location = 20449 allow_spawning_on_enemy_provs = yes count = 1 }
+			create_unit = { division = "division_template = \"俄军边防步兵师\" start_experience_factor = 0.25 start_equipment_factor = 1.0 start_manpower_factor = 1.0" owner = SOV prioritize_location = 20496 allow_spawning_on_enemy_provs = yes count = 1 }
+			create_unit = { division = "division_template = \"俄军边防步兵师\" start_experience_factor = 0.25 start_equipment_factor = 1.0 start_manpower_factor = 1.0" owner = SOV prioritize_location = 20550 allow_spawning_on_enemy_provs = yes count = 1 }
+			create_unit = { division = "division_template = \"俄军边防步兵师\" start_experience_factor = 0.25 start_equipment_factor = 1.0 start_manpower_factor = 1.0" owner = SOV prioritize_location = 20497 allow_spawning_on_enemy_provs = yes count = 1 }
+			create_unit = { division = "division_template = \"俄军边防步兵师\" start_experience_factor = 0.25 start_equipment_factor = 1.0 start_manpower_factor = 1.0" owner = SOV prioritize_location = 20534 allow_spawning_on_enemy_provs = yes count = 1 }
+			create_unit = { division = "division_template = \"俄军边防步兵师\" start_experience_factor = 0.25 start_equipment_factor = 1.0 start_manpower_factor = 1.0" owner = SOV prioritize_location = 10722 allow_spawning_on_enemy_provs = yes count = 1 }
+			create_unit = { division = "division_template = \"俄军边防步兵师\" start_experience_factor = 0.25 start_equipment_factor = 1.0 start_manpower_factor = 1.0" owner = SOV prioritize_location = 20554 allow_spawning_on_enemy_provs = yes count = 1 }
+		}
+		409 = {
+			create_unit = { division = "division_template = \"俄军边防步兵师\" start_experience_factor = 0.25 start_equipment_factor = 1.0 start_manpower_factor = 1.0" owner = SOV prioritize_location = 20233 allow_spawning_on_enemy_provs = yes count = 1 }
+			create_unit = { division = "division_template = \"俄军边防步兵师\" start_experience_factor = 0.25 start_equipment_factor = 1.0 start_manpower_factor = 1.0" owner = SOV prioritize_location = 10466 allow_spawning_on_enemy_provs = yes count = 1 }
+		}
+		408 = {
+			create_unit = { division = "division_template = \"俄军边防步兵师\" start_experience_factor = 0.25 start_equipment_factor = 1.0 start_manpower_factor = 1.0" owner = SOV prioritize_location = 20216 allow_spawning_on_enemy_provs = yes count = 1 }
+			create_unit = { division = "division_template = \"俄军边防步兵师\" start_experience_factor = 0.25 start_equipment_factor = 1.0 start_manpower_factor = 1.0" owner = SOV prioritize_location = 9913 allow_spawning_on_enemy_provs = yes count = 1 }
+			create_unit = { division = "division_template = \"俄军边防步兵师\" start_experience_factor = 0.25 start_equipment_factor = 1.0 start_manpower_factor = 1.0" owner = SOV prioritize_location = 20220 allow_spawning_on_enemy_provs = yes count = 1 }
+			create_unit = { division = "division_template = \"俄军边防步兵师\" start_experience_factor = 0.25 start_equipment_factor = 1.0 start_manpower_factor = 1.0" owner = SOV prioritize_location = 3977 allow_spawning_on_enemy_provs = yes count = 1 }
+			create_unit = { division = "division_template = \"俄军边防步兵师\" start_experience_factor = 0.25 start_equipment_factor = 1.0 start_manpower_factor = 1.0" owner = SOV prioritize_location = 16718 allow_spawning_on_enemy_provs = yes count = 1 }
+			create_unit = { division = "division_template = \"俄军边防步兵师\" start_experience_factor = 0.25 start_equipment_factor = 1.0 start_manpower_factor = 1.0" owner = SOV prioritize_location = 20200 allow_spawning_on_enemy_provs = yes count = 1 }
+		}
+		if = {
+			limit = { country_exists = MON MON = { is_in_faction_with = USA has_war_with = PRC } }
+			819 = {
+				create_unit = { division = "division_template = \"俄军边防步兵师\" start_experience_factor = 0.25 start_equipment_factor = 1.0 start_manpower_factor = 1.0" owner = SOV prioritize_location = 4792 allow_spawning_on_enemy_provs = yes count = 1 }
+				create_unit = { division = "division_template = \"俄军边防步兵师\" start_experience_factor = 0.25 start_equipment_factor = 1.0 start_manpower_factor = 1.0" owner = SOV prioritize_location = 12557 allow_spawning_on_enemy_provs = yes count = 1 }
+				create_unit = { division = "division_template = \"俄军边防步兵师\" start_experience_factor = 0.25 start_equipment_factor = 1.0 start_manpower_factor = 1.0" owner = SOV prioritize_location = 12629 allow_spawning_on_enemy_provs = yes count = 1 }
+				create_unit = { division = "division_template = \"俄军边防步兵师\" start_experience_factor = 0.25 start_equipment_factor = 1.0 start_manpower_factor = 1.0" owner = SOV prioritize_location = 4873 allow_spawning_on_enemy_provs = yes count = 1 }
+			}
+			817 = {
+				create_unit = { division = "division_template = \"俄军边防步兵师\" start_experience_factor = 0.25 start_equipment_factor = 1.0 start_manpower_factor = 1.0" owner = SOV prioritize_location = 10575 allow_spawning_on_enemy_provs = yes count = 1 }
+				create_unit = { division = "division_template = \"俄军边防步兵师\" start_experience_factor = 0.25 start_equipment_factor = 1.0 start_manpower_factor = 1.0" owner = SOV prioritize_location = 4655 allow_spawning_on_enemy_provs = yes count = 1 }
+				create_unit = { division = "division_template = \"俄军边防步兵师\" start_experience_factor = 0.25 start_equipment_factor = 1.0 start_manpower_factor = 1.0" owner = SOV prioritize_location = 1723 allow_spawning_on_enemy_provs = yes count = 1 }
+				create_unit = { division = "division_template = \"俄军边防步兵师\" start_experience_factor = 0.25 start_equipment_factor = 1.0 start_manpower_factor = 1.0" owner = SOV prioritize_location = 1853 allow_spawning_on_enemy_provs = yes count = 1 }
+				create_unit = { division = "division_template = \"俄军边防步兵师\" start_experience_factor = 0.25 start_equipment_factor = 1.0 start_manpower_factor = 1.0" owner = SOV prioritize_location = 12539 allow_spawning_on_enemy_provs = yes count = 1 }
+				create_unit = { division = "division_template = \"俄军边防步兵师\" start_experience_factor = 0.25 start_equipment_factor = 1.0 start_manpower_factor = 1.0" owner = SOV prioritize_location = 10558 allow_spawning_on_enemy_provs = yes count = 1 }
+			}
+		}
+		else = {
+			563 = {
+				create_unit = { division = "division_template = \"俄军边防步兵师\" start_experience_factor = 0.25 start_equipment_factor = 1.0 start_manpower_factor = 1.0" owner = SOV prioritize_location = 10559 allow_spawning_on_enemy_provs = yes count = 2 }
+				create_unit = { division = "division_template = \"俄军边防步兵师\" start_experience_factor = 0.25 start_equipment_factor = 1.0 start_manpower_factor = 1.0" owner = SOV prioritize_location = 12622 allow_spawning_on_enemy_provs = yes count = 2 }
+				create_unit = { division = "division_template = \"俄军边防步兵师\" start_experience_factor = 0.25 start_equipment_factor = 1.0 start_manpower_factor = 1.0" owner = SOV prioritize_location = 4719 allow_spawning_on_enemy_provs = yes count = 1 }
+			}
+			574 = {
+				create_unit = { division = "division_template = \"俄军边防步兵师\" start_experience_factor = 0.25 start_equipment_factor = 1.0 start_manpower_factor = 1.0" owner = SOV prioritize_location = 7851 allow_spawning_on_enemy_provs = yes count = 2 }
+				create_unit = { division = "division_template = \"俄军边防步兵师\" start_experience_factor = 0.25 start_equipment_factor = 1.0 start_manpower_factor = 1.0" owner = SOV prioritize_location = 20394 allow_spawning_on_enemy_provs = yes count = 1 }
+				create_unit = { division = "division_template = \"俄军边防步兵师\" start_experience_factor = 0.25 start_equipment_factor = 1.0 start_manpower_factor = 1.0" owner = SOV prioritize_location = 20430 allow_spawning_on_enemy_provs = yes count = 1 }
+				create_unit = { division = "division_template = \"俄军边防步兵师\" start_experience_factor = 0.25 start_equipment_factor = 1.0 start_manpower_factor = 1.0" owner = SOV prioritize_location = 20451 allow_spawning_on_enemy_provs = yes count = 1 }
+			}
+		}
+
 		# Hard+ (+14 => 42): NE +8 | Mongolia +6
 		if = {
 			limit = { OR = { has_global_flag = ms98_diff_hard has_global_flag = ms98_diff_very_hard has_global_flag = ms98_diff_nightmare } }
@@ -3296,6 +3379,40 @@ ms98_sov_liaoning_offensive_launch = {
 						allow_spawning_on_enemy_provs = yes
 						count = 1
 					}
+				}
+			}
+			# Hard+ Regular Line Infantry (+10): NE +6 | Mongolia/Transbaikal +4
+			657 = {
+				create_unit = { division = "division_template = \"俄军边防步兵师\" start_experience_factor = 0.30 start_equipment_factor = 1.0 start_manpower_factor = 1.0" owner = SOV prioritize_location = 20414 allow_spawning_on_enemy_provs = yes count = 1 }
+				create_unit = { division = "division_template = \"俄军边防步兵师\" start_experience_factor = 0.30 start_equipment_factor = 1.0 start_manpower_factor = 1.0" owner = SOV prioritize_location = 20496 allow_spawning_on_enemy_provs = yes count = 1 }
+				create_unit = { division = "division_template = \"俄军边防步兵师\" start_experience_factor = 0.30 start_equipment_factor = 1.0 start_manpower_factor = 1.0" owner = SOV prioritize_location = 20550 allow_spawning_on_enemy_provs = yes count = 1 }
+			}
+			409 = {
+				create_unit = { division = "division_template = \"俄军边防步兵师\" start_experience_factor = 0.30 start_equipment_factor = 1.0 start_manpower_factor = 1.0" owner = SOV prioritize_location = 20233 allow_spawning_on_enemy_provs = yes count = 1 }
+			}
+			408 = {
+				create_unit = { division = "division_template = \"俄军边防步兵师\" start_experience_factor = 0.30 start_equipment_factor = 1.0 start_manpower_factor = 1.0" owner = SOV prioritize_location = 20216 allow_spawning_on_enemy_provs = yes count = 1 }
+				create_unit = { division = "division_template = \"俄军边防步兵师\" start_experience_factor = 0.30 start_equipment_factor = 1.0 start_manpower_factor = 1.0" owner = SOV prioritize_location = 3977 allow_spawning_on_enemy_provs = yes count = 1 }
+			}
+			if = {
+				limit = { country_exists = MON MON = { is_in_faction_with = USA has_war_with = PRC } }
+				819 = {
+					create_unit = { division = "division_template = \"俄军边防步兵师\" start_experience_factor = 0.30 start_equipment_factor = 1.0 start_manpower_factor = 1.0" owner = SOV prioritize_location = 1743 allow_spawning_on_enemy_provs = yes count = 1 }
+					create_unit = { division = "division_template = \"俄军边防步兵师\" start_experience_factor = 0.30 start_equipment_factor = 1.0 start_manpower_factor = 1.0" owner = SOV prioritize_location = 12557 allow_spawning_on_enemy_provs = yes count = 1 }
+				}
+				817 = {
+					create_unit = { division = "division_template = \"俄军边防步兵师\" start_experience_factor = 0.30 start_equipment_factor = 1.0 start_manpower_factor = 1.0" owner = SOV prioritize_location = 10575 allow_spawning_on_enemy_provs = yes count = 1 }
+					create_unit = { division = "division_template = \"俄军边防步兵师\" start_experience_factor = 0.30 start_equipment_factor = 1.0 start_manpower_factor = 1.0" owner = SOV prioritize_location = 1723 allow_spawning_on_enemy_provs = yes count = 1 }
+				}
+			}
+			else = {
+				563 = {
+					create_unit = { division = "division_template = \"俄军边防步兵师\" start_experience_factor = 0.30 start_equipment_factor = 1.0 start_manpower_factor = 1.0" owner = SOV prioritize_location = 10559 allow_spawning_on_enemy_provs = yes count = 1 }
+					create_unit = { division = "division_template = \"俄军边防步兵师\" start_experience_factor = 0.30 start_equipment_factor = 1.0 start_manpower_factor = 1.0" owner = SOV prioritize_location = 12622 allow_spawning_on_enemy_provs = yes count = 1 }
+				}
+				574 = {
+					create_unit = { division = "division_template = \"俄军边防步兵师\" start_experience_factor = 0.30 start_equipment_factor = 1.0 start_manpower_factor = 1.0" owner = SOV prioritize_location = 20394 allow_spawning_on_enemy_provs = yes count = 1 }
+					create_unit = { division = "division_template = \"俄军边防步兵师\" start_experience_factor = 0.30 start_equipment_factor = 1.0 start_manpower_factor = 1.0" owner = SOV prioritize_location = 20430 allow_spawning_on_enemy_provs = yes count = 1 }
 				}
 			}
 		}
@@ -3488,6 +3605,40 @@ ms98_sov_liaoning_offensive_launch = {
 						allow_spawning_on_enemy_provs = yes
 						count = 1
 					}
+				}
+			}
+			# Very Hard+ Regular Line Infantry (+10): NE +6 | Mongolia/Transbaikal +4
+			657 = {
+				create_unit = { division = "division_template = \"俄军边防步兵师\" start_experience_factor = 0.35 start_equipment_factor = 1.0 start_manpower_factor = 1.0" owner = SOV prioritize_location = 20449 allow_spawning_on_enemy_provs = yes count = 1 }
+				create_unit = { division = "division_template = \"俄军边防步兵师\" start_experience_factor = 0.35 start_equipment_factor = 1.0 start_manpower_factor = 1.0" owner = SOV prioritize_location = 20534 allow_spawning_on_enemy_provs = yes count = 1 }
+				create_unit = { division = "division_template = \"俄军边防步兵师\" start_experience_factor = 0.35 start_equipment_factor = 1.0 start_manpower_factor = 1.0" owner = SOV prioritize_location = 4805 allow_spawning_on_enemy_provs = yes count = 1 }
+			}
+			409 = {
+				create_unit = { division = "division_template = \"俄军边防步兵师\" start_experience_factor = 0.35 start_equipment_factor = 1.0 start_manpower_factor = 1.0" owner = SOV prioritize_location = 10466 allow_spawning_on_enemy_provs = yes count = 1 }
+			}
+			408 = {
+				create_unit = { division = "division_template = \"俄军边防步兵师\" start_experience_factor = 0.35 start_equipment_factor = 1.0 start_manpower_factor = 1.0" owner = SOV prioritize_location = 9913 allow_spawning_on_enemy_provs = yes count = 1 }
+				create_unit = { division = "division_template = \"俄军边防步兵师\" start_experience_factor = 0.35 start_equipment_factor = 1.0 start_manpower_factor = 1.0" owner = SOV prioritize_location = 16718 allow_spawning_on_enemy_provs = yes count = 1 }
+			}
+			if = {
+				limit = { country_exists = MON MON = { is_in_faction_with = USA has_war_with = PRC } }
+				819 = {
+					create_unit = { division = "division_template = \"俄军边防步兵师\" start_experience_factor = 0.35 start_equipment_factor = 1.0 start_manpower_factor = 1.0" owner = SOV prioritize_location = 4792 allow_spawning_on_enemy_provs = yes count = 1 }
+					create_unit = { division = "division_template = \"俄军边防步兵师\" start_experience_factor = 0.35 start_equipment_factor = 1.0 start_manpower_factor = 1.0" owner = SOV prioritize_location = 4873 allow_spawning_on_enemy_provs = yes count = 1 }
+				}
+				817 = {
+					create_unit = { division = "division_template = \"俄军边防步兵师\" start_experience_factor = 0.35 start_equipment_factor = 1.0 start_manpower_factor = 1.0" owner = SOV prioritize_location = 4655 allow_spawning_on_enemy_provs = yes count = 1 }
+					create_unit = { division = "division_template = \"俄军边防步兵师\" start_experience_factor = 0.35 start_equipment_factor = 1.0 start_manpower_factor = 1.0" owner = SOV prioritize_location = 4786 allow_spawning_on_enemy_provs = yes count = 1 }
+				}
+			}
+			else = {
+				563 = {
+					create_unit = { division = "division_template = \"俄军边防步兵师\" start_experience_factor = 0.35 start_equipment_factor = 1.0 start_manpower_factor = 1.0" owner = SOV prioritize_location = 4719 allow_spawning_on_enemy_provs = yes count = 1 }
+					create_unit = { division = "division_template = \"俄军边防步兵师\" start_experience_factor = 0.35 start_equipment_factor = 1.0 start_manpower_factor = 1.0" owner = SOV prioritize_location = 10559 allow_spawning_on_enemy_provs = yes count = 1 }
+				}
+				574 = {
+					create_unit = { division = "division_template = \"俄军边防步兵师\" start_experience_factor = 0.35 start_equipment_factor = 1.0 start_manpower_factor = 1.0" owner = SOV prioritize_location = 7851 allow_spawning_on_enemy_provs = yes count = 1 }
+					create_unit = { division = "division_template = \"俄军边防步兵师\" start_experience_factor = 0.35 start_equipment_factor = 1.0 start_manpower_factor = 1.0" owner = SOV prioritize_location = 20451 allow_spawning_on_enemy_provs = yes count = 1 }
 				}
 			}
 		}
@@ -3817,6 +3968,43 @@ ms98_sov_liaoning_second_echelon = {
 					allow_spawning_on_enemy_provs = yes
 					count = 1
 				}
+			}
+		}
+		# Regular Line-Holding Infantry Second Echelon (+12): NE +7 | Mongolia/Transbaikal +5
+		657 = {
+			create_unit = { division = "division_template = \"俄军边防步兵师\" start_experience_factor = 0.30 start_equipment_factor = 1.0 start_manpower_factor = 1.0" owner = SOV prioritize_location = 20497 allow_spawning_on_enemy_provs = yes count = 1 }
+			create_unit = { division = "division_template = \"俄军边防步兵师\" start_experience_factor = 0.30 start_equipment_factor = 1.0 start_manpower_factor = 1.0" owner = SOV prioritize_location = 10722 allow_spawning_on_enemy_provs = yes count = 1 }
+			create_unit = { division = "division_template = \"俄军边防步兵师\" start_experience_factor = 0.30 start_equipment_factor = 1.0 start_manpower_factor = 1.0" owner = SOV prioritize_location = 20554 allow_spawning_on_enemy_provs = yes count = 1 }
+		}
+		409 = {
+			create_unit = { division = "division_template = \"俄军边防步兵师\" start_experience_factor = 0.30 start_equipment_factor = 1.0 start_manpower_factor = 1.0" owner = SOV prioritize_location = 20233 allow_spawning_on_enemy_provs = yes count = 1 }
+			create_unit = { division = "division_template = \"俄军边防步兵师\" start_experience_factor = 0.30 start_equipment_factor = 1.0 start_manpower_factor = 1.0" owner = SOV prioritize_location = 10466 allow_spawning_on_enemy_provs = yes count = 1 }
+		}
+		408 = {
+			create_unit = { division = "division_template = \"俄军边防步兵师\" start_experience_factor = 0.30 start_equipment_factor = 1.0 start_manpower_factor = 1.0" owner = SOV prioritize_location = 20220 allow_spawning_on_enemy_provs = yes count = 1 }
+			create_unit = { division = "division_template = \"俄军边防步兵师\" start_experience_factor = 0.30 start_equipment_factor = 1.0 start_manpower_factor = 1.0" owner = SOV prioritize_location = 20200 allow_spawning_on_enemy_provs = yes count = 1 }
+		}
+		if = {
+			limit = { country_exists = MON MON = { is_in_faction_with = USA has_war_with = PRC } }
+			819 = {
+				create_unit = { division = "division_template = \"俄军边防步兵师\" start_experience_factor = 0.30 start_equipment_factor = 1.0 start_manpower_factor = 1.0" owner = SOV prioritize_location = 12629 allow_spawning_on_enemy_provs = yes count = 1 }
+				create_unit = { division = "division_template = \"俄军边防步兵师\" start_experience_factor = 0.30 start_equipment_factor = 1.0 start_manpower_factor = 1.0" owner = SOV prioritize_location = 4873 allow_spawning_on_enemy_provs = yes count = 1 }
+			}
+			817 = {
+				create_unit = { division = "division_template = \"俄军边防步兵师\" start_experience_factor = 0.30 start_equipment_factor = 1.0 start_manpower_factor = 1.0" owner = SOV prioritize_location = 1853 allow_spawning_on_enemy_provs = yes count = 1 }
+				create_unit = { division = "division_template = \"俄军边防步兵师\" start_experience_factor = 0.30 start_equipment_factor = 1.0 start_manpower_factor = 1.0" owner = SOV prioritize_location = 12539 allow_spawning_on_enemy_provs = yes count = 1 }
+				create_unit = { division = "division_template = \"俄军边防步兵师\" start_experience_factor = 0.30 start_equipment_factor = 1.0 start_manpower_factor = 1.0" owner = SOV prioritize_location = 10558 allow_spawning_on_enemy_provs = yes count = 1 }
+			}
+		}
+		else = {
+			563 = {
+				create_unit = { division = "division_template = \"俄军边防步兵师\" start_experience_factor = 0.30 start_equipment_factor = 1.0 start_manpower_factor = 1.0" owner = SOV prioritize_location = 10559 allow_spawning_on_enemy_provs = yes count = 1 }
+				create_unit = { division = "division_template = \"俄军边防步兵师\" start_experience_factor = 0.30 start_equipment_factor = 1.0 start_manpower_factor = 1.0" owner = SOV prioritize_location = 12622 allow_spawning_on_enemy_provs = yes count = 1 }
+				create_unit = { division = "division_template = \"俄军边防步兵师\" start_experience_factor = 0.30 start_equipment_factor = 1.0 start_manpower_factor = 1.0" owner = SOV prioritize_location = 4719 allow_spawning_on_enemy_provs = yes count = 1 }
+			}
+			574 = {
+				create_unit = { division = "division_template = \"俄军边防步兵师\" start_experience_factor = 0.30 start_equipment_factor = 1.0 start_manpower_factor = 1.0" owner = SOV prioritize_location = 20394 allow_spawning_on_enemy_provs = yes count = 1 }
+				create_unit = { division = "division_template = \"俄军边防步兵师\" start_experience_factor = 0.30 start_equipment_factor = 1.0 start_manpower_factor = 1.0" owner = SOV prioritize_location = 20430 allow_spawning_on_enemy_provs = yes count = 1 }
 			}
 		}
 		if = {

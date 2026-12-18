@@ -1,0 +1,146 @@
+ideas = {
+	country = {
+		# 一战巴基斯坦/越南“近乎强迫式的配合”：大幅压低进攻、大幅抬高防御，交由美欧联军借道进攻
+		ms98_war1_reluctant_compliance_idea = {
+			picture = ms98_asian_anchor_idea
+			removal_cost = -1
+			allowed = { always = yes }
+			cancel = {
+				OR = {
+					has_global_flag = ms98_war1_ended
+					NOT = { has_war_with = PRC }
+					NOT = { has_global_flag = ms98_fsbj_war_started }
+				}
+			}
+			modifier = {
+				army_attack_factor = -0.70
+				army_defence_factor = 0.70
+				breakthrough_factor = -0.50
+				dig_in_speed_factor = 0.35
+				max_dig_in_factor = 0.25
+			}
+		}
+
+		# 印度代理人内战：中国志愿军上限 +20
+		ms98_prc_india_proxy_volunteers_idea = {
+			picture = ms98_prc_support_cpb_volunteers_idea
+			removal_cost = -1
+			allowed = { always = yes }
+			cancel = {
+				OR = {
+					has_global_flag = ms98_india_proxy_war_ended
+					has_global_flag = ms98_war2_started
+					NOT = { has_global_flag = ms98_india_proxy_war_active }
+				}
+			}
+			rule = {
+				can_send_volunteers = yes
+			}
+			modifier = {
+				send_volunteer_size = 20
+				send_volunteers_tension = -1.0
+				send_volunteer_divisions_required = -1.0
+				air_volunteer_cap = 200
+			}
+		}
+
+		# 印度代理人内战：美国志愿军上限 +20
+		ms98_usa_india_proxy_volunteers_idea = {
+			picture = ms98_fsbj_nato_c4isr_dominance
+			removal_cost = -1
+			allowed = { always = yes }
+			cancel = {
+				OR = {
+					has_global_flag = ms98_india_proxy_war_ended
+					has_global_flag = ms98_war2_started
+					NOT = { has_global_flag = ms98_india_proxy_war_active }
+				}
+			}
+			rule = {
+				can_send_volunteers = yes
+			}
+			modifier = {
+				send_volunteer_size = 20
+				send_volunteers_tension = -1.0
+				send_volunteer_divisions_required = -1.0
+				air_volunteer_cap = 200
+			}
+		}
+
+		# 印度平等共和国：战时战斗民族精神（以平等共和国微弱占优为主：攻/防略高于印度）
+		ms98_ind_egalitarian_fervor_idea = {
+			picture = ms98_parade_50th_pride
+			removal_cost = -1
+			allowed = { always = yes }
+			cancel = {
+				OR = {
+					has_global_flag = ms98_india_proxy_war_ended
+					has_global_flag = ms98_war2_started
+				}
+			}
+			modifier = {
+				army_attack_factor = 0.08
+				army_defence_factor = 0.07
+				army_org_factor = 0.08
+				supply_consumption_factor = -0.10
+				land_reinforce_rate = 0.04
+			}
+		}
+
+		ms98_ind_egalitarian_fervor_t2_idea = {
+			picture = ms98_parade_50th_pride
+			removal_cost = -1
+			allowed = { always = yes }
+			cancel = {
+				OR = {
+					has_global_flag = ms98_india_proxy_war_ended
+					has_global_flag = ms98_war2_started
+				}
+			}
+			modifier = {
+				army_attack_factor = 0.11
+				army_defence_factor = 0.09
+				army_org_factor = 0.10
+				supply_consumption_factor = -0.12
+				land_reinforce_rate = 0.05
+			}
+		}
+
+		# 印度共和国：平叛紧急动员（数值略逊于平等共和国约 5%-6%）
+		ms98_raj_counterinsurgency_mobilization_idea = {
+			picture = ms98_asian_anchor_idea
+			removal_cost = -1
+			allowed = { always = yes }
+			cancel = {
+				OR = {
+					has_global_flag = ms98_india_proxy_war_ended
+					has_global_flag = ms98_war2_started
+				}
+			}
+			modifier = {
+				army_attack_factor = 0.02
+				army_defence_factor = 0.01
+				war_support_factor = 0.10
+				army_core_defence_factor = 0.04
+			}
+		}
+
+		ms98_raj_counterinsurgency_t2_idea = {
+			picture = ms98_asian_anchor_idea
+			removal_cost = -1
+			allowed = { always = yes }
+			cancel = {
+				OR = {
+					has_global_flag = ms98_india_proxy_war_ended
+					has_global_flag = ms98_war2_started
+				}
+			}
+			modifier = {
+				army_attack_factor = 0.04
+				army_defence_factor = 0.04
+				war_support_factor = 0.12
+				army_core_defence_factor = 0.06
+			}
+		}
+	}
+}

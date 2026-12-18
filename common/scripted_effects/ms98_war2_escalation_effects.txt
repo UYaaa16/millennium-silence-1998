@@ -1,0 +1,847 @@
+# ==============================================================================
+# Millennium Silence 1998 - War II Escalated Difficulty Force Packages
+#   War I Standard   -> War II Hard (+70 USA divs, +50 ships)
+#   War I Hard       -> War II Very Hard (+110 USA divs, +120 ships)
+#   War I Very Hard  -> War II Nightmare (+160 USA divs, +300 ships)
+#   War I Nightmare  -> War II 2x Nightmare (+320 USA divs, +600 ships)
+# ==============================================================================
+
+ms98_war2_resolve_usa_pacific_hubs = {
+	if = {
+		limit = {
+			378 = {
+				controller = {
+					OR = {
+						tag = USA
+						is_in_faction_with = USA
+					}
+				}
+			}
+		}
+		378 = { save_event_target_as = ms98_w2_hub_west1 }
+	}
+	else = {
+		USA = { capital_scope = { save_event_target_as = ms98_w2_hub_west1 } }
+	}
+
+	if = {
+		limit = {
+			386 = {
+				controller = {
+					OR = {
+						tag = USA
+						is_in_faction_with = USA
+					}
+				}
+			}
+		}
+		386 = { save_event_target_as = ms98_w2_hub_west2 }
+	}
+	else = {
+		event_target:ms98_w2_hub_west1 = { save_event_target_as = ms98_w2_hub_west2 }
+	}
+
+	if = {
+		limit = {
+			629 = {
+				controller = {
+					OR = {
+						tag = USA
+						is_in_faction_with = USA
+					}
+				}
+			}
+		}
+		629 = { save_event_target_as = ms98_w2_hub_hawaii }
+	}
+	else = {
+		event_target:ms98_w2_hub_west1 = { save_event_target_as = ms98_w2_hub_hawaii }
+	}
+
+	if = {
+		limit = {
+			638 = {
+				controller = {
+					OR = {
+						tag = USA
+						is_in_faction_with = USA
+					}
+				}
+			}
+		}
+		638 = { save_event_target_as = ms98_w2_hub_guam }
+	}
+	else = {
+		event_target:ms98_w2_hub_hawaii = { save_event_target_as = ms98_w2_hub_guam }
+	}
+
+	if = {
+		limit = {
+			646 = {
+				controller = {
+					OR = {
+						tag = USA
+						is_in_faction_with = USA
+					}
+				}
+			}
+		}
+		646 = { save_event_target_as = ms98_w2_hub_saipan }
+	}
+	else = {
+		event_target:ms98_w2_hub_guam = { save_event_target_as = ms98_w2_hub_saipan }
+	}
+
+	if = {
+		limit = {
+			282 = {
+				controller = {
+					OR = {
+						tag = USA
+						is_in_faction_with = USA
+					}
+				}
+			}
+		}
+		282 = { save_event_target_as = ms98_w2_hub_japan }
+	}
+	else_if = {
+		limit = {
+			528 = {
+				controller = {
+					OR = {
+						tag = USA
+						is_in_faction_with = USA
+					}
+				}
+			}
+		}
+		528 = { save_event_target_as = ms98_w2_hub_japan }
+	}
+	else = {
+		event_target:ms98_w2_hub_guam = { save_event_target_as = ms98_w2_hub_japan }
+	}
+
+	if = {
+		limit = {
+			526 = {
+				controller = {
+					OR = {
+						tag = USA
+						is_in_faction_with = USA
+					}
+				}
+			}
+		}
+		526 = { save_event_target_as = ms98_w2_hub_okinawa }
+	}
+	else = {
+		event_target:ms98_w2_hub_japan = { save_event_target_as = ms98_w2_hub_okinawa }
+	}
+}
+
+# Hard tier package (War I Standard -> War II Hard: 70 USA divs, +50 ships)
+ms98_war2_grant_usa_hard_package = {
+	ms98_war2_resolve_usa_pacific_hubs = yes
+
+	# 1. Guam (12)
+	event_target:ms98_w2_hub_guam = {
+		create_unit = {
+			division = "division_template = \"北约远征重装装甲师\" start_experience_factor = 0.70 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+			owner = USA
+			allow_spawning_on_enemy_provs = no
+			count = 4
+		}
+		create_unit = {
+			division = "division_template = \"北约远征机械化师\" start_experience_factor = 0.70 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+			owner = USA
+			allow_spawning_on_enemy_provs = no
+			count = 4
+		}
+		create_unit = {
+			division = "division_template = \"北约远征两栖突击旅\" start_experience_factor = 0.70 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+			owner = USA
+			allow_spawning_on_enemy_provs = no
+			count = 4
+		}
+	}
+	# 2. Saipan (8)
+	event_target:ms98_w2_hub_saipan = {
+		create_unit = {
+			division = "division_template = \"北约远征两栖突击旅\" start_experience_factor = 0.70 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+			owner = USA
+			allow_spawning_on_enemy_provs = no
+			count = 4
+		}
+		create_unit = {
+			division = "division_template = \"北约远征机械化师\" start_experience_factor = 0.70 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+			owner = USA
+			allow_spawning_on_enemy_provs = no
+			count = 4
+		}
+	}
+	# 3. Hawaii (12)
+	event_target:ms98_w2_hub_hawaii = {
+		create_unit = {
+			division = "division_template = \"北约远征重装装甲师\" start_experience_factor = 0.70 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+			owner = USA
+			allow_spawning_on_enemy_provs = no
+			count = 4
+		}
+		create_unit = {
+			division = "division_template = \"北约远征机械化师\" start_experience_factor = 0.70 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+			owner = USA
+			allow_spawning_on_enemy_provs = no
+			count = 4
+		}
+		create_unit = {
+			division = "division_template = \"北约远征两栖突击旅\" start_experience_factor = 0.70 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+			owner = USA
+			allow_spawning_on_enemy_provs = no
+			count = 4
+		}
+	}
+	# 4. Okinawa (8)
+	event_target:ms98_w2_hub_okinawa = {
+		create_unit = {
+			division = "division_template = \"北约远征重装装甲师\" start_experience_factor = 0.70 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+			owner = USA
+			allow_spawning_on_enemy_provs = no
+			count = 4
+		}
+		create_unit = {
+			division = "division_template = \"北约远征两栖突击旅\" start_experience_factor = 0.70 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+			owner = USA
+			allow_spawning_on_enemy_provs = no
+			count = 4
+		}
+	}
+	# 5. Japan forward staging (10)
+	event_target:ms98_w2_hub_japan = {
+		create_unit = {
+			division = "division_template = \"北约远征重装装甲师\" start_experience_factor = 0.70 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+			owner = USA
+			allow_spawning_on_enemy_provs = no
+			count = 5
+		}
+		create_unit = {
+			division = "division_template = \"北约远征机械化师\" start_experience_factor = 0.70 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+			owner = USA
+			allow_spawning_on_enemy_provs = no
+			count = 5
+		}
+	}
+	# 6. US West Coast 1 (12) + West Coast 2 (8) = 20
+	event_target:ms98_w2_hub_west1 = {
+		create_unit = {
+			division = "division_template = \"北约远征重装装甲师\" start_experience_factor = 0.70 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+			owner = USA
+			allow_spawning_on_enemy_provs = no
+			count = 5
+		}
+		create_unit = {
+			division = "division_template = \"北约远征机械化师\" start_experience_factor = 0.70 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+			owner = USA
+			allow_spawning_on_enemy_provs = no
+			count = 5
+		}
+		create_unit = {
+			division = "division_template = \"北约远征两栖突击旅\" start_experience_factor = 0.70 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+			owner = USA
+			allow_spawning_on_enemy_provs = no
+			count = 2
+		}
+	}
+	event_target:ms98_w2_hub_west2 = {
+		create_unit = {
+			division = "division_template = \"北约远征重装装甲师\" start_experience_factor = 0.70 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+			owner = USA
+			allow_spawning_on_enemy_provs = no
+			count = 3
+		}
+		create_unit = {
+			division = "division_template = \"北约远征机械化师\" start_experience_factor = 0.70 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+			owner = USA
+			allow_spawning_on_enemy_provs = no
+			count = 3
+		}
+		create_unit = {
+			division = "division_template = \"北约远征两栖突击旅\" start_experience_factor = 0.70 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+			owner = USA
+			allow_spawning_on_enemy_provs = no
+			count = 2
+		}
+	}
+
+	USA = {
+		add_fuel = 150000
+		add_manpower = 600000
+		add_equipment_to_stockpile = { type = convoy amount = 600 }
+		add_equipment_to_stockpile = { type = infantry_equipment amount = 25000 producer = USA }
+		if = {
+			limit = { has_dlc = "No Step Back" }
+			add_equipment_to_stockpile = {
+				type = medium_tank_chassis_2
+				amount = 2000
+				producer = USA
+				variant_name = "M1A2 SEP 艾布拉姆斯"
+			}
+		}
+		else = {
+			add_equipment_to_stockpile = { type = medium_tank_equipment_3 amount = 2000 producer = USA }
+		}
+		if = {
+			limit = { has_dlc = "Man the Guns" }
+			load_oob = "USA_diff_navy_t2_mtg"
+		}
+		else = {
+			load_oob = "USA_diff_navy_t2_legacy"
+		}
+		if = {
+			limit = { has_dlc = "By Blood Alone" }
+			add_equipment_to_stockpile = { type = cv_small_plane_airframe_2 amount = 240 producer = USA variant_name = "F/A-18C 大黄蜂" }
+			add_equipment_to_stockpile = { type = small_plane_airframe_4 amount = 200 producer = USA variant_name = "F-22A 猛禽" }
+			add_equipment_to_stockpile = { type = small_plane_cas_airframe_4 amount = 100 producer = USA variant_name = "F-35A 闪电 II" }
+			add_equipment_to_stockpile = { type = cv_small_plane_airframe_4 amount = 100 producer = USA variant_name = "F-35B 闪电 II" }
+		}
+		else = {
+			add_equipment_to_stockpile = { type = cv_fighter_equipment_2 amount = 240 producer = USA }
+			add_equipment_to_stockpile = { type = jet_fighter_equipment_2 amount = 200 producer = USA }
+			add_equipment_to_stockpile = { type = CAS_equipment_3 amount = 100 producer = USA }
+			add_equipment_to_stockpile = { type = cv_fighter_equipment_3 amount = 100 producer = USA }
+		}
+	}
+
+	if = {
+		limit = {
+			country_exists = JAP
+			JAP = {
+				is_in_faction_with = USA
+				NOT = { has_country_flag = ms98_jap_eastern_bloc_anchored }
+			}
+			282 = { is_controlled_by = JAP }
+		}
+		JAP = {
+			ms98_reg_ensure_templates_JAP = yes
+			add_manpower = 200000
+			if = {
+				limit = { has_dlc = "By Blood Alone" }
+				add_equipment_to_stockpile = { type = small_plane_airframe_4 amount = 150 producer = USA variant_name = "F-22A 猛禽" }
+			}
+			else = {
+				add_equipment_to_stockpile = { type = jet_fighter_equipment_2 amount = 150 producer = USA }
+			}
+			282 = {
+				create_unit = {
+					division = "division_template = \"自卫队本土守备师\" start_experience_factor = 0.60 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+					owner = JAP
+					allow_spawning_on_enemy_provs = no
+					count = 12
+				}
+				create_unit = {
+					division = "division_template = \"自卫队重装机甲师\" start_experience_factor = 0.60 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+					owner = JAP
+					allow_spawning_on_enemy_provs = no
+					count = 10
+				}
+			}
+		}
+	}
+}
+
+# Very Hard tier package (War I Hard -> War II Very Hard: 110 USA divs, +120 ships)
+ms98_war2_grant_usa_very_hard_package = {
+	ms98_war2_resolve_usa_pacific_hubs = yes
+
+	# 1. Guam (18)
+	event_target:ms98_w2_hub_guam = {
+		create_unit = {
+			division = "division_template = \"北约远征重装装甲师\" start_experience_factor = 0.75 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+			owner = USA
+			allow_spawning_on_enemy_provs = no
+			count = 6
+		}
+		create_unit = {
+			division = "division_template = \"北约远征机械化师\" start_experience_factor = 0.75 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+			owner = USA
+			allow_spawning_on_enemy_provs = no
+			count = 6
+		}
+		create_unit = {
+			division = "division_template = \"北约远征两栖突击旅\" start_experience_factor = 0.75 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+			owner = USA
+			allow_spawning_on_enemy_provs = no
+			count = 6
+		}
+	}
+	# 2. Saipan (12)
+	event_target:ms98_w2_hub_saipan = {
+		create_unit = {
+			division = "division_template = \"北约远征两栖突击旅\" start_experience_factor = 0.75 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+			owner = USA
+			allow_spawning_on_enemy_provs = no
+			count = 6
+		}
+		create_unit = {
+			division = "division_template = \"北约远征机械化师\" start_experience_factor = 0.75 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+			owner = USA
+			allow_spawning_on_enemy_provs = no
+			count = 6
+		}
+	}
+	# 3. Hawaii (20)
+	event_target:ms98_w2_hub_hawaii = {
+		create_unit = {
+			division = "division_template = \"北约远征重装装甲师\" start_experience_factor = 0.75 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+			owner = USA
+			allow_spawning_on_enemy_provs = no
+			count = 7
+		}
+		create_unit = {
+			division = "division_template = \"北约远征机械化师\" start_experience_factor = 0.75 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+			owner = USA
+			allow_spawning_on_enemy_provs = no
+			count = 7
+		}
+		create_unit = {
+			division = "division_template = \"北约远征两栖突击旅\" start_experience_factor = 0.75 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+			owner = USA
+			allow_spawning_on_enemy_provs = no
+			count = 6
+		}
+	}
+	# 4. Okinawa (12)
+	event_target:ms98_w2_hub_okinawa = {
+		create_unit = {
+			division = "division_template = \"北约远征重装装甲师\" start_experience_factor = 0.75 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+			owner = USA
+			allow_spawning_on_enemy_provs = no
+			count = 6
+		}
+		create_unit = {
+			division = "division_template = \"北约远征两栖突击旅\" start_experience_factor = 0.75 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+			owner = USA
+			allow_spawning_on_enemy_provs = no
+			count = 6
+		}
+	}
+	# 5. Japan forward staging (18)
+	event_target:ms98_w2_hub_japan = {
+		create_unit = {
+			division = "division_template = \"北约远征重装装甲师\" start_experience_factor = 0.75 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+			owner = USA
+			allow_spawning_on_enemy_provs = no
+			count = 9
+		}
+		create_unit = {
+			division = "division_template = \"北约远征机械化师\" start_experience_factor = 0.75 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+			owner = USA
+			allow_spawning_on_enemy_provs = no
+			count = 9
+		}
+	}
+	# 6. US West Coast 1 (18) + West Coast 2 (12) = 30
+	event_target:ms98_w2_hub_west1 = {
+		create_unit = {
+			division = "division_template = \"北约远征重装装甲师\" start_experience_factor = 0.75 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+			owner = USA
+			allow_spawning_on_enemy_provs = no
+			count = 7
+		}
+		create_unit = {
+			division = "division_template = \"北约远征机械化师\" start_experience_factor = 0.75 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+			owner = USA
+			allow_spawning_on_enemy_provs = no
+			count = 7
+		}
+		create_unit = {
+			division = "division_template = \"北约远征两栖突击旅\" start_experience_factor = 0.75 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+			owner = USA
+			allow_spawning_on_enemy_provs = no
+			count = 4
+		}
+	}
+	event_target:ms98_w2_hub_west2 = {
+		create_unit = {
+			division = "division_template = \"北约远征重装装甲师\" start_experience_factor = 0.75 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+			owner = USA
+			allow_spawning_on_enemy_provs = no
+			count = 5
+		}
+		create_unit = {
+			division = "division_template = \"北约远征机械化师\" start_experience_factor = 0.75 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+			owner = USA
+			allow_spawning_on_enemy_provs = no
+			count = 5
+		}
+		create_unit = {
+			division = "division_template = \"北约远征两栖突击旅\" start_experience_factor = 0.75 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+			owner = USA
+			allow_spawning_on_enemy_provs = no
+			count = 2
+		}
+	}
+
+	USA = {
+		add_fuel = 250000
+		add_manpower = 1000000
+		add_equipment_to_stockpile = { type = convoy amount = 1000 }
+		add_equipment_to_stockpile = { type = infantry_equipment amount = 60000 producer = USA }
+		if = {
+			limit = { has_dlc = "No Step Back" }
+			add_equipment_to_stockpile = {
+				type = medium_tank_chassis_2
+				amount = 4500
+				producer = USA
+				variant_name = "M1A2 SEP 艾布拉姆斯"
+			}
+		}
+		else = {
+			add_equipment_to_stockpile = { type = medium_tank_equipment_3 amount = 4500 producer = USA }
+		}
+		if = {
+			limit = { has_dlc = "Man the Guns" }
+			load_oob = "USA_diff_navy_t2_mtg"
+			load_oob = "USA_diff_navy_t3_mtg"
+		}
+		else = {
+			load_oob = "USA_diff_navy_t2_legacy"
+			load_oob = "USA_diff_navy_t3_legacy"
+		}
+		if = {
+			limit = { has_dlc = "By Blood Alone" }
+			add_equipment_to_stockpile = { type = cv_small_plane_airframe_2 amount = 600 producer = USA variant_name = "F/A-18C 大黄蜂" }
+			add_equipment_to_stockpile = { type = small_plane_airframe_4 amount = 600 producer = USA variant_name = "F-22A 猛禽" }
+			add_equipment_to_stockpile = { type = small_plane_cas_airframe_4 amount = 400 producer = USA variant_name = "F-35A 闪电 II" }
+			add_equipment_to_stockpile = { type = cv_small_plane_airframe_4 amount = 300 producer = USA variant_name = "F-35B 闪电 II" }
+		}
+		else = {
+			add_equipment_to_stockpile = { type = cv_fighter_equipment_2 amount = 600 producer = USA }
+			add_equipment_to_stockpile = { type = jet_fighter_equipment_2 amount = 600 producer = USA }
+			add_equipment_to_stockpile = { type = CAS_equipment_3 amount = 400 producer = USA }
+			add_equipment_to_stockpile = { type = cv_fighter_equipment_3 amount = 300 producer = USA }
+		}
+	}
+
+	if = {
+		limit = {
+			country_exists = JAP
+			JAP = {
+				is_in_faction_with = USA
+				NOT = { has_country_flag = ms98_jap_eastern_bloc_anchored }
+			}
+			282 = { is_controlled_by = JAP }
+		}
+		JAP = {
+			ms98_reg_ensure_templates_JAP = yes
+			add_manpower = 350000
+			if = {
+				limit = { has_dlc = "By Blood Alone" }
+				add_equipment_to_stockpile = { type = small_plane_airframe_4 amount = 300 producer = USA variant_name = "F-22A 猛禽" }
+			}
+			else = {
+				add_equipment_to_stockpile = { type = jet_fighter_equipment_2 amount = 300 producer = USA }
+			}
+			282 = {
+				create_unit = {
+					division = "division_template = \"自卫队本土守备师\" start_experience_factor = 0.65 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+					owner = JAP
+					allow_spawning_on_enemy_provs = no
+					count = 18
+				}
+				create_unit = {
+					division = "division_template = \"自卫队重装机甲师\" start_experience_factor = 0.65 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+					owner = JAP
+					allow_spawning_on_enemy_provs = no
+					count = 16
+				}
+			}
+		}
+	}
+}
+
+# Nightmare tier package (War I Very Hard -> War II Nightmare: 160 USA divs, +300 ships;
+# called TWICE for War I Nightmare -> War II 2x Nightmare: 320 USA divs, +600 ships)
+ms98_war2_grant_usa_nightmare_package = {
+	ms98_war2_resolve_usa_pacific_hubs = yes
+
+	# 1. Guam (24)
+	event_target:ms98_w2_hub_guam = {
+		create_unit = {
+			division = "division_template = \"北约远征重装装甲师\" start_experience_factor = 0.80 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+			owner = USA
+			allow_spawning_on_enemy_provs = no
+			count = 8
+		}
+		create_unit = {
+			division = "division_template = \"北约远征机械化师\" start_experience_factor = 0.80 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+			owner = USA
+			allow_spawning_on_enemy_provs = no
+			count = 8
+		}
+		create_unit = {
+			division = "division_template = \"北约远征两栖突击旅\" start_experience_factor = 0.80 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+			owner = USA
+			allow_spawning_on_enemy_provs = no
+			count = 8
+		}
+	}
+	# 2. Saipan (16)
+	event_target:ms98_w2_hub_saipan = {
+		create_unit = {
+			division = "division_template = \"北约远征两栖突击旅\" start_experience_factor = 0.80 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+			owner = USA
+			allow_spawning_on_enemy_provs = no
+			count = 8
+		}
+		create_unit = {
+			division = "division_template = \"北约远征机械化师\" start_experience_factor = 0.80 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+			owner = USA
+			allow_spawning_on_enemy_provs = no
+			count = 8
+		}
+	}
+	# 3. Hawaii (28)
+	event_target:ms98_w2_hub_hawaii = {
+		create_unit = {
+			division = "division_template = \"北约远征重装装甲师\" start_experience_factor = 0.80 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+			owner = USA
+			allow_spawning_on_enemy_provs = no
+			count = 10
+		}
+		create_unit = {
+			division = "division_template = \"北约远征机械化师\" start_experience_factor = 0.80 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+			owner = USA
+			allow_spawning_on_enemy_provs = no
+			count = 10
+		}
+		create_unit = {
+			division = "division_template = \"北约远征两栖突击旅\" start_experience_factor = 0.80 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+			owner = USA
+			allow_spawning_on_enemy_provs = no
+			count = 8
+		}
+	}
+	# 4. Okinawa (18)
+	event_target:ms98_w2_hub_okinawa = {
+		create_unit = {
+			division = "division_template = \"北约远征重装装甲师\" start_experience_factor = 0.80 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+			owner = USA
+			allow_spawning_on_enemy_provs = no
+			count = 9
+		}
+		create_unit = {
+			division = "division_template = \"北约远征两栖突击旅\" start_experience_factor = 0.80 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+			owner = USA
+			allow_spawning_on_enemy_provs = no
+			count = 9
+		}
+	}
+	# 5. Japan forward staging (26)
+	event_target:ms98_w2_hub_japan = {
+		create_unit = {
+			division = "division_template = \"北约远征重装装甲师\" start_experience_factor = 0.80 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+			owner = USA
+			allow_spawning_on_enemy_provs = no
+			count = 13
+		}
+		create_unit = {
+			division = "division_template = \"北约远征机械化师\" start_experience_factor = 0.80 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+			owner = USA
+			allow_spawning_on_enemy_provs = no
+			count = 13
+		}
+	}
+	# 6. US West Coast 1 (28) + West Coast 2 (20) = 48
+	event_target:ms98_w2_hub_west1 = {
+		create_unit = {
+			division = "division_template = \"北约远征重装装甲师\" start_experience_factor = 0.80 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+			owner = USA
+			allow_spawning_on_enemy_provs = no
+			count = 12
+		}
+		create_unit = {
+			division = "division_template = \"北约远征机械化师\" start_experience_factor = 0.80 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+			owner = USA
+			allow_spawning_on_enemy_provs = no
+			count = 10
+		}
+		create_unit = {
+			division = "division_template = \"北约远征两栖突击旅\" start_experience_factor = 0.80 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+			owner = USA
+			allow_spawning_on_enemy_provs = no
+			count = 6
+		}
+	}
+	event_target:ms98_w2_hub_west2 = {
+		create_unit = {
+			division = "division_template = \"北约远征重装装甲师\" start_experience_factor = 0.80 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+			owner = USA
+			allow_spawning_on_enemy_provs = no
+			count = 8
+		}
+		create_unit = {
+			division = "division_template = \"北约远征机械化师\" start_experience_factor = 0.80 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+			owner = USA
+			allow_spawning_on_enemy_provs = no
+			count = 8
+		}
+		create_unit = {
+			division = "division_template = \"北约远征两栖突击旅\" start_experience_factor = 0.80 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+			owner = USA
+			allow_spawning_on_enemy_provs = no
+			count = 4
+		}
+	}
+
+	USA = {
+		add_fuel = 400000
+		add_manpower = 1600000
+		add_equipment_to_stockpile = { type = convoy amount = 1500 }
+		add_equipment_to_stockpile = { type = infantry_equipment amount = 100000 producer = USA }
+		if = {
+			limit = { has_dlc = "No Step Back" }
+			add_equipment_to_stockpile = {
+				type = medium_tank_chassis_2
+				amount = 8000
+				producer = USA
+				variant_name = "M1A2 SEP 艾布拉姆斯"
+			}
+		}
+		else = {
+			add_equipment_to_stockpile = { type = medium_tank_equipment_3 amount = 8000 producer = USA }
+		}
+		if = {
+			limit = { has_dlc = "Man the Guns" }
+			load_oob = "USA_diff_navy_t2_mtg"
+			load_oob = "USA_diff_navy_t3_mtg"
+			load_oob = "USA_diff_navy_t4_mtg"
+		}
+		else = {
+			load_oob = "USA_diff_navy_t2_legacy"
+			load_oob = "USA_diff_navy_t3_legacy"
+			load_oob = "USA_diff_navy_t4_legacy"
+		}
+		if = {
+			limit = { has_dlc = "By Blood Alone" }
+			add_equipment_to_stockpile = { type = cv_small_plane_airframe_2 amount = 1440 producer = USA variant_name = "F/A-18C 大黄蜂" }
+			add_equipment_to_stockpile = { type = small_plane_airframe_4 amount = 1200 producer = USA variant_name = "F-22A 猛禽" }
+			add_equipment_to_stockpile = { type = small_plane_cas_airframe_4 amount = 600 producer = USA variant_name = "F-35A 闪电 II" }
+			add_equipment_to_stockpile = { type = cv_small_plane_airframe_4 amount = 600 producer = USA variant_name = "F-35B 闪电 II" }
+			add_equipment_to_stockpile = { type = small_plane_cas_airframe_3 amount = 1500 producer = USA variant_name = "A-10C 雷电 II" }
+		}
+		else = {
+			add_equipment_to_stockpile = { type = cv_fighter_equipment_2 amount = 1440 producer = USA }
+			add_equipment_to_stockpile = { type = jet_fighter_equipment_2 amount = 1200 producer = USA }
+			add_equipment_to_stockpile = { type = CAS_equipment_3 amount = 2100 producer = USA }
+			add_equipment_to_stockpile = { type = cv_fighter_equipment_3 amount = 600 producer = USA }
+		}
+	}
+
+	if = {
+		limit = {
+			country_exists = JAP
+			JAP = {
+				is_in_faction_with = USA
+				NOT = { has_country_flag = ms98_jap_eastern_bloc_anchored }
+			}
+			282 = { is_controlled_by = JAP }
+		}
+		JAP = {
+			ms98_reg_ensure_templates_JAP = yes
+			add_manpower = 500000
+			if = {
+				limit = { has_dlc = "By Blood Alone" }
+				add_equipment_to_stockpile = { type = small_plane_airframe_4 amount = 500 producer = USA variant_name = "F-22A 猛禽" }
+			}
+			else = {
+				add_equipment_to_stockpile = { type = jet_fighter_equipment_2 amount = 500 producer = USA }
+			}
+			282 = {
+				create_unit = {
+					division = "division_template = \"自卫队本土守备师\" start_experience_factor = 0.70 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+					owner = JAP
+					allow_spawning_on_enemy_provs = no
+					count = 26
+				}
+				create_unit = {
+					division = "division_template = \"自卫队重装机甲师\" start_experience_factor = 0.70 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+					owner = JAP
+					allow_spawning_on_enemy_provs = no
+					count = 22
+				}
+			}
+		}
+	}
+}
+
+ms98_war2_apply_escalated_difficulty_reinforcements = {
+	if = {
+		limit = {
+			country_exists = USA
+			NOT = { has_global_flag = ms98_war2_escalation_applied }
+		}
+		set_global_flag = ms98_war2_escalation_applied
+		clr_global_flag = ms98_war2_tier_hard
+		clr_global_flag = ms98_war2_tier_very_hard
+		clr_global_flag = ms98_war2_tier_nightmare
+		clr_global_flag = ms98_war2_tier_nightmare_x2
+
+		ms98_ensure_nato_expeditionary_templates = yes
+		ms98_ensure_usa_f22_variant = yes
+
+		every_country = {
+			limit = {
+				OR = {
+					tag = USA
+					is_in_faction_with = USA
+				}
+				NOT = { tag = PRC }
+				NOT = { is_in_faction_with = PRC }
+				NOT = { is_subject_of = PRC }
+			}
+			if = { limit = { has_idea = ms98_nato_challenge_standard_idea } remove_ideas = ms98_nato_challenge_standard_idea }
+			if = { limit = { has_idea = ms98_nato_challenge_hard_idea } remove_ideas = ms98_nato_challenge_hard_idea }
+			if = { limit = { has_idea = ms98_nato_challenge_very_hard_idea } remove_ideas = ms98_nato_challenge_very_hard_idea }
+			if = { limit = { has_idea = ms98_nato_challenge_nightmare_idea } remove_ideas = ms98_nato_challenge_nightmare_idea }
+			if = { limit = { has_idea = ms98_nato_challenge_war2_nightmare_x2_idea } remove_ideas = ms98_nato_challenge_war2_nightmare_x2_idea }
+
+			if = {
+				limit = { has_global_flag = ms98_diff_nightmare }
+				add_ideas = ms98_nato_challenge_war2_nightmare_x2_idea
+			}
+			else_if = {
+				limit = { has_global_flag = ms98_diff_very_hard }
+				add_ideas = ms98_nato_challenge_nightmare_idea
+			}
+			else_if = {
+				limit = { has_global_flag = ms98_diff_hard }
+				add_ideas = ms98_nato_challenge_very_hard_idea
+			}
+			else = {
+				add_ideas = ms98_nato_challenge_hard_idea
+			}
+		}
+
+		if = {
+			limit = { has_global_flag = ms98_diff_nightmare }
+			set_global_flag = ms98_war2_tier_nightmare_x2
+			ms98_war2_grant_usa_nightmare_package = yes
+			ms98_war2_grant_usa_nightmare_package = yes
+		}
+		else_if = {
+			limit = { has_global_flag = ms98_diff_very_hard }
+			set_global_flag = ms98_war2_tier_nightmare
+			ms98_war2_grant_usa_nightmare_package = yes
+		}
+		else_if = {
+			limit = { has_global_flag = ms98_diff_hard }
+			set_global_flag = ms98_war2_tier_very_hard
+			ms98_war2_grant_usa_very_hard_package = yes
+		}
+		else = {
+			set_global_flag = ms98_war2_tier_hard
+			ms98_war2_grant_usa_hard_package = yes
+		}
+	}
+}

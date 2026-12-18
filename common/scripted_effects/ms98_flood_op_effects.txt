@@ -1,0 +1,3547 @@
+ms98_flood_recalc_preview = {
+	if = {
+		limit = {
+			check_variable = { var = ms98_flood_click_count value = 0 compare = less_than }
+		}
+		set_variable = { var = ms98_flood_click_count value = 0 }
+	}
+	set_variable = { var = ms98_flood_proj_cap value = ms98_flood_click_count }
+	set_variable = { var = ms98_flood_proj_out value = ms98_flood_click_count }
+	multiply_variable = { var = ms98_flood_proj_out value = 2 }
+	set_variable = { var = ms98_flood_proj_bld value = ms98_flood_click_count }
+	multiply_variable = { var = ms98_flood_proj_bld value = 2 }
+	set_variable = { var = ms98_flood_proj_stab value = ms98_flood_click_count }
+	set_variable = { var = ms98_flood_proj_months value = ms98_flood_click_count }
+	add_to_variable = { var = ms98_flood_dirty value = 1 }
+}
+
+ms98_flood_refresh_targets = {
+	set_variable = { var = ms98_flood_target_count value = 0 }
+	set_variable = { var = ms98_flood_active_states value = 0 }
+	set_variable = { var = ms98_fl_sel_days_left value = 0 }
+	clr_country_flag = ms98_fl_sel_deployable
+	clr_country_flag = ms98_fl_sel_flooded
+	clr_country_flag = ms98_fl_sel_partial
+	clr_country_flag = ms98_fl_sel_enemy
+
+	if = {
+		limit = {
+			check_variable = { var = ms98_fl_sel value = 0 compare = less_than_or_equals }
+		}
+		# First try finding a non-fully-controlled unflooded state via pass, else fallback to 608 later
+		set_variable = { var = ms98_fl_sel value = 0 }
+	}
+
+	283 = {
+		if = {
+			limit = { has_dynamic_modifier = { modifier = ms98_flood_state_dm } }
+			set_temp_variable = { fl_d = ms98_flood_days_left }
+			PRC = {
+				add_to_variable = { var = ms98_flood_active_states value = 1 }
+				if = {
+					limit = { check_variable = { var = ms98_fl_sel value = 283 compare = equals } }
+					set_variable = { var = ms98_fl_f_283 value = 5 }
+					set_variable = { var = ms98_fl_nf_283 value = 4 }
+					set_variable = { var = ms98_fl_sel_days_left value = fl_d }
+					set_country_flag = ms98_fl_sel_flooded
+				}
+				else = {
+					set_variable = { var = ms98_fl_f_283 value = 3 }
+					set_variable = { var = ms98_fl_nf_283 value = 3 }
+				}
+			}
+		}
+		else_if = {
+			limit = { NOT = { is_fully_controlled_by = PRC } }
+			PRC = {
+				add_to_variable = { var = ms98_flood_target_count value = 1 }
+				if = {
+					limit = { check_variable = { var = ms98_fl_sel value = 0 compare = less_than_or_equals } }
+					set_variable = { var = ms98_fl_sel value = 283 }
+				}
+				if = {
+					limit = { check_variable = { var = ms98_fl_sel value = 283 compare = equals } }
+					set_variable = { var = ms98_fl_f_283 value = 4 }
+					set_variable = { var = ms98_fl_nf_283 value = 4 }
+					set_country_flag = ms98_fl_sel_deployable
+				}
+				else = {
+					set_variable = { var = ms98_fl_f_283 value = 2 }
+					set_variable = { var = ms98_fl_nf_283 value = 2 }
+				}
+			}
+		}
+		else = {
+			PRC = {
+				if = {
+					limit = { check_variable = { var = ms98_fl_sel value = 283 compare = equals } }
+					set_variable = { var = ms98_fl_f_283 value = 5 }
+					set_variable = { var = ms98_fl_nf_283 value = 4 }
+				}
+				else = {
+					set_variable = { var = ms98_fl_f_283 value = 1 }
+					set_variable = { var = ms98_fl_nf_283 value = 1 }
+				}
+			}
+		}
+		if = {
+			limit = { PRC = { check_variable = { var = ms98_fl_sel value = 283 compare = equals } } }
+			if = {
+				limit = { NOT = { is_controlled_by = PRC } }
+				PRC = { set_country_flag = ms98_fl_sel_enemy }
+			}
+			else_if = {
+				limit = { NOT = { is_fully_controlled_by = PRC } }
+				PRC = { set_country_flag = ms98_fl_sel_partial }
+			}
+		}
+	}
+	322 = {
+		if = {
+			limit = { has_dynamic_modifier = { modifier = ms98_flood_state_dm } }
+			set_temp_variable = { fl_d = ms98_flood_days_left }
+			PRC = {
+				add_to_variable = { var = ms98_flood_active_states value = 1 }
+				if = {
+					limit = { check_variable = { var = ms98_fl_sel value = 322 compare = equals } }
+					set_variable = { var = ms98_fl_f_322 value = 5 }
+					set_variable = { var = ms98_fl_nf_322 value = 4 }
+					set_variable = { var = ms98_fl_sel_days_left value = fl_d }
+					set_country_flag = ms98_fl_sel_flooded
+				}
+				else = {
+					set_variable = { var = ms98_fl_f_322 value = 3 }
+					set_variable = { var = ms98_fl_nf_322 value = 3 }
+				}
+			}
+		}
+		else_if = {
+			limit = { NOT = { is_fully_controlled_by = PRC } }
+			PRC = {
+				add_to_variable = { var = ms98_flood_target_count value = 1 }
+				if = {
+					limit = { check_variable = { var = ms98_fl_sel value = 0 compare = less_than_or_equals } }
+					set_variable = { var = ms98_fl_sel value = 322 }
+				}
+				if = {
+					limit = { check_variable = { var = ms98_fl_sel value = 322 compare = equals } }
+					set_variable = { var = ms98_fl_f_322 value = 4 }
+					set_variable = { var = ms98_fl_nf_322 value = 4 }
+					set_country_flag = ms98_fl_sel_deployable
+				}
+				else = {
+					set_variable = { var = ms98_fl_f_322 value = 2 }
+					set_variable = { var = ms98_fl_nf_322 value = 2 }
+				}
+			}
+		}
+		else = {
+			PRC = {
+				if = {
+					limit = { check_variable = { var = ms98_fl_sel value = 322 compare = equals } }
+					set_variable = { var = ms98_fl_f_322 value = 5 }
+					set_variable = { var = ms98_fl_nf_322 value = 4 }
+				}
+				else = {
+					set_variable = { var = ms98_fl_f_322 value = 1 }
+					set_variable = { var = ms98_fl_nf_322 value = 1 }
+				}
+			}
+		}
+		if = {
+			limit = { PRC = { check_variable = { var = ms98_fl_sel value = 322 compare = equals } } }
+			if = {
+				limit = { NOT = { is_controlled_by = PRC } }
+				PRC = { set_country_flag = ms98_fl_sel_enemy }
+			}
+			else_if = {
+				limit = { NOT = { is_fully_controlled_by = PRC } }
+				PRC = { set_country_flag = ms98_fl_sel_partial }
+			}
+		}
+	}
+	325 = {
+		if = {
+			limit = { has_dynamic_modifier = { modifier = ms98_flood_state_dm } }
+			set_temp_variable = { fl_d = ms98_flood_days_left }
+			PRC = {
+				add_to_variable = { var = ms98_flood_active_states value = 1 }
+				if = {
+					limit = { check_variable = { var = ms98_fl_sel value = 325 compare = equals } }
+					set_variable = { var = ms98_fl_f_325 value = 5 }
+					set_variable = { var = ms98_fl_nf_325 value = 4 }
+					set_variable = { var = ms98_fl_sel_days_left value = fl_d }
+					set_country_flag = ms98_fl_sel_flooded
+				}
+				else = {
+					set_variable = { var = ms98_fl_f_325 value = 3 }
+					set_variable = { var = ms98_fl_nf_325 value = 3 }
+				}
+			}
+		}
+		else_if = {
+			limit = { NOT = { is_fully_controlled_by = PRC } }
+			PRC = {
+				add_to_variable = { var = ms98_flood_target_count value = 1 }
+				if = {
+					limit = { check_variable = { var = ms98_fl_sel value = 0 compare = less_than_or_equals } }
+					set_variable = { var = ms98_fl_sel value = 325 }
+				}
+				if = {
+					limit = { check_variable = { var = ms98_fl_sel value = 325 compare = equals } }
+					set_variable = { var = ms98_fl_f_325 value = 4 }
+					set_variable = { var = ms98_fl_nf_325 value = 4 }
+					set_country_flag = ms98_fl_sel_deployable
+				}
+				else = {
+					set_variable = { var = ms98_fl_f_325 value = 2 }
+					set_variable = { var = ms98_fl_nf_325 value = 2 }
+				}
+			}
+		}
+		else = {
+			PRC = {
+				if = {
+					limit = { check_variable = { var = ms98_fl_sel value = 325 compare = equals } }
+					set_variable = { var = ms98_fl_f_325 value = 5 }
+					set_variable = { var = ms98_fl_nf_325 value = 4 }
+				}
+				else = {
+					set_variable = { var = ms98_fl_f_325 value = 1 }
+					set_variable = { var = ms98_fl_nf_325 value = 1 }
+				}
+			}
+		}
+		if = {
+			limit = { PRC = { check_variable = { var = ms98_fl_sel value = 325 compare = equals } } }
+			if = {
+				limit = { NOT = { is_controlled_by = PRC } }
+				PRC = { set_country_flag = ms98_fl_sel_enemy }
+			}
+			else_if = {
+				limit = { NOT = { is_fully_controlled_by = PRC } }
+				PRC = { set_country_flag = ms98_fl_sel_partial }
+			}
+		}
+	}
+	326 = {
+		if = {
+			limit = { has_dynamic_modifier = { modifier = ms98_flood_state_dm } }
+			set_temp_variable = { fl_d = ms98_flood_days_left }
+			PRC = {
+				add_to_variable = { var = ms98_flood_active_states value = 1 }
+				if = {
+					limit = { check_variable = { var = ms98_fl_sel value = 326 compare = equals } }
+					set_variable = { var = ms98_fl_f_326 value = 5 }
+					set_variable = { var = ms98_fl_nf_326 value = 4 }
+					set_variable = { var = ms98_fl_sel_days_left value = fl_d }
+					set_country_flag = ms98_fl_sel_flooded
+				}
+				else = {
+					set_variable = { var = ms98_fl_f_326 value = 3 }
+					set_variable = { var = ms98_fl_nf_326 value = 3 }
+				}
+			}
+		}
+		else_if = {
+			limit = { NOT = { is_fully_controlled_by = PRC } }
+			PRC = {
+				add_to_variable = { var = ms98_flood_target_count value = 1 }
+				if = {
+					limit = { check_variable = { var = ms98_fl_sel value = 0 compare = less_than_or_equals } }
+					set_variable = { var = ms98_fl_sel value = 326 }
+				}
+				if = {
+					limit = { check_variable = { var = ms98_fl_sel value = 326 compare = equals } }
+					set_variable = { var = ms98_fl_f_326 value = 4 }
+					set_variable = { var = ms98_fl_nf_326 value = 4 }
+					set_country_flag = ms98_fl_sel_deployable
+				}
+				else = {
+					set_variable = { var = ms98_fl_f_326 value = 2 }
+					set_variable = { var = ms98_fl_nf_326 value = 2 }
+				}
+			}
+		}
+		else = {
+			PRC = {
+				if = {
+					limit = { check_variable = { var = ms98_fl_sel value = 326 compare = equals } }
+					set_variable = { var = ms98_fl_f_326 value = 5 }
+					set_variable = { var = ms98_fl_nf_326 value = 4 }
+				}
+				else = {
+					set_variable = { var = ms98_fl_f_326 value = 1 }
+					set_variable = { var = ms98_fl_nf_326 value = 1 }
+				}
+			}
+		}
+		if = {
+			limit = { PRC = { check_variable = { var = ms98_fl_sel value = 326 compare = equals } } }
+			if = {
+				limit = { NOT = { is_controlled_by = PRC } }
+				PRC = { set_country_flag = ms98_fl_sel_enemy }
+			}
+			else_if = {
+				limit = { NOT = { is_fully_controlled_by = PRC } }
+				PRC = { set_country_flag = ms98_fl_sel_partial }
+			}
+		}
+	}
+	328 = {
+		if = {
+			limit = { has_dynamic_modifier = { modifier = ms98_flood_state_dm } }
+			set_temp_variable = { fl_d = ms98_flood_days_left }
+			PRC = {
+				add_to_variable = { var = ms98_flood_active_states value = 1 }
+				if = {
+					limit = { check_variable = { var = ms98_fl_sel value = 328 compare = equals } }
+					set_variable = { var = ms98_fl_f_328 value = 5 }
+					set_variable = { var = ms98_fl_nf_328 value = 4 }
+					set_variable = { var = ms98_fl_sel_days_left value = fl_d }
+					set_country_flag = ms98_fl_sel_flooded
+				}
+				else = {
+					set_variable = { var = ms98_fl_f_328 value = 3 }
+					set_variable = { var = ms98_fl_nf_328 value = 3 }
+				}
+			}
+		}
+		else_if = {
+			limit = { NOT = { is_fully_controlled_by = PRC } }
+			PRC = {
+				add_to_variable = { var = ms98_flood_target_count value = 1 }
+				if = {
+					limit = { check_variable = { var = ms98_fl_sel value = 0 compare = less_than_or_equals } }
+					set_variable = { var = ms98_fl_sel value = 328 }
+				}
+				if = {
+					limit = { check_variable = { var = ms98_fl_sel value = 328 compare = equals } }
+					set_variable = { var = ms98_fl_f_328 value = 4 }
+					set_variable = { var = ms98_fl_nf_328 value = 4 }
+					set_country_flag = ms98_fl_sel_deployable
+				}
+				else = {
+					set_variable = { var = ms98_fl_f_328 value = 2 }
+					set_variable = { var = ms98_fl_nf_328 value = 2 }
+				}
+			}
+		}
+		else = {
+			PRC = {
+				if = {
+					limit = { check_variable = { var = ms98_fl_sel value = 328 compare = equals } }
+					set_variable = { var = ms98_fl_f_328 value = 5 }
+					set_variable = { var = ms98_fl_nf_328 value = 4 }
+				}
+				else = {
+					set_variable = { var = ms98_fl_f_328 value = 1 }
+					set_variable = { var = ms98_fl_nf_328 value = 1 }
+				}
+			}
+		}
+		if = {
+			limit = { PRC = { check_variable = { var = ms98_fl_sel value = 328 compare = equals } } }
+			if = {
+				limit = { NOT = { is_controlled_by = PRC } }
+				PRC = { set_country_flag = ms98_fl_sel_enemy }
+			}
+			else_if = {
+				limit = { NOT = { is_fully_controlled_by = PRC } }
+				PRC = { set_country_flag = ms98_fl_sel_partial }
+			}
+		}
+	}
+	591 = {
+		if = {
+			limit = { has_dynamic_modifier = { modifier = ms98_flood_state_dm } }
+			set_temp_variable = { fl_d = ms98_flood_days_left }
+			PRC = {
+				add_to_variable = { var = ms98_flood_active_states value = 1 }
+				if = {
+					limit = { check_variable = { var = ms98_fl_sel value = 591 compare = equals } }
+					set_variable = { var = ms98_fl_f_591 value = 5 }
+					set_variable = { var = ms98_fl_nf_591 value = 4 }
+					set_variable = { var = ms98_fl_sel_days_left value = fl_d }
+					set_country_flag = ms98_fl_sel_flooded
+				}
+				else = {
+					set_variable = { var = ms98_fl_f_591 value = 3 }
+					set_variable = { var = ms98_fl_nf_591 value = 3 }
+				}
+			}
+		}
+		else_if = {
+			limit = { NOT = { is_fully_controlled_by = PRC } }
+			PRC = {
+				add_to_variable = { var = ms98_flood_target_count value = 1 }
+				if = {
+					limit = { check_variable = { var = ms98_fl_sel value = 0 compare = less_than_or_equals } }
+					set_variable = { var = ms98_fl_sel value = 591 }
+				}
+				if = {
+					limit = { check_variable = { var = ms98_fl_sel value = 591 compare = equals } }
+					set_variable = { var = ms98_fl_f_591 value = 4 }
+					set_variable = { var = ms98_fl_nf_591 value = 4 }
+					set_country_flag = ms98_fl_sel_deployable
+				}
+				else = {
+					set_variable = { var = ms98_fl_f_591 value = 2 }
+					set_variable = { var = ms98_fl_nf_591 value = 2 }
+				}
+			}
+		}
+		else = {
+			PRC = {
+				if = {
+					limit = { check_variable = { var = ms98_fl_sel value = 591 compare = equals } }
+					set_variable = { var = ms98_fl_f_591 value = 5 }
+					set_variable = { var = ms98_fl_nf_591 value = 4 }
+				}
+				else = {
+					set_variable = { var = ms98_fl_f_591 value = 1 }
+					set_variable = { var = ms98_fl_nf_591 value = 1 }
+				}
+			}
+		}
+		if = {
+			limit = { PRC = { check_variable = { var = ms98_fl_sel value = 591 compare = equals } } }
+			if = {
+				limit = { NOT = { is_controlled_by = PRC } }
+				PRC = { set_country_flag = ms98_fl_sel_enemy }
+			}
+			else_if = {
+				limit = { NOT = { is_fully_controlled_by = PRC } }
+				PRC = { set_country_flag = ms98_fl_sel_partial }
+			}
+		}
+	}
+	592 = {
+		if = {
+			limit = { has_dynamic_modifier = { modifier = ms98_flood_state_dm } }
+			set_temp_variable = { fl_d = ms98_flood_days_left }
+			PRC = {
+				add_to_variable = { var = ms98_flood_active_states value = 1 }
+				if = {
+					limit = { check_variable = { var = ms98_fl_sel value = 592 compare = equals } }
+					set_variable = { var = ms98_fl_f_592 value = 5 }
+					set_variable = { var = ms98_fl_nf_592 value = 4 }
+					set_variable = { var = ms98_fl_sel_days_left value = fl_d }
+					set_country_flag = ms98_fl_sel_flooded
+				}
+				else = {
+					set_variable = { var = ms98_fl_f_592 value = 3 }
+					set_variable = { var = ms98_fl_nf_592 value = 3 }
+				}
+			}
+		}
+		else_if = {
+			limit = { NOT = { is_fully_controlled_by = PRC } }
+			PRC = {
+				add_to_variable = { var = ms98_flood_target_count value = 1 }
+				if = {
+					limit = { check_variable = { var = ms98_fl_sel value = 0 compare = less_than_or_equals } }
+					set_variable = { var = ms98_fl_sel value = 592 }
+				}
+				if = {
+					limit = { check_variable = { var = ms98_fl_sel value = 592 compare = equals } }
+					set_variable = { var = ms98_fl_f_592 value = 4 }
+					set_variable = { var = ms98_fl_nf_592 value = 4 }
+					set_country_flag = ms98_fl_sel_deployable
+				}
+				else = {
+					set_variable = { var = ms98_fl_f_592 value = 2 }
+					set_variable = { var = ms98_fl_nf_592 value = 2 }
+				}
+			}
+		}
+		else = {
+			PRC = {
+				if = {
+					limit = { check_variable = { var = ms98_fl_sel value = 592 compare = equals } }
+					set_variable = { var = ms98_fl_f_592 value = 5 }
+					set_variable = { var = ms98_fl_nf_592 value = 4 }
+				}
+				else = {
+					set_variable = { var = ms98_fl_f_592 value = 1 }
+					set_variable = { var = ms98_fl_nf_592 value = 1 }
+				}
+			}
+		}
+		if = {
+			limit = { PRC = { check_variable = { var = ms98_fl_sel value = 592 compare = equals } } }
+			if = {
+				limit = { NOT = { is_controlled_by = PRC } }
+				PRC = { set_country_flag = ms98_fl_sel_enemy }
+			}
+			else_if = {
+				limit = { NOT = { is_fully_controlled_by = PRC } }
+				PRC = { set_country_flag = ms98_fl_sel_partial }
+			}
+		}
+	}
+	595 = {
+		if = {
+			limit = { has_dynamic_modifier = { modifier = ms98_flood_state_dm } }
+			set_temp_variable = { fl_d = ms98_flood_days_left }
+			PRC = {
+				add_to_variable = { var = ms98_flood_active_states value = 1 }
+				if = {
+					limit = { check_variable = { var = ms98_fl_sel value = 595 compare = equals } }
+					set_variable = { var = ms98_fl_f_595 value = 5 }
+					set_variable = { var = ms98_fl_nf_595 value = 4 }
+					set_variable = { var = ms98_fl_sel_days_left value = fl_d }
+					set_country_flag = ms98_fl_sel_flooded
+				}
+				else = {
+					set_variable = { var = ms98_fl_f_595 value = 3 }
+					set_variable = { var = ms98_fl_nf_595 value = 3 }
+				}
+			}
+		}
+		else_if = {
+			limit = { NOT = { is_fully_controlled_by = PRC } }
+			PRC = {
+				add_to_variable = { var = ms98_flood_target_count value = 1 }
+				if = {
+					limit = { check_variable = { var = ms98_fl_sel value = 0 compare = less_than_or_equals } }
+					set_variable = { var = ms98_fl_sel value = 595 }
+				}
+				if = {
+					limit = { check_variable = { var = ms98_fl_sel value = 595 compare = equals } }
+					set_variable = { var = ms98_fl_f_595 value = 4 }
+					set_variable = { var = ms98_fl_nf_595 value = 4 }
+					set_country_flag = ms98_fl_sel_deployable
+				}
+				else = {
+					set_variable = { var = ms98_fl_f_595 value = 2 }
+					set_variable = { var = ms98_fl_nf_595 value = 2 }
+				}
+			}
+		}
+		else = {
+			PRC = {
+				if = {
+					limit = { check_variable = { var = ms98_fl_sel value = 595 compare = equals } }
+					set_variable = { var = ms98_fl_f_595 value = 5 }
+					set_variable = { var = ms98_fl_nf_595 value = 4 }
+				}
+				else = {
+					set_variable = { var = ms98_fl_f_595 value = 1 }
+					set_variable = { var = ms98_fl_nf_595 value = 1 }
+				}
+			}
+		}
+		if = {
+			limit = { PRC = { check_variable = { var = ms98_fl_sel value = 595 compare = equals } } }
+			if = {
+				limit = { NOT = { is_controlled_by = PRC } }
+				PRC = { set_country_flag = ms98_fl_sel_enemy }
+			}
+			else_if = {
+				limit = { NOT = { is_fully_controlled_by = PRC } }
+				PRC = { set_country_flag = ms98_fl_sel_partial }
+			}
+		}
+	}
+	596 = {
+		if = {
+			limit = { has_dynamic_modifier = { modifier = ms98_flood_state_dm } }
+			set_temp_variable = { fl_d = ms98_flood_days_left }
+			PRC = {
+				add_to_variable = { var = ms98_flood_active_states value = 1 }
+				if = {
+					limit = { check_variable = { var = ms98_fl_sel value = 596 compare = equals } }
+					set_variable = { var = ms98_fl_f_596 value = 5 }
+					set_variable = { var = ms98_fl_nf_596 value = 4 }
+					set_variable = { var = ms98_fl_sel_days_left value = fl_d }
+					set_country_flag = ms98_fl_sel_flooded
+				}
+				else = {
+					set_variable = { var = ms98_fl_f_596 value = 3 }
+					set_variable = { var = ms98_fl_nf_596 value = 3 }
+				}
+			}
+		}
+		else_if = {
+			limit = { NOT = { is_fully_controlled_by = PRC } }
+			PRC = {
+				add_to_variable = { var = ms98_flood_target_count value = 1 }
+				if = {
+					limit = { check_variable = { var = ms98_fl_sel value = 0 compare = less_than_or_equals } }
+					set_variable = { var = ms98_fl_sel value = 596 }
+				}
+				if = {
+					limit = { check_variable = { var = ms98_fl_sel value = 596 compare = equals } }
+					set_variable = { var = ms98_fl_f_596 value = 4 }
+					set_variable = { var = ms98_fl_nf_596 value = 4 }
+					set_country_flag = ms98_fl_sel_deployable
+				}
+				else = {
+					set_variable = { var = ms98_fl_f_596 value = 2 }
+					set_variable = { var = ms98_fl_nf_596 value = 2 }
+				}
+			}
+		}
+		else = {
+			PRC = {
+				if = {
+					limit = { check_variable = { var = ms98_fl_sel value = 596 compare = equals } }
+					set_variable = { var = ms98_fl_f_596 value = 5 }
+					set_variable = { var = ms98_fl_nf_596 value = 4 }
+				}
+				else = {
+					set_variable = { var = ms98_fl_f_596 value = 1 }
+					set_variable = { var = ms98_fl_nf_596 value = 1 }
+				}
+			}
+		}
+		if = {
+			limit = { PRC = { check_variable = { var = ms98_fl_sel value = 596 compare = equals } } }
+			if = {
+				limit = { NOT = { is_controlled_by = PRC } }
+				PRC = { set_country_flag = ms98_fl_sel_enemy }
+			}
+			else_if = {
+				limit = { NOT = { is_fully_controlled_by = PRC } }
+				PRC = { set_country_flag = ms98_fl_sel_partial }
+			}
+		}
+	}
+	597 = {
+		if = {
+			limit = { has_dynamic_modifier = { modifier = ms98_flood_state_dm } }
+			set_temp_variable = { fl_d = ms98_flood_days_left }
+			PRC = {
+				add_to_variable = { var = ms98_flood_active_states value = 1 }
+				if = {
+					limit = { check_variable = { var = ms98_fl_sel value = 597 compare = equals } }
+					set_variable = { var = ms98_fl_f_597 value = 5 }
+					set_variable = { var = ms98_fl_nf_597 value = 4 }
+					set_variable = { var = ms98_fl_sel_days_left value = fl_d }
+					set_country_flag = ms98_fl_sel_flooded
+				}
+				else = {
+					set_variable = { var = ms98_fl_f_597 value = 3 }
+					set_variable = { var = ms98_fl_nf_597 value = 3 }
+				}
+			}
+		}
+		else_if = {
+			limit = { NOT = { is_fully_controlled_by = PRC } }
+			PRC = {
+				add_to_variable = { var = ms98_flood_target_count value = 1 }
+				if = {
+					limit = { check_variable = { var = ms98_fl_sel value = 0 compare = less_than_or_equals } }
+					set_variable = { var = ms98_fl_sel value = 597 }
+				}
+				if = {
+					limit = { check_variable = { var = ms98_fl_sel value = 597 compare = equals } }
+					set_variable = { var = ms98_fl_f_597 value = 4 }
+					set_variable = { var = ms98_fl_nf_597 value = 4 }
+					set_country_flag = ms98_fl_sel_deployable
+				}
+				else = {
+					set_variable = { var = ms98_fl_f_597 value = 2 }
+					set_variable = { var = ms98_fl_nf_597 value = 2 }
+				}
+			}
+		}
+		else = {
+			PRC = {
+				if = {
+					limit = { check_variable = { var = ms98_fl_sel value = 597 compare = equals } }
+					set_variable = { var = ms98_fl_f_597 value = 5 }
+					set_variable = { var = ms98_fl_nf_597 value = 4 }
+				}
+				else = {
+					set_variable = { var = ms98_fl_f_597 value = 1 }
+					set_variable = { var = ms98_fl_nf_597 value = 1 }
+				}
+			}
+		}
+		if = {
+			limit = { PRC = { check_variable = { var = ms98_fl_sel value = 597 compare = equals } } }
+			if = {
+				limit = { NOT = { is_controlled_by = PRC } }
+				PRC = { set_country_flag = ms98_fl_sel_enemy }
+			}
+			else_if = {
+				limit = { NOT = { is_fully_controlled_by = PRC } }
+				PRC = { set_country_flag = ms98_fl_sel_partial }
+			}
+		}
+	}
+	598 = {
+		if = {
+			limit = { has_dynamic_modifier = { modifier = ms98_flood_state_dm } }
+			set_temp_variable = { fl_d = ms98_flood_days_left }
+			PRC = {
+				add_to_variable = { var = ms98_flood_active_states value = 1 }
+				if = {
+					limit = { check_variable = { var = ms98_fl_sel value = 598 compare = equals } }
+					set_variable = { var = ms98_fl_f_598 value = 5 }
+					set_variable = { var = ms98_fl_nf_598 value = 4 }
+					set_variable = { var = ms98_fl_sel_days_left value = fl_d }
+					set_country_flag = ms98_fl_sel_flooded
+				}
+				else = {
+					set_variable = { var = ms98_fl_f_598 value = 3 }
+					set_variable = { var = ms98_fl_nf_598 value = 3 }
+				}
+			}
+		}
+		else_if = {
+			limit = { NOT = { is_fully_controlled_by = PRC } }
+			PRC = {
+				add_to_variable = { var = ms98_flood_target_count value = 1 }
+				if = {
+					limit = { check_variable = { var = ms98_fl_sel value = 0 compare = less_than_or_equals } }
+					set_variable = { var = ms98_fl_sel value = 598 }
+				}
+				if = {
+					limit = { check_variable = { var = ms98_fl_sel value = 598 compare = equals } }
+					set_variable = { var = ms98_fl_f_598 value = 4 }
+					set_variable = { var = ms98_fl_nf_598 value = 4 }
+					set_country_flag = ms98_fl_sel_deployable
+				}
+				else = {
+					set_variable = { var = ms98_fl_f_598 value = 2 }
+					set_variable = { var = ms98_fl_nf_598 value = 2 }
+				}
+			}
+		}
+		else = {
+			PRC = {
+				if = {
+					limit = { check_variable = { var = ms98_fl_sel value = 598 compare = equals } }
+					set_variable = { var = ms98_fl_f_598 value = 5 }
+					set_variable = { var = ms98_fl_nf_598 value = 4 }
+				}
+				else = {
+					set_variable = { var = ms98_fl_f_598 value = 1 }
+					set_variable = { var = ms98_fl_nf_598 value = 1 }
+				}
+			}
+		}
+		if = {
+			limit = { PRC = { check_variable = { var = ms98_fl_sel value = 598 compare = equals } } }
+			if = {
+				limit = { NOT = { is_controlled_by = PRC } }
+				PRC = { set_country_flag = ms98_fl_sel_enemy }
+			}
+			else_if = {
+				limit = { NOT = { is_fully_controlled_by = PRC } }
+				PRC = { set_country_flag = ms98_fl_sel_partial }
+			}
+		}
+	}
+	599 = {
+		if = {
+			limit = { has_dynamic_modifier = { modifier = ms98_flood_state_dm } }
+			set_temp_variable = { fl_d = ms98_flood_days_left }
+			PRC = {
+				add_to_variable = { var = ms98_flood_active_states value = 1 }
+				if = {
+					limit = { check_variable = { var = ms98_fl_sel value = 599 compare = equals } }
+					set_variable = { var = ms98_fl_f_599 value = 5 }
+					set_variable = { var = ms98_fl_nf_599 value = 4 }
+					set_variable = { var = ms98_fl_sel_days_left value = fl_d }
+					set_country_flag = ms98_fl_sel_flooded
+				}
+				else = {
+					set_variable = { var = ms98_fl_f_599 value = 3 }
+					set_variable = { var = ms98_fl_nf_599 value = 3 }
+				}
+			}
+		}
+		else_if = {
+			limit = { NOT = { is_fully_controlled_by = PRC } }
+			PRC = {
+				add_to_variable = { var = ms98_flood_target_count value = 1 }
+				if = {
+					limit = { check_variable = { var = ms98_fl_sel value = 0 compare = less_than_or_equals } }
+					set_variable = { var = ms98_fl_sel value = 599 }
+				}
+				if = {
+					limit = { check_variable = { var = ms98_fl_sel value = 599 compare = equals } }
+					set_variable = { var = ms98_fl_f_599 value = 4 }
+					set_variable = { var = ms98_fl_nf_599 value = 4 }
+					set_country_flag = ms98_fl_sel_deployable
+				}
+				else = {
+					set_variable = { var = ms98_fl_f_599 value = 2 }
+					set_variable = { var = ms98_fl_nf_599 value = 2 }
+				}
+			}
+		}
+		else = {
+			PRC = {
+				if = {
+					limit = { check_variable = { var = ms98_fl_sel value = 599 compare = equals } }
+					set_variable = { var = ms98_fl_f_599 value = 5 }
+					set_variable = { var = ms98_fl_nf_599 value = 4 }
+				}
+				else = {
+					set_variable = { var = ms98_fl_f_599 value = 1 }
+					set_variable = { var = ms98_fl_nf_599 value = 1 }
+				}
+			}
+		}
+		if = {
+			limit = { PRC = { check_variable = { var = ms98_fl_sel value = 599 compare = equals } } }
+			if = {
+				limit = { NOT = { is_controlled_by = PRC } }
+				PRC = { set_country_flag = ms98_fl_sel_enemy }
+			}
+			else_if = {
+				limit = { NOT = { is_fully_controlled_by = PRC } }
+				PRC = { set_country_flag = ms98_fl_sel_partial }
+			}
+		}
+	}
+	600 = {
+		if = {
+			limit = { has_dynamic_modifier = { modifier = ms98_flood_state_dm } }
+			set_temp_variable = { fl_d = ms98_flood_days_left }
+			PRC = {
+				add_to_variable = { var = ms98_flood_active_states value = 1 }
+				if = {
+					limit = { check_variable = { var = ms98_fl_sel value = 600 compare = equals } }
+					set_variable = { var = ms98_fl_f_600 value = 5 }
+					set_variable = { var = ms98_fl_nf_600 value = 4 }
+					set_variable = { var = ms98_fl_sel_days_left value = fl_d }
+					set_country_flag = ms98_fl_sel_flooded
+				}
+				else = {
+					set_variable = { var = ms98_fl_f_600 value = 3 }
+					set_variable = { var = ms98_fl_nf_600 value = 3 }
+				}
+			}
+		}
+		else_if = {
+			limit = { NOT = { is_fully_controlled_by = PRC } }
+			PRC = {
+				add_to_variable = { var = ms98_flood_target_count value = 1 }
+				if = {
+					limit = { check_variable = { var = ms98_fl_sel value = 0 compare = less_than_or_equals } }
+					set_variable = { var = ms98_fl_sel value = 600 }
+				}
+				if = {
+					limit = { check_variable = { var = ms98_fl_sel value = 600 compare = equals } }
+					set_variable = { var = ms98_fl_f_600 value = 4 }
+					set_variable = { var = ms98_fl_nf_600 value = 4 }
+					set_country_flag = ms98_fl_sel_deployable
+				}
+				else = {
+					set_variable = { var = ms98_fl_f_600 value = 2 }
+					set_variable = { var = ms98_fl_nf_600 value = 2 }
+				}
+			}
+		}
+		else = {
+			PRC = {
+				if = {
+					limit = { check_variable = { var = ms98_fl_sel value = 600 compare = equals } }
+					set_variable = { var = ms98_fl_f_600 value = 5 }
+					set_variable = { var = ms98_fl_nf_600 value = 4 }
+				}
+				else = {
+					set_variable = { var = ms98_fl_f_600 value = 1 }
+					set_variable = { var = ms98_fl_nf_600 value = 1 }
+				}
+			}
+		}
+		if = {
+			limit = { PRC = { check_variable = { var = ms98_fl_sel value = 600 compare = equals } } }
+			if = {
+				limit = { NOT = { is_controlled_by = PRC } }
+				PRC = { set_country_flag = ms98_fl_sel_enemy }
+			}
+			else_if = {
+				limit = { NOT = { is_fully_controlled_by = PRC } }
+				PRC = { set_country_flag = ms98_fl_sel_partial }
+			}
+		}
+	}
+	602 = {
+		if = {
+			limit = { has_dynamic_modifier = { modifier = ms98_flood_state_dm } }
+			set_temp_variable = { fl_d = ms98_flood_days_left }
+			PRC = {
+				add_to_variable = { var = ms98_flood_active_states value = 1 }
+				if = {
+					limit = { check_variable = { var = ms98_fl_sel value = 602 compare = equals } }
+					set_variable = { var = ms98_fl_f_602 value = 5 }
+					set_variable = { var = ms98_fl_nf_602 value = 4 }
+					set_variable = { var = ms98_fl_sel_days_left value = fl_d }
+					set_country_flag = ms98_fl_sel_flooded
+				}
+				else = {
+					set_variable = { var = ms98_fl_f_602 value = 3 }
+					set_variable = { var = ms98_fl_nf_602 value = 3 }
+				}
+			}
+		}
+		else_if = {
+			limit = { NOT = { is_fully_controlled_by = PRC } }
+			PRC = {
+				add_to_variable = { var = ms98_flood_target_count value = 1 }
+				if = {
+					limit = { check_variable = { var = ms98_fl_sel value = 0 compare = less_than_or_equals } }
+					set_variable = { var = ms98_fl_sel value = 602 }
+				}
+				if = {
+					limit = { check_variable = { var = ms98_fl_sel value = 602 compare = equals } }
+					set_variable = { var = ms98_fl_f_602 value = 4 }
+					set_variable = { var = ms98_fl_nf_602 value = 4 }
+					set_country_flag = ms98_fl_sel_deployable
+				}
+				else = {
+					set_variable = { var = ms98_fl_f_602 value = 2 }
+					set_variable = { var = ms98_fl_nf_602 value = 2 }
+				}
+			}
+		}
+		else = {
+			PRC = {
+				if = {
+					limit = { check_variable = { var = ms98_fl_sel value = 602 compare = equals } }
+					set_variable = { var = ms98_fl_f_602 value = 5 }
+					set_variable = { var = ms98_fl_nf_602 value = 4 }
+				}
+				else = {
+					set_variable = { var = ms98_fl_f_602 value = 1 }
+					set_variable = { var = ms98_fl_nf_602 value = 1 }
+				}
+			}
+		}
+		if = {
+			limit = { PRC = { check_variable = { var = ms98_fl_sel value = 602 compare = equals } } }
+			if = {
+				limit = { NOT = { is_controlled_by = PRC } }
+				PRC = { set_country_flag = ms98_fl_sel_enemy }
+			}
+			else_if = {
+				limit = { NOT = { is_fully_controlled_by = PRC } }
+				PRC = { set_country_flag = ms98_fl_sel_partial }
+			}
+		}
+	}
+	603 = {
+		if = {
+			limit = { has_dynamic_modifier = { modifier = ms98_flood_state_dm } }
+			set_temp_variable = { fl_d = ms98_flood_days_left }
+			PRC = {
+				add_to_variable = { var = ms98_flood_active_states value = 1 }
+				if = {
+					limit = { check_variable = { var = ms98_fl_sel value = 603 compare = equals } }
+					set_variable = { var = ms98_fl_f_603 value = 5 }
+					set_variable = { var = ms98_fl_nf_603 value = 4 }
+					set_variable = { var = ms98_fl_sel_days_left value = fl_d }
+					set_country_flag = ms98_fl_sel_flooded
+				}
+				else = {
+					set_variable = { var = ms98_fl_f_603 value = 3 }
+					set_variable = { var = ms98_fl_nf_603 value = 3 }
+				}
+			}
+		}
+		else_if = {
+			limit = { NOT = { is_fully_controlled_by = PRC } }
+			PRC = {
+				add_to_variable = { var = ms98_flood_target_count value = 1 }
+				if = {
+					limit = { check_variable = { var = ms98_fl_sel value = 0 compare = less_than_or_equals } }
+					set_variable = { var = ms98_fl_sel value = 603 }
+				}
+				if = {
+					limit = { check_variable = { var = ms98_fl_sel value = 603 compare = equals } }
+					set_variable = { var = ms98_fl_f_603 value = 4 }
+					set_variable = { var = ms98_fl_nf_603 value = 4 }
+					set_country_flag = ms98_fl_sel_deployable
+				}
+				else = {
+					set_variable = { var = ms98_fl_f_603 value = 2 }
+					set_variable = { var = ms98_fl_nf_603 value = 2 }
+				}
+			}
+		}
+		else = {
+			PRC = {
+				if = {
+					limit = { check_variable = { var = ms98_fl_sel value = 603 compare = equals } }
+					set_variable = { var = ms98_fl_f_603 value = 5 }
+					set_variable = { var = ms98_fl_nf_603 value = 4 }
+				}
+				else = {
+					set_variable = { var = ms98_fl_f_603 value = 1 }
+					set_variable = { var = ms98_fl_nf_603 value = 1 }
+				}
+			}
+		}
+		if = {
+			limit = { PRC = { check_variable = { var = ms98_fl_sel value = 603 compare = equals } } }
+			if = {
+				limit = { NOT = { is_controlled_by = PRC } }
+				PRC = { set_country_flag = ms98_fl_sel_enemy }
+			}
+			else_if = {
+				limit = { NOT = { is_fully_controlled_by = PRC } }
+				PRC = { set_country_flag = ms98_fl_sel_partial }
+			}
+		}
+	}
+	604 = {
+		if = {
+			limit = { has_dynamic_modifier = { modifier = ms98_flood_state_dm } }
+			set_temp_variable = { fl_d = ms98_flood_days_left }
+			PRC = {
+				add_to_variable = { var = ms98_flood_active_states value = 1 }
+				if = {
+					limit = { check_variable = { var = ms98_fl_sel value = 604 compare = equals } }
+					set_variable = { var = ms98_fl_f_604 value = 5 }
+					set_variable = { var = ms98_fl_nf_604 value = 4 }
+					set_variable = { var = ms98_fl_sel_days_left value = fl_d }
+					set_country_flag = ms98_fl_sel_flooded
+				}
+				else = {
+					set_variable = { var = ms98_fl_f_604 value = 3 }
+					set_variable = { var = ms98_fl_nf_604 value = 3 }
+				}
+			}
+		}
+		else_if = {
+			limit = { NOT = { is_fully_controlled_by = PRC } }
+			PRC = {
+				add_to_variable = { var = ms98_flood_target_count value = 1 }
+				if = {
+					limit = { check_variable = { var = ms98_fl_sel value = 0 compare = less_than_or_equals } }
+					set_variable = { var = ms98_fl_sel value = 604 }
+				}
+				if = {
+					limit = { check_variable = { var = ms98_fl_sel value = 604 compare = equals } }
+					set_variable = { var = ms98_fl_f_604 value = 4 }
+					set_variable = { var = ms98_fl_nf_604 value = 4 }
+					set_country_flag = ms98_fl_sel_deployable
+				}
+				else = {
+					set_variable = { var = ms98_fl_f_604 value = 2 }
+					set_variable = { var = ms98_fl_nf_604 value = 2 }
+				}
+			}
+		}
+		else = {
+			PRC = {
+				if = {
+					limit = { check_variable = { var = ms98_fl_sel value = 604 compare = equals } }
+					set_variable = { var = ms98_fl_f_604 value = 5 }
+					set_variable = { var = ms98_fl_nf_604 value = 4 }
+				}
+				else = {
+					set_variable = { var = ms98_fl_f_604 value = 1 }
+					set_variable = { var = ms98_fl_nf_604 value = 1 }
+				}
+			}
+		}
+		if = {
+			limit = { PRC = { check_variable = { var = ms98_fl_sel value = 604 compare = equals } } }
+			if = {
+				limit = { NOT = { is_controlled_by = PRC } }
+				PRC = { set_country_flag = ms98_fl_sel_enemy }
+			}
+			else_if = {
+				limit = { NOT = { is_fully_controlled_by = PRC } }
+				PRC = { set_country_flag = ms98_fl_sel_partial }
+			}
+		}
+	}
+	605 = {
+		if = {
+			limit = { has_dynamic_modifier = { modifier = ms98_flood_state_dm } }
+			set_temp_variable = { fl_d = ms98_flood_days_left }
+			PRC = {
+				add_to_variable = { var = ms98_flood_active_states value = 1 }
+				if = {
+					limit = { check_variable = { var = ms98_fl_sel value = 605 compare = equals } }
+					set_variable = { var = ms98_fl_f_605 value = 5 }
+					set_variable = { var = ms98_fl_nf_605 value = 4 }
+					set_variable = { var = ms98_fl_sel_days_left value = fl_d }
+					set_country_flag = ms98_fl_sel_flooded
+				}
+				else = {
+					set_variable = { var = ms98_fl_f_605 value = 3 }
+					set_variable = { var = ms98_fl_nf_605 value = 3 }
+				}
+			}
+		}
+		else_if = {
+			limit = { NOT = { is_fully_controlled_by = PRC } }
+			PRC = {
+				add_to_variable = { var = ms98_flood_target_count value = 1 }
+				if = {
+					limit = { check_variable = { var = ms98_fl_sel value = 0 compare = less_than_or_equals } }
+					set_variable = { var = ms98_fl_sel value = 605 }
+				}
+				if = {
+					limit = { check_variable = { var = ms98_fl_sel value = 605 compare = equals } }
+					set_variable = { var = ms98_fl_f_605 value = 4 }
+					set_variable = { var = ms98_fl_nf_605 value = 4 }
+					set_country_flag = ms98_fl_sel_deployable
+				}
+				else = {
+					set_variable = { var = ms98_fl_f_605 value = 2 }
+					set_variable = { var = ms98_fl_nf_605 value = 2 }
+				}
+			}
+		}
+		else = {
+			PRC = {
+				if = {
+					limit = { check_variable = { var = ms98_fl_sel value = 605 compare = equals } }
+					set_variable = { var = ms98_fl_f_605 value = 5 }
+					set_variable = { var = ms98_fl_nf_605 value = 4 }
+				}
+				else = {
+					set_variable = { var = ms98_fl_f_605 value = 1 }
+					set_variable = { var = ms98_fl_nf_605 value = 1 }
+				}
+			}
+		}
+		if = {
+			limit = { PRC = { check_variable = { var = ms98_fl_sel value = 605 compare = equals } } }
+			if = {
+				limit = { NOT = { is_controlled_by = PRC } }
+				PRC = { set_country_flag = ms98_fl_sel_enemy }
+			}
+			else_if = {
+				limit = { NOT = { is_fully_controlled_by = PRC } }
+				PRC = { set_country_flag = ms98_fl_sel_partial }
+			}
+		}
+	}
+	606 = {
+		if = {
+			limit = { has_dynamic_modifier = { modifier = ms98_flood_state_dm } }
+			set_temp_variable = { fl_d = ms98_flood_days_left }
+			PRC = {
+				add_to_variable = { var = ms98_flood_active_states value = 1 }
+				if = {
+					limit = { check_variable = { var = ms98_fl_sel value = 606 compare = equals } }
+					set_variable = { var = ms98_fl_f_606 value = 5 }
+					set_variable = { var = ms98_fl_nf_606 value = 4 }
+					set_variable = { var = ms98_fl_sel_days_left value = fl_d }
+					set_country_flag = ms98_fl_sel_flooded
+				}
+				else = {
+					set_variable = { var = ms98_fl_f_606 value = 3 }
+					set_variable = { var = ms98_fl_nf_606 value = 3 }
+				}
+			}
+		}
+		else_if = {
+			limit = { NOT = { is_fully_controlled_by = PRC } }
+			PRC = {
+				add_to_variable = { var = ms98_flood_target_count value = 1 }
+				if = {
+					limit = { check_variable = { var = ms98_fl_sel value = 0 compare = less_than_or_equals } }
+					set_variable = { var = ms98_fl_sel value = 606 }
+				}
+				if = {
+					limit = { check_variable = { var = ms98_fl_sel value = 606 compare = equals } }
+					set_variable = { var = ms98_fl_f_606 value = 4 }
+					set_variable = { var = ms98_fl_nf_606 value = 4 }
+					set_country_flag = ms98_fl_sel_deployable
+				}
+				else = {
+					set_variable = { var = ms98_fl_f_606 value = 2 }
+					set_variable = { var = ms98_fl_nf_606 value = 2 }
+				}
+			}
+		}
+		else = {
+			PRC = {
+				if = {
+					limit = { check_variable = { var = ms98_fl_sel value = 606 compare = equals } }
+					set_variable = { var = ms98_fl_f_606 value = 5 }
+					set_variable = { var = ms98_fl_nf_606 value = 4 }
+				}
+				else = {
+					set_variable = { var = ms98_fl_f_606 value = 1 }
+					set_variable = { var = ms98_fl_nf_606 value = 1 }
+				}
+			}
+		}
+		if = {
+			limit = { PRC = { check_variable = { var = ms98_fl_sel value = 606 compare = equals } } }
+			if = {
+				limit = { NOT = { is_controlled_by = PRC } }
+				PRC = { set_country_flag = ms98_fl_sel_enemy }
+			}
+			else_if = {
+				limit = { NOT = { is_fully_controlled_by = PRC } }
+				PRC = { set_country_flag = ms98_fl_sel_partial }
+			}
+		}
+	}
+	607 = {
+		if = {
+			limit = { has_dynamic_modifier = { modifier = ms98_flood_state_dm } }
+			set_temp_variable = { fl_d = ms98_flood_days_left }
+			PRC = {
+				add_to_variable = { var = ms98_flood_active_states value = 1 }
+				if = {
+					limit = { check_variable = { var = ms98_fl_sel value = 607 compare = equals } }
+					set_variable = { var = ms98_fl_f_607 value = 5 }
+					set_variable = { var = ms98_fl_nf_607 value = 4 }
+					set_variable = { var = ms98_fl_sel_days_left value = fl_d }
+					set_country_flag = ms98_fl_sel_flooded
+				}
+				else = {
+					set_variable = { var = ms98_fl_f_607 value = 3 }
+					set_variable = { var = ms98_fl_nf_607 value = 3 }
+				}
+			}
+		}
+		else_if = {
+			limit = { NOT = { is_fully_controlled_by = PRC } }
+			PRC = {
+				add_to_variable = { var = ms98_flood_target_count value = 1 }
+				if = {
+					limit = { check_variable = { var = ms98_fl_sel value = 0 compare = less_than_or_equals } }
+					set_variable = { var = ms98_fl_sel value = 607 }
+				}
+				if = {
+					limit = { check_variable = { var = ms98_fl_sel value = 607 compare = equals } }
+					set_variable = { var = ms98_fl_f_607 value = 4 }
+					set_variable = { var = ms98_fl_nf_607 value = 4 }
+					set_country_flag = ms98_fl_sel_deployable
+				}
+				else = {
+					set_variable = { var = ms98_fl_f_607 value = 2 }
+					set_variable = { var = ms98_fl_nf_607 value = 2 }
+				}
+			}
+		}
+		else = {
+			PRC = {
+				if = {
+					limit = { check_variable = { var = ms98_fl_sel value = 607 compare = equals } }
+					set_variable = { var = ms98_fl_f_607 value = 5 }
+					set_variable = { var = ms98_fl_nf_607 value = 4 }
+				}
+				else = {
+					set_variable = { var = ms98_fl_f_607 value = 1 }
+					set_variable = { var = ms98_fl_nf_607 value = 1 }
+				}
+			}
+		}
+		if = {
+			limit = { PRC = { check_variable = { var = ms98_fl_sel value = 607 compare = equals } } }
+			if = {
+				limit = { NOT = { is_controlled_by = PRC } }
+				PRC = { set_country_flag = ms98_fl_sel_enemy }
+			}
+			else_if = {
+				limit = { NOT = { is_fully_controlled_by = PRC } }
+				PRC = { set_country_flag = ms98_fl_sel_partial }
+			}
+		}
+	}
+	608 = {
+		if = {
+			limit = { has_dynamic_modifier = { modifier = ms98_flood_state_dm } }
+			set_temp_variable = { fl_d = ms98_flood_days_left }
+			PRC = {
+				add_to_variable = { var = ms98_flood_active_states value = 1 }
+				if = {
+					limit = { check_variable = { var = ms98_fl_sel value = 608 compare = equals } }
+					set_variable = { var = ms98_fl_f_608 value = 5 }
+					set_variable = { var = ms98_fl_nf_608 value = 4 }
+					set_variable = { var = ms98_fl_sel_days_left value = fl_d }
+					set_country_flag = ms98_fl_sel_flooded
+				}
+				else = {
+					set_variable = { var = ms98_fl_f_608 value = 3 }
+					set_variable = { var = ms98_fl_nf_608 value = 3 }
+				}
+			}
+		}
+		else_if = {
+			limit = { NOT = { is_fully_controlled_by = PRC } }
+			PRC = {
+				add_to_variable = { var = ms98_flood_target_count value = 1 }
+				if = {
+					limit = { check_variable = { var = ms98_fl_sel value = 0 compare = less_than_or_equals } }
+					set_variable = { var = ms98_fl_sel value = 608 }
+				}
+				if = {
+					limit = { check_variable = { var = ms98_fl_sel value = 608 compare = equals } }
+					set_variable = { var = ms98_fl_f_608 value = 4 }
+					set_variable = { var = ms98_fl_nf_608 value = 4 }
+					set_country_flag = ms98_fl_sel_deployable
+				}
+				else = {
+					set_variable = { var = ms98_fl_f_608 value = 2 }
+					set_variable = { var = ms98_fl_nf_608 value = 2 }
+				}
+			}
+		}
+		else = {
+			PRC = {
+				if = {
+					limit = { check_variable = { var = ms98_fl_sel value = 608 compare = equals } }
+					set_variable = { var = ms98_fl_f_608 value = 5 }
+					set_variable = { var = ms98_fl_nf_608 value = 4 }
+				}
+				else = {
+					set_variable = { var = ms98_fl_f_608 value = 1 }
+					set_variable = { var = ms98_fl_nf_608 value = 1 }
+				}
+			}
+		}
+		if = {
+			limit = { PRC = { check_variable = { var = ms98_fl_sel value = 608 compare = equals } } }
+			if = {
+				limit = { NOT = { is_controlled_by = PRC } }
+				PRC = { set_country_flag = ms98_fl_sel_enemy }
+			}
+			else_if = {
+				limit = { NOT = { is_fully_controlled_by = PRC } }
+				PRC = { set_country_flag = ms98_fl_sel_partial }
+			}
+		}
+	}
+	609 = {
+		if = {
+			limit = { has_dynamic_modifier = { modifier = ms98_flood_state_dm } }
+			set_temp_variable = { fl_d = ms98_flood_days_left }
+			PRC = {
+				add_to_variable = { var = ms98_flood_active_states value = 1 }
+				if = {
+					limit = { check_variable = { var = ms98_fl_sel value = 609 compare = equals } }
+					set_variable = { var = ms98_fl_f_609 value = 5 }
+					set_variable = { var = ms98_fl_nf_609 value = 4 }
+					set_variable = { var = ms98_fl_sel_days_left value = fl_d }
+					set_country_flag = ms98_fl_sel_flooded
+				}
+				else = {
+					set_variable = { var = ms98_fl_f_609 value = 3 }
+					set_variable = { var = ms98_fl_nf_609 value = 3 }
+				}
+			}
+		}
+		else_if = {
+			limit = { NOT = { is_fully_controlled_by = PRC } }
+			PRC = {
+				add_to_variable = { var = ms98_flood_target_count value = 1 }
+				if = {
+					limit = { check_variable = { var = ms98_fl_sel value = 0 compare = less_than_or_equals } }
+					set_variable = { var = ms98_fl_sel value = 609 }
+				}
+				if = {
+					limit = { check_variable = { var = ms98_fl_sel value = 609 compare = equals } }
+					set_variable = { var = ms98_fl_f_609 value = 4 }
+					set_variable = { var = ms98_fl_nf_609 value = 4 }
+					set_country_flag = ms98_fl_sel_deployable
+				}
+				else = {
+					set_variable = { var = ms98_fl_f_609 value = 2 }
+					set_variable = { var = ms98_fl_nf_609 value = 2 }
+				}
+			}
+		}
+		else = {
+			PRC = {
+				if = {
+					limit = { check_variable = { var = ms98_fl_sel value = 609 compare = equals } }
+					set_variable = { var = ms98_fl_f_609 value = 5 }
+					set_variable = { var = ms98_fl_nf_609 value = 4 }
+				}
+				else = {
+					set_variable = { var = ms98_fl_f_609 value = 1 }
+					set_variable = { var = ms98_fl_nf_609 value = 1 }
+				}
+			}
+		}
+		if = {
+			limit = { PRC = { check_variable = { var = ms98_fl_sel value = 609 compare = equals } } }
+			if = {
+				limit = { NOT = { is_controlled_by = PRC } }
+				PRC = { set_country_flag = ms98_fl_sel_enemy }
+			}
+			else_if = {
+				limit = { NOT = { is_fully_controlled_by = PRC } }
+				PRC = { set_country_flag = ms98_fl_sel_partial }
+			}
+		}
+	}
+	613 = {
+		if = {
+			limit = { has_dynamic_modifier = { modifier = ms98_flood_state_dm } }
+			set_temp_variable = { fl_d = ms98_flood_days_left }
+			PRC = {
+				add_to_variable = { var = ms98_flood_active_states value = 1 }
+				if = {
+					limit = { check_variable = { var = ms98_fl_sel value = 613 compare = equals } }
+					set_variable = { var = ms98_fl_f_613 value = 5 }
+					set_variable = { var = ms98_fl_nf_613 value = 4 }
+					set_variable = { var = ms98_fl_sel_days_left value = fl_d }
+					set_country_flag = ms98_fl_sel_flooded
+				}
+				else = {
+					set_variable = { var = ms98_fl_f_613 value = 3 }
+					set_variable = { var = ms98_fl_nf_613 value = 3 }
+				}
+			}
+		}
+		else_if = {
+			limit = { NOT = { is_fully_controlled_by = PRC } }
+			PRC = {
+				add_to_variable = { var = ms98_flood_target_count value = 1 }
+				if = {
+					limit = { check_variable = { var = ms98_fl_sel value = 0 compare = less_than_or_equals } }
+					set_variable = { var = ms98_fl_sel value = 613 }
+				}
+				if = {
+					limit = { check_variable = { var = ms98_fl_sel value = 613 compare = equals } }
+					set_variable = { var = ms98_fl_f_613 value = 4 }
+					set_variable = { var = ms98_fl_nf_613 value = 4 }
+					set_country_flag = ms98_fl_sel_deployable
+				}
+				else = {
+					set_variable = { var = ms98_fl_f_613 value = 2 }
+					set_variable = { var = ms98_fl_nf_613 value = 2 }
+				}
+			}
+		}
+		else = {
+			PRC = {
+				if = {
+					limit = { check_variable = { var = ms98_fl_sel value = 613 compare = equals } }
+					set_variable = { var = ms98_fl_f_613 value = 5 }
+					set_variable = { var = ms98_fl_nf_613 value = 4 }
+				}
+				else = {
+					set_variable = { var = ms98_fl_f_613 value = 1 }
+					set_variable = { var = ms98_fl_nf_613 value = 1 }
+				}
+			}
+		}
+		if = {
+			limit = { PRC = { check_variable = { var = ms98_fl_sel value = 613 compare = equals } } }
+			if = {
+				limit = { NOT = { is_controlled_by = PRC } }
+				PRC = { set_country_flag = ms98_fl_sel_enemy }
+			}
+			else_if = {
+				limit = { NOT = { is_fully_controlled_by = PRC } }
+				PRC = { set_country_flag = ms98_fl_sel_partial }
+			}
+		}
+	}
+	614 = {
+		if = {
+			limit = { has_dynamic_modifier = { modifier = ms98_flood_state_dm } }
+			set_temp_variable = { fl_d = ms98_flood_days_left }
+			PRC = {
+				add_to_variable = { var = ms98_flood_active_states value = 1 }
+				if = {
+					limit = { check_variable = { var = ms98_fl_sel value = 614 compare = equals } }
+					set_variable = { var = ms98_fl_f_614 value = 5 }
+					set_variable = { var = ms98_fl_nf_614 value = 4 }
+					set_variable = { var = ms98_fl_sel_days_left value = fl_d }
+					set_country_flag = ms98_fl_sel_flooded
+				}
+				else = {
+					set_variable = { var = ms98_fl_f_614 value = 3 }
+					set_variable = { var = ms98_fl_nf_614 value = 3 }
+				}
+			}
+		}
+		else_if = {
+			limit = { NOT = { is_fully_controlled_by = PRC } }
+			PRC = {
+				add_to_variable = { var = ms98_flood_target_count value = 1 }
+				if = {
+					limit = { check_variable = { var = ms98_fl_sel value = 0 compare = less_than_or_equals } }
+					set_variable = { var = ms98_fl_sel value = 614 }
+				}
+				if = {
+					limit = { check_variable = { var = ms98_fl_sel value = 614 compare = equals } }
+					set_variable = { var = ms98_fl_f_614 value = 4 }
+					set_variable = { var = ms98_fl_nf_614 value = 4 }
+					set_country_flag = ms98_fl_sel_deployable
+				}
+				else = {
+					set_variable = { var = ms98_fl_f_614 value = 2 }
+					set_variable = { var = ms98_fl_nf_614 value = 2 }
+				}
+			}
+		}
+		else = {
+			PRC = {
+				if = {
+					limit = { check_variable = { var = ms98_fl_sel value = 614 compare = equals } }
+					set_variable = { var = ms98_fl_f_614 value = 5 }
+					set_variable = { var = ms98_fl_nf_614 value = 4 }
+				}
+				else = {
+					set_variable = { var = ms98_fl_f_614 value = 1 }
+					set_variable = { var = ms98_fl_nf_614 value = 1 }
+				}
+			}
+		}
+		if = {
+			limit = { PRC = { check_variable = { var = ms98_fl_sel value = 614 compare = equals } } }
+			if = {
+				limit = { NOT = { is_controlled_by = PRC } }
+				PRC = { set_country_flag = ms98_fl_sel_enemy }
+			}
+			else_if = {
+				limit = { NOT = { is_fully_controlled_by = PRC } }
+				PRC = { set_country_flag = ms98_fl_sel_partial }
+			}
+		}
+	}
+	615 = {
+		if = {
+			limit = { has_dynamic_modifier = { modifier = ms98_flood_state_dm } }
+			set_temp_variable = { fl_d = ms98_flood_days_left }
+			PRC = {
+				add_to_variable = { var = ms98_flood_active_states value = 1 }
+				if = {
+					limit = { check_variable = { var = ms98_fl_sel value = 615 compare = equals } }
+					set_variable = { var = ms98_fl_f_615 value = 5 }
+					set_variable = { var = ms98_fl_nf_615 value = 4 }
+					set_variable = { var = ms98_fl_sel_days_left value = fl_d }
+					set_country_flag = ms98_fl_sel_flooded
+				}
+				else = {
+					set_variable = { var = ms98_fl_f_615 value = 3 }
+					set_variable = { var = ms98_fl_nf_615 value = 3 }
+				}
+			}
+		}
+		else_if = {
+			limit = { NOT = { is_fully_controlled_by = PRC } }
+			PRC = {
+				add_to_variable = { var = ms98_flood_target_count value = 1 }
+				if = {
+					limit = { check_variable = { var = ms98_fl_sel value = 0 compare = less_than_or_equals } }
+					set_variable = { var = ms98_fl_sel value = 615 }
+				}
+				if = {
+					limit = { check_variable = { var = ms98_fl_sel value = 615 compare = equals } }
+					set_variable = { var = ms98_fl_f_615 value = 4 }
+					set_variable = { var = ms98_fl_nf_615 value = 4 }
+					set_country_flag = ms98_fl_sel_deployable
+				}
+				else = {
+					set_variable = { var = ms98_fl_f_615 value = 2 }
+					set_variable = { var = ms98_fl_nf_615 value = 2 }
+				}
+			}
+		}
+		else = {
+			PRC = {
+				if = {
+					limit = { check_variable = { var = ms98_fl_sel value = 615 compare = equals } }
+					set_variable = { var = ms98_fl_f_615 value = 5 }
+					set_variable = { var = ms98_fl_nf_615 value = 4 }
+				}
+				else = {
+					set_variable = { var = ms98_fl_f_615 value = 1 }
+					set_variable = { var = ms98_fl_nf_615 value = 1 }
+				}
+			}
+		}
+		if = {
+			limit = { PRC = { check_variable = { var = ms98_fl_sel value = 615 compare = equals } } }
+			if = {
+				limit = { NOT = { is_controlled_by = PRC } }
+				PRC = { set_country_flag = ms98_fl_sel_enemy }
+			}
+			else_if = {
+				limit = { NOT = { is_fully_controlled_by = PRC } }
+				PRC = { set_country_flag = ms98_fl_sel_partial }
+			}
+		}
+	}
+	616 = {
+		if = {
+			limit = { has_dynamic_modifier = { modifier = ms98_flood_state_dm } }
+			set_temp_variable = { fl_d = ms98_flood_days_left }
+			PRC = {
+				add_to_variable = { var = ms98_flood_active_states value = 1 }
+				if = {
+					limit = { check_variable = { var = ms98_fl_sel value = 616 compare = equals } }
+					set_variable = { var = ms98_fl_f_616 value = 5 }
+					set_variable = { var = ms98_fl_nf_616 value = 4 }
+					set_variable = { var = ms98_fl_sel_days_left value = fl_d }
+					set_country_flag = ms98_fl_sel_flooded
+				}
+				else = {
+					set_variable = { var = ms98_fl_f_616 value = 3 }
+					set_variable = { var = ms98_fl_nf_616 value = 3 }
+				}
+			}
+		}
+		else_if = {
+			limit = { NOT = { is_fully_controlled_by = PRC } }
+			PRC = {
+				add_to_variable = { var = ms98_flood_target_count value = 1 }
+				if = {
+					limit = { check_variable = { var = ms98_fl_sel value = 0 compare = less_than_or_equals } }
+					set_variable = { var = ms98_fl_sel value = 616 }
+				}
+				if = {
+					limit = { check_variable = { var = ms98_fl_sel value = 616 compare = equals } }
+					set_variable = { var = ms98_fl_f_616 value = 4 }
+					set_variable = { var = ms98_fl_nf_616 value = 4 }
+					set_country_flag = ms98_fl_sel_deployable
+				}
+				else = {
+					set_variable = { var = ms98_fl_f_616 value = 2 }
+					set_variable = { var = ms98_fl_nf_616 value = 2 }
+				}
+			}
+		}
+		else = {
+			PRC = {
+				if = {
+					limit = { check_variable = { var = ms98_fl_sel value = 616 compare = equals } }
+					set_variable = { var = ms98_fl_f_616 value = 5 }
+					set_variable = { var = ms98_fl_nf_616 value = 4 }
+				}
+				else = {
+					set_variable = { var = ms98_fl_f_616 value = 1 }
+					set_variable = { var = ms98_fl_nf_616 value = 1 }
+				}
+			}
+		}
+		if = {
+			limit = { PRC = { check_variable = { var = ms98_fl_sel value = 616 compare = equals } } }
+			if = {
+				limit = { NOT = { is_controlled_by = PRC } }
+				PRC = { set_country_flag = ms98_fl_sel_enemy }
+			}
+			else_if = {
+				limit = { NOT = { is_fully_controlled_by = PRC } }
+				PRC = { set_country_flag = ms98_fl_sel_partial }
+			}
+		}
+	}
+	617 = {
+		if = {
+			limit = { has_dynamic_modifier = { modifier = ms98_flood_state_dm } }
+			set_temp_variable = { fl_d = ms98_flood_days_left }
+			PRC = {
+				add_to_variable = { var = ms98_flood_active_states value = 1 }
+				if = {
+					limit = { check_variable = { var = ms98_fl_sel value = 617 compare = equals } }
+					set_variable = { var = ms98_fl_f_617 value = 5 }
+					set_variable = { var = ms98_fl_nf_617 value = 4 }
+					set_variable = { var = ms98_fl_sel_days_left value = fl_d }
+					set_country_flag = ms98_fl_sel_flooded
+				}
+				else = {
+					set_variable = { var = ms98_fl_f_617 value = 3 }
+					set_variable = { var = ms98_fl_nf_617 value = 3 }
+				}
+			}
+		}
+		else_if = {
+			limit = { NOT = { is_fully_controlled_by = PRC } }
+			PRC = {
+				add_to_variable = { var = ms98_flood_target_count value = 1 }
+				if = {
+					limit = { check_variable = { var = ms98_fl_sel value = 0 compare = less_than_or_equals } }
+					set_variable = { var = ms98_fl_sel value = 617 }
+				}
+				if = {
+					limit = { check_variable = { var = ms98_fl_sel value = 617 compare = equals } }
+					set_variable = { var = ms98_fl_f_617 value = 4 }
+					set_variable = { var = ms98_fl_nf_617 value = 4 }
+					set_country_flag = ms98_fl_sel_deployable
+				}
+				else = {
+					set_variable = { var = ms98_fl_f_617 value = 2 }
+					set_variable = { var = ms98_fl_nf_617 value = 2 }
+				}
+			}
+		}
+		else = {
+			PRC = {
+				if = {
+					limit = { check_variable = { var = ms98_fl_sel value = 617 compare = equals } }
+					set_variable = { var = ms98_fl_f_617 value = 5 }
+					set_variable = { var = ms98_fl_nf_617 value = 4 }
+				}
+				else = {
+					set_variable = { var = ms98_fl_f_617 value = 1 }
+					set_variable = { var = ms98_fl_nf_617 value = 1 }
+				}
+			}
+		}
+		if = {
+			limit = { PRC = { check_variable = { var = ms98_fl_sel value = 617 compare = equals } } }
+			if = {
+				limit = { NOT = { is_controlled_by = PRC } }
+				PRC = { set_country_flag = ms98_fl_sel_enemy }
+			}
+			else_if = {
+				limit = { NOT = { is_fully_controlled_by = PRC } }
+				PRC = { set_country_flag = ms98_fl_sel_partial }
+			}
+		}
+	}
+	620 = {
+		if = {
+			limit = { has_dynamic_modifier = { modifier = ms98_flood_state_dm } }
+			set_temp_variable = { fl_d = ms98_flood_days_left }
+			PRC = {
+				add_to_variable = { var = ms98_flood_active_states value = 1 }
+				if = {
+					limit = { check_variable = { var = ms98_fl_sel value = 620 compare = equals } }
+					set_variable = { var = ms98_fl_f_620 value = 5 }
+					set_variable = { var = ms98_fl_nf_620 value = 4 }
+					set_variable = { var = ms98_fl_sel_days_left value = fl_d }
+					set_country_flag = ms98_fl_sel_flooded
+				}
+				else = {
+					set_variable = { var = ms98_fl_f_620 value = 3 }
+					set_variable = { var = ms98_fl_nf_620 value = 3 }
+				}
+			}
+		}
+		else_if = {
+			limit = { NOT = { is_fully_controlled_by = PRC } }
+			PRC = {
+				add_to_variable = { var = ms98_flood_target_count value = 1 }
+				if = {
+					limit = { check_variable = { var = ms98_fl_sel value = 0 compare = less_than_or_equals } }
+					set_variable = { var = ms98_fl_sel value = 620 }
+				}
+				if = {
+					limit = { check_variable = { var = ms98_fl_sel value = 620 compare = equals } }
+					set_variable = { var = ms98_fl_f_620 value = 4 }
+					set_variable = { var = ms98_fl_nf_620 value = 4 }
+					set_country_flag = ms98_fl_sel_deployable
+				}
+				else = {
+					set_variable = { var = ms98_fl_f_620 value = 2 }
+					set_variable = { var = ms98_fl_nf_620 value = 2 }
+				}
+			}
+		}
+		else = {
+			PRC = {
+				if = {
+					limit = { check_variable = { var = ms98_fl_sel value = 620 compare = equals } }
+					set_variable = { var = ms98_fl_f_620 value = 5 }
+					set_variable = { var = ms98_fl_nf_620 value = 4 }
+				}
+				else = {
+					set_variable = { var = ms98_fl_f_620 value = 1 }
+					set_variable = { var = ms98_fl_nf_620 value = 1 }
+				}
+			}
+		}
+		if = {
+			limit = { PRC = { check_variable = { var = ms98_fl_sel value = 620 compare = equals } } }
+			if = {
+				limit = { NOT = { is_controlled_by = PRC } }
+				PRC = { set_country_flag = ms98_fl_sel_enemy }
+			}
+			else_if = {
+				limit = { NOT = { is_fully_controlled_by = PRC } }
+				PRC = { set_country_flag = ms98_fl_sel_partial }
+			}
+		}
+	}
+	621 = {
+		if = {
+			limit = { has_dynamic_modifier = { modifier = ms98_flood_state_dm } }
+			set_temp_variable = { fl_d = ms98_flood_days_left }
+			PRC = {
+				add_to_variable = { var = ms98_flood_active_states value = 1 }
+				if = {
+					limit = { check_variable = { var = ms98_fl_sel value = 621 compare = equals } }
+					set_variable = { var = ms98_fl_f_621 value = 5 }
+					set_variable = { var = ms98_fl_nf_621 value = 4 }
+					set_variable = { var = ms98_fl_sel_days_left value = fl_d }
+					set_country_flag = ms98_fl_sel_flooded
+				}
+				else = {
+					set_variable = { var = ms98_fl_f_621 value = 3 }
+					set_variable = { var = ms98_fl_nf_621 value = 3 }
+				}
+			}
+		}
+		else_if = {
+			limit = { NOT = { is_fully_controlled_by = PRC } }
+			PRC = {
+				add_to_variable = { var = ms98_flood_target_count value = 1 }
+				if = {
+					limit = { check_variable = { var = ms98_fl_sel value = 0 compare = less_than_or_equals } }
+					set_variable = { var = ms98_fl_sel value = 621 }
+				}
+				if = {
+					limit = { check_variable = { var = ms98_fl_sel value = 621 compare = equals } }
+					set_variable = { var = ms98_fl_f_621 value = 4 }
+					set_variable = { var = ms98_fl_nf_621 value = 4 }
+					set_country_flag = ms98_fl_sel_deployable
+				}
+				else = {
+					set_variable = { var = ms98_fl_f_621 value = 2 }
+					set_variable = { var = ms98_fl_nf_621 value = 2 }
+				}
+			}
+		}
+		else = {
+			PRC = {
+				if = {
+					limit = { check_variable = { var = ms98_fl_sel value = 621 compare = equals } }
+					set_variable = { var = ms98_fl_f_621 value = 5 }
+					set_variable = { var = ms98_fl_nf_621 value = 4 }
+				}
+				else = {
+					set_variable = { var = ms98_fl_f_621 value = 1 }
+					set_variable = { var = ms98_fl_nf_621 value = 1 }
+				}
+			}
+		}
+		if = {
+			limit = { PRC = { check_variable = { var = ms98_fl_sel value = 621 compare = equals } } }
+			if = {
+				limit = { NOT = { is_controlled_by = PRC } }
+				PRC = { set_country_flag = ms98_fl_sel_enemy }
+			}
+			else_if = {
+				limit = { NOT = { is_fully_controlled_by = PRC } }
+				PRC = { set_country_flag = ms98_fl_sel_partial }
+			}
+		}
+	}
+	714 = {
+		if = {
+			limit = { has_dynamic_modifier = { modifier = ms98_flood_state_dm } }
+			set_temp_variable = { fl_d = ms98_flood_days_left }
+			PRC = {
+				add_to_variable = { var = ms98_flood_active_states value = 1 }
+				if = {
+					limit = { check_variable = { var = ms98_fl_sel value = 714 compare = equals } }
+					set_variable = { var = ms98_fl_f_714 value = 5 }
+					set_variable = { var = ms98_fl_nf_714 value = 4 }
+					set_variable = { var = ms98_fl_sel_days_left value = fl_d }
+					set_country_flag = ms98_fl_sel_flooded
+				}
+				else = {
+					set_variable = { var = ms98_fl_f_714 value = 3 }
+					set_variable = { var = ms98_fl_nf_714 value = 3 }
+				}
+			}
+		}
+		else_if = {
+			limit = { NOT = { is_fully_controlled_by = PRC } }
+			PRC = {
+				add_to_variable = { var = ms98_flood_target_count value = 1 }
+				if = {
+					limit = { check_variable = { var = ms98_fl_sel value = 0 compare = less_than_or_equals } }
+					set_variable = { var = ms98_fl_sel value = 714 }
+				}
+				if = {
+					limit = { check_variable = { var = ms98_fl_sel value = 714 compare = equals } }
+					set_variable = { var = ms98_fl_f_714 value = 4 }
+					set_variable = { var = ms98_fl_nf_714 value = 4 }
+					set_country_flag = ms98_fl_sel_deployable
+				}
+				else = {
+					set_variable = { var = ms98_fl_f_714 value = 2 }
+					set_variable = { var = ms98_fl_nf_714 value = 2 }
+				}
+			}
+		}
+		else = {
+			PRC = {
+				if = {
+					limit = { check_variable = { var = ms98_fl_sel value = 714 compare = equals } }
+					set_variable = { var = ms98_fl_f_714 value = 5 }
+					set_variable = { var = ms98_fl_nf_714 value = 4 }
+				}
+				else = {
+					set_variable = { var = ms98_fl_f_714 value = 1 }
+					set_variable = { var = ms98_fl_nf_714 value = 1 }
+				}
+			}
+		}
+		if = {
+			limit = { PRC = { check_variable = { var = ms98_fl_sel value = 714 compare = equals } } }
+			if = {
+				limit = { NOT = { is_controlled_by = PRC } }
+				PRC = { set_country_flag = ms98_fl_sel_enemy }
+			}
+			else_if = {
+				limit = { NOT = { is_fully_controlled_by = PRC } }
+				PRC = { set_country_flag = ms98_fl_sel_partial }
+			}
+		}
+	}
+	716 = {
+		if = {
+			limit = { has_dynamic_modifier = { modifier = ms98_flood_state_dm } }
+			set_temp_variable = { fl_d = ms98_flood_days_left }
+			PRC = {
+				add_to_variable = { var = ms98_flood_active_states value = 1 }
+				if = {
+					limit = { check_variable = { var = ms98_fl_sel value = 716 compare = equals } }
+					set_variable = { var = ms98_fl_f_716 value = 5 }
+					set_variable = { var = ms98_fl_nf_716 value = 4 }
+					set_variable = { var = ms98_fl_sel_days_left value = fl_d }
+					set_country_flag = ms98_fl_sel_flooded
+				}
+				else = {
+					set_variable = { var = ms98_fl_f_716 value = 3 }
+					set_variable = { var = ms98_fl_nf_716 value = 3 }
+				}
+			}
+		}
+		else_if = {
+			limit = { NOT = { is_fully_controlled_by = PRC } }
+			PRC = {
+				add_to_variable = { var = ms98_flood_target_count value = 1 }
+				if = {
+					limit = { check_variable = { var = ms98_fl_sel value = 0 compare = less_than_or_equals } }
+					set_variable = { var = ms98_fl_sel value = 716 }
+				}
+				if = {
+					limit = { check_variable = { var = ms98_fl_sel value = 716 compare = equals } }
+					set_variable = { var = ms98_fl_f_716 value = 4 }
+					set_variable = { var = ms98_fl_nf_716 value = 4 }
+					set_country_flag = ms98_fl_sel_deployable
+				}
+				else = {
+					set_variable = { var = ms98_fl_f_716 value = 2 }
+					set_variable = { var = ms98_fl_nf_716 value = 2 }
+				}
+			}
+		}
+		else = {
+			PRC = {
+				if = {
+					limit = { check_variable = { var = ms98_fl_sel value = 716 compare = equals } }
+					set_variable = { var = ms98_fl_f_716 value = 5 }
+					set_variable = { var = ms98_fl_nf_716 value = 4 }
+				}
+				else = {
+					set_variable = { var = ms98_fl_f_716 value = 1 }
+					set_variable = { var = ms98_fl_nf_716 value = 1 }
+				}
+			}
+		}
+		if = {
+			limit = { PRC = { check_variable = { var = ms98_fl_sel value = 716 compare = equals } } }
+			if = {
+				limit = { NOT = { is_controlled_by = PRC } }
+				PRC = { set_country_flag = ms98_fl_sel_enemy }
+			}
+			else_if = {
+				limit = { NOT = { is_fully_controlled_by = PRC } }
+				PRC = { set_country_flag = ms98_fl_sel_partial }
+			}
+		}
+	}
+	729 = {
+		if = {
+			limit = { has_dynamic_modifier = { modifier = ms98_flood_state_dm } }
+			set_temp_variable = { fl_d = ms98_flood_days_left }
+			PRC = {
+				add_to_variable = { var = ms98_flood_active_states value = 1 }
+				if = {
+					limit = { check_variable = { var = ms98_fl_sel value = 729 compare = equals } }
+					set_variable = { var = ms98_fl_f_729 value = 5 }
+					set_variable = { var = ms98_fl_nf_729 value = 4 }
+					set_variable = { var = ms98_fl_sel_days_left value = fl_d }
+					set_country_flag = ms98_fl_sel_flooded
+				}
+				else = {
+					set_variable = { var = ms98_fl_f_729 value = 3 }
+					set_variable = { var = ms98_fl_nf_729 value = 3 }
+				}
+			}
+		}
+		else_if = {
+			limit = { NOT = { is_fully_controlled_by = PRC } }
+			PRC = {
+				add_to_variable = { var = ms98_flood_target_count value = 1 }
+				if = {
+					limit = { check_variable = { var = ms98_fl_sel value = 0 compare = less_than_or_equals } }
+					set_variable = { var = ms98_fl_sel value = 729 }
+				}
+				if = {
+					limit = { check_variable = { var = ms98_fl_sel value = 729 compare = equals } }
+					set_variable = { var = ms98_fl_f_729 value = 4 }
+					set_variable = { var = ms98_fl_nf_729 value = 4 }
+					set_country_flag = ms98_fl_sel_deployable
+				}
+				else = {
+					set_variable = { var = ms98_fl_f_729 value = 2 }
+					set_variable = { var = ms98_fl_nf_729 value = 2 }
+				}
+			}
+		}
+		else = {
+			PRC = {
+				if = {
+					limit = { check_variable = { var = ms98_fl_sel value = 729 compare = equals } }
+					set_variable = { var = ms98_fl_f_729 value = 5 }
+					set_variable = { var = ms98_fl_nf_729 value = 4 }
+				}
+				else = {
+					set_variable = { var = ms98_fl_f_729 value = 1 }
+					set_variable = { var = ms98_fl_nf_729 value = 1 }
+				}
+			}
+		}
+		if = {
+			limit = { PRC = { check_variable = { var = ms98_fl_sel value = 729 compare = equals } } }
+			if = {
+				limit = { NOT = { is_controlled_by = PRC } }
+				PRC = { set_country_flag = ms98_fl_sel_enemy }
+			}
+			else_if = {
+				limit = { NOT = { is_fully_controlled_by = PRC } }
+				PRC = { set_country_flag = ms98_fl_sel_partial }
+			}
+		}
+	}
+	744 = {
+		if = {
+			limit = { has_dynamic_modifier = { modifier = ms98_flood_state_dm } }
+			set_temp_variable = { fl_d = ms98_flood_days_left }
+			PRC = {
+				add_to_variable = { var = ms98_flood_active_states value = 1 }
+				if = {
+					limit = { check_variable = { var = ms98_fl_sel value = 744 compare = equals } }
+					set_variable = { var = ms98_fl_f_744 value = 5 }
+					set_variable = { var = ms98_fl_nf_744 value = 4 }
+					set_variable = { var = ms98_fl_sel_days_left value = fl_d }
+					set_country_flag = ms98_fl_sel_flooded
+				}
+				else = {
+					set_variable = { var = ms98_fl_f_744 value = 3 }
+					set_variable = { var = ms98_fl_nf_744 value = 3 }
+				}
+			}
+		}
+		else_if = {
+			limit = { NOT = { is_fully_controlled_by = PRC } }
+			PRC = {
+				add_to_variable = { var = ms98_flood_target_count value = 1 }
+				if = {
+					limit = { check_variable = { var = ms98_fl_sel value = 0 compare = less_than_or_equals } }
+					set_variable = { var = ms98_fl_sel value = 744 }
+				}
+				if = {
+					limit = { check_variable = { var = ms98_fl_sel value = 744 compare = equals } }
+					set_variable = { var = ms98_fl_f_744 value = 4 }
+					set_variable = { var = ms98_fl_nf_744 value = 4 }
+					set_country_flag = ms98_fl_sel_deployable
+				}
+				else = {
+					set_variable = { var = ms98_fl_f_744 value = 2 }
+					set_variable = { var = ms98_fl_nf_744 value = 2 }
+				}
+			}
+		}
+		else = {
+			PRC = {
+				if = {
+					limit = { check_variable = { var = ms98_fl_sel value = 744 compare = equals } }
+					set_variable = { var = ms98_fl_f_744 value = 5 }
+					set_variable = { var = ms98_fl_nf_744 value = 4 }
+				}
+				else = {
+					set_variable = { var = ms98_fl_f_744 value = 1 }
+					set_variable = { var = ms98_fl_nf_744 value = 1 }
+				}
+			}
+		}
+		if = {
+			limit = { PRC = { check_variable = { var = ms98_fl_sel value = 744 compare = equals } } }
+			if = {
+				limit = { NOT = { is_controlled_by = PRC } }
+				PRC = { set_country_flag = ms98_fl_sel_enemy }
+			}
+			else_if = {
+				limit = { NOT = { is_fully_controlled_by = PRC } }
+				PRC = { set_country_flag = ms98_fl_sel_partial }
+			}
+		}
+	}
+	1037 = {
+		if = {
+			limit = { has_dynamic_modifier = { modifier = ms98_flood_state_dm } }
+			set_temp_variable = { fl_d = ms98_flood_days_left }
+			PRC = {
+				add_to_variable = { var = ms98_flood_active_states value = 1 }
+				if = {
+					limit = { check_variable = { var = ms98_fl_sel value = 1037 compare = equals } }
+					set_variable = { var = ms98_fl_f_1037 value = 5 }
+					set_variable = { var = ms98_fl_nf_1037 value = 4 }
+					set_variable = { var = ms98_fl_sel_days_left value = fl_d }
+					set_country_flag = ms98_fl_sel_flooded
+				}
+				else = {
+					set_variable = { var = ms98_fl_f_1037 value = 3 }
+					set_variable = { var = ms98_fl_nf_1037 value = 3 }
+				}
+			}
+		}
+		else_if = {
+			limit = { NOT = { is_fully_controlled_by = PRC } }
+			PRC = {
+				add_to_variable = { var = ms98_flood_target_count value = 1 }
+				if = {
+					limit = { check_variable = { var = ms98_fl_sel value = 0 compare = less_than_or_equals } }
+					set_variable = { var = ms98_fl_sel value = 1037 }
+				}
+				if = {
+					limit = { check_variable = { var = ms98_fl_sel value = 1037 compare = equals } }
+					set_variable = { var = ms98_fl_f_1037 value = 4 }
+					set_variable = { var = ms98_fl_nf_1037 value = 4 }
+					set_country_flag = ms98_fl_sel_deployable
+				}
+				else = {
+					set_variable = { var = ms98_fl_f_1037 value = 2 }
+					set_variable = { var = ms98_fl_nf_1037 value = 2 }
+				}
+			}
+		}
+		else = {
+			PRC = {
+				if = {
+					limit = { check_variable = { var = ms98_fl_sel value = 1037 compare = equals } }
+					set_variable = { var = ms98_fl_f_1037 value = 5 }
+					set_variable = { var = ms98_fl_nf_1037 value = 4 }
+				}
+				else = {
+					set_variable = { var = ms98_fl_f_1037 value = 1 }
+					set_variable = { var = ms98_fl_nf_1037 value = 1 }
+				}
+			}
+		}
+		if = {
+			limit = { PRC = { check_variable = { var = ms98_fl_sel value = 1037 compare = equals } } }
+			if = {
+				limit = { NOT = { is_controlled_by = PRC } }
+				PRC = { set_country_flag = ms98_fl_sel_enemy }
+			}
+			else_if = {
+				limit = { NOT = { is_fully_controlled_by = PRC } }
+				PRC = { set_country_flag = ms98_fl_sel_partial }
+			}
+		}
+	}
+
+	if = {
+		limit = {
+			check_variable = { var = ms98_fl_sel value = 0 compare = less_than_or_equals }
+		}
+		set_variable = { var = ms98_fl_sel value = 608 }
+		set_variable = { var = ms98_fl_f_608 value = 5 }
+		set_variable = { var = ms98_fl_nf_608 value = 4 }
+	}
+
+	ms98_flood_recalc_preview = yes
+}
+
+ms98_fl_select_283 = {
+	set_variable = { var = ms98_fl_sel value = 283 }
+	ms98_flood_refresh_targets = yes
+}
+
+ms98_fl_select_322 = {
+	set_variable = { var = ms98_fl_sel value = 322 }
+	ms98_flood_refresh_targets = yes
+}
+
+ms98_fl_select_325 = {
+	set_variable = { var = ms98_fl_sel value = 325 }
+	ms98_flood_refresh_targets = yes
+}
+
+ms98_fl_select_326 = {
+	set_variable = { var = ms98_fl_sel value = 326 }
+	ms98_flood_refresh_targets = yes
+}
+
+ms98_fl_select_328 = {
+	set_variable = { var = ms98_fl_sel value = 328 }
+	ms98_flood_refresh_targets = yes
+}
+
+ms98_fl_select_591 = {
+	set_variable = { var = ms98_fl_sel value = 591 }
+	ms98_flood_refresh_targets = yes
+}
+
+ms98_fl_select_592 = {
+	set_variable = { var = ms98_fl_sel value = 592 }
+	ms98_flood_refresh_targets = yes
+}
+
+ms98_fl_select_595 = {
+	set_variable = { var = ms98_fl_sel value = 595 }
+	ms98_flood_refresh_targets = yes
+}
+
+ms98_fl_select_596 = {
+	set_variable = { var = ms98_fl_sel value = 596 }
+	ms98_flood_refresh_targets = yes
+}
+
+ms98_fl_select_597 = {
+	set_variable = { var = ms98_fl_sel value = 597 }
+	ms98_flood_refresh_targets = yes
+}
+
+ms98_fl_select_598 = {
+	set_variable = { var = ms98_fl_sel value = 598 }
+	ms98_flood_refresh_targets = yes
+}
+
+ms98_fl_select_599 = {
+	set_variable = { var = ms98_fl_sel value = 599 }
+	ms98_flood_refresh_targets = yes
+}
+
+ms98_fl_select_600 = {
+	set_variable = { var = ms98_fl_sel value = 600 }
+	ms98_flood_refresh_targets = yes
+}
+
+ms98_fl_select_602 = {
+	set_variable = { var = ms98_fl_sel value = 602 }
+	ms98_flood_refresh_targets = yes
+}
+
+ms98_fl_select_603 = {
+	set_variable = { var = ms98_fl_sel value = 603 }
+	ms98_flood_refresh_targets = yes
+}
+
+ms98_fl_select_604 = {
+	set_variable = { var = ms98_fl_sel value = 604 }
+	ms98_flood_refresh_targets = yes
+}
+
+ms98_fl_select_605 = {
+	set_variable = { var = ms98_fl_sel value = 605 }
+	ms98_flood_refresh_targets = yes
+}
+
+ms98_fl_select_606 = {
+	set_variable = { var = ms98_fl_sel value = 606 }
+	ms98_flood_refresh_targets = yes
+}
+
+ms98_fl_select_607 = {
+	set_variable = { var = ms98_fl_sel value = 607 }
+	ms98_flood_refresh_targets = yes
+}
+
+ms98_fl_select_608 = {
+	set_variable = { var = ms98_fl_sel value = 608 }
+	ms98_flood_refresh_targets = yes
+}
+
+ms98_fl_select_609 = {
+	set_variable = { var = ms98_fl_sel value = 609 }
+	ms98_flood_refresh_targets = yes
+}
+
+ms98_fl_select_613 = {
+	set_variable = { var = ms98_fl_sel value = 613 }
+	ms98_flood_refresh_targets = yes
+}
+
+ms98_fl_select_614 = {
+	set_variable = { var = ms98_fl_sel value = 614 }
+	ms98_flood_refresh_targets = yes
+}
+
+ms98_fl_select_615 = {
+	set_variable = { var = ms98_fl_sel value = 615 }
+	ms98_flood_refresh_targets = yes
+}
+
+ms98_fl_select_616 = {
+	set_variable = { var = ms98_fl_sel value = 616 }
+	ms98_flood_refresh_targets = yes
+}
+
+ms98_fl_select_617 = {
+	set_variable = { var = ms98_fl_sel value = 617 }
+	ms98_flood_refresh_targets = yes
+}
+
+ms98_fl_select_620 = {
+	set_variable = { var = ms98_fl_sel value = 620 }
+	ms98_flood_refresh_targets = yes
+}
+
+ms98_fl_select_621 = {
+	set_variable = { var = ms98_fl_sel value = 621 }
+	ms98_flood_refresh_targets = yes
+}
+
+ms98_fl_select_714 = {
+	set_variable = { var = ms98_fl_sel value = 714 }
+	ms98_flood_refresh_targets = yes
+}
+
+ms98_fl_select_716 = {
+	set_variable = { var = ms98_fl_sel value = 716 }
+	ms98_flood_refresh_targets = yes
+}
+
+ms98_fl_select_729 = {
+	set_variable = { var = ms98_fl_sel value = 729 }
+	ms98_flood_refresh_targets = yes
+}
+
+ms98_fl_select_744 = {
+	set_variable = { var = ms98_fl_sel value = 744 }
+	ms98_flood_refresh_targets = yes
+}
+
+ms98_fl_select_1037 = {
+	set_variable = { var = ms98_fl_sel value = 1037 }
+	ms98_flood_refresh_targets = yes
+}
+
+ms98_fl_select_next_deployable = {
+	clr_country_flag = ms98_fl_cycle_done
+	283 = {
+		if = {
+			limit = {
+				PRC = {
+					NOT = { has_country_flag = ms98_fl_cycle_done }
+					check_variable = { var = ms98_fl_sel value = 283 compare = less_than }
+				}
+				NOT = { is_fully_controlled_by = PRC }
+				NOT = { has_dynamic_modifier = { modifier = ms98_flood_state_dm } }
+			}
+			PRC = {
+				set_variable = { var = ms98_fl_sel value = 283 }
+				set_country_flag = ms98_fl_cycle_done
+			}
+		}
+	}
+	322 = {
+		if = {
+			limit = {
+				PRC = {
+					NOT = { has_country_flag = ms98_fl_cycle_done }
+					check_variable = { var = ms98_fl_sel value = 322 compare = less_than }
+				}
+				NOT = { is_fully_controlled_by = PRC }
+				NOT = { has_dynamic_modifier = { modifier = ms98_flood_state_dm } }
+			}
+			PRC = {
+				set_variable = { var = ms98_fl_sel value = 322 }
+				set_country_flag = ms98_fl_cycle_done
+			}
+		}
+	}
+	325 = {
+		if = {
+			limit = {
+				PRC = {
+					NOT = { has_country_flag = ms98_fl_cycle_done }
+					check_variable = { var = ms98_fl_sel value = 325 compare = less_than }
+				}
+				NOT = { is_fully_controlled_by = PRC }
+				NOT = { has_dynamic_modifier = { modifier = ms98_flood_state_dm } }
+			}
+			PRC = {
+				set_variable = { var = ms98_fl_sel value = 325 }
+				set_country_flag = ms98_fl_cycle_done
+			}
+		}
+	}
+	326 = {
+		if = {
+			limit = {
+				PRC = {
+					NOT = { has_country_flag = ms98_fl_cycle_done }
+					check_variable = { var = ms98_fl_sel value = 326 compare = less_than }
+				}
+				NOT = { is_fully_controlled_by = PRC }
+				NOT = { has_dynamic_modifier = { modifier = ms98_flood_state_dm } }
+			}
+			PRC = {
+				set_variable = { var = ms98_fl_sel value = 326 }
+				set_country_flag = ms98_fl_cycle_done
+			}
+		}
+	}
+	328 = {
+		if = {
+			limit = {
+				PRC = {
+					NOT = { has_country_flag = ms98_fl_cycle_done }
+					check_variable = { var = ms98_fl_sel value = 328 compare = less_than }
+				}
+				NOT = { is_fully_controlled_by = PRC }
+				NOT = { has_dynamic_modifier = { modifier = ms98_flood_state_dm } }
+			}
+			PRC = {
+				set_variable = { var = ms98_fl_sel value = 328 }
+				set_country_flag = ms98_fl_cycle_done
+			}
+		}
+	}
+	591 = {
+		if = {
+			limit = {
+				PRC = {
+					NOT = { has_country_flag = ms98_fl_cycle_done }
+					check_variable = { var = ms98_fl_sel value = 591 compare = less_than }
+				}
+				NOT = { is_fully_controlled_by = PRC }
+				NOT = { has_dynamic_modifier = { modifier = ms98_flood_state_dm } }
+			}
+			PRC = {
+				set_variable = { var = ms98_fl_sel value = 591 }
+				set_country_flag = ms98_fl_cycle_done
+			}
+		}
+	}
+	592 = {
+		if = {
+			limit = {
+				PRC = {
+					NOT = { has_country_flag = ms98_fl_cycle_done }
+					check_variable = { var = ms98_fl_sel value = 592 compare = less_than }
+				}
+				NOT = { is_fully_controlled_by = PRC }
+				NOT = { has_dynamic_modifier = { modifier = ms98_flood_state_dm } }
+			}
+			PRC = {
+				set_variable = { var = ms98_fl_sel value = 592 }
+				set_country_flag = ms98_fl_cycle_done
+			}
+		}
+	}
+	595 = {
+		if = {
+			limit = {
+				PRC = {
+					NOT = { has_country_flag = ms98_fl_cycle_done }
+					check_variable = { var = ms98_fl_sel value = 595 compare = less_than }
+				}
+				NOT = { is_fully_controlled_by = PRC }
+				NOT = { has_dynamic_modifier = { modifier = ms98_flood_state_dm } }
+			}
+			PRC = {
+				set_variable = { var = ms98_fl_sel value = 595 }
+				set_country_flag = ms98_fl_cycle_done
+			}
+		}
+	}
+	596 = {
+		if = {
+			limit = {
+				PRC = {
+					NOT = { has_country_flag = ms98_fl_cycle_done }
+					check_variable = { var = ms98_fl_sel value = 596 compare = less_than }
+				}
+				NOT = { is_fully_controlled_by = PRC }
+				NOT = { has_dynamic_modifier = { modifier = ms98_flood_state_dm } }
+			}
+			PRC = {
+				set_variable = { var = ms98_fl_sel value = 596 }
+				set_country_flag = ms98_fl_cycle_done
+			}
+		}
+	}
+	597 = {
+		if = {
+			limit = {
+				PRC = {
+					NOT = { has_country_flag = ms98_fl_cycle_done }
+					check_variable = { var = ms98_fl_sel value = 597 compare = less_than }
+				}
+				NOT = { is_fully_controlled_by = PRC }
+				NOT = { has_dynamic_modifier = { modifier = ms98_flood_state_dm } }
+			}
+			PRC = {
+				set_variable = { var = ms98_fl_sel value = 597 }
+				set_country_flag = ms98_fl_cycle_done
+			}
+		}
+	}
+	598 = {
+		if = {
+			limit = {
+				PRC = {
+					NOT = { has_country_flag = ms98_fl_cycle_done }
+					check_variable = { var = ms98_fl_sel value = 598 compare = less_than }
+				}
+				NOT = { is_fully_controlled_by = PRC }
+				NOT = { has_dynamic_modifier = { modifier = ms98_flood_state_dm } }
+			}
+			PRC = {
+				set_variable = { var = ms98_fl_sel value = 598 }
+				set_country_flag = ms98_fl_cycle_done
+			}
+		}
+	}
+	599 = {
+		if = {
+			limit = {
+				PRC = {
+					NOT = { has_country_flag = ms98_fl_cycle_done }
+					check_variable = { var = ms98_fl_sel value = 599 compare = less_than }
+				}
+				NOT = { is_fully_controlled_by = PRC }
+				NOT = { has_dynamic_modifier = { modifier = ms98_flood_state_dm } }
+			}
+			PRC = {
+				set_variable = { var = ms98_fl_sel value = 599 }
+				set_country_flag = ms98_fl_cycle_done
+			}
+		}
+	}
+	600 = {
+		if = {
+			limit = {
+				PRC = {
+					NOT = { has_country_flag = ms98_fl_cycle_done }
+					check_variable = { var = ms98_fl_sel value = 600 compare = less_than }
+				}
+				NOT = { is_fully_controlled_by = PRC }
+				NOT = { has_dynamic_modifier = { modifier = ms98_flood_state_dm } }
+			}
+			PRC = {
+				set_variable = { var = ms98_fl_sel value = 600 }
+				set_country_flag = ms98_fl_cycle_done
+			}
+		}
+	}
+	602 = {
+		if = {
+			limit = {
+				PRC = {
+					NOT = { has_country_flag = ms98_fl_cycle_done }
+					check_variable = { var = ms98_fl_sel value = 602 compare = less_than }
+				}
+				NOT = { is_fully_controlled_by = PRC }
+				NOT = { has_dynamic_modifier = { modifier = ms98_flood_state_dm } }
+			}
+			PRC = {
+				set_variable = { var = ms98_fl_sel value = 602 }
+				set_country_flag = ms98_fl_cycle_done
+			}
+		}
+	}
+	603 = {
+		if = {
+			limit = {
+				PRC = {
+					NOT = { has_country_flag = ms98_fl_cycle_done }
+					check_variable = { var = ms98_fl_sel value = 603 compare = less_than }
+				}
+				NOT = { is_fully_controlled_by = PRC }
+				NOT = { has_dynamic_modifier = { modifier = ms98_flood_state_dm } }
+			}
+			PRC = {
+				set_variable = { var = ms98_fl_sel value = 603 }
+				set_country_flag = ms98_fl_cycle_done
+			}
+		}
+	}
+	604 = {
+		if = {
+			limit = {
+				PRC = {
+					NOT = { has_country_flag = ms98_fl_cycle_done }
+					check_variable = { var = ms98_fl_sel value = 604 compare = less_than }
+				}
+				NOT = { is_fully_controlled_by = PRC }
+				NOT = { has_dynamic_modifier = { modifier = ms98_flood_state_dm } }
+			}
+			PRC = {
+				set_variable = { var = ms98_fl_sel value = 604 }
+				set_country_flag = ms98_fl_cycle_done
+			}
+		}
+	}
+	605 = {
+		if = {
+			limit = {
+				PRC = {
+					NOT = { has_country_flag = ms98_fl_cycle_done }
+					check_variable = { var = ms98_fl_sel value = 605 compare = less_than }
+				}
+				NOT = { is_fully_controlled_by = PRC }
+				NOT = { has_dynamic_modifier = { modifier = ms98_flood_state_dm } }
+			}
+			PRC = {
+				set_variable = { var = ms98_fl_sel value = 605 }
+				set_country_flag = ms98_fl_cycle_done
+			}
+		}
+	}
+	606 = {
+		if = {
+			limit = {
+				PRC = {
+					NOT = { has_country_flag = ms98_fl_cycle_done }
+					check_variable = { var = ms98_fl_sel value = 606 compare = less_than }
+				}
+				NOT = { is_fully_controlled_by = PRC }
+				NOT = { has_dynamic_modifier = { modifier = ms98_flood_state_dm } }
+			}
+			PRC = {
+				set_variable = { var = ms98_fl_sel value = 606 }
+				set_country_flag = ms98_fl_cycle_done
+			}
+		}
+	}
+	607 = {
+		if = {
+			limit = {
+				PRC = {
+					NOT = { has_country_flag = ms98_fl_cycle_done }
+					check_variable = { var = ms98_fl_sel value = 607 compare = less_than }
+				}
+				NOT = { is_fully_controlled_by = PRC }
+				NOT = { has_dynamic_modifier = { modifier = ms98_flood_state_dm } }
+			}
+			PRC = {
+				set_variable = { var = ms98_fl_sel value = 607 }
+				set_country_flag = ms98_fl_cycle_done
+			}
+		}
+	}
+	608 = {
+		if = {
+			limit = {
+				PRC = {
+					NOT = { has_country_flag = ms98_fl_cycle_done }
+					check_variable = { var = ms98_fl_sel value = 608 compare = less_than }
+				}
+				NOT = { is_fully_controlled_by = PRC }
+				NOT = { has_dynamic_modifier = { modifier = ms98_flood_state_dm } }
+			}
+			PRC = {
+				set_variable = { var = ms98_fl_sel value = 608 }
+				set_country_flag = ms98_fl_cycle_done
+			}
+		}
+	}
+	609 = {
+		if = {
+			limit = {
+				PRC = {
+					NOT = { has_country_flag = ms98_fl_cycle_done }
+					check_variable = { var = ms98_fl_sel value = 609 compare = less_than }
+				}
+				NOT = { is_fully_controlled_by = PRC }
+				NOT = { has_dynamic_modifier = { modifier = ms98_flood_state_dm } }
+			}
+			PRC = {
+				set_variable = { var = ms98_fl_sel value = 609 }
+				set_country_flag = ms98_fl_cycle_done
+			}
+		}
+	}
+	613 = {
+		if = {
+			limit = {
+				PRC = {
+					NOT = { has_country_flag = ms98_fl_cycle_done }
+					check_variable = { var = ms98_fl_sel value = 613 compare = less_than }
+				}
+				NOT = { is_fully_controlled_by = PRC }
+				NOT = { has_dynamic_modifier = { modifier = ms98_flood_state_dm } }
+			}
+			PRC = {
+				set_variable = { var = ms98_fl_sel value = 613 }
+				set_country_flag = ms98_fl_cycle_done
+			}
+		}
+	}
+	614 = {
+		if = {
+			limit = {
+				PRC = {
+					NOT = { has_country_flag = ms98_fl_cycle_done }
+					check_variable = { var = ms98_fl_sel value = 614 compare = less_than }
+				}
+				NOT = { is_fully_controlled_by = PRC }
+				NOT = { has_dynamic_modifier = { modifier = ms98_flood_state_dm } }
+			}
+			PRC = {
+				set_variable = { var = ms98_fl_sel value = 614 }
+				set_country_flag = ms98_fl_cycle_done
+			}
+		}
+	}
+	615 = {
+		if = {
+			limit = {
+				PRC = {
+					NOT = { has_country_flag = ms98_fl_cycle_done }
+					check_variable = { var = ms98_fl_sel value = 615 compare = less_than }
+				}
+				NOT = { is_fully_controlled_by = PRC }
+				NOT = { has_dynamic_modifier = { modifier = ms98_flood_state_dm } }
+			}
+			PRC = {
+				set_variable = { var = ms98_fl_sel value = 615 }
+				set_country_flag = ms98_fl_cycle_done
+			}
+		}
+	}
+	616 = {
+		if = {
+			limit = {
+				PRC = {
+					NOT = { has_country_flag = ms98_fl_cycle_done }
+					check_variable = { var = ms98_fl_sel value = 616 compare = less_than }
+				}
+				NOT = { is_fully_controlled_by = PRC }
+				NOT = { has_dynamic_modifier = { modifier = ms98_flood_state_dm } }
+			}
+			PRC = {
+				set_variable = { var = ms98_fl_sel value = 616 }
+				set_country_flag = ms98_fl_cycle_done
+			}
+		}
+	}
+	617 = {
+		if = {
+			limit = {
+				PRC = {
+					NOT = { has_country_flag = ms98_fl_cycle_done }
+					check_variable = { var = ms98_fl_sel value = 617 compare = less_than }
+				}
+				NOT = { is_fully_controlled_by = PRC }
+				NOT = { has_dynamic_modifier = { modifier = ms98_flood_state_dm } }
+			}
+			PRC = {
+				set_variable = { var = ms98_fl_sel value = 617 }
+				set_country_flag = ms98_fl_cycle_done
+			}
+		}
+	}
+	620 = {
+		if = {
+			limit = {
+				PRC = {
+					NOT = { has_country_flag = ms98_fl_cycle_done }
+					check_variable = { var = ms98_fl_sel value = 620 compare = less_than }
+				}
+				NOT = { is_fully_controlled_by = PRC }
+				NOT = { has_dynamic_modifier = { modifier = ms98_flood_state_dm } }
+			}
+			PRC = {
+				set_variable = { var = ms98_fl_sel value = 620 }
+				set_country_flag = ms98_fl_cycle_done
+			}
+		}
+	}
+	621 = {
+		if = {
+			limit = {
+				PRC = {
+					NOT = { has_country_flag = ms98_fl_cycle_done }
+					check_variable = { var = ms98_fl_sel value = 621 compare = less_than }
+				}
+				NOT = { is_fully_controlled_by = PRC }
+				NOT = { has_dynamic_modifier = { modifier = ms98_flood_state_dm } }
+			}
+			PRC = {
+				set_variable = { var = ms98_fl_sel value = 621 }
+				set_country_flag = ms98_fl_cycle_done
+			}
+		}
+	}
+	714 = {
+		if = {
+			limit = {
+				PRC = {
+					NOT = { has_country_flag = ms98_fl_cycle_done }
+					check_variable = { var = ms98_fl_sel value = 714 compare = less_than }
+				}
+				NOT = { is_fully_controlled_by = PRC }
+				NOT = { has_dynamic_modifier = { modifier = ms98_flood_state_dm } }
+			}
+			PRC = {
+				set_variable = { var = ms98_fl_sel value = 714 }
+				set_country_flag = ms98_fl_cycle_done
+			}
+		}
+	}
+	716 = {
+		if = {
+			limit = {
+				PRC = {
+					NOT = { has_country_flag = ms98_fl_cycle_done }
+					check_variable = { var = ms98_fl_sel value = 716 compare = less_than }
+				}
+				NOT = { is_fully_controlled_by = PRC }
+				NOT = { has_dynamic_modifier = { modifier = ms98_flood_state_dm } }
+			}
+			PRC = {
+				set_variable = { var = ms98_fl_sel value = 716 }
+				set_country_flag = ms98_fl_cycle_done
+			}
+		}
+	}
+	729 = {
+		if = {
+			limit = {
+				PRC = {
+					NOT = { has_country_flag = ms98_fl_cycle_done }
+					check_variable = { var = ms98_fl_sel value = 729 compare = less_than }
+				}
+				NOT = { is_fully_controlled_by = PRC }
+				NOT = { has_dynamic_modifier = { modifier = ms98_flood_state_dm } }
+			}
+			PRC = {
+				set_variable = { var = ms98_fl_sel value = 729 }
+				set_country_flag = ms98_fl_cycle_done
+			}
+		}
+	}
+	744 = {
+		if = {
+			limit = {
+				PRC = {
+					NOT = { has_country_flag = ms98_fl_cycle_done }
+					check_variable = { var = ms98_fl_sel value = 744 compare = less_than }
+				}
+				NOT = { is_fully_controlled_by = PRC }
+				NOT = { has_dynamic_modifier = { modifier = ms98_flood_state_dm } }
+			}
+			PRC = {
+				set_variable = { var = ms98_fl_sel value = 744 }
+				set_country_flag = ms98_fl_cycle_done
+			}
+		}
+	}
+	1037 = {
+		if = {
+			limit = {
+				PRC = {
+					NOT = { has_country_flag = ms98_fl_cycle_done }
+					check_variable = { var = ms98_fl_sel value = 1037 compare = less_than }
+				}
+				NOT = { is_fully_controlled_by = PRC }
+				NOT = { has_dynamic_modifier = { modifier = ms98_flood_state_dm } }
+			}
+			PRC = {
+				set_variable = { var = ms98_fl_sel value = 1037 }
+				set_country_flag = ms98_fl_cycle_done
+			}
+		}
+	}
+	if = {
+		limit = { NOT = { has_country_flag = ms98_fl_cycle_done } }
+		283 = {
+			if = {
+				limit = {
+					PRC = { NOT = { has_country_flag = ms98_fl_cycle_done } }
+					NOT = { is_fully_controlled_by = PRC }
+					NOT = { has_dynamic_modifier = { modifier = ms98_flood_state_dm } }
+				}
+				PRC = {
+					set_variable = { var = ms98_fl_sel value = 283 }
+					set_country_flag = ms98_fl_cycle_done
+				}
+			}
+		}
+		322 = {
+			if = {
+				limit = {
+					PRC = { NOT = { has_country_flag = ms98_fl_cycle_done } }
+					NOT = { is_fully_controlled_by = PRC }
+					NOT = { has_dynamic_modifier = { modifier = ms98_flood_state_dm } }
+				}
+				PRC = {
+					set_variable = { var = ms98_fl_sel value = 322 }
+					set_country_flag = ms98_fl_cycle_done
+				}
+			}
+		}
+		325 = {
+			if = {
+				limit = {
+					PRC = { NOT = { has_country_flag = ms98_fl_cycle_done } }
+					NOT = { is_fully_controlled_by = PRC }
+					NOT = { has_dynamic_modifier = { modifier = ms98_flood_state_dm } }
+				}
+				PRC = {
+					set_variable = { var = ms98_fl_sel value = 325 }
+					set_country_flag = ms98_fl_cycle_done
+				}
+			}
+		}
+		326 = {
+			if = {
+				limit = {
+					PRC = { NOT = { has_country_flag = ms98_fl_cycle_done } }
+					NOT = { is_fully_controlled_by = PRC }
+					NOT = { has_dynamic_modifier = { modifier = ms98_flood_state_dm } }
+				}
+				PRC = {
+					set_variable = { var = ms98_fl_sel value = 326 }
+					set_country_flag = ms98_fl_cycle_done
+				}
+			}
+		}
+		328 = {
+			if = {
+				limit = {
+					PRC = { NOT = { has_country_flag = ms98_fl_cycle_done } }
+					NOT = { is_fully_controlled_by = PRC }
+					NOT = { has_dynamic_modifier = { modifier = ms98_flood_state_dm } }
+				}
+				PRC = {
+					set_variable = { var = ms98_fl_sel value = 328 }
+					set_country_flag = ms98_fl_cycle_done
+				}
+			}
+		}
+		591 = {
+			if = {
+				limit = {
+					PRC = { NOT = { has_country_flag = ms98_fl_cycle_done } }
+					NOT = { is_fully_controlled_by = PRC }
+					NOT = { has_dynamic_modifier = { modifier = ms98_flood_state_dm } }
+				}
+				PRC = {
+					set_variable = { var = ms98_fl_sel value = 591 }
+					set_country_flag = ms98_fl_cycle_done
+				}
+			}
+		}
+		592 = {
+			if = {
+				limit = {
+					PRC = { NOT = { has_country_flag = ms98_fl_cycle_done } }
+					NOT = { is_fully_controlled_by = PRC }
+					NOT = { has_dynamic_modifier = { modifier = ms98_flood_state_dm } }
+				}
+				PRC = {
+					set_variable = { var = ms98_fl_sel value = 592 }
+					set_country_flag = ms98_fl_cycle_done
+				}
+			}
+		}
+		595 = {
+			if = {
+				limit = {
+					PRC = { NOT = { has_country_flag = ms98_fl_cycle_done } }
+					NOT = { is_fully_controlled_by = PRC }
+					NOT = { has_dynamic_modifier = { modifier = ms98_flood_state_dm } }
+				}
+				PRC = {
+					set_variable = { var = ms98_fl_sel value = 595 }
+					set_country_flag = ms98_fl_cycle_done
+				}
+			}
+		}
+		596 = {
+			if = {
+				limit = {
+					PRC = { NOT = { has_country_flag = ms98_fl_cycle_done } }
+					NOT = { is_fully_controlled_by = PRC }
+					NOT = { has_dynamic_modifier = { modifier = ms98_flood_state_dm } }
+				}
+				PRC = {
+					set_variable = { var = ms98_fl_sel value = 596 }
+					set_country_flag = ms98_fl_cycle_done
+				}
+			}
+		}
+		597 = {
+			if = {
+				limit = {
+					PRC = { NOT = { has_country_flag = ms98_fl_cycle_done } }
+					NOT = { is_fully_controlled_by = PRC }
+					NOT = { has_dynamic_modifier = { modifier = ms98_flood_state_dm } }
+				}
+				PRC = {
+					set_variable = { var = ms98_fl_sel value = 597 }
+					set_country_flag = ms98_fl_cycle_done
+				}
+			}
+		}
+		598 = {
+			if = {
+				limit = {
+					PRC = { NOT = { has_country_flag = ms98_fl_cycle_done } }
+					NOT = { is_fully_controlled_by = PRC }
+					NOT = { has_dynamic_modifier = { modifier = ms98_flood_state_dm } }
+				}
+				PRC = {
+					set_variable = { var = ms98_fl_sel value = 598 }
+					set_country_flag = ms98_fl_cycle_done
+				}
+			}
+		}
+		599 = {
+			if = {
+				limit = {
+					PRC = { NOT = { has_country_flag = ms98_fl_cycle_done } }
+					NOT = { is_fully_controlled_by = PRC }
+					NOT = { has_dynamic_modifier = { modifier = ms98_flood_state_dm } }
+				}
+				PRC = {
+					set_variable = { var = ms98_fl_sel value = 599 }
+					set_country_flag = ms98_fl_cycle_done
+				}
+			}
+		}
+		600 = {
+			if = {
+				limit = {
+					PRC = { NOT = { has_country_flag = ms98_fl_cycle_done } }
+					NOT = { is_fully_controlled_by = PRC }
+					NOT = { has_dynamic_modifier = { modifier = ms98_flood_state_dm } }
+				}
+				PRC = {
+					set_variable = { var = ms98_fl_sel value = 600 }
+					set_country_flag = ms98_fl_cycle_done
+				}
+			}
+		}
+		602 = {
+			if = {
+				limit = {
+					PRC = { NOT = { has_country_flag = ms98_fl_cycle_done } }
+					NOT = { is_fully_controlled_by = PRC }
+					NOT = { has_dynamic_modifier = { modifier = ms98_flood_state_dm } }
+				}
+				PRC = {
+					set_variable = { var = ms98_fl_sel value = 602 }
+					set_country_flag = ms98_fl_cycle_done
+				}
+			}
+		}
+		603 = {
+			if = {
+				limit = {
+					PRC = { NOT = { has_country_flag = ms98_fl_cycle_done } }
+					NOT = { is_fully_controlled_by = PRC }
+					NOT = { has_dynamic_modifier = { modifier = ms98_flood_state_dm } }
+				}
+				PRC = {
+					set_variable = { var = ms98_fl_sel value = 603 }
+					set_country_flag = ms98_fl_cycle_done
+				}
+			}
+		}
+		604 = {
+			if = {
+				limit = {
+					PRC = { NOT = { has_country_flag = ms98_fl_cycle_done } }
+					NOT = { is_fully_controlled_by = PRC }
+					NOT = { has_dynamic_modifier = { modifier = ms98_flood_state_dm } }
+				}
+				PRC = {
+					set_variable = { var = ms98_fl_sel value = 604 }
+					set_country_flag = ms98_fl_cycle_done
+				}
+			}
+		}
+		605 = {
+			if = {
+				limit = {
+					PRC = { NOT = { has_country_flag = ms98_fl_cycle_done } }
+					NOT = { is_fully_controlled_by = PRC }
+					NOT = { has_dynamic_modifier = { modifier = ms98_flood_state_dm } }
+				}
+				PRC = {
+					set_variable = { var = ms98_fl_sel value = 605 }
+					set_country_flag = ms98_fl_cycle_done
+				}
+			}
+		}
+		606 = {
+			if = {
+				limit = {
+					PRC = { NOT = { has_country_flag = ms98_fl_cycle_done } }
+					NOT = { is_fully_controlled_by = PRC }
+					NOT = { has_dynamic_modifier = { modifier = ms98_flood_state_dm } }
+				}
+				PRC = {
+					set_variable = { var = ms98_fl_sel value = 606 }
+					set_country_flag = ms98_fl_cycle_done
+				}
+			}
+		}
+		607 = {
+			if = {
+				limit = {
+					PRC = { NOT = { has_country_flag = ms98_fl_cycle_done } }
+					NOT = { is_fully_controlled_by = PRC }
+					NOT = { has_dynamic_modifier = { modifier = ms98_flood_state_dm } }
+				}
+				PRC = {
+					set_variable = { var = ms98_fl_sel value = 607 }
+					set_country_flag = ms98_fl_cycle_done
+				}
+			}
+		}
+		608 = {
+			if = {
+				limit = {
+					PRC = { NOT = { has_country_flag = ms98_fl_cycle_done } }
+					NOT = { is_fully_controlled_by = PRC }
+					NOT = { has_dynamic_modifier = { modifier = ms98_flood_state_dm } }
+				}
+				PRC = {
+					set_variable = { var = ms98_fl_sel value = 608 }
+					set_country_flag = ms98_fl_cycle_done
+				}
+			}
+		}
+		609 = {
+			if = {
+				limit = {
+					PRC = { NOT = { has_country_flag = ms98_fl_cycle_done } }
+					NOT = { is_fully_controlled_by = PRC }
+					NOT = { has_dynamic_modifier = { modifier = ms98_flood_state_dm } }
+				}
+				PRC = {
+					set_variable = { var = ms98_fl_sel value = 609 }
+					set_country_flag = ms98_fl_cycle_done
+				}
+			}
+		}
+		613 = {
+			if = {
+				limit = {
+					PRC = { NOT = { has_country_flag = ms98_fl_cycle_done } }
+					NOT = { is_fully_controlled_by = PRC }
+					NOT = { has_dynamic_modifier = { modifier = ms98_flood_state_dm } }
+				}
+				PRC = {
+					set_variable = { var = ms98_fl_sel value = 613 }
+					set_country_flag = ms98_fl_cycle_done
+				}
+			}
+		}
+		614 = {
+			if = {
+				limit = {
+					PRC = { NOT = { has_country_flag = ms98_fl_cycle_done } }
+					NOT = { is_fully_controlled_by = PRC }
+					NOT = { has_dynamic_modifier = { modifier = ms98_flood_state_dm } }
+				}
+				PRC = {
+					set_variable = { var = ms98_fl_sel value = 614 }
+					set_country_flag = ms98_fl_cycle_done
+				}
+			}
+		}
+		615 = {
+			if = {
+				limit = {
+					PRC = { NOT = { has_country_flag = ms98_fl_cycle_done } }
+					NOT = { is_fully_controlled_by = PRC }
+					NOT = { has_dynamic_modifier = { modifier = ms98_flood_state_dm } }
+				}
+				PRC = {
+					set_variable = { var = ms98_fl_sel value = 615 }
+					set_country_flag = ms98_fl_cycle_done
+				}
+			}
+		}
+		616 = {
+			if = {
+				limit = {
+					PRC = { NOT = { has_country_flag = ms98_fl_cycle_done } }
+					NOT = { is_fully_controlled_by = PRC }
+					NOT = { has_dynamic_modifier = { modifier = ms98_flood_state_dm } }
+				}
+				PRC = {
+					set_variable = { var = ms98_fl_sel value = 616 }
+					set_country_flag = ms98_fl_cycle_done
+				}
+			}
+		}
+		617 = {
+			if = {
+				limit = {
+					PRC = { NOT = { has_country_flag = ms98_fl_cycle_done } }
+					NOT = { is_fully_controlled_by = PRC }
+					NOT = { has_dynamic_modifier = { modifier = ms98_flood_state_dm } }
+				}
+				PRC = {
+					set_variable = { var = ms98_fl_sel value = 617 }
+					set_country_flag = ms98_fl_cycle_done
+				}
+			}
+		}
+		620 = {
+			if = {
+				limit = {
+					PRC = { NOT = { has_country_flag = ms98_fl_cycle_done } }
+					NOT = { is_fully_controlled_by = PRC }
+					NOT = { has_dynamic_modifier = { modifier = ms98_flood_state_dm } }
+				}
+				PRC = {
+					set_variable = { var = ms98_fl_sel value = 620 }
+					set_country_flag = ms98_fl_cycle_done
+				}
+			}
+		}
+		621 = {
+			if = {
+				limit = {
+					PRC = { NOT = { has_country_flag = ms98_fl_cycle_done } }
+					NOT = { is_fully_controlled_by = PRC }
+					NOT = { has_dynamic_modifier = { modifier = ms98_flood_state_dm } }
+				}
+				PRC = {
+					set_variable = { var = ms98_fl_sel value = 621 }
+					set_country_flag = ms98_fl_cycle_done
+				}
+			}
+		}
+		714 = {
+			if = {
+				limit = {
+					PRC = { NOT = { has_country_flag = ms98_fl_cycle_done } }
+					NOT = { is_fully_controlled_by = PRC }
+					NOT = { has_dynamic_modifier = { modifier = ms98_flood_state_dm } }
+				}
+				PRC = {
+					set_variable = { var = ms98_fl_sel value = 714 }
+					set_country_flag = ms98_fl_cycle_done
+				}
+			}
+		}
+		716 = {
+			if = {
+				limit = {
+					PRC = { NOT = { has_country_flag = ms98_fl_cycle_done } }
+					NOT = { is_fully_controlled_by = PRC }
+					NOT = { has_dynamic_modifier = { modifier = ms98_flood_state_dm } }
+				}
+				PRC = {
+					set_variable = { var = ms98_fl_sel value = 716 }
+					set_country_flag = ms98_fl_cycle_done
+				}
+			}
+		}
+		729 = {
+			if = {
+				limit = {
+					PRC = { NOT = { has_country_flag = ms98_fl_cycle_done } }
+					NOT = { is_fully_controlled_by = PRC }
+					NOT = { has_dynamic_modifier = { modifier = ms98_flood_state_dm } }
+				}
+				PRC = {
+					set_variable = { var = ms98_fl_sel value = 729 }
+					set_country_flag = ms98_fl_cycle_done
+				}
+			}
+		}
+		744 = {
+			if = {
+				limit = {
+					PRC = { NOT = { has_country_flag = ms98_fl_cycle_done } }
+					NOT = { is_fully_controlled_by = PRC }
+					NOT = { has_dynamic_modifier = { modifier = ms98_flood_state_dm } }
+				}
+				PRC = {
+					set_variable = { var = ms98_fl_sel value = 744 }
+					set_country_flag = ms98_fl_cycle_done
+				}
+			}
+		}
+		1037 = {
+			if = {
+				limit = {
+					PRC = { NOT = { has_country_flag = ms98_fl_cycle_done } }
+					NOT = { is_fully_controlled_by = PRC }
+					NOT = { has_dynamic_modifier = { modifier = ms98_flood_state_dm } }
+				}
+				PRC = {
+					set_variable = { var = ms98_fl_sel value = 1037 }
+					set_country_flag = ms98_fl_cycle_done
+				}
+			}
+		}
+	}
+	clr_country_flag = ms98_fl_cycle_done
+	ms98_flood_refresh_targets = yes
+}
+
+ms98_fl_deploy_selected = {
+	if = {
+		limit = { check_variable = { var = ms98_fl_sel value = 283 compare = equals } }
+		283 = { ms98_flood_execute_on_this_state = yes }
+	}
+	else_if = {
+		limit = { check_variable = { var = ms98_fl_sel value = 322 compare = equals } }
+		322 = { ms98_flood_execute_on_this_state = yes }
+	}
+	else_if = {
+		limit = { check_variable = { var = ms98_fl_sel value = 325 compare = equals } }
+		325 = { ms98_flood_execute_on_this_state = yes }
+	}
+	else_if = {
+		limit = { check_variable = { var = ms98_fl_sel value = 326 compare = equals } }
+		326 = { ms98_flood_execute_on_this_state = yes }
+	}
+	else_if = {
+		limit = { check_variable = { var = ms98_fl_sel value = 328 compare = equals } }
+		328 = { ms98_flood_execute_on_this_state = yes }
+	}
+	else_if = {
+		limit = { check_variable = { var = ms98_fl_sel value = 591 compare = equals } }
+		591 = { ms98_flood_execute_on_this_state = yes }
+	}
+	else_if = {
+		limit = { check_variable = { var = ms98_fl_sel value = 592 compare = equals } }
+		592 = { ms98_flood_execute_on_this_state = yes }
+	}
+	else_if = {
+		limit = { check_variable = { var = ms98_fl_sel value = 595 compare = equals } }
+		595 = { ms98_flood_execute_on_this_state = yes }
+	}
+	else_if = {
+		limit = { check_variable = { var = ms98_fl_sel value = 596 compare = equals } }
+		596 = { ms98_flood_execute_on_this_state = yes }
+	}
+	else_if = {
+		limit = { check_variable = { var = ms98_fl_sel value = 597 compare = equals } }
+		597 = { ms98_flood_execute_on_this_state = yes }
+	}
+	else_if = {
+		limit = { check_variable = { var = ms98_fl_sel value = 598 compare = equals } }
+		598 = { ms98_flood_execute_on_this_state = yes }
+	}
+	else_if = {
+		limit = { check_variable = { var = ms98_fl_sel value = 599 compare = equals } }
+		599 = { ms98_flood_execute_on_this_state = yes }
+	}
+	else_if = {
+		limit = { check_variable = { var = ms98_fl_sel value = 600 compare = equals } }
+		600 = { ms98_flood_execute_on_this_state = yes }
+	}
+	else_if = {
+		limit = { check_variable = { var = ms98_fl_sel value = 602 compare = equals } }
+		602 = { ms98_flood_execute_on_this_state = yes }
+	}
+	else_if = {
+		limit = { check_variable = { var = ms98_fl_sel value = 603 compare = equals } }
+		603 = { ms98_flood_execute_on_this_state = yes }
+	}
+	else_if = {
+		limit = { check_variable = { var = ms98_fl_sel value = 604 compare = equals } }
+		604 = { ms98_flood_execute_on_this_state = yes }
+	}
+	else_if = {
+		limit = { check_variable = { var = ms98_fl_sel value = 605 compare = equals } }
+		605 = { ms98_flood_execute_on_this_state = yes }
+	}
+	else_if = {
+		limit = { check_variable = { var = ms98_fl_sel value = 606 compare = equals } }
+		606 = { ms98_flood_execute_on_this_state = yes }
+	}
+	else_if = {
+		limit = { check_variable = { var = ms98_fl_sel value = 607 compare = equals } }
+		607 = { ms98_flood_execute_on_this_state = yes }
+	}
+	else_if = {
+		limit = { check_variable = { var = ms98_fl_sel value = 608 compare = equals } }
+		608 = { ms98_flood_execute_on_this_state = yes }
+	}
+	else_if = {
+		limit = { check_variable = { var = ms98_fl_sel value = 609 compare = equals } }
+		609 = { ms98_flood_execute_on_this_state = yes }
+	}
+	else_if = {
+		limit = { check_variable = { var = ms98_fl_sel value = 613 compare = equals } }
+		613 = { ms98_flood_execute_on_this_state = yes }
+	}
+	else_if = {
+		limit = { check_variable = { var = ms98_fl_sel value = 614 compare = equals } }
+		614 = { ms98_flood_execute_on_this_state = yes }
+	}
+	else_if = {
+		limit = { check_variable = { var = ms98_fl_sel value = 615 compare = equals } }
+		615 = { ms98_flood_execute_on_this_state = yes }
+	}
+	else_if = {
+		limit = { check_variable = { var = ms98_fl_sel value = 616 compare = equals } }
+		616 = { ms98_flood_execute_on_this_state = yes }
+	}
+	else_if = {
+		limit = { check_variable = { var = ms98_fl_sel value = 617 compare = equals } }
+		617 = { ms98_flood_execute_on_this_state = yes }
+	}
+	else_if = {
+		limit = { check_variable = { var = ms98_fl_sel value = 620 compare = equals } }
+		620 = { ms98_flood_execute_on_this_state = yes }
+	}
+	else_if = {
+		limit = { check_variable = { var = ms98_fl_sel value = 621 compare = equals } }
+		621 = { ms98_flood_execute_on_this_state = yes }
+	}
+	else_if = {
+		limit = { check_variable = { var = ms98_fl_sel value = 714 compare = equals } }
+		714 = { ms98_flood_execute_on_this_state = yes }
+	}
+	else_if = {
+		limit = { check_variable = { var = ms98_fl_sel value = 716 compare = equals } }
+		716 = { ms98_flood_execute_on_this_state = yes }
+	}
+	else_if = {
+		limit = { check_variable = { var = ms98_fl_sel value = 729 compare = equals } }
+		729 = { ms98_flood_execute_on_this_state = yes }
+	}
+	else_if = {
+		limit = { check_variable = { var = ms98_fl_sel value = 744 compare = equals } }
+		744 = { ms98_flood_execute_on_this_state = yes }
+	}
+	else_if = {
+		limit = { check_variable = { var = ms98_fl_sel value = 1037 compare = equals } }
+		1037 = { ms98_flood_execute_on_this_state = yes }
+	}
+}
+
+# Runs in state scope (THIS = target state)
+ms98_flood_execute_on_this_state = {
+	if = {
+		limit = {
+			NOT = { has_dynamic_modifier = { modifier = ms98_flood_state_dm } }
+			NOT = { is_fully_controlled_by = PRC }
+		}
+		add_dynamic_modifier = { modifier = ms98_flood_state_dm }
+		set_state_flag = ms98_flood_timer_init
+		set_variable_to_random = {
+			var = ms98_flood_days_left
+			min = 15
+			max = 26
+			integer = yes
+		}
+		clamp_variable = {
+			var = ms98_flood_days_left
+			min = 15
+			max = 25
+		}
+		PRC = {
+			if = {
+				limit = {
+					check_variable = { var = ms98_treasury value = 10 compare = greater_than_or_equals }
+				}
+				subtract_from_variable = { var = ms98_treasury value = 10 }
+			}
+			else = {
+				set_temp_variable = { ms98_flood_shortfall = 10 }
+				if = {
+					limit = {
+						check_variable = { var = ms98_treasury value = 0 compare = greater_than }
+					}
+					subtract_from_temp_variable = { var = ms98_flood_shortfall value = ms98_treasury }
+					set_variable = { var = ms98_treasury value = 0 }
+				}
+				add_to_variable = { var = ms98_debt value = ms98_flood_shortfall }
+			}
+			ms98_econ_recalculate = yes
+			add_political_power = -30
+			add_stability = -0.02
+			add_to_variable = { var = ms98_flood_click_count value = 1 }
+			ms98_flood_refresh_targets = yes
+		}
+	}
+}
+
+ms98_flood_tick_machines = {
+	every_state = {
+		limit = {
+			has_dynamic_modifier = { modifier = ms98_flood_state_dm }
+		}
+		if = {
+			limit = { NOT = { has_state_flag = ms98_flood_timer_init } }
+			set_state_flag = ms98_flood_timer_init
+			set_variable_to_random = {
+				var = ms98_flood_days_left
+				min = 15
+				max = 26
+				integer = yes
+			}
+			clamp_variable = {
+				var = ms98_flood_days_left
+				min = 15
+				max = 25
+			}
+		}
+		else = {
+			subtract_from_variable = { var = ms98_flood_days_left value = 1 }
+		}
+		if = {
+			limit = {
+				check_variable = { var = ms98_flood_days_left value = 0 compare = less_than_or_equals }
+			}
+			set_variable = { var = ms98_flood_days_left value = 0 }
+			clr_state_flag = ms98_flood_timer_init
+			remove_dynamic_modifier = { modifier = ms98_flood_state_dm }
+			PRC = { set_country_flag = ms98_flood_machine_destroyed_today }
+		}
+	}
+	if = {
+		limit = { has_country_flag = ms98_flood_machine_destroyed_today }
+		clr_country_flag = ms98_flood_machine_destroyed_today
+		ms98_flood_refresh_targets = yes
+	}
+}
+
+ms98_flood_activate_postwar_disaster = {
+	set_country_flag = ms98_flood_postwar_resolved
+	clr_country_flag = ms98_flood_op_gui_open
+	every_state = {
+		limit = {
+			has_dynamic_modifier = { modifier = ms98_flood_state_dm }
+		}
+		set_variable = { var = ms98_flood_days_left value = 0 }
+		clr_state_flag = ms98_flood_timer_init
+		remove_dynamic_modifier = { modifier = ms98_flood_state_dm }
+	}
+	if = {
+		limit = {
+			check_variable = { var = ms98_flood_click_count value = 0 compare = greater_than }
+		}
+		set_variable = { var = ms98_flood_dis_cap_mod value = ms98_flood_click_count }
+		multiply_variable = { var = ms98_flood_dis_cap_mod value = -0.01 }
+		set_variable = { var = ms98_flood_dis_out_mod value = ms98_flood_click_count }
+		multiply_variable = { var = ms98_flood_dis_out_mod value = -0.02 }
+		set_variable = { var = ms98_flood_dis_bld_mod value = ms98_flood_click_count }
+		multiply_variable = { var = ms98_flood_dis_bld_mod value = -0.02 }
+		set_variable = { var = ms98_flood_dis_stab_mod value = ms98_flood_click_count }
+		multiply_variable = { var = ms98_flood_dis_stab_mod value = -0.01 }
+		set_variable = { var = ms98_flood_disaster_days_left value = ms98_flood_click_count }
+		multiply_variable = { var = ms98_flood_disaster_days_left value = 30 }
+		ms98_flood_recalc_preview = yes
+		if = {
+			limit = {
+				NOT = { has_dynamic_modifier = { modifier = ms98_flood_disaster_dm } }
+			}
+			add_dynamic_modifier = { modifier = ms98_flood_disaster_dm }
+		}
+		country_event = { id = ms98_flood.2 }
+	}
+}

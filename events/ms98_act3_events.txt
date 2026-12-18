@@ -388,6 +388,22 @@ country_event = {
 		name = ms98_act3.20.a
 		add_war_support = 0.10
 		add_command_power = 35
+		if = {
+			limit = { has_global_flag = ms98_war2_tier_nightmare_x2 }
+			custom_effect_tooltip = ms98_war2_esc_nightmare_x2_tt
+		}
+		else_if = {
+			limit = { has_global_flag = ms98_war2_tier_nightmare }
+			custom_effect_tooltip = ms98_war2_esc_nightmare_tt
+		}
+		else_if = {
+			limit = { has_global_flag = ms98_war2_tier_very_hard }
+			custom_effect_tooltip = ms98_war2_esc_very_hard_tt
+		}
+		else_if = {
+			limit = { has_global_flag = ms98_war2_tier_hard }
+			custom_effect_tooltip = ms98_war2_esc_hard_tt
+		}
 	}
 }
 
@@ -908,6 +924,34 @@ news_event = {
 	option = {
 		name = ms98_act3_news.10.b
 		trigger = { NOT = { tag = PRC } }
+	}
+}
+
+# 中国部队登陆美国本土坚持30天：战局直接裁定中国赢得二战、接收日本与岛链且不触碰美国本土（保障三战格局）
+country_event = {
+	id = ms98_act3.71
+	title = ms98_act3.71.t
+	desc = ms98_act3.71.d
+	picture = GFX_report_event_ms98_parade50
+
+	is_triggered_only = yes
+
+	option = {
+		name = ms98_act3.71.a
+		add_political_power = 75
+	}
+}
+
+news_event = {
+	id = ms98_act3_news.11
+	title = ms98_act3_news.11.t
+	desc = ms98_act3_news.11.d
+	picture = GFX_report_event_ms98_parade50
+	major = yes
+	is_triggered_only = yes
+
+	option = {
+		name = ms98_act3_news.11.a
 	}
 }
 

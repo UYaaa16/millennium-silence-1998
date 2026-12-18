@@ -658,25 +658,272 @@ ms98_war1_theater_category = {
 		}
 	}
 
-	ms98_chongqing_accept_peace_late = {
-		icon = GFX_decision_generic_prepare_civil_war
+	# === D5 陪都重庆持久战专项决议（全部仅限一战西迁期间生效） ===
+	ms98_d5_dec_evacuate_eastern_machinery = {
+		icon = GFX_decision_generic_factory
+		allowed = { tag = PRC }
+		visible = {
+			has_country_flag = ms98_prc_chongqing_resistance
+			NOT = { has_global_flag = ms98_war1_ended }
+			has_war_with = USA
+			check_variable = { ms98_d5_evac_cnt < 3 }
+		}
+		available = {
+			OR = {
+				controls_state = 1037
+				controls_state = 605
+				controls_state = 744
+				controls_state = 283
+			}
+		}
+		cost = 30
+		days_remove = 14
+		days_re_enable = 45
+
+		complete_effect = {
+			add_to_variable = { ms98_d5_evac_cnt = 1 }
+		}
+
+		remove_effect = {
+			random_owned_controlled_state = {
+				limit = {
+					OR = { state = 1037 state = 605 state = 744 state = 283 }
+				}
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+			}
+			add_equipment_to_stockpile = { type = infantry_equipment amount = 2500 producer = PRC }
+			add_equipment_to_stockpile = { type = artillery_equipment amount = 120 producer = PRC }
+		}
+
+		ai_will_do = {
+			factor = 50
+		}
+	}
+
+	ms98_d5_dec_dig_karst_caverns = {
+		icon = GFX_decision_generic_construction
+		allowed = { tag = PRC }
+		visible = {
+			has_country_flag = ms98_prc_chongqing_resistance
+			NOT = { has_global_flag = ms98_war1_ended }
+			has_war_with = USA
+			check_variable = { ms98_d5_cavern_cnt < 3 }
+		}
+		available = {
+			OR = {
+				controls_state = 1037
+				controls_state = 605
+				controls_state = 744
+				controls_state = 603
+			}
+		}
+		cost = 25
+		days_remove = 21
+		days_re_enable = 60
+
+		complete_effect = {
+			add_to_variable = { ms98_d5_cavern_cnt = 1 }
+		}
+
+		remove_effect = {
+			random_owned_controlled_state = {
+				limit = {
+					OR = { state = 1037 state = 605 state = 744 state = 603 }
+				}
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = anti_air_building level = 1 instant_build = yes }
+			}
+		}
+
+		ai_will_do = {
+			factor = 45
+		}
+	}
+
+	ms98_d5_dec_mountain_guerrilla_raid = {
+		icon = GFX_decision_generic_scorched_earth
 		allowed = { tag = PRC }
 		visible = {
 			has_country_flag = ms98_prc_chongqing_resistance
 			NOT = { has_global_flag = ms98_war1_ended }
 			has_war_with = USA
 		}
-		available = { always = yes }
-		cost = 0
+		available = {
+			OR = {
+				controls_state = 1037
+				controls_state = 605
+			}
+		}
+		custom_cost_trigger = {
+			command_power > 24
+		}
+		custom_cost_text = ms98_d5_cp25_cost
+		days_remove = 14
+		days_re_enable = 60
+
+		complete_effect = {
+			hidden_effect = {
+				add_command_power = -25
+			}
+		}
+
+		remove_effect = {
+			add_war_support = 0.02
+			army_experience = 15
+			custom_effect_tooltip = ms98_d5_guerrilla_raid_tt
+			hidden_effect = {
+				every_country = {
+					limit = {
+						OR = {
+							tag = USA
+							is_in_faction_with = USA
+						}
+						has_war_with = PRC
+						NOT = { tag = PRC }
+					}
+					add_war_support = -0.02
+					add_stability = -0.01
+				}
+			}
+		}
+
+		ai_will_do = {
+			factor = 40
+		}
+	}
+
+	ms98_d5_dec_emergency_mountain_rifles = {
+		icon = GFX_decision_generic_industry
+		allowed = { tag = PRC }
+		visible = {
+			has_country_flag = ms98_prc_chongqing_resistance
+			NOT = { has_global_flag = ms98_war1_ended }
+			has_war_with = USA
+		}
+		available = {
+			OR = {
+				controls_state = 1037
+				controls_state = 605
+			}
+		}
+		custom_cost_trigger = {
+			has_political_power > 19
+			command_power > 14
+		}
+		custom_cost_text = ms98_d5_pp20_cp15_cost
+		days_remove = 15
+		days_re_enable = 50
+
+		complete_effect = {
+			hidden_effect = {
+				add_political_power = -20
+				add_command_power = -15
+			}
+		}
+
+		remove_effect = {
+			add_equipment_to_stockpile = { type = infantry_equipment amount = 4000 producer = PRC }
+			add_equipment_to_stockpile = { type = support_equipment amount = 200 producer = PRC }
+			add_equipment_to_stockpile = { type = anti_tank_equipment amount = 180 producer = PRC }
+			add_equipment_to_stockpile = { type = anti_air_equipment amount = 150 producer = PRC }
+		}
+
+		ai_will_do = {
+			factor = 40
+		}
+	}
+
+	ms98_d5_dec_force_nato_armistice_victory = {
+		icon = GFX_decision_generic_political_discourse
+		allowed = { tag = PRC }
+		visible = {
+			has_country_flag = ms98_prc_chongqing_resistance
+			NOT = { has_global_flag = ms98_war1_ended }
+			has_war_with = USA
+		}
+		available = {
+			controls_state = 1037
+			controls_state = 605
+			OR = {
+				AND = {
+					check_variable = { var = global.ms98_war1_days value = 540 compare = greater_than_or_equals }
+					check_variable = { var = global.ms98_war1_nato_casualties_k value = 1500 compare = greater_than_or_equals }
+				}
+				AND = {
+					has_country_flag = ms98_d5_nato_quagmire_deepened
+					check_variable = { var = global.ms98_war1_days value = 450 compare = greater_than_or_equals }
+					check_variable = { var = global.ms98_war1_nato_casualties_k value = 1200 compare = greater_than_or_equals }
+				}
+			}
+		}
+		cost = 50
 		fire_only_once = yes
 
 		complete_effect = {
-			custom_effect_tooltip = ms98_chongqing_accept_peace_tt
-			ms98_trigger_war1_prc_defeat = yes
+			custom_effect_tooltip = ms98_d5_force_victory_tt
+			ms98_trigger_war1_prc_limited_victory = yes
 		}
 
 		ai_will_do = {
 			factor = 0
+		}
+	}
+}
+
+ms98_war2_theater_category = {
+	ms98_war2_us_mainland_landing_timer = {
+		icon = GFX_decision_generic_operation
+		allowed = { original_tag = PRC }
+		activation = {
+			has_global_flag = ms98_war2_started
+			NOT = { has_global_flag = ms98_war2_ended }
+			has_war_with = USA
+			ms98_prc_has_troops_on_us_mainland = yes
+		}
+		available = { always = no }
+		cancel_trigger = {
+			OR = {
+				has_global_flag = ms98_war2_ended
+				NOT = { has_war_with = USA }
+				NOT = { ms98_prc_has_troops_on_us_mainland = yes }
+			}
+		}
+		is_good = yes
+		selectable_mission = no
+		days_mission_timeout = 30
+		timeout_effect = {
+			if = {
+				limit = {
+					has_global_flag = ms98_war2_started
+					NOT = { has_global_flag = ms98_war2_ended }
+					has_war_with = USA
+					ms98_prc_has_troops_on_us_mainland = yes
+				}
+				set_global_flag = ms98_war2_victory_via_us_landing
+				set_global_flag = ms98_war2_prc_conquered_jap
+				custom_effect_tooltip = ms98_war2_us_landing_victory_tt
+				ms98_trigger_war2_final_victory = yes
+			}
+		}
+	}
+
+	ms98_war2_standard_victory_tracker = {
+		icon = GFX_decision_generic_military_parade
+		allowed = { original_tag = PRC }
+		visible = {
+			has_global_flag = ms98_war2_started
+			NOT = { has_global_flag = ms98_war2_ended }
+			has_war_with = USA
+		}
+		available = {
+			ms98_war2_standard_victory_met = yes
+		}
+		cost = 0
+		fire_only_once = yes
+		ai_will_do = { factor = 200 }
+		complete_effect = {
+			ms98_trigger_war2_final_victory = yes
 		}
 	}
 }

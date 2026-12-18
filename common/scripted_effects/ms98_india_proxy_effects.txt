@@ -1,0 +1,574 @@
+# ==============================================================================
+# Millennium Silence 1998 - Indian Proxy War (印度平等共和国 vs 印度共和国)
+# ==============================================================================
+
+ms98_kas_ensure_maoist_templates = {
+	ms98_reg_unlock_standard_land_techs = yes
+	if = {
+		limit = { NOT = { has_country_flag = ms98_kas_tank_tech_ready } }
+		set_country_flag = ms98_kas_tank_tech_ready
+		if = {
+			limit = { has_dlc = "No Step Back" }
+			set_technology = {
+				popup = no
+				gwtank_chassis = 1
+				basic_medium_tank_chassis = 1
+			}
+			create_equipment_variant = {
+				name = "人民突击轻中战车"
+				type = medium_tank_chassis_1
+				allow_without_tech = yes
+				parent_version = 0
+				modules = {
+					turret_type_slot = tank_medium_three_man_tank_turret
+					main_armament_slot = tank_medium_cannon
+					suspension_type_slot = tank_torsion_bar_suspension
+					armor_type_slot = tank_welded_armor
+					engine_type_slot = tank_diesel_engine
+					special_type_slot_1 = tank_radio_1
+				}
+			}
+		}
+		else = {
+			set_technology = {
+				popup = no
+				gwtank = 1
+				basic_medium_tank = 1
+			}
+		}
+	}
+	if = {
+		limit = { NOT = { has_country_flag = ms98_kas_maoist_templates_ready } }
+		set_country_flag = ms98_kas_maoist_templates_ready
+		division_template = {
+			name = "人民解放游击纵队"
+			regiments = {
+				infantry = { x = 0 y = 0 }
+				infantry = { x = 0 y = 1 }
+				infantry = { x = 0 y = 2 }
+				infantry = { x = 1 y = 0 }
+				infantry = { x = 1 y = 1 }
+				infantry = { x = 1 y = 2 }
+				infantry = { x = 2 y = 0 }
+				infantry = { x = 2 y = 1 }
+				infantry = { x = 2 y = 2 }
+				artillery_brigade = { x = 3 y = 0 }
+				artillery_brigade = { x = 3 y = 1 }
+			}
+			support = {
+				engineer = { x = 0 y = 0 }
+				recon = { x = 0 y = 1 }
+				logistics_company = { x = 0 y = 2 }
+			}
+		}
+		division_template = {
+			name = "平等共和国突击师"
+			regiments = {
+				motorized = { x = 0 y = 0 }
+				motorized = { x = 0 y = 1 }
+				motorized = { x = 0 y = 2 }
+				motorized = { x = 1 y = 0 }
+				motorized = { x = 1 y = 1 }
+				motorized = { x = 1 y = 2 }
+				artillery_brigade = { x = 2 y = 0 }
+				artillery_brigade = { x = 2 y = 1 }
+				medium_armor = { x = 3 y = 0 }
+			}
+			support = {
+				engineer = { x = 0 y = 0 }
+				recon = { x = 0 y = 1 }
+				logistics_company = { x = 0 y = 2 }
+				signal_company = { x = 0 y = 3 }
+			}
+		}
+	}
+}
+
+ms98_india_proxy_init_crisis = {
+	if = {
+		limit = {
+			country_exists = PRC
+			country_exists = RAJ
+			NOT = { has_global_flag = ms98_india_proxy_crisis_started }
+		}
+		set_global_flag = ms98_india_proxy_crisis_started
+		set_variable = { var = global.ms98_ind_proxy_prc_prep value = 0 }
+		set_variable = { var = global.ms98_ind_proxy_usa_prep value = 0 }
+
+		# 途径 1：一战已成立北印度生产建设兵团 -> 直接将北印度兵团转变为印度平等共和国
+		if = {
+			limit = {
+				has_global_flag = ms98_ind_bingtuan_done
+				country_exists = KAS
+			}
+			set_global_flag = ms98_india_proxy_from_bingtuan
+			PRC = {
+				if = {
+					limit = { has_subject = KAS }
+					end_puppet = KAS
+				}
+			}
+			KAS = {
+				if = {
+					limit = { is_in_faction = yes }
+					leave_faction = yes
+				}
+				if = {
+					limit = { has_idea = ms98_bingtuan_corps_idea }
+					remove_ideas = ms98_bingtuan_corps_idea
+				}
+				clr_country_flag = ms98_is_pw2_bingtuan_subject
+			}
+		}
+		# 途径 2：一战惨胜/战略/有限胜利未设北印度兵团 -> 在印度东北部与红走廊地块独立起事
+		else = {
+			set_global_flag = ms98_india_proxy_from_northeast
+			every_state = {
+				limit = {
+					OR = {
+						state = 432
+						state = 990
+						state = 985
+						state = 431
+						state = 435
+						state = 426
+						state = 984
+					}
+					NOT = { is_owned_by = PRC }
+				}
+				set_demilitarized_zone = no
+				add_core_of = KAS
+				KAS = { transfer_state = PREV }
+			}
+			KAS = {
+				if = {
+					limit = { 431 = { is_owned_by = KAS } }
+					set_capital = { state = 431 }
+				}
+				else_if = {
+					limit = { 432 = { is_owned_by = KAS } }
+					set_capital = { state = 432 }
+				}
+			}
+		}
+
+		every_state = {
+			limit = {
+				is_owned_by = RAJ
+			}
+			add_claim_by = KAS
+		}
+
+		KAS = {
+			set_cosmetic_tag = MS98_IND_EGALITARIAN_REP
+			set_country_flag = ms98_is_egalitarian_india
+			set_politics = {
+				ruling_party = communism
+				elections_allowed = no
+			}
+			set_popularities = {
+				communism = 78
+				neutrality = 12
+				democratic = 6
+				social_democracy = 4
+				fascism = 0
+			}
+			set_party_name = {
+				ideology = communism
+				long_name = KAS_ms98_cpi_maoist_party_long
+				name = KAS_ms98_cpi_maoist_party
+			}
+			create_country_leader = {
+				name = "ms98_kas_maoist_chairman"
+				picture = "gfx/leaders/RAJ/portrait_ms98_RAJ_nirmal_chander_vij.png"
+				expire = "2035.1.1"
+				ideology = marxism
+				traits = { }
+			}
+			ms98_kas_ensure_maoist_templates = yes
+			load_focus_tree = { tree = kas_ms98_egalitarian_india_focus_tree keep_completed = no }
+			mark_focus_tree_layout_dirty = yes
+			add_opinion_modifier = { target = PRC modifier = large_increase }
+		}
+		PRC = {
+			add_opinion_modifier = { target = KAS modifier = large_increase }
+		}
+
+		RAJ = {
+			if = {
+				limit = { is_in_faction_with = USA }
+				set_country_flag = ms98_raj_was_usa_ally
+				leave_faction = yes
+			}
+			else_if = {
+				limit = { is_in_faction = yes }
+				leave_faction = yes
+			}
+			if = {
+				limit = { is_subject = yes }
+				overlord = { end_puppet = PREV }
+			}
+			if = {
+				limit = { 439 = { is_owned_by = RAJ } }
+				set_capital = { state = 439 }
+			}
+			else_if = {
+				limit = { 429 = { is_owned_by = RAJ } }
+				set_capital = { state = 429 }
+			}
+			set_country_flag = ms98_raj_proxy_war_tree_active
+			ms98_reg_ensure_templates_RAJ = yes
+			load_focus_tree = { tree = raj_ms98_civil_war_focus_tree keep_completed = no }
+			mark_focus_tree_layout_dirty = yes
+			add_opinion_modifier = { target = USA modifier = large_increase }
+		}
+		USA = {
+			add_opinion_modifier = { target = RAJ modifier = large_increase }
+		}
+
+		PRC = { country_event = { id = ms98_ind_proxy.1 } }
+		USA = { country_event = { id = ms98_ind_proxy.2 } }
+		news_event = { id = ms98_ind_proxy_news.1 days = 1 }
+	}
+}
+
+ms98_india_proxy_launch_civil_war = {
+	if = {
+		limit = {
+			country_exists = KAS
+			country_exists = RAJ
+			NOT = { has_global_flag = ms98_india_proxy_war_active }
+			NOT = { has_global_flag = ms98_india_proxy_war_ended }
+			NOT = { has_global_flag = ms98_war2_started }
+		}
+		set_global_flag = ms98_india_proxy_war_active
+
+		# Guarantee pure proxy war outside PRC/USA alliances
+		KAS = {
+			if = { limit = { is_subject = yes } overlord = { end_puppet = PREV } }
+			if = { limit = { is_in_faction = yes } leave_faction = yes }
+		}
+		RAJ = {
+			if = { limit = { is_subject = yes } overlord = { end_puppet = PREV } }
+			if = { limit = { is_in_faction = yes } leave_faction = yes }
+		}
+
+		# Clear all North India / Red Corridor DMZs
+		every_state = {
+			limit = {
+				OR = {
+					is_owned_by = KAS
+					is_owned_by = RAJ
+				}
+			}
+			set_demilitarized_zone = no
+		}
+
+		# Equalize starting army to ~40 divisions for Egalitarian Republic (plus PRC prep bonuses capped at +6)
+		KAS = {
+			ms98_kas_ensure_maoist_templates = yes
+			add_manpower = 700000
+			add_fuel = 50000
+			add_equipment_to_stockpile = { type = infantry_equipment amount = 20000 }
+			add_equipment_to_stockpile = { type = artillery_equipment amount = 800 }
+			add_equipment_to_stockpile = { type = support_equipment amount = 600 }
+			add_equipment_to_stockpile = { type = motorized_equipment amount = 500 }
+
+			if = {
+				limit = { num_divisions < 32 }
+				capital_scope = {
+					create_unit = {
+						division = "division_template = \"平等共和国突击师\" start_experience_factor = 0.55 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+						owner = KAS
+						allow_spawning_on_enemy_provs = no
+						count = 8
+					}
+				}
+			}
+			set_temp_variable = { ms98_kas_spawn_cap = 0 }
+			while_loop_effect = {
+				limit = {
+					num_divisions < 40
+					check_variable = { var = ms98_kas_spawn_cap value = 45 compare = less_than }
+				}
+				break = ms98_kas_loop_break
+				add_to_temp_variable = { var = ms98_kas_spawn_cap value = 1 }
+				random_owned_controlled_state = {
+					create_unit = {
+						division = "division_template = \"人民解放游击纵队\" start_experience_factor = 0.50 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+						owner = KAS
+						allow_spawning_on_enemy_provs = no
+						count = 1
+					}
+				}
+			}
+			if = {
+				limit = { check_variable = { var = global.ms98_ind_proxy_prc_prep value = 1 compare = greater_than_or_equals } }
+				capital_scope = {
+					create_unit = {
+						division = "division_template = \"人民解放游击纵队\" start_experience_factor = 0.55 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+						owner = KAS
+						allow_spawning_on_enemy_provs = no
+						count = 2
+					}
+				}
+			}
+			if = {
+				limit = { check_variable = { var = global.ms98_ind_proxy_prc_prep value = 2 compare = greater_than_or_equals } }
+				capital_scope = {
+					create_unit = {
+						division = "division_template = \"平等共和国突击师\" start_experience_factor = 0.60 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+						owner = KAS
+						allow_spawning_on_enemy_provs = no
+						count = 2
+					}
+				}
+			}
+			if = {
+				limit = { check_variable = { var = global.ms98_ind_proxy_prc_prep value = 3 compare = greater_than_or_equals } }
+				capital_scope = {
+					create_unit = {
+						division = "division_template = \"人民解放游击纵队\" start_experience_factor = 0.55 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+						owner = KAS
+						allow_spawning_on_enemy_provs = no
+						count = 2
+					}
+				}
+			}
+			if = {
+				limit = {
+					NOT = { has_idea = ms98_ind_egalitarian_fervor_idea }
+					NOT = { has_idea = ms98_ind_egalitarian_fervor_t2_idea }
+				}
+				add_ideas = ms98_ind_egalitarian_fervor_idea
+			}
+		}
+
+		# Equalize starting army to ~85 divisions for Republic of India (plus USA prep bonuses capped at +6)
+		RAJ = {
+			ms98_reg_ensure_templates_RAJ = yes
+			add_manpower = 1200000
+			add_fuel = 80000
+			add_equipment_to_stockpile = { type = infantry_equipment amount = 35000 }
+			add_equipment_to_stockpile = { type = artillery_equipment amount = 1200 }
+			add_equipment_to_stockpile = { type = support_equipment amount = 800 }
+
+			if = {
+				limit = { num_divisions < 75 }
+				capital_scope = {
+					create_unit = {
+						division = "division_template = \"印军北方装甲师\" start_experience_factor = 0.45 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+						owner = RAJ
+						allow_spawning_on_enemy_provs = no
+						count = 10
+					}
+				}
+			}
+			set_temp_variable = { ms98_raj_spawn_cap = 0 }
+			while_loop_effect = {
+				limit = {
+					num_divisions < 85
+					check_variable = { var = ms98_raj_spawn_cap value = 90 compare = less_than }
+				}
+				break = ms98_raj_loop_break
+				add_to_temp_variable = { var = ms98_raj_spawn_cap value = 1 }
+				random_owned_controlled_state = {
+					create_unit = {
+						division = "division_template = \"印军山地边防步兵师\" start_experience_factor = 0.40 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+						owner = RAJ
+						allow_spawning_on_enemy_provs = no
+						count = 1
+					}
+				}
+			}
+			if = {
+				limit = { check_variable = { var = global.ms98_ind_proxy_usa_prep value = 1 compare = greater_than_or_equals } }
+				capital_scope = {
+					create_unit = {
+						division = "division_template = \"印军山地边防步兵师\" start_experience_factor = 0.45 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+						owner = RAJ
+						allow_spawning_on_enemy_provs = no
+						count = 2
+					}
+				}
+			}
+			if = {
+				limit = { check_variable = { var = global.ms98_ind_proxy_usa_prep value = 2 compare = greater_than_or_equals } }
+				capital_scope = {
+					create_unit = {
+						division = "division_template = \"印军北方装甲师\" start_experience_factor = 0.50 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+						owner = RAJ
+						allow_spawning_on_enemy_provs = no
+						count = 2
+					}
+				}
+			}
+			if = {
+				limit = { check_variable = { var = global.ms98_ind_proxy_usa_prep value = 3 compare = greater_than_or_equals } }
+				capital_scope = {
+					create_unit = {
+						division = "division_template = \"印军山地边防步兵师\" start_experience_factor = 0.45 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+						owner = RAJ
+						allow_spawning_on_enemy_provs = no
+						count = 2
+					}
+				}
+			}
+			if = {
+				limit = {
+					NOT = { has_idea = ms98_raj_counterinsurgency_mobilization_idea }
+					NOT = { has_idea = ms98_raj_counterinsurgency_t2_idea }
+				}
+				add_ideas = ms98_raj_counterinsurgency_mobilization_idea
+			}
+		}
+
+		PRC = {
+			if = {
+				limit = { NOT = { has_idea = ms98_prc_india_proxy_volunteers_idea } }
+				add_ideas = ms98_prc_india_proxy_volunteers_idea
+			}
+			add_opinion_modifier = { target = KAS modifier = large_increase }
+		}
+		USA = {
+			if = {
+				limit = { NOT = { has_idea = ms98_usa_india_proxy_volunteers_idea } }
+				add_ideas = ms98_usa_india_proxy_volunteers_idea
+			}
+			add_opinion_modifier = { target = RAJ modifier = large_increase }
+		}
+
+		KAS = {
+			declare_war_on = {
+				target = RAJ
+				type = annex_everything
+			}
+		}
+
+		PRC = { country_event = { id = ms98_ind_proxy.3 } }
+		USA = { country_event = { id = ms98_ind_proxy.4 } }
+		news_event = { id = ms98_ind_proxy_news.2 days = 1 }
+	}
+}
+
+ms98_india_proxy_cleanup_volunteer_ideas = {
+	if = {
+		limit = { PRC = { has_idea = ms98_prc_india_proxy_volunteers_idea } }
+		PRC = { remove_ideas = ms98_prc_india_proxy_volunteers_idea }
+	}
+	if = {
+		limit = { USA = { has_idea = ms98_usa_india_proxy_volunteers_idea } }
+		USA = { remove_ideas = ms98_usa_india_proxy_volunteers_idea }
+	}
+}
+
+ms98_india_proxy_resolve_kas_victory = {
+	if = {
+		limit = { NOT = { has_global_flag = ms98_india_proxy_war_ended } }
+		set_global_flag = ms98_india_proxy_war_ended
+		set_global_flag = ms98_india_proxy_kas_won
+		clr_global_flag = ms98_india_proxy_war_active
+		ms98_india_proxy_cleanup_volunteer_ideas = yes
+
+		every_state = {
+			limit = {
+				OR = {
+					state = 320 state = 321 state = 423 state = 424 state = 425 state = 426
+					state = 427 state = 428 state = 429 state = 431 state = 432 state = 433
+					state = 435 state = 436 state = 437 state = 438 state = 439 state = 441
+					state = 733 state = 982 state = 983 state = 984 state = 985 state = 986
+					state = 990 state = 991 state = 1035
+				}
+				NOT = { is_owned_by = PRC }
+			}
+			add_core_of = KAS
+		}
+
+		if = {
+			limit = { country_exists = RAJ }
+			KAS = {
+				annex_country = {
+					target = RAJ
+					transfer_troops = no
+				}
+			}
+		}
+
+		KAS = {
+			if = { limit = { 439 = { is_owned_by = KAS } } set_capital = { state = 439 } }
+			if = { limit = { has_idea = ms98_ind_egalitarian_fervor_idea } remove_ideas = ms98_ind_egalitarian_fervor_idea }
+			if = { limit = { has_idea = ms98_ind_egalitarian_fervor_t2_idea } remove_ideas = ms98_ind_egalitarian_fervor_t2_idea }
+			set_cosmetic_tag = MS98_IND_EGALITARIAN_REP
+			mark_focus_tree_layout_dirty = yes
+		}
+
+		if = {
+			limit = {
+				country_exists = PRC
+				PRC = { is_faction_leader = yes }
+			}
+			PRC = { add_to_faction = KAS }
+		}
+
+		PRC = {
+			add_political_power = 100
+			army_experience = 50
+			add_war_support = 0.05
+			country_event = { id = ms98_ind_proxy.5 }
+		}
+		news_event = { id = ms98_ind_proxy_news.3 days = 1 }
+	}
+}
+
+ms98_india_proxy_resolve_raj_victory = {
+	if = {
+		limit = { NOT = { has_global_flag = ms98_india_proxy_war_ended } }
+		set_global_flag = ms98_india_proxy_war_ended
+		set_global_flag = ms98_india_proxy_raj_won
+		clr_global_flag = ms98_india_proxy_war_active
+		ms98_india_proxy_cleanup_volunteer_ideas = yes
+
+		if = {
+			limit = { country_exists = KAS }
+			RAJ = {
+				annex_country = {
+					target = KAS
+					transfer_troops = no
+				}
+			}
+		}
+
+		every_state = {
+			limit = {
+				is_core_of = KAS
+				NOT = { state = 441 }
+				NOT = { state = 1035 }
+			}
+			remove_core_of = KAS
+		}
+
+		RAJ = {
+			if = { limit = { 439 = { is_owned_by = RAJ } } set_capital = { state = 439 } }
+			if = { limit = { has_idea = ms98_raj_counterinsurgency_mobilization_idea } remove_ideas = ms98_raj_counterinsurgency_mobilization_idea }
+			if = { limit = { has_idea = ms98_raj_counterinsurgency_t2_idea } remove_ideas = ms98_raj_counterinsurgency_t2_idea }
+			if = {
+				limit = {
+					has_country_flag = ms98_raj_was_usa_ally
+					country_exists = USA
+					USA = { is_faction_leader = yes }
+				}
+				USA = { add_to_faction = RAJ }
+			}
+			mark_focus_tree_layout_dirty = yes
+		}
+
+		USA = {
+			add_political_power = 100
+			army_experience = 50
+		}
+		PRC = {
+			country_event = { id = ms98_ind_proxy.6 }
+		}
+		news_event = { id = ms98_ind_proxy_news.4 days = 1 }
+	}
+}

@@ -1,0 +1,279 @@
+ms98_india_proxy_category = {
+	# === 印度内战爆发倒计时（90 天筹备争夺期） ===
+	ms98_ind_proxy_outbreak_countdown = {
+		icon = GFX_decision_generic_operation
+		allowed = { original_tag = PRC }
+		activation = {
+			has_global_flag = ms98_india_proxy_crisis_started
+			NOT = { has_global_flag = ms98_india_proxy_war_active }
+			NOT = { has_global_flag = ms98_india_proxy_war_ended }
+			NOT = { has_global_flag = ms98_war2_started }
+			country_exists = KAS
+			country_exists = RAJ
+		}
+		available = { always = no }
+		cancel_trigger = {
+			OR = {
+				has_global_flag = ms98_india_proxy_war_active
+				has_global_flag = ms98_india_proxy_war_ended
+				has_global_flag = ms98_war2_started
+				NOT = { country_exists = KAS }
+				NOT = { country_exists = RAJ }
+			}
+		}
+		is_good = yes
+		selectable_mission = no
+		days_mission_timeout = 90
+		timeout_effect = {
+			ms98_india_proxy_launch_civil_war = yes
+		}
+	}
+
+	# === 中国方面筹备与战时援助决议 ===
+	ms98_ind_proxy_prc_smuggle_arms = {
+		icon = GFX_decision_generic_army_support
+		allowed = { original_tag = PRC }
+		visible = {
+			has_global_flag = ms98_india_proxy_crisis_started
+			NOT = { has_global_flag = ms98_india_proxy_war_active }
+			NOT = { has_global_flag = ms98_india_proxy_war_ended }
+		}
+		available = {
+			country_exists = KAS
+			has_equipment = { infantry_equipment > 2999 }
+		}
+		cost = 20
+		days_remove = 15
+		fire_only_once = yes
+		ai_will_do = { factor = 90 }
+		complete_effect = {
+			add_equipment_to_stockpile = { type = infantry_equipment amount = -3000 }
+		}
+		remove_effect = {
+			add_to_variable = { var = global.ms98_ind_proxy_prc_prep value = 1 }
+			KAS = {
+				add_equipment_to_stockpile = { type = infantry_equipment amount = 6000 }
+				add_equipment_to_stockpile = { type = artillery_equipment amount = 300 }
+				add_war_support = 0.05
+			}
+			custom_effect_tooltip = ms98_ind_proxy_prc_prep_plus_tt
+		}
+	}
+
+	ms98_ind_proxy_prc_cadre_training = {
+		icon = GFX_decision_generic_military_parade
+		allowed = { original_tag = PRC }
+		visible = {
+			has_global_flag = ms98_india_proxy_crisis_started
+			NOT = { has_global_flag = ms98_india_proxy_war_active }
+			NOT = { has_global_flag = ms98_india_proxy_war_ended }
+		}
+		available = {
+			country_exists = KAS
+			command_power > 19
+		}
+		cost = 15
+		days_remove = 15
+		fire_only_once = yes
+		ai_will_do = { factor = 90 }
+		complete_effect = {
+			hidden_effect = { add_command_power = -20 }
+		}
+		remove_effect = {
+			add_to_variable = { var = global.ms98_ind_proxy_prc_prep value = 1 }
+			KAS = {
+				army_experience = 40
+				add_manpower = 120000
+				add_command_power = 30
+			}
+			custom_effect_tooltip = ms98_ind_proxy_prc_prep_plus_tt
+		}
+	}
+
+	ms98_ind_proxy_prc_red_corridor_infra = {
+		icon = GFX_decision_generic_construction
+		allowed = { original_tag = PRC }
+		visible = {
+			has_global_flag = ms98_india_proxy_crisis_started
+			NOT = { has_global_flag = ms98_india_proxy_war_active }
+			NOT = { has_global_flag = ms98_india_proxy_war_ended }
+		}
+		available = {
+			country_exists = KAS
+		}
+		cost = 25
+		days_remove = 20
+		fire_only_once = yes
+		ai_will_do = { factor = 85 }
+		remove_effect = {
+			add_to_variable = { var = global.ms98_ind_proxy_prc_prep value = 1 }
+			KAS = {
+				random_owned_controlled_state = {
+					add_extra_state_shared_building_slots = 2
+					add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+					add_building_construction = { type = infrastructure level = 2 instant_build = yes }
+				}
+				add_fuel = 25000
+			}
+			custom_effect_tooltip = ms98_ind_proxy_prc_prep_plus_tt
+		}
+	}
+
+	ms98_ind_proxy_prc_ignite_civil_war_now = {
+		icon = GFX_decision_generic_ignite_civil_war
+		allowed = { original_tag = PRC }
+		visible = {
+			has_global_flag = ms98_india_proxy_crisis_started
+			NOT = { has_global_flag = ms98_india_proxy_war_active }
+			NOT = { has_global_flag = ms98_india_proxy_war_ended }
+		}
+		available = {
+			country_exists = KAS
+			country_exists = RAJ
+		}
+		cost = 15
+		fire_only_once = yes
+		ai_will_do = { factor = 10 }
+		complete_effect = {
+			ms98_india_proxy_launch_civil_war = yes
+		}
+	}
+
+	ms98_ind_proxy_prc_wartime_lend_lease = {
+		icon = GFX_decision_generic_industry
+		allowed = { original_tag = PRC }
+		visible = {
+			has_global_flag = ms98_india_proxy_war_active
+			NOT = { has_global_flag = ms98_india_proxy_war_ended }
+		}
+		available = {
+			country_exists = KAS
+			KAS = { has_war_with = RAJ }
+		}
+		cost = 25
+		days_remove = 20
+		days_re_enable = 60
+		ai_will_do = { factor = 80 }
+		remove_effect = {
+			KAS = {
+				add_equipment_to_stockpile = { type = infantry_equipment amount = 6000 }
+				add_equipment_to_stockpile = { type = artillery_equipment amount = 350 }
+				add_equipment_to_stockpile = { type = support_equipment amount = 250 }
+				add_manpower = 80000
+			}
+			PRC = {
+				army_experience = 15
+			}
+		}
+	}
+
+	# === 美国方面筹备与战时援助决议（AI 积极执行争夺） ===
+	ms98_ind_proxy_usa_arms_airlift = {
+		icon = GFX_decision_generic_air
+		allowed = { original_tag = USA }
+		visible = {
+			has_global_flag = ms98_india_proxy_crisis_started
+			NOT = { has_global_flag = ms98_india_proxy_war_active }
+			NOT = { has_global_flag = ms98_india_proxy_war_ended }
+		}
+		available = {
+			country_exists = RAJ
+		}
+		cost = 20
+		days_remove = 15
+		fire_only_once = yes
+		ai_will_do = { factor = 100 }
+		remove_effect = {
+			add_to_variable = { var = global.ms98_ind_proxy_usa_prep value = 1 }
+			RAJ = {
+				add_equipment_to_stockpile = { type = infantry_equipment amount = 6000 }
+				add_equipment_to_stockpile = { type = artillery_equipment amount = 350 }
+				add_war_support = 0.05
+			}
+			custom_effect_tooltip = ms98_ind_proxy_usa_prep_plus_tt
+		}
+	}
+
+	ms98_ind_proxy_usa_intel_advisors = {
+		icon = GFX_decision_generic_political_discourse
+		allowed = { original_tag = USA }
+		visible = {
+			has_global_flag = ms98_india_proxy_crisis_started
+			NOT = { has_global_flag = ms98_india_proxy_war_active }
+			NOT = { has_global_flag = ms98_india_proxy_war_ended }
+		}
+		available = {
+			country_exists = RAJ
+		}
+		cost = 15
+		days_remove = 15
+		fire_only_once = yes
+		ai_will_do = { factor = 100 }
+		remove_effect = {
+			add_to_variable = { var = global.ms98_ind_proxy_usa_prep value = 1 }
+			RAJ = {
+				army_experience = 40
+				add_manpower = 150000
+				add_command_power = 30
+			}
+			custom_effect_tooltip = ms98_ind_proxy_usa_prep_plus_tt
+		}
+	}
+
+	ms98_ind_proxy_usa_defense_loan = {
+		icon = GFX_decision_generic_construction
+		allowed = { original_tag = USA }
+		visible = {
+			has_global_flag = ms98_india_proxy_crisis_started
+			NOT = { has_global_flag = ms98_india_proxy_war_active }
+			NOT = { has_global_flag = ms98_india_proxy_war_ended }
+		}
+		available = {
+			country_exists = RAJ
+		}
+		cost = 25
+		days_remove = 20
+		fire_only_once = yes
+		ai_will_do = { factor = 95 }
+		remove_effect = {
+			add_to_variable = { var = global.ms98_ind_proxy_usa_prep value = 1 }
+			RAJ = {
+				random_owned_controlled_state = {
+					add_extra_state_shared_building_slots = 2
+					add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+					add_building_construction = { type = infrastructure level = 2 instant_build = yes }
+				}
+				add_fuel = 30000
+			}
+			custom_effect_tooltip = ms98_ind_proxy_usa_prep_plus_tt
+		}
+	}
+
+	ms98_ind_proxy_usa_wartime_supply = {
+		icon = GFX_decision_generic_industry
+		allowed = { original_tag = USA }
+		visible = {
+			has_global_flag = ms98_india_proxy_war_active
+			NOT = { has_global_flag = ms98_india_proxy_war_ended }
+		}
+		available = {
+			country_exists = RAJ
+			RAJ = { has_war_with = KAS }
+		}
+		cost = 25
+		days_remove = 20
+		days_re_enable = 60
+		ai_will_do = { factor = 95 }
+		remove_effect = {
+			RAJ = {
+				add_equipment_to_stockpile = { type = infantry_equipment amount = 7000 }
+				add_equipment_to_stockpile = { type = artillery_equipment amount = 400 }
+				add_equipment_to_stockpile = { type = support_equipment amount = 300 }
+				add_manpower = 100000
+			}
+			USA = {
+				army_experience = 15
+			}
+		}
+	}
+}

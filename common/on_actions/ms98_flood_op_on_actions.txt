@@ -1,0 +1,49 @@
+on_actions = {
+	on_daily_PRC = {
+		effect = {
+			if = {
+				limit = {
+					NOT = { has_global_flag = ms98_war1_ended }
+				}
+				ms98_flood_tick_machines = yes
+			}
+
+			if = {
+				limit = {
+					has_country_flag = ms98_flood_op_gui_open
+					NOT = { has_global_flag = ms98_war1_ended }
+				}
+				ms98_flood_refresh_targets = yes
+			}
+
+			if = {
+				limit = {
+					has_global_flag = ms98_war1_ended
+					NOT = { has_country_flag = ms98_flood_postwar_resolved }
+					OR = {
+						has_country_flag = ms98_flood_op_unlocked
+						check_variable = { var = ms98_flood_click_count value = 0 compare = greater_than }
+					}
+				}
+				ms98_flood_activate_postwar_disaster = yes
+			}
+
+			if = {
+				limit = {
+					check_variable = { var = ms98_flood_disaster_days_left value = 0 compare = greater_than }
+				}
+				subtract_from_variable = { var = ms98_flood_disaster_days_left value = 1 }
+				if = {
+					limit = {
+						check_variable = { var = ms98_flood_disaster_days_left value = 0 compare = less_than_or_equals }
+					}
+					set_variable = { var = ms98_flood_disaster_days_left value = 0 }
+					if = {
+						limit = { has_dynamic_modifier = { modifier = ms98_flood_disaster_dm } }
+						remove_dynamic_modifier = { modifier = ms98_flood_disaster_dm }
+					}
+				}
+			}
+		}
+	}
+}

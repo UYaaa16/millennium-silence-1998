@@ -1,0 +1,197 @@
+# ==============================================================================
+# Millennium Silence 1998 - Egalitarian Republic of India Focus Tree (KAS)
+# ==============================================================================
+
+focus_tree = {
+	id = kas_ms98_egalitarian_india_focus_tree
+
+	country = {
+		factor = 0
+		modifier = {
+			add = 10
+			tag = KAS
+			has_country_flag = ms98_is_egalitarian_india
+		}
+	}
+
+	default = no
+	continuous_focus_position = { x = 50 y = 700 }
+
+	focus = {
+		id = KAS_ms98_peoples_congress
+		icon = GFX_goal_generic_war_with_comintern
+		x = 6
+		y = 0
+		cost = 3
+		ai_will_do = { factor = 150 }
+		available = { always = yes }
+		bypass = { }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			add_political_power = 90
+			add_war_support = 0.08
+			add_manpower = 150000
+		}
+	}
+
+	focus = {
+		id = KAS_ms98_land_revolution
+		icon = GFX_goal_generic_soviet_construction
+		prerequisite = { focus = KAS_ms98_peoples_congress }
+		relative_position_id = KAS_ms98_peoples_congress
+		x = -2
+		y = 1
+		cost = 4
+		ai_will_do = { factor = 120 }
+		available = { always = yes }
+		bypass = { }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_STABILITY }
+		completion_reward = {
+			add_stability = 0.08
+			random_owned_controlled_state = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
+			}
+		}
+	}
+
+	focus = {
+		id = KAS_ms98_red_corridor_arsenals
+		icon = GFX_goal_generic_production
+		prerequisite = { focus = KAS_ms98_peoples_congress }
+		relative_position_id = KAS_ms98_peoples_congress
+		x = 2
+		y = 1
+		cost = 4
+		ai_will_do = { factor = 120 }
+		available = { always = yes }
+		bypass = { }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			random_owned_controlled_state = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = arms_factory level = 2 instant_build = yes }
+			}
+			add_equipment_to_stockpile = { type = infantry_equipment amount = 6000 }
+			add_equipment_to_stockpile = { type = artillery_equipment amount = 300 }
+		}
+	}
+
+	focus = {
+		id = KAS_ms98_peoples_guerrilla_doctrine
+		icon = GFX_goal_generic_small_arms
+		prerequisite = { focus = KAS_ms98_land_revolution }
+		relative_position_id = KAS_ms98_peoples_congress
+		x = -2
+		y = 2
+		cost = 4
+		ai_will_do = { factor = 130 }
+		available = { always = yes }
+		bypass = { }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_ARMY_XP FOCUS_FILTER_WAR_SUPPORT }
+		completion_reward = {
+			army_experience = 40
+			if = {
+				limit = { has_idea = ms98_ind_egalitarian_fervor_idea }
+				swap_ideas = {
+					remove_idea = ms98_ind_egalitarian_fervor_idea
+					add_idea = ms98_ind_egalitarian_fervor_t2_idea
+				}
+			}
+			else_if = {
+				limit = { NOT = { has_idea = ms98_ind_egalitarian_fervor_t2_idea } }
+				add_ideas = ms98_ind_egalitarian_fervor_t2_idea
+			}
+		}
+	}
+
+	focus = {
+		id = KAS_ms98_chinese_advisory_mission
+		icon = GFX_goal_generic_military_deal
+		prerequisite = { focus = KAS_ms98_red_corridor_arsenals }
+		relative_position_id = KAS_ms98_peoples_congress
+		x = 2
+		y = 2
+		cost = 4
+		ai_will_do = { factor = 140 }
+		available = { always = yes }
+		bypass = { }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		completion_reward = {
+			ms98_kas_ensure_maoist_templates = yes
+			capital_scope = {
+				create_unit = {
+					division = "division_template = \"平等共和国突击师\" start_experience_factor = 0.60 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+					owner = KAS
+					allow_spawning_on_enemy_provs = no
+					count = 4
+				}
+			}
+			add_command_power = 40
+		}
+	}
+
+	focus = {
+		id = KAS_ms98_march_on_deccan
+		icon = GFX_goal_generic_major_war
+		prerequisite = { focus = KAS_ms98_peoples_guerrilla_doctrine }
+		prerequisite = { focus = KAS_ms98_chinese_advisory_mission }
+		relative_position_id = KAS_ms98_peoples_congress
+		x = 0
+		y = 3
+		cost = 5
+		ai_will_do = { factor = 150 }
+		available = { has_war_with = RAJ }
+		bypass = { has_global_flag = ms98_india_proxy_kas_won }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_WAR_SUPPORT FOCUS_FILTER_ARMY_XP }
+		completion_reward = {
+			add_war_support = 0.10
+			add_command_power = 50
+			add_equipment_to_stockpile = { type = infantry_equipment amount = 10000 }
+			add_equipment_to_stockpile = { type = artillery_equipment amount = 500 }
+		}
+	}
+
+	focus = {
+		id = KAS_ms98_unified_egalitarian_india
+		icon = GFX_goal_generic_alliance
+		prerequisite = { focus = KAS_ms98_march_on_deccan }
+		relative_position_id = KAS_ms98_peoples_congress
+		x = 0
+		y = 4
+		cost = 5
+		ai_will_do = { factor = 150 }
+		available = { has_global_flag = ms98_india_proxy_kas_won }
+		bypass = { }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
+		completion_reward = {
+			add_political_power = 120
+			add_stability = 0.15
+			random_owned_controlled_state = {
+				add_extra_state_shared_building_slots = 3
+				add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
+			}
+		}
+	}
+}

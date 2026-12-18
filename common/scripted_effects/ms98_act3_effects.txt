@@ -40,15 +40,38 @@ ms98_act3_cleanup_war1_spirits = {
 			limit = { has_idea = ms98_nato_endless_war_idea }
 			remove_ideas = ms98_nato_endless_war_idea
 		}
+		if = {
+			limit = { has_idea = ms98_nato_endless_war_deep_idea }
+			remove_ideas = ms98_nato_endless_war_deep_idea
+		}
+	}
+	every_state = {
+		limit = { has_dynamic_modifier = { modifier = ms98_d5_western_mountain_dm } }
+		remove_dynamic_modifier = { modifier = ms98_d5_western_mountain_dm }
 	}
 	if = {
 		limit = { country_exists = PRC }
 		PRC = {
 			ms98_pw_unlock_templates = yes
 			if = {
+				limit = { has_template = "西南山地守备师" }
+				set_division_template_lock = { division_template = "西南山地守备师" is_locked = no }
+			}
+			if = {
+				limit = { has_template = "西南精锐山地反攻师" }
+				set_division_template_lock = { division_template = "西南精锐山地反攻师" is_locked = no }
+			}
+			if = {
 				limit = { has_idea = ms98_prc_chongqing_bastion_idea }
 				remove_ideas = ms98_prc_chongqing_bastion_idea
 			}
+			if = { limit = { has_idea = ms98_d5_underground_arsenal_idea } remove_ideas = ms98_d5_underground_arsenal_idea }
+			if = { limit = { has_idea = ms98_d5_underground_war_machine_idea } remove_ideas = ms98_d5_underground_war_machine_idea }
+			if = { limit = { has_idea = ms98_d5_mountain_infantry_1_idea } remove_ideas = ms98_d5_mountain_infantry_1_idea }
+			if = { limit = { has_idea = ms98_d5_mountain_infantry_2_idea } remove_ideas = ms98_d5_mountain_infantry_2_idea }
+			if = { limit = { has_idea = ms98_d5_mobilization_logistics_idea } remove_ideas = ms98_d5_mobilization_logistics_idea }
+			if = { limit = { has_idea = ms98_d5_counteroffensive_idea } remove_ideas = ms98_d5_counteroffensive_idea }
+			clr_country_flag = ms98_d5_nato_quagmire_deepened
 			if = {
 				limit = {
 					has_country_flag = ms98_prc_chongqing_resistance
@@ -56,6 +79,7 @@ ms98_act3_cleanup_war1_spirits = {
 				}
 				set_capital = { state = 608 }
 			}
+			clr_country_flag = ms98_prc_chongqing_resistance
 		}
 	}
 }
@@ -74,6 +98,18 @@ ms98_trigger_war1_prc_victory = {
 		if = { limit = { PRC = { has_war_with = RAJ } } set_global_flag = ms98_prc_fought_raj }
 		if = { limit = { PRC = { has_war_with = PHI } } set_global_flag = ms98_prc_fought_phi }
 		if = { limit = { PRC = { has_war_with = MAL } } set_global_flag = ms98_prc_fought_mal }
+		if = {
+			limit = {
+				PRC = { has_war_with = JAP }
+				OR = {
+					JAP = { has_capitulated = yes }
+					282 = { controller = { OR = { tag = PRC is_in_faction_with = PRC } } }
+					531 = { controller = { OR = { tag = PRC is_in_faction_with = PRC } } }
+					528 = { controller = { OR = { tag = PRC is_in_faction_with = PRC } } }
+				}
+			}
+			set_global_flag = ms98_war2_prc_conquered_jap
+		}
 		if = { limit = { PRC = { has_war_with = VIN } } set_global_flag = ms98_prc_fought_vin }
 		if = { limit = { PRC = { has_war_with = PAK } } set_global_flag = ms98_prc_fought_pak }
 		if = {
@@ -228,6 +264,18 @@ ms98_trigger_war1_prc_strategic_victory = {
 		if = { limit = { PRC = { has_war_with = RAJ } } set_global_flag = ms98_prc_fought_raj }
 		if = { limit = { PRC = { has_war_with = PHI } } set_global_flag = ms98_prc_fought_phi }
 		if = { limit = { PRC = { has_war_with = MAL } } set_global_flag = ms98_prc_fought_mal }
+		if = {
+			limit = {
+				PRC = { has_war_with = JAP }
+				OR = {
+					JAP = { has_capitulated = yes }
+					282 = { controller = { OR = { tag = PRC is_in_faction_with = PRC } } }
+					531 = { controller = { OR = { tag = PRC is_in_faction_with = PRC } } }
+					528 = { controller = { OR = { tag = PRC is_in_faction_with = PRC } } }
+				}
+			}
+			set_global_flag = ms98_war2_prc_conquered_jap
+		}
 		if = { limit = { PRC = { has_war_with = VIN } } set_global_flag = ms98_prc_fought_vin }
 		if = { limit = { PRC = { has_war_with = PAK } } set_global_flag = ms98_prc_fought_pak }
 		if = {
@@ -364,6 +412,18 @@ ms98_trigger_war1_prc_limited_victory = {
 		if = { limit = { PRC = { has_war_with = RAJ } } set_global_flag = ms98_prc_fought_raj }
 		if = { limit = { PRC = { has_war_with = PHI } } set_global_flag = ms98_prc_fought_phi }
 		if = { limit = { PRC = { has_war_with = MAL } } set_global_flag = ms98_prc_fought_mal }
+		if = {
+			limit = {
+				PRC = { has_war_with = JAP }
+				OR = {
+					JAP = { has_capitulated = yes }
+					282 = { controller = { OR = { tag = PRC is_in_faction_with = PRC } } }
+					531 = { controller = { OR = { tag = PRC is_in_faction_with = PRC } } }
+					528 = { controller = { OR = { tag = PRC is_in_faction_with = PRC } } }
+				}
+			}
+			set_global_flag = ms98_war2_prc_conquered_jap
+		}
 		if = { limit = { PRC = { has_war_with = VIN } } set_global_flag = ms98_prc_fought_vin }
 		if = { limit = { PRC = { has_war_with = PAK } } set_global_flag = ms98_prc_fought_pak }
 		if = {
@@ -481,19 +541,47 @@ ms98_war1_update_nato_metrics = {
 	if = {
 		limit = { has_country_flag = ms98_prc_chongqing_resistance }
 		set_variable = { global.ms98_war1_defeat_line_pct = 88 }
-		every_country = {
-			limit = {
-				OR = {
-					tag = USA
-					is_in_faction_with = USA
+		if = {
+			limit = { has_country_flag = ms98_d5_nato_quagmire_deepened }
+			every_country = {
+				limit = {
+					OR = {
+						tag = USA
+						is_in_faction_with = USA
+					}
+					has_war_with = PRC
+					NOT = { tag = PRC }
+					NOT = { is_in_faction_with = PRC }
+					NOT = { is_subject_of = PRC }
 				}
-				has_war_with = PRC
-				NOT = { tag = PRC }
-				NOT = { is_in_faction_with = PRC }
-				NOT = { is_subject_of = PRC }
-				NOT = { has_idea = ms98_nato_endless_war_idea }
+				if = {
+					limit = { has_idea = ms98_nato_endless_war_idea }
+					swap_ideas = {
+						remove_idea = ms98_nato_endless_war_idea
+						add_idea = ms98_nato_endless_war_deep_idea
+					}
+				}
+				else_if = {
+					limit = { NOT = { has_idea = ms98_nato_endless_war_deep_idea } }
+					add_ideas = ms98_nato_endless_war_deep_idea
+				}
 			}
-			add_ideas = ms98_nato_endless_war_idea
+		}
+		else = {
+			every_country = {
+				limit = {
+					OR = {
+						tag = USA
+						is_in_faction_with = USA
+					}
+					has_war_with = PRC
+					NOT = { tag = PRC }
+					NOT = { is_in_faction_with = PRC }
+					NOT = { is_subject_of = PRC }
+					NOT = { has_idea = ms98_nato_endless_war_idea }
+				}
+				add_ideas = ms98_nato_endless_war_idea
+			}
 		}
 	}
 	set_variable = { global.ms98_war1_defeat_progress_pct = global.ms98_war1_prc_surrender_pct }
@@ -986,19 +1074,22 @@ ms98_prc_enter_chongqing_resistance = {
 				}
 			}
 			ms98_war1_update_nato_metrics = yes
+			mark_focus_tree_layout_dirty = yes
 		}
-		every_country = {
-			limit = {
-				OR = {
-					tag = USA
-					is_in_faction_with = USA
+		hidden_effect = {
+			every_country = {
+				limit = {
+					OR = {
+						tag = USA
+						is_in_faction_with = USA
+					}
+					NOT = { tag = PRC }
+					NOT = { is_in_faction_with = PRC }
+					NOT = { is_subject_of = PRC }
+					NOT = { has_idea = ms98_nato_endless_war_idea }
 				}
-				NOT = { tag = PRC }
-				NOT = { is_in_faction_with = PRC }
-				NOT = { is_subject_of = PRC }
-				NOT = { has_idea = ms98_nato_endless_war_idea }
+				add_ideas = ms98_nato_endless_war_idea
 			}
-			add_ideas = ms98_nato_endless_war_idea
 		}
 		news_event = { id = ms98_act3_news.10 hours = 4 }
 	}
@@ -1072,6 +1163,8 @@ ms98_trigger_war1_prc_defeat = {
 					state = 613
 					state = 716
 					state = 592
+					state = 326
+					state = 729
 				}
 			}
 			set_demilitarized_zone = yes
@@ -1155,7 +1248,13 @@ ms98_act3_shatter_china_d4 = {
 					disband = no
 				}
 			}
-			set_capital = { state = 1037 }
+			if = {
+				limit = { owns_state = 608 }
+				set_capital = { state = 608 }
+			}
+			else = {
+				set_capital = { state = 1037 }
+			}
 			add_manpower = 150000
 			if = {
 				limit = { NOT = { has_idea = ms98_d4_shattered_banner_grit_idea } }
@@ -1196,7 +1295,6 @@ ms98_act3_shatter_china_d4 = {
 			}
 
 			# 1b. MEN (MS98_D4_MEN_MON): Mongolian Inner Mongolia Trusteeship - Inner Mongolia under a Mongolian puppet
-			#     (falls back to the North China authority if Mongolia is gone)
 			every_state = {
 				limit = {
 					is_owned_by = PRC
@@ -1209,116 +1307,63 @@ ms98_act3_shatter_china_d4 = {
 					add_claim_by = MON
 					MEN = { transfer_state = PREV }
 				}
-				else = {
-					add_core_of = SHX
-					SHX = { transfer_state = PREV }
-				}
 			}
 			if = {
 				limit = { country_exists = MEN country_exists = MON }
+				MON = { puppet = MEN }
 				MEN = {
 					set_capital = { state = 621 }
 					set_cosmetic_tag = MS98_D4_MEN_MON
+					set_party_name = {
+						ideology = neutrality
+						long_name = MS98_D4_MEN_MON_neutrality_party_long
+						name = MS98_D4_MEN_MON_neutrality_party
+					}
+					set_party_name = {
+						ideology = democratic
+						long_name = MS98_D4_MEN_MON_democratic_party_long
+						name = MS98_D4_MEN_MON_democratic_party
+					}
 					set_politics = { ruling_party = neutrality elections_allowed = no }
-					if = { limit = { has_character = ms98_d4_MEN_leader } promote_character = ms98_d4_MEN_leader }
+					set_popularities = { neutrality = 62 democratic = 24 communism = 8 fascism = 6 }
+					if = {
+						limit = { has_character = ms98_d4_MEN_leader }
+						promote_character = {
+							character = ms98_d4_MEN_leader
+							ideology = oligarchism
+						}
+					}
+					else = {
+						create_country_leader = {
+							name = "ms98_d4_MEN_leader"
+							picture = "gfx/leaders/MEN/portrait_ms98_MEN_elbegdorj.png"
+							expire = "2020.1.1"
+							ideology = oligarchism
+							traits = { ms98_lt_regional_garrison_commander }
+						}
+					}
+					set_country_flag = ms98_d4_men_leader_v2_synced
 					add_dynamic_modifier = { modifier = ms98_d4_mon_trusteeship_dm }
 					add_manpower = 40000
 					add_equipment_to_stockpile = { type = infantry_equipment amount = 6000 }
 					ms98_act3_spawn_warlord_garrison = yes
 				}
-				MON = { puppet = MEN }
 			}
 
-			# 2. GXC (MS98_D4_GXC): Southeast Coastal Free Trade League
+			# Clear Fengtian/Liaoning treaty DMZ if held by PRC; set Shanghai, Pearl River Delta, Tianjin & Qingdao (Shandong) as DMZ
 			every_state = {
 				limit = {
 					is_owned_by = PRC
-					OR = { state = 326 state = 591 state = 592 state = 595 state = 596 state = 598 state = 599 state = 613 state = 729 }
+					state = 716
 				}
-				add_core_of = PRC
-				add_core_of = GXC
-				GXC = { transfer_state = PREV }
+				set_demilitarized_zone = no
 			}
-			if = {
-				limit = { country_exists = GXC }
-				GXC = {
-					set_capital = { state = 613 }
-					set_cosmetic_tag = MS98_D4_GXC
-					set_politics = { ruling_party = democratic elections_allowed = yes }
-					if = { limit = { has_character = ms98_d4_GXC_leader } promote_character = ms98_d4_GXC_leader }
-					add_manpower = 160000
-					add_equipment_to_stockpile = { type = infantry_equipment amount = 15000 }
-					ms98_act3_spawn_warlord_garrison = yes
-				}
-			}
-
-			# 3. XSM (MS98_D4_XSM): Northwest Strategic Defense Corps
 			every_state = {
 				limit = {
 					is_owned_by = PRC
-					OR = { state = 283 state = 604 state = 616 state = 617 }
+					OR = { state = 613 state = 592 state = 326 state = 729 state = 609 state = 597 }
 				}
-				add_core_of = PRC
-				add_core_of = XSM
-				XSM = { transfer_state = PREV }
-			}
-			if = {
-				limit = { country_exists = XSM }
-				XSM = {
-					set_capital = { state = 283 }
-					set_cosmetic_tag = MS98_D4_XSM
-					set_politics = { ruling_party = neutrality elections_allowed = no }
-					if = { limit = { has_character = ms98_d4_XSM_leader } promote_character = ms98_d4_XSM_leader }
-					add_manpower = 120000
-					add_equipment_to_stockpile = { type = infantry_equipment amount = 12000 }
-					ms98_act3_spawn_warlord_garrison = yes
-				}
-			}
-
-			# 4. SHX (MS98_D4_SHX): North China Provisional Authority
-			every_state = {
-				limit = {
-					is_owned_by = PRC
-					OR = { state = 597 state = 608 state = 609 state = 614 state = 615 }
-				}
-				add_core_of = PRC
-				add_core_of = SHX
-				SHX = { transfer_state = PREV }
-			}
-			if = {
-				limit = { country_exists = SHX }
-				SHX = {
-					set_capital = { state = 608 }
-					set_cosmetic_tag = MS98_D4_SHX
-					set_politics = { ruling_party = neutrality elections_allowed = no }
-					if = { limit = { has_character = ms98_d4_SHX_leader } promote_character = ms98_d4_SHX_leader }
-					add_manpower = 160000
-					add_equipment_to_stockpile = { type = infantry_equipment amount = 15000 }
-					ms98_act3_spawn_warlord_garrison = yes
-				}
-			}
-
-			# 5. TIB (MS98_D4_TIB): Tibetan Plateau Autonomous Authority
-			every_state = {
-				limit = {
-					is_owned_by = PRC
-					state = 322
-				}
-				add_core_of = PRC
-				add_core_of = TIB
-				TIB = { transfer_state = PREV }
-			}
-			if = {
-				limit = { country_exists = TIB }
-				TIB = {
-					set_capital = { state = 322 }
-					set_cosmetic_tag = MS98_D4_TIB
-					set_politics = { ruling_party = neutrality elections_allowed = no }
-					if = { limit = { has_character = ms98_d4_TIB_leader } promote_character = ms98_d4_TIB_leader }
-					add_manpower = 80000
-					add_equipment_to_stockpile = { type = infantry_equipment amount = 10000 }
-					ms98_act3_spawn_warlord_garrison = yes
-				}
+				set_demilitarized_zone = yes
 			}
 		}
 
@@ -1357,28 +1402,30 @@ ms98_act3_shatter_china_d4 = {
 				}
 			}
 			if = {
-				limit = { NOT = { has_power_balance = { id = PRC_d4_power_balance } } }
+				limit = { NOT = { has_country_flag = ms98_d4_neutral_v4_installed } }
 				set_party_name = {
-					ideology = democratic
+					ideology = neutrality
 					long_name = PRC_d4_dem_left_party_long
 					name = PRC_d4_dem_left_party
 				}
 				set_politics = {
-					ruling_party = democratic
-					elections_allowed = yes
+					ruling_party = neutrality
+					elections_allowed = no
 				}
 				set_popularities = {
-					democratic = 58
+					neutrality = 58
 					communism = 20
 					fascism = 16
-					neutrality = 6
+					democratic = 6
 				}
 				set_country_flag = ms98_d4_demleft_v3_installed
+				set_country_flag = ms98_d4_neutral_v4_installed
+				set_country_flag = ms98_d4_dmz_v5_installed
 				if = {
 					limit = { has_character = ms98_PRC_wen_jiabao }
 					promote_character = {
 						character = ms98_PRC_wen_jiabao
-						ideology = ms98_democratic_left
+						ideology = centrism
 					}
 				}
 				else = {
@@ -1387,18 +1434,11 @@ ms98_act3_shatter_china_d4 = {
 						desc = "ms98_PRC_wen_jiabao_leader_desc"
 						picture = "gfx/leaders/PRC/portrait_ms98_PRC_wen_jiabao.png"
 						expire = "2020.1.1"
-						ideology = ms98_democratic_left
+						ideology = centrism
 						traits = { ms98_trait_wen_jiabao }
 					}
 				}
 				set_cosmetic_tag = MS98_PRC_D4_DEM_LEFT
-				set_power_balance = {
-					id = PRC_d4_power_balance
-					left_side = PRC_d4_far_right_side
-					right_side = PRC_d4_current_gov_side
-					set_value = 0.0
-				}
-				ms98_d4_bop_refresh_ui = yes
 			}
 		}
 
@@ -1447,6 +1487,8 @@ ms98_launch_war2_showdown = {
 					state = 613
 					state = 716
 					state = 592
+					state = 326
+					state = 729
 					state = 408
 					state = 409
 					state = 439
@@ -1549,50 +1591,7 @@ ms98_launch_war2_showdown = {
 			}
 		}
 
-		USA = {
-			add_fuel = 80000
-			add_manpower = 350000
-			add_equipment_to_stockpile = { type = convoy amount = 400 }
-		}
-		if = {
-			limit = { 638 = { is_controlled_by = USA } }
-			638 = {
-				create_unit = {
-					division = "division_template = \"北约远征重装装甲师\" start_experience_factor = 0.70 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
-					owner = USA
-					allow_spawning_on_enemy_provs = yes
-					count = 6
-				}
-				create_unit = {
-					division = "division_template = \"北约远征两栖突击旅\" start_experience_factor = 0.70 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
-					owner = USA
-					allow_spawning_on_enemy_provs = yes
-					count = 6
-				}
-			}
-		}
-		if = {
-			limit = { 629 = { is_controlled_by = USA } }
-			629 = {
-				create_unit = {
-					division = "division_template = \"北约远征机械化师\" start_experience_factor = 0.70 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
-					owner = USA
-					allow_spawning_on_enemy_provs = yes
-					count = 6
-				}
-			}
-		}
-		if = {
-			limit = { 526 = { is_owned_by = JAP } JAP = { is_in_faction_with = USA } }
-			526 = {
-				create_unit = {
-					division = "division_template = \"北约远征重装装甲师\" start_experience_factor = 0.70 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
-					owner = USA
-					allow_spawning_on_enemy_provs = yes
-					count = 4
-				}
-			}
-		}
+		ms98_war2_apply_escalated_difficulty_reinforcements = yes
 
 		if = {
 			limit = { NOT = { USA = { has_war_with = PRC } } }
@@ -1646,10 +1645,21 @@ ms98_trigger_war2_final_victory = {
 		}
 		set_global_flag = ms98_war2_ended
 		set_global_flag = ms98_war2_prc_victory
+		clr_global_flag = ms98_dbg_force_us_landing_timer
 		if = { limit = { PRC = { has_war_with = SOV } } set_global_flag = ms98_prc_fought_sov }
 		if = { limit = { PRC = { has_war_with = RAJ } } set_global_flag = ms98_prc_fought_raj }
 		if = { limit = { PRC = { has_war_with = PHI } } set_global_flag = ms98_prc_fought_phi }
 		if = { limit = { PRC = { has_war_with = MAL } } set_global_flag = ms98_prc_fought_mal }
+		if = {
+			limit = {
+				country_exists = JAP
+				OR = {
+					PRC = { has_war_with = JAP }
+					has_global_flag = ms98_war2_victory_via_us_landing
+				}
+			}
+			set_global_flag = ms98_war2_prc_conquered_jap
+		}
 
 		every_country = {
 			limit = {
@@ -1671,7 +1681,7 @@ ms98_trigger_war2_final_victory = {
 				white_peace = PRK
 			}
 		}
-		# Transfer key liberated territories
+		# Transfer key liberated territories (Homeland / Taiwan / Okinawa)
 		every_state = {
 			limit = {
 				OR = { state = 524 state = 526 state = 621 state = 714 }
@@ -1681,6 +1691,33 @@ ms98_trigger_war2_final_victory = {
 				transfer_state = PREV
 				add_state_core = PREV
 			}
+		}
+
+		# Transfer Western Pacific Island Chain (Iwo Jima, Marcus, Guam, Saipan, Wake) to PRC; never touch US mainland
+		every_state = {
+			limit = {
+				OR = { state = 645 state = 648 state = 638 state = 646 state = 632 }
+				NOT = { is_owned_by = PRC }
+			}
+			set_demilitarized_zone = no
+			PRC = {
+				transfer_state = PREV
+			}
+		}
+
+		if = {
+			limit = {
+				has_global_flag = ms98_war2_prc_conquered_jap
+				NOT = { has_global_flag = ms98_war2_jap_provisional_established }
+				country_exists = JAP
+			}
+			ms98_war2_establish_jap_provisional_gov = yes
+		}
+
+		if = {
+			limit = { has_global_flag = ms98_war2_victory_via_us_landing }
+			PRC = { country_event = { id = ms98_act3.71 } }
+			news_event = { id = ms98_act3_news.11 days = 1 }
 		}
 
 		PRC = {

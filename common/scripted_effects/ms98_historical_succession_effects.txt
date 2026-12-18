@@ -638,7 +638,12 @@ ms98_check_succession_GER = {
 # === 7. JAP ===
 ms98_check_succession_JAP = {
 	if = {
-		limit = { exists = yes is_subject = no has_government = democratic }
+		limit = {
+			exists = yes
+			is_subject = no
+			has_government = democratic
+			NOT = { has_country_flag = ms98_jap_eastern_bloc_anchored }
+		}
 		if = {
 			limit = { has_war = yes }
 			if = {

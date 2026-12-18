@@ -30,7 +30,11 @@ ms98_pw2_refresh_corps_network = {
 
 # 1. 东瀛和平改造总署 (JAP)
 ms98_pw2_create_jap_protectorate = {
-	if = { limit = { NOT = { has_global_flag = ms98_pw2_jap_corps_done } }
+	if = {
+		limit = {
+			NOT = { has_global_flag = ms98_pw2_jap_corps_done }
+			NOT = { has_global_flag = ms98_war2_jap_provisional_established }
+		}
 		set_global_flag = ms98_pw2_jap_corps_done
 		JAP = {
 			every_enemy_country = { white_peace = PREV }

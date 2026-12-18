@@ -1,0 +1,172 @@
+# ==============================================================================
+# Millennium Silence 1998 - War II Japan Provisional Regulatory Government
+# ==============================================================================
+
+ms98_ensure_jap_in_eastern_bloc = {
+	if = {
+		limit = {
+			country_exists = PRC
+			PRC = {
+				is_in_faction = no
+				is_subject = no
+			}
+		}
+		PRC = { create_faction = MS98_GA_FACTION_PRC }
+	}
+	if = {
+		limit = {
+			country_exists = JAP
+			country_exists = PRC
+			JAP = {
+				NOT = { has_war_with = PRC }
+				NOT = { is_in_faction_with = PRC }
+			}
+		}
+		JAP = {
+			if = {
+				limit = { is_in_faction = yes }
+				leave_faction = yes
+			}
+		}
+		if = {
+			limit = { PRC = { is_faction_leader = yes } }
+			PRC = { add_to_faction = JAP }
+		}
+		else_if = {
+			limit = { PRC = { is_in_faction = yes } }
+			PRC = { faction_leader = { add_to_faction = JAP } }
+		}
+	}
+}
+
+ms98_war2_establish_jap_provisional_gov = {
+	if = {
+		limit = {
+			country_exists = PRC
+			country_exists = JAP
+			NOT = { has_global_flag = ms98_war2_jap_provisional_established }
+		}
+		set_global_flag = ms98_war2_jap_provisional_established
+		set_global_flag = ms98_pw2_jap_corps_done
+
+		if = {
+			limit = {
+				526 = {
+					is_owned_by = JAP
+					controller = {
+						OR = {
+							tag = PRC
+							is_in_faction_with = PRC
+						}
+					}
+				}
+			}
+			PRC = {
+				transfer_state = 526
+				add_state_core = 526
+			}
+		}
+
+		JAP = {
+			every_enemy_country = { white_peace = PREV }
+			if = {
+				limit = {
+					is_subject = yes
+					NOT = { is_subject_of = PRC }
+				}
+				overlord = { end_puppet = PREV }
+			}
+			if = {
+				limit = {
+					is_in_faction = yes
+					NOT = { is_in_faction_with = PRC }
+				}
+				leave_faction = yes
+			}
+		}
+
+		every_state = {
+			limit = {
+				OR = {
+					state = 282
+					state = 528
+					state = 529
+					state = 530
+					state = 531
+					state = 532
+					state = 533
+					state = 534
+					state = 535
+					state = 536
+					state = 1018
+					state = 1019
+					state = 1020
+				}
+			}
+			set_demilitarized_zone = no
+			add_core_of = JAP
+			if = {
+				limit = { NOT = { is_owned_by = JAP } }
+				JAP = { transfer_state = PREV }
+			}
+		}
+
+		ms98_ensure_jap_in_eastern_bloc = yes
+		PRC = {
+			if = {
+				limit = { NOT = { has_subject = JAP } }
+				puppet = JAP
+			}
+		}
+		ms98_ensure_jap_in_eastern_bloc = yes
+
+		# Set politics AFTER puppet = JAP so puppet does not force PRC's communism onto JAP
+		JAP = {
+			if = {
+				limit = { 282 = { is_owned_by = JAP } }
+				set_capital = { state = 282 }
+			}
+			set_cosmetic_tag = MS98_JAP_PROVISIONAL_GOV
+			set_country_flag = ms98_jap_provisional_gov_active
+			set_country_flag = ms98_jap_eastern_bloc_anchored
+			set_politics = {
+				ruling_party = neutrality
+				elections_allowed = no
+			}
+			set_popularities = {
+				neutrality = 52
+				communism = 21
+				social_democracy = 21
+				democratic = 4
+				conservatism_group = 2
+				fascism = 0
+			}
+			set_party_name = {
+				ideology = neutrality
+				long_name = JAP_ms98_provisional_gov_party_long
+				name = JAP_ms98_provisional_gov_party
+			}
+			create_country_leader = {
+				name = "ms98_jap_provisional_council_leader"
+				picture = "gfx/leaders/JAP/portrait_ms98_JAP_ryoichi_oriki.png"
+				expire = "2035.1.1"
+				ideology = oligarchism
+				traits = { }
+			}
+			if = { limit = { has_idea = ms98_jap_war_aegis_shield_idea } remove_ideas = ms98_jap_war_aegis_shield_idea }
+			if = { limit = { has_idea = ms98_jap_postwar_pacific_bastion_idea } remove_ideas = ms98_jap_postwar_pacific_bastion_idea }
+			if = { limit = { has_idea = JAP_ms98_normalized_security_idea } remove_ideas = JAP_ms98_normalized_security_idea }
+			if = { limit = { has_idea = ms98_usa_war2_c4isr_v2_idea } remove_ideas = ms98_usa_war2_c4isr_v2_idea }
+			if = { limit = { has_idea = ms98_nato_col_euro_turmoil_idea } remove_ideas = ms98_nato_col_euro_turmoil_idea }
+			if = {
+				limit = { NOT = { has_idea = ms98_jap_provisional_supervision_idea } }
+				add_ideas = ms98_jap_provisional_supervision_idea
+			}
+			load_focus_tree = { tree = jap_ms98_provisional_focus_tree keep_completed = no }
+			mark_focus_tree_layout_dirty = yes
+		}
+
+		PRC = { country_event = { id = ms98_jap_prov.1 } }
+		news_event = { id = ms98_jap_prov_news.1 days = 1 }
+	}
+}

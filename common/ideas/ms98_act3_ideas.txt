@@ -504,5 +504,199 @@ ideas = {
 				army_attack_factor = -0.10
 			}
 		}
+
+		ms98_nato_endless_war_deep_idea = {
+			picture = ms98_fsbj_ew_blindness_idea
+			removal_cost = -1
+			allowed = { always = yes }
+			cancel = {
+				OR = {
+					has_global_flag = ms98_war1_ended
+					PRC = { NOT = { has_country_flag = ms98_prc_chongqing_resistance } }
+					tag = PRC
+					is_in_faction_with = PRC
+					is_subject_of = PRC
+					AND = {
+						NOT = { tag = USA }
+						NOT = { is_in_faction_with = USA }
+					}
+				}
+			}
+			modifier = {
+				war_support_weekly = -0.006
+				stability_weekly = -0.003
+				war_support_factor = -0.22
+				stability_factor = -0.15
+				political_power_factor = -0.20
+				consumer_goods_factor = 0.18
+				attrition = 0.30
+				supply_consumption_factor = 0.28
+				army_morale_factor = -0.20
+				army_attack_factor = -0.15
+			}
+		}
+
+		ms98_d5_underground_arsenal_idea = {
+			picture = ms98_fsbj_optical_retrofit_idea
+			removal_cost = -1
+			allowed = { always = yes }
+			cancel = {
+				OR = {
+					has_global_flag = ms98_war1_ended
+					NOT = { has_country_flag = ms98_prc_chongqing_resistance }
+				}
+			}
+			modifier = {
+				industry_air_damage_factor = -0.35
+				industry_repair_factor = 0.25
+				static_anti_air_damage_factor = 0.15
+				production_speed_arms_factory_factor = 0.15
+			}
+		}
+
+		ms98_d5_underground_war_machine_idea = {
+			picture = ms98_fsbj_optical_retrofit_idea
+			removal_cost = -1
+			allowed = { always = yes }
+			cancel = {
+				OR = {
+					has_global_flag = ms98_war1_ended
+					NOT = { has_country_flag = ms98_prc_chongqing_resistance }
+				}
+			}
+			modifier = {
+				industry_air_damage_factor = -0.55
+				industry_repair_factor = 0.35
+				static_anti_air_damage_factor = 0.25
+				industrial_capacity_factory = 0.18
+				production_factory_max_efficiency_factor = 0.12
+				production_factory_efficiency_gain_factor = 0.20
+			}
+			equipment_bonus = {
+				infantry_equipment = {
+					build_cost_ic = -0.12
+					instant = yes
+				}
+				artillery_equipment = {
+					build_cost_ic = -0.12
+					instant = yes
+				}
+				anti_tank_equipment = {
+					build_cost_ic = -0.12
+					instant = yes
+				}
+				anti_air_equipment = {
+					build_cost_ic = -0.12
+					instant = yes
+				}
+			}
+		}
+
+		ms98_d5_mountain_infantry_1_idea = {
+			picture = ms98_asian_anchor_idea
+			removal_cost = -1
+			allowed = { always = yes }
+			cancel = {
+				OR = {
+					has_global_flag = ms98_war1_ended
+					NOT = { has_country_flag = ms98_prc_chongqing_resistance }
+				}
+			}
+			modifier = {
+				army_infantry_attack_factor = 0.12
+				army_infantry_defence_factor = 0.20
+				special_forces_attack_factor = 0.15
+				special_forces_defence_factor = 0.25
+				special_forces_cap = 0.15
+				terrain_penalty_reduction = 0.15
+				max_dig_in = 3
+				dig_in_speed_factor = 0.20
+			}
+		}
+
+		ms98_d5_mountain_infantry_2_idea = {
+			picture = ms98_asian_anchor_idea
+			removal_cost = -1
+			allowed = { always = yes }
+			cancel = {
+				OR = {
+					has_global_flag = ms98_war1_ended
+					NOT = { has_country_flag = ms98_prc_chongqing_resistance }
+				}
+			}
+			modifier = {
+				army_infantry_attack_factor = 0.22
+				army_infantry_defence_factor = 0.35
+				special_forces_attack_factor = 0.25
+				special_forces_defence_factor = 0.40
+				special_forces_cap = 0.20
+				terrain_penalty_reduction = 0.25
+				max_dig_in = 5
+				dig_in_speed_factor = 0.25
+				land_night_attack = 0.15
+				no_supply_grace = 48
+				attrition = -0.15
+				army_core_defence_factor = 0.12
+				army_org_regain = 0.15
+				enemy_army_bonus_air_superiority_factor = -0.20
+				resistance_growth_on_our_occupied_states = 0.35
+			}
+			equipment_bonus = {
+				infantry_equipment = {
+					hard_attack = 0.15
+					ap_attack = 0.15
+					instant = yes
+				}
+				anti_tank_equipment = {
+					hard_attack = 0.15
+					ap_attack = 0.15
+					instant = yes
+				}
+				anti_air_equipment = {
+					air_attack = 0.15
+					instant = yes
+				}
+			}
+		}
+
+		ms98_d5_mobilization_logistics_idea = {
+			picture = ms98_flood_rail_priority_idea
+			removal_cost = -1
+			allowed = { always = yes }
+			cancel = {
+				OR = {
+					has_global_flag = ms98_war1_ended
+					NOT = { has_country_flag = ms98_prc_chongqing_resistance }
+				}
+			}
+			modifier = {
+				conscription_factor = 0.15
+				mobilization_speed = 0.25
+				supply_node_range = 0.15
+				supply_consumption_factor = -0.10
+				production_speed_rail_way_factor = 0.20
+				production_speed_infrastructure_factor = 0.20
+				cas_damage_reduction = 0.20
+			}
+		}
+
+		ms98_d5_counteroffensive_idea = {
+			picture = ms98_fsbj_pla_iron_counteroffensive_idea
+			removal_cost = -1
+			allowed = { always = yes }
+			cancel = {
+				OR = {
+					has_global_flag = ms98_war1_ended
+					NOT = { has_country_flag = ms98_prc_chongqing_resistance }
+				}
+			}
+			modifier = {
+				army_attack_factor = 0.15
+				breakthrough_factor = 0.20
+				army_speed_factor = 0.12
+				planning_speed = 0.25
+				supply_consumption_factor = -0.15
+			}
+		}
 	}
 }
