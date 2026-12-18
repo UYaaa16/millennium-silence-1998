@@ -150,7 +150,7 @@ public static class WS
     // ---------- text ----------
     static GraphicsPath TextPath(Graphics g, string s, string fam, FontStyle st, float px, float tracking, float x, float y, StringAlignment al)
     {
-        var gp = new GraphicsPath();
+        var gp = new GraphicsPath(FillMode.Winding); // Winding: overlapping CJK stroke contours must not cancel into holes
         using (var ff = new FontFamily(fam))
         using (var f = new Font(ff, px, st, GraphicsUnit.Pixel))
         {
@@ -176,7 +176,7 @@ public static class WS
             return gp.GetBounds();
         }
     }
-    static RectangleF GlitchTitle(Graphics g, string s, float px, float tr, float x, float y, StringAlignment al = StringAlignment.Near, int cuts = 2)
+    static RectangleF GlitchTitle(Graphics g, string s, float px, float tr, float x, float y, StringAlignment al = StringAlignment.Near, int cuts = 0)
     {
         using (var gp = TextPath(g, s, SERIF_B, FontStyle.Regular, px, tr, x, y, al))
         {
@@ -265,11 +265,15 @@ public static class WS
         string[] chips = { "三幕主线", "1:1 中国", "现代三军", "国家机器", "列强棋局" };
         float cx = 62; for (int i = 0; i < chips.Length; i++) { Chip(g, chips[i], cx, 522, i == 0); cx += ChipW(g, chips[i]) + 10; }
 
+        using (var b = new SolidBrush(Color.FromArgb(185, 8, 4, 6))) g.FillRectangle(b, w - 246, 26, 226, 78);
         Rec(g, w - 230, 34, "REC  CAM-01");
         T(g, "1998-01-01  00:00:00", MONO, FontStyle.Bold, 15, 2, w - 34, 60, Color.FromArgb(220, Paper), false, StringAlignment.Far);
         T(g, "N39°54'  E116°23'", MONO, FontStyle.Bold, 13, 2, w - 34, 82, Color.FromArgb(170, Paper), false, StringAlignment.Far);
         Spectrum(g, new RectangleF(w - 380, h - 120, 340, 60), 5);
-        T(g, "SIGNAL  ▮▮▮▯▯  JAMMED", MONO, FontStyle.Bold, 13, 2, w - 40, h - 52, Color.FromArgb(230, RedHot), false, StringAlignment.Far);
+        var jb = T(g, "JAMMED", MONO, FontStyle.Bold, 13, 2, w - 40, h - 52, Color.FromArgb(230, RedHot), false, StringAlignment.Far);
+        for (int i = 0; i < 5; i++)
+            using (var b = new SolidBrush(i < 3 ? RedHot : Color.FromArgb(80, Paper))) g.FillRectangle(b, jb.Left - 16 - (5 - i) * 11, jb.Top, 7, jb.Height);
+        T(g, "SIGNAL", MONO, FontStyle.Bold, 13, 2, jb.Left - 16 - 5 * 11 - 12, h - 52, Color.FromArgb(230, RedHot), false, StringAlignment.Far);
         Frame(g, w, h, "STEAM WORKSHOP 3847746721", null);
         Save(bmp, "ms98_ws_hero.jpg"); g.Dispose(); bmp.Dispose();
     }
@@ -312,6 +316,8 @@ public static class WS
             HGrad(g, new RectangleF(0, 0, 720, h), Color.FromArgb(240, 6, 3, 4), Color.FromArgb(0, 6, 3, 4));
             Vignette(g, new RectangleF(0, 0, w, h), 140);
             Grid(g, new RectangleF(640, 40, 520, 390), 40, 20);
+            VGrad(g, new RectangleF(0, 0, 720, 130), Color.FromArgb(200, 6, 3, 4), Color.FromArgb(0, 6, 3, 4));
+            GlitchBars(g, new RectangleF(720, 150, 460, 200), name.Length * 7, 6);
             if (p0.Tag != null) TagBox(g, p0.Tag, w - 40, h - 82, true);
         }
         else
@@ -319,6 +325,7 @@ public static class WS
             using (var ph = Duo(pans[0].File, w, h, pans[0].Fx, pans[0].Fy, 1.0f, 0.0f, 1.0f, -0.25f, 0, 1, false)) g.DrawImage(ph, 0, 0);
             using (var b = new SolidBrush(Color.FromArgb(215, 6, 3, 4))) g.FillRectangle(b, 0, 0, w, h);
             Grid(g, new RectangleF(0, 0, w, h), 30, 12);
+            GlitchBars(g, new RectangleF(480, 40, 700, 400), name.Length * 7, 6);
             float x0 = 556, x1 = w - 44, top = 54, bot = h - 60, gap = 16;
             float pw = (x1 - x0 - gap * (pans.Length - 1)) / pans.Length;
             for (int i = 0; i < pans.Length; i++)
@@ -334,7 +341,6 @@ public static class WS
             }
         }
         Scan(g, new RectangleF(0, 0, w, h), 48);
-        GlitchBars(g, new RectangleF(480, 40, 700, 400), name.Length * 7, 6);
 
         T(g, kicker, MONO, FontStyle.Bold, 16, 4, 52, 52, RedHot);
         var tb = GlitchTitle(g, title, 70, 6, 46, 78);
@@ -377,7 +383,7 @@ public static class WS
         // two schedule blocks like a C4ISR duty roster
         Block(g, new RectangleF(44, 56, 540, 190), "MON — FRI", "周一至周五", "北京时间 10:00 — 11:00", "固定普更一次", false);
         Block(g, new RectangleF(616, 56, 540, 190), "SAT — SUN", "周六 · 周日", "时间随机", "大更一至两次", true);
-        T(g, "UPDATE ROSTER  //  UTC+8", MONO, FontStyle.Bold, 14, 3, 44, 22, RedHot, false);
+        T(g, "UPDATE ROSTER  //  BEIJING TIME", MONO, FontStyle.Bold, 14, 3, 44, 22, RedHot, false);
         T(g, "作者在线 = 正在更新 ing……", SANS, FontStyle.Bold, 15, 1, w - 44, 22, Color.FromArgb(220, Paper), false, StringAlignment.Far);
         Frame(g, w, h, null, null);
         Save(bmp, "ms98_ws_schedule.jpg"); g.Dispose(); bmp.Dispose();
@@ -427,7 +433,7 @@ public static class WS
         HGrad(g, new RectangleF(0, 0, 820, h), Color.FromArgb(235, 6, 3, 4), Color.FromArgb(30, 6, 3, 4));
         Vignette(g, new RectangleF(0, 0, w, h), 150);
         Scan(g, new RectangleF(0, 0, w, h), 46);
-        GlitchBars(g, new RectangleF(700, 40, 480, 320), 77, 7);
+        GlitchBars(g, new RectangleF(700, 110, 480, 240), 77, 7);
         T(g, "COMMS CHANNEL OPEN  //  欢迎反馈意见与提交 BUG", MONO, FontStyle.Bold, 16, 3, 52, 44, RedHot);
         T(g, "官方 Q 群", SERIF, FontStyle.Bold, 30, 4, 52, 84, Paper);
         GlitchTitle(g, "1135869071", 92, 4, 46, 122, StringAlignment.Near, 0);
@@ -436,6 +442,7 @@ public static class WS
         T(g, "github.com/UYaaa16/millennium-silence-1998", MONO, FontStyle.Bold, 22, 1, 52, 306, Color.FromArgb(240, Gold));
         T(g, "为爱发电", SERIF_B, FontStyle.Regular, 30, 8, w - 52, h - 150, RedHot, true, StringAlignment.Far);
         T(g, "祝各位玩的开心！", SERIF_B, FontStyle.Regular, 40, 6, w - 52, h - 104, Paper, true, StringAlignment.Far);
+        using (var b = new SolidBrush(Color.FromArgb(185, 8, 4, 6))) g.FillRectangle(b, w - 300, 22, 278, 58);
         Rec(g, w - 200, 30, "LIVE  CAM-05");
         T(g, "N39°54'  E116°23'  //  NIGHT", MONO, FontStyle.Bold, 13, 2, w - 40, 56, Color.FromArgb(190, Paper), false, StringAlignment.Far);
         Frame(g, w, h, null, "CC BY-NC-SA 4.0");
@@ -454,15 +461,15 @@ public static class WS
 
         Card("story", "STORYLINE  //  1998 — 2018", "三幕主线", "从和平改革到全频带阻塞干扰",
             new[] { "第一幕 · 澳门回归、九八抗洪、千年虫", "第二幕 · 炎帝空间站与北约倒计时", "战间期冷战 → 第三幕 · 最终之战" },
-            new[] { new Pan("macau_handover.jpg", "ACT I · 1998", 0.42f, 0.5f, 1.0f), new Pan("fsbj_crisis.jpg", "ACT II · 2001 阻塞", 0.5f, 0.45f, 1.1f, true), new Pan("honorguard.jpg", "INTERWAR", 0.55f, 0.45f, 1.3f), new Pan("j20_parade.jpg", "ACT III", 0.55f, 0.5f, 1.0f) },
+            new[] { new Pan("macau_handover.jpg", "ACT I · 1998", 0.42f, 0.5f, 1.0f), new Pan("fsbj_crisis.jpg", "ACT II · 2001", 0.5f, 0.45f, 1.1f, true), new Pan("honorguard.jpg", "INTERWAR", 0.55f, 0.45f, 1.3f), new Pan("j20_parade.jpg", "ACT III", 0.55f, 0.5f, 1.0f) },
             "REC  CAM-02", "2001  //  FULL-SPECTRUM JAMMING");
         Card("map", "1:1 CHINA  //  1998 WORLD", "一比一中国", "按真实行政区重绘的 1998 年世界",
             new[] { "按真实省界与河流重绘中国省份", "城市、铁路干线与补给枢纽按 1998 年铺设", "全球工业、基建与资源按 1998 年数据重编" },
             new[] { new Pan("korea_night.jpg", "ISS 夜景 · 东亚", 0.42f, 0.6f, 1.25f) },
             "REC  SAT-03", "N38°00'  E124°00'  //  ORBIT");
-        Card("forces", "MODERN FORCES  //  TECH TO 2020", "现代三军", "歼-7E 到歼-50 · 053H3 到 004",
-            new[] { "海空全系 3D 模型 · 北约 1:1 V3 同场对抗", "1990—2010 真实装备科技树与生产线", "真实音效、士兵语音与照片将领" },
-            new[] { new Pan("j10_maks.jpg", "AIR · 歼-10", 0.36f, 0.45f, 1.0f), new Pan("d1_black_shield.jpg", "LAND · 99 式", 0.5f, 0.5f, 1.0f), new Pan("sea_yueyang.jpg", "SEA · 岳阳舰", 0.42f, 0.5f, 1.25f) },
+        Card("forces", "FORCES  //  TECH TO 2020", "现代三军", "歼-7E 到歼-50 · 053H3 到 004",
+            new[] { "海空全系 3D 模型 · 北约方 1:1 同场对抗", "1998—2020 真实装备科技树与生产线", "真实音效、士兵语音与照片将领" },
+            new[] { new Pan("j10_maks.jpg", "AIR · 歼-10", 0.36f, 0.45f, 1.0f), new Pan("d1_black_shield.jpg", "LAND · 99B", 0.5f, 0.5f, 1.0f), new Pan("sea_yueyang.jpg", "SEA · 岳阳舰", 0.42f, 0.5f, 1.25f) },
             "REC  CAM-04", "1999-10-01  10:21:15");
         Card("state", "STATE MACHINE  //  ECONOMY", "国家机器", "GDP、财政、国债与六大治理体系",
             new[] { "四档税率、三档军费，可以发债还债", "六级动员、兵役法、治理法案与选举政府", "C4ISR 面板：三峡、抗洪、星火与炎帝" },
