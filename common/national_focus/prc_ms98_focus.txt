@@ -8615,4 +8615,622 @@ focus_tree = {
 			add_stability = 0.08
 		}
 	}
+
+	# ==========================================================
+	# EXPANSION VII: W1 TRANS-PACIFIC WW3 BRANCH (x=12..28, y=36..43)
+	# ==========================================================
+	focus = {
+		id = PRC_ms98_w1_pacific_red_horizon
+		icon = GFX_ms98_focus_prc_fsbj_red_alert
+		allow_branch = {
+			has_global_flag = ms98_w1_route_active
+		}
+		x = 20
+		y = 36
+		cost = 3
+		ai_will_do = { factor = 100 }
+		available = { always = yes }
+		bypass = {  }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_NAVY_XP }
+		completion_reward = {
+			add_political_power = 120
+			add_war_support = 0.10
+			navy_experience = 40
+			if = {
+				limit = { NOT = { has_idea = ms98_prc_w1_pacific_command_idea } }
+				add_ideas = ms98_prc_w1_pacific_command_idea
+			}
+		}
+	}
+
+	focus = {
+		id = PRC_ms98_w1_ryukyu_marianas_fortress
+		icon = GFX_ms98_focus_prc_fsbj_sea_denial
+		prerequisite = { focus = PRC_ms98_w1_pacific_red_horizon }
+		x = 14
+		y = 37
+		cost = 4
+		ai_will_do = { factor = 95 }
+		available = { always = yes }
+		bypass = {  }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_NAVY_XP }
+		completion_reward = {
+			if = {
+				limit = { controls_state = 526 }
+				526 = {
+					add_building_construction = { type = naval_base province = 11932 level = 3 instant_build = yes }
+					add_building_construction = { type = air_base level = 3 instant_build = yes }
+					add_building_construction = { type = radar_station level = 2 instant_build = yes }
+				}
+			}
+			if = {
+				limit = { controls_state = 645 }
+				645 = {
+					add_building_construction = { type = air_base level = 2 instant_build = yes }
+					add_building_construction = { type = coastal_bunker province = 13025 level = 2 instant_build = yes }
+				}
+			}
+			if = {
+				limit = { controls_state = 648 }
+				648 = {
+					add_building_construction = { type = naval_base province = 13026 level = 2 instant_build = yes }
+					add_building_construction = { type = radar_station level = 1 instant_build = yes }
+				}
+			}
+			if = {
+				limit = { controls_state = 638 }
+				638 = {
+					add_building_construction = { type = naval_base province = 12140 level = 4 instant_build = yes }
+					add_building_construction = { type = air_base level = 4 instant_build = yes }
+					add_building_construction = { type = coastal_bunker province = 12140 level = 2 instant_build = yes }
+				}
+			}
+			if = {
+				limit = { controls_state = 646 }
+				646 = {
+					add_building_construction = { type = naval_base province = 3995 level = 3 instant_build = yes }
+					add_building_construction = { type = air_base level = 3 instant_build = yes }
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = PRC_ms98_w1_wake_midway_bridgehead
+		icon = GFX_ms98_focus_yandi_dock
+		prerequisite = { focus = PRC_ms98_w1_pacific_red_horizon }
+		x = 20
+		y = 37
+		cost = 4
+		ai_will_do = { factor = 95 }
+		available = { always = yes }
+		bypass = {  }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_NAVY_XP FOCUS_FILTER_MANPOWER }
+		completion_reward = {
+			if = {
+				limit = { controls_state = 632 }
+				632 = {
+					add_building_construction = { type = naval_base province = 13047 level = 4 instant_build = yes }
+					add_building_construction = { type = air_base level = 4 instant_build = yes }
+				}
+			}
+			add_equipment_to_stockpile = { type = convoy_1 amount = 350 producer = PRC }
+			add_tech_bonus = { name = prc_w1_marine bonus = 1.0 uses = 2 category = marine_tech category = tp_tech }
+			ms98_w1_ensure_prc_templates = yes
+			if = {
+				limit = { controls_state = 632 }
+				632 = {
+					create_unit = { division = "name = \"威克岛先锋陆战旅\" division_template = \"海军陆战旅\" start_experience_factor = 0.55" owner = PRC }
+					create_unit = { division = "name = \"中太平洋突击陆战旅\" division_template = \"海军陆战旅\" start_experience_factor = 0.55" owner = PRC }
+				}
+			}
+			else = {
+				capital_scope = {
+					create_unit = { division = "name = \"威克岛先锋陆战旅\" division_template = \"海军陆战旅\" start_experience_factor = 0.55" owner = PRC }
+					create_unit = { division = "name = \"中太平洋突击陆战旅\" division_template = \"海军陆战旅\" start_experience_factor = 0.55" owner = PRC }
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = PRC_ms98_w1_transpacific_carrier_armada
+		icon = GFX_ms98_focus_antiship
+		prerequisite = { focus = PRC_ms98_w1_pacific_red_horizon }
+		x = 26
+		y = 37
+		cost = 4
+		ai_will_do = { factor = 95 }
+		available = { always = yes }
+		bypass = {  }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_NAVY_XP }
+		completion_reward = {
+			random_owned_controlled_state = {
+				limit = { is_coastal = yes is_core_of = PRC }
+				add_extra_state_shared_building_slots = 3
+				add_building_construction = { type = dockyard level = 3 instant_build = yes }
+			}
+			random_owned_controlled_state = {
+				limit = { is_coastal = yes is_core_of = PRC }
+				add_extra_state_shared_building_slots = 3
+				add_building_construction = { type = dockyard level = 3 instant_build = yes }
+			}
+			if = {
+				limit = { NOT = { has_idea = ms98_prc_w1_bluewater_armada_idea } }
+				add_ideas = ms98_prc_w1_bluewater_armada_idea
+			}
+			navy_experience = 60
+		}
+	}
+
+	focus = {
+		id = PRC_ms98_w1_japan_logistics_corridor
+		icon = GFX_ms98_focus_energy_corridor
+		prerequisite = { focus = PRC_ms98_w1_ryukyu_marianas_fortress }
+		x = 12
+		y = 38
+		cost = 4
+		ai_will_do = { factor = 90 }
+		available = { always = yes }
+		bypass = {  }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			add_fuel = 120000
+			if = {
+				limit = { NOT = { has_idea = ms98_prc_w1_ocean_logistics_idea } }
+				add_ideas = ms98_prc_w1_ocean_logistics_idea
+			}
+			add_to_variable = { ms98_treasury = 30 }
+			custom_effect_tooltip = ms98_w1_treasury_plus_30_tt
+		}
+	}
+
+	focus = {
+		id = PRC_ms98_w1_aleutian_northern_feint
+		icon = GFX_ms98_focus_north_alert
+		prerequisite = { focus = PRC_ms98_w1_ryukyu_marianas_fortress }
+		prerequisite = { focus = PRC_ms98_w1_wake_midway_bridgehead }
+		x = 17
+		y = 38
+		cost = 4
+		ai_will_do = { factor = 90 }
+		available = { always = yes }
+		bypass = {  }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_ANNEXATION FOCUS_FILTER_ARMY_XP }
+		completion_reward = {
+			add_state_claim = 463
+			army_experience = 40
+			navy_experience = 30
+		}
+	}
+
+	focus = {
+		id = PRC_ms98_w1_hawaii_strike_plan
+		icon = GFX_ms98_focus_doc_a2ad
+		prerequisite = { focus = PRC_ms98_w1_wake_midway_bridgehead }
+		prerequisite = { focus = PRC_ms98_w1_transpacific_carrier_armada }
+		x = 23
+		y = 38
+		cost = 4
+		ai_will_do = { factor = 95 }
+		available = { always = yes }
+		bypass = {  }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_ANNEXATION FOCUS_FILTER_NAVY_XP }
+		completion_reward = {
+			add_state_claim = 631
+			add_state_claim = 630
+			add_state_claim = 629
+			if = {
+				limit = { NOT = { has_idea = ms98_prc_w1_hawaii_assault_idea } }
+				add_ideas = ms98_prc_w1_hawaii_assault_idea
+			}
+		}
+	}
+
+	focus = {
+		id = PRC_ms98_w1_orbital_maritime_killchain
+		icon = GFX_ms98_focus_yandi_prog
+		prerequisite = { focus = PRC_ms98_w1_transpacific_carrier_armada }
+		x = 28
+		y = 38
+		cost = 4
+		ai_will_do = { factor = 90 }
+		available = { always = yes }
+		bypass = {  }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_RESEARCH FOCUS_FILTER_AIR_XP }
+		completion_reward = {
+			if = {
+				limit = { NOT = { has_idea = ms98_prc_w1_killchain_idea } }
+				add_ideas = ms98_prc_w1_killchain_idea
+			}
+			air_experience = 50
+			add_tech_bonus = { name = prc_w1_radar bonus = 1.0 uses = 1 category = radar_tech }
+		}
+	}
+
+	focus = {
+		id = PRC_ms98_w1_doctrine_heavy_amphibious
+		icon = GFX_ms98_focus_prc_fsbj_steel_wall
+		prerequisite = { focus = PRC_ms98_w1_japan_logistics_corridor }
+		prerequisite = { focus = PRC_ms98_w1_aleutian_northern_feint }
+		mutually_exclusive = { focus = PRC_ms98_w1_doctrine_airborne_decapitation }
+		x = 14
+		y = 39
+		cost = 4
+		ai_will_do = { factor = 60 }
+		available = { always = yes }
+		bypass = {  }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_MANPOWER FOCUS_FILTER_NAVY_XP }
+		completion_reward = {
+			add_ideas = ms98_prc_w1_heavy_amphibious_idea
+			ms98_w1_ensure_prc_templates = yes
+			capital_scope = {
+				create_unit = { division = "name = \"远洋重型登陆第1旅\" division_template = \"海军陆战旅\" start_experience_factor = 0.6" owner = PRC }
+				create_unit = { division = "name = \"远洋重型登陆第2旅\" division_template = \"海军陆战旅\" start_experience_factor = 0.6" owner = PRC }
+				create_unit = { division = "name = \"远洋重型登陆第3旅\" division_template = \"海军陆战旅\" start_experience_factor = 0.6" owner = PRC }
+				create_unit = { division = "name = \"远洋重型登陆第4旅\" division_template = \"海军陆战旅\" start_experience_factor = 0.6" owner = PRC }
+			}
+		}
+	}
+
+	focus = {
+		id = PRC_ms98_w1_declare_war3_pacific_storm
+		icon = GFX_ms98_focus_full_spectrum
+		prerequisite = { focus = PRC_ms98_w1_aleutian_northern_feint focus = PRC_ms98_w1_hawaii_strike_plan }
+		x = 20
+		y = 39
+		cost = 3
+		ai_will_do = { factor = 100 }
+		available = { country_exists = USA }
+		bypass = {
+			OR = {
+				has_war_with = USA
+				has_global_flag = ms98_war3_started
+			}
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_ANNEXATION FOCUS_FILTER_WAR_SUPPORT }
+		completion_reward = {
+			ms98_w1_launch_war3_effect = yes
+		}
+	}
+
+	focus = {
+		id = PRC_ms98_w1_doctrine_airborne_decapitation
+		icon = GFX_ms98_focus_j11_air
+		prerequisite = { focus = PRC_ms98_w1_hawaii_strike_plan }
+		prerequisite = { focus = PRC_ms98_w1_orbital_maritime_killchain }
+		mutually_exclusive = { focus = PRC_ms98_w1_doctrine_heavy_amphibious }
+		x = 26
+		y = 39
+		cost = 4
+		ai_will_do = { factor = 40 }
+		available = { always = yes }
+		bypass = {  }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_AIR_XP FOCUS_FILTER_MANPOWER }
+		completion_reward = {
+			add_ideas = ms98_prc_w1_airborne_decapitation_idea
+			ms98_w1_ensure_prc_templates = yes
+			capital_scope = {
+				create_unit = { division = "name = \"跨洋空降突击第1师\" division_template = \"空降兵师\" start_experience_factor = 0.6" owner = PRC }
+				create_unit = { division = "name = \"跨洋空降突击第2师\" division_template = \"空降兵师\" start_experience_factor = 0.6" owner = PRC }
+				create_unit = { division = "name = \"跨洋空降突击第3师\" division_template = \"空降兵师\" start_experience_factor = 0.6" owner = PRC }
+				create_unit = { division = "name = \"跨洋空降突击第4师\" division_template = \"空降兵师\" start_experience_factor = 0.6" owner = PRC }
+			}
+		}
+	}
+
+	focus = {
+		id = PRC_ms98_w1_secure_mid_pacific_chain
+		icon = GFX_ms98_focus_prc_fsbj_wired_cmd
+		prerequisite = { focus = PRC_ms98_w1_declare_war3_pacific_storm }
+		prerequisite = { focus = PRC_ms98_w1_doctrine_heavy_amphibious focus = PRC_ms98_w1_doctrine_airborne_decapitation }
+		x = 15
+		y = 40
+		cost = 4
+		ai_will_do = { factor = 95 }
+		available = {
+			OR = {
+				629 = { controller = { OR = { tag = PRC is_in_faction_with = PRC } } }
+				463 = { controller = { OR = { tag = PRC is_in_faction_with = PRC } } }
+				631 = { controller = { OR = { tag = PRC is_in_faction_with = PRC } } }
+				378 = { controller = { OR = { tag = PRC is_in_faction_with = PRC } } }
+				385 = { controller = { OR = { tag = PRC is_in_faction_with = PRC } } }
+				386 = { controller = { OR = { tag = PRC is_in_faction_with = PRC } } }
+			}
+		}
+		bypass = {  }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_NAVY_XP }
+		completion_reward = {
+			if = {
+				limit = { 629 = { controller = { OR = { tag = PRC is_in_faction_with = PRC } } } }
+				629 = {
+					add_building_construction = { type = naval_base province = 4180 level = 4 instant_build = yes }
+					add_building_construction = { type = air_base level = 4 instant_build = yes }
+				}
+			}
+			if = {
+				limit = { 631 = { controller = { OR = { tag = PRC is_in_faction_with = PRC } } } }
+				631 = {
+					add_building_construction = { type = naval_base province = 13052 level = 3 instant_build = yes }
+					add_building_construction = { type = air_base level = 3 instant_build = yes }
+				}
+			}
+			if = {
+				limit = { 463 = { controller = { OR = { tag = PRC is_in_faction_with = PRC } } } }
+				463 = {
+					add_building_construction = { type = naval_base province = 13091 level = 3 instant_build = yes }
+					add_building_construction = { type = air_base level = 3 instant_build = yes }
+				}
+			}
+			add_fuel = 60000
+		}
+	}
+
+	focus = {
+		id = PRC_ms98_w1_operation_golden_gate
+		icon = GFX_ms98_focus_prc_fsbj_armored_spear
+		prerequisite = { focus = PRC_ms98_w1_declare_war3_pacific_storm }
+		x = 20
+		y = 40
+		cost = 4
+		ai_will_do = { factor = 100 }
+		available = { always = yes }
+		bypass = {  }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_ANNEXATION FOCUS_FILTER_WAR_SUPPORT }
+		completion_reward = {
+			add_state_claim = 378
+			add_state_claim = 385
+			add_state_claim = 386
+			add_timed_idea = { idea = ms98_prc_w1_westcoast_landing_idea days = 240 }
+			country_event = { id = ms98_w1.4 }
+		}
+	}
+
+	focus = {
+		id = PRC_ms98_w1_pacific_wartime_arsenal
+		icon = GFX_ms98_focus_prc_fsbj_war_industry
+		prerequisite = { focus = PRC_ms98_w1_declare_war3_pacific_storm }
+		prerequisite = { focus = PRC_ms98_w1_doctrine_heavy_amphibious focus = PRC_ms98_w1_doctrine_airborne_decapitation }
+		x = 25
+		y = 40
+		cost = 4
+		ai_will_do = { factor = 90 }
+		available = { always = yes }
+		bypass = {  }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			random_owned_controlled_state = {
+				limit = { is_core_of = PRC }
+				add_extra_state_shared_building_slots = 4
+				add_building_construction = { type = arms_factory level = 4 instant_build = yes }
+			}
+			random_owned_controlled_state = {
+				limit = { is_coastal = yes is_core_of = PRC }
+				add_extra_state_shared_building_slots = 4
+				add_building_construction = { type = dockyard level = 4 instant_build = yes }
+			}
+			add_equipment_to_stockpile = { type = convoy_1 amount = 300 producer = PRC }
+		}
+	}
+
+	focus = {
+		id = PRC_ms98_w1_california_beachhead_consolidation
+		icon = GFX_ms98_focus_armor_99
+		prerequisite = { focus = PRC_ms98_w1_secure_mid_pacific_chain }
+		prerequisite = { focus = PRC_ms98_w1_operation_golden_gate }
+		x = 14
+		y = 41
+		cost = 4
+		ai_will_do = { factor = 95 }
+		available = {
+			OR = {
+				378 = { controller = { OR = { tag = PRC is_in_faction_with = PRC } } }
+				385 = { controller = { OR = { tag = PRC is_in_faction_with = PRC } } }
+				386 = { controller = { OR = { tag = PRC is_in_faction_with = PRC } } }
+			}
+		}
+		bypass = {  }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_MANPOWER FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			ms98_w1_ensure_prc_templates = yes
+			if = {
+				limit = { 378 = { controller = { OR = { tag = PRC is_in_faction_with = PRC } } } }
+				378 = {
+					add_building_construction = { type = naval_base province = 9671 level = 4 instant_build = yes }
+					add_building_construction = { type = infrastructure level = 2 instant_build = yes }
+					create_unit = { division = "name = \"美西集团军重装第1师\" division_template = \"重装机械化师\" start_experience_factor = 0.55" owner = PRC }
+					create_unit = { division = "name = \"美西集团军重装第2师\" division_template = \"重装机械化师\" start_experience_factor = 0.55" owner = PRC }
+					create_unit = { division = "name = \"美西集团军重装第3师\" division_template = \"重装机械化师\" start_experience_factor = 0.55" owner = PRC }
+					create_unit = { division = "name = \"美西集团军重装第4师\" division_template = \"重装机械化师\" start_experience_factor = 0.55" owner = PRC }
+				}
+			}
+			else_if = {
+				limit = { 385 = { controller = { OR = { tag = PRC is_in_faction_with = PRC } } } }
+				385 = {
+					add_building_construction = { type = naval_base province = 12211 level = 4 instant_build = yes }
+					create_unit = { division = "name = \"美西集团军重装第1师\" division_template = \"重装机械化师\" start_experience_factor = 0.55" owner = PRC }
+					create_unit = { division = "name = \"美西集团军重装第2师\" division_template = \"重装机械化师\" start_experience_factor = 0.55" owner = PRC }
+					create_unit = { division = "name = \"美西集团军重装第3师\" division_template = \"重装机械化师\" start_experience_factor = 0.55" owner = PRC }
+					create_unit = { division = "name = \"美西集团军重装第4师\" division_template = \"重装机械化师\" start_experience_factor = 0.55" owner = PRC }
+				}
+			}
+			else_if = {
+				limit = { 386 = { controller = { OR = { tag = PRC is_in_faction_with = PRC } } } }
+				386 = {
+					add_building_construction = { type = naval_base province = 7315 level = 4 instant_build = yes }
+					create_unit = { division = "name = \"美西集团军重装第1师\" division_template = \"重装机械化师\" start_experience_factor = 0.55" owner = PRC }
+					create_unit = { division = "name = \"美西集团军重装第2师\" division_template = \"重装机械化师\" start_experience_factor = 0.55" owner = PRC }
+					create_unit = { division = "name = \"美西集团军重装第3师\" division_template = \"重装机械化师\" start_experience_factor = 0.55" owner = PRC }
+					create_unit = { division = "name = \"美西集团军重装第4师\" division_template = \"重装机械化师\" start_experience_factor = 0.55" owner = PRC }
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = PRC_ms98_w1_cross_rockies_spearhead
+		icon = GFX_ms98_focus_prc_d2_mountain_arsenal
+		prerequisite = { focus = PRC_ms98_w1_operation_golden_gate }
+		x = 20
+		y = 41
+		cost = 4
+		ai_will_do = { factor = 95 }
+		available = { always = yes }
+		bypass = {  }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		completion_reward = {
+			add_ideas = ms98_prc_w1_rockies_push_idea
+			army_experience = 50
+		}
+	}
+
+	focus = {
+		id = PRC_ms98_w1_shatter_norad_shield
+		icon = GFX_ms98_focus_air_defense
+		prerequisite = { focus = PRC_ms98_w1_operation_golden_gate }
+		prerequisite = { focus = PRC_ms98_w1_pacific_wartime_arsenal }
+		x = 26
+		y = 41
+		cost = 4
+		ai_will_do = { factor = 90 }
+		available = { always = yes }
+		bypass = {  }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_AIR_XP }
+		completion_reward = {
+			add_ideas = ms98_prc_w1_norad_shattered_idea
+			air_experience = 50
+		}
+	}
+
+	focus = {
+		id = PRC_ms98_w1_great_plains_encirclement
+		icon = GFX_ms98_focus_north_encircle
+		prerequisite = { focus = PRC_ms98_w1_california_beachhead_consolidation }
+		prerequisite = { focus = PRC_ms98_w1_cross_rockies_spearhead }
+		x = 17
+		y = 42
+		cost = 4
+		ai_will_do = { factor = 95 }
+		available = { always = yes }
+		bypass = {  }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_MANPOWER FOCUS_FILTER_ARMY_XP }
+		completion_reward = {
+			add_manpower = 150000
+			army_experience = 60
+			add_equipment_to_stockpile = { type = motorized_equipment_1 amount = 2000 producer = PRC }
+		}
+	}
+
+	focus = {
+		id = PRC_ms98_w1_march_on_potomac
+		icon = GFX_ms98_focus_parade_50
+		prerequisite = { focus = PRC_ms98_w1_cross_rockies_spearhead }
+		prerequisite = { focus = PRC_ms98_w1_shatter_norad_shield }
+		x = 23
+		y = 42
+		cost = 4
+		ai_will_do = { factor = 95 }
+		available = { always = yes }
+		bypass = {  }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_ANNEXATION FOCUS_FILTER_WAR_SUPPORT }
+		completion_reward = {
+			add_ideas = ms98_prc_w1_potomac_drive_idea
+			add_state_claim = 361
+			add_state_claim = 358
+		}
+	}
+
+	focus = {
+		id = PRC_ms98_w1_red_star_over_two_oceans
+		icon = GFX_ms98_focus_dawn_2000
+		prerequisite = { focus = PRC_ms98_w1_great_plains_encirclement }
+		prerequisite = { focus = PRC_ms98_w1_march_on_potomac }
+		x = 20
+		y = 43
+		cost = 5
+		ai_will_do = { factor = 100 }
+		available = {
+			OR = {
+				NOT = { country_exists = USA }
+				USA = { has_capitulated = yes }
+				has_global_flag = ms98_war3_ended
+				AND = {
+					361 = { controller = { OR = { tag = PRC is_in_faction_with = PRC } } }
+					358 = { controller = { OR = { tag = PRC is_in_faction_with = PRC } } }
+				}
+			}
+		}
+		bypass = {  }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
+		completion_reward = {
+			if = {
+				limit = { NOT = { has_global_flag = ms98_war3_ended } }
+				country_event = { id = ms98_w1.7 }
+			}
+			else = {
+				add_political_power = 200
+				add_stability = 0.10
+			}
+		}
+	}
 }

@@ -1,0 +1,232 @@
+ms98_eng_diana_category = {
+	# ------------------------------------------------------------------
+	# 戴安娜执政前造势决议 (ENG)
+	# ------------------------------------------------------------------
+	ms98_eng_diana_dec_bbc_broadcast = {
+		icon = generic_political_actions
+		allowed = { tag = ENG }
+		visible = {
+			has_country_flag = ms98_eng_diana_alive_path
+			NOT = { has_country_flag = ms98_eng_route_d }
+		}
+		available = {
+			has_political_power = 40
+		}
+		cost = 40
+		days_re_enable = 120
+		complete_effect = {
+			add_to_variable = { var = ms98_eng_diana_support value = 18 }
+			if = {
+				limit = { check_variable = { var = ms98_eng_diana_support value = 100 compare = greater_than } }
+				set_variable = { var = ms98_eng_diana_support value = 100 }
+			}
+			add_to_variable = { var = ms98_domestic_reform_score value = 10 }
+			add_popularity = { ideology = social_democracy popularity = 0.06 }
+			add_stability = 0.03
+			custom_effect_tooltip = ms98_eng_diana_support_plus_18_tt
+		}
+		ai_will_do = {
+			factor = 8
+			modifier = { factor = 0 ms98_nato_ai_keep_regime = yes }
+		}
+	}
+
+	ms98_eng_diana_dec_nhs_charity_tour = {
+		icon = generic_industry
+		allowed = { tag = ENG }
+		visible = {
+			has_country_flag = ms98_eng_diana_alive_path
+			NOT = { has_country_flag = ms98_eng_route_d }
+		}
+		available = {
+			has_political_power = 45
+		}
+		cost = 45
+		fire_only_once = yes
+		complete_effect = {
+			add_to_variable = { var = ms98_eng_diana_support value = 15 }
+			if = {
+				limit = { check_variable = { var = ms98_eng_diana_support value = 100 compare = greater_than } }
+				set_variable = { var = ms98_eng_diana_support value = 100 }
+			}
+			add_to_variable = { var = ms98_domestic_reform_score value = 12 }
+			132 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+			}
+			custom_effect_tooltip = ms98_eng_diana_support_plus_15_tt
+		}
+		ai_will_do = {
+			factor = 8
+			modifier = { factor = 0 ms98_nato_ai_keep_regime = yes }
+		}
+	}
+
+	ms98_eng_diana_dec_abolish_lords_lobby = {
+		icon = generic_political_actions
+		allowed = { tag = ENG }
+		visible = {
+			has_country_flag = ms98_eng_diana_alive_path
+			NOT = { has_country_flag = ms98_eng_route_d }
+		}
+		available = {
+			has_political_power = 55
+		}
+		cost = 55
+		fire_only_once = yes
+		complete_effect = {
+			add_to_variable = { var = ms98_eng_diana_support value = 20 }
+			if = {
+				limit = { check_variable = { var = ms98_eng_diana_support value = 100 compare = greater_than } }
+				set_variable = { var = ms98_eng_diana_support value = 100 }
+			}
+			add_to_variable = { var = ms98_domestic_reform_score value = 15 }
+			add_popularity = { ideology = social_democracy popularity = 0.08 }
+			custom_effect_tooltip = ms98_eng_diana_support_plus_20_tt
+		}
+		ai_will_do = {
+			factor = 8
+			modifier = { factor = 0 ms98_nato_ai_keep_regime = yes }
+		}
+	}
+
+	ms98_eng_diana_dec_commonwealth_tour = {
+		icon = generic_political_actions
+		allowed = { tag = ENG }
+		visible = {
+			has_country_flag = ms98_eng_diana_alive_path
+			NOT = { has_country_flag = ms98_eng_route_d }
+		}
+		available = {
+			has_political_power = 50
+		}
+		cost = 50
+		fire_only_once = yes
+		complete_effect = {
+			add_to_variable = { var = ms98_eng_diana_support value = 15 }
+			if = {
+				limit = { check_variable = { var = ms98_eng_diana_support value = 100 compare = greater_than } }
+				set_variable = { var = ms98_eng_diana_support value = 100 }
+			}
+			CAN = { add_opinion_modifier = { target = ENG modifier = huge_increase } }
+			AST = { add_opinion_modifier = { target = ENG modifier = huge_increase } }
+			NZL = { add_opinion_modifier = { target = ENG modifier = huge_increase } }
+			SAF = { add_opinion_modifier = { target = ENG modifier = huge_increase } }
+			custom_effect_tooltip = ms98_eng_diana_support_plus_15_tt
+		}
+		ai_will_do = {
+			factor = 6
+			modifier = { factor = 0 ms98_nato_ai_keep_regime = yes }
+		}
+	}
+
+	# ------------------------------------------------------------------
+	# 戴安娜执政后治国与扩军决议 (ENG)
+	# ------------------------------------------------------------------
+	ms98_eng_diana_dec_city_solidarity_tax = {
+		icon = generic_industry
+		allowed = { tag = ENG }
+		visible = {
+			has_country_flag = ms98_eng_route_d
+		}
+		available = {
+			has_political_power = 50
+		}
+		cost = 50
+		fire_only_once = yes
+		complete_effect = {
+			126 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
+			}
+			add_stability = 0.05
+		}
+		ai_will_do = { factor = 12 }
+	}
+
+	ms98_eng_diana_dec_royal_rose_guard = {
+		icon = generic_army_support
+		allowed = { tag = ENG }
+		visible = {
+			has_country_flag = ms98_eng_route_d
+		}
+		available = {
+			has_political_power = 60
+			controls_state = 126
+		}
+		cost = 60
+		fire_only_once = yes
+		complete_effect = {
+			if = {
+				limit = { NOT = { has_country_flag = ms98_eng_diana_guard_tpl_ready } }
+				set_country_flag = ms98_eng_diana_guard_tpl_ready
+				division_template = {
+					name = "白玫瑰近卫旅"
+					regiments = {
+						infantry = { x = 0 y = 0 }
+						infantry = { x = 0 y = 1 }
+						infantry = { x = 0 y = 2 }
+						infantry = { x = 1 y = 0 }
+						infantry = { x = 1 y = 1 }
+						infantry = { x = 1 y = 2 }
+						artillery_brigade = { x = 2 y = 0 }
+						artillery_brigade = { x = 2 y = 1 }
+					}
+					support = {
+						engineer = { x = 0 y = 0 }
+						recon = { x = 0 y = 1 }
+						field_hospital = { x = 0 y = 2 }
+					}
+				}
+			}
+			126 = {
+				create_unit = { division = "name = \"白玫瑰第一近卫旅\" division_template = \"白玫瑰近卫旅\" start_experience_factor = 0.50 start_equipment_factor = 1.0" owner = ENG }
+				create_unit = { division = "name = \"白玫瑰第二近卫旅\" division_template = \"白玫瑰近卫旅\" start_experience_factor = 0.50 start_equipment_factor = 1.0" owner = ENG }
+			}
+		}
+		ai_will_do = { factor = 12 }
+	}
+
+	ms98_eng_diana_dec_humanitarian_corps = {
+		icon = generic_manpower
+		allowed = { tag = ENG }
+		visible = {
+			has_country_flag = ms98_eng_route_d
+		}
+		available = {
+			has_political_power = 45
+		}
+		cost = 45
+		fire_only_once = yes
+		complete_effect = {
+			add_war_support = 0.08
+			add_stability = 0.06
+			add_manpower = 60000
+			army_experience = 25
+		}
+		ai_will_do = { factor = 10 }
+	}
+
+	# ------------------------------------------------------------------
+	# 调试快捷键：立即解锁戴安娜生存线
+	# ------------------------------------------------------------------
+	ms98_dbg_eng_diana_unlock_now = {
+		icon = generic_political_actions
+		allowed = { tag = ENG }
+		visible = {
+			is_debug = yes
+			NOT = { has_country_flag = ms98_eng_route_d }
+		}
+		cost = 0
+		fire_only_once = yes
+		complete_effect = {
+			set_country_flag = ms98_eng_diana_alive_path
+			set_country_flag = ms98_eng_stage2_unlocked
+			set_variable = { var = ms98_eng_diana_support value = 80 }
+			set_variable = { var = ms98_domestic_reform_score value = 80 }
+			mark_focus_tree_layout_dirty = yes
+			country_event = { id = ms98_eng_diana.1 }
+		}
+		ai_will_do = { factor = 0 }
+	}
+}

@@ -76,7 +76,7 @@ on_actions = {
 				ms98_nato_force_beachhead_sync = yes
 			}
 
-			# 1. War 1 Defeat Interception (offers player Chongqing relocation before entering Act III Defeat/D4)
+			# 1. War 1 Defeat Interception (offers Chongqing relocation/D5 only if Beijing 608 is enemy-occupied)
 			if = {
 				limit = {
 					has_global_flag = ms98_fsbj_war_started
@@ -97,8 +97,14 @@ on_actions = {
 				}
 				if = {
 					limit = {
+						608 = {
+							controller = {
+								has_war_with = PRC
+							}
+						}
 						PRC = {
 							is_ai = no
+							NOT = { controls_state = 608 }
 							OR = {
 								controls_state = 1037
 								controls_state = 605

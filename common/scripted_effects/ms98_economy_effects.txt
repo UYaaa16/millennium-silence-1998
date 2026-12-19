@@ -7,29 +7,13 @@ ms98_governance_init_country = {
 		limit = { NOT = { has_country_flag = ms98_governance_laws_init } }
 		set_country_flag = ms98_governance_laws_init
 
-		# 1. National Development Tier
+		# 1. National Development Status
 		if = {
 			limit = {
 				OR = {
-					tag = USA
-					tag = JAP
-					tag = GER
-					tag = ENG
-					tag = FRA
-					tag = CAN
-					tag = HOL
-					tag = BEL
-					tag = SWE
-					tag = SWI
-					tag = NOR
-					tag = DEN
-					tag = FIN
-					tag = AUS
-					tag = AST
-					tag = NZL
-					tag = LUX
-					tag = ICE
-					tag = IRE
+					tag = USA tag = JAP tag = GER tag = ENG tag = FRA tag = CAN tag = HOL tag = BEL
+					tag = SWE tag = SWI tag = NOR tag = DEN tag = FIN tag = AUS tag = AST tag = NZL
+					tag = LUX tag = ICE tag = IRE
 				}
 			}
 			add_ideas = ms98_dev_advanced
@@ -38,23 +22,8 @@ ms98_governance_init_country = {
 		else_if = {
 			limit = {
 				OR = {
-					tag = ITA
-					tag = SPR
-					tag = POR
-					tag = GRE
-					tag = ISR
-					tag = KOR
-					tag = CHI
-					tag = CZE
-					tag = POL
-					tag = HUN
-					tag = SLV
-					tag = SLO
-					tag = EST
-					tag = SAU
-					tag = UAE
-					tag = QAT
-					tag = KUW
+					tag = ITA tag = SPR tag = POR tag = GRE tag = ISR tag = KOR tag = CHI tag = CZE
+					tag = POL tag = HUN tag = SLV tag = SLO tag = EST tag = SAU tag = UAE tag = QAT tag = KUW
 				}
 			}
 			add_ideas = ms98_dev_developed
@@ -63,34 +32,10 @@ ms98_governance_init_country = {
 		else_if = {
 			limit = {
 				OR = {
-					tag = PRC
-					tag = SOV
-					tag = RAJ
-					tag = BRA
-					tag = MEX
-					tag = TUR
-					tag = INS
-					tag = UKR
-					tag = ARG
-					tag = CHL
-					tag = COL
-					tag = VEN
-					tag = PER
-					tag = PAK
-					tag = SIA
-					tag = MAL
-					tag = PHI
-					tag = VIN
-					tag = EGY
-					tag = SAF
-					tag = PRK
-					tag = KAZ
-					tag = BLR
-					tag = ROM
-					tag = BUL
-					tag = SER
-					tag = CRO
-					tag = AZR
+					tag = PRC tag = SOV tag = RAJ tag = BRA tag = MEX tag = TUR tag = INS tag = UKR
+					tag = ARG tag = CHL tag = COL tag = VEN tag = PER tag = PAK tag = SIA tag = MAL
+					tag = PHI tag = VIN tag = EGY tag = SAF tag = PRK tag = KAZ tag = BLR tag = ROM
+					tag = BUL tag = SER tag = YUG tag = CRO tag = AZR
 					num_of_factories > 5
 				}
 			}
@@ -104,55 +49,23 @@ ms98_governance_init_country = {
 		if = {
 			limit = {
 				OR = {
-					tag = USA
-					tag = SOV
-					tag = KOR
-					tag = PRK
-					tag = ISR
-					tag = SAU
-					tag = TUR
-					tag = PAK
-					tag = GRE
-					tag = SYR
-					tag = IRQ
-					tag = PER
-					tag = SER
+					tag = USA tag = SOV tag = KOR tag = PRK tag = ISR tag = SAU tag = TUR tag = PAK
+					tag = GRE tag = SYR tag = IRQ tag = PER tag = SER tag = YUG
 				}
 			}
 			add_ideas = ms98_mil_high
 		}
 		else_if = {
 			limit = {
-				OR = {
-					tag = JAP
-					tag = SWI
-					tag = IRE
-					tag = AUS
-					tag = NZL
-					tag = MEX
-					tag = ICE
-					tag = LUX
-				}
+				OR = { tag = JAP tag = SWI tag = IRE tag = AUS tag = NZL tag = MEX tag = ICE tag = LUX }
 			}
 			add_ideas = ms98_mil_minimal
 		}
 		else_if = {
 			limit = {
 				OR = {
-					tag = GER
-					tag = FRA
-					tag = ITA
-					tag = SPR
-					tag = CAN
-					tag = AST
-					tag = HOL
-					tag = BEL
-					tag = SWE
-					tag = NOR
-					tag = DEN
-					tag = FIN
-					tag = BRA
-					tag = ARG
+					tag = GER tag = FRA tag = ITA tag = SPR tag = CAN tag = AST tag = HOL tag = BEL
+					tag = SWE tag = NOR tag = DEN tag = FIN tag = BRA tag = ARG
 				}
 			}
 			add_ideas = ms98_mil_low
@@ -161,253 +74,197 @@ ms98_governance_init_country = {
 			add_ideas = ms98_mil_standard
 		}
 
-		# 3. Welfare System
+		# 3. Education Funding
 		if = {
-			limit = {
-				OR = {
-					tag = SWE
-					tag = NOR
-					tag = DEN
-					tag = FIN
-					tag = HOL
-					tag = BEL
-					tag = LUX
-					tag = AUS
-				}
-			}
-			add_ideas = ms98_welfare_universal
+			limit = { OR = { tag = SWE tag = NOR tag = DEN tag = FIN tag = SWI tag = GER tag = JAP tag = USA tag = CAN tag = AUS tag = HOL tag = BEL } }
+			add_ideas = ms98_edu_extensive
 		}
 		else_if = {
-			limit = {
-				OR = {
-					tag = GER
-					tag = ENG
-					tag = FRA
-					tag = CAN
-					tag = AST
-					tag = NZL
-					tag = SWI
-					tag = IRE
-				}
-			}
-			add_ideas = ms98_welfare_generous
+			limit = { OR = { tag = ENG tag = FRA tag = ITA tag = SPR tag = POR tag = KOR tag = CHI tag = ISR tag = AST tag = NZL tag = IRE tag = CZE tag = POL tag = HUN tag = LUX tag = ICE } }
+			add_ideas = ms98_edu_high
 		}
 		else_if = {
-			limit = {
-				OR = {
-					tag = JAP
-					tag = ITA
-					tag = SPR
-					tag = POR
-					tag = GRE
-					tag = ISR
-					tag = CZE
-					tag = POL
-					tag = HUN
-					tag = SLV
-					tag = SLO
-					tag = SAU
-					tag = UAE
-					tag = QAT
-					tag = KUW
-				}
-			}
-			add_ideas = ms98_welfare_modest
+			limit = { OR = { tag = PRC tag = SOV tag = UKR tag = BLR tag = KAZ tag = TUR tag = BRA tag = MEX tag = ARG tag = CHL tag = PRK tag = ROM tag = BUL tag = SER tag = YUG tag = MAL tag = SIA tag = SAU tag = UAE } }
+			add_ideas = ms98_edu_standard
 		}
 		else_if = {
-			limit = {
-				OR = {
-					tag = USA
-					tag = PRC
-					tag = SOV
-					tag = KOR
-					tag = CHI
-					tag = BRA
-					tag = MEX
-					tag = TUR
-					tag = ARG
-					tag = CHL
-					tag = UKR
-					tag = MAL
-					tag = SIA
-					tag = PRK
-					tag = EGY
-					tag = SAF
-					tag = PER
-				}
-			}
-			add_ideas = ms98_welfare_basic
+			limit = { OR = { tag = RAJ tag = INS tag = EGY tag = SAF tag = PHI tag = VIN tag = COL tag = PER tag = VEN } }
+			add_ideas = ms98_edu_low
 		}
 		else = {
-			add_ideas = ms98_welfare_none
+			add_ideas = ms98_edu_minimal
 		}
 
-		# 4. Anti-Corruption Governance
+		# 4. Pension System Spending
 		if = {
-			limit = {
-				OR = {
-					tag = DEN
-					tag = FIN
-					tag = SWE
-					tag = NOR
-					tag = SWI
-					tag = NZL
-					tag = HOL
-					tag = CAN
-					tag = AST
-					tag = ENG
-					tag = GER
-					tag = LUX
-				}
-			}
+			limit = { OR = { tag = SWE tag = NOR tag = DEN tag = FIN tag = HOL tag = BEL tag = LUX tag = AUS } }
+			add_ideas = ms98_pension_universal
+		}
+		else_if = {
+			limit = { OR = { tag = GER tag = FRA tag = ENG tag = ITA tag = CAN tag = SWI tag = AST tag = NZL tag = IRE tag = JAP tag = SPR } }
+			add_ideas = ms98_pension_generous
+		}
+		else_if = {
+			limit = { OR = { tag = USA tag = PRC tag = POR tag = GRE tag = ISR tag = KOR tag = CHI tag = CZE tag = POL tag = HUN tag = SAU tag = UAE tag = QAT tag = KUW } }
+			add_ideas = ms98_pension_standard
+		}
+		else_if = {
+			limit = { OR = { tag = SOV tag = UKR tag = BLR tag = TUR tag = BRA tag = MEX tag = ARG tag = CHL tag = SAF tag = EGY tag = PRK tag = ROM tag = BUL tag = SER tag = YUG tag = MAL tag = SIA } }
+			add_ideas = ms98_pension_basic
+		}
+		else = {
+			add_ideas = ms98_pension_none
+		}
+
+		# 5. Social Security Balance
+		if = {
+			limit = { OR = { tag = SWE tag = NOR tag = DEN tag = FIN tag = HOL tag = BEL tag = LUX tag = AUS } }
+			add_ideas = ms98_socsec_comprehensive
+		}
+		else_if = {
+			limit = { OR = { tag = GER tag = ENG tag = FRA tag = CAN tag = AST tag = NZL tag = SWI tag = IRE } }
+			add_ideas = ms98_socsec_expanded
+		}
+		else_if = {
+			limit = { OR = { tag = JAP tag = ITA tag = SPR tag = POR tag = GRE tag = ISR tag = CZE tag = POL tag = HUN tag = SLV tag = SLO tag = SAU tag = UAE tag = QAT tag = KUW } }
+			add_ideas = ms98_socsec_balanced
+		}
+		else_if = {
+			limit = { OR = { tag = USA tag = PRC tag = SOV tag = KOR tag = CHI tag = BRA tag = MEX tag = TUR tag = ARG tag = CHL tag = UKR tag = MAL tag = SIA tag = PRK tag = EGY tag = SAF tag = PER } }
+			add_ideas = ms98_socsec_austerity
+		}
+		else = {
+			add_ideas = ms98_socsec_none
+		}
+
+		# 6. Research & Development Funding
+		if = {
+			limit = { OR = { tag = USA tag = JAP tag = SWE tag = FIN tag = SWI tag = GER tag = ISR } }
+			add_ideas = ms98_rd_national
+		}
+		else_if = {
+			limit = { OR = { tag = ENG tag = FRA tag = CAN tag = HOL tag = BEL tag = NOR tag = DEN tag = AUS tag = AST tag = NZL tag = KOR tag = CHI tag = IRE } }
+			add_ideas = ms98_rd_high
+		}
+		else_if = {
+			limit = { OR = { tag = PRC tag = SOV tag = ITA tag = SPR tag = POR tag = CZE tag = POL tag = HUN tag = UKR tag = BRA tag = RAJ tag = TUR tag = SAF } }
+			add_ideas = ms98_rd_standard
+		}
+		else_if = {
+			limit = { OR = { tag = MEX tag = ARG tag = CHL tag = INS tag = MAL tag = SIA tag = EGY tag = PRK tag = ROM tag = BUL tag = SER tag = YUG tag = PAK tag = SAU tag = UAE } }
+			add_ideas = ms98_rd_low
+		}
+		else = {
+			add_ideas = ms98_rd_minimal
+		}
+
+		# 7. Public Health Index
+		if = {
+			limit = { OR = { tag = SWE tag = NOR tag = DEN tag = FIN tag = SWI tag = JAP tag = FRA tag = GER tag = HOL tag = BEL tag = AUS tag = LUX } }
+			add_ideas = ms98_health_advanced
+		}
+		else_if = {
+			limit = { OR = { tag = ENG tag = ITA tag = SPR tag = POR tag = CAN tag = AST tag = NZL tag = IRE tag = ISR tag = KOR tag = CHI tag = CZE tag = ICE } }
+			add_ideas = ms98_health_high
+		}
+		else_if = {
+			limit = { OR = { tag = USA tag = PRC tag = GRE tag = POL tag = HUN tag = SAU tag = UAE tag = QAT tag = KUW tag = ARG tag = CHL tag = MAL tag = TUR tag = BRA tag = MEX } }
+			add_ideas = ms98_health_standard
+		}
+		else_if = {
+			limit = { OR = { tag = SOV tag = UKR tag = BLR tag = RAJ tag = INS tag = EGY tag = SAF tag = PRK tag = SIA tag = PHI tag = VIN tag = ROM tag = BUL tag = SER tag = YUG tag = PER tag = COL } }
+			add_ideas = ms98_health_basic
+		}
+		else = {
+			add_ideas = ms98_health_crisis
+		}
+
+		# 8. Immigration Policy
+		if = {
+			limit = { OR = { tag = PRK tag = SYR tag = IRQ tag = AFG tag = SUD } }
+			add_ideas = ms98_immig_closed
+		}
+		else_if = {
+			limit = { OR = { tag = PRC tag = JAP tag = KOR tag = SOV tag = ISR tag = SAU tag = SWI tag = TUR tag = EGY tag = PER } }
+			add_ideas = ms98_immig_strict
+		}
+		else_if = {
+			limit = { OR = { tag = USA tag = CAN tag = AST tag = NZL tag = GER tag = ENG tag = FRA tag = HOL tag = BEL tag = SWE tag = NOR tag = DEN tag = FIN tag = AUS tag = IRE } }
+			add_ideas = ms98_immig_skilled
+		}
+		else_if = {
+			limit = { OR = { tag = ITA tag = SPR tag = POR tag = GRE tag = BRA tag = ARG tag = MEX tag = UAE tag = QAT tag = KUW } }
+			add_ideas = ms98_immig_open
+		}
+		else = {
+			add_ideas = ms98_immig_strict
+		}
+
+		# 9. Penal & Judicial System
+		if = {
+			limit = { OR = { tag = SWE tag = NOR tag = DEN tag = FIN tag = HOL tag = SWI tag = NZL tag = ICE } }
+			add_ideas = ms98_penal_lenient
+		}
+		else_if = {
+			limit = { OR = { tag = GER tag = FRA tag = ENG tag = ITA tag = SPR tag = POR tag = CAN tag = AST tag = BEL tag = AUS tag = IRE tag = JAP tag = KOR tag = CZE tag = POL tag = HUN } }
+			add_ideas = ms98_penal_rehab
+		}
+		else_if = {
+			limit = { OR = { tag = PRK tag = IRQ tag = SYR tag = AFG tag = SUD } }
+			add_ideas = ms98_penal_martial
+		}
+		else_if = {
+			limit = { OR = { tag = PRC tag = SOV tag = USA tag = SAU tag = UAE tag = TUR tag = EGY tag = PAK tag = SER tag = YUG tag = BLR tag = PER } }
+			add_ideas = ms98_penal_strict
+		}
+		else = {
+			add_ideas = ms98_penal_standard
+		}
+
+		# 10. Trade Regulation Law
+		if = {
+			limit = { OR = { tag = PRK tag = IRQ tag = SYR tag = AFG tag = SUD } }
+			add_ideas = ms98_tradereg_autarky
+		}
+		else_if = {
+			limit = { OR = { tag = RAJ tag = SOV tag = UKR tag = BLR tag = PAK tag = VEN tag = EGY tag = SAF tag = BRA tag = ARG tag = TUR tag = PER } }
+			add_ideas = ms98_tradereg_protectionist
+		}
+		else_if = {
+			limit = { OR = { tag = PRC tag = KOR tag = JAP tag = MEX tag = INS tag = SIA tag = MAL tag = PHI tag = VIN tag = SAU tag = UAE } }
+			add_ideas = ms98_tradereg_managed
+		}
+		else_if = {
+			limit = { OR = { tag = HOL tag = BEL tag = LUX tag = IRE tag = SWI tag = CHI } }
+			add_ideas = ms98_tradereg_freeport
+		}
+		else = {
+			add_ideas = ms98_tradereg_wto
+		}
+
+		# 11. National Corruption Level
+		if = {
+			limit = { OR = { tag = DEN tag = FIN tag = SWE tag = NOR tag = SWI tag = NZL tag = HOL tag = CAN tag = AST tag = ENG tag = GER tag = LUX } }
 			add_ideas = ms98_corruption_negligible
 		}
 		else_if = {
-			limit = {
-				OR = {
-					tag = USA
-					tag = JAP
-					tag = FRA
-					tag = BEL
-					tag = AUS
-					tag = IRE
-					tag = SPR
-					tag = POR
-					tag = ISR
-					tag = CHL
-					tag = ICE
-				}
-			}
+			limit = { OR = { tag = USA tag = JAP tag = FRA tag = BEL tag = AUS tag = IRE tag = SPR tag = POR tag = ISR tag = CHL tag = ICE } }
 			add_ideas = ms98_corruption_low
 		}
 		else_if = {
-			limit = {
-				OR = {
-					tag = SOV
-					tag = UKR
-					tag = NGA
-					tag = INS
-					tag = PAK
-					tag = VEN
-					tag = PRK
-					tag = IRQ
-					tag = AFG
-					tag = SOM
-					tag = COG
-					tag = SUD
-					tag = BLR
-					tag = KAZ
-				}
-			}
+			limit = { OR = { tag = SOV tag = UKR tag = NGA tag = INS tag = PAK tag = VEN tag = PRK tag = IRQ tag = AFG tag = SOM tag = COG tag = SUD tag = BLR tag = KAZ } }
 			add_ideas = ms98_corruption_systemic
 		}
 		else_if = {
-			limit = {
-				OR = {
-					tag = RAJ
-					tag = BRA
-					tag = MEX
-					tag = TUR
-					tag = PER
-					tag = EGY
-					tag = PHI
-					tag = VIN
-					tag = COL
-					tag = ARG
-					tag = ROM
-					tag = BUL
-					tag = SER
-				}
-			}
+			limit = { OR = { tag = RAJ tag = BRA tag = MEX tag = TUR tag = PER tag = EGY tag = PHI tag = VIN tag = COL tag = ARG tag = ROM tag = BUL tag = SER tag = YUG } }
 			add_ideas = ms98_corruption_high
 		}
 		else = {
 			add_ideas = ms98_corruption_moderate
 		}
 
-		# 5. Social & Public Investment Spending
-		if = {
-			limit = {
-				OR = {
-					tag = SWE
-					tag = NOR
-					tag = DEN
-					tag = FIN
-					tag = FRA
-					tag = HOL
-					tag = BEL
-					tag = AUS
-					tag = LUX
-				}
-			}
-			add_ideas = ms98_social_extensive
-		}
-		else_if = {
-			limit = {
-				OR = {
-					tag = JAP
-					tag = GER
-					tag = ENG
-					tag = ITA
-					tag = CAN
-					tag = AST
-					tag = SWI
-					tag = NZL
-					tag = IRE
-					tag = ISR
-				}
-			}
-			add_ideas = ms98_social_high
-		}
-		else_if = {
-			limit = {
-				OR = {
-					tag = USA
-					tag = PRC
-					tag = SPR
-					tag = POR
-					tag = GRE
-					tag = KOR
-					tag = CHI
-					tag = CZE
-					tag = POL
-					tag = HUN
-					tag = SAU
-					tag = UAE
-					tag = CHL
-					tag = MAL
-				}
-			}
-			add_ideas = ms98_social_moderate
-		}
-		else_if = {
-			limit = {
-				OR = {
-					tag = SOV
-					tag = RAJ
-					tag = BRA
-					tag = MEX
-					tag = TUR
-					tag = INS
-					tag = UKR
-					tag = ARG
-					tag = EGY
-					tag = SAF
-					tag = PAK
-					tag = SIA
-					tag = PHI
-					tag = VIN
-					tag = PER
-				}
-			}
-			add_ideas = ms98_social_low
-		}
-		else = {
-			add_ideas = ms98_social_minimal
-		}
-
-		# 6. National Social Unity (default Tier 2 Normal for all countries at 1998 start)
-		add_ideas = ms98_unity_normal
+		# 12. Public Opinion Posture (default Neutral at 1998 start)
+		add_ideas = ms98_opinion_neutral
 		set_variable = { ms98_corruption_decay_months = 0 }
 		ms98_governance_init_tracking = yes
 	}
@@ -610,6 +467,7 @@ ms98_calculate_gdp = {
 	else_if = { limit = { tag = SLO } multiply_variable = { ms98_gdp_total_mult = 0.08 } }
 	else_if = { limit = { tag = EST } multiply_variable = { ms98_gdp_total_mult = 0.06 } }
 	else_if = { limit = { tag = POL } multiply_variable = { ms98_gdp_total_mult = 0.22 } }
+	else_if = { limit = { tag = YUG } multiply_variable = { ms98_gdp_total_mult = 0.22 } }
 	else_if = { limit = { tag = SAU } multiply_variable = { ms98_gdp_total_mult = 0.32 } }
 	else_if = { limit = { tag = INS } multiply_variable = { ms98_gdp_total_mult = 0.45 } }
 	else_if = { limit = { tag = UKR } multiply_variable = { ms98_gdp_total_mult = 0.25 } }
@@ -644,34 +502,73 @@ ms98_calculate_gdp = {
 	else_if = { limit = { has_idea = ms98_dev_developing } multiply_variable = { ms98_gdp_total_mult = 0.55 } }
 	else_if = { limit = { has_idea = ms98_dev_undeveloped } multiply_variable = { ms98_gdp_total_mult = 0.25 } }
 
-	# 3. Welfare System Law Multiplier
-	if = { limit = { has_idea = ms98_welfare_none } multiply_variable = { ms98_gdp_total_mult = 0.85 } }
-	else_if = { limit = { has_idea = ms98_welfare_basic } multiply_variable = { ms98_gdp_total_mult = 0.92 } }
-	else_if = { limit = { has_idea = ms98_welfare_generous } multiply_variable = { ms98_gdp_total_mult = 1.08 } }
-	else_if = { limit = { has_idea = ms98_welfare_universal } multiply_variable = { ms98_gdp_total_mult = 1.15 } }
+	# 3. Education Funding Multiplier
+	if = { limit = { has_idea = ms98_edu_minimal } multiply_variable = { ms98_gdp_total_mult = 0.94 } }
+	else_if = { limit = { has_idea = ms98_edu_low } multiply_variable = { ms98_gdp_total_mult = 0.97 } }
+	else_if = { limit = { has_idea = ms98_edu_high } multiply_variable = { ms98_gdp_total_mult = 1.04 } }
+	else_if = { limit = { has_idea = ms98_edu_extensive } multiply_variable = { ms98_gdp_total_mult = 1.08 } }
 
-	# 4. Corruption Governance Law Multiplier
-	if = { limit = { has_idea = ms98_corruption_negligible } multiply_variable = { ms98_gdp_total_mult = 1.08 } }
-	else_if = { limit = { has_idea = ms98_corruption_low } multiply_variable = { ms98_gdp_total_mult = 1.03 } }
-	else_if = { limit = { has_idea = ms98_corruption_high } multiply_variable = { ms98_gdp_total_mult = 0.90 } }
-	else_if = { limit = { has_idea = ms98_corruption_systemic } multiply_variable = { ms98_gdp_total_mult = 0.80 } }
+	# 4. Pension System Multiplier
+	if = { limit = { has_idea = ms98_pension_none } multiply_variable = { ms98_gdp_total_mult = 0.95 } }
+	else_if = { limit = { has_idea = ms98_pension_basic } multiply_variable = { ms98_gdp_total_mult = 0.98 } }
+	else_if = { limit = { has_idea = ms98_pension_generous } multiply_variable = { ms98_gdp_total_mult = 1.04 } }
+	else_if = { limit = { has_idea = ms98_pension_universal } multiply_variable = { ms98_gdp_total_mult = 1.07 } }
 
-	# 5. Social Spending Law Multiplier
-	if = { limit = { has_idea = ms98_social_minimal } multiply_variable = { ms98_gdp_total_mult = 0.92 } }
-	else_if = { limit = { has_idea = ms98_social_low } multiply_variable = { ms98_gdp_total_mult = 0.96 } }
-	else_if = { limit = { has_idea = ms98_social_high } multiply_variable = { ms98_gdp_total_mult = 1.06 } }
-	else_if = { limit = { has_idea = ms98_social_extensive } multiply_variable = { ms98_gdp_total_mult = 1.12 } }
+	# 5. Social Security Balance Multiplier
+	if = { limit = { has_idea = ms98_socsec_none } multiply_variable = { ms98_gdp_total_mult = 0.92 } }
+	else_if = { limit = { has_idea = ms98_socsec_austerity } multiply_variable = { ms98_gdp_total_mult = 0.96 } }
+	else_if = { limit = { has_idea = ms98_socsec_expanded } multiply_variable = { ms98_gdp_total_mult = 1.05 } }
+	else_if = { limit = { has_idea = ms98_socsec_comprehensive } multiply_variable = { ms98_gdp_total_mult = 1.10 } }
 
-	# 6. Military Spending Level Multiplier
+	# 6. Research & Development Funding Multiplier
+	if = { limit = { has_idea = ms98_rd_minimal } multiply_variable = { ms98_gdp_total_mult = 0.95 } }
+	else_if = { limit = { has_idea = ms98_rd_low } multiply_variable = { ms98_gdp_total_mult = 0.98 } }
+	else_if = { limit = { has_idea = ms98_rd_high } multiply_variable = { ms98_gdp_total_mult = 1.05 } }
+	else_if = { limit = { has_idea = ms98_rd_national } multiply_variable = { ms98_gdp_total_mult = 1.10 } }
+
+	# 7. Public Health Index Multiplier
+	if = { limit = { has_idea = ms98_health_crisis } multiply_variable = { ms98_gdp_total_mult = 0.93 } }
+	else_if = { limit = { has_idea = ms98_health_basic } multiply_variable = { ms98_gdp_total_mult = 0.97 } }
+	else_if = { limit = { has_idea = ms98_health_high } multiply_variable = { ms98_gdp_total_mult = 1.04 } }
+	else_if = { limit = { has_idea = ms98_health_advanced } multiply_variable = { ms98_gdp_total_mult = 1.08 } }
+
+	# 8. Military Spending Level Multiplier
 	if = { limit = { has_idea = ms98_mil_minimal } multiply_variable = { ms98_gdp_total_mult = 1.04 } }
 	else_if = { limit = { has_idea = ms98_mil_low } multiply_variable = { ms98_gdp_total_mult = 1.02 } }
 	else_if = { limit = { has_idea = ms98_mil_high } multiply_variable = { ms98_gdp_total_mult = 0.96 } }
 	else_if = { limit = { has_idea = ms98_mil_wartime } multiply_variable = { ms98_gdp_total_mult = 0.90 } }
 
-	# 7. National Social Unity Law Multiplier
-	if = { limit = { has_idea = ms98_unity_divided } multiply_variable = { ms98_gdp_total_mult = 0.20 } }
-	else_if = { limit = { has_idea = ms98_unity_united } multiply_variable = { ms98_gdp_total_mult = 1.10 } }
-	else_if = { limit = { has_idea = ms98_unity_all_as_one } multiply_variable = { ms98_gdp_total_mult = 1.30 } }
+	# 9. Immigration Policy Multiplier
+	if = { limit = { has_idea = ms98_immig_closed } multiply_variable = { ms98_gdp_total_mult = 0.97 } }
+	else_if = { limit = { has_idea = ms98_immig_strict } multiply_variable = { ms98_gdp_total_mult = 0.99 } }
+	else_if = { limit = { has_idea = ms98_immig_skilled } multiply_variable = { ms98_gdp_total_mult = 1.03 } }
+	else_if = { limit = { has_idea = ms98_immig_open } multiply_variable = { ms98_gdp_total_mult = 1.05 } }
+	else_if = { limit = { has_idea = ms98_immig_unrestricted } multiply_variable = { ms98_gdp_total_mult = 1.04 } }
+
+	# 10. Penal & Judicial System Multiplier
+	if = { limit = { has_idea = ms98_penal_lenient } multiply_variable = { ms98_gdp_total_mult = 1.02 } }
+	else_if = { limit = { has_idea = ms98_penal_rehab } multiply_variable = { ms98_gdp_total_mult = 1.03 } }
+	else_if = { limit = { has_idea = ms98_penal_strict } multiply_variable = { ms98_gdp_total_mult = 0.98 } }
+	else_if = { limit = { has_idea = ms98_penal_martial } multiply_variable = { ms98_gdp_total_mult = 0.94 } }
+
+	# 11. Trade Regulation Law Multiplier
+	if = { limit = { has_idea = ms98_tradereg_autarky } multiply_variable = { ms98_gdp_total_mult = 0.94 } }
+	else_if = { limit = { has_idea = ms98_tradereg_protectionist } multiply_variable = { ms98_gdp_total_mult = 0.98 } }
+	else_if = { limit = { has_idea = ms98_tradereg_managed } multiply_variable = { ms98_gdp_total_mult = 1.02 } }
+	else_if = { limit = { has_idea = ms98_tradereg_wto } multiply_variable = { ms98_gdp_total_mult = 1.06 } }
+	else_if = { limit = { has_idea = ms98_tradereg_freeport } multiply_variable = { ms98_gdp_total_mult = 1.10 } }
+
+	# 12. Corruption Governance Law Multiplier
+	if = { limit = { has_idea = ms98_corruption_negligible } multiply_variable = { ms98_gdp_total_mult = 1.08 } }
+	else_if = { limit = { has_idea = ms98_corruption_low } multiply_variable = { ms98_gdp_total_mult = 1.03 } }
+	else_if = { limit = { has_idea = ms98_corruption_high } multiply_variable = { ms98_gdp_total_mult = 0.90 } }
+	else_if = { limit = { has_idea = ms98_corruption_systemic } multiply_variable = { ms98_gdp_total_mult = 0.80 } }
+
+	# 13. Public Opinion Posture Multiplier
+	if = { limit = { has_idea = ms98_opinion_turmoil } multiply_variable = { ms98_gdp_total_mult = 0.45 } }
+	else_if = { limit = { has_idea = ms98_opinion_polarized } multiply_variable = { ms98_gdp_total_mult = 0.88 } }
+	else_if = { limit = { has_idea = ms98_opinion_supportive } multiply_variable = { ms98_gdp_total_mult = 1.08 } }
+	else_if = { limit = { has_idea = ms98_opinion_fervent } multiply_variable = { ms98_gdp_total_mult = 1.18 } }
 
 	if = {
 		limit = {
@@ -731,27 +628,27 @@ ms98_governance_update_auto_laws = {
 	set_temp_variable = { t_auto_changed = 0 }
 	set_temp_variable = { t_cur_stab = stability }
 
-	# A. National Social Unity auto-upgrade & auto-downgrade (with Tier 1 recovery hysteresis)
+	# A. 5-tier Public Opinion Posture auto-evolution (with hysteresis)
 	if = {
 		limit = {
-			has_stability > 0.99
-			has_war_support > 0.99
-			check_variable = { party_popularity@ruling_party > 0.99 }
+			has_stability > 0.849
+			has_war_support > 0.799
+			check_variable = { party_popularity@ruling_party > 0.749 }
 		}
 		if = {
-			limit = { NOT = { has_idea = ms98_unity_all_as_one } }
-			add_ideas = ms98_unity_all_as_one
+			limit = { NOT = { has_idea = ms98_opinion_fervent } }
+			add_ideas = ms98_opinion_fervent
 			set_temp_variable = { t_auto_changed = 1 }
 		}
 	}
 	else_if = {
 		limit = {
-			has_stability > 0.99
+			has_stability > 0.649
 			check_variable = { party_popularity@ruling_party > 0.499 }
 		}
 		if = {
-			limit = { NOT = { has_idea = ms98_unity_united } }
-			add_ideas = ms98_unity_united
+			limit = { NOT = { has_idea = ms98_opinion_supportive } }
+			add_ideas = ms98_opinion_supportive
 			set_temp_variable = { t_auto_changed = 1 }
 		}
 	}
@@ -763,7 +660,7 @@ ms98_governance_update_auto_laws = {
 					check_variable = { t_cur_stab < -0.20 }
 				}
 				AND = {
-					has_idea = ms98_unity_divided
+					has_idea = ms98_opinion_turmoil
 					OR = {
 						check_variable = { party_popularity@ruling_party < 0.20 }
 						check_variable = { t_cur_stab < 0.0 }
@@ -772,15 +669,35 @@ ms98_governance_update_auto_laws = {
 			}
 		}
 		if = {
-			limit = { NOT = { has_idea = ms98_unity_divided } }
-			add_ideas = ms98_unity_divided
+			limit = { NOT = { has_idea = ms98_opinion_turmoil } }
+			add_ideas = ms98_opinion_turmoil
+			set_temp_variable = { t_auto_changed = 1 }
+		}
+	}
+	else_if = {
+		limit = {
+			OR = {
+				check_variable = { t_cur_stab < 0.25 }
+				check_variable = { party_popularity@ruling_party < 0.30 }
+				AND = {
+					has_idea = ms98_opinion_polarized
+					OR = {
+						check_variable = { t_cur_stab < 0.35 }
+						check_variable = { party_popularity@ruling_party < 0.35 }
+					}
+				}
+			}
+		}
+		if = {
+			limit = { NOT = { has_idea = ms98_opinion_polarized } }
+			add_ideas = ms98_opinion_polarized
 			set_temp_variable = { t_auto_changed = 1 }
 		}
 	}
 	else = {
 		if = {
-			limit = { NOT = { has_idea = ms98_unity_normal } }
-			add_ideas = ms98_unity_normal
+			limit = { NOT = { has_idea = ms98_opinion_neutral } }
+			add_ideas = ms98_opinion_neutral
 			set_temp_variable = { t_auto_changed = 1 }
 		}
 	}
@@ -790,7 +707,7 @@ ms98_governance_update_auto_laws = {
 		ms98_calculate_gdp = yes
 	}
 
-	# B. National Development auto-upgrade (upgrades only; never strips earned tiers)
+	# B. National Development Status auto-upgrade (upgrades only; never strips earned tiers)
 	if = {
 		limit = {
 			has_idea = ms98_dev_undeveloped
@@ -802,14 +719,13 @@ ms98_governance_update_auto_laws = {
 	if = {
 		limit = {
 			has_idea = ms98_dev_developing
-			has_idea = ms98_social_extensive
-			has_idea = ms98_welfare_universal
-			has_idea = ms98_corruption_negligible
-			OR = {
-				has_idea = ms98_mil_minimal
-				has_idea = ms98_mil_low
-			}
 			num_of_factories > 100
+			has_idea = ms98_corruption_negligible
+			OR = { has_idea = ms98_mil_minimal has_idea = ms98_mil_low }
+			OR = { has_idea = ms98_edu_high has_idea = ms98_edu_extensive }
+			OR = { has_idea = ms98_rd_high has_idea = ms98_rd_national }
+			OR = { has_idea = ms98_socsec_expanded has_idea = ms98_socsec_comprehensive }
+			OR = { has_idea = ms98_health_high has_idea = ms98_health_advanced }
 		}
 		add_ideas = ms98_dev_developed
 		set_temp_variable = { t_auto_changed = 1 }
@@ -818,15 +734,15 @@ ms98_governance_update_auto_laws = {
 	if = {
 		limit = {
 			has_idea = ms98_dev_developed
-			has_idea = ms98_social_extensive
-			has_idea = ms98_welfare_universal
-			has_idea = ms98_corruption_negligible
-			OR = {
-				has_idea = ms98_mil_minimal
-				has_idea = ms98_mil_low
-			}
 			num_of_factories > 100
 			check_variable = { ms98_gdp > 9999.9 }
+			has_idea = ms98_corruption_negligible
+			OR = { has_idea = ms98_mil_minimal has_idea = ms98_mil_low }
+			has_idea = ms98_edu_extensive
+			has_idea = ms98_rd_national
+			has_idea = ms98_socsec_comprehensive
+			has_idea = ms98_health_advanced
+			has_idea = ms98_pension_universal
 		}
 		add_ideas = ms98_dev_advanced
 		set_temp_variable = { t_auto_changed = 1 }
@@ -853,81 +769,69 @@ ms98_governance_monthly_tick = {
 		if = {
 			limit = { check_variable = { ms98_corruption_decay_months > 5 } }
 			set_variable = { ms98_corruption_decay_months = 0 }
-			if = {
-				limit = { has_idea = ms98_corruption_negligible }
-				add_ideas = ms98_corruption_low
-			}
-			else_if = {
-				limit = { has_idea = ms98_corruption_low }
-				add_ideas = ms98_corruption_moderate
-			}
-			else_if = {
-				limit = { has_idea = ms98_corruption_moderate }
-				add_ideas = ms98_corruption_high
-			}
-			else_if = {
-				limit = { has_idea = ms98_corruption_high }
-				add_ideas = ms98_corruption_systemic
-			}
+			if = { limit = { has_idea = ms98_corruption_negligible } add_ideas = ms98_corruption_low }
+			else_if = { limit = { has_idea = ms98_corruption_low } add_ideas = ms98_corruption_moderate }
+			else_if = { limit = { has_idea = ms98_corruption_moderate } add_ideas = ms98_corruption_high }
+			else_if = { limit = { has_idea = ms98_corruption_high } add_ideas = ms98_corruption_systemic }
 		}
 	}
 
-	# Monthly ruling-party popularity gain from high welfare & high public spending
+	# Monthly ruling-party popularity gain from high social security & universal pension
 	if = {
-		limit = { has_idea = ms98_welfare_universal }
+		limit = { has_idea = ms98_socsec_comprehensive }
 		ms98_add_ruling_party_pop_2 = yes
 	}
 	else_if = {
-		limit = { has_idea = ms98_welfare_generous }
+		limit = { has_idea = ms98_socsec_expanded }
+		ms98_add_ruling_party_pop_1 = yes
+	}
+	if = {
+		limit = { has_idea = ms98_pension_universal }
 		ms98_add_ruling_party_pop_1 = yes
 	}
 
+	# Pension 6-month maintenance check (Tier 4-5)
 	if = {
-		limit = { has_idea = ms98_social_extensive }
-		ms98_add_ruling_party_pop_2 = yes
-	}
-	else_if = {
-		limit = { has_idea = ms98_social_high }
-		ms98_add_ruling_party_pop_1 = yes
-	}
-
-	# Social public spending 6-month generic maintenance/decline event
-	if = {
-		limit = { NOT = { has_idea = ms98_social_minimal } }
-		add_to_variable = { ms98_social_decay_months = 1 }
+		limit = {
+			OR = {
+				has_idea = ms98_pension_generous
+				has_idea = ms98_pension_universal
+			}
+		}
+		add_to_variable = { ms98_pension_decay_months = 1 }
 		if = {
-			limit = { check_variable = { ms98_social_decay_months > 5 } }
-			set_variable = { ms98_social_decay_months = 0 }
+			limit = { check_variable = { ms98_pension_decay_months > 5 } }
+			set_variable = { ms98_pension_decay_months = 0 }
 			country_event = { id = ms98_gov_decline.10 }
 		}
 	}
 	else = {
-		set_variable = { ms98_social_decay_months = 0 }
+		set_variable = { ms98_pension_decay_months = 0 }
 	}
 
-	# Welfare system dual 6-month generic events (decay at Tier 3-5, social pressure at Tier 1-2)
+	# Social security dual 6-month events (decay at Tier 3-5, social pressure at Tier 1-2)
 	if = {
 		limit = {
 			OR = {
-				has_idea = ms98_welfare_universal
-				has_idea = ms98_welfare_generous
-				has_idea = ms98_welfare_modest
+				has_idea = ms98_socsec_comprehensive
+				has_idea = ms98_socsec_expanded
+				has_idea = ms98_socsec_balanced
 			}
 		}
-		set_variable = { ms98_welfare_pressure_months = 0 }
-		add_to_variable = { ms98_welfare_decay_months = 1 }
+		set_variable = { ms98_socsec_pressure_months = 0 }
+		add_to_variable = { ms98_socsec_decay_months = 1 }
 		if = {
-			limit = { check_variable = { ms98_welfare_decay_months > 5 } }
-			set_variable = { ms98_welfare_decay_months = 0 }
+			limit = { check_variable = { ms98_socsec_decay_months > 5 } }
+			set_variable = { ms98_socsec_decay_months = 0 }
 			country_event = { id = ms98_gov_decline.11 }
 		}
 	}
 	else = {
-		set_variable = { ms98_welfare_decay_months = 0 }
-		add_to_variable = { ms98_welfare_pressure_months = 1 }
+		set_variable = { ms98_socsec_decay_months = 0 }
+		add_to_variable = { ms98_socsec_pressure_months = 1 }
 		if = {
-			limit = { check_variable = { ms98_welfare_pressure_months > 5 } }
-			set_variable = { ms98_welfare_pressure_months = 0 }
+			limit = { check_variable = { ms98_socsec_pressure_months > 5 } }
+			set_variable = { ms98_socsec_pressure_months = 0 }
 			country_event = { id = ms98_gov_decline.12 }
 		}
 	}
@@ -980,6 +884,13 @@ ms98_econ_recalculate = {
 		multiply_variable = { ms98_trade_income = 0.70 }
 	}
 
+	# Trade Regulation Law income multiplier
+	if = { limit = { has_idea = ms98_tradereg_autarky } multiply_variable = { ms98_trade_income = 0.75 } }
+	else_if = { limit = { has_idea = ms98_tradereg_protectionist } multiply_variable = { ms98_trade_income = 0.90 } }
+	else_if = { limit = { has_idea = ms98_tradereg_managed } multiply_variable = { ms98_trade_income = 1.05 } }
+	else_if = { limit = { has_idea = ms98_tradereg_wto } multiply_variable = { ms98_trade_income = 1.20 } }
+	else_if = { limit = { has_idea = ms98_tradereg_freeport } multiply_variable = { ms98_trade_income = 1.35 } }
+
 	if = {
 		limit = {
 			tag = PRC
@@ -1030,6 +941,32 @@ ms98_econ_recalculate = {
 	# 5. Civil Spending & Debt Interest
 	set_variable = { ms98_civ_expense = ms98_gdp }
 	multiply_variable = { ms98_civ_expense = 0.0045 }
+
+	# Public spending slots scale civil expenditure
+	if = { limit = { has_idea = ms98_edu_minimal } multiply_variable = { ms98_civ_expense = 0.95 } }
+	else_if = { limit = { has_idea = ms98_edu_low } multiply_variable = { ms98_civ_expense = 0.98 } }
+	else_if = { limit = { has_idea = ms98_edu_high } multiply_variable = { ms98_civ_expense = 1.05 } }
+	else_if = { limit = { has_idea = ms98_edu_extensive } multiply_variable = { ms98_civ_expense = 1.10 } }
+
+	if = { limit = { has_idea = ms98_pension_none } multiply_variable = { ms98_civ_expense = 0.94 } }
+	else_if = { limit = { has_idea = ms98_pension_basic } multiply_variable = { ms98_civ_expense = 0.97 } }
+	else_if = { limit = { has_idea = ms98_pension_generous } multiply_variable = { ms98_civ_expense = 1.06 } }
+	else_if = { limit = { has_idea = ms98_pension_universal } multiply_variable = { ms98_civ_expense = 1.12 } }
+
+	if = { limit = { has_idea = ms98_socsec_none } multiply_variable = { ms98_civ_expense = 0.92 } }
+	else_if = { limit = { has_idea = ms98_socsec_austerity } multiply_variable = { ms98_civ_expense = 0.96 } }
+	else_if = { limit = { has_idea = ms98_socsec_expanded } multiply_variable = { ms98_civ_expense = 1.06 } }
+	else_if = { limit = { has_idea = ms98_socsec_comprehensive } multiply_variable = { ms98_civ_expense = 1.12 } }
+
+	if = { limit = { has_idea = ms98_rd_minimal } multiply_variable = { ms98_civ_expense = 0.95 } }
+	else_if = { limit = { has_idea = ms98_rd_low } multiply_variable = { ms98_civ_expense = 0.98 } }
+	else_if = { limit = { has_idea = ms98_rd_high } multiply_variable = { ms98_civ_expense = 1.06 } }
+	else_if = { limit = { has_idea = ms98_rd_national } multiply_variable = { ms98_civ_expense = 1.12 } }
+
+	if = { limit = { has_idea = ms98_health_crisis } multiply_variable = { ms98_civ_expense = 0.93 } }
+	else_if = { limit = { has_idea = ms98_health_basic } multiply_variable = { ms98_civ_expense = 0.97 } }
+	else_if = { limit = { has_idea = ms98_health_high } multiply_variable = { ms98_civ_expense = 1.05 } }
+	else_if = { limit = { has_idea = ms98_health_advanced } multiply_variable = { ms98_civ_expense = 1.10 } }
 
 	set_variable = { ms98_interest_expense = ms98_debt }
 	multiply_variable = { ms98_interest_expense = 0.005 }
@@ -1235,19 +1172,47 @@ ms98_state_decline_add_stack = {
 }
 
 ms98_governance_read_current_tiers = {
-	set_temp_variable = { t_mil = 0 }
-	if = { limit = { has_idea = ms98_mil_minimal } set_temp_variable = { t_mil = 1 } }
-	else_if = { limit = { has_idea = ms98_mil_low } set_temp_variable = { t_mil = 2 } }
-	else_if = { limit = { has_idea = ms98_mil_standard } set_temp_variable = { t_mil = 3 } }
-	else_if = { limit = { has_idea = ms98_mil_high } set_temp_variable = { t_mil = 4 } }
-	else_if = { limit = { has_idea = ms98_mil_wartime } set_temp_variable = { t_mil = 5 } }
+	set_temp_variable = { t_edu = 0 }
+	if = { limit = { has_idea = ms98_edu_minimal } set_temp_variable = { t_edu = 1 } }
+	else_if = { limit = { has_idea = ms98_edu_low } set_temp_variable = { t_edu = 2 } }
+	else_if = { limit = { has_idea = ms98_edu_standard } set_temp_variable = { t_edu = 3 } }
+	else_if = { limit = { has_idea = ms98_edu_high } set_temp_variable = { t_edu = 4 } }
+	else_if = { limit = { has_idea = ms98_edu_extensive } set_temp_variable = { t_edu = 5 } }
 
-	set_temp_variable = { t_welfare = 0 }
-	if = { limit = { has_idea = ms98_welfare_none } set_temp_variable = { t_welfare = 1 } }
-	else_if = { limit = { has_idea = ms98_welfare_basic } set_temp_variable = { t_welfare = 2 } }
-	else_if = { limit = { has_idea = ms98_welfare_modest } set_temp_variable = { t_welfare = 3 } }
-	else_if = { limit = { has_idea = ms98_welfare_generous } set_temp_variable = { t_welfare = 4 } }
-	else_if = { limit = { has_idea = ms98_welfare_universal } set_temp_variable = { t_welfare = 5 } }
+	set_temp_variable = { t_pension = 0 }
+	if = { limit = { has_idea = ms98_pension_none } set_temp_variable = { t_pension = 1 } }
+	else_if = { limit = { has_idea = ms98_pension_basic } set_temp_variable = { t_pension = 2 } }
+	else_if = { limit = { has_idea = ms98_pension_standard } set_temp_variable = { t_pension = 3 } }
+	else_if = { limit = { has_idea = ms98_pension_generous } set_temp_variable = { t_pension = 4 } }
+	else_if = { limit = { has_idea = ms98_pension_universal } set_temp_variable = { t_pension = 5 } }
+
+	set_temp_variable = { t_socsec = 0 }
+	if = { limit = { has_idea = ms98_socsec_none } set_temp_variable = { t_socsec = 1 } }
+	else_if = { limit = { has_idea = ms98_socsec_austerity } set_temp_variable = { t_socsec = 2 } }
+	else_if = { limit = { has_idea = ms98_socsec_balanced } set_temp_variable = { t_socsec = 3 } }
+	else_if = { limit = { has_idea = ms98_socsec_expanded } set_temp_variable = { t_socsec = 4 } }
+	else_if = { limit = { has_idea = ms98_socsec_comprehensive } set_temp_variable = { t_socsec = 5 } }
+
+	set_temp_variable = { t_rd = 0 }
+	if = { limit = { has_idea = ms98_rd_minimal } set_temp_variable = { t_rd = 1 } }
+	else_if = { limit = { has_idea = ms98_rd_low } set_temp_variable = { t_rd = 2 } }
+	else_if = { limit = { has_idea = ms98_rd_standard } set_temp_variable = { t_rd = 3 } }
+	else_if = { limit = { has_idea = ms98_rd_high } set_temp_variable = { t_rd = 4 } }
+	else_if = { limit = { has_idea = ms98_rd_national } set_temp_variable = { t_rd = 5 } }
+
+	set_temp_variable = { t_health = 0 }
+	if = { limit = { has_idea = ms98_health_crisis } set_temp_variable = { t_health = 1 } }
+	else_if = { limit = { has_idea = ms98_health_basic } set_temp_variable = { t_health = 2 } }
+	else_if = { limit = { has_idea = ms98_health_standard } set_temp_variable = { t_health = 3 } }
+	else_if = { limit = { has_idea = ms98_health_high } set_temp_variable = { t_health = 4 } }
+	else_if = { limit = { has_idea = ms98_health_advanced } set_temp_variable = { t_health = 5 } }
+
+	set_temp_variable = { t_opinion = 0 }
+	if = { limit = { has_idea = ms98_opinion_turmoil } set_temp_variable = { t_opinion = 1 } }
+	else_if = { limit = { has_idea = ms98_opinion_polarized } set_temp_variable = { t_opinion = 2 } }
+	else_if = { limit = { has_idea = ms98_opinion_neutral } set_temp_variable = { t_opinion = 3 } }
+	else_if = { limit = { has_idea = ms98_opinion_supportive } set_temp_variable = { t_opinion = 4 } }
+	else_if = { limit = { has_idea = ms98_opinion_fervent } set_temp_variable = { t_opinion = 5 } }
 
 	set_temp_variable = { t_corr = 0 }
 	if = { limit = { has_idea = ms98_corruption_systemic } set_temp_variable = { t_corr = 1 } }
@@ -1256,39 +1221,28 @@ ms98_governance_read_current_tiers = {
 	else_if = { limit = { has_idea = ms98_corruption_low } set_temp_variable = { t_corr = 4 } }
 	else_if = { limit = { has_idea = ms98_corruption_negligible } set_temp_variable = { t_corr = 5 } }
 
-	set_temp_variable = { t_social = 0 }
-	if = { limit = { has_idea = ms98_social_minimal } set_temp_variable = { t_social = 1 } }
-	else_if = { limit = { has_idea = ms98_social_low } set_temp_variable = { t_social = 2 } }
-	else_if = { limit = { has_idea = ms98_social_moderate } set_temp_variable = { t_social = 3 } }
-	else_if = { limit = { has_idea = ms98_social_high } set_temp_variable = { t_social = 4 } }
-	else_if = { limit = { has_idea = ms98_social_extensive } set_temp_variable = { t_social = 5 } }
-
 	set_temp_variable = { t_dev = 0 }
 	if = { limit = { has_idea = ms98_dev_undeveloped } set_temp_variable = { t_dev = 1 } }
 	else_if = { limit = { has_idea = ms98_dev_developing } set_temp_variable = { t_dev = 2 } }
 	else_if = { limit = { has_idea = ms98_dev_developed } set_temp_variable = { t_dev = 3 } }
 	else_if = { limit = { has_idea = ms98_dev_advanced } set_temp_variable = { t_dev = 4 } }
-
-	set_temp_variable = { t_unity = 0 }
-	if = { limit = { has_idea = ms98_unity_divided } set_temp_variable = { t_unity = 1 } }
-	else_if = { limit = { has_idea = ms98_unity_normal } set_temp_variable = { t_unity = 2 } }
-	else_if = { limit = { has_idea = ms98_unity_united } set_temp_variable = { t_unity = 3 } }
-	else_if = { limit = { has_idea = ms98_unity_all_as_one } set_temp_variable = { t_unity = 4 } }
 }
 
 ms98_governance_init_tracking = {
 	ms98_governance_read_current_tiers = yes
-	set_variable = { ms98_track_mil_tier = t_mil }
-	set_variable = { ms98_track_welfare_tier = t_welfare }
+	set_variable = { ms98_track_edu_tier = t_edu }
+	set_variable = { ms98_track_pension_tier = t_pension }
+	set_variable = { ms98_track_socsec_tier = t_socsec }
+	set_variable = { ms98_track_rd_tier = t_rd }
+	set_variable = { ms98_track_health_tier = t_health }
+	set_variable = { ms98_track_opinion_tier = t_opinion }
 	set_variable = { ms98_track_corruption_tier = t_corr }
-	set_variable = { ms98_track_social_tier = t_social }
 	set_variable = { ms98_track_dev_tier = t_dev }
-	set_variable = { ms98_track_unity_tier = t_unity }
 	set_variable = { ms98_state_decline_stacks = 0 }
 	set_variable = { ms98_state_decline_pp_mod = 0 }
-	set_variable = { ms98_social_decay_months = 0 }
-	set_variable = { ms98_welfare_decay_months = 0 }
-	set_variable = { ms98_welfare_pressure_months = 0 }
+	set_variable = { ms98_pension_decay_months = 0 }
+	set_variable = { ms98_socsec_decay_months = 0 }
+	set_variable = { ms98_socsec_pressure_months = 0 }
 	set_country_flag = ms98_governance_track_ready
 }
 
@@ -1298,27 +1252,75 @@ ms98_governance_check_downgrades = {
 		ms98_governance_read_current_tiers = yes
 
 		if = {
-			limit = { check_variable = { var = t_mil value = 0 compare = greater_than } }
+			limit = { check_variable = { var = t_edu value = 0 compare = greater_than } }
 			if = {
 				limit = {
-					check_variable = { var = ms98_track_mil_tier value = 0 compare = greater_than }
-					check_variable = { var = t_mil value = ms98_track_mil_tier compare = less_than }
+					check_variable = { var = ms98_track_edu_tier value = 0 compare = greater_than }
+					check_variable = { var = t_edu value = ms98_track_edu_tier compare = less_than }
 				}
 				ms98_state_decline_add_stack = yes
 			}
-			set_variable = { ms98_track_mil_tier = t_mil }
+			set_variable = { ms98_track_edu_tier = t_edu }
 		}
 
 		if = {
-			limit = { check_variable = { var = t_welfare value = 0 compare = greater_than } }
+			limit = { check_variable = { var = t_pension value = 0 compare = greater_than } }
 			if = {
 				limit = {
-					check_variable = { var = ms98_track_welfare_tier value = 0 compare = greater_than }
-					check_variable = { var = t_welfare value = ms98_track_welfare_tier compare = less_than }
+					check_variable = { var = ms98_track_pension_tier value = 0 compare = greater_than }
+					check_variable = { var = t_pension value = ms98_track_pension_tier compare = less_than }
 				}
 				ms98_state_decline_add_stack = yes
 			}
-			set_variable = { ms98_track_welfare_tier = t_welfare }
+			set_variable = { ms98_track_pension_tier = t_pension }
+		}
+
+		if = {
+			limit = { check_variable = { var = t_socsec value = 0 compare = greater_than } }
+			if = {
+				limit = {
+					check_variable = { var = ms98_track_socsec_tier value = 0 compare = greater_than }
+					check_variable = { var = t_socsec value = ms98_track_socsec_tier compare = less_than }
+				}
+				ms98_state_decline_add_stack = yes
+			}
+			set_variable = { ms98_track_socsec_tier = t_socsec }
+		}
+
+		if = {
+			limit = { check_variable = { var = t_rd value = 0 compare = greater_than } }
+			if = {
+				limit = {
+					check_variable = { var = ms98_track_rd_tier value = 0 compare = greater_than }
+					check_variable = { var = t_rd value = ms98_track_rd_tier compare = less_than }
+				}
+				ms98_state_decline_add_stack = yes
+			}
+			set_variable = { ms98_track_rd_tier = t_rd }
+		}
+
+		if = {
+			limit = { check_variable = { var = t_health value = 0 compare = greater_than } }
+			if = {
+				limit = {
+					check_variable = { var = ms98_track_health_tier value = 0 compare = greater_than }
+					check_variable = { var = t_health value = ms98_track_health_tier compare = less_than }
+				}
+				ms98_state_decline_add_stack = yes
+			}
+			set_variable = { ms98_track_health_tier = t_health }
+		}
+
+		if = {
+			limit = { check_variable = { var = t_opinion value = 0 compare = greater_than } }
+			if = {
+				limit = {
+					check_variable = { var = ms98_track_opinion_tier value = 0 compare = greater_than }
+					check_variable = { var = t_opinion value = ms98_track_opinion_tier compare = less_than }
+				}
+				ms98_state_decline_add_stack = yes
+			}
+			set_variable = { ms98_track_opinion_tier = t_opinion }
 		}
 
 		if = {
@@ -1334,18 +1336,6 @@ ms98_governance_check_downgrades = {
 		}
 
 		if = {
-			limit = { check_variable = { var = t_social value = 0 compare = greater_than } }
-			if = {
-				limit = {
-					check_variable = { var = ms98_track_social_tier value = 0 compare = greater_than }
-					check_variable = { var = t_social value = ms98_track_social_tier compare = less_than }
-				}
-				ms98_state_decline_add_stack = yes
-			}
-			set_variable = { ms98_track_social_tier = t_social }
-		}
-
-		if = {
 			limit = { check_variable = { var = t_dev value = 0 compare = greater_than } }
 			if = {
 				limit = {
@@ -1355,18 +1345,6 @@ ms98_governance_check_downgrades = {
 				ms98_state_decline_add_stack = yes
 			}
 			set_variable = { ms98_track_dev_tier = t_dev }
-		}
-
-		if = {
-			limit = { check_variable = { var = t_unity value = 0 compare = greater_than } }
-			if = {
-				limit = {
-					check_variable = { var = ms98_track_unity_tier value = 0 compare = greater_than }
-					check_variable = { var = t_unity value = ms98_track_unity_tier compare = less_than }
-				}
-				ms98_state_decline_add_stack = yes
-			}
-			set_variable = { ms98_track_unity_tier = t_unity }
 		}
 	}
 }
@@ -1429,4 +1407,78 @@ ms98_check_peacetime_demobilization = {
 			ms98_econ_recalculate = yes
 		}
 	}
+}
+
+# ==============================================================================
+# Reusable 1-tier Governance Law Step-Up Scripted Effects
+# ==============================================================================
+ms98_step_up_edu_law = {
+	if = { limit = { has_idea = ms98_edu_minimal } add_ideas = ms98_edu_low }
+	else_if = { limit = { has_idea = ms98_edu_low } add_ideas = ms98_edu_standard }
+	else_if = { limit = { has_idea = ms98_edu_standard } add_ideas = ms98_edu_high }
+	else_if = { limit = { has_idea = ms98_edu_high } add_ideas = ms98_edu_extensive }
+	else = { add_political_power = 60 }
+	ms98_governance_update_auto_laws = yes
+	ms98_econ_recalculate = yes
+}
+
+ms98_step_up_rd_law = {
+	if = { limit = { has_idea = ms98_rd_minimal } add_ideas = ms98_rd_low }
+	else_if = { limit = { has_idea = ms98_rd_low } add_ideas = ms98_rd_standard }
+	else_if = { limit = { has_idea = ms98_rd_standard } add_ideas = ms98_rd_high }
+	else_if = { limit = { has_idea = ms98_rd_high } add_ideas = ms98_rd_national }
+	else = { add_political_power = 60 }
+	ms98_governance_update_auto_laws = yes
+	ms98_econ_recalculate = yes
+}
+
+ms98_step_up_health_law = {
+	if = { limit = { has_idea = ms98_health_crisis } add_ideas = ms98_health_basic }
+	else_if = { limit = { has_idea = ms98_health_basic } add_ideas = ms98_health_standard }
+	else_if = { limit = { has_idea = ms98_health_standard } add_ideas = ms98_health_high }
+	else_if = { limit = { has_idea = ms98_health_high } add_ideas = ms98_health_advanced }
+	else = { add_political_power = 60 }
+	ms98_governance_update_auto_laws = yes
+	ms98_econ_recalculate = yes
+}
+
+ms98_step_up_socsec_law = {
+	if = { limit = { has_idea = ms98_socsec_none } add_ideas = ms98_socsec_austerity }
+	else_if = { limit = { has_idea = ms98_socsec_austerity } add_ideas = ms98_socsec_balanced }
+	else_if = { limit = { has_idea = ms98_socsec_balanced } add_ideas = ms98_socsec_expanded }
+	else_if = { limit = { has_idea = ms98_socsec_expanded } add_ideas = ms98_socsec_comprehensive }
+	else = { add_political_power = 60 }
+	ms98_governance_update_auto_laws = yes
+	ms98_econ_recalculate = yes
+}
+
+ms98_step_up_pension_law = {
+	if = { limit = { has_idea = ms98_pension_none } add_ideas = ms98_pension_basic }
+	else_if = { limit = { has_idea = ms98_pension_basic } add_ideas = ms98_pension_standard }
+	else_if = { limit = { has_idea = ms98_pension_standard } add_ideas = ms98_pension_generous }
+	else_if = { limit = { has_idea = ms98_pension_generous } add_ideas = ms98_pension_universal }
+	else = { add_political_power = 60 }
+	ms98_governance_update_auto_laws = yes
+	ms98_econ_recalculate = yes
+}
+
+ms98_step_up_corruption_law = {
+	if = { limit = { has_idea = ms98_corruption_systemic } add_ideas = ms98_corruption_high }
+	else_if = { limit = { has_idea = ms98_corruption_high } add_ideas = ms98_corruption_moderate }
+	else_if = { limit = { has_idea = ms98_corruption_moderate } add_ideas = ms98_corruption_low }
+	else_if = { limit = { has_idea = ms98_corruption_low } add_ideas = ms98_corruption_negligible }
+	else = { add_political_power = 60 }
+	set_variable = { ms98_corruption_decay_months = 0 }
+	ms98_governance_update_auto_laws = yes
+	ms98_econ_recalculate = yes
+}
+
+ms98_step_up_tradereg_law = {
+	if = { limit = { has_idea = ms98_tradereg_autarky } add_ideas = ms98_tradereg_protectionist }
+	else_if = { limit = { has_idea = ms98_tradereg_protectionist } add_ideas = ms98_tradereg_managed }
+	else_if = { limit = { has_idea = ms98_tradereg_managed } add_ideas = ms98_tradereg_wto }
+	else_if = { limit = { has_idea = ms98_tradereg_wto } add_ideas = ms98_tradereg_freeport }
+	else = { add_political_power = 60 }
+	ms98_governance_update_auto_laws = yes
+	ms98_econ_recalculate = yes
 }

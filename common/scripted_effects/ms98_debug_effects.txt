@@ -872,6 +872,41 @@ ms98_dbg_reset_pw2_war3_state = {
 	clr_global_flag = ms98_edp_euro_storm
 	clr_global_flag = ms98_war3_started
 	clr_global_flag = ms98_war3_ended
+	clr_global_flag = ms98_w1_choice_fired
+	clr_global_flag = ms98_w1_choice_made
+	clr_global_flag = ms98_w1_route_active
+	clr_global_flag = ms98_story_ended_sandbox
+	clr_global_flag = ms98_w1_hawaii_taken
+	clr_global_flag = ms98_w1_westcoast_taken
+	clr_global_flag = ms98_w1_prc_victory
+	clr_global_flag = ms98_w1_usa_victory
+	clr_global_flag = ms98_w1_demilitarize_west_coast
+	clr_global_flag = ms98_usa_third_party_takeover
+	every_country = {
+		limit = { has_idea = ms98_sandbox_unrestricted_war_idea }
+		remove_ideas = ms98_sandbox_unrestricted_war_idea
+	}
+	if = {
+		limit = { country_exists = USA }
+		USA = {
+			if = { limit = { has_idea = ms98_usa_third_party_revival_idea } remove_ideas = ms98_usa_third_party_revival_idea }
+			if = { limit = { has_idea = ms98_usa_w1_third_party_total_war_idea } remove_ideas = ms98_usa_w1_third_party_total_war_idea }
+		}
+	}
+	if = {
+		limit = {
+			country_exists = USA
+			USA = { has_country_flag = ms98_usa_provisional_gov_active }
+		}
+		USA = {
+			clr_country_flag = ms98_usa_provisional_gov_active
+			drop_cosmetic_tag = yes
+			if = {
+				limit = { has_idea = ms98_usa_provisional_supervision_idea }
+				remove_ideas = ms98_usa_provisional_supervision_idea
+			}
+		}
+	}
 	clr_global_flag = ms98_pw2_jap_corps_done
 	clr_global_flag = ms98_pw2_pac_corps_done
 	clr_global_flag = ms98_pw2_sib_corps_done

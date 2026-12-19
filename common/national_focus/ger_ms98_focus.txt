@@ -1276,6 +1276,7 @@ focus_tree = {
 		ai_will_do = {
 			factor = 50
 			modifier = { factor = 3 is_historical_focus_on = yes }
+			modifier = { factor = 5 ms98_nato_ai_keep_regime = yes }
 		}
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		completion_reward = {
@@ -1396,9 +1397,13 @@ focus_tree = {
 		prerequisite = { focus = GER_ms98_b1_berlin_reform_verdict }
 		mutually_exclusive = { focus = GER_ms98_b1_euro_federation_charter focus = GER_ms98_b1_red_berlin_front }
 		cost = 6
+		available = {
+			NOT = { ms98_nato_ai_keep_regime = yes }
+		}
 		ai_will_do = {
 			factor = 40
 			modifier = { factor = 0.2 is_historical_focus_on = yes }
+			modifier = { factor = 0 ms98_nato_ai_keep_regime = yes }
 		}
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		completion_reward = {
@@ -1415,7 +1420,13 @@ focus_tree = {
 		y = 3
 		prerequisite = { focus = GER_ms98_b1_prussian_revival }
 		cost = 7
-		ai_will_do = { factor = 50 }
+		available = {
+			NOT = { ms98_nato_ai_keep_regime = yes }
+		}
+		ai_will_do = {
+			factor = 50
+			modifier = { factor = 0 ms98_nato_ai_keep_regime = yes }
+		}
 		search_filters = { FOCUS_FILTER_INDUSTRY }
 		completion_reward = {
 			add_popularity = { ideology = neutrality popularity = 0.15 }
@@ -1518,9 +1529,13 @@ focus_tree = {
 		prerequisite = { focus = GER_ms98_b1_berlin_reform_verdict }
 		mutually_exclusive = { focus = GER_ms98_b1_euro_federation_charter focus = GER_ms98_b1_prussian_revival }
 		cost = 6
+		available = {
+			NOT = { ms98_nato_ai_keep_regime = yes }
+		}
 		ai_will_do = {
 			factor = 35
 			modifier = { factor = 0.1 is_historical_focus_on = yes }
+			modifier = { factor = 0 ms98_nato_ai_keep_regime = yes }
 		}
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		completion_reward = {
@@ -1536,7 +1551,13 @@ focus_tree = {
 		y = 3
 		prerequisite = { focus = GER_ms98_b1_red_berlin_front }
 		cost = 7
-		ai_will_do = { factor = 50 }
+		available = {
+			NOT = { ms98_nato_ai_keep_regime = yes }
+		}
+		ai_will_do = {
+			factor = 50
+			modifier = { factor = 0 ms98_nato_ai_keep_regime = yes }
+		}
 		search_filters = { FOCUS_FILTER_INDUSTRY }
 		completion_reward = {
 			add_popularity = { ideology = communism popularity = 0.18 }
@@ -1614,4 +1635,322 @@ focus_tree = {
 			set_country_flag = ms98_ger_can_form_mitteleuropa
 		}
 	}
+
+	# === MS98_EURO_FOCUS_EXP_START ===
+	focus = {
+		id = GER_ms98_exp_mittelstand_tax_reform
+		icon = GFX_ms98_focus_ger_iw_ruhr
+		x = 3
+		y = 5
+		cost = 5
+		prerequisite = { focus = GER_ms98_b1_clear_unification_debt }
+		ai_will_do = { factor = 12 }
+		completion_reward = {
+			add_political_power = 85
+			add_stability = 0.04
+			57 = { add_extra_state_shared_building_slots = 2 add_building_construction = { type = industrial_complex level = 2 instant_build = yes } if = { limit = { free_building_slots = { building = ms98_economic_zone size > 0 include_locked = yes } } add_building_construction = { type = ms98_economic_zone level = 1 instant_build = yes } } }
+			add_to_variable = { ms98_treasury = 50 }
+			ms98_econ_recalculate = yes
+		}
+	}
+	focus = {
+		id = GER_ms98_exp_sap_digital_enterprise
+		icon = GFX_ms98_focus_ger_iw_engine
+		x = 1
+		y = 6
+		cost = 5
+		prerequisite = { focus = GER_ms98_exp_mittelstand_tax_reform }
+		mutually_exclusive = { focus = GER_ms98_exp_infineon_silicon_fab }
+		ai_will_do = { factor = 12 }
+		completion_reward = {
+			add_stability = 0.05
+			50 = { add_extra_state_shared_building_slots = 1 add_building_construction = { type = ms98_data_center level = 1 instant_build = yes } add_building_construction = { type = industrial_complex level = 1 instant_build = yes } }
+			add_tech_bonus = { name = GER_ms98_exp_sap_digital_enterprise bonus = 0.75 uses = 2 category = electronics }
+			ms98_step_up_tradereg_law = yes
+		}
+	}
+	focus = {
+		id = GER_ms98_exp_infineon_silicon_fab
+		icon = GFX_ms98_focus_ger_ruhr_baden_high_tech
+		x = 5
+		y = 6
+		cost = 6
+		prerequisite = { focus = GER_ms98_exp_mittelstand_tax_reform }
+		mutually_exclusive = { focus = GER_ms98_exp_sap_digital_enterprise }
+		ai_will_do = { factor = 12 }
+		completion_reward = {
+			add_tech_bonus = { name = GER_ms98_exp_infineon_silicon_fab bonus = 0.75 uses = 2 category = industry }
+			52 = { add_extra_state_shared_building_slots = 3 add_building_construction = { type = industrial_complex level = 2 instant_build = yes } }
+		}
+	}
+	focus = {
+		id = GER_ms98_exp_eeg_grid_transition
+		icon = GFX_ms98_focus_ger_schroder_red_green_agenda
+		x = 0
+		y = 7
+		cost = 5
+		prerequisite = { focus = GER_ms98_exp_sap_digital_enterprise focus = GER_ms98_exp_infineon_silicon_fab }
+		ai_will_do = { factor = 12 }
+		completion_reward = {
+			add_tech_bonus = { name = GER_ms98_exp_eeg_grid_transition bonus = 1.0 uses = 2 category = electronics }
+			56 = { add_extra_state_shared_building_slots = 1 add_building_construction = { type = ms98_data_center level = 1 instant_build = yes } add_building_construction = { type = arms_factory level = 1 instant_build = yes } }
+		}
+	}
+	focus = {
+		id = GER_ms98_exp_ice_freight_corridor
+		icon = GFX_ms98_focus_ger_trans_european_autobahn
+		x = 4
+		y = 7
+		cost = 5
+		prerequisite = { focus = GER_ms98_exp_sap_digital_enterprise focus = GER_ms98_exp_infineon_silicon_fab }
+		ai_will_do = { factor = 12 }
+		completion_reward = {
+			add_tech_bonus = { name = GER_ms98_exp_ice_freight_corridor bonus = 1.0 uses = 2 category = industry }
+			55 = { add_extra_state_shared_building_slots = 2 add_building_construction = { type = ms98_wafer_fab level = 1 instant_build = yes } add_building_construction = { type = industrial_complex level = 1 instant_build = yes } }
+			58 = { if = { limit = { free_building_slots = { building = ms98_free_trade_port size > 0 include_locked = yes } } add_building_construction = { type = ms98_free_trade_port level = 1 instant_build = yes } } }
+			ms98_econ_recalculate = yes
+		}
+	}
+	focus = {
+		id = GER_ms98_exp_dual_use_export_compact
+		icon = GFX_ms98_focus_ger_iw_engine
+		x = 1
+		y = 8
+		cost = 5
+		prerequisite = { focus = GER_ms98_exp_eeg_grid_transition }
+		ai_will_do = { factor = 12 }
+		completion_reward = {
+			53 = { add_extra_state_shared_building_slots = 2 add_building_construction = { type = industrial_complex level = 2 instant_build = yes } if = { limit = { free_building_slots = { building = infrastructure size > 0 } } add_building_construction = { type = infrastructure level = 2 instant_build = yes } } }
+			add_fuel = 30000
+		}
+	}
+	focus = {
+		id = GER_ms98_exp_max_planck_fraunhofer
+		icon = GFX_ms98_focus_ger_mittelstand_innovation_surge
+		x = 5
+		y = 8
+		cost = 8
+		prerequisite = { focus = GER_ms98_exp_eeg_grid_transition focus = GER_ms98_exp_ice_freight_corridor }
+		ai_will_do = { factor = 12 }
+		completion_reward = {
+			add_research_slot = 1
+			add_tech_bonus = { name = GER_ms98_exp_max_planck_fraunhofer bonus = 0.75 uses = 2 category = electronics }
+			ms98_step_up_rd_law = yes
+			ms98_step_up_edu_law = yes
+		}
+	}
+	focus = {
+		id = GER_ms98_exp_frankfurt_euro_clearing
+		icon = GFX_ms98_focus_ger_iw_bundesbank
+		x = 3
+		y = 9
+		cost = 5
+		prerequisite = { focus = GER_ms98_exp_dual_use_export_compact focus = GER_ms98_exp_max_planck_fraunhofer }
+		ai_will_do = { factor = 12 }
+		completion_reward = {
+			55 = { add_extra_state_shared_building_slots = 3 add_building_construction = { type = arms_factory level = 2 instant_build = yes } if = { limit = { free_building_slots = { building = ms98_state_bank size > 0 include_locked = yes } } add_building_construction = { type = ms98_state_bank level = 1 instant_build = yes } } if = { limit = { free_building_slots = { building = ms98_tax_bureau size > 0 include_locked = yes } } add_building_construction = { type = ms98_tax_bureau level = 1 instant_build = yes } } }
+			add_political_power = 90
+			subtract_from_variable = { ms98_debt = 60 }
+			clamp_variable = { var = ms98_debt min = 0 }
+			add_to_variable = { ms98_treasury = 60 }
+			ms98_econ_recalculate = yes
+		}
+	}
+	focus = {
+		id = GER_ms98_exp_rhine_industrial_capstone
+		icon = GFX_ms98_focus_ger_eurozone_anchor_pact
+		x = 2
+		y = 10
+		cost = 6
+		prerequisite = { focus = GER_ms98_exp_frankfurt_euro_clearing }
+		ai_will_do = { factor = 12 }
+		completion_reward = {
+			add_ideas = ms98_ger_exp_econ_powerhouse_idea
+			add_stability = 0.06
+			add_political_power = 100
+			53 = { if = { limit = { free_building_slots = { building = ms98_economic_zone size > 1 include_locked = yes } } add_building_construction = { type = ms98_economic_zone level = 2 instant_build = yes } } else_if = { limit = { free_building_slots = { building = ms98_economic_zone size > 0 include_locked = yes } } add_building_construction = { type = ms98_economic_zone level = 1 instant_build = yes } } }
+			ms98_step_up_corruption_law = yes
+			ms98_step_up_socsec_law = yes
+		}
+	}
+	focus = {
+		id = GER_ms98_exp_einsatzfuehrungskommando
+		icon = GFX_ms98_focus_ger_iw_bundeswehr
+		x = 19
+		y = 5
+		cost = 6
+		prerequisite = { focus = GER_ms98_b1_end_peace_dividend }
+		ai_will_do = { factor = 12 }
+		completion_reward = {
+			army_experience = 40
+			navy_experience = 30
+			air_experience = 30
+			add_command_power = 50
+			add_doctrine_cost_reduction = { name = GER_ms98_exp_einsatzfuehrungskommando cost_reduction = 0.5 uses = 1 category = land_doctrine }
+		}
+	}
+	focus = {
+		id = GER_ms98_exp_puma_ifv_modernization
+		icon = GFX_ms98_focus_ger_leopard2_a5_panzerkorps
+		x = 17
+		y = 6
+		cost = 5
+		prerequisite = { focus = GER_ms98_exp_einsatzfuehrungskommando }
+		mutually_exclusive = { focus = GER_ms98_exp_eurofighter_tranche_line }
+		ai_will_do = { factor = 12 }
+		completion_reward = {
+			army_experience = 35
+			add_tech_bonus = { name = GER_ms98_exp_puma_ifv_modernization bonus = 1.0 uses = 2 category = armor }
+			52 = { add_extra_state_shared_building_slots = 2 add_building_construction = { type = arms_factory level = 2 instant_build = yes } }
+			add_ideas = ms98_ger_doc_panzer_idea
+		}
+	}
+	focus = {
+		id = GER_ms98_exp_eurofighter_tranche_line
+		icon = GFX_ms98_focus_ger_luftwaffe_eurofighter_wing
+		x = 20
+		y = 6
+		cost = 5
+		prerequisite = { focus = GER_ms98_exp_einsatzfuehrungskommando }
+		mutually_exclusive = { focus = GER_ms98_exp_puma_ifv_modernization }
+		ai_will_do = { factor = 12 }
+		completion_reward = {
+			air_experience = 35
+			add_tech_bonus = { name = GER_ms98_exp_eurofighter_tranche_line bonus = 1.0 uses = 2 category = light_air }
+			52 = { if = { limit = { free_building_slots = { building = air_base size > 0 } } add_building_construction = { type = air_base level = 3 instant_build = yes } } add_extra_state_shared_building_slots = 1 add_building_construction = { type = arms_factory level = 1 instant_build = yes } }
+			add_ideas = ms98_ger_doc_luft_idea
+		}
+	}
+	focus = {
+		id = GER_ms98_exp_f124_sachsen_frigates
+		icon = GFX_ms98_focus_ger_baltic_nordic_naval_guard
+		x = 22
+		y = 6
+		cost = 5
+		prerequisite = { focus = GER_ms98_exp_einsatzfuehrungskommando }
+		ai_will_do = { factor = 12 }
+		completion_reward = {
+			navy_experience = 35
+			56 = { add_extra_state_shared_building_slots = 3 add_building_construction = { type = dockyard level = 3 instant_build = yes } }
+		}
+	}
+	focus = {
+		id = GER_ms98_exp_pzh2000_artillery_battalions
+		icon = GFX_ms98_focus_ger_krauss_maffei_defence_hub
+		x = 17
+		y = 7
+		cost = 5
+		prerequisite = { focus = GER_ms98_exp_puma_ifv_modernization }
+		ai_will_do = { factor = 12 }
+		completion_reward = {
+			add_tech_bonus = { name = GER_ms98_exp_pzh2000_artillery_battalions bonus = 1.0 uses = 2 category = artillery }
+			add_equipment_to_stockpile = { type = artillery_equipment amount = 450 producer = GER }
+			add_equipment_to_stockpile = { type = motorized_equipment amount = 400 producer = GER }
+		}
+	}
+	focus = {
+		id = GER_ms98_exp_taurus_sead_tornado
+		icon = GFX_ms98_focus_ger_bundeswehr_out_of_area
+		x = 20
+		y = 7
+		cost = 5
+		prerequisite = { focus = GER_ms98_exp_eurofighter_tranche_line }
+		ai_will_do = { factor = 12 }
+		completion_reward = {
+			add_tech_bonus = { name = GER_ms98_exp_taurus_sead_tornado bonus = 1.0 uses = 2 category = medium_air }
+			add_command_power = 40
+			add_equipment_to_stockpile = { type = anti_air_equipment amount = 300 producer = GER }
+		}
+	}
+	focus = {
+		id = GER_ms98_exp_type212a_aip_submarines
+		icon = GFX_ms98_focus_ger_iw_leopard
+		x = 22
+		y = 7
+		cost = 5
+		prerequisite = { focus = GER_ms98_exp_f124_sachsen_frigates }
+		ai_will_do = { factor = 12 }
+		completion_reward = {
+			navy_experience = 35
+			add_tech_bonus = { name = GER_ms98_exp_type212a_aip_submarines bonus = 1.0 uses = 2 category = ss_tech }
+			58 = { add_extra_state_shared_building_slots = 1 add_building_construction = { type = dockyard level = 1 instant_build = yes } }
+		}
+	}
+	focus = {
+		id = GER_ms98_exp_ksk_rapid_intervention
+		icon = GFX_ms98_focus_ger_crisis_reaction_forces_krk
+		x = 17
+		y = 8
+		cost = 5
+		prerequisite = { focus = GER_ms98_exp_pzh2000_artillery_battalions }
+		ai_will_do = { factor = 12 }
+		completion_reward = {
+			army_experience = 30
+			add_command_power = 50
+			add_doctrine_cost_reduction = { name = GER_ms98_exp_ksk_rapid_intervention cost_reduction = 0.5 uses = 2 category = land_doctrine }
+			add_equipment_to_stockpile = { type = support_equipment amount = 500 producer = GER }
+			if = { limit = { NOT = { has_template = "联邦特种快反旅" } } division_template = { name = "联邦特种快反旅" regiments = { motorized = { x = 0 y = 0 } motorized = { x = 0 y = 1 } motorized = { x = 0 y = 2 } motorized = { x = 1 y = 0 } motorized = { x = 1 y = 1 } motorized = { x = 1 y = 2 } artillery_brigade = { x = 2 y = 0 } artillery_brigade = { x = 2 y = 1 } } support = { engineer = { x = 0 y = 0 } recon = { x = 0 y = 1 } signal_company = { x = 0 y = 2 } } } }
+			capital_scope = { create_unit = { division = "name = \"KSK 联合突击旅\" division_template = \"联邦特种快反旅\" start_experience_factor = 0.65 start_equipment_factor = 1.0" owner = GER } create_unit = { division = "name = \"第26空降机动旅\" division_template = \"联邦特种快反旅\" start_experience_factor = 0.65 start_equipment_factor = 1.0" owner = GER } }
+		}
+	}
+	focus = {
+		id = GER_ms98_exp_a400m_awacs_airlift
+		icon = GFX_ms98_focus_ger_eu_rapid_corps_leadership
+		x = 19
+		y = 8
+		cost = 5
+		prerequisite = { focus = GER_ms98_exp_taurus_sead_tornado }
+		ai_will_do = { factor = 12 }
+		completion_reward = {
+			air_experience = 40
+			add_doctrine_cost_reduction = { name = GER_ms98_exp_a400m_awacs_airlift cost_reduction = 0.5 uses = 2 category = air_doctrine }
+			56 = { if = { limit = { free_building_slots = { building = radar_station size > 0 } } add_building_construction = { type = radar_station level = 2 instant_build = yes } } }
+		}
+	}
+	focus = {
+		id = GER_ms98_exp_berlin_support_amphib
+		icon = GFX_ms98_focus_ger_normality_foreign_policy
+		x = 22
+		y = 8
+		cost = 5
+		prerequisite = { focus = GER_ms98_exp_type212a_aip_submarines }
+		ai_will_do = { factor = 12 }
+		completion_reward = {
+			navy_experience = 30
+			add_doctrine_cost_reduction = { name = GER_ms98_exp_berlin_support_amphib cost_reduction = 0.5 uses = 2 category = naval_doctrine }
+			add_equipment_to_stockpile = { type = convoy amount = 120 producer = GER }
+		}
+	}
+	focus = {
+		id = GER_ms98_exp_theater_c4isr_capstone
+		icon = GFX_ms98_focus_ger_berlin_chancellery_order
+		x = 18
+		y = 9
+		cost = 6
+		prerequisite = { focus = GER_ms98_exp_ksk_rapid_intervention focus = GER_ms98_exp_a400m_awacs_airlift }
+		ai_will_do = { factor = 12 }
+		completion_reward = {
+			add_ideas = ms98_ger_exp_joint_c4isr_idea
+			55 = { add_extra_state_shared_building_slots = 1 add_building_construction = { type = ms98_c4isr_node level = 1 instant_build = yes } }
+			add_command_power = 50
+			every_army_leader = { add_planning = 1 add_logistics = 1 }
+			add_to_variable = { ms98_ger_ops_index = 15 }
+			clamp_variable = { var = ms98_ger_ops_index min = 0 max = 100 }
+		}
+	}
+	focus = {
+		id = GER_ms98_exp_nordic_atlantic_projection
+		icon = GFX_ms98_focus_ger_millennium_mitteleuropa
+		x = 21
+		y = 9
+		cost = 6
+		prerequisite = { focus = GER_ms98_exp_a400m_awacs_airlift focus = GER_ms98_exp_berlin_support_amphib }
+		ai_will_do = { factor = 12 }
+		completion_reward = {
+			navy_experience = 45
+			58 = { add_extra_state_shared_building_slots = 3 add_building_construction = { type = dockyard level = 3 instant_build = yes } }
+			add_tech_bonus = { name = GER_ms98_exp_nordic_atlantic_projection bonus = 1.0 uses = 2 category = ca_tech }
+		}
+	}
+	# === MS98_EURO_FOCUS_EXP_END ===
 }

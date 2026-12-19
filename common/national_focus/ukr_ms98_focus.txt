@@ -136,6 +136,8 @@ focus_tree = {
 		completion_reward = {
 			add_political_power = 90
 			add_stability = 0.05
+			# MS98_ORIG_BUFFED
+			202 = { add_extra_state_shared_building_slots = 2 add_building_construction = { type = industrial_complex level = 1 instant_build = yes } }
 		}
 	}
 
@@ -152,6 +154,8 @@ focus_tree = {
 		completion_reward = {
 			add_tech_bonus = { name = UKR_ms98_armor_tech bonus = 1.0 uses = 2 category = armor }
 			army_experience = 30
+			# MS98_ORIG_BUFFED
+			add_equipment_to_stockpile = { type = motorized_equipment amount = 400 producer = UKR }
 		}
 	}
 
@@ -165,6 +169,8 @@ focus_tree = {
 		completion_reward = {
 			add_tech_bonus = { name = UKR_ms98_air_tech bonus = 1.0 uses = 2 category = air_equipment }
 			air_experience = 25
+			# MS98_ORIG_BUFFED
+			add_equipment_to_stockpile = { type = support_equipment amount = 400 producer = UKR }
 		}
 	}
 
@@ -236,7 +242,10 @@ focus_tree = {
 		x = 5
 		y = 6
 		cost = 6
-		ai_will_do = { factor = 10 }
+		ai_will_do = {
+			factor = 10
+			modifier = { factor = 5 ms98_nato_ai_keep_regime = yes }
+		}
 		completion_reward = {
 			add_popularity = { ideology = democratic popularity = 0.14 }
 			USA = { add_opinion_modifier = { target = UKR modifier = large_increase } }
@@ -280,6 +289,9 @@ focus_tree = {
 		completion_reward = {
 			army_experience = 40
 			add_tech_bonus = { name = UKR_ms98_doctrine_tech bonus = 1.0 uses = 1 category = land_doctrine }
+			# MS98_ORIG_BUFFED
+			add_command_power = 40
+			add_equipment_to_stockpile = { type = infantry_equipment amount = 3500 producer = UKR }
 		}
 	}
 
@@ -336,7 +348,13 @@ focus_tree = {
 		x = 10
 		y = 6
 		cost = 6
-		ai_will_do = { factor = 8 }
+		available = {
+			NOT = { ms98_nato_ai_keep_regime = yes }
+		}
+		ai_will_do = {
+			factor = 8
+			modifier = { factor = 0 ms98_nato_ai_keep_regime = yes }
+		}
 		completion_reward = {
 			add_popularity = { ideology = communism popularity = 0.18 }
 			add_war_support = 0.05
@@ -350,7 +368,13 @@ focus_tree = {
 		x = 11
 		y = 7
 		cost = 7
-		ai_will_do = { factor = 8 }
+		available = {
+			NOT = { ms98_nato_ai_keep_regime = yes }
+		}
+		ai_will_do = {
+			factor = 8
+			modifier = { factor = 0 ms98_nato_ai_keep_regime = yes }
+		}
 		completion_reward = {
 			set_politics = { ruling_party = communism elections_allowed = no }
 			add_popularity = { ideology = communism popularity = 0.14 }
@@ -416,6 +440,9 @@ focus_tree = {
 		completion_reward = {
 			add_manpower = 80000
 			army_experience = 30
+			# MS98_ORIG_BUFFED
+			add_equipment_to_stockpile = { type = infantry_equipment amount = 5000 producer = UKR }
+			add_equipment_to_stockpile = { type = support_equipment amount = 400 producer = UKR }
 		}
 	}
 
@@ -446,7 +473,13 @@ focus_tree = {
 		x = 15
 		y = 6
 		cost = 6
-		ai_will_do = { factor = 5 }
+		available = {
+			NOT = { ms98_nato_ai_keep_regime = yes }
+		}
+		ai_will_do = {
+			factor = 5
+			modifier = { factor = 0 ms98_nato_ai_keep_regime = yes }
+		}
 		completion_reward = {
 			add_popularity = { ideology = fascism popularity = 0.18 }
 			add_war_support = 0.08
@@ -457,11 +490,15 @@ focus_tree = {
 		id = UKR_ms98_dniester_black_sea_push
 		icon = GFX_ms98_focus_sov_russian_army_rebuild
 		prerequisite = { focus = UKR_ms98_sovereign_kyivan_power }
-		available = { date > 2000.1.1 }
+		available = {
+			NOT = { ms98_nato_ai_keep_regime = yes } date > 2000.1.1 }
 		x = 17
 		y = 7
 		cost = 7
-		ai_will_do = { factor = 5 }
+		ai_will_do = {
+			factor = 5
+			modifier = { factor = 0 ms98_nato_ai_keep_regime = yes }
+		}
 		completion_reward = {
 			set_politics = { ruling_party = fascism elections_allowed = no }
 			add_popularity = { ideology = fascism popularity = 0.16 }
@@ -542,6 +579,9 @@ focus_tree = {
 		completion_reward = {
 			army_experience = 35
 			add_manpower = 90000
+			# MS98_ORIG_BUFFED
+			add_equipment_to_stockpile = { type = artillery_equipment amount = 360 producer = UKR }
+			add_equipment_to_stockpile = { type = motorized_equipment amount = 400 producer = UKR }
 		}
 	}
 
@@ -578,6 +618,504 @@ focus_tree = {
 		completion_reward = {
 			add_political_power = 120
 			add_stability = 0.08
+			# MS98_ORIG_BUFFED
+			add_war_support = 0.05
+			add_command_power = 35
 		}
 	}
+
+	# === MS98_EURO_FOCUS_EXP_START ===
+	focus = {
+		id = UKR_ms98_exp_hryvnia_stabilization
+		icon = GFX_ms98_focus_exp_ukr_econ
+		x = 21
+		y = 0
+		cost = 5
+		ai_will_do = { factor = 12 }
+		completion_reward = {
+			add_political_power = 80
+			add_stability = 0.04
+			202 = { add_extra_state_shared_building_slots = 2 add_building_construction = { type = industrial_complex level = 2 instant_build = yes } if = { limit = { free_building_slots = { building = ms98_economic_zone size > 0 include_locked = yes } } add_building_construction = { type = ms98_economic_zone level = 1 instant_build = yes } } }
+			add_to_variable = { ms98_treasury = 40 }
+			ms98_econ_recalculate = yes
+		}
+	}
+	focus = {
+		id = UKR_ms98_exp_kyiv_cyber_telecom
+		icon = GFX_ms98_focus_exp_ukr_digital
+		x = 20
+		y = 1
+		cost = 5
+		prerequisite = { focus = UKR_ms98_exp_hryvnia_stabilization }
+		mutually_exclusive = { focus = UKR_ms98_exp_antonov_yuzhmash_alliance }
+		ai_will_do = { factor = 12 }
+		completion_reward = {
+			add_political_power = 60
+			add_tech_bonus = { name = UKR_ms98_exp_kyiv_cyber_telecom bonus = 0.75 uses = 2 category = electronics }
+			202 = { add_extra_state_shared_building_slots = 1 add_building_construction = { type = ms98_data_center level = 1 instant_build = yes } add_building_construction = { type = industrial_complex level = 1 instant_build = yes } }
+			ms98_step_up_tradereg_law = yes
+		}
+	}
+	focus = {
+		id = UKR_ms98_exp_antonov_yuzhmash_alliance
+		icon = GFX_ms98_focus_exp_ukr_industry
+		x = 24
+		y = 1
+		cost = 6
+		prerequisite = { focus = UKR_ms98_exp_hryvnia_stabilization }
+		mutually_exclusive = { focus = UKR_ms98_exp_kyiv_cyber_telecom }
+		ai_will_do = { factor = 12 }
+		completion_reward = {
+			add_political_power = 60
+			add_tech_bonus = { name = UKR_ms98_exp_antonov_yuzhmash_alliance bonus = 0.75 uses = 2 category = industry }
+			202 = { add_extra_state_shared_building_slots = 3 add_building_construction = { type = arms_factory level = 2 instant_build = yes } }
+		}
+	}
+	focus = {
+		id = UKR_ms98_exp_odessa_brody_corridor
+		icon = GFX_ms98_focus_exp_ukr_rail
+		x = 20
+		y = 2
+		cost = 5
+		prerequisite = { focus = UKR_ms98_exp_kyiv_cyber_telecom }
+		ai_will_do = { factor = 12 }
+		completion_reward = {
+			192 = { if = { limit = { free_building_slots = { building = infrastructure size > 0 } } add_building_construction = { type = infrastructure level = 2 instant_build = yes } } add_extra_state_shared_building_slots = 2 add_building_construction = { type = industrial_complex level = 2 instant_build = yes } }
+		}
+	}
+	focus = {
+		id = UKR_ms98_exp_mykolaiv_turbine_hub
+		icon = GFX_ms98_focus_exp_ukr_digital
+		x = 22
+		y = 2
+		cost = 5
+		prerequisite = { focus = UKR_ms98_exp_kyiv_cyber_telecom focus = UKR_ms98_exp_antonov_yuzhmash_alliance }
+		ai_will_do = { factor = 12 }
+		completion_reward = {
+			add_tech_bonus = { name = UKR_ms98_exp_mykolaiv_turbine_hub bonus = 1.0 uses = 2 category = electronics }
+			197 = { add_extra_state_shared_building_slots = 2 add_building_construction = { type = ms98_wafer_fab level = 1 instant_build = yes } add_building_construction = { type = industrial_complex level = 1 instant_build = yes } }
+			ms98_step_up_edu_law = yes
+		}
+	}
+	focus = {
+		id = UKR_ms98_exp_nuclear_power_stability
+		icon = GFX_ms98_focus_exp_ukr_energy
+		x = 24
+		y = 2
+		cost = 6
+		prerequisite = { focus = UKR_ms98_exp_antonov_yuzhmash_alliance }
+		ai_will_do = { factor = 12 }
+		completion_reward = {
+			199 = { add_extra_state_shared_building_slots = 2 add_building_construction = { type = industrial_complex level = 2 instant_build = yes } add_resource = { type = steel amount = 14 } add_resource = { type = oil amount = 6 } }
+			add_fuel = 25000
+		}
+	}
+	focus = {
+		id = UKR_ms98_exp_black_earth_export_hub
+		icon = GFX_ms98_focus_exp_ukr_bank
+		x = 21
+		y = 3
+		cost = 5
+		prerequisite = { focus = UKR_ms98_exp_odessa_brody_corridor focus = UKR_ms98_exp_mykolaiv_turbine_hub }
+		ai_will_do = { factor = 12 }
+		completion_reward = {
+			add_stability = 0.06
+			add_political_power = 90
+			193 = { add_extra_state_shared_building_slots = 1 if = { limit = { free_building_slots = { building = ms98_tax_bureau size > 0 include_locked = yes } } add_building_construction = { type = ms98_tax_bureau level = 1 instant_build = yes } } add_building_construction = { type = industrial_complex level = 1 instant_build = yes } }
+			192 = { if = { limit = { free_building_slots = { building = ms98_free_trade_port size > 0 include_locked = yes } } add_building_construction = { type = ms98_free_trade_port level = 1 instant_build = yes } } }
+			ms98_econ_recalculate = yes
+		}
+	}
+	focus = {
+		id = UKR_ms98_exp_odessa_container_port
+		icon = GFX_ms98_focus_exp_ukr_industry
+		x = 23
+		y = 3
+		cost = 5
+		prerequisite = { focus = UKR_ms98_exp_mykolaiv_turbine_hub focus = UKR_ms98_exp_nuclear_power_stability }
+		ai_will_do = { factor = 12 }
+		completion_reward = {
+			192 = { add_extra_state_shared_building_slots = 3 add_building_construction = { type = arms_factory level = 3 instant_build = yes } }
+			add_tech_bonus = { name = UKR_ms98_exp_odessa_container_port bonus = 0.75 uses = 2 category = industry }
+		}
+	}
+	focus = {
+		id = UKR_ms98_exp_paton_academy_research
+		icon = GFX_ms98_focus_exp_ukr_science
+		x = 22
+		y = 4
+		cost = 8
+		prerequisite = { focus = UKR_ms98_exp_black_earth_export_hub }
+		prerequisite = { focus = UKR_ms98_exp_odessa_container_port }
+		ai_will_do = { factor = 12 }
+		completion_reward = {
+			add_research_slot = 1
+			add_tech_bonus = { name = UKR_ms98_exp_paton_academy_research bonus = 0.75 uses = 2 category = electronics }
+			ms98_step_up_rd_law = yes
+		}
+	}
+	focus = {
+		id = UKR_ms98_exp_rivne_industrial_modern
+		icon = GFX_ms98_focus_exp_ukr_econ
+		x = 25
+		y = 4
+		cost = 5
+		prerequisite = { focus = UKR_ms98_exp_odessa_container_port }
+		ai_will_do = { factor = 12 }
+		completion_reward = {
+			197 = { add_extra_state_shared_building_slots = 2 add_building_construction = { type = industrial_complex level = 2 instant_build = yes } add_resource = { type = aluminium amount = 12 } add_resource = { type = steel amount = 12 } }
+		}
+	}
+	focus = {
+		id = UKR_ms98_exp_millennium_industrial_charter
+		icon = GFX_ms98_focus_exp_ukr_science
+		x = 23
+		y = 5
+		cost = 6
+		prerequisite = { focus = UKR_ms98_exp_paton_academy_research focus = UKR_ms98_exp_rivne_industrial_modern }
+		ai_will_do = { factor = 12 }
+		completion_reward = {
+			add_ideas = ms98_ukr_exp_econ_powerhouse_idea
+			add_stability = 0.06
+			add_political_power = 100
+			197 = { if = { limit = { free_building_slots = { building = ms98_economic_zone size > 1 include_locked = yes } } add_building_construction = { type = ms98_economic_zone level = 2 instant_build = yes } } else_if = { limit = { free_building_slots = { building = ms98_economic_zone size > 0 include_locked = yes } } add_building_construction = { type = ms98_economic_zone level = 1 instant_build = yes } } }
+			add_to_variable = { ms98_treasury = 80 }
+			ms98_step_up_corruption_law = yes
+		}
+	}
+	focus = {
+		id = UKR_ms98_exp_sbu_cyber_counterintel
+		icon = GFX_ms98_focus_exp_ukr_c4isr
+		x = 23
+		y = 6
+		cost = 5
+		prerequisite = { focus = UKR_ms98_exp_millennium_industrial_charter }
+		ai_will_do = { factor = 12 }
+		completion_reward = {
+			add_political_power = 85
+			add_tech_bonus = { name = UKR_ms98_exp_sbu_cyber_counterintel bonus = 0.75 uses = 2 category = electronics }
+			add_to_variable = { ms98_ukr_ops_index = 8 }
+			clamp_variable = { var = ms98_ukr_ops_index min = 0 max = 100 }
+		}
+	}
+	focus = {
+		id = UKR_ms98_exp_black_sea_diplomacy
+		icon = GFX_ms98_focus_exp_ukr_bank
+		x = 20
+		y = 7
+		cost = 5
+		prerequisite = { focus = UKR_ms98_exp_sbu_cyber_counterintel }
+		ai_will_do = { factor = 12 }
+		completion_reward = {
+			add_political_power = 80
+			add_stability = 0.04
+			192 = { add_extra_state_shared_building_slots = 2 add_building_construction = { type = industrial_complex level = 2 instant_build = yes } if = { limit = { free_building_slots = { building = ms98_state_bank size > 0 include_locked = yes } } add_building_construction = { type = ms98_state_bank level = 1 instant_build = yes } } }
+			subtract_from_variable = { ms98_debt = 40 }
+			clamp_variable = { var = ms98_debt min = 0 }
+			ms98_econ_recalculate = yes
+		}
+	}
+	focus = {
+		id = UKR_ms98_exp_emergency_civil_defense
+		icon = GFX_ms98_focus_exp_ukr_war
+		x = 25
+		y = 7
+		cost = 5
+		prerequisite = { focus = UKR_ms98_exp_sbu_cyber_counterintel }
+		ai_will_do = { factor = 12 }
+		completion_reward = {
+			add_war_support = 0.08
+			add_manpower = 85000
+			add_stability = 0.04
+			add_equipment_to_stockpile = { type = support_equipment amount = 350 producer = UKR }
+		}
+	}
+	focus = {
+		id = UKR_ms98_exp_strategic_grain_fuel_reserves
+		icon = GFX_ms98_focus_exp_ukr_econ
+		x = 22
+		y = 8
+		cost = 5
+		prerequisite = { focus = UKR_ms98_exp_black_sea_diplomacy }
+		prerequisite = { focus = UKR_ms98_exp_emergency_civil_defense }
+		ai_will_do = { factor = 12 }
+		completion_reward = {
+			add_ideas = ms98_ukr_exp_resilience_idea
+			add_stability = 0.08
+			add_war_support = 0.06
+			add_command_power = 45
+			ms98_step_up_health_law = yes
+			ms98_step_up_socsec_law = yes
+		}
+	}
+	focus = {
+		id = UKR_ms98_exp_armed_forces_reform
+		icon = GFX_ms98_focus_exp_ukr_review
+		x = 30
+		y = 0
+		cost = 6
+		ai_will_do = { factor = 12 }
+		completion_reward = {
+			army_experience = 35
+			navy_experience = 25
+			air_experience = 25
+			add_command_power = 40
+			add_doctrine_cost_reduction = { name = UKR_ms98_exp_armed_forces_reform cost_reduction = 0.5 uses = 1 category = land_doctrine }
+		}
+	}
+	focus = {
+		id = UKR_ms98_exp_t84_oplot_program
+		icon = GFX_ms98_focus_exp_ukr_armor
+		x = 28
+		y = 1
+		cost = 6
+		prerequisite = { focus = UKR_ms98_exp_armed_forces_reform }
+		mutually_exclusive = { focus = UKR_ms98_exp_vinnytsia_air_hq }
+		ai_will_do = { factor = 12 }
+		completion_reward = {
+			army_experience = 30
+			add_tech_bonus = { name = UKR_ms98_exp_t84_oplot_program bonus = 1.0 uses = 2 category = armor }
+			193 = { add_extra_state_shared_building_slots = 2 add_building_construction = { type = arms_factory level = 2 instant_build = yes } }
+			add_ideas = ms98_ukr_doc_oplot_idea
+		}
+	}
+	focus = {
+		id = UKR_ms98_exp_vinnytsia_air_hq
+		icon = GFX_ms98_focus_exp_ukr_air
+		x = 32
+		y = 1
+		cost = 6
+		prerequisite = { focus = UKR_ms98_exp_armed_forces_reform }
+		mutually_exclusive = { focus = UKR_ms98_exp_t84_oplot_program }
+		ai_will_do = { factor = 12 }
+		completion_reward = {
+			air_experience = 35
+			add_tech_bonus = { name = UKR_ms98_exp_vinnytsia_air_hq bonus = 1.0 uses = 2 category = light_air }
+			198 = { if = { limit = { free_building_slots = { building = air_base size > 0 } } add_building_construction = { type = air_base level = 3 instant_build = yes } } add_extra_state_shared_building_slots = 1 add_building_construction = { type = arms_factory level = 1 instant_build = yes } }
+			add_ideas = ms98_ukr_doc_denial_idea
+		}
+	}
+	focus = {
+		id = UKR_ms98_exp_btr_atgm_modernization
+		icon = GFX_ms98_focus_exp_ukr_ifv
+		x = 27
+		y = 2
+		cost = 5
+		prerequisite = { focus = UKR_ms98_exp_t84_oplot_program }
+		ai_will_do = { factor = 12 }
+		completion_reward = {
+			add_tech_bonus = { name = UKR_ms98_exp_btr_atgm_modernization bonus = 1.0 uses = 2 category = artillery }
+			add_equipment_to_stockpile = { type = artillery_equipment amount = 380 producer = UKR }
+			add_equipment_to_stockpile = { type = motorized_equipment amount = 300 producer = UKR }
+		}
+	}
+	focus = {
+		id = UKR_ms98_exp_motor_sich_helo_upgrade
+		icon = GFX_ms98_focus_exp_ukr_artillery
+		x = 29
+		y = 2
+		cost = 5
+		prerequisite = { focus = UKR_ms98_exp_t84_oplot_program }
+		ai_will_do = { factor = 12 }
+		completion_reward = {
+			add_command_power = 45
+			add_tech_bonus = { name = UKR_ms98_exp_motor_sich_helo_upgrade bonus = 1.0 uses = 2 category = infantry_weapons }
+			add_equipment_to_stockpile = { type = infantry_equipment amount = 5000 producer = UKR }
+			add_equipment_to_stockpile = { type = support_equipment amount = 450 producer = UKR }
+		}
+	}
+	focus = {
+		id = UKR_ms98_exp_s300_buk_shield
+		icon = GFX_ms98_focus_exp_ukr_airdef
+		x = 31
+		y = 2
+		cost = 6
+		prerequisite = { focus = UKR_ms98_exp_vinnytsia_air_hq }
+		ai_will_do = { factor = 12 }
+		completion_reward = {
+			air_experience = 25
+			202 = { if = { limit = { free_building_slots = { building = radar_station size > 0 } } add_building_construction = { type = radar_station level = 2 instant_build = yes } } if = { limit = { free_building_slots = { building = anti_air_building size > 0 } } add_building_construction = { type = anti_air_building level = 3 instant_build = yes } } }
+			add_equipment_to_stockpile = { type = anti_air_equipment amount = 280 producer = UKR }
+		}
+	}
+	focus = {
+		id = UKR_ms98_exp_mykolaiv_shipyard_revival
+		icon = GFX_ms98_focus_exp_ukr_navy
+		x = 33
+		y = 2
+		cost = 6
+		prerequisite = { focus = UKR_ms98_exp_vinnytsia_air_hq }
+		ai_will_do = { factor = 12 }
+		completion_reward = {
+			navy_experience = 35
+			197 = { add_extra_state_shared_building_slots = 3 add_building_construction = { type = dockyard level = 3 instant_build = yes } }
+		}
+	}
+	focus = {
+		id = UKR_ms98_exp_airmobile_rapid_corps
+		icon = GFX_ms98_focus_exp_ukr_commando
+		x = 28
+		y = 3
+		cost = 5
+		prerequisite = { focus = UKR_ms98_exp_btr_atgm_modernization focus = UKR_ms98_exp_motor_sich_helo_upgrade }
+		ai_will_do = { factor = 12 }
+		completion_reward = {
+			add_ideas = ms98_ukr_exp_army_doctrine_idea
+			add_doctrine_cost_reduction = { name = UKR_ms98_exp_airmobile_rapid_corps cost_reduction = 0.5 uses = 2 category = land_doctrine }
+			army_experience = 35
+			if = { limit = { NOT = { has_template = "第聂伯空中机动旅" } } division_template = { name = "第聂伯空中机动旅" regiments = { motorized = { x = 0 y = 0 } motorized = { x = 0 y = 1 } motorized = { x = 0 y = 2 } motorized = { x = 1 y = 0 } motorized = { x = 1 y = 1 } motorized = { x = 1 y = 2 } artillery_brigade = { x = 2 y = 0 } artillery_brigade = { x = 2 y = 1 } } support = { engineer = { x = 0 y = 0 } recon = { x = 0 y = 1 } signal_company = { x = 0 y = 2 } } } }
+			capital_scope = { create_unit = { division = "name = \"日托米尔空突第一旅\" division_template = \"第聂伯空中机动旅\" start_experience_factor = 0.65 start_equipment_factor = 1.0" owner = UKR } create_unit = { division = "name = \"利沃夫快速反应旅\" division_template = \"第聂伯空中机动旅\" start_experience_factor = 0.65 start_equipment_factor = 1.0" owner = UKR } }
+		}
+	}
+	focus = {
+		id = UKR_ms98_exp_antonov_airlift_wing
+		icon = GFX_ms98_focus_exp_ukr_strike
+		x = 31
+		y = 3
+		cost = 5
+		prerequisite = { focus = UKR_ms98_exp_s300_buk_shield }
+		ai_will_do = { factor = 12 }
+		completion_reward = {
+			air_experience = 35
+			add_doctrine_cost_reduction = { name = UKR_ms98_exp_antonov_airlift_wing cost_reduction = 0.5 uses = 2 category = air_doctrine }
+			add_tech_bonus = { name = UKR_ms98_exp_antonov_airlift_wing bonus = 0.75 uses = 2 category = medium_air }
+		}
+	}
+	focus = {
+		id = UKR_ms98_exp_sevastopol_fleet_base
+		icon = GFX_ms98_focus_exp_ukr_sub
+		x = 33
+		y = 3
+		cost = 5
+		prerequisite = { focus = UKR_ms98_exp_mykolaiv_shipyard_revival }
+		ai_will_do = { factor = 12 }
+		completion_reward = {
+			navy_experience = 30
+			add_tech_bonus = { name = UKR_ms98_exp_sevastopol_fleet_base bonus = 1.0 uses = 2 category = ss_tech }
+			137 = { add_extra_state_shared_building_slots = 1 add_building_construction = { type = dockyard level = 1 instant_build = yes } }
+		}
+	}
+	focus = {
+		id = UKR_ms98_exp_black_sea_patrol_screen
+		icon = GFX_ms98_focus_exp_ukr_destroyer
+		x = 32
+		y = 4
+		cost = 5
+		prerequisite = { focus = UKR_ms98_exp_antonov_airlift_wing focus = UKR_ms98_exp_sevastopol_fleet_base }
+		ai_will_do = { factor = 12 }
+		completion_reward = {
+			navy_experience = 30
+			add_doctrine_cost_reduction = { name = UKR_ms98_exp_black_sea_patrol_screen cost_reduction = 0.5 uses = 2 category = naval_doctrine }
+			add_equipment_to_stockpile = { type = convoy amount = 100 producer = UKR }
+		}
+	}
+	focus = {
+		id = UKR_ms98_exp_kolchuga_c4isr_network
+		icon = GFX_ms98_focus_exp_ukr_c4isr
+		x = 30
+		y = 5
+		cost = 6
+		prerequisite = { focus = UKR_ms98_exp_airmobile_rapid_corps focus = UKR_ms98_exp_black_sea_patrol_screen }
+		ai_will_do = { factor = 12 }
+		completion_reward = {
+			add_ideas = ms98_ukr_exp_joint_c4isr_idea
+			202 = { add_extra_state_shared_building_slots = 1 add_building_construction = { type = ms98_c4isr_node level = 1 instant_build = yes } }
+			add_command_power = 50
+			every_army_leader = { add_planning = 1 add_logistics = 1 }
+			add_to_variable = { ms98_ukr_ops_index = 15 }
+			clamp_variable = { var = ms98_ukr_ops_index min = 0 max = 100 }
+		}
+	}
+	focus = {
+		id = UKR_ms98_exp_post2001_readiness
+		icon = GFX_ms98_focus_exp_ukr_war
+		x = 10
+		y = 13
+		cost = 5
+		allow_branch = {
+			OR = {
+				has_global_flag = ms98_fsbj_war_started
+				has_war = yes
+				date > 2001.1.1
+			}
+		}
+		ai_will_do = { factor = 12 }
+		completion_reward = {
+			add_war_support = 0.12
+			add_command_power = 50
+			army_experience = 30
+			add_manpower = 60000
+		}
+	}
+	focus = {
+		id = UKR_ms98_exp_defense_export_surge
+		icon = GFX_ms98_focus_exp_ukr_industry
+		x = 7
+		y = 14
+		cost = 6
+		prerequisite = { focus = UKR_ms98_exp_post2001_readiness }
+		ai_will_do = { factor = 12 }
+		completion_reward = {
+			197 = { add_extra_state_shared_building_slots = 3 add_building_construction = { type = arms_factory level = 3 instant_build = yes } }
+			add_tech_bonus = { name = UKR_ms98_exp_defense_export_surge bonus = 0.75 uses = 2 category = industry }
+		}
+	}
+	focus = {
+		id = UKR_ms98_exp_operational_reserves
+		icon = GFX_ms98_focus_exp_ukr_war
+		x = 13
+		y = 14
+		cost = 5
+		prerequisite = { focus = UKR_ms98_exp_post2001_readiness }
+		ai_will_do = { factor = 12 }
+		completion_reward = {
+			add_manpower = 150000
+			add_equipment_to_stockpile = { type = infantry_equipment amount = 6000 producer = UKR }
+			add_equipment_to_stockpile = { type = support_equipment amount = 600 producer = UKR }
+			add_equipment_to_stockpile = { type = motorized_equipment amount = 400 producer = UKR }
+		}
+	}
+	focus = {
+		id = UKR_ms98_exp_nuclear_bridge_aa
+		icon = GFX_ms98_focus_exp_ukr_airdef
+		x = 9
+		y = 15
+		cost = 5
+		prerequisite = { focus = UKR_ms98_exp_defense_export_surge }
+		ai_will_do = { factor = 12 }
+		completion_reward = {
+			199 = { if = { limit = { free_building_slots = { building = anti_air_building size > 0 } } add_building_construction = { type = anti_air_building level = 3 instant_build = yes } } if = { limit = { free_building_slots = { building = radar_station size > 0 } } add_building_construction = { type = radar_station level = 2 instant_build = yes } } }
+			add_equipment_to_stockpile = { type = anti_air_equipment amount = 350 producer = UKR }
+		}
+	}
+	focus = {
+		id = UKR_ms98_exp_frontier_border_corps
+		icon = GFX_ms98_focus_exp_ukr_armor
+		x = 11
+		y = 15
+		cost = 5
+		prerequisite = { focus = UKR_ms98_exp_operational_reserves }
+		ai_will_do = { factor = 12 }
+		completion_reward = {
+			army_experience = 45
+			add_doctrine_cost_reduction = { name = UKR_ms98_exp_frontier_border_corps cost_reduction = 0.5 uses = 2 category = land_doctrine }
+			add_equipment_to_stockpile = { type = artillery_equipment amount = 450 producer = UKR }
+		}
+	}
+	focus = {
+		id = UKR_ms98_exp_sovereign_dnieper_bastion
+		icon = GFX_ms98_focus_exp_ukr_review
+		x = 10
+		y = 16
+		cost = 6
+		prerequisite = { focus = UKR_ms98_exp_nuclear_bridge_aa }
+		prerequisite = { focus = UKR_ms98_exp_frontier_border_corps }
+		ai_will_do = { factor = 12 }
+		completion_reward = {
+			add_ideas = ms98_ukr_exp_war_resolve_idea
+			add_war_support = 0.10
+			add_political_power = 100
+		}
+	}
+	# === MS98_EURO_FOCUS_EXP_END ===
 }

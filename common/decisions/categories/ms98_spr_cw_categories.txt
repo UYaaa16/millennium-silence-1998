@@ -1,0 +1,38 @@
+ms98_spr_regional_crisis_category = {
+	icon = generic_political_actions
+	priority = 115
+
+	allowed = {
+		OR = {
+			original_tag = SPR
+			original_tag = CAT
+			original_tag = NAV
+			original_tag = GLC
+			original_tag = ADU
+		}
+	}
+
+	visible = {
+		OR = {
+			AND = {
+				tag = SPR
+				OR = {
+					NOT = { has_global_flag = ms98_spr_cw_ended }
+					AND = {
+						has_country_flag = ms98_spr_was_in_nato
+						is_in_faction = no
+					}
+				}
+			}
+			AND = {
+				OR = {
+					tag = CAT
+					tag = NAV
+					tag = GLC
+					tag = ADU
+				}
+				exists = yes
+			}
+		}
+	}
+}

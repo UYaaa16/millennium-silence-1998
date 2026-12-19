@@ -1,0 +1,37 @@
+on_actions = {
+	on_startup = {
+		effect = {
+			every_country = {
+				if = {
+					limit = { has_tech = electronic_mechanical_engineering }
+					set_technology = {
+						ms98_el_1_smps = 1
+						ms98_el_c1_email = 1
+						ms98_el_d1_1g = 1
+						ms98_el_e1_pc = 1
+						ms98_el_f1_sql = 1
+						ms98_el_h1_expert_sys = 1
+						popup = no
+					}
+				}
+				if = {
+					limit = {
+						OR = {
+							has_tech = computing_machine
+							is_major = yes
+						}
+					}
+					set_technology = {
+						ms98_el_2_fieldbus = 1
+						ms98_el_c2_www = 1
+						ms98_el_d2_2g = 1
+						ms98_el_e2_search = 1
+						ms98_el_f2_office_gui = 1
+						ms98_el_h2_neural_bp = 1
+						popup = no
+					}
+				}
+			}
+		}
+	}
+}

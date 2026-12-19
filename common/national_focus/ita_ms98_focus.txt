@@ -169,6 +169,9 @@ focus_tree = {
 			army_experience = 25
 			navy_experience = 25
 			air_experience = 25
+			# MS98_ORIG_BUFFED
+			add_command_power = 40
+			add_doctrine_cost_reduction = { name = ITA_ms98_armed_forces_modernization cost_reduction = 0.5 uses = 1 category = land_doctrine }
 		}
 	}
 
@@ -183,6 +186,9 @@ focus_tree = {
 		search_filters = { FOCUS_FILTER_RESEARCH }
 		completion_reward = {
 			add_tech_bonus = { name = ITA_ms98_ariete_armored_corps bonus = 0.75 uses = 2 category = armor }
+			# MS98_ORIG_BUFFED
+			army_experience = 30
+			add_equipment_to_stockpile = { type = motorized_equipment amount = 350 producer = ITA }
 		}
 	}
 
@@ -197,6 +203,9 @@ focus_tree = {
 		search_filters = { FOCUS_FILTER_RESEARCH }
 		completion_reward = {
 			add_tech_bonus = { name = ITA_ms98_garibaldi_naval_air bonus = 0.75 uses = 2 category = air_equipment }
+			# MS98_ORIG_BUFFED
+			air_experience = 30
+			navy_experience = 20
 		}
 	}
 
@@ -212,6 +221,9 @@ focus_tree = {
 		search_filters = { FOCUS_FILTER_WAR_SUPPORT }
 		completion_reward = {
 			add_doctrine_cost_reduction = { name = ITA_ms98_san_marco_marines cost_reduction = 0.50 uses = 2 category = land_doctrine }
+			# MS98_ORIG_BUFFED
+			add_equipment_to_stockpile = { type = support_equipment amount = 450 producer = ITA }
+			add_manpower = 45000
 		}
 	}
 
@@ -257,6 +269,7 @@ focus_tree = {
 		ai_will_do = {
 			factor = 50
 			modifier = { factor = 3 is_historical_focus_on = yes }
+			modifier = { factor = 5 ms98_nato_ai_keep_regime = yes }
 		}
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		completion_reward = {
@@ -369,9 +382,13 @@ focus_tree = {
 		prerequisite = { focus = ITA_ms98_rome_crossroads }
 		mutually_exclusive = { focus = ITA_ms98_republican_consensus focus = ITA_ms98_bologna_red_surge }
 		cost = 6
+		available = {
+			NOT = { ms98_nato_ai_keep_regime = yes }
+		}
 		ai_will_do = {
 			factor = 40
 			modifier = { factor = 0.2 is_historical_focus_on = yes }
+			modifier = { factor = 0 ms98_nato_ai_keep_regime = yes }
 		}
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		completion_reward = {
@@ -387,7 +404,13 @@ focus_tree = {
 		y = 6
 		prerequisite = { focus = ITA_ms98_new_rome_awakening }
 		cost = 7
-		ai_will_do = { factor = 55 }
+		available = {
+			NOT = { ms98_nato_ai_keep_regime = yes }
+		}
+		ai_will_do = {
+			factor = 55
+			modifier = { factor = 0 ms98_nato_ai_keep_regime = yes }
+		}
 		search_filters = { FOCUS_FILTER_INDUSTRY }
 		completion_reward = {
 			add_popularity = { ideology = fascism popularity = 0.18 }
@@ -524,9 +547,13 @@ focus_tree = {
 		prerequisite = { focus = ITA_ms98_rome_crossroads }
 		mutually_exclusive = { focus = ITA_ms98_republican_consensus focus = ITA_ms98_new_rome_awakening }
 		cost = 6
+		available = {
+			NOT = { ms98_nato_ai_keep_regime = yes }
+		}
 		ai_will_do = {
 			factor = 35
 			modifier = { factor = 0.1 is_historical_focus_on = yes }
+			modifier = { factor = 0 ms98_nato_ai_keep_regime = yes }
 		}
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		completion_reward = {
@@ -542,7 +569,13 @@ focus_tree = {
 		y = 6
 		prerequisite = { focus = ITA_ms98_bologna_red_surge }
 		cost = 7
-		ai_will_do = { factor = 55 }
+		available = {
+			NOT = { ms98_nato_ai_keep_regime = yes }
+		}
+		ai_will_do = {
+			factor = 55
+			modifier = { factor = 0 ms98_nato_ai_keep_regime = yes }
+		}
 		search_filters = { FOCUS_FILTER_INDUSTRY }
 		completion_reward = {
 			add_popularity = { ideology = communism popularity = 0.18 }
@@ -597,6 +630,9 @@ focus_tree = {
 		search_filters = { FOCUS_FILTER_INDUSTRY }
 		completion_reward = {
 			157 = { add_extra_state_shared_building_slots = 3 add_building_construction = { type = dockyard level = 2 instant_build = yes } }
+			# MS98_ORIG_BUFFED
+			navy_experience = 30
+			add_equipment_to_stockpile = { type = convoy amount = 80 producer = ITA }
 		}
 	}
 
@@ -612,6 +648,9 @@ focus_tree = {
 		completion_reward = {
 			add_manpower = 100000
 			army_experience = 30
+			# MS98_ORIG_BUFFED
+			add_equipment_to_stockpile = { type = infantry_equipment amount = 5000 producer = ITA }
+			add_equipment_to_stockpile = { type = support_equipment amount = 400 producer = ITA }
 		}
 	}
 
@@ -630,4 +669,500 @@ focus_tree = {
 			set_country_flag = ms98_ita_can_form_new_rome
 		}
 	}
+
+	# === MS98_EURO_FOCUS_EXP_START ===
+	focus = {
+		id = ITA_ms98_exp_euro_fiscal_pact
+		icon = GFX_ms98_focus_exp_ita_econ
+		x = 20
+		y = 0
+		cost = 5
+		ai_will_do = { factor = 12 }
+		completion_reward = {
+			add_political_power = 80
+			add_stability = 0.04
+			159 = { add_extra_state_shared_building_slots = 2 add_building_construction = { type = industrial_complex level = 2 instant_build = yes } if = { limit = { free_building_slots = { building = ms98_economic_zone size > 0 include_locked = yes } } add_building_construction = { type = ms98_economic_zone level = 1 instant_build = yes } } }
+			add_to_variable = { ms98_treasury = 40 }
+			ms98_econ_recalculate = yes
+		}
+	}
+	focus = {
+		id = ITA_ms98_exp_piazza_affari_credit
+		icon = GFX_ms98_focus_exp_ita_digital
+		x = 18
+		y = 1
+		cost = 5
+		prerequisite = { focus = ITA_ms98_exp_euro_fiscal_pact }
+		mutually_exclusive = { focus = ITA_ms98_exp_tav_highspeed_spine }
+		ai_will_do = { factor = 12 }
+		completion_reward = {
+			add_political_power = 60
+			add_tech_bonus = { name = ITA_ms98_exp_piazza_affari_credit bonus = 0.75 uses = 2 category = electronics }
+			159 = { add_extra_state_shared_building_slots = 1 add_building_construction = { type = ms98_data_center level = 1 instant_build = yes } add_building_construction = { type = industrial_complex level = 1 instant_build = yes } }
+			ms98_step_up_tradereg_law = yes
+		}
+	}
+	focus = {
+		id = ITA_ms98_exp_tav_highspeed_spine
+		icon = GFX_ms98_focus_exp_ita_industry
+		x = 22
+		y = 1
+		cost = 5
+		prerequisite = { focus = ITA_ms98_exp_euro_fiscal_pact }
+		mutually_exclusive = { focus = ITA_ms98_exp_piazza_affari_credit }
+		ai_will_do = { factor = 12 }
+		completion_reward = {
+			add_political_power = 60
+			add_tech_bonus = { name = ITA_ms98_exp_tav_highspeed_spine bonus = 0.75 uses = 2 category = industry }
+			161 = { add_extra_state_shared_building_slots = 3 add_building_construction = { type = arms_factory level = 2 instant_build = yes } }
+		}
+	}
+	focus = {
+		id = ITA_ms98_exp_fastweb_fiber_backbone
+		icon = GFX_ms98_focus_exp_ita_rail
+		x = 18
+		y = 2
+		cost = 5
+		prerequisite = { focus = ITA_ms98_exp_piazza_affari_credit }
+		ai_will_do = { factor = 12 }
+		completion_reward = {
+			159 = { if = { limit = { free_building_slots = { building = infrastructure size > 0 } } add_building_construction = { type = infrastructure level = 2 instant_build = yes } } add_extra_state_shared_building_slots = 2 add_building_construction = { type = industrial_complex level = 2 instant_build = yes } }
+		}
+	}
+	focus = {
+		id = ITA_ms98_exp_eni_enel_energy_reform
+		icon = GFX_ms98_focus_exp_ita_digital
+		x = 20
+		y = 2
+		cost = 5
+		prerequisite = { focus = ITA_ms98_exp_piazza_affari_credit focus = ITA_ms98_exp_tav_highspeed_spine }
+		ai_will_do = { factor = 12 }
+		completion_reward = {
+			add_tech_bonus = { name = ITA_ms98_exp_eni_enel_energy_reform bonus = 1.0 uses = 2 category = electronics }
+			117 = { add_extra_state_shared_building_slots = 2 add_building_construction = { type = ms98_wafer_fab level = 1 instant_build = yes } add_building_construction = { type = industrial_complex level = 1 instant_build = yes } }
+			ms98_step_up_edu_law = yes
+		}
+	}
+	focus = {
+		id = ITA_ms98_exp_stm_catania_fabs
+		icon = GFX_ms98_focus_exp_ita_energy
+		x = 22
+		y = 2
+		cost = 6
+		prerequisite = { focus = ITA_ms98_exp_tav_highspeed_spine }
+		ai_will_do = { factor = 12 }
+		completion_reward = {
+			115 = { add_extra_state_shared_building_slots = 2 add_building_construction = { type = industrial_complex level = 2 instant_build = yes } add_resource = { type = steel amount = 14 } add_resource = { type = oil amount = 6 } }
+			add_fuel = 25000
+		}
+	}
+	focus = {
+		id = ITA_ms98_exp_gioia_venice_gateways
+		icon = GFX_ms98_focus_exp_ita_bank
+		x = 19
+		y = 3
+		cost = 5
+		prerequisite = { focus = ITA_ms98_exp_fastweb_fiber_backbone focus = ITA_ms98_exp_eni_enel_energy_reform }
+		ai_will_do = { factor = 12 }
+		completion_reward = {
+			add_stability = 0.06
+			add_political_power = 90
+			160 = { add_extra_state_shared_building_slots = 1 if = { limit = { free_building_slots = { building = ms98_tax_bureau size > 0 include_locked = yes } } add_building_construction = { type = ms98_tax_bureau level = 1 instant_build = yes } } add_building_construction = { type = industrial_complex level = 1 instant_build = yes } }
+			160 = { if = { limit = { free_building_slots = { building = ms98_free_trade_port size > 0 include_locked = yes } } add_building_construction = { type = ms98_free_trade_port level = 1 instant_build = yes } } }
+			ms98_econ_recalculate = yes
+		}
+	}
+	focus = {
+		id = ITA_ms98_exp_emilia_sme_districts
+		icon = GFX_ms98_focus_exp_ita_industry
+		x = 23
+		y = 3
+		cost = 5
+		prerequisite = { focus = ITA_ms98_exp_eni_enel_energy_reform focus = ITA_ms98_exp_stm_catania_fabs }
+		ai_will_do = { factor = 12 }
+		completion_reward = {
+			161 = { add_extra_state_shared_building_slots = 3 add_building_construction = { type = arms_factory level = 3 instant_build = yes } }
+			add_tech_bonus = { name = ITA_ms98_exp_emilia_sme_districts bonus = 0.75 uses = 2 category = industry }
+		}
+	}
+	focus = {
+		id = ITA_ms98_exp_cnr_politecnico_labs
+		icon = GFX_ms98_focus_exp_ita_science
+		x = 20
+		y = 4
+		cost = 8
+		prerequisite = { focus = ITA_ms98_exp_gioia_venice_gateways }
+		prerequisite = { focus = ITA_ms98_exp_emilia_sme_districts }
+		ai_will_do = { factor = 12 }
+		completion_reward = {
+			add_research_slot = 1
+			add_tech_bonus = { name = ITA_ms98_exp_cnr_politecnico_labs bonus = 0.75 uses = 2 category = electronics }
+			ms98_step_up_rd_law = yes
+		}
+	}
+	focus = {
+		id = ITA_ms98_exp_finmeccanica_civil_spin
+		icon = GFX_ms98_focus_exp_ita_econ
+		x = 23
+		y = 4
+		cost = 6
+		prerequisite = { focus = ITA_ms98_exp_emilia_sme_districts }
+		ai_will_do = { factor = 12 }
+		completion_reward = {
+			117 = { add_extra_state_shared_building_slots = 2 add_building_construction = { type = industrial_complex level = 2 instant_build = yes } add_resource = { type = aluminium amount = 12 } add_resource = { type = steel amount = 12 } }
+		}
+	}
+	focus = {
+		id = ITA_ms98_exp_new_economic_miracle
+		icon = GFX_ms98_focus_exp_ita_science
+		x = 21
+		y = 5
+		cost = 6
+		prerequisite = { focus = ITA_ms98_exp_cnr_politecnico_labs focus = ITA_ms98_exp_finmeccanica_civil_spin }
+		ai_will_do = { factor = 12 }
+		completion_reward = {
+			add_ideas = ms98_ita_exp_econ_powerhouse_idea
+			add_stability = 0.06
+			add_political_power = 100
+			117 = { if = { limit = { free_building_slots = { building = ms98_economic_zone size > 1 include_locked = yes } } add_building_construction = { type = ms98_economic_zone level = 2 instant_build = yes } } else_if = { limit = { free_building_slots = { building = ms98_economic_zone size > 0 include_locked = yes } } add_building_construction = { type = ms98_economic_zone level = 1 instant_build = yes } } }
+			add_to_variable = { ms98_treasury = 80 }
+			ms98_step_up_corruption_law = yes
+		}
+	}
+	focus = {
+		id = ITA_ms98_exp_sismi_cyber_watch
+		icon = GFX_ms98_focus_exp_ita_c4isr
+		x = 23
+		y = 6
+		cost = 5
+		prerequisite = { focus = ITA_ms98_exp_new_economic_miracle }
+		ai_will_do = { factor = 12 }
+		completion_reward = {
+			add_political_power = 85
+			add_tech_bonus = { name = ITA_ms98_exp_sismi_cyber_watch bonus = 0.75 uses = 2 category = electronics }
+			add_to_variable = { ms98_ita_ops_index = 8 }
+			clamp_variable = { var = ms98_ita_ops_index min = 0 max = 100 }
+		}
+	}
+	focus = {
+		id = ITA_ms98_exp_med_trade_naples_hub
+		icon = GFX_ms98_focus_exp_ita_bank
+		x = 21
+		y = 7
+		cost = 5
+		prerequisite = { focus = ITA_ms98_exp_sismi_cyber_watch }
+		ai_will_do = { factor = 12 }
+		completion_reward = {
+			add_political_power = 80
+			add_stability = 0.04
+			117 = { add_extra_state_shared_building_slots = 2 add_building_construction = { type = industrial_complex level = 2 instant_build = yes } if = { limit = { free_building_slots = { building = ms98_state_bank size > 0 include_locked = yes } } add_building_construction = { type = ms98_state_bank level = 1 instant_build = yes } } }
+			subtract_from_variable = { ms98_debt = 40 }
+			clamp_variable = { var = ms98_debt min = 0 }
+			ms98_econ_recalculate = yes
+		}
+	}
+	focus = {
+		id = ITA_ms98_exp_protezione_civile_reform
+		icon = GFX_ms98_focus_exp_ita_war
+		x = 25
+		y = 7
+		cost = 5
+		prerequisite = { focus = ITA_ms98_exp_sismi_cyber_watch }
+		ai_will_do = { factor = 12 }
+		completion_reward = {
+			add_war_support = 0.08
+			add_manpower = 85000
+			add_stability = 0.04
+			add_equipment_to_stockpile = { type = support_equipment amount = 350 producer = ITA }
+		}
+	}
+	focus = {
+		id = ITA_ms98_exp_resilient_republic_health
+		icon = GFX_ms98_focus_exp_ita_econ
+		x = 23
+		y = 8
+		cost = 5
+		prerequisite = { focus = ITA_ms98_exp_med_trade_naples_hub }
+		prerequisite = { focus = ITA_ms98_exp_protezione_civile_reform }
+		ai_will_do = { factor = 12 }
+		completion_reward = {
+			add_ideas = ms98_ita_exp_resilience_idea
+			add_stability = 0.08
+			add_war_support = 0.06
+			add_command_power = 45
+			ms98_step_up_health_law = yes
+			ms98_step_up_socsec_law = yes
+		}
+	}
+	focus = {
+		id = ITA_ms98_exp_libro_bianco_2002
+		icon = GFX_ms98_focus_exp_ita_review
+		x = 29
+		y = 0
+		cost = 5
+		ai_will_do = { factor = 12 }
+		completion_reward = {
+			army_experience = 35
+			navy_experience = 25
+			air_experience = 25
+			add_command_power = 40
+			add_doctrine_cost_reduction = { name = ITA_ms98_exp_libro_bianco_2002 cost_reduction = 0.5 uses = 1 category = land_doctrine }
+		}
+	}
+	focus = {
+		id = ITA_ms98_exp_ariete_c1_upgrade
+		icon = GFX_ms98_focus_exp_ita_armor
+		x = 27
+		y = 1
+		cost = 6
+		prerequisite = { focus = ITA_ms98_exp_libro_bianco_2002 }
+		mutually_exclusive = { focus = ITA_ms98_exp_cavour_carrier_keel }
+		ai_will_do = { factor = 12 }
+		completion_reward = {
+			army_experience = 30
+			add_tech_bonus = { name = ITA_ms98_exp_ariete_c1_upgrade bonus = 1.0 uses = 2 category = armor }
+			158 = { add_extra_state_shared_building_slots = 2 add_building_construction = { type = arms_factory level = 2 instant_build = yes } }
+			add_ideas = ms98_ita_doc_armor_idea
+		}
+	}
+	focus = {
+		id = ITA_ms98_exp_cavour_carrier_keel
+		icon = GFX_ms98_focus_exp_ita_navy
+		x = 31
+		y = 1
+		cost = 6
+		prerequisite = { focus = ITA_ms98_exp_libro_bianco_2002 }
+		mutually_exclusive = { focus = ITA_ms98_exp_ariete_c1_upgrade }
+		ai_will_do = { factor = 12 }
+		completion_reward = {
+			navy_experience = 35
+			160 = { add_extra_state_shared_building_slots = 3 add_building_construction = { type = dockyard level = 3 instant_build = yes } }
+			add_ideas = ms98_ita_doc_mare_idea
+		}
+	}
+	focus = {
+		id = ITA_ms98_exp_dardo_freccia_mech
+		icon = GFX_ms98_focus_exp_ita_ifv
+		x = 26
+		y = 2
+		cost = 5
+		prerequisite = { focus = ITA_ms98_exp_ariete_c1_upgrade }
+		ai_will_do = { factor = 12 }
+		completion_reward = {
+			add_tech_bonus = { name = ITA_ms98_exp_dardo_freccia_mech bonus = 1.0 uses = 2 category = artillery }
+			add_equipment_to_stockpile = { type = artillery_equipment amount = 380 producer = ITA }
+			add_equipment_to_stockpile = { type = motorized_equipment amount = 300 producer = ITA }
+		}
+	}
+	focus = {
+		id = ITA_ms98_exp_typhoon_f2000a_wing
+		icon = GFX_ms98_focus_exp_ita_air
+		x = 29
+		y = 2
+		cost = 6
+		prerequisite = { focus = ITA_ms98_exp_ariete_c1_upgrade focus = ITA_ms98_exp_cavour_carrier_keel }
+		ai_will_do = { factor = 12 }
+		completion_reward = {
+			air_experience = 35
+			add_tech_bonus = { name = ITA_ms98_exp_typhoon_f2000a_wing bonus = 1.0 uses = 2 category = light_air }
+			158 = { if = { limit = { free_building_slots = { building = air_base size > 0 } } add_building_construction = { type = air_base level = 3 instant_build = yes } } add_extra_state_shared_building_slots = 1 add_building_construction = { type = arms_factory level = 1 instant_build = yes } }
+		}
+	}
+	focus = {
+		id = ITA_ms98_exp_horizon_fremm_escorts
+		icon = GFX_ms98_focus_exp_ita_sub
+		x = 32
+		y = 2
+		cost = 5
+		prerequisite = { focus = ITA_ms98_exp_cavour_carrier_keel }
+		ai_will_do = { factor = 12 }
+		completion_reward = {
+			navy_experience = 30
+			add_tech_bonus = { name = ITA_ms98_exp_horizon_fremm_escorts bonus = 1.0 uses = 2 category = ss_tech }
+			117 = { add_extra_state_shared_building_slots = 1 add_building_construction = { type = dockyard level = 1 instant_build = yes } }
+		}
+	}
+	focus = {
+		id = ITA_ms98_exp_pzh2000_license_line
+		icon = GFX_ms98_focus_exp_ita_artillery
+		x = 27
+		y = 3
+		cost = 5
+		prerequisite = { focus = ITA_ms98_exp_dardo_freccia_mech }
+		ai_will_do = { factor = 12 }
+		completion_reward = {
+			add_command_power = 45
+			add_tech_bonus = { name = ITA_ms98_exp_pzh2000_license_line bonus = 1.0 uses = 2 category = infantry_weapons }
+			add_equipment_to_stockpile = { type = infantry_equipment amount = 5000 producer = ITA }
+			add_equipment_to_stockpile = { type = support_equipment amount = 450 producer = ITA }
+		}
+	}
+	focus = {
+		id = ITA_ms98_exp_tornado_mlu_strike
+		icon = GFX_ms98_focus_exp_ita_airdef
+		x = 29
+		y = 3
+		cost = 5
+		prerequisite = { focus = ITA_ms98_exp_typhoon_f2000a_wing }
+		ai_will_do = { factor = 12 }
+		completion_reward = {
+			air_experience = 25
+			160 = { if = { limit = { free_building_slots = { building = radar_station size > 0 } } add_building_construction = { type = radar_station level = 2 instant_build = yes } } if = { limit = { free_building_slots = { building = anti_air_building size > 0 } } add_building_construction = { type = anti_air_building level = 3 instant_build = yes } } }
+			add_equipment_to_stockpile = { type = anti_air_equipment amount = 280 producer = ITA }
+		}
+	}
+	focus = {
+		id = ITA_ms98_exp_todaro_u212_subs
+		icon = GFX_ms98_focus_exp_ita_destroyer
+		x = 31
+		y = 3
+		cost = 5
+		prerequisite = { focus = ITA_ms98_exp_horizon_fremm_escorts }
+		ai_will_do = { factor = 12 }
+		completion_reward = {
+			navy_experience = 30
+			add_doctrine_cost_reduction = { name = ITA_ms98_exp_todaro_u212_subs cost_reduction = 0.5 uses = 2 category = naval_doctrine }
+			add_equipment_to_stockpile = { type = convoy amount = 100 producer = ITA }
+		}
+	}
+	focus = {
+		id = ITA_ms98_exp_alpini_folgore_corps
+		icon = GFX_ms98_focus_exp_ita_commando
+		x = 26
+		y = 4
+		cost = 5
+		prerequisite = { focus = ITA_ms98_exp_pzh2000_license_line }
+		ai_will_do = { factor = 12 }
+		completion_reward = {
+			add_ideas = ms98_ita_exp_army_doctrine_idea
+			add_doctrine_cost_reduction = { name = ITA_ms98_exp_alpini_folgore_corps cost_reduction = 0.5 uses = 2 category = land_doctrine }
+			army_experience = 35
+			if = { limit = { NOT = { has_template = "亚平宁精锐快反旅" } } division_template = { name = "亚平宁精锐快反旅" regiments = { motorized = { x = 0 y = 0 } motorized = { x = 0 y = 1 } motorized = { x = 0 y = 2 } motorized = { x = 1 y = 0 } motorized = { x = 1 y = 1 } motorized = { x = 1 y = 2 } artillery_brigade = { x = 2 y = 0 } artillery_brigade = { x = 2 y = 1 } } support = { engineer = { x = 0 y = 0 } recon = { x = 0 y = 1 } signal_company = { x = 0 y = 2 } } } }
+			capital_scope = { create_unit = { division = "name = \"阿尔卑斯山地快反旅\" division_template = \"亚平宁精锐快反旅\" start_experience_factor = 0.65 start_equipment_factor = 1.0" owner = ITA } create_unit = { division = "name = \"闪电空降突击旅\" division_template = \"亚平宁精锐快反旅\" start_experience_factor = 0.65 start_equipment_factor = 1.0" owner = ITA } }
+		}
+	}
+	focus = {
+		id = ITA_ms98_exp_c27j_kc767_airlift
+		icon = GFX_ms98_focus_exp_ita_strike
+		x = 29
+		y = 4
+		cost = 5
+		prerequisite = { focus = ITA_ms98_exp_tornado_mlu_strike }
+		ai_will_do = { factor = 12 }
+		completion_reward = {
+			air_experience = 35
+			add_doctrine_cost_reduction = { name = ITA_ms98_exp_c27j_kc767_airlift cost_reduction = 0.5 uses = 2 category = air_doctrine }
+			add_tech_bonus = { name = ITA_ms98_exp_c27j_kc767_airlift bonus = 0.75 uses = 2 category = medium_air }
+		}
+	}
+	focus = {
+		id = ITA_ms98_exp_sicral_forza_nec
+		icon = GFX_ms98_focus_exp_ita_c4isr
+		x = 29
+		y = 5
+		cost = 6
+		prerequisite = { focus = ITA_ms98_exp_c27j_kc767_airlift }
+		prerequisite = { focus = ITA_ms98_exp_alpini_folgore_corps focus = ITA_ms98_exp_todaro_u212_subs }
+		ai_will_do = { factor = 12 }
+		completion_reward = {
+			add_ideas = ms98_ita_exp_joint_c4isr_idea
+			159 = { add_extra_state_shared_building_slots = 1 add_building_construction = { type = ms98_c4isr_node level = 1 instant_build = yes } }
+			add_command_power = 50
+			every_army_leader = { add_planning = 1 add_logistics = 1 }
+			add_to_variable = { ms98_ita_ops_index = 15 }
+			clamp_variable = { var = ms98_ita_ops_index min = 0 max = 100 }
+		}
+	}
+	focus = {
+		id = ITA_ms98_exp_post2001_readiness
+		icon = GFX_ms98_focus_exp_ita_war
+		x = 10
+		y = 12
+		cost = 5
+		allow_branch = {
+			OR = {
+				has_global_flag = ms98_fsbj_war_started
+				has_war = yes
+				date > 2001.1.1
+			}
+		}
+		ai_will_do = { factor = 12 }
+		completion_reward = {
+			add_war_support = 0.12
+			add_command_power = 50
+			army_experience = 30
+			add_manpower = 60000
+		}
+	}
+	focus = {
+		id = ITA_ms98_exp_finmeccanica_surge
+		icon = GFX_ms98_focus_exp_ita_industry
+		x = 7
+		y = 13
+		cost = 6
+		prerequisite = { focus = ITA_ms98_exp_post2001_readiness }
+		ai_will_do = { factor = 12 }
+		completion_reward = {
+			158 = { add_extra_state_shared_building_slots = 3 add_building_construction = { type = arms_factory level = 3 instant_build = yes } }
+			add_tech_bonus = { name = ITA_ms98_exp_finmeccanica_surge bonus = 0.75 uses = 2 category = industry }
+		}
+	}
+	focus = {
+		id = ITA_ms98_exp_carabinieri_reserve_call
+		icon = GFX_ms98_focus_exp_ita_war
+		x = 13
+		y = 13
+		cost = 5
+		prerequisite = { focus = ITA_ms98_exp_post2001_readiness }
+		ai_will_do = { factor = 12 }
+		completion_reward = {
+			add_manpower = 150000
+			add_equipment_to_stockpile = { type = infantry_equipment amount = 6000 producer = ITA }
+			add_equipment_to_stockpile = { type = support_equipment amount = 600 producer = ITA }
+			add_equipment_to_stockpile = { type = motorized_equipment amount = 400 producer = ITA }
+		}
+	}
+	focus = {
+		id = ITA_ms98_exp_spada_sampt_shield
+		icon = GFX_ms98_focus_exp_ita_airdef
+		x = 9
+		y = 14
+		cost = 5
+		prerequisite = { focus = ITA_ms98_exp_finmeccanica_surge }
+		ai_will_do = { factor = 12 }
+		completion_reward = {
+			162 = { if = { limit = { free_building_slots = { building = anti_air_building size > 0 } } add_building_construction = { type = anti_air_building level = 3 instant_build = yes } } if = { limit = { free_building_slots = { building = radar_station size > 0 } } add_building_construction = { type = radar_station level = 2 instant_build = yes } } }
+			add_equipment_to_stockpile = { type = anti_air_equipment amount = 350 producer = ITA }
+		}
+	}
+	focus = {
+		id = ITA_ms98_exp_strait_sicily_corps
+		icon = GFX_ms98_focus_exp_ita_armor
+		x = 11
+		y = 14
+		cost = 5
+		prerequisite = { focus = ITA_ms98_exp_carabinieri_reserve_call }
+		ai_will_do = { factor = 12 }
+		completion_reward = {
+			army_experience = 45
+			add_doctrine_cost_reduction = { name = ITA_ms98_exp_strait_sicily_corps cost_reduction = 0.5 uses = 2 category = land_doctrine }
+			add_equipment_to_stockpile = { type = artillery_equipment amount = 450 producer = ITA }
+		}
+	}
+	focus = {
+		id = ITA_ms98_exp_shield_of_republic
+		icon = GFX_ms98_focus_exp_ita_review
+		x = 10
+		y = 15
+		cost = 6
+		prerequisite = { focus = ITA_ms98_exp_spada_sampt_shield }
+		prerequisite = { focus = ITA_ms98_exp_strait_sicily_corps }
+		ai_will_do = { factor = 12 }
+		completion_reward = {
+			add_ideas = ms98_ita_exp_war_resolve_idea
+			add_war_support = 0.10
+			add_political_power = 100
+		}
+	}
+	# === MS98_EURO_FOCUS_EXP_END ===
 }

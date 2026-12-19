@@ -1770,7 +1770,13 @@ ms98_trigger_war2_final_victory = {
 				set_variable = { var = global.ms98_pw2_corps_count value = 0 }
 			}
 			country_event = { id = ms98_pw2_corps.1 days = 3 }
+			if = {
+				limit = { NOT = { has_global_flag = ms98_w1_choice_fired } }
+				set_global_flag = ms98_w1_choice_fired
+				country_event = { id = ms98_w1.1 days = 5 }
+			}
 		}
+		ms98_usa_war2_defeat_third_party_takeover = yes
 		every_country = {
 			limit = { OR = { tag = PRC tag = USA tag = SOV tag = ENG tag = FRA tag = GER tag = JAP tag = KOR tag = CHI tag = PRK } }
 			mark_focus_tree_layout_dirty = yes

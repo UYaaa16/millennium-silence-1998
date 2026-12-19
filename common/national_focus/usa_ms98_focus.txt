@@ -2103,4 +2103,501 @@ focus_tree = {
 			custom_effect_tooltip = ms98_fe_ga_all_minus_10_tt
 		}
 	}
+
+	# ==========================================================
+	# EXPANSION III: W1 HOMELAND DEFENSE & WW3 BRANCH (x=8..22, y=23..29)
+	# ==========================================================
+	focus = {
+		id = USA_ms98_w1_pacific_perimeter_alarm
+		icon = GFX_ms98_focus_usa_fsbj_pacific_cmd
+		allow_branch = {
+			has_global_flag = ms98_w1_route_active
+		}
+		x = 15
+		y = 23
+		cost = 3
+		ai_will_do = { factor = 100 }
+		available = { always = yes }
+		bypass = {  }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_WAR_SUPPORT }
+		completion_reward = {
+			add_political_power = 100
+			add_war_support = 0.12
+			if = {
+				limit = { NOT = { has_idea = ms98_usa_w1_homeland_alert_idea } }
+				add_ideas = ms98_usa_w1_homeland_alert_idea
+			}
+		}
+	}
+
+	focus = {
+		id = USA_ms98_w1_fortress_hawaii_aleutians
+		icon = GFX_ms98_focus_usa_pacific_pivot_forward_bases
+		prerequisite = { focus = USA_ms98_w1_pacific_perimeter_alarm }
+		x = 9
+		y = 24
+		cost = 4
+		ai_will_do = { factor = 95 }
+		available = { always = yes }
+		bypass = {  }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_MANPOWER FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			if = {
+				limit = { controls_state = 629 }
+				629 = {
+					add_building_construction = { type = coastal_bunker province = 4180 level = 3 instant_build = yes }
+					add_building_construction = { type = air_base level = 3 instant_build = yes }
+					add_building_construction = { type = anti_air_building level = 2 instant_build = yes }
+				}
+			}
+			if = {
+				limit = { controls_state = 631 }
+				631 = {
+					add_building_construction = { type = coastal_bunker province = 13052 level = 2 instant_build = yes }
+					add_building_construction = { type = air_base level = 2 instant_build = yes }
+				}
+			}
+			if = {
+				limit = { controls_state = 463 }
+				463 = {
+					add_building_construction = { type = coastal_bunker province = 13091 level = 2 instant_build = yes }
+					add_building_construction = { type = air_base level = 2 instant_build = yes }
+				}
+			}
+			ms98_w1_ensure_usa_templates = yes
+			if = {
+				limit = { controls_state = 629 }
+				629 = {
+					create_unit = { division = "name = \"珍珠港陆战守备第1旅\" division_template = \"北约海军陆战旅\" start_experience_factor = 0.45" owner = USA }
+					create_unit = { division = "name = \"珍珠港陆战守备第2旅\" division_template = \"北约海军陆战旅\" start_experience_factor = 0.45" owner = USA }
+				}
+			}
+			else = {
+				capital_scope = {
+					create_unit = { division = "name = \"珍珠港陆战守备第1旅\" division_template = \"北约海军陆战旅\" start_experience_factor = 0.45" owner = USA }
+					create_unit = { division = "name = \"珍珠港陆战守备第2旅\" division_template = \"北约海军陆战旅\" start_experience_factor = 0.45" owner = USA }
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = USA_ms98_w1_west_coast_atlantic_wall
+		icon = GFX_ms98_focus_usa_homeland_fortress_act
+		prerequisite = { focus = USA_ms98_w1_pacific_perimeter_alarm }
+		x = 15
+		y = 24
+		cost = 4
+		ai_will_do = { factor = 95 }
+		available = { always = yes }
+		bypass = {  }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			if = {
+				limit = { controls_state = 378 }
+				378 = {
+					add_building_construction = { type = coastal_bunker province = 9671 level = 4 instant_build = yes }
+					add_building_construction = { type = coastal_bunker province = 9814 level = 4 instant_build = yes }
+					add_building_construction = { type = radar_station level = 2 instant_build = yes }
+					add_building_construction = { type = anti_air_building level = 2 instant_build = yes }
+				}
+			}
+			if = {
+				limit = { controls_state = 385 }
+				385 = {
+					add_building_construction = { type = coastal_bunker province = 12211 level = 3 instant_build = yes }
+					add_building_construction = { type = anti_air_building level = 2 instant_build = yes }
+				}
+			}
+			if = {
+				limit = { controls_state = 386 }
+				386 = {
+					add_building_construction = { type = coastal_bunker province = 7315 level = 4 instant_build = yes }
+					add_building_construction = { type = radar_station level = 2 instant_build = yes }
+				}
+			}
+			if = {
+				limit = { NOT = { has_idea = ms98_usa_w1_coastal_bastion_idea } }
+				add_ideas = ms98_usa_w1_coastal_bastion_idea
+			}
+		}
+	}
+
+	focus = {
+		id = USA_ms98_w1_emergency_shipyard_act
+		icon = GFX_ms98_focus_usa_iw_shipyard
+		prerequisite = { focus = USA_ms98_w1_pacific_perimeter_alarm }
+		x = 21
+		y = 24
+		cost = 4
+		ai_will_do = { factor = 90 }
+		available = { always = yes }
+		bypass = {  }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_NAVY_XP }
+		completion_reward = {
+			random_owned_controlled_state = {
+				limit = { is_coastal = yes is_core_of = USA }
+				add_extra_state_shared_building_slots = 3
+				add_building_construction = { type = dockyard level = 3 instant_build = yes }
+			}
+			random_owned_controlled_state = {
+				limit = { is_coastal = yes is_core_of = USA }
+				add_extra_state_shared_building_slots = 3
+				add_building_construction = { type = dockyard level = 3 instant_build = yes }
+			}
+			add_equipment_to_stockpile = { type = convoy_1 amount = 250 producer = USA }
+			if = {
+				limit = { NOT = { has_idea = ms98_usa_w1_shipyard_surge_idea } }
+				add_ideas = ms98_usa_w1_shipyard_surge_idea
+			}
+		}
+	}
+
+	focus = {
+		id = USA_ms98_w1_norad_continental_shield
+		icon = GFX_ms98_focus_usa_stealth_air_dominance
+		prerequisite = { focus = USA_ms98_w1_fortress_hawaii_aleutians }
+		prerequisite = { focus = USA_ms98_w1_west_coast_atlantic_wall }
+		x = 8
+		y = 25
+		cost = 4
+		ai_will_do = { factor = 90 }
+		available = { always = yes }
+		bypass = {  }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_AIR_XP }
+		completion_reward = {
+			add_ideas = ms98_usa_w1_norad_shield_idea
+			air_experience = 50
+		}
+	}
+
+	focus = {
+		id = USA_ms98_w1_national_guard_callup
+		icon = GFX_ms98_focus_usa_executive_bipartisan_mandate
+		prerequisite = { focus = USA_ms98_w1_west_coast_atlantic_wall }
+		x = 13
+		y = 25
+		cost = 4
+		ai_will_do = { factor = 95 }
+		available = { always = yes }
+		bypass = {  }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_MANPOWER }
+		completion_reward = {
+			add_manpower = 600000
+			ms98_w1_ensure_usa_templates = yes
+			capital_scope = {
+				create_unit = { division = "name = \"国民警卫队第1防卫师\" division_template = \"北约步兵师\" start_experience_factor = 0.3" owner = USA }
+				create_unit = { division = "name = \"国民警卫队第2防卫师\" division_template = \"北约步兵师\" start_experience_factor = 0.3" owner = USA }
+				create_unit = { division = "name = \"国民警卫队第3防卫师\" division_template = \"北约步兵师\" start_experience_factor = 0.3" owner = USA }
+				create_unit = { division = "name = \"国民警卫队第4防卫师\" division_template = \"北约步兵师\" start_experience_factor = 0.3" owner = USA }
+				create_unit = { division = "name = \"国民警卫队第5防卫师\" division_template = \"北约步兵师\" start_experience_factor = 0.3" owner = USA }
+				create_unit = { division = "name = \"国民警卫队第6防卫师\" division_template = \"北约步兵师\" start_experience_factor = 0.3" owner = USA }
+			}
+		}
+	}
+
+	focus = {
+		id = USA_ms98_w1_rust_belt_total_war
+		icon = GFX_ms98_focus_usa_rust_belt_defense_contracts
+		prerequisite = { focus = USA_ms98_w1_west_coast_atlantic_wall }
+		prerequisite = { focus = USA_ms98_w1_emergency_shipyard_act }
+		x = 18
+		y = 25
+		cost = 4
+		ai_will_do = { factor = 95 }
+		available = { always = yes }
+		bypass = {  }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			if = {
+				limit = { controls_state = 393 }
+				393 = {
+					add_extra_state_shared_building_slots = 2
+					add_building_construction = { type = arms_factory level = 2 instant_build = yes }
+				}
+			}
+			if = {
+				limit = { controls_state = 395 }
+				395 = {
+					add_extra_state_shared_building_slots = 2
+					add_building_construction = { type = arms_factory level = 2 instant_build = yes }
+				}
+			}
+			if = {
+				limit = { controls_state = 375 }
+				375 = {
+					add_extra_state_shared_building_slots = 2
+					add_building_construction = { type = arms_factory level = 2 instant_build = yes }
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = USA_ms98_w1_silicon_valley_ew_counter
+		icon = GFX_ms98_focus_usa_silicon_valley_defense_nexus
+		prerequisite = { focus = USA_ms98_w1_emergency_shipyard_act }
+		x = 22
+		y = 25
+		cost = 4
+		ai_will_do = { factor = 90 }
+		available = { always = yes }
+		bypass = {  }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		completion_reward = {
+			add_ideas = ms98_usa_w1_ew_counter_idea
+			add_tech_bonus = { name = usa_w1_elec bonus = 1.0 uses = 2 category = electronics }
+		}
+	}
+
+	focus = {
+		id = USA_ms98_w1_doctrine_fortress_america
+		icon = GFX_ms98_focus_usa_digitized_heavy_divisions
+		prerequisite = { focus = USA_ms98_w1_norad_continental_shield }
+		prerequisite = { focus = USA_ms98_w1_national_guard_callup }
+		mutually_exclusive = { focus = USA_ms98_w1_doctrine_pacific_counterarmada }
+		x = 11
+		y = 26
+		cost = 4
+		ai_will_do = { factor = 60 }
+		available = { always = yes }
+		bypass = {  }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_MANPOWER FOCUS_FILTER_ARMY_XP }
+		completion_reward = {
+			add_ideas = ms98_usa_w1_fortress_america_idea
+			ms98_w1_ensure_usa_templates = yes
+			capital_scope = {
+				create_unit = { division = "name = \"本土堡垒重装第1师\" division_template = \"北约重装机械化师\" start_experience_factor = 0.5" owner = USA }
+				create_unit = { division = "name = \"本土堡垒重装第2师\" division_template = \"北约重装机械化师\" start_experience_factor = 0.5" owner = USA }
+				create_unit = { division = "name = \"本土堡垒重装第3师\" division_template = \"北约重装机械化师\" start_experience_factor = 0.5" owner = USA }
+				create_unit = { division = "name = \"本土堡垒重装第4师\" division_template = \"北约重装机械化师\" start_experience_factor = 0.5" owner = USA }
+			}
+		}
+	}
+
+	focus = {
+		id = USA_ms98_w1_doctrine_pacific_counterarmada
+		icon = GFX_ms98_focus_usa_carrier_strike_transformation
+		prerequisite = { focus = USA_ms98_w1_rust_belt_total_war }
+		prerequisite = { focus = USA_ms98_w1_silicon_valley_ew_counter }
+		mutually_exclusive = { focus = USA_ms98_w1_doctrine_fortress_america }
+		x = 19
+		y = 26
+		cost = 4
+		ai_will_do = { factor = 40 }
+		available = { always = yes }
+		bypass = {  }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_NAVY_XP FOCUS_FILTER_AIR_XP }
+		completion_reward = {
+			add_ideas = ms98_usa_w1_pacific_counterarmada_idea
+			navy_experience = 60
+		}
+	}
+
+	focus = {
+		id = USA_ms98_w1_rockies_strategic_redoubt
+		icon = GFX_ms98_focus_usa_fsbj_analog_fallback
+		prerequisite = { focus = USA_ms98_w1_doctrine_fortress_america }
+		x = 9
+		y = 27
+		cost = 4
+		ai_will_do = { factor = 90 }
+		available = { always = yes }
+		bypass = {  }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			every_state = {
+				limit = {
+					OR = { state = 379 state = 380 state = 382 state = 377 }
+					is_controlled_by = USA
+				}
+				add_building_construction = { type = infrastructure level = 2 instant_build = yes }
+				add_building_construction = { type = anti_air_building level = 1 instant_build = yes }
+			}
+			army_experience = 40
+		}
+	}
+
+	focus = {
+		id = USA_ms98_w1_citizen_militia_resistance
+		icon = GFX_ms98_focus_usa_iw_gi_bill
+		prerequisite = { focus = USA_ms98_w1_doctrine_fortress_america focus = USA_ms98_w1_doctrine_pacific_counterarmada }
+		x = 13
+		y = 27
+		cost = 4
+		ai_will_do = { factor = 95 }
+		available = { always = yes }
+		bypass = {  }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_MANPOWER }
+		completion_reward = {
+			add_manpower = 400000
+			add_ideas = ms98_usa_w1_militia_resistance_idea
+			ms98_w1_ensure_usa_templates = yes
+			capital_scope = {
+				create_unit = { division = "name = \"自由民兵快反第1旅\" division_template = \"北约摩托化步兵旅\" start_experience_factor = 0.3" owner = USA }
+				create_unit = { division = "name = \"自由民兵快反第2旅\" division_template = \"北约摩托化步兵旅\" start_experience_factor = 0.3" owner = USA }
+				create_unit = { division = "name = \"自由民兵快反第3旅\" division_template = \"北约摩托化步兵旅\" start_experience_factor = 0.3" owner = USA }
+				create_unit = { division = "name = \"自由民兵快反第4旅\" division_template = \"北约摩托化步兵旅\" start_experience_factor = 0.3" owner = USA }
+			}
+		}
+	}
+
+	focus = {
+		id = USA_ms98_w1_stealth_bomber_retaliation
+		icon = GFX_ms98_focus_usa_uncontested_spectrum
+		prerequisite = { focus = USA_ms98_w1_doctrine_fortress_america focus = USA_ms98_w1_doctrine_pacific_counterarmada }
+		x = 17
+		y = 27
+		cost = 4
+		ai_will_do = { factor = 90 }
+		available = { always = yes }
+		bypass = {  }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_AIR_XP FOCUS_FILTER_RESEARCH }
+		completion_reward = {
+			air_experience = 60
+			add_tech_bonus = { name = usa_w1_air bonus = 1.0 uses = 2 category = heavy_air category = cas_bomber }
+		}
+	}
+
+	focus = {
+		id = USA_ms98_w1_cut_transpacific_lifeline
+		icon = GFX_ms98_focus_usa_fsbj_spectrum_ops
+		prerequisite = { focus = USA_ms98_w1_doctrine_pacific_counterarmada }
+		x = 21
+		y = 27
+		cost = 4
+		ai_will_do = { factor = 90 }
+		available = { always = yes }
+		bypass = {  }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_NAVY_XP FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			random_owned_controlled_state = {
+				limit = { is_coastal = yes is_core_of = USA }
+				add_extra_state_shared_building_slots = 4
+				add_building_construction = { type = dockyard level = 4 instant_build = yes }
+			}
+			navy_experience = 60
+			add_tech_bonus = { name = usa_w1_sub bonus = 1.0 uses = 2 category = ss_tech }
+		}
+	}
+
+	focus = {
+		id = USA_ms98_w1_operation_liberty_counterstroke
+		icon = GFX_ms98_focus_usa_hyperpower_arsenal
+		prerequisite = { focus = USA_ms98_w1_rockies_strategic_redoubt focus = USA_ms98_w1_citizen_militia_resistance }
+		x = 12
+		y = 28
+		cost = 4
+		ai_will_do = { factor = 95 }
+		available = { always = yes }
+		bypass = {  }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_ARMY_XP FOCUS_FILTER_WAR_SUPPORT }
+		completion_reward = {
+			add_ideas = ms98_usa_w1_liberty_counterstroke_idea
+			army_experience = 80
+		}
+	}
+
+	focus = {
+		id = USA_ms98_w1_reclaim_pacific_chain
+		icon = GFX_ms98_focus_usa_fsbj_intervention
+		prerequisite = { focus = USA_ms98_w1_stealth_bomber_retaliation focus = USA_ms98_w1_cut_transpacific_lifeline }
+		x = 18
+		y = 28
+		cost = 4
+		ai_will_do = { factor = 95 }
+		available = { always = yes }
+		bypass = {  }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_ANNEXATION FOCUS_FILTER_NAVY_XP }
+		completion_reward = {
+			add_ideas = ms98_usa_w1_reclaim_pacific_idea
+			add_state_claim = 638
+			add_state_claim = 646
+			add_state_claim = 632
+			add_state_claim = 645
+		}
+	}
+
+	focus = {
+		id = USA_ms98_w1_republic_unbroken
+		icon = GFX_ms98_focus_usa_american_century_eve
+		prerequisite = { focus = USA_ms98_w1_operation_liberty_counterstroke }
+		prerequisite = { focus = USA_ms98_w1_reclaim_pacific_chain }
+		x = 15
+		y = 29
+		cost = 5
+		ai_will_do = { factor = 100 }
+		available = {
+			controls_state = 378
+			controls_state = 385
+			controls_state = 386
+			controls_state = 361
+			controls_state = 358
+			OR = {
+				NOT = { country_exists = PRC }
+				PRC = { has_capitulated = yes }
+				has_global_flag = ms98_war3_ended
+				AND = {
+					controls_state = 629
+					controls_state = 638
+				}
+			}
+		}
+		bypass = {  }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
+		completion_reward = {
+			ms98_w1_usa_victory_settlement = yes
+		}
+	}
 }

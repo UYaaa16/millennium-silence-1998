@@ -1,0 +1,89 @@
+on_actions = {
+	on_startup = {
+		effect = {
+			if = {
+				limit = {
+					country_exists = SPR
+					NOT = { SPR = { has_country_flag = ms98_spr_cw_init_done } }
+				}
+				SPR = {
+					set_country_flag = ms98_spr_cw_init_done
+					set_variable = { var = ms98_spr_autonomy_tension value = 35 }
+				}
+			}
+		}
+	}
+
+	on_monthly_SPR = {
+		effect = {
+			if = {
+				limit = {
+					NOT = { has_global_flag = ms98_spr_cw_started }
+					NOT = { has_country_flag = ms98_spr_cw_peacefully_resolved }
+				}
+				if = {
+					limit = {
+						date > 1998.5.1
+						NOT = { has_country_flag = ms98_spr_cw_ev1_fired }
+					}
+					set_country_flag = ms98_spr_cw_ev1_fired
+					country_event = { id = ms98_spr_cw.1 days = 2 }
+				}
+				else_if = {
+					limit = {
+						date > 1998.9.1
+						NOT = { has_country_flag = ms98_spr_cw_ev2_fired }
+					}
+					set_country_flag = ms98_spr_cw_ev2_fired
+					country_event = { id = ms98_spr_cw.2 days = 2 }
+				}
+				else_if = {
+					limit = {
+						NOT = { has_country_flag = ms98_spr_cw_ev3_fired }
+						NOT = { ms98_nato_ai_keep_regime = yes }
+						OR = {
+							check_variable = { var = ms98_spr_autonomy_tension value = 65 compare = greater_than_or_equals }
+							AND = {
+								date > 1999.2.1
+								check_variable = { var = ms98_spr_autonomy_tension value = 50 compare = greater_than_or_equals }
+							}
+						}
+					}
+					set_country_flag = ms98_spr_cw_ev3_fired
+					country_event = { id = ms98_spr_cw.3 days = 2 }
+				}
+			}
+		}
+	}
+
+	on_weekly = {
+		effect = {
+			if = {
+				limit = {
+					has_global_flag = ms98_spr_cw_started
+					NOT = { has_global_flag = ms98_spr_cw_ended }
+				}
+				ms98_spr_cw_check_resolution = yes
+			}
+		}
+	}
+
+	on_capitulation = {
+		effect = {
+			if = {
+				limit = {
+					has_global_flag = ms98_spr_cw_started
+					NOT = { has_global_flag = ms98_spr_cw_ended }
+					OR = {
+						ROOT = { tag = SPR }
+						ROOT = { tag = CAT }
+						ROOT = { tag = NAV }
+						ROOT = { tag = GLC }
+						ROOT = { tag = ADU }
+					}
+				}
+				ms98_spr_cw_check_resolution = yes
+			}
+		}
+	}
+}

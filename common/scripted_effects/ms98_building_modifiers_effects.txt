@@ -1,0 +1,116 @@
+# 汇总全国完好自定义建筑等级，同步至 4 个隐藏动态修正，避免科研/工厂/情报/计划速度工具提示按州重复刷行。
+
+ms98_recalc_building_country_modifiers = {
+	set_variable = { ms98_bld_dc_lvl = 0 }
+	set_variable = { ms98_bld_wf_lvl = 0 }
+	set_variable = { ms98_bld_c4_lvl = 0 }
+	set_variable = { ms98_bld_sat_lvl = 0 }
+
+	every_controlled_state = {
+		limit = {
+			is_demilitarized_zone = no
+		}
+
+		set_temp_variable = { _t_lvl = building_level@ms98_data_center }
+		subtract_from_temp_variable = { _t_lvl = damaged_building_level@ms98_data_center }
+		clamp_temp_variable = { var = _t_lvl min = 0 }
+		add_to_variable = { PREV.ms98_bld_dc_lvl = _t_lvl }
+
+		set_temp_variable = { _t_lvl = building_level@ms98_wafer_fab }
+		subtract_from_temp_variable = { _t_lvl = damaged_building_level@ms98_wafer_fab }
+		clamp_temp_variable = { var = _t_lvl min = 0 }
+		add_to_variable = { PREV.ms98_bld_wf_lvl = _t_lvl }
+
+		set_temp_variable = { _t_lvl = building_level@ms98_c4isr_node }
+		subtract_from_temp_variable = { _t_lvl = damaged_building_level@ms98_c4isr_node }
+		clamp_temp_variable = { var = _t_lvl min = 0 }
+		add_to_variable = { PREV.ms98_bld_c4_lvl = _t_lvl }
+
+		set_temp_variable = { _t_lvl = building_level@ms98_satellite_station }
+		subtract_from_temp_variable = { _t_lvl = damaged_building_level@ms98_satellite_station }
+		clamp_temp_variable = { var = _t_lvl min = 0 }
+		add_to_variable = { PREV.ms98_bld_sat_lvl = _t_lvl }
+	}
+
+	# 精确倍率（均为 0.001 整数倍，无定点截断误差）
+	set_variable = { ms98_bld_dc_research = ms98_bld_dc_lvl }
+	multiply_variable = { ms98_bld_dc_research = 0.004 }
+	set_variable = { ms98_bld_dc_decryption = ms98_bld_dc_lvl }
+	multiply_variable = { ms98_bld_dc_decryption = 0.01 }
+
+	set_variable = { ms98_bld_wf_factory = ms98_bld_wf_lvl }
+	multiply_variable = { ms98_bld_wf_factory = 0.004 }
+	set_variable = { ms98_bld_wf_eff_gain = ms98_bld_wf_lvl }
+	multiply_variable = { ms98_bld_wf_eff_gain = 0.005 }
+	set_variable = { ms98_bld_wf_research = ms98_bld_wf_lvl }
+	multiply_variable = { ms98_bld_wf_research = 0.002 }
+
+	set_variable = { ms98_bld_c4_planning = ms98_bld_c4_lvl }
+	multiply_variable = { ms98_bld_c4_planning = 0.005 }
+	set_variable = { ms98_bld_c4_encryption = ms98_bld_c4_lvl }
+	multiply_variable = { ms98_bld_c4_encryption = 0.01 }
+
+	set_variable = { ms98_bld_sat_intel = ms98_bld_sat_lvl }
+	multiply_variable = { ms98_bld_sat_intel = 0.02 }
+
+	# 挂载 / 卸载隐藏动态修正
+	if = {
+		limit = { check_variable = { ms98_bld_dc_lvl > 0 } }
+		if = {
+			limit = { NOT = { has_dynamic_modifier = { modifier = ms98_data_center_dm } } }
+			add_dynamic_modifier = { modifier = ms98_data_center_dm }
+		}
+	}
+	else_if = {
+		limit = { has_dynamic_modifier = { modifier = ms98_data_center_dm } }
+		remove_dynamic_modifier = { modifier = ms98_data_center_dm }
+	}
+
+	if = {
+		limit = { check_variable = { ms98_bld_wf_lvl > 0 } }
+		if = {
+			limit = { NOT = { has_dynamic_modifier = { modifier = ms98_wafer_fab_dm } } }
+			add_dynamic_modifier = { modifier = ms98_wafer_fab_dm }
+		}
+	}
+	else_if = {
+		limit = { has_dynamic_modifier = { modifier = ms98_wafer_fab_dm } }
+		remove_dynamic_modifier = { modifier = ms98_wafer_fab_dm }
+	}
+
+	if = {
+		limit = { check_variable = { ms98_bld_c4_lvl > 0 } }
+		if = {
+			limit = { NOT = { has_dynamic_modifier = { modifier = ms98_c4isr_node_dm } } }
+			add_dynamic_modifier = { modifier = ms98_c4isr_node_dm }
+		}
+	}
+	else_if = {
+		limit = { has_dynamic_modifier = { modifier = ms98_c4isr_node_dm } }
+		remove_dynamic_modifier = { modifier = ms98_c4isr_node_dm }
+	}
+
+	if = {
+		limit = { check_variable = { ms98_bld_sat_lvl > 0 } }
+		if = {
+			limit = { NOT = { has_dynamic_modifier = { modifier = ms98_satellite_station_dm } } }
+			add_dynamic_modifier = { modifier = ms98_satellite_station_dm }
+		}
+	}
+	else_if = {
+		limit = { has_dynamic_modifier = { modifier = ms98_satellite_station_dm } }
+		remove_dynamic_modifier = { modifier = ms98_satellite_station_dm }
+	}
+
+	if = {
+		limit = {
+			OR = {
+				check_variable = { ms98_bld_dc_lvl > 0 }
+				check_variable = { ms98_bld_wf_lvl > 0 }
+				check_variable = { ms98_bld_c4_lvl > 0 }
+				check_variable = { ms98_bld_sat_lvl > 0 }
+			}
+		}
+		force_update_dynamic_modifier = yes
+	}
+}

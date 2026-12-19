@@ -1,0 +1,459 @@
+ms98_spr_regional_crisis_category = {
+	# ------------------------------------------------------------------
+	# 危机倒计时任务：180 天最后通牒
+	# ------------------------------------------------------------------
+	ms98_spr_cw_countdown_mission = {
+		icon = generic_political_actions
+		allowed = { tag = SPR }
+		available = {
+			OR = {
+				has_global_flag = ms98_spr_cw_started
+				has_country_flag = ms98_spr_cw_peacefully_resolved
+				check_variable = { var = ms98_spr_autonomy_tension value = 30 compare = less_than }
+			}
+		}
+		activation = {
+			always = no
+		}
+		cancel_trigger = {
+			OR = {
+				has_global_flag = ms98_spr_cw_started
+				has_country_flag = ms98_spr_cw_peacefully_resolved
+				check_variable = { var = ms98_spr_autonomy_tension value = 30 compare = less_than }
+			}
+		}
+		is_good = no
+		fire_only_once = yes
+		days_mission_timeout = 180
+		timeout_effect = {
+			ms98_spr_cw_ignite = yes
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	# ------------------------------------------------------------------
+	# 马德里战前博弈决议 (SPR)
+	# ------------------------------------------------------------------
+	ms98_spr_cw_fiscal_pact = {
+		icon = generic_political_actions
+		allowed = { tag = SPR }
+		visible = {
+			NOT = { has_global_flag = ms98_spr_cw_started }
+			NOT = { has_country_flag = ms98_spr_cw_peacefully_resolved }
+		}
+		available = {
+			has_political_power = 60
+		}
+		cost = 60
+		days_re_enable = 90
+		complete_effect = {
+			add_to_variable = { var = ms98_spr_autonomy_tension value = -15 }
+			ms98_spr_cw_clamp_tension = yes
+			add_timed_idea = { idea = ms98_spr_cw_fiscal_concession_idea days = 180 }
+			custom_effect_tooltip = ms98_spr_tension_minus_15_tt
+		}
+		ai_will_do = { factor = 4 }
+	}
+
+	ms98_spr_cw_prepare_art155 = {
+		icon = generic_political_actions
+		allowed = { tag = SPR }
+		visible = {
+			NOT = { has_global_flag = ms98_spr_cw_started }
+			NOT = { has_country_flag = ms98_spr_cw_peacefully_resolved }
+		}
+		available = {
+			has_political_power = 50
+		}
+		cost = 50
+		fire_only_once = yes
+		complete_effect = {
+			set_country_flag = ms98_spr_cw_art155_ready
+			add_to_variable = { var = ms98_spr_autonomy_tension value = 12 }
+			ms98_spr_cw_clamp_tension = yes
+			add_war_support = 0.08
+			add_command_power = 35
+			custom_effect_tooltip = ms98_spr_tension_plus_12_tt
+		}
+		ai_will_do = {
+			factor = 5
+			modifier = { factor = 0 ms98_nato_ai_keep_regime = yes }
+		}
+	}
+
+	ms98_spr_cw_guardia_civil_north = {
+		icon = generic_army_support
+		allowed = { tag = SPR }
+		visible = {
+			NOT = { has_global_flag = ms98_spr_cw_started }
+			NOT = { has_country_flag = ms98_spr_cw_peacefully_resolved }
+		}
+		available = {
+			has_political_power = 55
+		}
+		cost = 55
+		fire_only_once = yes
+		complete_effect = {
+			set_country_flag = ms98_spr_cw_guardia_civil_north_done
+			add_to_variable = { var = ms98_spr_autonomy_tension value = 10 }
+			ms98_spr_cw_clamp_tension = yes
+			army_experience = 15
+			custom_effect_tooltip = ms98_spr_cw_guardia_civil_north_tt
+		}
+		ai_will_do = {
+			factor = 6
+			modifier = { factor = 0 ms98_nato_ai_keep_regime = yes }
+		}
+	}
+
+	ms98_spr_cw_appease_galicia = {
+		icon = generic_political_actions
+		allowed = { tag = SPR }
+		visible = {
+			NOT = { has_global_flag = ms98_spr_cw_started }
+			NOT = { has_country_flag = ms98_spr_cw_peacefully_resolved }
+			NOT = { has_country_flag = ms98_spr_glc_appeased }
+		}
+		available = {
+			has_political_power = 45
+		}
+		cost = 45
+		fire_only_once = yes
+		complete_effect = {
+			set_country_flag = ms98_spr_glc_appeased
+			add_to_variable = { var = ms98_spr_autonomy_tension value = -8 }
+			ms98_spr_cw_clamp_tension = yes
+			171 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
+			custom_effect_tooltip = ms98_spr_glc_appeased_tt
+		}
+		ai_will_do = { factor = 4 }
+	}
+
+	ms98_spr_cw_appease_andalusia = {
+		icon = generic_political_actions
+		allowed = { tag = SPR }
+		visible = {
+			NOT = { has_global_flag = ms98_spr_cw_started }
+			NOT = { has_country_flag = ms98_spr_cw_peacefully_resolved }
+			NOT = { has_country_flag = ms98_spr_adu_appeased }
+		}
+		available = {
+			has_political_power = 50
+		}
+		cost = 50
+		fire_only_once = yes
+		complete_effect = {
+			set_country_flag = ms98_spr_adu_appeased
+			add_to_variable = { var = ms98_spr_autonomy_tension value = -8 }
+			ms98_spr_cw_clamp_tension = yes
+			169 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
+			custom_effect_tooltip = ms98_spr_adu_appeased_tt
+		}
+		ai_will_do = { factor = 4 }
+	}
+
+	ms98_spr_cw_invoke_art155_now = {
+		icon = generic_ignite_civil_war
+		allowed = { tag = SPR }
+		visible = {
+			NOT = { has_global_flag = ms98_spr_cw_started }
+			NOT = { has_country_flag = ms98_spr_cw_peacefully_resolved }
+		}
+		available = {
+			has_country_flag = ms98_spr_cw_art155_ready
+		}
+		cost = 40
+		fire_only_once = yes
+		complete_effect = {
+			ms98_spr_cw_ignite = yes
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	ms98_spr_cw_federal_compromise = {
+		icon = generic_political_actions
+		allowed = { tag = SPR }
+		visible = {
+			NOT = { has_global_flag = ms98_spr_cw_started }
+			NOT = { has_country_flag = ms98_spr_cw_peacefully_resolved }
+		}
+		available = {
+			date > 1999.6.1
+			check_variable = { var = ms98_spr_autonomy_tension value = 15 compare = less_than_or_equals }
+			has_political_power = 120
+		}
+		cost = 120
+		fire_only_once = yes
+		complete_effect = {
+			set_country_flag = ms98_spr_cw_peacefully_resolved
+			set_global_flag = ms98_spr_cw_ended
+			add_ideas = ms98_spr_cw_peaceful_accord_idea
+			if = {
+				limit = { has_idea = ms98_spr_eta_separatist_shadow_1998 }
+				remove_ideas = ms98_spr_eta_separatist_shadow_1998
+			}
+			add_stability = 0.12
+		}
+		ai_will_do = { factor = 10 }
+	}
+
+	# ------------------------------------------------------------------
+	# 马德里战时与战后决议 (SPR)
+	# ------------------------------------------------------------------
+	ms98_spr_cw_mobilize_legion = {
+		icon = generic_army_support
+		allowed = { tag = SPR }
+		visible = {
+			has_country_flag = ms98_spr_cw_active
+		}
+		available = {
+			has_political_power = 40
+			controls_state = 41
+		}
+		cost = 40
+		fire_only_once = yes
+		complete_effect = {
+			if = {
+				limit = { NOT = { has_country_flag = ms98_spr_cw_loyalist_tpl_ready } }
+				set_country_flag = ms98_spr_cw_loyalist_tpl_ready
+				division_template = {
+					name = "国民警卫队平叛旅"
+					regiments = {
+						infantry = { x = 0 y = 0 }
+						infantry = { x = 0 y = 1 }
+						infantry = { x = 0 y = 2 }
+						infantry = { x = 1 y = 0 }
+						infantry = { x = 1 y = 1 }
+						infantry = { x = 1 y = 2 }
+						artillery_brigade = { x = 2 y = 0 }
+					}
+					support = {
+						engineer = { x = 0 y = 0 }
+					}
+				}
+			}
+			41 = {
+				create_unit = { division = "name = \"西班牙外籍军团第一旗\" division_template = \"国民警卫队平叛旅\" start_experience_factor = 0.55 start_equipment_factor = 1.0" owner = SPR }
+				create_unit = { division = "name = \"西班牙外籍军团第二旗\" division_template = \"国民警卫队平叛旅\" start_experience_factor = 0.55 start_equipment_factor = 1.0" owner = SPR }
+			}
+		}
+		ai_will_do = { factor = 15 }
+	}
+
+	ms98_spr_cw_blockade_catalan_coast = {
+		icon = generic_naval
+		allowed = { tag = SPR }
+		visible = {
+			has_country_flag = ms98_spr_cw_active
+			country_exists = CAT
+		}
+		available = {
+			has_political_power = 35
+			command_power > 24
+		}
+		cost = 35
+		fire_only_once = yes
+		complete_effect = {
+			add_command_power = -25
+			CAT = { add_ideas = ms98_cat_blockaded_coast_idea }
+		}
+		ai_will_do = { factor = 12 }
+	}
+
+	ms98_spr_cw_fortify_valencia_line = {
+		icon = generic_fortify_the_borders
+		allowed = { tag = SPR }
+		visible = {
+			has_country_flag = ms98_spr_cw_active
+		}
+		available = {
+			has_political_power = 40
+			controls_state = 167
+		}
+		cost = 40
+		fire_only_once = yes
+		complete_effect = {
+			167 = {
+				add_building_construction = { type = bunker level = 3 instant_build = yes province = 6906 }
+				add_building_construction = { type = bunker level = 2 instant_build = yes province = 4098 }
+			}
+		}
+		ai_will_do = { factor = 10 }
+	}
+
+	ms98_spr_cw_rejoin_nato = {
+		icon = generic_political_actions
+		allowed = { tag = SPR }
+		visible = {
+			has_country_flag = ms98_spr_was_in_nato
+			has_country_flag = ms98_spr_cw_victory
+			is_in_faction = no
+		}
+		available = {
+			has_war = no
+			USA = { is_faction_leader = yes }
+			NOT = { has_global_flag = ms98_multiplayer_nato_dissolved }
+		}
+		cost = 25
+		fire_only_once = yes
+		complete_effect = {
+			clr_country_flag = ms98_spr_was_in_nato
+			USA = { add_to_faction = SPR }
+			add_stability = 0.05
+		}
+		ai_will_do = { factor = 10 }
+	}
+
+	# ------------------------------------------------------------------
+	# 地方自治派战时决议 (CAT / NAV / GLC / ADU)
+	# ------------------------------------------------------------------
+	ms98_ibr_wartime_requisition = {
+		icon = generic_industry
+		allowed = {
+			OR = {
+				original_tag = CAT
+				original_tag = NAV
+				original_tag = GLC
+				original_tag = ADU
+			}
+		}
+		visible = {
+			has_war_with = SPR
+		}
+		available = {
+			has_political_power = 35
+		}
+		cost = 35
+		fire_only_once = yes
+		complete_effect = {
+			add_equipment_to_stockpile = { type = infantry_equipment amount = 3000 }
+			add_equipment_to_stockpile = { type = artillery_equipment amount = 180 }
+			add_equipment_to_stockpile = { type = support_equipment amount = 180 }
+			add_war_support = 0.05
+		}
+		ai_will_do = { factor = 12 }
+	}
+
+	ms98_ibr_mountain_guerrillas = {
+		icon = generic_army_support
+		allowed = {
+			OR = {
+				original_tag = CAT
+				original_tag = NAV
+				original_tag = GLC
+				original_tag = ADU
+			}
+		}
+		visible = {
+			has_war_with = SPR
+		}
+		available = {
+			has_political_power = 40
+		}
+		cost = 40
+		fire_only_once = yes
+		complete_effect = {
+			add_manpower = 25000
+			capital_scope = {
+				create_unit = { division = "name = \"山地游击纵队\" division_template = \"自治国民警备旅\" start_experience_factor = 0.30 start_equipment_factor = 0.90" owner = ROOT }
+				create_unit = { division = "name = \"城市自卫纵队\" division_template = \"自治国民警备旅\" start_experience_factor = 0.28 start_equipment_factor = 0.90" owner = ROOT }
+			}
+		}
+		ai_will_do = { factor = 14 }
+	}
+
+	ms98_ibr_volunteer_brigade = {
+		icon = generic_manpower
+		allowed = {
+			OR = {
+				original_tag = CAT
+				original_tag = NAV
+				original_tag = GLC
+				original_tag = ADU
+			}
+		}
+		visible = {
+			has_war_with = SPR
+		}
+		available = {
+			has_political_power = 50
+		}
+		cost = 50
+		fire_only_once = yes
+		complete_effect = {
+			add_manpower = 35000
+			army_experience = 25
+			add_equipment_to_stockpile = { type = motorized_equipment amount = 220 }
+		}
+		ai_will_do = { factor = 12 }
+	}
+
+	ms98_ibr_integrate_valencia_aragon = {
+		icon = generic_political_actions
+		allowed = {
+			OR = {
+				original_tag = CAT
+				original_tag = NAV
+				original_tag = GLC
+				original_tag = ADU
+			}
+		}
+		visible = {
+			OR = {
+				AND = { tag = CAT controls_state = 167 }
+				AND = { tag = CAT controls_state = 166 }
+			}
+		}
+		available = {
+			has_political_power = 45
+			controls_state = 167
+		}
+		cost = 45
+		fire_only_once = yes
+		complete_effect = {
+			167 = { add_core_of = ROOT }
+			if = {
+				limit = { controls_state = 166 }
+				166 = { add_core_of = ROOT }
+			}
+			add_stability = 0.05
+		}
+		ai_will_do = { factor = 10 }
+	}
+
+	# ------------------------------------------------------------------
+	# 调试测试决议 (is_debug = yes)
+	# ------------------------------------------------------------------
+	ms98_dbg_spr_cw_2front = {
+		icon = generic_ignite_civil_war
+		allowed = { tag = SPR }
+		visible = {
+			is_debug = yes
+			NOT = { has_global_flag = ms98_spr_cw_started }
+		}
+		cost = 0
+		fire_only_once = yes
+		complete_effect = {
+			set_variable = { var = ms98_spr_autonomy_tension value = 65 }
+			ms98_spr_cw_ignite = yes
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	ms98_dbg_spr_cw_4front = {
+		icon = generic_ignite_civil_war
+		allowed = { tag = SPR }
+		visible = {
+			is_debug = yes
+			NOT = { has_global_flag = ms98_spr_cw_started }
+		}
+		cost = 0
+		fire_only_once = yes
+		complete_effect = {
+			set_global_flag = ms98_spr_cw_force_4front
+			set_variable = { var = ms98_spr_autonomy_tension value = 95 }
+			ms98_spr_cw_ignite = yes
+		}
+		ai_will_do = { factor = 0 }
+	}
+}

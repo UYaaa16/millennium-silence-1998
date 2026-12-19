@@ -1,36 +1,2960 @@
+# Millennium Silence 1998 - Overhauled Modern Electronics, Telecom, Software & AI Tech Tree (1990-2020)
+# 89 visible nodes across 3 groups (Power/EV, Comms/Internet, Software/AI/Robotics) + 61 hidden legacy compatibility techs
 technologies = {
-	
-	@radio = -3
-	@radar = -1
-	@computing = 3
-	@firecontrol = 4
-	@encryption_x = 1
-	@decryption_x = 5
-	@rockets_1940 = 0
-	@rockets_1942 = 2
-	@rockets_1943 = 4
-	@rockets_1944 = 6
-	@rockets_1945 = 8
-	@rockets_1946 = 10
+
+	ms98_el_1_smps = {
+		research_speed_factor = 0.03
+		energy_gain_factor = 0.04
+		production_factory_max_efficiency_factor = 0.02
+		enable_equipment_modules = {
+			ship_fire_control_system_0
+		}
+		path = {
+			leads_to_tech = ms98_el_2_fieldbus
+			research_cost_coeff = 1
+		}
+		on_research_complete = {
+			hidden_effect = {
+				ms98_sync_faction_weapon_modules = yes
+			}
+		}
+		research_cost = 1
+		start_year = 1990
+		folder = {
+			name = electronics_folder
+			position = { x = 0 y = 0 }
+		}
+		folder = {
+			name = prc_electronics_folder
+			position = { x = 0 y = 0 }
+		}
+		categories = {
+			electronics
+		}
+		ai_will_do = {
+			factor = 35
+		}
+	}
+
+	ms98_el_2_fieldbus = {
+		production_factory_efficiency_gain_factor = 0.03
+		coordination_bonus = 0.02
+		land_reinforce_rate = 0.02
+		enable_equipment_modules = {
+			tank_radio_1
+			lc_radio_1
+		}
+		path = {
+			leads_to_tech = ms98_el_3_smart_meter
+			research_cost_coeff = 1
+		}
+		on_research_complete = {
+			hidden_effect = {
+				ms98_sync_faction_weapon_modules = yes
+			}
+		}
+		research_cost = 1.25
+		start_year = 1995
+		folder = {
+			name = electronics_folder
+			position = { x = 0 y = 2 }
+		}
+		folder = {
+			name = prc_electronics_folder
+			position = { x = 0 y = 2 }
+		}
+		categories = {
+			electronics
+		}
+		ai_will_do = {
+			factor = 30
+		}
+	}
+
+	ms98_el_3_smart_meter = {
+		energy_gain_factor = 0.05
+		consumer_goods_factor = -0.02
+		production_speed_infrastructure_factor = 0.04
+		enable_building = {
+			building = radar_station
+			level = 1
+		}
+		path = {
+			leads_to_tech = ms98_el_4_igbt_servo
+			research_cost_coeff = 1
+		}
+		path = {
+			leads_to_tech = ms98_el_a1_pmic
+			research_cost_coeff = 1
+		}
+		research_cost = 1.5
+		start_year = 2000
+		folder = {
+			name = electronics_folder
+			position = { x = 0 y = 4 }
+		}
+		folder = {
+			name = prc_electronics_folder
+			position = { x = 0 y = 4 }
+		}
+		categories = {
+			electronics
+		}
+		ai_will_do = {
+			factor = 22
+			modifier = {
+				factor = 3
+				date > "2000.1.1"
+			}
+		}
+	}
+
+	ms98_el_4_igbt_servo = {
+		industrial_capacity_factory = 0.04
+		production_factory_max_efficiency_factor = 0.03
+		static_anti_air_hit_chance_factor = 0.04
+		enable_equipment_modules = {
+			ship_fire_control_system_1
+		}
+		path = {
+			leads_to_tech = ms98_el_5_pv_inverter
+			research_cost_coeff = 1
+		}
+		on_research_complete = {
+			hidden_effect = {
+				ms98_sync_faction_weapon_modules = yes
+			}
+		}
+		research_cost = 1.5
+		start_year = 2002
+		folder = {
+			name = electronics_folder
+			position = { x = 0 y = 6 }
+		}
+		folder = {
+			name = prc_electronics_folder
+			position = { x = 0 y = 6 }
+		}
+		categories = {
+			electronics
+		}
+		ai_will_do = {
+			factor = 20
+			modifier = {
+				factor = 3
+				date > "2002.1.1"
+			}
+		}
+	}
+
+	ms98_el_5_pv_inverter = {
+		energy_gain_factor = 0.06
+		fuel_gain_factor = 0.04
+		local_resources_factor = 0.03
+		path = {
+			leads_to_tech = ms98_el_6_liion_bms
+			research_cost_coeff = 1
+		}
+		research_cost = 1.75
+		start_year = 2005
+		folder = {
+			name = electronics_folder
+			position = { x = 0 y = 8 }
+		}
+		folder = {
+			name = prc_electronics_folder
+			position = { x = 0 y = 8 }
+		}
+		categories = {
+			electronics
+			industry
+		}
+		ai_will_do = {
+			factor = 18
+			modifier = {
+				factor = 3
+				date > "2005.1.1"
+			}
+		}
+	}
+
+	ms98_el_6_liion_bms = {
+		supply_consumption_factor = -0.03
+		fuel_gain_factor = 0.04
+		production_speed_buildings_factor = 0.03
+		path = {
+			leads_to_tech = ms98_el_7_mems_cmos
+			research_cost_coeff = 1
+		}
+		research_cost = 1.75
+		start_year = 2007
+		folder = {
+			name = electronics_folder
+			position = { x = 0 y = 10 }
+		}
+		folder = {
+			name = prc_electronics_folder
+			position = { x = 0 y = 10 }
+		}
+		categories = {
+			electronics
+		}
+		ai_will_do = {
+			factor = 18
+			modifier = {
+				factor = 3
+				date > "2007.1.1"
+			}
+		}
+	}
+
+	ms98_el_7_mems_cmos = {
+		recon_factor = 0.06
+		air_superiority_detect_factor = 0.05
+		research_speed_factor = 0.03
+		enable_building = {
+			building = ms98_wafer_fab
+			level = 1
+		}
+		enable_equipment_modules = {
+			ship_radar_2
+		}
+		path = {
+			leads_to_tech = ms98_el_8_ev_drive
+			research_cost_coeff = 1
+		}
+		on_research_complete = {
+			hidden_effect = {
+				ms98_sync_faction_weapon_modules = yes
+			}
+		}
+		research_cost = 2
+		start_year = 2010
+		folder = {
+			name = electronics_folder
+			position = { x = 0 y = 12 }
+		}
+		folder = {
+			name = prc_electronics_folder
+			position = { x = 0 y = 12 }
+		}
+		categories = {
+			electronics
+			radar_tech
+		}
+		ai_will_do = {
+			factor = 20
+			modifier = {
+				factor = 3
+				date > "2010.1.1"
+			}
+		}
+	}
+
+	ms98_el_8_ev_drive = {
+		fuel_gain_factor = 0.06
+		supply_consumption_factor = -0.03
+		industrial_capacity_factory = 0.04
+		path = {
+			leads_to_tech = ms98_el_9_sic_gan
+			research_cost_coeff = 1
+		}
+		research_cost = 2
+		start_year = 2012
+		folder = {
+			name = electronics_folder
+			position = { x = 0 y = 14 }
+		}
+		folder = {
+			name = prc_electronics_folder
+			position = { x = 0 y = 14 }
+		}
+		categories = {
+			electronics
+			industry
+		}
+		ai_will_do = {
+			factor = 16
+			modifier = {
+				factor = 3
+				date > "2012.1.1"
+			}
+		}
+	}
+
+	ms98_el_9_sic_gan = {
+		industrial_capacity_factory = 0.04
+		static_anti_air_hit_chance_factor = 0.06
+		energy_gain_factor = 0.06
+		enable_equipment_modules = {
+			ship_radar_3
+		}
+		path = {
+			leads_to_tech = ms98_el_10_auto_chip
+			research_cost_coeff = 1
+		}
+		on_research_complete = {
+			hidden_effect = {
+				set_technology = {
+					phased_array = 1
+					popup = no
+				}
+				ms98_sync_faction_weapon_modules = yes
+			}
+		}
+		research_cost = 2.25
+		start_year = 2015
+		folder = {
+			name = electronics_folder
+			position = { x = 0 y = 16 }
+		}
+		folder = {
+			name = prc_electronics_folder
+			position = { x = 0 y = 16 }
+		}
+		categories = {
+			electronics
+			radar_tech
+		}
+		ai_will_do = {
+			factor = 18
+			modifier = {
+				factor = 3
+				date > "2015.1.1"
+			}
+		}
+	}
+
+	ms98_el_10_auto_chip = {
+		production_factory_max_efficiency_factor = 0.04
+		equipment_conversion_speed = 0.06
+		coordination_bonus = 0.03
+		enable_building = {
+			building = ms98_wafer_fab
+			level = 1
+		}
+		enable_equipment_modules = {
+			ship_radar_4
+		}
+		path = {
+			leads_to_tech = ms98_el_11_solid_battery
+			research_cost_coeff = 1
+		}
+		on_research_complete = {
+			hidden_effect = {
+				set_technology = {
+					monopulse_radar = 1
+					popup = no
+				}
+				ms98_sync_faction_weapon_modules = yes
+			}
+		}
+		research_cost = 2.5
+		start_year = 2017
+		folder = {
+			name = electronics_folder
+			position = { x = 0 y = 18 }
+		}
+		folder = {
+			name = prc_electronics_folder
+			position = { x = 0 y = 18 }
+		}
+		categories = {
+			electronics
+		}
+		ai_will_do = {
+			factor = 18
+			modifier = {
+				factor = 3
+				date > "2017.1.1"
+			}
+		}
+	}
+
+	ms98_el_11_solid_battery = {
+		energy_gain_factor = 0.1
+		fuel_gain_factor = 0.08
+		max_fuel_factor = 0.15
+		supply_consumption_factor = -0.04
+		research_cost = 2.75
+		start_year = 2020
+		folder = {
+			name = electronics_folder
+			position = { x = 0 y = 20 }
+		}
+		folder = {
+			name = prc_electronics_folder
+			position = { x = 0 y = 20 }
+		}
+		categories = {
+			electronics
+			industry
+		}
+		ai_will_do = {
+			factor = 20
+			modifier = {
+				factor = 3
+				date > "2020.1.1"
+			}
+		}
+	}
+
+	ms98_el_a1_pmic = {
+		research_speed_factor = 0.02
+		energy_gain_factor = 0.03
+		consumer_goods_factor = -0.01
+		path = {
+			leads_to_tech = ms98_el_a2_vfd_motor
+			research_cost_coeff = 1
+		}
+		research_cost = 1.5
+		start_year = 2002
+		folder = {
+			name = electronics_folder
+			position = { x = 3 y = 7 }
+		}
+		folder = {
+			name = prc_electronics_folder
+			position = { x = 3 y = 7 }
+		}
+		categories = {
+			electronics
+		}
+		ai_will_do = {
+			factor = 14
+			modifier = {
+				factor = 3
+				date > "2002.1.1"
+			}
+		}
+	}
+
+	ms98_el_a2_vfd_motor = {
+		industrial_capacity_factory = 0.03
+		industrial_capacity_dockyard = 0.03
+		production_factory_efficiency_gain_factor = 0.03
+		path = {
+			leads_to_tech = ms98_el_a3_bldc_motor
+			research_cost_coeff = 1
+		}
+		path = {
+			leads_to_tech = ms98_el_b1_liion
+			research_cost_coeff = 1
+		}
+		research_cost = 1.75
+		start_year = 2005
+		folder = {
+			name = electronics_folder
+			position = { x = 3 y = 9 }
+		}
+		folder = {
+			name = prc_electronics_folder
+			position = { x = 3 y = 9 }
+		}
+		categories = {
+			electronics
+			industry
+		}
+		ai_will_do = {
+			factor = 14
+			modifier = {
+				factor = 3
+				date > "2005.1.1"
+			}
+		}
+	}
+
+	ms98_el_a3_bldc_motor = {
+		industrial_capacity_dockyard = 0.04
+		air_mission_efficiency = 0.03
+		production_speed_dockyard_factor = 0.04
+		path = {
+			leads_to_tech = ms98_el_a4_servo_motion
+			research_cost_coeff = 1
+		}
+		research_cost = 1.75
+		start_year = 2007
+		folder = {
+			name = electronics_folder
+			position = { x = 2 y = 11 }
+		}
+		folder = {
+			name = prc_electronics_folder
+			position = { x = 2 y = 11 }
+		}
+		categories = {
+			electronics
+		}
+		ai_will_do = {
+			factor = 14
+			modifier = {
+				factor = 3
+				date > "2007.1.1"
+			}
+		}
+	}
+
+	ms98_el_a4_servo_motion = {
+		production_factory_max_efficiency_factor = 0.03
+		static_anti_air_hit_chance_factor = 0.04
+		line_change_production_efficiency_factor = 0.05
+		enable_equipment_modules = {
+			ship_fire_control_system_2
+		}
+		path = {
+			leads_to_tech = ms98_el_a5_edrive_int
+			research_cost_coeff = 1
+		}
+		on_research_complete = {
+			hidden_effect = {
+				ms98_sync_faction_weapon_modules = yes
+			}
+		}
+		research_cost = 2
+		start_year = 2010
+		folder = {
+			name = electronics_folder
+			position = { x = 2 y = 13 }
+		}
+		folder = {
+			name = prc_electronics_folder
+			position = { x = 2 y = 13 }
+		}
+		categories = {
+			electronics
+		}
+		ai_will_do = {
+			factor = 14
+			modifier = {
+				factor = 3
+				date > "2010.1.1"
+			}
+		}
+	}
+
+	ms98_el_b1_liion = {
+		local_resources_factor = 0.03
+		fuel_gain_factor = 0.03
+		max_fuel_factor = 0.08
+		path = {
+			leads_to_tech = ms98_el_b2_bms
+			research_cost_coeff = 1
+		}
+		research_cost = 1.75
+		start_year = 2007
+		folder = {
+			name = electronics_folder
+			position = { x = 4 y = 11 }
+		}
+		folder = {
+			name = prc_electronics_folder
+			position = { x = 4 y = 11 }
+		}
+		categories = {
+			electronics
+			industry
+		}
+		ai_will_do = {
+			factor = 13
+			modifier = {
+				factor = 3
+				date > "2007.1.1"
+			}
+		}
+	}
+
+	ms98_el_b2_bms = {
+		industry_repair_factor = 0.05
+		supply_consumption_factor = -0.02
+		energy_gain_factor = 0.04
+		path = {
+			leads_to_tech = ms98_el_a5_edrive_int
+			research_cost_coeff = 1
+		}
+		research_cost = 2
+		start_year = 2010
+		folder = {
+			name = electronics_folder
+			position = { x = 4 y = 13 }
+		}
+		folder = {
+			name = prc_electronics_folder
+			position = { x = 4 y = 13 }
+		}
+		categories = {
+			electronics
+		}
+		ai_will_do = {
+			factor = 13
+			modifier = {
+				factor = 3
+				date > "2010.1.1"
+			}
+		}
+	}
+
+	ms98_el_a5_edrive_int = {
+		industrial_capacity_factory = 0.04
+		equipment_conversion_speed = 0.05
+		production_lack_of_resource_penalty_factor = -0.05
+		enable_equipment_modules = {
+			ship_fire_control_system_3
+		}
+		path = {
+			leads_to_tech = ms98_el_a6_drive_safety
+			research_cost_coeff = 1
+		}
+		path = {
+			leads_to_tech = ms98_el_b3_wireless_chg
+			research_cost_coeff = 1
+		}
+		on_research_complete = {
+			hidden_effect = {
+				ms98_sync_faction_weapon_modules = yes
+			}
+		}
+		research_cost = 2
+		start_year = 2012
+		folder = {
+			name = electronics_folder
+			position = { x = 3 y = 15 }
+		}
+		folder = {
+			name = prc_electronics_folder
+			position = { x = 3 y = 15 }
+		}
+		categories = {
+			electronics
+			industry
+		}
+		ai_will_do = {
+			factor = 15
+			modifier = {
+				factor = 3
+				date > "2012.1.1"
+			}
+		}
+	}
+
+	ms98_el_a6_drive_safety = {
+		army_org_factor = 0.03
+		industry_air_damage_factor = -0.05
+		land_reinforce_rate = 0.02
+		research_cost = 2.25
+		start_year = 2015
+		folder = {
+			name = electronics_folder
+			position = { x = 2 y = 17 }
+		}
+		folder = {
+			name = prc_electronics_folder
+			position = { x = 2 y = 17 }
+		}
+		categories = {
+			electronics
+		}
+		ai_will_do = {
+			factor = 12
+			modifier = {
+				factor = 3
+				date > "2015.1.1"
+			}
+		}
+	}
+
+	ms98_el_b3_wireless_chg = {
+		supply_consumption_factor = -0.03
+		air_mission_efficiency = 0.03
+		industry_free_repair_factor = 0.06
+		path = {
+			leads_to_tech = ms98_el_b4_solid_storage
+			research_cost_coeff = 1
+		}
+		research_cost = 2.5
+		start_year = 2017
+		folder = {
+			name = electronics_folder
+			position = { x = 4 y = 18 }
+		}
+		folder = {
+			name = prc_electronics_folder
+			position = { x = 4 y = 18 }
+		}
+		categories = {
+			electronics
+		}
+		ai_will_do = {
+			factor = 12
+			modifier = {
+				factor = 3
+				date > "2017.1.1"
+			}
+		}
+	}
+
+	ms98_el_b4_solid_storage = {
+		max_fuel_factor = 0.12
+		energy_gain_factor = 0.08
+		production_speed_supply_node_factor = 0.08
+		research_cost = 2.75
+		start_year = 2020
+		folder = {
+			name = electronics_folder
+			position = { x = 4 y = 20 }
+		}
+		folder = {
+			name = prc_electronics_folder
+			position = { x = 4 y = 20 }
+		}
+		categories = {
+			electronics
+			industry
+		}
+		ai_will_do = {
+			factor = 14
+			modifier = {
+				factor = 3
+				date > "2020.1.1"
+			}
+		}
+	}
+
+	ms98_el_c1_email = {
+		research_speed_factor = 0.03
+		political_power_factor = 0.03
+		coordination_bonus = 0.01
+		path = {
+			leads_to_tech = ms98_el_c2_www
+			research_cost_coeff = 1
+		}
+		research_cost = 1
+		start_year = 1990
+		folder = {
+			name = electronics_folder
+			position = { x = 1 y = 0 }
+		}
+		folder = {
+			name = prc_electronics_folder
+			position = { x = 1 y = 0 }
+		}
+		categories = {
+			electronics
+			computing_tech
+		}
+		ai_will_do = {
+			factor = 35
+		}
+	}
+
+	ms98_el_c2_www = {
+		research_speed_factor = 0.04
+		production_speed_industrial_complex_factor = 0.03
+		stability_factor = 0.01
+		path = {
+			leads_to_tech = ms98_el_c3_ecommerce
+			research_cost_coeff = 1
+		}
+		research_cost = 1.25
+		start_year = 1995
+		folder = {
+			name = electronics_folder
+			position = { x = 1 y = 2 }
+		}
+		folder = {
+			name = prc_electronics_folder
+			position = { x = 1 y = 2 }
+		}
+		categories = {
+			electronics
+			computing_tech
+		}
+		ai_will_do = {
+			factor = 30
+		}
+	}
+
+	ms98_el_c3_ecommerce = {
+		consumer_goods_factor = -0.03
+		production_speed_industrial_complex_factor = 0.04
+		production_factory_max_efficiency_factor = 0.02
+		enable_building = {
+			building = ms98_data_center
+			level = 1
+		}
+		path = {
+			leads_to_tech = ms98_el_c4_cdn
+			research_cost_coeff = 1
+		}
+		path = {
+			leads_to_tech = ms98_el_d4_fiber
+			research_cost_coeff = 1
+		}
+		on_research_complete = {
+			hidden_effect = {
+				set_technology = {
+					ms98_internet_backbone_1998 = 1
+					popup = no
+				}
+			}
+		}
+		research_cost = 1.5
+		start_year = 2000
+		folder = {
+			name = electronics_folder
+			position = { x = 1 y = 4 }
+		}
+		folder = {
+			name = prc_electronics_folder
+			position = { x = 1 y = 4 }
+		}
+		categories = {
+			electronics
+			computing_tech
+		}
+		ai_will_do = {
+			factor = 24
+			modifier = {
+				factor = 3
+				date > "2000.1.1"
+			}
+		}
+	}
+
+	ms98_el_d1_1g = {
+		land_reinforce_rate = 0.02
+		coordination_bonus = 0.02
+		path = {
+			leads_to_tech = ms98_el_d2_2g
+			research_cost_coeff = 1
+		}
+		research_cost = 1
+		start_year = 1990
+		folder = {
+			name = electronics_folder
+			position = { x = 4 y = 0 }
+		}
+		folder = {
+			name = prc_electronics_folder
+			position = { x = 4 y = 0 }
+		}
+		categories = {
+			electronics
+		}
+		ai_will_do = {
+			factor = 28
+		}
+	}
+
+	ms98_el_d2_2g = {
+		land_reinforce_rate = 0.02
+		coordination_bonus = 0.02
+		encryption_factor = 0.06
+		enable_equipment_modules = {
+			tank_radio_2
+			lc_radio_2
+		}
+		path = {
+			leads_to_tech = ms98_el_d3_3g
+			research_cost_coeff = 1
+		}
+		on_research_complete = {
+			hidden_effect = {
+				ms98_sync_faction_weapon_modules = yes
+			}
+		}
+		research_cost = 1.25
+		start_year = 1995
+		folder = {
+			name = electronics_folder
+			position = { x = 4 y = 2 }
+		}
+		folder = {
+			name = prc_electronics_folder
+			position = { x = 4 y = 2 }
+		}
+		categories = {
+			electronics
+			encryption_tech
+		}
+		ai_will_do = {
+			factor = 26
+		}
+	}
+
+	ms98_el_d3_3g = {
+		coordination_bonus = 0.03
+		planning_speed = 0.04
+		decryption_factor = 0.05
+		enable_equipment_modules = {
+			tank_radio_3
+			lc_radio_3
+		}
+		path = {
+			leads_to_tech = ms98_el_c4_cdn
+			research_cost_coeff = 1
+		}
+		path = {
+			leads_to_tech = ms98_el_d4_fiber
+			research_cost_coeff = 1
+		}
+		on_research_complete = {
+			hidden_effect = {
+				set_technology = {
+					ms98_internet_broadband_2000 = 1
+					popup = no
+				}
+				ms98_sync_faction_weapon_modules = yes
+			}
+		}
+		research_cost = 1.5
+		start_year = 2000
+		folder = {
+			name = electronics_folder
+			position = { x = 4 y = 4 }
+		}
+		folder = {
+			name = prc_electronics_folder
+			position = { x = 4 y = 4 }
+		}
+		categories = {
+			electronics
+			decryption_tech
+		}
+		ai_will_do = {
+			factor = 24
+			modifier = {
+				factor = 3
+				date > "2000.1.1"
+			}
+		}
+	}
+
+	ms98_el_e1_pc = {
+		research_speed_factor = 0.04
+		planning_speed = 0.03
+		path = {
+			leads_to_tech = ms98_el_e2_search
+			research_cost_coeff = 1
+		}
+		research_cost = 1
+		start_year = 1990
+		folder = {
+			name = electronics_folder
+			position = { x = 7 y = 0 }
+		}
+		folder = {
+			name = prc_electronics_folder
+			position = { x = 7 y = 0 }
+		}
+		categories = {
+			electronics
+			computing_tech
+		}
+		ai_will_do = {
+			factor = 35
+		}
+	}
+
+	ms98_el_e2_search = {
+		research_speed_factor = 0.04
+		decryption_factor = 0.06
+		recon_factor = 0.02
+		path = {
+			leads_to_tech = ms98_el_e3_multimedia
+			research_cost_coeff = 1
+		}
+		on_research_complete = {
+			hidden_effect = {
+				set_technology = {
+					improved_computing_machine = 1
+					popup = no
+				}
+			}
+		}
+		research_cost = 1.25
+		start_year = 1995
+		folder = {
+			name = electronics_folder
+			position = { x = 7 y = 2 }
+		}
+		folder = {
+			name = prc_electronics_folder
+			position = { x = 7 y = 2 }
+		}
+		categories = {
+			electronics
+			computing_tech
+			decryption_tech
+		}
+		ai_will_do = {
+			factor = 26
+		}
+	}
+
+	ms98_el_e3_multimedia = {
+		planning_speed = 0.05
+		max_planning = 0.03
+		political_power_factor = 0.03
+		path = {
+			leads_to_tech = ms98_el_c4_cdn
+			research_cost_coeff = 1
+		}
+		path = {
+			leads_to_tech = ms98_el_d4_fiber
+			research_cost_coeff = 1
+		}
+		research_cost = 1.5
+		start_year = 2000
+		folder = {
+			name = electronics_folder
+			position = { x = 7 y = 4 }
+		}
+		folder = {
+			name = prc_electronics_folder
+			position = { x = 7 y = 4 }
+		}
+		categories = {
+			electronics
+			computing_tech
+		}
+		ai_will_do = {
+			factor = 22
+			modifier = {
+				factor = 3
+				date > "2000.1.1"
+			}
+		}
+	}
+
+	ms98_el_c4_cdn = {
+		production_speed_infrastructure_factor = 0.04
+		encryption_factor = 0.06
+		coordination_bonus = 0.02
+		path = {
+			leads_to_tech = ms98_el_c5_im_social
+			research_cost_coeff = 1
+		}
+		on_research_complete = {
+			hidden_effect = {
+				set_technology = {
+					ms98_internet_ecommerce_2003 = 1
+					popup = no
+				}
+			}
+		}
+		research_cost = 1.5
+		start_year = 2002
+		folder = {
+			name = electronics_folder
+			position = { x = 2 y = 6 }
+		}
+		folder = {
+			name = prc_electronics_folder
+			position = { x = 2 y = 6 }
+		}
+		categories = {
+			electronics
+			computing_tech
+		}
+		ai_will_do = {
+			factor = 20
+			modifier = {
+				factor = 3
+				date > "2002.1.1"
+			}
+		}
+	}
+
+	ms98_el_d4_fiber = {
+		coordination_bonus = 0.04
+		land_reinforce_rate = 0.03
+		max_planning = 0.04
+		enable_building = {
+			building = ms98_c4isr_node
+			level = 1
+		}
+		enable_subunits = {
+			ms98_ew_company
+		}
+		path = {
+			leads_to_tech = ms98_el_d5_wifi
+			research_cost_coeff = 1
+		}
+		research_cost = 1.5
+		start_year = 2002
+		folder = {
+			name = electronics_folder
+			position = { x = 6 y = 6 }
+		}
+		folder = {
+			name = prc_electronics_folder
+			position = { x = 6 y = 6 }
+		}
+		categories = {
+			electronics
+		}
+		ai_will_do = {
+			factor = 26
+			modifier = {
+				factor = 3
+				date > "2002.1.1"
+			}
+		}
+	}
+
+	ms98_el_c5_im_social = {
+		political_power_factor = 0.05
+		stability_factor = 0.02
+		consumer_goods_factor = -0.02
+		path = {
+			leads_to_tech = ms98_el_c6_streaming
+			research_cost_coeff = 1
+		}
+		path = {
+			leads_to_tech = ms98_el_c7_cloud
+			research_cost_coeff = 1
+		}
+		path = {
+			leads_to_tech = ms98_el_d6_4g
+			research_cost_coeff = 1
+		}
+		path = {
+			leads_to_tech = ms98_el_e4_smartphone
+			research_cost_coeff = 1
+		}
+		on_research_complete = {
+			hidden_effect = {
+				set_technology = {
+					ms98_internet_cyber_defense_2005 = 1
+					popup = no
+				}
+			}
+		}
+		research_cost = 1.75
+		start_year = 2005
+		folder = {
+			name = electronics_folder
+			position = { x = 2 y = 8 }
+		}
+		folder = {
+			name = prc_electronics_folder
+			position = { x = 2 y = 8 }
+		}
+		categories = {
+			electronics
+			computing_tech
+		}
+		ai_will_do = {
+			factor = 20
+			modifier = {
+				factor = 3
+				date > "2005.1.1"
+			}
+		}
+	}
+
+	ms98_el_d5_wifi = {
+		encryption_factor = 0.08
+		land_reinforce_rate = 0.02
+		planning_speed = 0.04
+		path = {
+			leads_to_tech = ms98_el_c6_streaming
+			research_cost_coeff = 1
+		}
+		path = {
+			leads_to_tech = ms98_el_c7_cloud
+			research_cost_coeff = 1
+		}
+		path = {
+			leads_to_tech = ms98_el_d6_4g
+			research_cost_coeff = 1
+		}
+		path = {
+			leads_to_tech = ms98_el_e4_smartphone
+			research_cost_coeff = 1
+		}
+		on_research_complete = {
+			hidden_effect = {
+				set_technology = {
+					ms98_internet_cyber_offense_2005 = 1
+					popup = no
+				}
+			}
+		}
+		research_cost = 1.75
+		start_year = 2005
+		folder = {
+			name = electronics_folder
+			position = { x = 6 y = 8 }
+		}
+		folder = {
+			name = prc_electronics_folder
+			position = { x = 6 y = 8 }
+		}
+		categories = {
+			electronics
+			encryption_tech
+		}
+		ai_will_do = {
+			factor = 20
+			modifier = {
+				factor = 3
+				date > "2005.1.1"
+			}
+		}
+	}
+
+	ms98_el_c6_streaming = {
+		consumer_goods_factor = -0.02
+		political_power_factor = 0.03
+		recon_factor = 0.03
+		path = {
+			leads_to_tech = ms98_el_c8_iot
+			research_cost_coeff = 1
+		}
+		research_cost = 1.75
+		start_year = 2007
+		folder = {
+			name = electronics_folder
+			position = { x = 0 y = 10 }
+		}
+		folder = {
+			name = prc_electronics_folder
+			position = { x = 0 y = 10 }
+		}
+		categories = {
+			electronics
+			computing_tech
+		}
+		ai_will_do = {
+			factor = 16
+			modifier = {
+				factor = 3
+				date > "2007.1.1"
+			}
+		}
+	}
+
+	ms98_el_c7_cloud = {
+		research_speed_factor = 0.04
+		production_speed_buildings_factor = 0.03
+		decryption_factor = 0.06
+		enable_building = {
+			building = ms98_data_center
+			level = 1
+		}
+		path = {
+			leads_to_tech = ms98_el_c9_5g
+			research_cost_coeff = 1
+		}
+		research_cost = 1.75
+		start_year = 2007
+		folder = {
+			name = electronics_folder
+			position = { x = 2 y = 10 }
+		}
+		folder = {
+			name = prc_electronics_folder
+			position = { x = 2 y = 10 }
+		}
+		categories = {
+			electronics
+			computing_tech
+		}
+		ai_will_do = {
+			factor = 22
+			modifier = {
+				factor = 3
+				date > "2007.1.1"
+			}
+		}
+	}
+
+	ms98_el_d6_4g = {
+		coordination_bonus = 0.04
+		army_org_factor = 0.02
+		static_anti_air_hit_chance_factor = 0.04
+		path = {
+			leads_to_tech = ms98_el_d7_sdn_nfv
+			research_cost_coeff = 1
+		}
+		on_research_complete = {
+			hidden_effect = {
+				set_technology = {
+					centimetric_radar = 1
+					popup = no
+				}
+			}
+		}
+		research_cost = 1.75
+		start_year = 2007
+		folder = {
+			name = electronics_folder
+			position = { x = 4 y = 10 }
+		}
+		folder = {
+			name = prc_electronics_folder
+			position = { x = 4 y = 10 }
+		}
+		categories = {
+			electronics
+			radar_tech
+		}
+		ai_will_do = {
+			factor = 20
+			modifier = {
+				factor = 3
+				date > "2007.1.1"
+			}
+		}
+	}
+
+	ms98_el_e4_smartphone = {
+		consumer_goods_factor = -0.02
+		stability_factor = 0.02
+		research_speed_factor = 0.02
+		path = {
+			leads_to_tech = ms98_el_e6_blockchain
+			research_cost_coeff = 1
+		}
+		path = {
+			leads_to_tech = ms98_el_b5_mobile_pay
+			research_cost_coeff = 1
+		}
+		research_cost = 1.75
+		start_year = 2007
+		folder = {
+			name = electronics_folder
+			position = { x = 6 y = 10 }
+		}
+		folder = {
+			name = prc_electronics_folder
+			position = { x = 6 y = 10 }
+		}
+		categories = {
+			electronics
+			computing_tech
+		}
+		ai_will_do = {
+			factor = 18
+			modifier = {
+				factor = 3
+				date > "2007.1.1"
+			}
+		}
+	}
+
+	ms98_el_c8_iot = {
+		supply_consumption_factor = -0.03
+		production_speed_rail_way_factor = 0.06
+		local_resources_factor = 0.03
+		path = {
+			leads_to_tech = ms98_el_c10_6g
+			research_cost_coeff = 1
+		}
+		research_cost = 2
+		start_year = 2010
+		folder = {
+			name = electronics_folder
+			position = { x = 0 y = 12 }
+		}
+		folder = {
+			name = prc_electronics_folder
+			position = { x = 0 y = 12 }
+		}
+		categories = {
+			electronics
+			industry
+		}
+		ai_will_do = {
+			factor = 16
+			modifier = {
+				factor = 3
+				date > "2010.1.1"
+			}
+		}
+	}
+
+	ms98_el_c9_5g = {
+		coordination_bonus = 0.05
+		land_reinforce_rate = 0.03
+		air_superiority_detect_factor = 0.05
+		path = {
+			leads_to_tech = ms98_el_c11_sagin_net
+			research_cost_coeff = 1
+		}
+		on_research_complete = {
+			hidden_effect = {
+				set_technology = {
+					ms98_el_anti_stealth_vhf = 1
+					popup = no
+				}
+			}
+		}
+		research_cost = 2
+		start_year = 2010
+		folder = {
+			name = electronics_folder
+			position = { x = 2 y = 12 }
+		}
+		folder = {
+			name = prc_electronics_folder
+			position = { x = 2 y = 12 }
+		}
+		categories = {
+			electronics
+			radar_tech
+		}
+		ai_will_do = {
+			factor = 22
+			modifier = {
+				factor = 3
+				date > "2010.1.1"
+			}
+		}
+	}
+
+	ms98_el_d7_sdn_nfv = {
+		encryption_factor = 0.12
+		decryption_factor = 0.08
+		max_planning = 0.04
+		path = {
+			leads_to_tech = ms98_el_d8_edge
+			research_cost_coeff = 1
+		}
+		research_cost = 2
+		start_year = 2010
+		folder = {
+			name = electronics_folder
+			position = { x = 4 y = 12 }
+		}
+		folder = {
+			name = prc_electronics_folder
+			position = { x = 4 y = 12 }
+		}
+		categories = {
+			electronics
+			encryption_tech
+		}
+		ai_will_do = {
+			factor = 18
+			modifier = {
+				factor = 3
+				date > "2010.1.1"
+			}
+		}
+	}
+
+	ms98_el_b5_mobile_pay = {
+		consumer_goods_factor = -0.03
+		stability_factor = 0.02
+		political_power_factor = 0.03
+		path = {
+			leads_to_tech = ms98_el_e7_digital_id
+			research_cost_coeff = 1
+		}
+		research_cost = 2
+		start_year = 2010
+		folder = {
+			name = electronics_folder
+			position = { x = 8 y = 12 }
+		}
+		folder = {
+			name = prc_electronics_folder
+			position = { x = 8 y = 12 }
+		}
+		categories = {
+			electronics
+			computing_tech
+		}
+		ai_will_do = {
+			factor = 15
+			modifier = {
+				factor = 3
+				date > "2010.1.1"
+			}
+		}
+	}
+
+	ms98_el_e6_blockchain = {
+		encryption_factor = 0.12
+		industry_air_damage_factor = -0.04
+		consumer_goods_factor = -0.01
+		path = {
+			leads_to_tech = ms98_el_e5_sat_internet
+			research_cost_coeff = 1
+		}
+		research_cost = 2
+		start_year = 2010
+		folder = {
+			name = electronics_folder
+			position = { x = 6 y = 13 }
+		}
+		folder = {
+			name = prc_electronics_folder
+			position = { x = 6 y = 13 }
+		}
+		categories = {
+			electronics
+			encryption_tech
+		}
+		ai_will_do = {
+			factor = 14
+			modifier = {
+				factor = 3
+				date > "2010.1.1"
+			}
+		}
+	}
+
+	ms98_el_c10_6g = {
+		research_speed_factor = 0.04
+		air_superiority_detect_factor = 0.06
+		static_anti_air_hit_chance_factor = 0.05
+		path = {
+			leads_to_tech = ms98_el_c12_5g_iot
+			research_cost_coeff = 1
+		}
+		research_cost = 2
+		start_year = 2012
+		folder = {
+			name = electronics_folder
+			position = { x = 0 y = 14 }
+		}
+		folder = {
+			name = prc_electronics_folder
+			position = { x = 0 y = 14 }
+		}
+		categories = {
+			electronics
+			radar_tech
+		}
+		ai_will_do = {
+			factor = 16
+			modifier = {
+				factor = 3
+				date > "2012.1.1"
+			}
+		}
+	}
+
+	ms98_el_c11_sagin_net = {
+		coordination_bonus = 0.04
+		recon_factor = 0.06
+		air_mission_efficiency = 0.04
+		enable_building = {
+			building = ms98_satellite_station
+			level = 1
+		}
+		path = {
+			leads_to_tech = ms98_el_c12_5g_iot
+			research_cost_coeff = 1
+		}
+		research_cost = 2
+		start_year = 2012
+		folder = {
+			name = electronics_folder
+			position = { x = 2 y = 14 }
+		}
+		folder = {
+			name = prc_electronics_folder
+			position = { x = 2 y = 14 }
+		}
+		categories = {
+			electronics
+			radar_tech
+		}
+		ai_will_do = {
+			factor = 18
+			modifier = {
+				factor = 3
+				date > "2012.1.1"
+			}
+		}
+	}
+
+	ms98_el_d8_edge = {
+		planning_speed = 0.06
+		army_org_factor = 0.03
+		decryption_factor = 0.08
+		path = {
+			leads_to_tech = ms98_el_e5_sat_internet
+			research_cost_coeff = 1
+		}
+		research_cost = 2
+		start_year = 2012
+		folder = {
+			name = electronics_folder
+			position = { x = 4 y = 14 }
+		}
+		folder = {
+			name = prc_electronics_folder
+			position = { x = 4 y = 14 }
+		}
+		categories = {
+			electronics
+			computing_tech
+		}
+		ai_will_do = {
+			factor = 18
+			modifier = {
+				factor = 3
+				date > "2012.1.1"
+			}
+		}
+	}
+
+	ms98_el_e7_digital_id = {
+		encryption_factor = 0.1
+		stability_factor = 0.03
+		political_power_factor = 0.04
+		path = {
+			leads_to_tech = ms98_el_e5_sat_internet
+			research_cost_coeff = 1
+		}
+		research_cost = 2
+		start_year = 2012
+		folder = {
+			name = electronics_folder
+			position = { x = 8 y = 14 }
+		}
+		folder = {
+			name = prc_electronics_folder
+			position = { x = 8 y = 14 }
+		}
+		categories = {
+			electronics
+			encryption_tech
+		}
+		ai_will_do = {
+			factor = 14
+			modifier = {
+				factor = 3
+				date > "2012.1.1"
+			}
+		}
+	}
+
+	ms98_el_c12_5g_iot = {
+		industrial_capacity_factory = 0.04
+		supply_consumption_factor = -0.04
+		production_speed_buildings_factor = 0.04
+		path = {
+			leads_to_tech = ms98_el_c13_sagin_apex
+			research_cost_coeff = 1
+		}
+		research_cost = 2.25
+		start_year = 2015
+		folder = {
+			name = electronics_folder
+			position = { x = 1 y = 16 }
+		}
+		folder = {
+			name = prc_electronics_folder
+			position = { x = 1 y = 16 }
+		}
+		categories = {
+			electronics
+			industry
+		}
+		ai_will_do = {
+			factor = 18
+			modifier = {
+				factor = 3
+				date > "2015.1.1"
+			}
+		}
+	}
+
+	ms98_el_e5_sat_internet = {
+		coordination_bonus = 0.05
+		recon_factor = 0.06
+		decryption_factor = 0.08
+		enable_building = {
+			building = ms98_satellite_station
+			level = 1
+		}
+		enable_building = {
+			building = rocket_site
+			level = 1
+		}
+		path = {
+			leads_to_tech = ms98_el_c13_sagin_apex
+			research_cost_coeff = 1
+		}
+		research_cost = 2.25
+		start_year = 2015
+		folder = {
+			name = electronics_folder
+			position = { x = 6 y = 16 }
+		}
+		folder = {
+			name = prc_electronics_folder
+			position = { x = 6 y = 16 }
+		}
+		categories = {
+			electronics
+			rocketry
+		}
+		ai_will_do = {
+			factor = 20
+			modifier = {
+				factor = 3
+				date > "2015.1.1"
+			}
+		}
+	}
+
+	ms98_el_c13_sagin_apex = {
+		coordination_bonus = 0.08
+		encryption_factor = 0.15
+		decryption_factor = 0.15
+		land_reinforce_rate = 0.04
+		air_mission_efficiency = 0.05
+		research_cost = 2.75
+		start_year = 2020
+		folder = {
+			name = electronics_folder
+			position = { x = 4 y = 20 }
+		}
+		folder = {
+			name = prc_electronics_folder
+			position = { x = 4 y = 20 }
+		}
+		categories = {
+			electronics
+			computing_tech
+			radar_tech
+		}
+		ai_will_do = {
+			factor = 25
+			modifier = {
+				factor = 3
+				date > "2020.1.1"
+			}
+		}
+	}
+
+	ms98_el_f1_sql = {
+		research_speed_factor = 0.03
+		planning_speed = 0.03
+		decryption_factor = 0.04
+		path = {
+			leads_to_tech = ms98_el_f2_office_gui
+			research_cost_coeff = 1
+		}
+		research_cost = 1
+		start_year = 1990
+		folder = {
+			name = electronics_folder
+			position = { x = 0 y = 0 }
+		}
+		folder = {
+			name = prc_electronics_folder
+			position = { x = 0 y = 0 }
+		}
+		categories = {
+			electronics
+			computing_tech
+		}
+		ai_will_do = {
+			factor = 32
+		}
+	}
+
+	ms98_el_f2_office_gui = {
+		research_speed_factor = 0.03
+		political_power_factor = 0.03
+		production_factory_efficiency_gain_factor = 0.02
+		path = {
+			leads_to_tech = ms98_el_f3_cad_cam
+			research_cost_coeff = 1
+		}
+		research_cost = 1.25
+		start_year = 1995
+		folder = {
+			name = electronics_folder
+			position = { x = 0 y = 2 }
+		}
+		folder = {
+			name = prc_electronics_folder
+			position = { x = 0 y = 2 }
+		}
+		categories = {
+			electronics
+			computing_tech
+		}
+		ai_will_do = {
+			factor = 28
+		}
+	}
+
+	ms98_el_f3_cad_cam = {
+		production_speed_buildings_factor = 0.04
+		equipment_conversion_speed = 0.05
+		research_speed_factor = 0.02
+		path = {
+			leads_to_tech = ms98_el_f4_mes_erp
+			research_cost_coeff = 1
+		}
+		path = {
+			leads_to_tech = ms98_el_g1_vcs
+			research_cost_coeff = 1
+		}
+		research_cost = 1.5
+		start_year = 2000
+		folder = {
+			name = electronics_folder
+			position = { x = 0 y = 4 }
+		}
+		folder = {
+			name = prc_electronics_folder
+			position = { x = 0 y = 4 }
+		}
+		categories = {
+			electronics
+			industry
+		}
+		ai_will_do = {
+			factor = 24
+			modifier = {
+				factor = 3
+				date > "2000.1.1"
+			}
+		}
+	}
+
+	ms98_el_f4_mes_erp = {
+		industrial_capacity_factory = 0.04
+		line_change_production_efficiency_factor = 0.05
+		production_lack_of_resource_penalty_factor = -0.04
+		path = {
+			leads_to_tech = ms98_el_f5_dw_bi
+			research_cost_coeff = 1
+		}
+		research_cost = 1.5
+		start_year = 2002
+		folder = {
+			name = electronics_folder
+			position = { x = 0 y = 6 }
+		}
+		folder = {
+			name = prc_electronics_folder
+			position = { x = 0 y = 6 }
+		}
+		categories = {
+			electronics
+			industry
+		}
+		ai_will_do = {
+			factor = 22
+			modifier = {
+				factor = 3
+				date > "2002.1.1"
+			}
+		}
+	}
+
+	ms98_el_f5_dw_bi = {
+		research_speed_factor = 0.03
+		consumer_goods_factor = -0.02
+		max_planning = 0.03
+		path = {
+			leads_to_tech = ms98_el_f6_virt_container
+			research_cost_coeff = 1
+		}
+		research_cost = 1.75
+		start_year = 2005
+		folder = {
+			name = electronics_folder
+			position = { x = 0 y = 8 }
+		}
+		folder = {
+			name = prc_electronics_folder
+			position = { x = 0 y = 8 }
+		}
+		categories = {
+			electronics
+			computing_tech
+		}
+		ai_will_do = {
+			factor = 18
+			modifier = {
+				factor = 3
+				date > "2005.1.1"
+			}
+		}
+	}
+
+	ms98_el_f6_virt_container = {
+		research_speed_factor = 0.03
+		encryption_factor = 0.06
+		industry_repair_factor = 0.04
+		path = {
+			leads_to_tech = ms98_el_f7_big_data
+			research_cost_coeff = 1
+		}
+		research_cost = 1.75
+		start_year = 2007
+		folder = {
+			name = electronics_folder
+			position = { x = 0 y = 10 }
+		}
+		folder = {
+			name = prc_electronics_folder
+			position = { x = 0 y = 10 }
+		}
+		categories = {
+			electronics
+			computing_tech
+		}
+		ai_will_do = {
+			factor = 18
+			modifier = {
+				factor = 3
+				date > "2007.1.1"
+			}
+		}
+	}
+
+	ms98_el_f7_big_data = {
+		decryption_factor = 0.1
+		recon_factor = 0.05
+		research_speed_factor = 0.03
+		path = {
+			leads_to_tech = ms98_el_f8_cloud_collab
+			research_cost_coeff = 1
+		}
+		research_cost = 2
+		start_year = 2010
+		folder = {
+			name = electronics_folder
+			position = { x = 0 y = 12 }
+		}
+		folder = {
+			name = prc_electronics_folder
+			position = { x = 0 y = 12 }
+		}
+		categories = {
+			electronics
+			computing_tech
+			decryption_tech
+		}
+		ai_will_do = {
+			factor = 20
+			modifier = {
+				factor = 3
+				date > "2010.1.1"
+			}
+		}
+	}
+
+	ms98_el_f8_cloud_collab = {
+		research_speed_factor = 0.04
+		planning_speed = 0.05
+		political_power_factor = 0.04
+		path = {
+			leads_to_tech = ms98_el_f9_gpgpu
+			research_cost_coeff = 1
+		}
+		research_cost = 2
+		start_year = 2012
+		folder = {
+			name = electronics_folder
+			position = { x = 0 y = 14 }
+		}
+		folder = {
+			name = prc_electronics_folder
+			position = { x = 0 y = 14 }
+		}
+		categories = {
+			electronics
+			computing_tech
+		}
+		ai_will_do = {
+			factor = 18
+			modifier = {
+				factor = 3
+				date > "2012.1.1"
+			}
+		}
+	}
+
+	ms98_el_f9_gpgpu = {
+		research_speed_factor = 0.06
+		decryption_factor = 0.12
+		production_factory_max_efficiency_factor = 0.03
+		enable_building = {
+			building = ms98_data_center
+			level = 1
+		}
+		path = {
+			leads_to_tech = ms98_el_f10_ai_workflow
+			research_cost_coeff = 1
+		}
+		research_cost = 2.5
+		start_year = 2017
+		folder = {
+			name = electronics_folder
+			position = { x = 0 y = 18 }
+		}
+		folder = {
+			name = prc_electronics_folder
+			position = { x = 0 y = 18 }
+		}
+		categories = {
+			electronics
+			computing_tech
+		}
+		ai_will_do = {
+			factor = 24
+			modifier = {
+				factor = 3
+				date > "2017.1.1"
+			}
+		}
+	}
+
+	ms98_el_f10_ai_workflow = {
+		research_speed_factor = 0.06
+		industrial_capacity_factory = 0.06
+		production_speed_buildings_factor = 0.05
+		political_power_factor = 0.04
+		research_cost = 2.75
+		start_year = 2020
+		folder = {
+			name = electronics_folder
+			position = { x = 0 y = 20 }
+		}
+		folder = {
+			name = prc_electronics_folder
+			position = { x = 0 y = 20 }
+		}
+		categories = {
+			electronics
+			computing_tech
+			industry
+		}
+		ai_will_do = {
+			factor = 24
+			modifier = {
+				factor = 3
+				date > "2020.1.1"
+			}
+		}
+	}
+
+	ms98_el_g1_vcs = {
+		research_speed_factor = 0.02
+		line_change_production_efficiency_factor = 0.04
+		path = {
+			leads_to_tech = ms98_el_g2_open_source
+			research_cost_coeff = 1
+		}
+		research_cost = 1.5
+		start_year = 2002
+		folder = {
+			name = electronics_folder
+			position = { x = 2 y = 7 }
+		}
+		folder = {
+			name = prc_electronics_folder
+			position = { x = 2 y = 7 }
+		}
+		categories = {
+			electronics
+			computing_tech
+		}
+		ai_will_do = {
+			factor = 14
+			modifier = {
+				factor = 3
+				date > "2002.1.1"
+			}
+		}
+	}
+
+	ms98_el_g2_open_source = {
+		research_speed_factor = 0.04
+		consumer_goods_factor = -0.01
+		path = {
+			leads_to_tech = ms98_el_g3_devops
+			research_cost_coeff = 1
+		}
+		research_cost = 1.75
+		start_year = 2007
+		folder = {
+			name = electronics_folder
+			position = { x = 2 y = 10 }
+		}
+		folder = {
+			name = prc_electronics_folder
+			position = { x = 2 y = 10 }
+		}
+		categories = {
+			electronics
+			computing_tech
+		}
+		ai_will_do = {
+			factor = 16
+			modifier = {
+				factor = 3
+				date > "2007.1.1"
+			}
+		}
+	}
+
+	ms98_el_g3_devops = {
+		equipment_conversion_speed = 0.05
+		planning_speed = 0.04
+		research_speed_factor = 0.02
+		path = {
+			leads_to_tech = ms98_el_g4_lowcode
+			research_cost_coeff = 1
+		}
+		research_cost = 2
+		start_year = 2010
+		folder = {
+			name = electronics_folder
+			position = { x = 2 y = 13 }
+		}
+		folder = {
+			name = prc_electronics_folder
+			position = { x = 2 y = 13 }
+		}
+		categories = {
+			electronics
+			computing_tech
+		}
+		ai_will_do = {
+			factor = 15
+			modifier = {
+				factor = 3
+				date > "2010.1.1"
+			}
+		}
+	}
+
+	ms98_el_g4_lowcode = {
+		production_speed_buildings_factor = 0.04
+		political_power_factor = 0.03
+		consumer_goods_factor = -0.02
+		research_cost = 2.5
+		start_year = 2017
+		folder = {
+			name = electronics_folder
+			position = { x = 2 y = 18 }
+		}
+		folder = {
+			name = prc_electronics_folder
+			position = { x = 2 y = 18 }
+		}
+		categories = {
+			electronics
+			computing_tech
+		}
+		ai_will_do = {
+			factor = 14
+			modifier = {
+				factor = 3
+				date > "2017.1.1"
+			}
+		}
+	}
+
+	ms98_el_h1_expert_sys = {
+		research_speed_factor = 0.02
+		planning_speed = 0.02
+		max_planning = 0.02
+		path = {
+			leads_to_tech = ms98_el_h2_neural_bp
+			research_cost_coeff = 1
+		}
+		research_cost = 1
+		start_year = 1990
+		folder = {
+			name = electronics_folder
+			position = { x = 4 y = 0 }
+		}
+		folder = {
+			name = prc_electronics_folder
+			position = { x = 4 y = 0 }
+		}
+		categories = {
+			electronics
+			computing_tech
+		}
+		ai_will_do = {
+			factor = 26
+		}
+	}
+
+	ms98_el_h2_neural_bp = {
+		research_speed_factor = 0.03
+		decryption_factor = 0.04
+		path = {
+			leads_to_tech = ms98_el_h3_stat_ml
+			research_cost_coeff = 1
+		}
+		path = {
+			leads_to_tech = ms98_el_i1_ir
+			research_cost_coeff = 1
+		}
+		path = {
+			leads_to_tech = ms98_el_j1_ind_robot
+			research_cost_coeff = 1
+		}
+		research_cost = 1.25
+		start_year = 1995
+		folder = {
+			name = electronics_folder
+			position = { x = 4 y = 2 }
+		}
+		folder = {
+			name = prc_electronics_folder
+			position = { x = 4 y = 2 }
+		}
+		categories = {
+			electronics
+			computing_tech
+		}
+		ai_will_do = {
+			factor = 24
+		}
+	}
+
+	ms98_el_h3_stat_ml = {
+		research_speed_factor = 0.03
+		recon_factor = 0.03
+		decryption_factor = 0.04
+		path = {
+			leads_to_tech = ms98_el_h4_cv
+			research_cost_coeff = 1
+		}
+		path = {
+			leads_to_tech = ms98_el_g1_vcs
+			research_cost_coeff = 1
+		}
+		research_cost = 1.5
+		start_year = 2000
+		folder = {
+			name = electronics_folder
+			position = { x = 4 y = 4 }
+		}
+		folder = {
+			name = prc_electronics_folder
+			position = { x = 4 y = 4 }
+		}
+		categories = {
+			electronics
+			computing_tech
+		}
+		ai_will_do = {
+			factor = 20
+			modifier = {
+				factor = 3
+				date > "2000.1.1"
+			}
+		}
+	}
+
+	ms98_el_h4_cv = {
+		recon_factor = 0.06
+		air_superiority_detect_factor = 0.04
+		static_anti_air_hit_chance_factor = 0.03
+		path = {
+			leads_to_tech = ms98_el_h5_nlp
+			research_cost_coeff = 1
+		}
+		research_cost = 1.5
+		start_year = 2002
+		folder = {
+			name = electronics_folder
+			position = { x = 4 y = 6 }
+		}
+		folder = {
+			name = prc_electronics_folder
+			position = { x = 4 y = 6 }
+		}
+		categories = {
+			electronics
+			computing_tech
+			radar_tech
+		}
+		ai_will_do = {
+			factor = 18
+			modifier = {
+				factor = 3
+				date > "2002.1.1"
+			}
+		}
+	}
+
+	ms98_el_h5_nlp = {
+		decryption_factor = 0.1
+		research_speed_factor = 0.02
+		political_power_factor = 0.02
+		path = {
+			leads_to_tech = ms98_el_h6_speech
+			research_cost_coeff = 1
+		}
+		research_cost = 1.75
+		start_year = 2005
+		folder = {
+			name = electronics_folder
+			position = { x = 4 y = 8 }
+		}
+		folder = {
+			name = prc_electronics_folder
+			position = { x = 4 y = 8 }
+		}
+		categories = {
+			electronics
+			computing_tech
+			decryption_tech
+		}
+		ai_will_do = {
+			factor = 18
+			modifier = {
+				factor = 3
+				date > "2005.1.1"
+			}
+		}
+	}
+
+	ms98_el_h6_speech = {
+		decryption_factor = 0.06
+		coordination_bonus = 0.03
+		air_mission_efficiency = 0.02
+		path = {
+			leads_to_tech = ms98_el_h7_deep_learn
+			research_cost_coeff = 1
+		}
+		research_cost = 1.75
+		start_year = 2007
+		folder = {
+			name = electronics_folder
+			position = { x = 4 y = 10 }
+		}
+		folder = {
+			name = prc_electronics_folder
+			position = { x = 4 y = 10 }
+		}
+		categories = {
+			electronics
+			computing_tech
+		}
+		ai_will_do = {
+			factor = 15
+			modifier = {
+				factor = 3
+				date > "2007.1.1"
+			}
+		}
+	}
+
+	ms98_el_h7_deep_learn = {
+		research_speed_factor = 0.05
+		air_superiority_detect_factor = 0.05
+		planning_speed = 0.04
+		path = {
+			leads_to_tech = ms98_el_h8_rl
+			research_cost_coeff = 1
+		}
+		research_cost = 2
+		start_year = 2010
+		folder = {
+			name = electronics_folder
+			position = { x = 4 y = 12 }
+		}
+		folder = {
+			name = prc_electronics_folder
+			position = { x = 4 y = 12 }
+		}
+		categories = {
+			electronics
+			computing_tech
+		}
+		ai_will_do = {
+			factor = 22
+			modifier = {
+				factor = 3
+				date > "2010.1.1"
+			}
+		}
+	}
+
+	ms98_el_h8_rl = {
+		planning_speed = 0.06
+		max_planning = 0.05
+		army_org_factor = 0.03
+		path = {
+			leads_to_tech = ms98_el_h9_transformer
+			research_cost_coeff = 1
+		}
+		research_cost = 2
+		start_year = 2012
+		folder = {
+			name = electronics_folder
+			position = { x = 4 y = 14 }
+		}
+		folder = {
+			name = prc_electronics_folder
+			position = { x = 4 y = 14 }
+		}
+		categories = {
+			electronics
+			computing_tech
+		}
+		ai_will_do = {
+			factor = 20
+			modifier = {
+				factor = 3
+				date > "2012.1.1"
+			}
+		}
+	}
+
+	ms98_el_h9_transformer = {
+		research_speed_factor = 0.06
+		decryption_factor = 0.12
+		max_planning = 0.06
+		path = {
+			leads_to_tech = ms98_el_h10_aigc
+			research_cost_coeff = 1
+		}
+		research_cost = 2.25
+		start_year = 2015
+		folder = {
+			name = electronics_folder
+			position = { x = 5 y = 16 }
+		}
+		folder = {
+			name = prc_electronics_folder
+			position = { x = 5 y = 16 }
+		}
+		categories = {
+			electronics
+			computing_tech
+		}
+		ai_will_do = {
+			factor = 24
+			modifier = {
+				factor = 3
+				date > "2015.1.1"
+			}
+		}
+	}
+
+	ms98_el_h10_aigc = {
+		research_speed_factor = 0.05
+		political_power_factor = 0.05
+		industrial_capacity_factory = 0.04
+		path = {
+			leads_to_tech = ms98_el_h11_agent_apex
+			research_cost_coeff = 1
+		}
+		research_cost = 2.5
+		start_year = 2017
+		folder = {
+			name = electronics_folder
+			position = { x = 5 y = 18 }
+		}
+		folder = {
+			name = prc_electronics_folder
+			position = { x = 5 y = 18 }
+		}
+		categories = {
+			electronics
+			computing_tech
+		}
+		ai_will_do = {
+			factor = 22
+			modifier = {
+				factor = 3
+				date > "2017.1.1"
+			}
+		}
+	}
+
+	ms98_el_h11_agent_apex = {
+		research_speed_factor = 0.08
+		industrial_capacity_factory = 0.08
+		coordination_bonus = 0.08
+		planning_speed = 0.1
+		army_attack_factor = 0.03
+		research_cost = 2.75
+		start_year = 2020
+		folder = {
+			name = electronics_folder
+			position = { x = 7 y = 20 }
+		}
+		folder = {
+			name = prc_electronics_folder
+			position = { x = 7 y = 20 }
+		}
+		categories = {
+			electronics
+			computing_tech
+			industry
+		}
+		ai_will_do = {
+			factor = 28
+			modifier = {
+				factor = 3
+				date > "2020.1.1"
+			}
+		}
+	}
+
+	ms98_el_i1_ir = {
+		research_speed_factor = 0.02
+		decryption_factor = 0.05
+		path = {
+			leads_to_tech = ms98_el_i2_recsys
+			research_cost_coeff = 1
+		}
+		research_cost = 1.5
+		start_year = 2000
+		folder = {
+			name = electronics_folder
+			position = { x = 6 y = 4 }
+		}
+		folder = {
+			name = prc_electronics_folder
+			position = { x = 6 y = 4 }
+		}
+		categories = {
+			electronics
+			computing_tech
+		}
+		ai_will_do = {
+			factor = 15
+			modifier = {
+				factor = 3
+				date > "2000.1.1"
+			}
+		}
+	}
+
+	ms98_el_i2_recsys = {
+		consumer_goods_factor = -0.02
+		political_power_factor = 0.02
+		path = {
+			leads_to_tech = ms98_el_i3_multimodal
+			research_cost_coeff = 1
+		}
+		research_cost = 1.5
+		start_year = 2002
+		folder = {
+			name = electronics_folder
+			position = { x = 6 y = 6 }
+		}
+		folder = {
+			name = prc_electronics_folder
+			position = { x = 6 y = 6 }
+		}
+		categories = {
+			electronics
+			computing_tech
+		}
+		ai_will_do = {
+			factor = 14
+			modifier = {
+				factor = 3
+				date > "2002.1.1"
+			}
+		}
+	}
+
+	ms98_el_i3_multimodal = {
+		recon_factor = 0.05
+		coordination_bonus = 0.03
+		path = {
+			leads_to_tech = ms98_el_i4_mllm
+			research_cost_coeff = 1
+		}
+		research_cost = 1.75
+		start_year = 2005
+		folder = {
+			name = electronics_folder
+			position = { x = 6 y = 8 }
+		}
+		folder = {
+			name = prc_electronics_folder
+			position = { x = 6 y = 8 }
+		}
+		categories = {
+			electronics
+			computing_tech
+			radar_tech
+		}
+		ai_will_do = {
+			factor = 16
+			modifier = {
+				factor = 3
+				date > "2005.1.1"
+			}
+		}
+	}
+
+	ms98_el_i4_mllm = {
+		research_speed_factor = 0.04
+		decryption_factor = 0.08
+		planning_speed = 0.03
+		path = {
+			leads_to_tech = ms98_el_i5_industry_ai
+			research_cost_coeff = 1
+		}
+		research_cost = 1.75
+		start_year = 2007
+		folder = {
+			name = electronics_folder
+			position = { x = 6 y = 10 }
+		}
+		folder = {
+			name = prc_electronics_folder
+			position = { x = 6 y = 10 }
+		}
+		categories = {
+			electronics
+			computing_tech
+		}
+		ai_will_do = {
+			factor = 18
+			modifier = {
+				factor = 3
+				date > "2007.1.1"
+			}
+		}
+	}
+
+	ms98_el_i5_industry_ai = {
+		industrial_capacity_factory = 0.04
+		industrial_capacity_dockyard = 0.03
+		local_resources_factor = 0.03
+		path = {
+			leads_to_tech = ms98_el_i6_embodied
+			research_cost_coeff = 1
+		}
+		research_cost = 2
+		start_year = 2010
+		folder = {
+			name = electronics_folder
+			position = { x = 6 y = 12 }
+		}
+		folder = {
+			name = prc_electronics_folder
+			position = { x = 6 y = 12 }
+		}
+		categories = {
+			electronics
+			industry
+		}
+		ai_will_do = {
+			factor = 18
+			modifier = {
+				factor = 3
+				date > "2010.1.1"
+			}
+		}
+	}
+
+	ms98_el_i6_embodied = {
+		army_org_factor = 0.03
+		supply_consumption_factor = -0.02
+		equipment_conversion_speed = 0.04
+		path = {
+			leads_to_tech = ms98_el_h9_transformer
+			research_cost_coeff = 1
+		}
+		research_cost = 2
+		start_year = 2012
+		folder = {
+			name = electronics_folder
+			position = { x = 6 y = 14 }
+		}
+		folder = {
+			name = prc_electronics_folder
+			position = { x = 6 y = 14 }
+		}
+		categories = {
+			electronics
+			computing_tech
+		}
+		ai_will_do = {
+			factor = 18
+			modifier = {
+				factor = 3
+				date > "2012.1.1"
+			}
+		}
+	}
+
+	ms98_el_j1_ind_robot = {
+		industrial_capacity_factory = 0.04
+		production_factory_max_efficiency_factor = 0.03
+		path = {
+			leads_to_tech = ms98_el_j2_cnc_auto
+			research_cost_coeff = 1
+		}
+		path = {
+			leads_to_tech = ms98_el_j5_pred_maint
+			research_cost_coeff = 1
+		}
+		research_cost = 1.5
+		start_year = 2000
+		folder = {
+			name = electronics_folder
+			position = { x = 8 y = 5 }
+		}
+		folder = {
+			name = prc_electronics_folder
+			position = { x = 8 y = 5 }
+		}
+		categories = {
+			electronics
+			industry
+		}
+		ai_will_do = {
+			factor = 22
+			modifier = {
+				factor = 3
+				date > "2000.1.1"
+			}
+		}
+	}
+
+	ms98_el_j2_cnc_auto = {
+		industrial_capacity_factory = 0.05
+		industrial_capacity_dockyard = 0.04
+		production_speed_arms_factory_factor = 0.05
+		path = {
+			leads_to_tech = ms98_el_j3_smart_factory
+			research_cost_coeff = 1
+		}
+		research_cost = 1.75
+		start_year = 2005
+		folder = {
+			name = electronics_folder
+			position = { x = 8 y = 8 }
+		}
+		folder = {
+			name = prc_electronics_folder
+			position = { x = 8 y = 8 }
+		}
+		categories = {
+			electronics
+			industry
+		}
+		ai_will_do = {
+			factor = 22
+			modifier = {
+				factor = 3
+				date > "2005.1.1"
+			}
+		}
+	}
+
+	ms98_el_j3_smart_factory = {
+		industrial_capacity_factory = 0.06
+		production_factory_efficiency_gain_factor = 0.05
+		line_change_production_efficiency_factor = 0.05
+		path = {
+			leads_to_tech = ms98_el_j4_digital_twin
+			research_cost_coeff = 1
+		}
+		research_cost = 2
+		start_year = 2010
+		folder = {
+			name = electronics_folder
+			position = { x = 8 y = 12 }
+		}
+		folder = {
+			name = prc_electronics_folder
+			position = { x = 8 y = 12 }
+		}
+		categories = {
+			electronics
+			industry
+		}
+		ai_will_do = {
+			factor = 24
+			modifier = {
+				factor = 3
+				date > "2010.1.1"
+			}
+		}
+	}
+
+	ms98_el_j4_digital_twin = {
+		production_speed_buildings_factor = 0.05
+		industry_repair_factor = 0.08
+		research_speed_factor = 0.04
+		path = {
+			leads_to_tech = ms98_el_h11_agent_apex
+			research_cost_coeff = 1
+		}
+		research_cost = 2.25
+		start_year = 2015
+		folder = {
+			name = electronics_folder
+			position = { x = 8 y = 16 }
+		}
+		folder = {
+			name = prc_electronics_folder
+			position = { x = 8 y = 16 }
+		}
+		categories = {
+			electronics
+			computing_tech
+			industry
+		}
+		ai_will_do = {
+			factor = 20
+			modifier = {
+				factor = 3
+				date > "2015.1.1"
+			}
+		}
+	}
+
+	ms98_el_j5_pred_maint = {
+		industry_repair_factor = 0.06
+		industry_free_repair_factor = 0.06
+		supply_consumption_factor = -0.02
+		path = {
+			leads_to_tech = ms98_el_j6_aiops
+			research_cost_coeff = 1
+		}
+		research_cost = 1.5
+		start_year = 2002
+		folder = {
+			name = electronics_folder
+			position = { x = 10 y = 7 }
+		}
+		folder = {
+			name = prc_electronics_folder
+			position = { x = 10 y = 7 }
+		}
+		categories = {
+			electronics
+			industry
+		}
+		ai_will_do = {
+			factor = 16
+			modifier = {
+				factor = 3
+				date > "2002.1.1"
+			}
+		}
+	}
+
+	ms98_el_j6_aiops = {
+		industry_air_damage_factor = -0.05
+		encryption_factor = 0.06
+		energy_gain_factor = 0.03
+		path = {
+			leads_to_tech = ms98_el_j7_ai_prod
+			research_cost_coeff = 1
+		}
+		research_cost = 1.75
+		start_year = 2005
+		folder = {
+			name = electronics_folder
+			position = { x = 10 y = 9 }
+		}
+		folder = {
+			name = prc_electronics_folder
+			position = { x = 10 y = 9 }
+		}
+		categories = {
+			electronics
+			computing_tech
+		}
+		ai_will_do = {
+			factor = 16
+			modifier = {
+				factor = 3
+				date > "2005.1.1"
+			}
+		}
+	}
+
+	ms98_el_j7_ai_prod = {
+		equipment_conversion_speed = 0.08
+		production_factory_start_efficiency_factor = 0.06
+		industrial_capacity_factory = 0.04
+		path = {
+			leads_to_tech = ms98_el_j8_autonomous
+			research_cost_coeff = 1
+		}
+		research_cost = 2
+		start_year = 2012
+		folder = {
+			name = electronics_folder
+			position = { x = 10 y = 14 }
+		}
+		folder = {
+			name = prc_electronics_folder
+			position = { x = 10 y = 14 }
+		}
+		categories = {
+			electronics
+			industry
+		}
+		ai_will_do = {
+			factor = 18
+			modifier = {
+				factor = 3
+				date > "2012.1.1"
+			}
+		}
+	}
+
+	ms98_el_j8_autonomous = {
+		army_attack_factor = 0.02
+		coordination_bonus = 0.05
+		supply_consumption_factor = -0.03
+		production_speed_dockyard_factor = 0.05
+		path = {
+			leads_to_tech = ms98_el_h11_agent_apex
+			research_cost_coeff = 1
+		}
+		research_cost = 2.5
+		start_year = 2017
+		folder = {
+			name = electronics_folder
+			position = { x = 10 y = 18 }
+		}
+		folder = {
+			name = prc_electronics_folder
+			position = { x = 10 y = 18 }
+		}
+		categories = {
+			electronics
+			computing_tech
+			industry
+		}
+		ai_will_do = {
+			factor = 22
+			modifier = {
+				factor = 3
+				date > "2017.1.1"
+			}
+		}
+	}
+
+	# =========================================================================
+	# PRESERVED LEGACY & HIDDEN COMPATIBILITY TECHNOLOGIES (NO FOLDER)
+	# =========================================================================
 
 	electronic_mechanical_engineering = {
 
 		# small boost to research speed
 		research_speed_factor = 0.05
 		
-		path = {
-			leads_to_tech = radio 
-			research_cost_coeff = 1
-		}
-		path = {
-			leads_to_tech = mechanical_computing 
-			research_cost_coeff = 1
-		}
 
-		path = {
-			leads_to_tech = cavity_magnatron 
-			research_cost_coeff = 1
-		}
 		
 
 
@@ -40,14 +2964,6 @@ technologies = {
 		
 		research_cost = 1
 		start_year = 1994
-		folder = {
-			name = electronics_folder
-			position = { x = -1 y = 0 }
-		}
-		folder = {
-			name = prc_electronics_folder
-			position = { x = -1 y = 0 }
-		}
 		
 		ai_will_do = {
 			factor = 30
@@ -67,28 +2983,16 @@ technologies = {
 		
 
 	}
-	
+
 	radio = {
 
 		# units with radios can more efficiently join combats when there is room
 		land_reinforce_rate = 0.03
 		coordination_bonus = 0.03
 		
-		path = {
-			leads_to_tech = improved_radio 
-			research_cost_coeff = 1
-		}
 		
 		research_cost = 2
 		
-		folder = {
-			name = electronics_folder
-			position = { x = @radio y = 2 }
-		}
-		folder = {
-			name = prc_electronics_folder
-			position = { x = @radio y = 2 }
-		}
 		
 		enable_equipment_modules = { 
 			tank_radio_1
@@ -129,21 +3033,9 @@ technologies = {
 		land_reinforce_rate = 0.04
 		coordination_bonus = 0.04
 		
-		path = {
-			leads_to_tech = advanced_radio 
-			research_cost_coeff = 1
-		}
 		
 		research_cost = 2
 		start_year = 1997
-		folder = {
-			name = electronics_folder
-			position = { x = @radio y = 6 }
-		}
-		folder = {
-			name = prc_electronics_folder
-			position = { x = @radio y = 6 }
-		}
 		
 		enable_equipment_modules = { 
 			tank_radio_2
@@ -179,10 +3071,6 @@ technologies = {
 	}
 
 	advanced_radio = {
-		path = {
-			leads_to_tech = ms98_ew_fiber_command
-			research_cost_coeff = 1
-		}
 
 
 		# units with radios can more efficiently join combats when there is room
@@ -193,14 +3081,6 @@ technologies = {
 		
 		research_cost = 2
 		
-		folder = {
-			name = electronics_folder
-			position = { x = @radio y = 12 }
-		}
-		folder = {
-			name = prc_electronics_folder
-			position = { x = @radio y = 12 }
-		}
 		
 		enable_equipment_modules = { 
 			tank_radio_3
@@ -230,17 +3110,13 @@ technologies = {
 
 		special_project_specialization = { specialization_air }
 	}
-	
+
 	radio_detection = {
 		enable_building = {
 			building = radar_station
 			level = 1
 		}
 		coordination_bonus = 0.01
-		path = {
-			leads_to_tech = cavity_magnatron 
-			research_cost_coeff = 1
-		}
 		#enable_equipment_modules = {
 		#	ship_radar_1
 		#	radio_navigation_1
@@ -262,7 +3138,7 @@ technologies = {
 		}
 
 	}
-	
+
 	cavity_magnatron = { #was decimetric radar
 
 		# can build radars/radar boost in air/sea combat depends on radar level
@@ -274,21 +3150,9 @@ technologies = {
 			
 		}
 		
-		folder = {
-			name = electronics_folder
-			position = { x = @radar y = 6 }
-		}
-		folder = {
-			name = prc_electronics_folder
-			position = { x = @radar y = 6 }
-		}
 
 		special_project_specialization = { specialization_air specialization_nuclear }
 
-		path = {
-			leads_to_tech = centimetric_radar 
-			research_cost_coeff = 1
-		}
 		
 		ai_will_do = {
 			factor = 1
@@ -329,53 +3193,7 @@ technologies = {
 			level = 2
 		}
 	}
-	
-	#improved_cavity_magnatron = {
-#
-	#	# radar boost in air/sea combat depends on radar level
-	#	enable_building = {
-	#		building = radar_station
-	#		level = 3
-	#	}
-	#	coordination_bonus = 0.01
-	#	enable_equipment_modules = { 
-	#		ship_radar_2
-	#	}
-#
-	#	path = {
-	#		leads_to_tech = centimetric_radar 
-	#		research_cost_coeff = 1
-	#	}
-	#	
-	#	research_cost = 1.25
-	#	start_year = 1998
-	#	
-	#	folder = {
-	#		name = electronics_folder
-	#		position = { x = 0 y = 8 }
-	#	}
-	#	
-	#	ai_will_do = {
-	#		factor = 1
-	#		modifier = {
-	#			OR = {
-	#				tag = ENG
-	#				tag = USA
-	#			}
-	#			factor = 5
-	#		}
-	#		modifier = {
-	#			date < "1998.1.1"
-	#			factor = 0.5
-	#		}
-	#	}
-	#	
-	#	categories = {
-	#		electronics
-	#		radar_tech
-	#	}
-	#}
-	
+
 	centimetric_radar = {
 		# radar boost in air/sea combat depends on radar level
 		enable_building = {
@@ -390,22 +3208,10 @@ technologies = {
 			air_ground_radar_1
 		}
 		
-		path = {
-			leads_to_tech = phased_array 
-			research_cost_coeff = 1
-		}
 		
 		research_cost = 1.25
 		start_year = 1999
 		
-		folder = {
-			name = electronics_folder
-			position = { x = @radar y = 10 }
-		}
-		folder = {
-			name = prc_electronics_folder
-			position = { x = @radar y = 10 }
-		}
 		
 		ai_will_do = {
 			factor = 1
@@ -431,7 +3237,7 @@ technologies = {
 			hidden_effect = { ms98_sync_faction_weapon_modules = yes }
 		}
 	}
-	
+
 	phased_array = {
 		# radar boost in air/sea combat depends on radar level
 		enable_building = {
@@ -444,22 +3250,10 @@ technologies = {
 
 		static_anti_air_hit_chance_factor = 0.2
 		
-		path = {
-			leads_to_tech = monopulse_radar 
-			research_cost_coeff = 1
-		}
 		
 		research_cost = 1.25
 		start_year = 2000
 		
-		folder = {
-			name = electronics_folder
-			position = { x = @radar y = 12 }
-		}
-		folder = {
-			name = prc_electronics_folder
-			position = { x = @radar y = 12 }
-		}
 		
 		ai_will_do = {
 			factor = 1
@@ -485,7 +3279,7 @@ technologies = {
 			hidden_effect = { ms98_sync_faction_weapon_modules = yes }
 		}
 	}
-	
+
 	monopulse_radar = {
 		# radar boost in air/sea combat depends on radar level
 		enable_building = {
@@ -504,19 +3298,7 @@ technologies = {
 		research_cost = 1.25
 		start_year = 2001
 
-		path = {
-			leads_to_tech = ms98_el_anti_stealth_vhf
-			research_cost_coeff = 1
-		}
 		
-		folder = {
-			name = electronics_folder
-			position = { x = @radar y = 14 }
-		}
-		folder = {
-			name = prc_electronics_folder
-			position = { x = @radar y = 14 }
-		}
 		
 		ai_will_do = {
 			factor = 1
@@ -538,32 +3320,16 @@ technologies = {
 			hidden_effect = { ms98_sync_faction_weapon_modules = yes }
 		}
 	}
-	
+
 	mechanical_computing = {
 
 		# small boost to research speed
 		research_speed_factor = 0.04
 		
-		path = {
-			leads_to_tech = computing_machine 
-			research_cost_coeff = 1
-		}
 
-		path = {
-			leads_to_tech = basic_fire_control_system
-			research_cost_coeff = 1
-		}
 		
 		research_cost = 2.5
 		
-		folder = {
-			name = electronics_folder
-			position = { x = 3 y = 2 }
-		}
-		folder = {
-			name = prc_electronics_folder
-			position = { x = 3 y = 2 }
-		}
 		
 		ai_will_do = {
 			factor = 10
@@ -580,40 +3346,16 @@ technologies = {
 			hidden_effect = { ms98_sync_faction_weapon_modules = yes }
 		}
 	}
-	
+
 	computing_machine = {
 		planning_speed = 0.05
 
 		# small boost to research speed
 		research_speed_factor = 0.07
 		
-		path = {
-			leads_to_tech = improved_computing_machine 
-			research_cost_coeff = 1
-		}
-		path = {
-			leads_to_tech = basic_encryption 
-			research_cost_coeff = 1
-		}
-		path = {
-			leads_to_tech = basic_decryption 
-			research_cost_coeff = 1
-		}
-		path = {
-			leads_to_tech = improved_fire_control_system
-			research_cost_coeff = 1
-		}
 		research_cost = 2.5
 		start_year = 1997
 		
-		folder = {
-			name = electronics_folder
-			position = { x = @computing y = 6 }
-		}
-		folder = {
-			name = prc_electronics_folder
-			position = { x = @computing y = 6 }
-		}
 		
 		ai_will_do = {
 			factor = 6
@@ -637,7 +3379,7 @@ technologies = {
 		}
 		special_project_specialization = { specialization_nuclear }
 	}
-	
+
 	improved_computing_machine = {
 		enable_building = {
 			building = ms98_wafer_fab
@@ -650,35 +3392,11 @@ technologies = {
 		enable_equipment_modules = {
 			stabilizer
 		}
-		path = {
-			leads_to_tech = advanced_computing_machine 
-			research_cost_coeff = 1
-		}
-		path = {
-			leads_to_tech = improved_encryption 
-			research_cost_coeff = 1
-		}
-		path = {
-			leads_to_tech = improved_decryption 
-			research_cost_coeff = 1
-		}
 
-		path = {
-			leads_to_tech = advanced_fire_control_system
-			research_cost_coeff = 1
-		}
 		
 		research_cost = 2.5
 		start_year = 1999
 		
-		folder = {
-			name = electronics_folder
-			position = { x = @computing y = 10 }
-		}
-		folder = {
-			name = prc_electronics_folder
-			position = { x = @computing y = 10 }
-		}
 		
 		ai_will_do = {
 			factor = 3
@@ -711,7 +3429,7 @@ technologies = {
 			hidden_effect = { ms98_sync_faction_weapon_modules = yes }
 		}
 	}
-	
+
 	advanced_computing_machine = {
 		enable_building = {
 			building = ms98_wafer_fab
@@ -721,31 +3439,11 @@ technologies = {
 		# small boost to research speed
 		research_speed_factor = 0.10
 		
-		path = {
-			leads_to_tech = advanced_encryption 
-			research_cost_coeff = 1
-		}
-		path = {
-			leads_to_tech = advanced_decryption 
-			research_cost_coeff = 1
-		}
 		
 		research_cost = 2.5
 		start_year = 2001
 
-		path = {
-			leads_to_tech = ms98_el_supercomputer_tera
-			research_cost_coeff = 1
-		}
 		
-		folder = {
-			name = electronics_folder
-			position = { x = @computing y = 14 }
-		}
-		folder = {
-			name = prc_electronics_folder
-			position = { x = @computing y = 14 }
-		}
 		
 		ai_will_do = {
 			factor = 3
@@ -769,7 +3467,7 @@ technologies = {
 		}
 		special_project_specialization = { specialization_nuclear }
 	}
-	
+
 	basic_encryption = {
 
 		# encryption 1
@@ -780,14 +3478,6 @@ technologies = {
 		allow_branch = {
 			NOT = { has_dlc = "La Resistance" }
 		}
-		folder = {
-			name = electronics_folder
-			position = { x = @encryption_x y = 6 }
-		}
-		folder = {
-			name = prc_electronics_folder
-			position = { x = @encryption_x y = 6 }
-		}
 		
 		ai_will_do = {
 			factor = 1.75
@@ -816,7 +3506,7 @@ technologies = {
 			encryption_tech
 		}
 	}
-	
+
 	improved_encryption = {
 
 		# encryption 2
@@ -827,14 +3517,6 @@ technologies = {
 		research_cost = 1
 		start_year = 1999
 		
-		folder = {
-			name = electronics_folder
-			position = { x = @encryption_x y = 10 }
-		}
-		folder = {
-			name = prc_electronics_folder
-			position = { x = @encryption_x y = 10 }
-		}
 		
 		ai_will_do = {
 			factor = 1.75
@@ -863,7 +3545,7 @@ technologies = {
 			encryption_tech
 		}
 	}
-	
+
 	advanced_encryption = {
 
 		# encryption 3
@@ -874,14 +3556,6 @@ technologies = {
 		research_cost = 1
 		start_year = 2001
 		
-		folder = {
-			name = electronics_folder
-			position = { x = @encryption_x y = 14 }
-		}
-		folder = {
-			name = prc_electronics_folder
-			position = { x = @encryption_x y = 14 }
-		}
 		
 		ai_will_do = {
 			factor = 1.75
@@ -910,7 +3584,7 @@ technologies = {
 			encryption_tech
 		}
 	}
-	
+
 	basic_decryption = {
 
 		# decryption 1
@@ -921,14 +3595,6 @@ technologies = {
 		research_cost = 1.5
 		start_year = 1997
 		
-		folder = {
-			name = electronics_folder
-			position = { x = @decryption_x y = 6 }
-		}
-		folder = {
-			name = prc_electronics_folder
-			position = { x = @decryption_x y = 6 }
-		}
 		
 		ai_will_do = {
 			factor = 1.5
@@ -953,7 +3619,7 @@ technologies = {
 			decryption_tech
 		}
 	}
-	
+
 	improved_decryption = {
 
 		# decryption 2
@@ -964,14 +3630,6 @@ technologies = {
 		research_cost = 1.5
 		start_year = 1999
 		
-		folder = {
-			name = electronics_folder
-			position = { x = @decryption_x y = 10 }
-		}
-		folder = {
-			name = prc_electronics_folder
-			position = { x = @decryption_x y = 10 }
-		}
 		
 		ai_will_do = {
 			factor = 1.5
@@ -996,7 +3654,7 @@ technologies = {
 			decryption_tech
 		}
 	}
-	
+
 	advanced_decryption = {
 
 		# decryption 3
@@ -1007,14 +3665,6 @@ technologies = {
 		research_cost = 1.5
 		start_year = 2001
 		
-		folder = {
-			name = electronics_folder
-			position = { x = @decryption_x y = 14 }
-		}
-		folder = {
-			name = prc_electronics_folder
-			position = { x = @decryption_x y = 14 }
-		}
 		
 		ai_will_do = {
 			factor = 1.5
@@ -1052,14 +3702,6 @@ technologies = {
 		
 		research_cost = 1
 		
-		folder = {
-			name = electronics_folder
-			position = { x = @firecontrol y = 4 }
-		}
-		folder = {
-			name = prc_electronics_folder
-			position = { x = @firecontrol y = 4 }
-		}
 		
 		ai_will_do = {
 			factor = 0.75
@@ -1097,14 +3739,6 @@ technologies = {
 		start_year = 1998
 		allow_branch = {
 			has_dlc = "Man the Guns"
-		}
-		folder = {
-			name = electronics_folder
-			position = { x = @firecontrol y = 8 }
-		}
-		folder = {
-			name = prc_electronics_folder
-			position = { x = @firecontrol y = 8 }
 		}
 		
 		ai_will_do = {
@@ -1145,18 +3779,6 @@ technologies = {
 		research_cost = 1
 		start_year = 2000
 
-		path = {
-			leads_to_tech = ms98_el_integrated_fire_ctrl
-			research_cost_coeff = 1
-		}
-		folder = {
-			name = electronics_folder
-			position = { x = @firecontrol y = 12 }
-		}
-		folder = {
-			name = prc_electronics_folder
-			position = { x = @firecontrol y = 12 }
-		}
 		
 		ai_will_do = {
 			factor = 0.75
@@ -1178,23 +3800,8 @@ technologies = {
 		}
 	}
 
-
-###  ##  ###  ### ### ### ###  ##   ##  ### ###  ##  #  #     ### ###  ##  #  # #  #  ##  #    ##   ##  #   #     
-#   #  # #  #  #   #  #    #  #  # #  #  #   #  #  # ## #      #  #   #  # #  # ## # #  # #   #  # #     # #      
-##  #  # ###   #   #  ##   #  #    ####  #   #  #  # # ##      #  ##  #    #### # ## #  # #   #  # # ##   #       
-#   #  # #  #  #   #  #    #  #  # #  #  #   #  #  # #  #      #  #   #  # #  # #  # #  # #   #  # #  #   #       
-#    ##  #  #  #  ### #   ###  ##  #  #  #  ###  ##  #  #      #  ###  ##  #  # #  #  ##  ###  ##   ##    #       
-
 	basic_fortification_tech = {
 			
-		path = {
-			leads_to_tech = coastal_fort_tech_1 
-			research_cost_coeff = 1
-		}
-		path = {
-			leads_to_tech = land_fort_tech_1 
-			research_cost_coeff = 1
-		}
 
 		bunker_max_level_terrain_limit = 1
 		coastal_bunker_max_level_terrain_limit = 1
@@ -1213,14 +3820,6 @@ technologies = {
 		
 		research_cost = 1.5
 		start_year = 1994
-		folder = {
-			name = electronics_folder
-			position = { x = 1 y = 0 }
-		}
-		folder = {
-			name = prc_electronics_folder
-			position = { x = 1 y = 0 }
-		}
 		
 		ai_will_do = {
 			factor = 1
@@ -1232,30 +3831,17 @@ technologies = {
 
 	}
 
-
 	land_fort_tech_1 = {
 
 		enable_equipment_modules = {
 			lc_bunker_emplacement #Module for Land Cruiser
 		}
 			
-		path = {
-			leads_to_tech = land_fort_tech_2 
-			research_cost_coeff = 1
-		}
 
 		bunker_max_level_terrain_limit = 1
 		
 		research_cost = 1.5
 		start_year = 1997
-		folder = {
-			name = electronics_folder
-			position = { x = 0 y = 6 }
-		}
-		folder = {
-			name = prc_electronics_folder
-			position = { x = 0 y = 6 }
-		}
 		
 		ai_will_do = {
 			factor = 1
@@ -1274,14 +3860,6 @@ technologies = {
 		
 		research_cost = 1.5
 		start_year = 1999
-		folder = {
-			name = electronics_folder
-			position = { x = 0 y = 10 }
-		}
-		folder = {
-			name = prc_electronics_folder
-			position = { x = 0 y = 10 }
-		}
 		
 		ai_will_do = {
 			factor = 1
@@ -1294,27 +3872,14 @@ technologies = {
 
 	}
 
-
 	coastal_fort_tech_1 = {
 
 			
-		path = {
-			leads_to_tech = coastal_fort_tech_2 
-			research_cost_coeff = 1
-		}
 
 		coastal_bunker_max_level_terrain_limit = 1
 		
 		research_cost = 1.5
 		start_year = 1994
-		folder = {
-			name = electronics_folder
-			position = { x = 2 y = 2 }
-		}
-		folder = {
-			name = prc_electronics_folder
-			position = { x = 2 y = 2 }
-		}
 		
 		ai_will_do = {
 			factor = 1
@@ -1333,14 +3898,6 @@ technologies = {
 		
 		research_cost = 1.5
 		start_year = 1999
-		folder = {
-			name = electronics_folder
-			position = { x = 2 y = 10 }
-		}
-		folder = {
-			name = prc_electronics_folder
-			position = { x = 2 y = 10 }
-		}
 		
 		ai_will_do = {
 			factor = 1
@@ -1353,18 +3910,6 @@ technologies = {
 
 	}
 
-
-
-
-###   ##   ##  # # ### ### ###  #   # 
-#  # #  # #  # # # #    #  #  #  # #  
-###  #  # #    ##  ##   #  ###    #   
-#  # #  # #  # # # #    #  #  #   #   
-#  #  ##   ##  # # ###  #  #  #   #   
-
-	
-
-	
 	experimental_rockets = {
 
 		enable_building = {
@@ -1372,30 +3917,10 @@ technologies = {
 			level = 3
 		}
 		
-		path = {
-			leads_to_tech = sp_rockets_improved_guidance 
-			research_cost_coeff = 1
-		}
-		path = {
-			leads_to_tech = sp_rockets_rocket_bomber 
-			research_cost_coeff = 1
-		}
-		path = {
-			leads_to_tech = sp_rockets_dual_chamber_rocket_engine_1 
-			research_cost_coeff = 1
-		}
 		
 		research_cost = 1.5
 		start_year = 2001
 		
-		folder = {
-			name = electronics_folder
-			position = { x = 0 y = @rockets_1942 }
-		}
-		folder = {
-			name = prc_electronics_folder
-			position = { x = 0 y = @rockets_1942 }
-		}
 
 		on_research_complete = {
 			if = {
@@ -1431,7 +3956,7 @@ technologies = {
 		}
 		special_project_specialization = { specialization_air }
 	}
-	
+
 	rocket_engines = {
 
 		show_equipment_icon = yes
@@ -1532,14 +4057,6 @@ technologies = {
 		research_cost = 1
 		start_year = 2002
 		
-		folder = {
-			name = electronics_folder
-			position = { x = 0 y = @rockets_1943 }
-		}
-		folder = {
-			name = prc_electronics_folder
-			position = { x = 0 y = @rockets_1943 }
-		}
 		
 		ai_will_do = {
 			factor = 1
@@ -1569,22 +4086,10 @@ technologies = {
 		is_special_project_tech = yes
 		
 		
-		path = {
-			leads_to_tech = sp_rockets_improved_rocket_bomber 
-			research_cost_coeff = 1
-		}
 		
 		research_cost = 1
 		start_year = 2004
 		
-		folder = {
-			name = electronics_folder
-			position = { x = 2 y = @rockets_1944 }
-		}
-		folder = {
-			name = prc_electronics_folder
-			position = { x = 2 y = @rockets_1944 }
-		}
 		
 		ai_will_do = {
 			factor = 1
@@ -1617,14 +4122,6 @@ technologies = {
 		research_cost = 1
 		start_year = 2006
 		
-		folder = {
-			name = electronics_folder
-			position = { x = 2 y = @rockets_1945 }
-		}
-		folder = {
-			name = prc_electronics_folder
-			position = { x = 2 y = @rockets_1945 }
-		}
 		
 		ai_will_do = {
 			factor = 1
@@ -1634,7 +4131,7 @@ technologies = {
 			rocketry
 		}
 	}
-	
+
 	improved_rocket_engines = {
 
 		show_equipment_icon = yes
@@ -1689,7 +4186,7 @@ technologies = {
 			rocketry
 		}
 	}
-	
+
 	advanced_rocket_engines = {
 
 		show_equipment_icon = yes
@@ -1740,7 +4237,7 @@ technologies = {
 			hidden_effect = { ms98_sync_faction_weapon_modules = yes }
 		}
 	}
-	
+
 	jet_engines = {
 	
 	#	folder = {
@@ -1777,7 +4274,7 @@ technologies = {
 			jet_technology
 		}
 	}
-	
+
 	atomic_research = {
 
 		allow = { always = no }
@@ -1879,7 +4376,7 @@ technologies = {
 			}
 		}
 	}
-	
+
 	nuclear_reactor = {
 
 		allow = { always = no }
@@ -1990,14 +4487,6 @@ technologies = {
 		################
 	}
 
-
-
-	########## SPECIAL PROJECTS ##########
-
-	#############################
-		### Rocket Projects ###
-	#############################
-
 	sp_rockets_dual_chamber_rocket_engine_1 = {
 		allow = {
 		 	ROOT = {
@@ -2020,22 +4509,10 @@ technologies = {
 			rocket_engine_2
 		}		
 		
-		path = {
-			leads_to_tech = sp_rockets_dual_chamber_rocket_engine_2
-			research_cost_coeff = 1
-		}
 
 		research_cost = 1.5
 		start_year = 2004
 		
-		folder = {
-			name = electronics_folder
-			position = { x = -2 y = @rockets_1944 }
-		}
-		folder = {
-			name = prc_electronics_folder
-			position = { x = -2 y = @rockets_1944 }
-		}
 
 		ai_will_do = {
 			factor = 1
@@ -2072,14 +4549,6 @@ technologies = {
 		research_cost = 1.5
 		start_year = 2008
 		
-		folder = {
-			name = electronics_folder
-			position = { x = -2 y = @rockets_1946 }
-		}
-		folder = {
-			name = prc_electronics_folder
-			position = { x = -2 y = @rockets_1946 }
-		}
 
 		ai_will_do = {
 			factor = 1
@@ -2090,10 +4559,6 @@ technologies = {
 		}
 	}
 
-
-	# ==========================================================
-	# 千禧静默：1998 专属抗全频带阻塞与信息化指挥科技线
-	# ==========================================================
 	ms98_ew_fiber_command = {
 		enable_building = {
 			building = ms98_c4isr_node
@@ -2107,21 +4572,9 @@ technologies = {
 			ms98_ew_company
 		}
 
-		path = {
-			leads_to_tech = ms98_ew_freq_hopping
-			research_cost_coeff = 1
-		}
 
 		research_cost = 1.5
 		start_year = 1998
-		folder = {
-			name = electronics_folder
-			position = { x = @radio y = 14 }
-		}
-		folder = {
-			name = prc_electronics_folder
-			position = { x = @radio y = 14 }
-		}
 
 		categories = {
 			electronics
@@ -2146,21 +4599,9 @@ technologies = {
 			defense = 0.10
 		}
 
-		path = {
-			leads_to_tech = ms98_ew_beidou_nav
-			research_cost_coeff = 1
-		}
 
 		research_cost = 2
 		start_year = 2001
-		folder = {
-			name = electronics_folder
-			position = { x = @radio y = 16 }
-		}
-		folder = {
-			name = prc_electronics_folder
-			position = { x = @radio y = 16 }
-		}
 
 		categories = {
 			electronics
@@ -2190,21 +4631,9 @@ technologies = {
 			breakthrough = 0.10
 		}
 
-		path = {
-			leads_to_tech = ms98_ew_c4isr_grid
-			research_cost_coeff = 1
-		}
 
 		research_cost = 2
 		start_year = 2003
-		folder = {
-			name = electronics_folder
-			position = { x = @radio y = 18 }
-		}
-		folder = {
-			name = prc_electronics_folder
-			position = { x = @radio y = 18 }
-		}
 
 		categories = {
 			electronics
@@ -2231,18 +4660,6 @@ technologies = {
 		research_cost = 2.5
 		start_year = 2006
 
-		path = {
-			leads_to_tech = ms98_el_quantum_comms
-			research_cost_coeff = 1
-		}
-		folder = {
-			name = electronics_folder
-			position = { x = @radio y = 20 }
-		}
-		folder = {
-			name = prc_electronics_folder
-			position = { x = @radio y = 20 }
-		}
 
 		categories = {
 			electronics
@@ -2255,7 +4672,6 @@ technologies = {
 		}
 	}
 
-	# === MS98 EXPANDED TECHS START ===
 	ms98_el_anti_stealth_vhf = {
 		research_cost = 2
 		start_year = 2004
@@ -2263,19 +4679,7 @@ technologies = {
 		static_anti_air_hit_chance_factor = 0.15
 		air_superiority_detect_factor = 0.10
 
-		path = {
-			leads_to_tech = ms98_el_oth_radar_net
-			research_cost_coeff = 1
-		}
 
-		folder = {
-			name = electronics_folder
-			position = { x = @radar y = 18 }
-		}
-		folder = {
-			name = prc_electronics_folder
-			position = { x = @radar y = 18 }
-		}
 		categories = {
 			electronics
 			radar_tech
@@ -2290,18 +4694,6 @@ technologies = {
 		recon_factor = 0.12
 		coordination_bonus = 0.06
 
-		path = {
-			leads_to_tech = ms98_el_cognitive_ew_2010
-			research_cost_coeff = 1
-		}
-		folder = {
-			name = electronics_folder
-			position = { x = @radar y = 22 }
-		}
-		folder = {
-			name = prc_electronics_folder
-			position = { x = @radar y = 22 }
-		}
 		categories = {
 			electronics
 			radar_tech
@@ -2320,19 +4712,7 @@ technologies = {
 		research_speed_factor = 0.06
 		decryption_factor = 0.15
 
-		path = {
-			leads_to_tech = ms98_el_ai_command_assist
-			research_cost_coeff = 1
-		}
 
-		folder = {
-			name = electronics_folder
-			position = { x = @computing y = 18 }
-		}
-		folder = {
-			name = prc_electronics_folder
-			position = { x = @computing y = 18 }
-		}
 		categories = {
 			electronics
 			computing_tech
@@ -2348,18 +4728,6 @@ technologies = {
 		planning_speed = 0.15
 		max_planning = 0.10
 
-		path = {
-			leads_to_tech = ms98_el_optical_comp_2010
-			research_cost_coeff = 1
-		}
-		folder = {
-			name = electronics_folder
-			position = { x = @computing y = 22 }
-		}
-		folder = {
-			name = prc_electronics_folder
-			position = { x = @computing y = 22 }
-		}
 		categories = {
 			electronics
 			computing_tech
@@ -2375,18 +4743,6 @@ technologies = {
 		army_org_factor = 0.05
 		land_reinforce_rate = 0.03
 
-		path = {
-			leads_to_tech = ms98_el_leo_sat_net_2010
-			research_cost_coeff = 1
-		}
-		folder = {
-			name = electronics_folder
-			position = { x = @radio y = 22 }
-		}
-		folder = {
-			name = prc_electronics_folder
-			position = { x = @radio y = 22 }
-		}
 		categories = {
 			electronics
 			computing_tech
@@ -2401,24 +4757,12 @@ technologies = {
 		coordination_bonus = 0.08
 		air_mission_efficiency = 0.05
 
-		folder = {
-			name = electronics_folder
-			position = { x = @firecontrol y = 20 }
-		}
-		folder = {
-			name = prc_electronics_folder
-			position = { x = @firecontrol y = 20 }
-		}
 		categories = {
 			electronics
 			radar_tech
 		}
 		ai_will_do = { factor = 4 }
 	}
-	# === MS98 EXPANDED TECHS END ===
-
-
-
 
 	ms98_el_cognitive_ew_2010 = {
 		research_cost = 2.5
@@ -2428,14 +4772,6 @@ technologies = {
 		static_anti_air_hit_chance_factor = 0.08
 		decryption_factor = 0.10
 
-		folder = {
-			name = electronics_folder
-			position = { x = @radar y = 24 }
-		}
-		folder = {
-			name = prc_electronics_folder
-			position = { x = @radar y = 24 }
-		}
 		categories = {
 			electronics
 			radar_tech
@@ -2457,14 +4793,6 @@ technologies = {
 		planning_speed = 0.10
 		coordination_bonus = 0.05
 
-		folder = {
-			name = electronics_folder
-			position = { x = @computing y = 24 }
-		}
-		folder = {
-			name = prc_electronics_folder
-			position = { x = @computing y = 24 }
-		}
 		categories = {
 			electronics
 			computing_tech
@@ -2486,14 +4814,6 @@ technologies = {
 		coordination_bonus = 0.05
 		land_reinforce_rate = 0.03
 
-		folder = {
-			name = electronics_folder
-			position = { x = @radio y = 24 }
-		}
-		folder = {
-			name = prc_electronics_folder
-			position = { x = @radio y = 24 }
-		}
 		categories = {
 			electronics
 			computing_tech
@@ -2503,9 +4823,6 @@ technologies = {
 		}
 	}
 
-	# ==========================================================
-	# 千禧静默：1998-2008 互联网基础设施与网络攻防科技线
-	# ==========================================================
 	ms98_internet_backbone_1998 = {
 		enable_building = {
 			building = ms98_data_center
@@ -2515,21 +4832,9 @@ technologies = {
 		production_speed_industrial_complex_factor = 0.05
 		political_power_factor = 0.05
 
-		path = {
-			leads_to_tech = ms98_internet_broadband_2000
-			research_cost_coeff = 1
-		}
 
 		research_cost = 1.25
 		start_year = 1998
-		folder = {
-			name = electronics_folder
-			position = { x = 1 y = 0 }
-		}
-		folder = {
-			name = prc_electronics_folder
-			position = { x = 1 y = 0 }
-		}
 		categories = {
 			electronics
 			computing_tech
@@ -2549,21 +4854,9 @@ technologies = {
 		production_speed_industrial_complex_factor = 0.06
 		production_factory_efficiency_gain_factor = 0.05
 
-		path = {
-			leads_to_tech = ms98_internet_ecommerce_2003
-			research_cost_coeff = 1
-		}
 
 		research_cost = 1.75
 		start_year = 2000
-		folder = {
-			name = electronics_folder
-			position = { x = 1 y = 2 }
-		}
-		folder = {
-			name = prc_electronics_folder
-			position = { x = 1 y = 2 }
-		}
 		categories = {
 			electronics
 			computing_tech
@@ -2582,25 +4875,9 @@ technologies = {
 		consumer_goods_factor = -0.04
 		production_speed_buildings_factor = 0.05
 
-		path = {
-			leads_to_tech = ms98_internet_cyber_defense_2005
-			research_cost_coeff = 1
-		}
-		path = {
-			leads_to_tech = ms98_internet_cyber_offense_2005
-			research_cost_coeff = 1
-		}
 
 		research_cost = 2.0
 		start_year = 2003
-		folder = {
-			name = electronics_folder
-			position = { x = 1 y = 4 }
-		}
-		folder = {
-			name = prc_electronics_folder
-			position = { x = 1 y = 4 }
-		}
 		categories = {
 			electronics
 			computing_tech
@@ -2619,21 +4896,9 @@ technologies = {
 		stability_factor = 0.05
 		coordination_bonus = 0.05
 
-		path = {
-			leads_to_tech = ms98_internet_mobile_cloud_2008
-			research_cost_coeff = 1
-		}
 
 		research_cost = 2.0
 		start_year = 2005
-		folder = {
-			name = electronics_folder
-			position = { x = 0 y = 6 }
-		}
-		folder = {
-			name = prc_electronics_folder
-			position = { x = 0 y = 6 }
-		}
 		categories = {
 			electronics
 			computing_tech
@@ -2653,21 +4918,9 @@ technologies = {
 		planning_speed = 0.08
 		army_attack_factor = 0.03
 
-		path = {
-			leads_to_tech = ms98_internet_mobile_cloud_2008
-			research_cost_coeff = 1
-		}
 
 		research_cost = 2.0
 		start_year = 2005
-		folder = {
-			name = electronics_folder
-			position = { x = 2 y = 6 }
-		}
-		folder = {
-			name = prc_electronics_folder
-			position = { x = 2 y = 6 }
-		}
 		categories = {
 			electronics
 			computing_tech
@@ -2693,14 +4946,6 @@ technologies = {
 
 		research_cost = 2.5
 		start_year = 2008
-		folder = {
-			name = electronics_folder
-			position = { x = 1 y = 8 }
-		}
-		folder = {
-			name = prc_electronics_folder
-			position = { x = 1 y = 8 }
-		}
 		categories = {
 			electronics
 			computing_tech
@@ -2713,4 +4958,5 @@ technologies = {
 			}
 		}
 	}
+
 }

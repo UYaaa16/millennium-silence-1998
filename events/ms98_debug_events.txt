@@ -656,10 +656,10 @@ country_event = {
 		name = ms98_debug.42.a
 		ai_chance = { factor = 0 }
 		PRC = {
-			country_event = { id = ms98_city_fall.1 }
-			country_event = { id = ms98_city_fall.2 hours = 1 }
-			country_event = { id = ms98_city_fall.3 hours = 2 }
-			country_event = { id = ms98_city_fall.4 hours = 3 }
+			news_event = { id = ms98_city_fall.1 }
+			news_event = { id = ms98_city_fall.2 hours = 1 }
+			news_event = { id = ms98_city_fall.3 hours = 2 }
+			news_event = { id = ms98_city_fall.4 hours = 3 }
 		}
 	}
 
@@ -667,10 +667,10 @@ country_event = {
 		name = ms98_debug.42.b
 		ai_chance = { factor = 0 }
 		PRC = {
-			country_event = { id = ms98_city_fall.5 }
-			country_event = { id = ms98_city_fall.6 hours = 1 }
-			country_event = { id = ms98_city_fall.7 hours = 2 }
-			country_event = { id = ms98_city_fall.8 hours = 3 }
+			news_event = { id = ms98_city_fall.5 }
+			news_event = { id = ms98_city_fall.6 hours = 1 }
+			news_event = { id = ms98_city_fall.7 hours = 2 }
+			news_event = { id = ms98_city_fall.8 hours = 3 }
 		}
 	}
 
@@ -678,10 +678,10 @@ country_event = {
 		name = ms98_debug.42.c
 		ai_chance = { factor = 0 }
 		PRC = {
-			country_event = { id = ms98_city_fall.9 }
-			country_event = { id = ms98_city_fall.10 hours = 1 }
-			country_event = { id = ms98_city_fall.11 hours = 2 }
-			country_event = { id = ms98_city_fall.12 hours = 3 }
+			news_event = { id = ms98_city_fall.9 }
+			news_event = { id = ms98_city_fall.10 hours = 1 }
+			news_event = { id = ms98_city_fall.11 hours = 2 }
+			news_event = { id = ms98_city_fall.12 hours = 3 }
 		}
 	}
 
@@ -1286,5 +1286,146 @@ country_event = {
 				change_tag_from = ROOT
 			}
 		}
+	}
+}
+
+# ==============================================================================
+# 49. W1 Trans-Pacific WW3 Test Menu
+# ==============================================================================
+country_event = {
+	id = ms98_debug.49
+	title = ms98_debug.49.t
+	desc = ms98_debug.49.d
+	picture = GFX_report_event_ms98_newsfit_yellow_sea
+
+	is_triggered_only = yes
+
+	option = {
+		name = ms98_debug.49.a
+		ai_chance = { factor = 0 }
+		set_global_flag = ms98_war1_ended
+		set_global_flag = ms98_war1_prc_victory
+		set_global_flag = ms98_war2_started
+		set_global_flag = ms98_war2_ended
+		set_global_flag = ms98_war2_prc_victory
+		set_global_flag = ms98_w1_choice_fired
+		clr_global_flag = ms98_w1_choice_made
+		clr_global_flag = ms98_w1_route_active
+		clr_global_flag = ms98_story_ended_sandbox
+		clr_global_flag = ms98_war3_started
+		clr_global_flag = ms98_war3_ended
+		every_country = {
+			limit = { NOT = { tag = PRC } has_war_with = PRC }
+			white_peace = PRC
+		}
+		every_state = {
+			limit = {
+				OR = { state = 524 state = 526 state = 645 state = 648 state = 638 state = 646 state = 632 }
+				NOT = { is_owned_by = PRC }
+			}
+			set_demilitarized_zone = no
+			PRC = { transfer_state = PREV }
+		}
+		PRC = {
+			country_event = { id = ms98_w1.1 }
+		}
+		ms98_usa_war2_defeat_third_party_takeover = yes
+	}
+
+	option = {
+		name = ms98_debug.49.b
+		ai_chance = { factor = 0 }
+		set_global_flag = ms98_war1_ended
+		set_global_flag = ms98_war1_prc_victory
+		set_global_flag = ms98_war2_started
+		set_global_flag = ms98_war2_ended
+		set_global_flag = ms98_war2_prc_victory
+		set_global_flag = ms98_w1_choice_fired
+		set_global_flag = ms98_w1_choice_made
+		set_global_flag = ms98_w1_route_active
+		clr_global_flag = ms98_story_ended_sandbox
+		clr_global_flag = ms98_war3_started
+		clr_global_flag = ms98_war3_ended
+		clr_global_flag = ms98_w1_hawaii_taken
+		clr_global_flag = ms98_w1_westcoast_taken
+		clr_global_flag = ms98_w1_prc_victory
+		clr_global_flag = ms98_w1_usa_victory
+		every_state = {
+			limit = {
+				OR = { state = 524 state = 526 state = 645 state = 648 state = 638 state = 646 state = 632 }
+				NOT = { is_owned_by = PRC }
+			}
+			set_demilitarized_zone = no
+			PRC = { transfer_state = PREV }
+		}
+		638 = {
+			add_building_construction = { type = naval_base province = 12140 level = 4 instant_build = yes }
+			add_building_construction = { type = air_base level = 4 instant_build = yes }
+		}
+		632 = {
+			add_building_construction = { type = naval_base province = 13047 level = 4 instant_build = yes }
+			add_building_construction = { type = air_base level = 4 instant_build = yes }
+		}
+		PRC = {
+			add_equipment_to_stockpile = { type = convoy_1 amount = 500 producer = PRC }
+			add_war_support = 0.20
+			mark_focus_tree_layout_dirty = yes
+		}
+		if = {
+			limit = { country_exists = USA }
+			USA = {
+				add_war_support = 0.20
+				mark_focus_tree_layout_dirty = yes
+			}
+		}
+		ms98_usa_war2_defeat_third_party_takeover = yes
+		ms98_w1_launch_war3_effect = yes
+	}
+
+	option = {
+		name = ms98_debug.49.c
+		ai_chance = { factor = 0 }
+		set_global_flag = ms98_war1_ended
+		set_global_flag = ms98_war1_prc_victory
+		set_global_flag = ms98_war2_started
+		set_global_flag = ms98_war2_ended
+		set_global_flag = ms98_war2_prc_victory
+		set_global_flag = ms98_w1_choice_fired
+		ms98_w1_enable_unrestricted_sandbox = yes
+	}
+
+	option = {
+		name = ms98_debug.49.d_opt
+		ai_chance = { factor = 0 }
+		set_global_flag = ms98_war1_ended
+		set_global_flag = ms98_war1_prc_victory
+		set_global_flag = ms98_war2_started
+		set_global_flag = ms98_war2_ended
+		set_global_flag = ms98_war2_prc_victory
+		set_global_flag = ms98_w1_choice_fired
+		set_global_flag = ms98_w1_choice_made
+		set_global_flag = ms98_w1_route_active
+		clr_global_flag = ms98_story_ended_sandbox
+		clr_global_flag = ms98_war3_ended
+		if = {
+			limit = { NOT = { has_global_flag = ms98_war3_started } }
+			ms98_usa_war2_defeat_third_party_takeover = yes
+		ms98_w1_launch_war3_effect = yes
+		}
+		PRC = {
+			set_state_controller = 629
+			set_state_controller = 378
+			ms98_w1_ensure_prc_templates = yes
+			378 = {
+				create_unit = { division = "name = \"调试西海岸先锋第1旅\" division_template = \"海军陆战旅\" start_experience_factor = 0.6" owner = PRC }
+				create_unit = { division = "name = \"调试西海岸先锋第2旅\" division_template = \"海军陆战旅\" start_experience_factor = 0.6" owner = PRC }
+				create_unit = { division = "name = \"调试西海岸先锋第3旅\" division_template = \"海军陆战旅\" start_experience_factor = 0.6" owner = PRC }
+				create_unit = { division = "name = \"调试西海岸先锋第4旅\" division_template = \"海军陆战旅\" start_experience_factor = 0.6" owner = PRC }
+			}
+			mark_focus_tree_layout_dirty = yes
+		}
+		set_global_flag = ms98_w1_hawaii_taken
+		set_global_flag = ms98_w1_westcoast_taken
+		PRC = { country_event = { id = ms98_w1.5 } }
 	}
 }

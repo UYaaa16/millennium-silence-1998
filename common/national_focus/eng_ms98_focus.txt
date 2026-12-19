@@ -1256,11 +1256,17 @@ focus_tree = {
 		id = ENG_ms98_b2_crown_imperial_charter
 		icon = GFX_ms98_focus_eng_millennium_crown_watch
 		prerequisite = { focus = ENG_ms98_b2_whitehall_reform_verdict }
-		mutually_exclusive = { focus = ENG_ms98_b2_european_third_way_turn focus = ENG_ms98_b2_red_albion_charter }
+		mutually_exclusive = { focus = ENG_ms98_b2_european_third_way_turn focus = ENG_ms98_b2_red_albion_charter focus = ENG_ms98_diana_peoples_princess_call }
 		x = 26
 		y = 2
 		cost = 6
-		ai_will_do = { factor = 6 }
+		available = {
+			NOT = { ms98_nato_ai_keep_regime = yes }
+		}
+		ai_will_do = {
+			factor = 6
+			modifier = { factor = 0 ms98_nato_ai_keep_regime = yes }
+		}
 		completion_reward = {
 			add_popularity = { ideology = monarchism popularity = 0.15 }
 			add_war_support = 0.06
@@ -1274,7 +1280,13 @@ focus_tree = {
 		x = 25
 		y = 3
 		cost = 7
-		ai_will_do = { factor = 6 }
+		available = {
+			NOT = { ms98_nato_ai_keep_regime = yes }
+		}
+		ai_will_do = {
+			factor = 6
+			modifier = { factor = 0 ms98_nato_ai_keep_regime = yes }
+		}
 		completion_reward = {
 			set_politics = { ruling_party = monarchism elections_allowed = no }
 			add_popularity = { ideology = monarchism popularity = 0.15 }
@@ -1372,11 +1384,14 @@ focus_tree = {
 		id = ENG_ms98_b2_european_third_way_turn
 		icon = GFX_ms98_focus_eng_european_third_way
 		prerequisite = { focus = ENG_ms98_b2_whitehall_reform_verdict }
-		mutually_exclusive = { focus = ENG_ms98_b2_crown_imperial_charter focus = ENG_ms98_b2_red_albion_charter }
+		mutually_exclusive = { focus = ENG_ms98_b2_crown_imperial_charter focus = ENG_ms98_b2_red_albion_charter focus = ENG_ms98_diana_peoples_princess_call }
 		x = 31
 		y = 2
 		cost = 6
-		ai_will_do = { factor = 14 }
+		ai_will_do = {
+			factor = 14
+			modifier = { factor = 5 ms98_nato_ai_keep_regime = yes }
+		}
 		completion_reward = {
 			add_popularity = { ideology = social_democracy popularity = 0.14 }
 			add_stability = 0.05
@@ -1474,11 +1489,17 @@ focus_tree = {
 		id = ENG_ms98_b2_red_albion_charter
 		icon = GFX_ms98_focus_eng_maritime_trade_hub
 		prerequisite = { focus = ENG_ms98_b2_whitehall_reform_verdict }
-		mutually_exclusive = { focus = ENG_ms98_b2_crown_imperial_charter focus = ENG_ms98_b2_european_third_way_turn }
+		mutually_exclusive = { focus = ENG_ms98_b2_crown_imperial_charter focus = ENG_ms98_b2_european_third_way_turn focus = ENG_ms98_diana_peoples_princess_call }
 		x = 36
 		y = 2
 		cost = 6
-		ai_will_do = { factor = 5 }
+		available = {
+			NOT = { ms98_nato_ai_keep_regime = yes }
+		}
+		ai_will_do = {
+			factor = 5
+			modifier = { factor = 0 ms98_nato_ai_keep_regime = yes }
+		}
 		completion_reward = {
 			add_popularity = { ideology = communism popularity = 0.20 }
 			add_war_support = 0.06
@@ -1492,7 +1513,13 @@ focus_tree = {
 		x = 37
 		y = 3
 		cost = 7
-		ai_will_do = { factor = 5 }
+		available = {
+			NOT = { ms98_nato_ai_keep_regime = yes }
+		}
+		ai_will_do = {
+			factor = 5
+			modifier = { factor = 0 ms98_nato_ai_keep_regime = yes }
+		}
 		completion_reward = {
 			set_politics = { ruling_party = communism elections_allowed = no }
 			add_popularity = { ideology = communism popularity = 0.18 }
@@ -1594,9 +1621,10 @@ focus_tree = {
 				has_country_flag = ms98_eng_route_a
 				has_country_flag = ms98_eng_route_b
 				has_country_flag = ms98_eng_route_c
+				has_country_flag = ms98_eng_route_d
 			}
 		}
-		prerequisite = { focus = ENG_ms98_b2_imperial_federation_triumph focus = ENG_ms98_b2_global_britain_synthesis focus = ENG_ms98_b2_albion_workers_fortress }
+		prerequisite = { focus = ENG_ms98_b2_imperial_federation_triumph focus = ENG_ms98_b2_global_britain_synthesis focus = ENG_ms98_b2_albion_workers_fortress focus = ENG_ms98_diana_rose_that_never_faded }
 		x = 31
 		y = 7
 		cost = 6
@@ -1605,6 +1633,567 @@ focus_tree = {
 			add_political_power = 120
 			add_stability = 0.08
 			add_war_support = 0.08
+		}
+	}
+
+	# === MS98_EURO_FOCUS_EXP_START ===
+	focus = {
+		id = ENG_ms98_exp_pjhq_northwood_reform
+		icon = GFX_ms98_focus_eng_strategic_defence_review
+		x = 3
+		y = 4
+		cost = 6
+		prerequisite = { focus = ENG_ms98_amphibious_commando_corps }
+		ai_will_do = { factor = 12 }
+		completion_reward = {
+			army_experience = 40
+			navy_experience = 30
+			air_experience = 30
+			add_command_power = 50
+			add_doctrine_cost_reduction = { name = ENG_ms98_exp_pjhq_northwood_reform cost_reduction = 0.5 uses = 1 category = land_doctrine }
+		}
+	}
+	focus = {
+		id = ENG_ms98_exp_challenger2_armored_regt
+		icon = GFX_ms98_focus_eng_st_malo_defense_accord
+		x = 0
+		y = 5
+		cost = 5
+		prerequisite = { focus = ENG_ms98_exp_pjhq_northwood_reform }
+		ai_will_do = { factor = 12 }
+		completion_reward = {
+			army_experience = 35
+			add_tech_bonus = { name = ENG_ms98_exp_challenger2_armored_regt bonus = 1.0 uses = 2 category = armor }
+			128 = { add_extra_state_shared_building_slots = 2 add_building_construction = { type = arms_factory level = 2 instant_build = yes } }
+		}
+	}
+	focus = {
+		id = ENG_ms98_exp_type45_daring_destroyers
+		icon = GFX_ms98_focus_eng_iw_navy
+		x = 3
+		y = 5
+		cost = 5
+		prerequisite = { focus = ENG_ms98_exp_pjhq_northwood_reform }
+		mutually_exclusive = { focus = ENG_ms98_exp_typhoon_raf_squadrons }
+		ai_will_do = { factor = 12 }
+		completion_reward = {
+			navy_experience = 35
+			121 = { add_extra_state_shared_building_slots = 3 add_building_construction = { type = dockyard level = 3 instant_build = yes } }
+			add_ideas = ms98_eng_doc_rn_idea
+		}
+	}
+	focus = {
+		id = ENG_ms98_exp_typhoon_raf_squadrons
+		icon = GFX_ms98_focus_eng_typhoon_and_raf_strike
+		x = 5
+		y = 5
+		cost = 5
+		prerequisite = { focus = ENG_ms98_exp_pjhq_northwood_reform }
+		mutually_exclusive = { focus = ENG_ms98_exp_type45_daring_destroyers }
+		ai_will_do = { factor = 12 }
+		completion_reward = {
+			air_experience = 35
+			add_tech_bonus = { name = ENG_ms98_exp_typhoon_raf_squadrons bonus = 1.0 uses = 2 category = light_air }
+			120 = { if = { limit = { free_building_slots = { building = air_base size > 0 } } add_building_construction = { type = air_base level = 3 instant_build = yes } } add_extra_state_shared_building_slots = 1 add_building_construction = { type = arms_factory level = 1 instant_build = yes } }
+			add_ideas = ms98_eng_doc_raf_idea
+		}
+	}
+	focus = {
+		id = ENG_ms98_exp_as90_brimstone_fires
+		icon = GFX_ms98_focus_eng_joint_rapid_reaction_force
+		x = 0
+		y = 6
+		cost = 5
+		prerequisite = { focus = ENG_ms98_exp_challenger2_armored_regt }
+		ai_will_do = { factor = 12 }
+		completion_reward = {
+			add_tech_bonus = { name = ENG_ms98_exp_as90_brimstone_fires bonus = 1.0 uses = 2 category = artillery }
+			add_equipment_to_stockpile = { type = artillery_equipment amount = 450 producer = ENG }
+			add_equipment_to_stockpile = { type = motorized_equipment amount = 400 producer = ENG }
+		}
+	}
+	focus = {
+		id = ENG_ms98_exp_astute_ssn_program
+		icon = GFX_ms98_focus_eng_royal_navy_future_carriers
+		x = 3
+		y = 6
+		cost = 5
+		prerequisite = { focus = ENG_ms98_exp_type45_daring_destroyers }
+		ai_will_do = { factor = 12 }
+		completion_reward = {
+			navy_experience = 35
+			add_tech_bonus = { name = ENG_ms98_exp_astute_ssn_program bonus = 1.0 uses = 2 category = ss_tech }
+			121 = { add_extra_state_shared_building_slots = 1 add_building_construction = { type = dockyard level = 1 instant_build = yes } }
+		}
+	}
+	focus = {
+		id = ENG_ms98_exp_storm_shadow_tornado_gr4
+		icon = GFX_ms98_focus_eng_bae_systems_merger
+		x = 5
+		y = 6
+		cost = 5
+		prerequisite = { focus = ENG_ms98_exp_typhoon_raf_squadrons }
+		ai_will_do = { factor = 12 }
+		completion_reward = {
+			add_tech_bonus = { name = ENG_ms98_exp_storm_shadow_tornado_gr4 bonus = 1.0 uses = 2 category = medium_air }
+			add_command_power = 40
+			add_equipment_to_stockpile = { type = anti_air_equipment amount = 300 producer = ENG }
+		}
+	}
+	focus = {
+		id = ENG_ms98_exp_sas_16_air_assault
+		icon = GFX_ms98_focus_eng_desert_fox_contingency
+		x = 1
+		y = 7
+		cost = 5
+		prerequisite = { focus = ENG_ms98_exp_as90_brimstone_fires }
+		ai_will_do = { factor = 12 }
+		completion_reward = {
+			army_experience = 30
+			add_command_power = 50
+			add_doctrine_cost_reduction = { name = ENG_ms98_exp_sas_16_air_assault cost_reduction = 0.5 uses = 2 category = land_doctrine }
+			add_equipment_to_stockpile = { type = support_equipment amount = 500 producer = ENG }
+			if = { limit = { NOT = { has_template = "皇家空中突击旅" } } division_template = { name = "皇家空中突击旅" regiments = { motorized = { x = 0 y = 0 } motorized = { x = 0 y = 1 } motorized = { x = 0 y = 2 } motorized = { x = 1 y = 0 } motorized = { x = 1 y = 1 } motorized = { x = 1 y = 2 } artillery_brigade = { x = 2 y = 0 } artillery_brigade = { x = 2 y = 1 } } support = { engineer = { x = 0 y = 0 } recon = { x = 0 y = 1 } signal_company = { x = 0 y = 2 } } } }
+			capital_scope = { create_unit = { division = "name = \"第16空中突击旅\" division_template = \"皇家空中突击旅\" start_experience_factor = 0.65 start_equipment_factor = 1.0" owner = ENG } create_unit = { division = "name = \"第3突击旅先锋群\" division_template = \"皇家空中突击旅\" start_experience_factor = 0.65 start_equipment_factor = 1.0" owner = ENG } }
+		}
+	}
+	focus = {
+		id = ENG_ms98_exp_albion_lpd_commando
+		icon = GFX_ms98_focus_eng_amphibious_commando_corps
+		x = 3
+		y = 7
+		cost = 5
+		prerequisite = { focus = ENG_ms98_exp_astute_ssn_program }
+		ai_will_do = { factor = 12 }
+		completion_reward = {
+			navy_experience = 30
+			add_doctrine_cost_reduction = { name = ENG_ms98_exp_albion_lpd_commando cost_reduction = 0.5 uses = 2 category = naval_doctrine }
+			add_equipment_to_stockpile = { type = convoy amount = 120 producer = ENG }
+		}
+	}
+	focus = {
+		id = ENG_ms98_exp_sentry_astor_c17_lift
+		icon = GFX_ms98_focus_eng_iw_raf
+		x = 5
+		y = 7
+		cost = 5
+		prerequisite = { focus = ENG_ms98_exp_storm_shadow_tornado_gr4 }
+		ai_will_do = { factor = 12 }
+		completion_reward = {
+			air_experience = 40
+			add_doctrine_cost_reduction = { name = ENG_ms98_exp_sentry_astor_c17_lift cost_reduction = 0.5 uses = 2 category = air_doctrine }
+			123 = { if = { limit = { free_building_slots = { building = radar_station size > 0 } } add_building_construction = { type = radar_station level = 2 instant_build = yes } } }
+		}
+	}
+	focus = {
+		id = ENG_ms98_exp_skynet5_five_eyes_c4isr
+		icon = GFX_ms98_focus_eng_global_britain_doctrine
+		x = 2
+		y = 8
+		cost = 6
+		prerequisite = { focus = ENG_ms98_exp_sas_16_air_assault focus = ENG_ms98_exp_sentry_astor_c17_lift }
+		ai_will_do = { factor = 12 }
+		completion_reward = {
+			add_ideas = ms98_eng_exp_joint_c4isr_idea
+			126 = { add_extra_state_shared_building_slots = 1 add_building_construction = { type = ms98_c4isr_node level = 1 instant_build = yes } }
+			add_command_power = 50
+			every_army_leader = { add_planning = 1 add_logistics = 1 }
+			add_to_variable = { ms98_eng_ops_index = 15 }
+			clamp_variable = { var = ms98_eng_ops_index min = 0 max = 100 }
+		}
+	}
+	focus = {
+		id = ENG_ms98_exp_future_carrier_global_rn
+		icon = GFX_ms98_focus_eng_millennium_crown_watch
+		x = 4
+		y = 8
+		cost = 6
+		prerequisite = { focus = ENG_ms98_exp_sentry_astor_c17_lift focus = ENG_ms98_exp_albion_lpd_commando }
+		ai_will_do = { factor = 12 }
+		completion_reward = {
+			navy_experience = 45
+			121 = { add_extra_state_shared_building_slots = 3 add_building_construction = { type = dockyard level = 3 instant_build = yes } }
+			add_tech_bonus = { name = ENG_ms98_exp_future_carrier_global_rn bonus = 1.0 uses = 2 category = ca_tech }
+		}
+	}
+	focus = {
+		id = ENG_ms98_exp_city_fintech_deregulation
+		icon = GFX_ms98_focus_eng_iw_city
+		x = 20
+		y = 6
+		cost = 5
+		prerequisite = { focus = ENG_ms98_b2_northern_reindustrialization }
+		ai_will_do = { factor = 12 }
+		completion_reward = {
+			add_political_power = 85
+			add_stability = 0.04
+			126 = { add_extra_state_shared_building_slots = 2 add_building_construction = { type = industrial_complex level = 2 instant_build = yes } if = { limit = { free_building_slots = { building = ms98_economic_zone size > 0 include_locked = yes } } add_building_construction = { type = ms98_economic_zone level = 1 instant_build = yes } } }
+			add_to_variable = { ms98_treasury = 50 }
+			ms98_econ_recalculate = yes
+		}
+	}
+	focus = {
+		id = ENG_ms98_exp_arm_cambridge_silicon
+		icon = GFX_ms98_focus_eng_iw_city
+		x = 18
+		y = 7
+		cost = 5
+		prerequisite = { focus = ENG_ms98_exp_city_fintech_deregulation }
+		mutually_exclusive = { focus = ENG_ms98_exp_qinetiq_defense_labs }
+		ai_will_do = { factor = 12 }
+		completion_reward = {
+			add_stability = 0.05
+			125 = { add_extra_state_shared_building_slots = 1 add_building_construction = { type = ms98_data_center level = 1 instant_build = yes } add_building_construction = { type = industrial_complex level = 1 instant_build = yes } }
+			add_tech_bonus = { name = ENG_ms98_exp_arm_cambridge_silicon bonus = 0.75 uses = 2 category = electronics }
+			ms98_step_up_tradereg_law = yes
+		}
+	}
+	focus = {
+		id = ENG_ms98_exp_qinetiq_defense_labs
+		icon = GFX_ms98_focus_eng_british_aerospace_electronics
+		x = 22
+		y = 7
+		cost = 6
+		prerequisite = { focus = ENG_ms98_exp_city_fintech_deregulation }
+		mutually_exclusive = { focus = ENG_ms98_exp_arm_cambridge_silicon }
+		ai_will_do = { factor = 12 }
+		completion_reward = {
+			add_tech_bonus = { name = ENG_ms98_exp_qinetiq_defense_labs bonus = 0.75 uses = 2 category = industry }
+			127 = { add_extra_state_shared_building_slots = 3 add_building_construction = { type = industrial_complex level = 2 instant_build = yes } }
+		}
+	}
+	focus = {
+		id = ENG_ms98_exp_north_sea_interconnector
+		icon = GFX_ms98_focus_eng_north_sea_energy_rail
+		x = 19
+		y = 8
+		cost = 5
+		prerequisite = { focus = ENG_ms98_exp_arm_cambridge_silicon focus = ENG_ms98_exp_qinetiq_defense_labs }
+		ai_will_do = { factor = 12 }
+		completion_reward = {
+			add_tech_bonus = { name = ENG_ms98_exp_north_sea_interconnector bonus = 1.0 uses = 2 category = electronics }
+			120 = { add_extra_state_shared_building_slots = 1 add_building_construction = { type = ms98_data_center level = 1 instant_build = yes } add_building_construction = { type = arms_factory level = 1 instant_build = yes } }
+		}
+	}
+	focus = {
+		id = ENG_ms98_exp_ctrl_rail_port_links
+		icon = GFX_ms98_focus_eng_maritime_trade_hub
+		x = 22
+		y = 8
+		cost = 5
+		prerequisite = { focus = ENG_ms98_exp_arm_cambridge_silicon focus = ENG_ms98_exp_qinetiq_defense_labs }
+		ai_will_do = { factor = 12 }
+		completion_reward = {
+			add_tech_bonus = { name = ENG_ms98_exp_ctrl_rail_port_links bonus = 1.0 uses = 2 category = industry }
+			127 = { add_extra_state_shared_building_slots = 2 add_building_construction = { type = ms98_wafer_fab level = 1 instant_build = yes } add_building_construction = { type = industrial_complex level = 1 instant_build = yes } }
+			127 = { if = { limit = { free_building_slots = { building = ms98_free_trade_port size > 0 include_locked = yes } } add_building_construction = { type = ms98_free_trade_port level = 1 instant_build = yes } } }
+			ms98_econ_recalculate = yes
+		}
+	}
+	focus = {
+		id = ENG_ms98_exp_bae_rolls_royce_exports
+		icon = GFX_ms98_focus_eng_bae_systems_merger
+		x = 18
+		y = 9
+		cost = 5
+		prerequisite = { focus = ENG_ms98_exp_north_sea_interconnector }
+		ai_will_do = { factor = 12 }
+		completion_reward = {
+			128 = { add_extra_state_shared_building_slots = 2 add_building_construction = { type = industrial_complex level = 2 instant_build = yes } if = { limit = { free_building_slots = { building = infrastructure size > 0 } } add_building_construction = { type = infrastructure level = 2 instant_build = yes } } }
+			add_fuel = 30000
+		}
+	}
+	focus = {
+		id = ENG_ms98_exp_oxbridge_science_slot
+		icon = GFX_ms98_focus_eng_iw_healed
+		x = 21
+		y = 9
+		cost = 8
+		prerequisite = { focus = ENG_ms98_exp_north_sea_interconnector focus = ENG_ms98_exp_ctrl_rail_port_links }
+		ai_will_do = { factor = 12 }
+		completion_reward = {
+			add_research_slot = 1
+			add_tech_bonus = { name = ENG_ms98_exp_oxbridge_science_slot bonus = 0.75 uses = 2 category = electronics }
+			ms98_step_up_rd_law = yes
+			ms98_step_up_edu_law = yes
+		}
+	}
+	focus = {
+		id = ENG_ms98_exp_sterling_global_trade_hub
+		icon = GFX_ms98_focus_eng_european_third_way
+		x = 20
+		y = 10
+		cost = 5
+		prerequisite = { focus = ENG_ms98_exp_bae_rolls_royce_exports focus = ENG_ms98_exp_oxbridge_science_slot }
+		ai_will_do = { factor = 12 }
+		completion_reward = {
+			122 = { add_extra_state_shared_building_slots = 3 add_building_construction = { type = arms_factory level = 2 instant_build = yes } if = { limit = { free_building_slots = { building = ms98_state_bank size > 0 include_locked = yes } } add_building_construction = { type = ms98_state_bank level = 1 instant_build = yes } } if = { limit = { free_building_slots = { building = ms98_tax_bureau size > 0 include_locked = yes } } add_building_construction = { type = ms98_tax_bureau level = 1 instant_build = yes } } }
+			add_political_power = 90
+			subtract_from_variable = { ms98_debt = 60 }
+			clamp_variable = { var = ms98_debt min = 0 }
+			add_to_variable = { ms98_treasury = 60 }
+			ms98_econ_recalculate = yes
+		}
+	}
+	focus = {
+		id = ENG_ms98_exp_cool_britannia_capstone
+		icon = GFX_ms98_focus_eng_cool_britannia_crossroads
+		x = 19
+		y = 11
+		cost = 6
+		prerequisite = { focus = ENG_ms98_exp_sterling_global_trade_hub }
+		ai_will_do = { factor = 12 }
+		completion_reward = {
+			add_ideas = ms98_eng_exp_econ_powerhouse_idea
+			add_stability = 0.06
+			add_political_power = 100
+			128 = { if = { limit = { free_building_slots = { building = ms98_economic_zone size > 1 include_locked = yes } } add_building_construction = { type = ms98_economic_zone level = 2 instant_build = yes } } else_if = { limit = { free_building_slots = { building = ms98_economic_zone size > 0 include_locked = yes } } add_building_construction = { type = ms98_economic_zone level = 1 instant_build = yes } } }
+			ms98_step_up_corruption_law = yes
+			ms98_step_up_socsec_law = yes
+		}
+	}
+	# === MS98_EURO_FOCUS_EXP_END ===
+
+	# ==============================================================================
+	# 路线四：玫瑰未凋——戴安娜生存线 (Stage 2 -> Hidden Stage 3, x=40..48, y=2..7)
+	# ==============================================================================
+	focus = {
+		id = ENG_ms98_diana_peoples_princess_call
+		icon = GFX_ms98_focus_eng_iw_healed
+		allow_branch = {
+			has_country_flag = ms98_eng_stage2_unlocked
+		}
+		prerequisite = { focus = ENG_ms98_b2_whitehall_reform_verdict }
+		mutually_exclusive = { focus = ENG_ms98_b2_crown_imperial_charter focus = ENG_ms98_b2_european_third_way_turn focus = ENG_ms98_b2_red_albion_charter }
+		x = 44
+		y = 2
+		cost = 5
+		available = {
+			has_country_flag = ms98_eng_diana_alive_path
+			check_variable = { var = ms98_eng_diana_support value = 40 compare = greater_than_or_equals }
+			NOT = { ms98_nato_ai_keep_regime = yes }
+		}
+		ai_will_do = {
+			factor = 8
+			modifier = { factor = 0 ms98_nato_ai_keep_regime = yes }
+		}
+		completion_reward = {
+			add_popularity = { ideology = social_democracy popularity = 0.14 }
+			add_stability = 0.06
+			add_political_power = 60
+		}
+	}
+
+	focus = {
+		id = ENG_ms98_diana_kensington_mandate
+		icon = GFX_ms98_focus_eng_millennium_crown_watch
+		prerequisite = { focus = ENG_ms98_diana_peoples_princess_call }
+		x = 44
+		y = 3
+		cost = 6
+		available = {
+			NOT = { ms98_nato_ai_keep_regime = yes }
+		}
+		ai_will_do = {
+			factor = 8
+			modifier = { factor = 0 ms98_nato_ai_keep_regime = yes }
+		}
+		completion_reward = {
+			set_country_flag = ms98_eng_route_d
+			mark_focus_tree_layout_dirty = yes
+			custom_effect_tooltip = ms98_unlock_stage3_focus_tt
+			country_event = { id = ms98_eng_diana.4 }
+			country_event = { id = ms98_eng_diana.5 days = 3 }
+		}
+	}
+
+	focus = {
+		id = ENG_ms98_diana_nhs_national_revival
+		icon = GFX_ms98_focus_eng_iw_nhs
+		allow_branch = {
+			has_country_flag = ms98_eng_route_d
+		}
+		prerequisite = { focus = ENG_ms98_diana_kensington_mandate }
+		x = 41
+		y = 4
+		cost = 6
+		ai_will_do = { factor = 14 }
+		completion_reward = {
+			if = {
+				limit = { has_idea = ms98_eng_deindustrialized_north_1998 }
+				remove_ideas = ms98_eng_deindustrialized_north_1998
+			}
+			add_ideas = ms98_eng_diana_nhs_welfare_idea
+			132 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
+			}
+			country_event = { id = ms98_eng_diana.7 days = 1 }
+		}
+	}
+
+	focus = {
+		id = ENG_ms98_diana_white_rose_charter
+		icon = GFX_ms98_focus_eng_devolution_and_whitehall
+		allow_branch = {
+			has_country_flag = ms98_eng_route_d
+		}
+		prerequisite = { focus = ENG_ms98_diana_kensington_mandate }
+		x = 44
+		y = 4
+		cost = 6
+		ai_will_do = { factor = 14 }
+		completion_reward = {
+			if = {
+				limit = { has_idea = ms98_eng_devolution_strains_1998 }
+				remove_ideas = ms98_eng_devolution_strains_1998
+			}
+			add_research_slot = 1
+			add_stability = 0.08
+			country_event = { id = ms98_eng_diana.8 days = 1 }
+		}
+	}
+
+	focus = {
+		id = ENG_ms98_diana_moral_foreign_policy
+		icon = GFX_ms98_focus_eng_european_third_way
+		allow_branch = {
+			has_country_flag = ms98_eng_route_d
+		}
+		prerequisite = { focus = ENG_ms98_diana_kensington_mandate }
+		x = 47
+		y = 4
+		cost = 6
+		ai_will_do = { factor = 12 }
+		completion_reward = {
+			add_political_power = 80
+			add_war_support = 0.06
+			country_event = { id = ms98_eng_diana.6 days = 1 }
+		}
+	}
+
+	# 子分支 D1：英伦白玫瑰共同体
+	focus = {
+		id = ENG_ms98_diana_commonwealth_rose_union
+		icon = GFX_ms98_focus_eng_global_britain_doctrine
+		prerequisite = { focus = ENG_ms98_diana_nhs_national_revival }
+		prerequisite = { focus = ENG_ms98_diana_white_rose_charter }
+		prerequisite = { focus = ENG_ms98_diana_moral_foreign_policy }
+		mutually_exclusive = { focus = ENG_ms98_diana_peoples_regency_council }
+		x = 42
+		y = 5
+		cost = 6
+		ai_will_do = { factor = 12 }
+		completion_reward = {
+			add_ideas = ms98_eng_diana_commonwealth_rose_idea
+			CAN = { add_opinion_modifier = { target = ENG modifier = huge_increase } }
+			AST = { add_opinion_modifier = { target = ENG modifier = huge_increase } }
+			NZL = { add_opinion_modifier = { target = ENG modifier = huge_increase } }
+			SAF = { add_opinion_modifier = { target = ENG modifier = huge_increase } }
+		}
+	}
+
+	# 子分支 D2：人民摄政铁腕复兴
+	focus = {
+		id = ENG_ms98_diana_peoples_regency_council
+		icon = GFX_ms98_focus_eng_strategic_defence_review
+		prerequisite = { focus = ENG_ms98_diana_nhs_national_revival }
+		prerequisite = { focus = ENG_ms98_diana_white_rose_charter }
+		prerequisite = { focus = ENG_ms98_diana_moral_foreign_policy }
+		mutually_exclusive = { focus = ENG_ms98_diana_commonwealth_rose_union }
+		x = 46
+		y = 5
+		cost = 6
+		ai_will_do = { factor = 12 }
+		completion_reward = {
+			add_ideas = ms98_eng_diana_peoples_regency_idea
+			set_cosmetic_tag = MS98_ENG_DIANA_REGENCY
+			add_war_support = 0.10
+		}
+	}
+
+	focus = {
+		id = ENG_ms98_diana_atlantic_hospital_fleet
+		icon = GFX_ms98_focus_eng_iw_navy
+		prerequisite = { focus = ENG_ms98_diana_commonwealth_rose_union }
+		x = 40
+		y = 6
+		cost = 6
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			127 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = dockyard level = 2 instant_build = yes }
+			}
+			navy_experience = 35
+			add_equipment_to_stockpile = { type = support_equipment amount = 450 producer = ENG }
+		}
+	}
+
+	focus = {
+		id = ENG_ms98_diana_oxford_commonwealth_labs
+		icon = GFX_ms98_focus_eng_iw_city
+		prerequisite = { focus = ENG_ms98_diana_commonwealth_rose_union }
+		x = 43
+		y = 6
+		cost = 6
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_tech_bonus = { name = ENG_ms98_diana_oxford_commonwealth_labs bonus = 1.0 uses = 2 category = electronics }
+			126 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
+			}
+		}
+	}
+
+	focus = {
+		id = ENG_ms98_diana_clyde_armored_arsenals
+		icon = GFX_ms98_focus_eng_bae_systems_merger
+		prerequisite = { focus = ENG_ms98_diana_peoples_regency_council }
+		x = 45
+		y = 6
+		cost = 6
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			133 = {
+				add_extra_state_shared_building_slots = 3
+				add_building_construction = { type = arms_factory level = 3 instant_build = yes }
+			}
+			army_experience = 35
+		}
+	}
+
+	focus = {
+		id = ENG_ms98_diana_royal_rose_expedition
+		icon = GFX_ms98_focus_eng_iw_raf
+		prerequisite = { focus = ENG_ms98_diana_peoples_regency_council }
+		x = 48
+		y = 6
+		cost = 6
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			air_experience = 35
+			add_manpower = 85000
+			add_equipment_to_stockpile = { type = infantry_equipment amount = 5000 producer = ENG }
+			add_equipment_to_stockpile = { type = artillery_equipment amount = 350 producer = ENG }
+		}
+	}
+
+	focus = {
+		id = ENG_ms98_diana_rose_that_never_faded
+		icon = GFX_ms98_focus_eng_iw_healed
+		prerequisite = { focus = ENG_ms98_diana_atlantic_hospital_fleet focus = ENG_ms98_diana_clyde_armored_arsenals }
+		prerequisite = { focus = ENG_ms98_diana_oxford_commonwealth_labs focus = ENG_ms98_diana_royal_rose_expedition }
+		x = 44
+		y = 7
+		cost = 7
+		ai_will_do = { factor = 18 }
+		completion_reward = {
+			add_ideas = ms98_eng_diana_eternal_rose_idea
+			add_political_power = 120
+			add_stability = 0.08
+			news_event = { id = ms98_eng_diana_news.2 days = 2 }
 		}
 	}
 }

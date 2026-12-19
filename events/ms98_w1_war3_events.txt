@@ -1,0 +1,275 @@
+add_namespace = ms98_w1
+add_namespace = ms98_w1_news
+
+# ------------------------------------------------------------------------------
+# 1. Post-War-2 Choice: Enter W1 WW3 Route OR End Story Mode (Unrestricted War)
+# ------------------------------------------------------------------------------
+country_event = {
+	id = ms98_w1.1
+	title = ms98_w1.1.t
+	desc = ms98_w1.1.d
+	picture = GFX_report_event_ms98_newsfit_parade50
+
+	is_triggered_only = yes
+
+	option = {
+		name = ms98_w1.1.a
+		ai_chance = { factor = 60 }
+		ms98_w1_enter_route_effect = yes
+	}
+
+	option = {
+		name = ms98_w1.1.b
+		ai_chance = { factor = 40 }
+		ms98_w1_enable_unrestricted_sandbox = yes
+	}
+}
+
+# ------------------------------------------------------------------------------
+# 2. USA Pacific Crisis Alert (W1 Route Activated)
+# ------------------------------------------------------------------------------
+country_event = {
+	id = ms98_w1.2
+	title = ms98_w1.2.t
+	desc = ms98_w1.2.d
+	picture = GFX_report_event_ms98_newsfit_fsbj_alert_2001
+
+	is_triggered_only = yes
+	trigger = { tag = USA }
+
+	option = {
+		name = ms98_w1.2.a
+		ai_chance = { factor = 100 }
+		add_political_power = 60
+		add_war_support = 0.10
+		if = {
+			limit = { NOT = { has_idea = ms98_usa_w1_homeland_alert_idea } }
+			add_ideas = ms98_usa_w1_homeland_alert_idea
+		}
+		mark_focus_tree_layout_dirty = yes
+	}
+}
+
+# ------------------------------------------------------------------------------
+# 3. USA WW3 Outbreak Mobilization
+# ------------------------------------------------------------------------------
+country_event = {
+	id = ms98_w1.3
+	title = ms98_w1.3.t
+	desc = ms98_w1.3.d
+	picture = GFX_report_event_ms98_newsfit_fsbj_ultimatum
+
+	is_triggered_only = yes
+	trigger = { tag = USA }
+
+	option = {
+		name = ms98_w1.3.a
+		ai_chance = { factor = 60 }
+		add_timed_idea = { idea = ms98_usa_w1_coastal_bastion_idea days = 180 }
+		add_manpower = 300000
+	}
+
+	option = {
+		name = ms98_w1.3.b
+		ai_chance = { factor = 40 }
+		add_timed_idea = { idea = ms98_usa_w1_shipyard_surge_idea days = 180 }
+		navy_experience = 50
+		add_equipment_to_stockpile = { type = convoy_1 amount = 250 producer = USA }
+	}
+}
+
+# ------------------------------------------------------------------------------
+# 4. PRC Operation Golden Gate Directive
+# ------------------------------------------------------------------------------
+country_event = {
+	id = ms98_w1.4
+	title = ms98_w1.4.t
+	desc = ms98_w1.4.d
+	picture = GFX_report_event_ms98_newsfit_yellow_sea
+
+	is_triggered_only = yes
+
+	option = {
+		name = ms98_w1.4.a
+		ai_chance = { factor = 100 }
+		add_equipment_to_stockpile = { type = convoy_1 amount = 200 producer = PRC }
+		navy_experience = 40
+		add_war_support = 0.08
+	}
+}
+
+# ------------------------------------------------------------------------------
+# 5. PRC West Coast Beachhead Secured
+# ------------------------------------------------------------------------------
+country_event = {
+	id = ms98_w1.5
+	title = ms98_w1.5.t
+	desc = ms98_w1.5.d
+	picture = GFX_report_event_ms98_newsfit_fsbj_tank_advance
+
+	is_triggered_only = yes
+
+	option = {
+		name = ms98_w1.5.a
+		ai_chance = { factor = 100 }
+		add_war_support = 0.10
+		add_political_power = 100
+		army_experience = 50
+		if = {
+			limit = { country_exists = USA }
+			USA = { add_war_support = -0.10 add_stability = -0.08 }
+		}
+		news_event = { id = ms98_w1_news.3 days = 1 }
+	}
+}
+
+# ------------------------------------------------------------------------------
+# 6. Hawaii / Pearl Harbor Falls to PRC
+# ------------------------------------------------------------------------------
+country_event = {
+	id = ms98_w1.6
+	title = ms98_w1.6.t
+	desc = ms98_w1.6.d
+	picture = GFX_report_event_ms98_newsfit_fsbj_armor_clash
+
+	is_triggered_only = yes
+
+	option = {
+		name = ms98_w1.6.a
+		ai_chance = { factor = 100 }
+		add_war_support = 0.10
+		navy_experience = 40
+		add_fuel = 50000
+		if = {
+			limit = { country_exists = USA }
+			USA = { add_war_support = -0.10 }
+		}
+	}
+}
+
+# ------------------------------------------------------------------------------
+# 7. PRC W1 WW3 Victory Settlement
+# ------------------------------------------------------------------------------
+country_event = {
+	id = ms98_w1.7
+	title = ms98_w1.7.t
+	desc = ms98_w1.7.d
+	picture = GFX_report_event_ms98_newsfit_1998_beijing
+
+	is_triggered_only = yes
+
+	option = {
+		name = ms98_w1.7.a
+		ai_chance = { factor = 75 }
+		set_global_flag = ms98_w1_demilitarize_west_coast
+		ms98_w1_prc_victory_settlement = yes
+	}
+
+	option = {
+		name = ms98_w1.7.b
+		ai_chance = { factor = 25 }
+		clr_global_flag = ms98_w1_demilitarize_west_coast
+		ms98_w1_prc_victory_settlement = yes
+		if = {
+			limit = {
+				country_exists = USA
+				NOT = { USA = { is_subject_of = PRC } }
+			}
+			PRC = { puppet = USA }
+			USA = {
+				set_cosmetic_tag = MS98_USA_PROVISIONAL_GOV
+				set_politics = {
+					ruling_party = neutrality
+					elections_allowed = no
+				}
+			}
+		}
+	}
+}
+
+# ==============================================================================
+# W1 WW3 Major News Events
+# ==============================================================================
+news_event = {
+	id = ms98_w1_news.1
+	title = ms98_w1_news.1.t
+	desc = ms98_w1_news.1.d
+	picture = GFX_news_event_ms98_wonder_china_shield
+
+	major = yes
+	is_triggered_only = yes
+
+	option = {
+		name = ms98_w1_news.1.a
+	}
+}
+
+news_event = {
+	id = ms98_w1_news.2
+	title = ms98_w1_news.2.t
+	desc = ms98_w1_news.2.d
+	picture = GFX_news_event_ms98_ws_god_trembles
+
+	major = yes
+	is_triggered_only = yes
+
+	option = {
+		name = ms98_w1_news.2.a
+	}
+}
+
+news_event = {
+	id = ms98_w1_news.3
+	title = ms98_w1_news.3.t
+	desc = ms98_w1_news.3.d
+	picture = GFX_news_event_ms98_ws_usa_capitol_storm
+
+	major = yes
+	is_triggered_only = yes
+
+	option = {
+		name = ms98_w1_news.3.a
+	}
+}
+
+news_event = {
+	id = ms98_w1_news.4
+	title = ms98_w1_news.4.t
+	desc = ms98_w1_news.4.d
+	picture = GFX_news_event_ms98_wonder_unity_tower
+
+	major = yes
+	is_triggered_only = yes
+
+	option = {
+		name = ms98_w1_news.4.a
+	}
+}
+
+news_event = {
+	id = ms98_w1_news.5
+	title = ms98_w1_news.5.t
+	desc = ms98_w1_news.5.d
+	picture = GFX_news_event_ms98_wonder_china_shield
+
+	major = yes
+	is_triggered_only = yes
+
+	option = {
+		name = ms98_w1_news.5.a
+	}
+}
+
+news_event = {
+	id = ms98_w1_news.6
+	title = ms98_w1_news.6.t
+	desc = ms98_w1_news.6.d
+	picture = GFX_news_event_ms98_ws_usa_capitol_storm
+
+	major = yes
+	is_triggered_only = yes
+
+	option = {
+		name = ms98_w1_news.6.a
+	}
+}

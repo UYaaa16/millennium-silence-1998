@@ -1,0 +1,88 @@
+on_actions = {
+	on_weekly_PRC = {
+		effect = {
+			# 1. Existing-save fallback: trigger W1 vs Sandbox choice after War 2 PRC victory
+			if = {
+				limit = {
+					has_global_flag = ms98_war2_prc_victory
+					NOT = { has_global_flag = ms98_w1_choice_fired }
+				}
+				set_global_flag = ms98_w1_choice_fired
+				PRC = { country_event = { id = ms98_w1.1 days = 1 } }
+			}
+
+			# 1b. Existing-save fallback: Third Party takes over USA after War 2 defeat
+			if = {
+				limit = {
+					has_global_flag = ms98_war2_prc_victory
+					NOT = { has_global_flag = ms98_usa_third_party_takeover }
+					NOT = { has_global_flag = ms98_war3_ended }
+				}
+				ms98_usa_war2_defeat_third_party_takeover = yes
+			}
+
+			# 1c. WW3 super-buff safety check for Third Party USA
+			if = {
+				limit = {
+					has_global_flag = ms98_war3_started
+					NOT = { has_global_flag = ms98_war3_ended }
+					has_global_flag = ms98_usa_third_party_takeover
+					country_exists = USA
+					NOT = { USA = { has_country_flag = ms98_usa_provisional_gov_active } }
+					NOT = { USA = { has_idea = ms98_usa_w1_third_party_total_war_idea } }
+				}
+				ms98_usa_apply_war3_super_buff = yes
+			}
+
+			# 2. Hawaii / Pearl Harbor seizure event
+			if = {
+				limit = {
+					has_global_flag = ms98_w1_route_active
+					has_global_flag = ms98_war3_started
+					NOT = { has_global_flag = ms98_w1_hawaii_taken }
+					629 = {
+						controller = {
+							OR = {
+								tag = PRC
+								is_in_faction_with = PRC
+							}
+						}
+					}
+				}
+				set_global_flag = ms98_w1_hawaii_taken
+				PRC = { country_event = { id = ms98_w1.6 } }
+			}
+
+			# 3. US West Coast landing breach event
+			if = {
+				limit = {
+					has_global_flag = ms98_w1_route_active
+					has_global_flag = ms98_war3_started
+					NOT = { has_global_flag = ms98_w1_westcoast_taken }
+					OR = {
+						378 = { controller = { OR = { tag = PRC is_in_faction_with = PRC } } }
+						385 = { controller = { OR = { tag = PRC is_in_faction_with = PRC } } }
+						386 = { controller = { OR = { tag = PRC is_in_faction_with = PRC } } }
+					}
+				}
+				set_global_flag = ms98_w1_westcoast_taken
+				PRC = { country_event = { id = ms98_w1.5 } }
+			}
+		}
+	}
+
+	on_capitulation = {
+		effect = {
+			if = {
+				limit = {
+					has_global_flag = ms98_w1_route_active
+					has_global_flag = ms98_war3_started
+					NOT = { has_global_flag = ms98_war3_ended }
+					ROOT = { tag = USA }
+					USA = { has_war_with = PRC }
+				}
+				PRC = { country_event = { id = ms98_w1.7 days = 1 } }
+			}
+		}
+	}
+}

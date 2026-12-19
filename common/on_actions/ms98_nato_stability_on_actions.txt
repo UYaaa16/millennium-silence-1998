@@ -1,0 +1,25 @@
+# ==============================================================================
+# Millennium Silence 1998 - NATO AI Extremist Popularity Dampener
+# Prevents vanilla referendums/coups from flipping AI NATO allies while a human
+# plays China in normal story mode. USA is excluded so scripted US events remain intact.
+# ==============================================================================
+
+on_actions = {
+	on_monthly = {
+		effect = {
+			every_country = {
+				limit = {
+					ms98_nato_ai_keep_regime = yes
+					NOT = { tag = USA }
+					OR = {
+						communism > 0.22
+						fascism > 0.22
+						monarchism > 0.22
+						islamism > 0.22
+					}
+				}
+				add_popularity = { ideology = democratic popularity = 0.06 }
+			}
+		}
+	}
+}

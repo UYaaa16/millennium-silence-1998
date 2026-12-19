@@ -1,0 +1,217 @@
+add_namespace = ms98_spr_cw
+add_namespace = ms98_spr_cw_news
+
+# 1. 1998.5 圣塞巴斯蒂安与巴塞罗那联合宣言
+country_event = {
+	id = ms98_spr_cw.1
+	title = ms98_spr_cw.1.t
+	desc = ms98_spr_cw.1.d
+	picture = GFX_report_event_ms98_dom_4
+	is_triggered_only = yes
+	trigger = { tag = SPR }
+
+	option = {
+		name = ms98_spr_cw.1.a
+		add_political_power = 40
+		add_to_variable = { var = ms98_spr_autonomy_tension value = 18 }
+		ms98_spr_cw_clamp_tension = yes
+		custom_effect_tooltip = ms98_spr_tension_plus_18_tt
+		ai_chance = {
+			factor = 60
+			modifier = { factor = 0 ms98_nato_ai_keep_regime = yes }
+		}
+	}
+	option = {
+		name = ms98_spr_cw.1.b
+		add_political_power = -40
+		add_to_variable = { var = ms98_spr_autonomy_tension value = -8 }
+		ms98_spr_cw_clamp_tension = yes
+		custom_effect_tooltip = ms98_spr_tension_minus_8_tt
+		ai_chance = {
+			factor = 40
+			modifier = { factor = 10 ms98_nato_ai_keep_regime = yes }
+		}
+	}
+}
+
+# 2. 1998.9 巴塞罗那税款截留危机
+country_event = {
+	id = ms98_spr_cw.2
+	title = ms98_spr_cw.2.t
+	desc = ms98_spr_cw.2.d
+	picture = GFX_report_event_ms98_dom_17
+	is_triggered_only = yes
+	trigger = { tag = SPR }
+
+	option = {
+		name = ms98_spr_cw.2.a
+		add_stability = -0.04
+		add_war_support = 0.06
+		add_to_variable = { var = ms98_spr_autonomy_tension value = 20 }
+		ms98_spr_cw_clamp_tension = yes
+		custom_effect_tooltip = ms98_spr_tension_plus_20_tt
+		ai_chance = {
+			factor = 65
+			modifier = { factor = 0 ms98_nato_ai_keep_regime = yes }
+		}
+	}
+	option = {
+		name = ms98_spr_cw.2.b
+		add_timed_idea = { idea = ms98_spr_cw_fiscal_concession_idea days = 180 }
+		add_to_variable = { var = ms98_spr_autonomy_tension value = -10 }
+		ms98_spr_cw_clamp_tension = yes
+		custom_effect_tooltip = ms98_spr_tension_minus_10_tt
+		ai_chance = {
+			factor = 35
+			modifier = { factor = 10 ms98_nato_ai_keep_regime = yes }
+		}
+	}
+}
+
+# 3. 自治宪法危机升级：180 天最后通牒
+country_event = {
+	id = ms98_spr_cw.3
+	title = ms98_spr_cw.3.t
+	desc = ms98_spr_cw.3.d
+	picture = GFX_report_event_ms98_reportfit_wext_10
+	is_triggered_only = yes
+	trigger = { tag = SPR }
+
+	option = {
+		name = ms98_spr_cw.3.a
+		activate_mission = ms98_spr_cw_countdown_mission
+		add_war_support = 0.05
+		ai_chance = { factor = 100 }
+	}
+}
+
+# 4. 西班牙地方主义内战爆发（玩家选边切换）
+country_event = {
+	id = ms98_spr_cw.4
+	title = ms98_spr_cw.4.t
+	desc = ms98_spr_cw.4.d
+	picture = GFX_report_event_ms98_dom_20
+	is_triggered_only = yes
+	trigger = { tag = SPR }
+
+	option = {
+		name = ms98_spr_cw.4.a
+		add_political_power = 50
+		ai_chance = { factor = 100 }
+	}
+	option = {
+		name = ms98_spr_cw.4.b
+		trigger = {
+			is_ai = no
+			country_exists = CAT
+		}
+		CAT = { change_tag_from = SPR }
+		ai_chance = { factor = 0 }
+	}
+	option = {
+		name = ms98_spr_cw.4.c
+		trigger = {
+			is_ai = no
+			country_exists = NAV
+		}
+		NAV = { change_tag_from = SPR }
+		ai_chance = { factor = 0 }
+	}
+	option = {
+		name = ms98_spr_cw.4.e
+		trigger = {
+			is_ai = no
+			country_exists = GLC
+		}
+		GLC = { change_tag_from = SPR }
+		ai_chance = { factor = 0 }
+	}
+}
+
+# 5. 北约暂停集体防御条款与邻国边境警戒
+country_event = {
+	id = ms98_spr_cw.5
+	title = ms98_spr_cw.5.t
+	desc = ms98_spr_cw.5.d
+	picture = GFX_report_event_ms98_reportfit_wext_17
+	is_triggered_only = yes
+	trigger = { OR = { tag = USA tag = ENG tag = FRA tag = GER tag = ITA tag = POR } }
+
+	option = {
+		name = ms98_spr_cw.5.a
+		ai_chance = { factor = 100 }
+	}
+}
+
+# 6. 马德里凯旋与战后宪政抉择
+country_event = {
+	id = ms98_spr_cw.6
+	title = ms98_spr_cw.6.t
+	desc = ms98_spr_cw.6.d
+	picture = GFX_report_event_ms98_dom_21
+	is_triggered_only = yes
+	trigger = { tag = SPR }
+
+	option = {
+		name = ms98_spr_cw.6.a
+		add_ideas = ms98_spr_cw_federal_reconciliation_idea
+		add_stability = 0.08
+		set_country_flag = ms98_spr_cw_chose_federal
+		ai_chance = { factor = 60 }
+	}
+	option = {
+		name = ms98_spr_cw.6.b
+		add_ideas = ms98_spr_cw_unitary_centralism_idea
+		add_timed_idea = { idea = ms98_spr_cw_postwar_pacification_idea days = 365 }
+		add_political_power = 80
+		set_country_flag = ms98_spr_cw_chose_unitary
+		ai_chance = { factor = 40 }
+	}
+}
+
+# 7. 马德里陷落与伊比利亚多邦新秩序
+country_event = {
+	id = ms98_spr_cw.7
+	title = ms98_spr_cw.7.t
+	desc = ms98_spr_cw.7.d
+	picture = GFX_report_event_ms98_dom_22
+	is_triggered_only = yes
+	trigger = { OR = { tag = CAT tag = NAV tag = GLC tag = ADU } }
+
+	option = {
+		name = ms98_spr_cw.7.a
+		add_stability = 0.10
+		add_political_power = 100
+		ai_chance = { factor = 100 }
+	}
+}
+
+# 全球新闻 1：西班牙地方主义内战爆发
+news_event = {
+	id = ms98_spr_cw_news.1
+	title = ms98_spr_cw_news.1.t
+	desc = ms98_spr_cw_news.1.d
+	picture = GFX_news_event_generic_riot
+	major = yes
+	is_triggered_only = yes
+
+	option = {
+		name = ms98_spr_cw_news.1.a
+		ai_chance = { factor = 100 }
+	}
+}
+
+# 全球新闻 2：西班牙内战尘埃落定
+news_event = {
+	id = ms98_spr_cw_news.2
+	title = ms98_spr_cw_news.2.t
+	desc = ms98_spr_cw_news.2.d
+	picture = GFX_news_event_generic_sign_treaty2
+	major = yes
+	is_triggered_only = yes
+
+	option = {
+		name = ms98_spr_cw_news.2.a
+		ai_chance = { factor = 100 }
+	}
+}

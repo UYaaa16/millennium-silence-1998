@@ -439,6 +439,49 @@ ms98_debug_pw2_war3_category = {
 		}
 		ai_will_do = { factor = 0 }
 	}
+
+	ms98_dbg_w1_test_menu = {
+		icon = GFX_decision_generic_operation
+		visible = {
+			is_ai = no
+			OR = {
+				is_debug = yes
+				has_global_flag = ms98_debug_panel_enabled
+			}
+		}
+		available = { always = yes }
+		cost = 0
+		days_re_enable = 0
+		complete_effect = {
+			country_event = { id = ms98_debug.49 }
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	ms98_dbg_w1_switch_prc_usa = {
+		icon = GFX_decision_generic_political_discourse
+		visible = {
+			is_ai = no
+			OR = {
+				is_debug = yes
+				has_global_flag = ms98_debug_panel_enabled
+			}
+		}
+		available = { always = yes }
+		cost = 0
+		days_re_enable = 0
+		complete_effect = {
+			if = {
+				limit = { tag = PRC country_exists = USA }
+				USA = { mark_focus_tree_layout_dirty = yes change_tag_from = PRC }
+			}
+			else_if = {
+				limit = { country_exists = PRC }
+				PRC = { mark_focus_tree_layout_dirty = yes change_tag_from = ROOT }
+			}
+		}
+		ai_will_do = { factor = 0 }
+	}
 }
 
 ms98_debug_map_category = {

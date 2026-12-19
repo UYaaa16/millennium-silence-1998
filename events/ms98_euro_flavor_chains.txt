@@ -1,0 +1,3475 @@
+# MS98 9 European Playable Countries — 54 Flavor, Crisis & Decision Events
+add_namespace = ms98_eflv
+
+# === GER (101..106) ===
+country_event = {
+	id = ms98_eflv.101
+	title = ms98_eflv.101.t
+	desc = ms98_eflv.101.d
+	picture = GFX_report_event_ms98_reportfit_world_euro_launch
+	is_triggered_only = yes
+	trigger = { tag = GER }
+	option = {
+		name = ms98_eflv.101.a
+		add_political_power = 55
+		add_stability = 0.03
+		add_war_support = -0.01
+		add_to_variable = { ms98_ger_ops_index = 6 }
+		clamp_variable = { var = ms98_ger_ops_index min = 0 max = 100 }
+		add_to_variable = { ms98_domestic_reform_score = 8 }
+		clamp_variable = { var = ms98_domestic_reform_score min = 0 max = 100 }
+		add_to_variable = { ms98_ger_dm_v1 = 0.015 }
+		clamp_variable = { var = ms98_ger_dm_v1 min = 0 max = 0.25 }
+		add_to_variable = { ms98_ger_dm_v2 = 0.005 }
+		clamp_variable = { var = ms98_ger_dm_v2 min = 0 max = 0.25 }
+		add_popularity = { ideology = democratic popularity = 0.03 }
+		add_to_variable = { ms98_treasury = 25 }
+		ms98_econ_recalculate = yes
+		ai_chance = { factor = 55 }
+	}
+	option = {
+		name = ms98_eflv.101.b
+		add_political_power = -25
+		add_stability = 0.04
+		add_to_variable = { ms98_ger_ops_index = 10 }
+		clamp_variable = { var = ms98_ger_ops_index min = 0 max = 100 }
+		add_to_variable = { ms98_domestic_reform_score = 5 }
+		clamp_variable = { var = ms98_domestic_reform_score min = 0 max = 100 }
+		add_to_variable = { ms98_ger_dm_v1 = 0.01 }
+		clamp_variable = { var = ms98_ger_dm_v1 min = 0 max = 0.25 }
+		add_to_variable = { ms98_ger_dm_v2 = 0.01 }
+		clamp_variable = { var = ms98_ger_dm_v2 min = 0 max = 0.25 }
+		random_owned_controlled_state = { limit = { free_building_slots = { building = industrial_complex size > 0 include_locked = yes } } add_extra_state_shared_building_slots = 2 add_building_construction = { type = industrial_complex level = 1 instant_build = yes } }
+		add_popularity = { ideology = social_democracy popularity = 0.04 }
+		subtract_from_variable = { ms98_debt = 25 }
+		clamp_variable = { var = ms98_debt min = 0 }
+		ms98_econ_recalculate = yes
+		ai_chance = { factor = 35 }
+	}
+	option = {
+		name = ms98_eflv.101.c
+		add_political_power = -35
+		add_stability = -0.02
+		add_war_support = 0.04
+		army_experience = 15
+		navy_experience = 5
+		air_experience = 10
+		add_command_power = 15
+		add_to_variable = { ms98_ger_ops_index = 4 }
+		clamp_variable = { var = ms98_ger_ops_index min = 0 max = 100 }
+		add_to_variable = { ms98_domestic_reform_score = 2 }
+		clamp_variable = { var = ms98_domestic_reform_score min = 0 max = 100 }
+		add_to_variable = { ms98_ger_dm_v3 = 0.015 }
+		clamp_variable = { var = ms98_ger_dm_v3 min = 0 max = 0.25 }
+		add_to_variable = { ms98_ger_dm_v4 = 0.01 }
+		clamp_variable = { var = ms98_ger_dm_v4 min = 0 max = 0.25 }
+		add_equipment_to_stockpile = { type = infantry_equipment amount = 600 producer = GER }
+		add_equipment_to_stockpile = { type = support_equipment amount = 120 producer = GER }
+		add_popularity = { ideology = neutrality popularity = 0.02 }
+		ai_chance = { factor = 35 }
+	}
+}
+country_event = {
+	id = ms98_eflv.102
+	title = ms98_eflv.102.t
+	desc = ms98_eflv.102.d
+	picture = GFX_report_event_ms98_reportfit_world_kosovo_air
+	is_triggered_only = yes
+	trigger = { tag = GER }
+	option = {
+		name = ms98_eflv.102.a
+		add_political_power = -20
+		add_stability = -0.02
+		add_war_support = 0.05
+		army_experience = 10
+		air_experience = 25
+		add_command_power = 20
+		add_to_variable = { ms98_ger_ops_index = 6 }
+		clamp_variable = { var = ms98_ger_ops_index min = 0 max = 100 }
+		add_to_variable = { ms98_domestic_reform_score = 4 }
+		clamp_variable = { var = ms98_domestic_reform_score min = 0 max = 100 }
+		add_to_variable = { ms98_ger_dm_v3 = 0.015 }
+		clamp_variable = { var = ms98_ger_dm_v3 min = 0 max = 0.25 }
+		add_to_variable = { ms98_ger_dm_v4 = 0.01 }
+		clamp_variable = { var = ms98_ger_dm_v4 min = 0 max = 0.25 }
+		add_popularity = { ideology = democratic popularity = 0.03 }
+		ai_chance = { factor = 55 }
+	}
+	option = {
+		name = ms98_eflv.102.b
+		add_political_power = 40
+		add_stability = 0.03
+		add_war_support = 0.01
+		army_experience = 5
+		air_experience = 10
+		add_command_power = 10
+		add_to_variable = { ms98_ger_ops_index = 8 }
+		clamp_variable = { var = ms98_ger_ops_index min = 0 max = 100 }
+		add_to_variable = { ms98_domestic_reform_score = 7 }
+		clamp_variable = { var = ms98_domestic_reform_score min = 0 max = 100 }
+		add_to_variable = { ms98_ger_dm_v1 = 0.01 }
+		clamp_variable = { var = ms98_ger_dm_v1 min = 0 max = 0.25 }
+		add_to_variable = { ms98_ger_dm_v2 = 0.005 }
+		clamp_variable = { var = ms98_ger_dm_v2 min = 0 max = 0.25 }
+		add_to_variable = { ms98_ger_dm_v3 = 0.005 }
+		clamp_variable = { var = ms98_ger_dm_v3 min = 0 max = 0.25 }
+		add_popularity = { ideology = social_democracy popularity = 0.03 }
+		ai_chance = { factor = 35 }
+	}
+	option = {
+		name = ms98_eflv.102.c
+		add_political_power = -15
+		add_stability = -0.01
+		add_war_support = 0.03
+		army_experience = 20
+		navy_experience = 5
+		air_experience = 15
+		add_command_power = 15
+		add_to_variable = { ms98_ger_ops_index = 12 }
+		clamp_variable = { var = ms98_ger_ops_index min = 0 max = 100 }
+		add_to_variable = { ms98_domestic_reform_score = 10 }
+		clamp_variable = { var = ms98_domestic_reform_score min = 0 max = 100 }
+		add_to_variable = { ms98_ger_dm_v2 = 0.01 }
+		clamp_variable = { var = ms98_ger_dm_v2 min = 0 max = 0.25 }
+		add_to_variable = { ms98_ger_dm_v3 = 0.01 }
+		clamp_variable = { var = ms98_ger_dm_v3 min = 0 max = 0.25 }
+		add_to_variable = { ms98_ger_dm_v4 = 0.01 }
+		clamp_variable = { var = ms98_ger_dm_v4 min = 0 max = 0.25 }
+		add_equipment_to_stockpile = { type = artillery_equipment amount = 40 producer = GER }
+		ai_chance = { factor = 35 }
+	}
+}
+country_event = {
+	id = ms98_eflv.103
+	title = ms98_eflv.103.t
+	desc = ms98_eflv.103.d
+	picture = GFX_report_event_ms98_reportfit_news_y2k
+	is_triggered_only = yes
+	trigger = { tag = GER }
+	option = {
+		name = ms98_eflv.103.a
+		add_political_power = 30
+		add_stability = 0.02
+		add_war_support = -0.01
+		add_to_variable = { ms98_ger_ops_index = 10 }
+		clamp_variable = { var = ms98_ger_ops_index min = 0 max = 100 }
+		add_to_variable = { ms98_domestic_reform_score = 12 }
+		clamp_variable = { var = ms98_domestic_reform_score min = 0 max = 100 }
+		add_to_variable = { ms98_ger_dm_v1 = 0.015 }
+		clamp_variable = { var = ms98_ger_dm_v1 min = 0 max = 0.25 }
+		add_to_variable = { ms98_ger_dm_v2 = 0.015 }
+		clamp_variable = { var = ms98_ger_dm_v2 min = 0 max = 0.25 }
+		random_owned_controlled_state = { limit = { free_building_slots = { building = industrial_complex size > 0 include_locked = yes } } add_extra_state_shared_building_slots = 2 add_building_construction = { type = industrial_complex level = 1 instant_build = yes } }
+		add_popularity = { ideology = democratic popularity = 0.02 }
+		ai_chance = { factor = 55 }
+	}
+	option = {
+		name = ms98_eflv.103.b
+		add_political_power = -25
+		add_stability = -0.02
+		add_war_support = 0.04
+		army_experience = 20
+		navy_experience = 10
+		air_experience = 15
+		add_command_power = 25
+		add_to_variable = { ms98_ger_ops_index = 8 }
+		clamp_variable = { var = ms98_ger_ops_index min = 0 max = 100 }
+		add_to_variable = { ms98_domestic_reform_score = 9 }
+		clamp_variable = { var = ms98_domestic_reform_score min = 0 max = 100 }
+		add_to_variable = { ms98_ger_dm_v2 = 0.005 }
+		clamp_variable = { var = ms98_ger_dm_v2 min = 0 max = 0.25 }
+		add_to_variable = { ms98_ger_dm_v3 = 0.015 }
+		clamp_variable = { var = ms98_ger_dm_v3 min = 0 max = 0.25 }
+		add_to_variable = { ms98_ger_dm_v4 = 0.015 }
+		clamp_variable = { var = ms98_ger_dm_v4 min = 0 max = 0.25 }
+		add_equipment_to_stockpile = { type = support_equipment amount = 150 producer = GER }
+		add_equipment_to_stockpile = { type = motorized_equipment amount = 80 producer = GER }
+		random_owned_controlled_state = { limit = { free_building_slots = { building = arms_factory size > 0 include_locked = yes } } add_extra_state_shared_building_slots = 2 add_building_construction = { type = arms_factory level = 1 instant_build = yes } }
+		ai_chance = { factor = 35 }
+	}
+}
+country_event = {
+	id = ms98_eflv.104
+	title = ms98_eflv.104.t
+	desc = ms98_eflv.104.d
+	picture = GFX_report_event_ms98_reportfit_world_nato_east
+	is_triggered_only = yes
+	trigger = { tag = GER }
+	option = {
+		name = ms98_eflv.104.a
+		add_political_power = 40
+		add_stability = 0.03
+		add_command_power = 10
+		add_to_variable = { ms98_ger_ops_index = 12 }
+		clamp_variable = { var = ms98_ger_ops_index min = 0 max = 100 }
+		add_to_variable = { ms98_domestic_reform_score = 10 }
+		clamp_variable = { var = ms98_domestic_reform_score min = 0 max = 100 }
+		add_to_variable = { ms98_ger_dm_v1 = 0.015 }
+		clamp_variable = { var = ms98_ger_dm_v1 min = 0 max = 0.25 }
+		add_to_variable = { ms98_ger_dm_v2 = 0.01 }
+		clamp_variable = { var = ms98_ger_dm_v2 min = 0 max = 0.25 }
+		add_to_variable = { ms98_ger_dm_v3 = 0.005 }
+		clamp_variable = { var = ms98_ger_dm_v3 min = 0 max = 0.25 }
+		random_owned_controlled_state = { limit = { free_building_slots = { building = industrial_complex size > 0 include_locked = yes } } add_extra_state_shared_building_slots = 2 add_building_construction = { type = industrial_complex level = 1 instant_build = yes } }
+		ms98_step_up_edu_law = yes
+		add_to_variable = { ms98_treasury = 35 }
+		ms98_econ_recalculate = yes
+		ai_chance = { factor = 55 }
+	}
+	option = {
+		name = ms98_eflv.104.b
+		add_political_power = -15
+		add_war_support = 0.03
+		army_experience = 25
+		navy_experience = 10
+		air_experience = 15
+		add_command_power = 25
+		add_to_variable = { ms98_ger_ops_index = 10 }
+		clamp_variable = { var = ms98_ger_ops_index min = 0 max = 100 }
+		add_to_variable = { ms98_domestic_reform_score = 6 }
+		clamp_variable = { var = ms98_domestic_reform_score min = 0 max = 100 }
+		add_to_variable = { ms98_ger_dm_v2 = 0.005 }
+		clamp_variable = { var = ms98_ger_dm_v2 min = 0 max = 0.25 }
+		add_to_variable = { ms98_ger_dm_v3 = 0.015 }
+		clamp_variable = { var = ms98_ger_dm_v3 min = 0 max = 0.25 }
+		add_to_variable = { ms98_ger_dm_v4 = 0.015 }
+		clamp_variable = { var = ms98_ger_dm_v4 min = 0 max = 0.25 }
+		add_equipment_to_stockpile = { type = infantry_equipment amount = 1000 producer = GER }
+		add_equipment_to_stockpile = { type = artillery_equipment amount = 60 producer = GER }
+		add_equipment_to_stockpile = { type = support_equipment amount = 180 producer = GER }
+		add_equipment_to_stockpile = { type = motorized_equipment amount = 120 producer = GER }
+		random_owned_controlled_state = { limit = { free_building_slots = { building = arms_factory size > 0 include_locked = yes } } add_extra_state_shared_building_slots = 2 add_building_construction = { type = arms_factory level = 1 instant_build = yes } }
+		ms98_step_up_tradereg_law = yes
+		subtract_from_variable = { ms98_debt = 35 }
+		clamp_variable = { var = ms98_debt min = 0 }
+		ms98_econ_recalculate = yes
+		ai_chance = { factor = 35 }
+	}
+}
+country_event = {
+	id = ms98_eflv.105
+	title = ms98_eflv.105.t
+	desc = ms98_eflv.105.d
+	picture = GFX_report_event_ms98_reportfit_world_desert_fox
+	is_triggered_only = yes
+	trigger = { tag = GER }
+	option = {
+		name = ms98_eflv.105.a
+		add_political_power = 20
+		add_stability = 0.01
+		add_war_support = 0.04
+		army_experience = 35
+		air_experience = 10
+		add_command_power = 20
+		add_to_variable = { ms98_ger_ops_index = 8 }
+		clamp_variable = { var = ms98_ger_ops_index min = 0 max = 100 }
+		add_to_variable = { ms98_domestic_reform_score = 4 }
+		clamp_variable = { var = ms98_domestic_reform_score min = 0 max = 100 }
+		add_to_variable = { ms98_ger_dm_v3 = 0.02 }
+		clamp_variable = { var = ms98_ger_dm_v3 min = 0 max = 0.25 }
+		add_to_variable = { ms98_ger_dm_v4 = 0.01 }
+		clamp_variable = { var = ms98_ger_dm_v4 min = 0 max = 0.25 }
+		add_equipment_to_stockpile = { type = infantry_equipment amount = 1200 producer = GER }
+		add_equipment_to_stockpile = { type = artillery_equipment amount = 100 producer = GER }
+		add_equipment_to_stockpile = { type = support_equipment amount = 160 producer = GER }
+		add_equipment_to_stockpile = { type = motorized_equipment amount = 150 producer = GER }
+		random_owned_controlled_state = { limit = { free_building_slots = { building = arms_factory size > 0 include_locked = yes } } add_extra_state_shared_building_slots = 2 add_building_construction = { type = arms_factory level = 1 instant_build = yes } }
+		add_manpower = 8000
+		ai_chance = { factor = 55 }
+	}
+	option = {
+		name = ms98_eflv.105.b
+		add_political_power = 30
+		add_stability = 0.02
+		add_war_support = 0.03
+		army_experience = 20
+		navy_experience = 10
+		air_experience = 20
+		add_command_power = 35
+		add_to_variable = { ms98_ger_ops_index = 12 }
+		clamp_variable = { var = ms98_ger_ops_index min = 0 max = 100 }
+		add_to_variable = { ms98_domestic_reform_score = 8 }
+		clamp_variable = { var = ms98_domestic_reform_score min = 0 max = 100 }
+		add_to_variable = { ms98_ger_dm_v1 = 0.005 }
+		clamp_variable = { var = ms98_ger_dm_v1 min = 0 max = 0.25 }
+		add_to_variable = { ms98_ger_dm_v2 = 0.01 }
+		clamp_variable = { var = ms98_ger_dm_v2 min = 0 max = 0.25 }
+		add_to_variable = { ms98_ger_dm_v3 = 0.01 }
+		clamp_variable = { var = ms98_ger_dm_v3 min = 0 max = 0.25 }
+		add_to_variable = { ms98_ger_dm_v4 = 0.02 }
+		clamp_variable = { var = ms98_ger_dm_v4 min = 0 max = 0.25 }
+		add_equipment_to_stockpile = { type = infantry_equipment amount = 800 producer = GER }
+		add_equipment_to_stockpile = { type = support_equipment amount = 240 producer = GER }
+		add_equipment_to_stockpile = { type = motorized_equipment amount = 180 producer = GER }
+		add_manpower = 12000
+		add_popularity = { ideology = democratic popularity = 0.02 }
+		ai_chance = { factor = 35 }
+	}
+}
+country_event = {
+	id = ms98_eflv.106
+	title = ms98_eflv.106.t
+	desc = ms98_eflv.106.d
+	picture = GFX_report_event_ms98_reportfit_news_rus_nato
+	is_triggered_only = yes
+	trigger = { tag = GER }
+	option = {
+		name = ms98_eflv.106.a
+		add_political_power = 80
+		add_stability = 0.05
+		add_war_support = 0.01
+		army_experience = 15
+		navy_experience = 10
+		air_experience = 15
+		add_command_power = 20
+		add_to_variable = { ms98_ger_ops_index = 15 }
+		clamp_variable = { var = ms98_ger_ops_index min = 0 max = 100 }
+		add_to_variable = { ms98_domestic_reform_score = 12 }
+		clamp_variable = { var = ms98_domestic_reform_score min = 0 max = 100 }
+		add_to_variable = { ms98_ger_dm_v1 = 0.02 }
+		clamp_variable = { var = ms98_ger_dm_v1 min = 0 max = 0.25 }
+		add_to_variable = { ms98_ger_dm_v2 = 0.02 }
+		clamp_variable = { var = ms98_ger_dm_v2 min = 0 max = 0.25 }
+		add_to_variable = { ms98_ger_dm_v3 = 0.01 }
+		clamp_variable = { var = ms98_ger_dm_v3 min = 0 max = 0.25 }
+		add_to_variable = { ms98_ger_dm_v4 = 0.01 }
+		clamp_variable = { var = ms98_ger_dm_v4 min = 0 max = 0.25 }
+		random_owned_controlled_state = { limit = { free_building_slots = { building = industrial_complex size > 0 include_locked = yes } } add_extra_state_shared_building_slots = 3 add_building_construction = { type = industrial_complex level = 2 instant_build = yes } }
+		add_popularity = { ideology = democratic popularity = 0.04 }
+		ms98_step_up_socsec_law = yes
+		ms98_step_up_health_law = yes
+		add_to_variable = { ms98_treasury = 60 }
+		ms98_econ_recalculate = yes
+		ai_chance = { factor = 55 }
+	}
+	option = {
+		name = ms98_eflv.106.b
+		add_political_power = 50
+		add_stability = 0.03
+		add_war_support = 0.05
+		army_experience = 35
+		navy_experience = 30
+		air_experience = 25
+		add_command_power = 35
+		add_to_variable = { ms98_ger_ops_index = 12 }
+		clamp_variable = { var = ms98_ger_ops_index min = 0 max = 100 }
+		add_to_variable = { ms98_domestic_reform_score = 8 }
+		clamp_variable = { var = ms98_domestic_reform_score min = 0 max = 100 }
+		add_to_variable = { ms98_ger_dm_v1 = 0.01 }
+		clamp_variable = { var = ms98_ger_dm_v1 min = 0 max = 0.25 }
+		add_to_variable = { ms98_ger_dm_v2 = 0.01 }
+		clamp_variable = { var = ms98_ger_dm_v2 min = 0 max = 0.25 }
+		add_to_variable = { ms98_ger_dm_v3 = 0.02 }
+		clamp_variable = { var = ms98_ger_dm_v3 min = 0 max = 0.25 }
+		add_to_variable = { ms98_ger_dm_v4 = 0.02 }
+		clamp_variable = { var = ms98_ger_dm_v4 min = 0 max = 0.25 }
+		add_equipment_to_stockpile = { type = infantry_equipment amount = 1500 producer = GER }
+		add_equipment_to_stockpile = { type = artillery_equipment amount = 80 producer = GER }
+		add_equipment_to_stockpile = { type = support_equipment amount = 200 producer = GER }
+		add_equipment_to_stockpile = { type = motorized_equipment amount = 150 producer = GER }
+		random_owned_controlled_state = { limit = { free_building_slots = { building = arms_factory size > 0 include_locked = yes } } add_extra_state_shared_building_slots = 2 add_building_construction = { type = arms_factory level = 1 instant_build = yes } }
+		random_owned_controlled_state = { limit = { is_coastal = yes free_building_slots = { building = dockyard size > 0 include_locked = yes } } add_extra_state_shared_building_slots = 2 add_building_construction = { type = dockyard level = 1 instant_build = yes } }
+		add_manpower = 15000
+		add_popularity = { ideology = neutrality popularity = 0.02 }
+		ms98_step_up_rd_law = yes
+		ms98_step_up_pension_law = yes
+		add_to_variable = { ms98_treasury = 40 }
+		ms98_econ_recalculate = yes
+		ai_chance = { factor = 35 }
+	}
+}
+
+# === FRA (201..206) ===
+country_event = {
+	id = ms98_eflv.201
+	title = ms98_eflv.201.t
+	desc = ms98_eflv.201.d
+	picture = GFX_report_event_ms98_reportfit_world_worldcup98
+	is_triggered_only = yes
+	trigger = { tag = FRA }
+	option = {
+		name = ms98_eflv.201.a
+		add_political_power = 45
+		add_stability = 0.05
+		add_war_support = -0.01
+		add_to_variable = { ms98_fra_ops_index = 8 }
+		clamp_variable = { var = ms98_fra_ops_index min = 0 max = 100 }
+		add_to_variable = { ms98_domestic_reform_score = 8 }
+		clamp_variable = { var = ms98_domestic_reform_score min = 0 max = 100 }
+		add_to_variable = { ms98_fra_dm_v1 = 0.015 }
+		clamp_variable = { var = ms98_fra_dm_v1 min = 0 max = 0.25 }
+		add_to_variable = { ms98_fra_dm_v2 = 0.01 }
+		clamp_variable = { var = ms98_fra_dm_v2 min = 0 max = 0.25 }
+		random_owned_controlled_state = { limit = { free_building_slots = { building = industrial_complex size > 0 include_locked = yes } } add_extra_state_shared_building_slots = 2 add_building_construction = { type = industrial_complex level = 1 instant_build = yes } }
+		add_popularity = { ideology = social_democracy popularity = 0.04 }
+		add_to_variable = { ms98_treasury = 25 }
+		ms98_econ_recalculate = yes
+		ai_chance = { factor = 55 }
+	}
+	option = {
+		name = ms98_eflv.201.b
+		add_political_power = -20
+		add_stability = 0.01
+		add_war_support = 0.04
+		army_experience = 15
+		navy_experience = 10
+		air_experience = 10
+		add_command_power = 20
+		add_to_variable = { ms98_fra_ops_index = 6 }
+		clamp_variable = { var = ms98_fra_ops_index min = 0 max = 100 }
+		add_to_variable = { ms98_domestic_reform_score = 5 }
+		clamp_variable = { var = ms98_domestic_reform_score min = 0 max = 100 }
+		add_to_variable = { ms98_fra_dm_v3 = 0.015 }
+		clamp_variable = { var = ms98_fra_dm_v3 min = 0 max = 0.25 }
+		add_to_variable = { ms98_fra_dm_v4 = 0.01 }
+		clamp_variable = { var = ms98_fra_dm_v4 min = 0 max = 0.25 }
+		add_equipment_to_stockpile = { type = infantry_equipment amount = 800 producer = FRA }
+		add_equipment_to_stockpile = { type = support_equipment amount = 100 producer = FRA }
+		add_popularity = { ideology = democratic popularity = 0.03 }
+		subtract_from_variable = { ms98_debt = 25 }
+		clamp_variable = { var = ms98_debt min = 0 }
+		ms98_econ_recalculate = yes
+		ai_chance = { factor = 35 }
+	}
+	option = {
+		name = ms98_eflv.201.c
+		add_political_power = 55
+		add_stability = -0.01
+		add_to_variable = { ms98_fra_ops_index = 5 }
+		clamp_variable = { var = ms98_fra_ops_index min = 0 max = 100 }
+		add_to_variable = { ms98_domestic_reform_score = 10 }
+		clamp_variable = { var = ms98_domestic_reform_score min = 0 max = 100 }
+		add_to_variable = { ms98_fra_dm_v1 = 0.01 }
+		clamp_variable = { var = ms98_fra_dm_v1 min = 0 max = 0.25 }
+		add_to_variable = { ms98_fra_dm_v2 = 0.015 }
+		clamp_variable = { var = ms98_fra_dm_v2 min = 0 max = 0.25 }
+		add_popularity = { ideology = neutrality popularity = 0.02 }
+		ai_chance = { factor = 35 }
+	}
+}
+country_event = {
+	id = ms98_eflv.202
+	title = ms98_eflv.202.t
+	desc = ms98_eflv.202.d
+	picture = GFX_report_event_ms98_reportfit_wext_8
+	is_triggered_only = yes
+	trigger = { tag = FRA }
+	option = {
+		name = ms98_eflv.202.a
+		add_political_power = -30
+		add_stability = -0.01
+		add_war_support = 0.05
+		army_experience = 5
+		navy_experience = 30
+		air_experience = 15
+		add_command_power = 20
+		add_to_variable = { ms98_fra_ops_index = 8 }
+		clamp_variable = { var = ms98_fra_ops_index min = 0 max = 100 }
+		add_to_variable = { ms98_domestic_reform_score = 5 }
+		clamp_variable = { var = ms98_domestic_reform_score min = 0 max = 100 }
+		add_to_variable = { ms98_fra_dm_v2 = 0.005 }
+		clamp_variable = { var = ms98_fra_dm_v2 min = 0 max = 0.25 }
+		add_to_variable = { ms98_fra_dm_v3 = 0.015 }
+		clamp_variable = { var = ms98_fra_dm_v3 min = 0 max = 0.25 }
+		add_to_variable = { ms98_fra_dm_v4 = 0.015 }
+		clamp_variable = { var = ms98_fra_dm_v4 min = 0 max = 0.25 }
+		random_owned_controlled_state = { limit = { is_coastal = yes free_building_slots = { building = dockyard size > 0 include_locked = yes } } add_extra_state_shared_building_slots = 2 add_building_construction = { type = dockyard level = 1 instant_build = yes } }
+		add_popularity = { ideology = neutrality popularity = 0.03 }
+		ai_chance = { factor = 55 }
+	}
+	option = {
+		name = ms98_eflv.202.b
+		add_political_power = 35
+		add_stability = 0.02
+		add_war_support = 0.02
+		army_experience = 10
+		navy_experience = 10
+		air_experience = 20
+		add_command_power = 15
+		add_to_variable = { ms98_fra_ops_index = 12 }
+		clamp_variable = { var = ms98_fra_ops_index min = 0 max = 100 }
+		add_to_variable = { ms98_domestic_reform_score = 9 }
+		clamp_variable = { var = ms98_domestic_reform_score min = 0 max = 100 }
+		add_to_variable = { ms98_fra_dm_v1 = 0.01 }
+		clamp_variable = { var = ms98_fra_dm_v1 min = 0 max = 0.25 }
+		add_to_variable = { ms98_fra_dm_v2 = 0.015 }
+		clamp_variable = { var = ms98_fra_dm_v2 min = 0 max = 0.25 }
+		add_to_variable = { ms98_fra_dm_v3 = 0.005 }
+		clamp_variable = { var = ms98_fra_dm_v3 min = 0 max = 0.25 }
+		add_to_variable = { ms98_fra_dm_v4 = 0.005 }
+		clamp_variable = { var = ms98_fra_dm_v4 min = 0 max = 0.25 }
+		add_popularity = { ideology = democratic popularity = 0.03 }
+		ai_chance = { factor = 35 }
+	}
+	option = {
+		name = ms98_eflv.202.c
+		add_political_power = 15
+		add_stability = 0.01
+		add_war_support = 0.03
+		army_experience = 15
+		navy_experience = 10
+		air_experience = 20
+		add_command_power = 25
+		add_to_variable = { ms98_fra_ops_index = 6 }
+		clamp_variable = { var = ms98_fra_ops_index min = 0 max = 100 }
+		add_to_variable = { ms98_domestic_reform_score = 6 }
+		clamp_variable = { var = ms98_domestic_reform_score min = 0 max = 100 }
+		add_to_variable = { ms98_fra_dm_v3 = 0.01 }
+		clamp_variable = { var = ms98_fra_dm_v3 min = 0 max = 0.25 }
+		add_to_variable = { ms98_fra_dm_v4 = 0.02 }
+		clamp_variable = { var = ms98_fra_dm_v4 min = 0 max = 0.25 }
+		add_equipment_to_stockpile = { type = support_equipment amount = 150 producer = FRA }
+		ai_chance = { factor = 35 }
+	}
+}
+country_event = {
+	id = ms98_eflv.203
+	title = ms98_eflv.203.t
+	desc = ms98_eflv.203.d
+	picture = GFX_report_event_ms98_reportfit_news_y2k
+	is_triggered_only = yes
+	trigger = { tag = FRA }
+	option = {
+		name = ms98_eflv.203.a
+		add_political_power = 25
+		add_stability = 0.03
+		add_war_support = -0.01
+		add_to_variable = { ms98_fra_ops_index = 10 }
+		clamp_variable = { var = ms98_fra_ops_index min = 0 max = 100 }
+		add_to_variable = { ms98_domestic_reform_score = 11 }
+		clamp_variable = { var = ms98_domestic_reform_score min = 0 max = 100 }
+		add_to_variable = { ms98_fra_dm_v1 = 0.015 }
+		clamp_variable = { var = ms98_fra_dm_v1 min = 0 max = 0.25 }
+		add_to_variable = { ms98_fra_dm_v2 = 0.015 }
+		clamp_variable = { var = ms98_fra_dm_v2 min = 0 max = 0.25 }
+		random_owned_controlled_state = { limit = { free_building_slots = { building = industrial_complex size > 0 include_locked = yes } } add_extra_state_shared_building_slots = 2 add_building_construction = { type = industrial_complex level = 1 instant_build = yes } }
+		add_popularity = { ideology = social_democracy popularity = 0.03 }
+		ai_chance = { factor = 55 }
+	}
+	option = {
+		name = ms98_eflv.203.b
+		add_political_power = -30
+		add_stability = -0.02
+		add_war_support = 0.04
+		army_experience = 20
+		navy_experience = 15
+		air_experience = 20
+		add_command_power = 20
+		add_to_variable = { ms98_fra_ops_index = 8 }
+		clamp_variable = { var = ms98_fra_ops_index min = 0 max = 100 }
+		add_to_variable = { ms98_domestic_reform_score = 7 }
+		clamp_variable = { var = ms98_domestic_reform_score min = 0 max = 100 }
+		add_to_variable = { ms98_fra_dm_v2 = 0.01 }
+		clamp_variable = { var = ms98_fra_dm_v2 min = 0 max = 0.25 }
+		add_to_variable = { ms98_fra_dm_v3 = 0.015 }
+		clamp_variable = { var = ms98_fra_dm_v3 min = 0 max = 0.25 }
+		add_to_variable = { ms98_fra_dm_v4 = 0.01 }
+		clamp_variable = { var = ms98_fra_dm_v4 min = 0 max = 0.25 }
+		add_equipment_to_stockpile = { type = infantry_equipment amount = 900 producer = FRA }
+		add_equipment_to_stockpile = { type = artillery_equipment amount = 40 producer = FRA }
+		add_equipment_to_stockpile = { type = support_equipment amount = 120 producer = FRA }
+		random_owned_controlled_state = { limit = { free_building_slots = { building = arms_factory size > 0 include_locked = yes } } add_extra_state_shared_building_slots = 2 add_building_construction = { type = arms_factory level = 1 instant_build = yes } }
+		ai_chance = { factor = 35 }
+	}
+}
+country_event = {
+	id = ms98_eflv.204
+	title = ms98_eflv.204.t
+	desc = ms98_eflv.204.d
+	picture = GFX_report_event_ms98_reportfit_world_euro_launch
+	is_triggered_only = yes
+	trigger = { tag = FRA }
+	option = {
+		name = ms98_eflv.204.a
+		add_political_power = 45
+		add_stability = 0.03
+		add_command_power = 10
+		add_to_variable = { ms98_fra_ops_index = 12 }
+		clamp_variable = { var = ms98_fra_ops_index min = 0 max = 100 }
+		add_to_variable = { ms98_domestic_reform_score = 10 }
+		clamp_variable = { var = ms98_domestic_reform_score min = 0 max = 100 }
+		add_to_variable = { ms98_fra_dm_v1 = 0.015 }
+		clamp_variable = { var = ms98_fra_dm_v1 min = 0 max = 0.25 }
+		add_to_variable = { ms98_fra_dm_v2 = 0.015 }
+		clamp_variable = { var = ms98_fra_dm_v2 min = 0 max = 0.25 }
+		random_owned_controlled_state = { limit = { free_building_slots = { building = industrial_complex size > 0 include_locked = yes } } add_extra_state_shared_building_slots = 2 add_building_construction = { type = industrial_complex level = 1 instant_build = yes } }
+		ms98_step_up_edu_law = yes
+		add_to_variable = { ms98_treasury = 35 }
+		ms98_econ_recalculate = yes
+		ai_chance = { factor = 55 }
+	}
+	option = {
+		name = ms98_eflv.204.b
+		add_political_power = -15
+		add_war_support = 0.04
+		army_experience = 20
+		navy_experience = 25
+		air_experience = 25
+		add_command_power = 25
+		add_to_variable = { ms98_fra_ops_index = 10 }
+		clamp_variable = { var = ms98_fra_ops_index min = 0 max = 100 }
+		add_to_variable = { ms98_domestic_reform_score = 6 }
+		clamp_variable = { var = ms98_domestic_reform_score min = 0 max = 100 }
+		add_to_variable = { ms98_fra_dm_v3 = 0.015 }
+		clamp_variable = { var = ms98_fra_dm_v3 min = 0 max = 0.25 }
+		add_to_variable = { ms98_fra_dm_v4 = 0.015 }
+		clamp_variable = { var = ms98_fra_dm_v4 min = 0 max = 0.25 }
+		add_equipment_to_stockpile = { type = infantry_equipment amount = 1000 producer = FRA }
+		add_equipment_to_stockpile = { type = artillery_equipment amount = 50 producer = FRA }
+		add_equipment_to_stockpile = { type = support_equipment amount = 160 producer = FRA }
+		add_equipment_to_stockpile = { type = motorized_equipment amount = 100 producer = FRA }
+		random_owned_controlled_state = { limit = { is_coastal = yes free_building_slots = { building = dockyard size > 0 include_locked = yes } } add_extra_state_shared_building_slots = 2 add_building_construction = { type = dockyard level = 1 instant_build = yes } }
+		ms98_step_up_tradereg_law = yes
+		subtract_from_variable = { ms98_debt = 35 }
+		clamp_variable = { var = ms98_debt min = 0 }
+		ms98_econ_recalculate = yes
+		ai_chance = { factor = 35 }
+	}
+}
+country_event = {
+	id = ms98_eflv.205
+	title = ms98_eflv.205.t
+	desc = ms98_eflv.205.d
+	picture = GFX_report_event_ms98_reportfit_world_kosovo_air
+	is_triggered_only = yes
+	trigger = { tag = FRA }
+	option = {
+		name = ms98_eflv.205.a
+		add_political_power = 25
+		add_stability = 0.01
+		add_war_support = 0.04
+		army_experience = 10
+		navy_experience = 35
+		air_experience = 30
+		add_command_power = 25
+		add_to_variable = { ms98_fra_ops_index = 10 }
+		clamp_variable = { var = ms98_fra_ops_index min = 0 max = 100 }
+		add_to_variable = { ms98_domestic_reform_score = 6 }
+		clamp_variable = { var = ms98_domestic_reform_score min = 0 max = 100 }
+		add_to_variable = { ms98_fra_dm_v2 = 0.005 }
+		clamp_variable = { var = ms98_fra_dm_v2 min = 0 max = 0.25 }
+		add_to_variable = { ms98_fra_dm_v3 = 0.01 }
+		clamp_variable = { var = ms98_fra_dm_v3 min = 0 max = 0.25 }
+		add_to_variable = { ms98_fra_dm_v4 = 0.02 }
+		clamp_variable = { var = ms98_fra_dm_v4 min = 0 max = 0.25 }
+		add_equipment_to_stockpile = { type = support_equipment amount = 120 producer = FRA }
+		random_owned_controlled_state = { limit = { is_coastal = yes free_building_slots = { building = dockyard size > 0 include_locked = yes } } add_extra_state_shared_building_slots = 2 add_building_construction = { type = dockyard level = 1 instant_build = yes } }
+		add_manpower = 8000
+		ai_chance = { factor = 55 }
+	}
+	option = {
+		name = ms98_eflv.205.b
+		add_political_power = 20
+		add_stability = 0.02
+		add_war_support = 0.04
+		army_experience = 35
+		navy_experience = 10
+		air_experience = 15
+		add_command_power = 30
+		add_to_variable = { ms98_fra_ops_index = 8 }
+		clamp_variable = { var = ms98_fra_ops_index min = 0 max = 100 }
+		add_to_variable = { ms98_domestic_reform_score = 5 }
+		clamp_variable = { var = ms98_domestic_reform_score min = 0 max = 100 }
+		add_to_variable = { ms98_fra_dm_v3 = 0.02 }
+		clamp_variable = { var = ms98_fra_dm_v3 min = 0 max = 0.25 }
+		add_to_variable = { ms98_fra_dm_v4 = 0.015 }
+		clamp_variable = { var = ms98_fra_dm_v4 min = 0 max = 0.25 }
+		add_equipment_to_stockpile = { type = infantry_equipment amount = 1400 producer = FRA }
+		add_equipment_to_stockpile = { type = artillery_equipment amount = 90 producer = FRA }
+		add_equipment_to_stockpile = { type = support_equipment amount = 180 producer = FRA }
+		add_equipment_to_stockpile = { type = motorized_equipment amount = 160 producer = FRA }
+		random_owned_controlled_state = { limit = { free_building_slots = { building = arms_factory size > 0 include_locked = yes } } add_extra_state_shared_building_slots = 2 add_building_construction = { type = arms_factory level = 1 instant_build = yes } }
+		add_manpower = 12000
+		add_popularity = { ideology = democratic popularity = 0.02 }
+		ai_chance = { factor = 35 }
+	}
+}
+country_event = {
+	id = ms98_eflv.206
+	title = ms98_eflv.206.t
+	desc = ms98_eflv.206.d
+	picture = GFX_report_event_ms98_reportfit_news_rus_nato
+	is_triggered_only = yes
+	trigger = { tag = FRA }
+	option = {
+		name = ms98_eflv.206.a
+		add_political_power = 80
+		add_stability = 0.05
+		add_war_support = 0.02
+		army_experience = 15
+		navy_experience = 15
+		air_experience = 20
+		add_command_power = 25
+		add_to_variable = { ms98_fra_ops_index = 15 }
+		clamp_variable = { var = ms98_fra_ops_index min = 0 max = 100 }
+		add_to_variable = { ms98_domestic_reform_score = 12 }
+		clamp_variable = { var = ms98_domestic_reform_score min = 0 max = 100 }
+		add_to_variable = { ms98_fra_dm_v1 = 0.02 }
+		clamp_variable = { var = ms98_fra_dm_v1 min = 0 max = 0.25 }
+		add_to_variable = { ms98_fra_dm_v2 = 0.02 }
+		clamp_variable = { var = ms98_fra_dm_v2 min = 0 max = 0.25 }
+		add_to_variable = { ms98_fra_dm_v3 = 0.01 }
+		clamp_variable = { var = ms98_fra_dm_v3 min = 0 max = 0.25 }
+		add_to_variable = { ms98_fra_dm_v4 = 0.01 }
+		clamp_variable = { var = ms98_fra_dm_v4 min = 0 max = 0.25 }
+		random_owned_controlled_state = { limit = { free_building_slots = { building = industrial_complex size > 0 include_locked = yes } } add_extra_state_shared_building_slots = 3 add_building_construction = { type = industrial_complex level = 2 instant_build = yes } }
+		add_popularity = { ideology = neutrality popularity = 0.04 }
+		ms98_step_up_socsec_law = yes
+		ms98_step_up_health_law = yes
+		add_to_variable = { ms98_treasury = 60 }
+		ms98_econ_recalculate = yes
+		ai_chance = { factor = 55 }
+	}
+	option = {
+		name = ms98_eflv.206.b
+		add_political_power = 50
+		add_stability = 0.03
+		add_war_support = 0.05
+		army_experience = 25
+		navy_experience = 40
+		air_experience = 30
+		add_command_power = 35
+		add_to_variable = { ms98_fra_ops_index = 12 }
+		clamp_variable = { var = ms98_fra_ops_index min = 0 max = 100 }
+		add_to_variable = { ms98_domestic_reform_score = 8 }
+		clamp_variable = { var = ms98_domestic_reform_score min = 0 max = 100 }
+		add_to_variable = { ms98_fra_dm_v1 = 0.01 }
+		clamp_variable = { var = ms98_fra_dm_v1 min = 0 max = 0.25 }
+		add_to_variable = { ms98_fra_dm_v2 = 0.01 }
+		clamp_variable = { var = ms98_fra_dm_v2 min = 0 max = 0.25 }
+		add_to_variable = { ms98_fra_dm_v3 = 0.02 }
+		clamp_variable = { var = ms98_fra_dm_v3 min = 0 max = 0.25 }
+		add_to_variable = { ms98_fra_dm_v4 = 0.02 }
+		clamp_variable = { var = ms98_fra_dm_v4 min = 0 max = 0.25 }
+		add_equipment_to_stockpile = { type = infantry_equipment amount = 1200 producer = FRA }
+		add_equipment_to_stockpile = { type = artillery_equipment amount = 60 producer = FRA }
+		add_equipment_to_stockpile = { type = support_equipment amount = 200 producer = FRA }
+		add_equipment_to_stockpile = { type = motorized_equipment amount = 120 producer = FRA }
+		random_owned_controlled_state = { limit = { free_building_slots = { building = arms_factory size > 0 include_locked = yes } } add_extra_state_shared_building_slots = 2 add_building_construction = { type = arms_factory level = 1 instant_build = yes } }
+		random_owned_controlled_state = { limit = { is_coastal = yes free_building_slots = { building = dockyard size > 0 include_locked = yes } } add_extra_state_shared_building_slots = 2 add_building_construction = { type = dockyard level = 1 instant_build = yes } }
+		add_manpower = 15000
+		add_popularity = { ideology = democratic popularity = 0.03 }
+		ms98_step_up_rd_law = yes
+		ms98_step_up_pension_law = yes
+		add_to_variable = { ms98_treasury = 40 }
+		ms98_econ_recalculate = yes
+		ai_chance = { factor = 35 }
+	}
+}
+
+# === ENG (301..306) ===
+country_event = {
+	id = ms98_eflv.301
+	title = ms98_eflv.301.t
+	desc = ms98_eflv.301.d
+	picture = GFX_report_event_ms98_reportfit_wext_8
+	is_triggered_only = yes
+	trigger = { tag = ENG }
+	option = {
+		name = ms98_eflv.301.a
+		add_political_power = -20
+		add_stability = 0.05
+		add_war_support = -0.01
+		add_command_power = 10
+		add_to_variable = { ms98_eng_ops_index = 9 }
+		clamp_variable = { var = ms98_eng_ops_index min = 0 max = 100 }
+		add_to_variable = { ms98_domestic_reform_score = 8 }
+		clamp_variable = { var = ms98_domestic_reform_score min = 0 max = 100 }
+		add_to_variable = { ms98_eng_dm_v1 = 0.015 }
+		clamp_variable = { var = ms98_eng_dm_v1 min = 0 max = 0.25 }
+		add_to_variable = { ms98_eng_dm_v2 = 0.01 }
+		clamp_variable = { var = ms98_eng_dm_v2 min = 0 max = 0.25 }
+		random_owned_controlled_state = { limit = { free_building_slots = { building = industrial_complex size > 0 include_locked = yes } } add_extra_state_shared_building_slots = 2 add_building_construction = { type = industrial_complex level = 1 instant_build = yes } }
+		add_popularity = { ideology = social_democracy popularity = 0.04 }
+		add_to_variable = { ms98_treasury = 25 }
+		ms98_econ_recalculate = yes
+		ai_chance = { factor = 55 }
+	}
+	option = {
+		name = ms98_eflv.301.b
+		add_political_power = 55
+		add_stability = 0.01
+		add_to_variable = { ms98_eng_ops_index = 7 }
+		clamp_variable = { var = ms98_eng_ops_index min = 0 max = 100 }
+		add_to_variable = { ms98_domestic_reform_score = 10 }
+		clamp_variable = { var = ms98_domestic_reform_score min = 0 max = 100 }
+		add_to_variable = { ms98_eng_dm_v1 = 0.01 }
+		clamp_variable = { var = ms98_eng_dm_v1 min = 0 max = 0.25 }
+		add_to_variable = { ms98_eng_dm_v2 = 0.015 }
+		clamp_variable = { var = ms98_eng_dm_v2 min = 0 max = 0.25 }
+		add_popularity = { ideology = democratic popularity = 0.03 }
+		subtract_from_variable = { ms98_debt = 25 }
+		clamp_variable = { var = ms98_debt min = 0 }
+		ms98_econ_recalculate = yes
+		ai_chance = { factor = 35 }
+	}
+	option = {
+		name = ms98_eflv.301.c
+		add_political_power = -15
+		add_stability = 0.02
+		add_war_support = 0.04
+		army_experience = 15
+		air_experience = 5
+		add_command_power = 25
+		add_to_variable = { ms98_eng_ops_index = 5 }
+		clamp_variable = { var = ms98_eng_ops_index min = 0 max = 100 }
+		add_to_variable = { ms98_domestic_reform_score = 3 }
+		clamp_variable = { var = ms98_domestic_reform_score min = 0 max = 100 }
+		add_to_variable = { ms98_eng_dm_v3 = 0.015 }
+		clamp_variable = { var = ms98_eng_dm_v3 min = 0 max = 0.25 }
+		add_to_variable = { ms98_eng_dm_v4 = 0.01 }
+		clamp_variable = { var = ms98_eng_dm_v4 min = 0 max = 0.25 }
+		add_equipment_to_stockpile = { type = infantry_equipment amount = 700 producer = ENG }
+		add_equipment_to_stockpile = { type = support_equipment amount = 120 producer = ENG }
+		add_popularity = { ideology = neutrality popularity = 0.02 }
+		ai_chance = { factor = 35 }
+	}
+}
+country_event = {
+	id = ms98_eflv.302
+	title = ms98_eflv.302.t
+	desc = ms98_eflv.302.d
+	picture = GFX_report_event_ms98_reportfit_world_euro_launch
+	is_triggered_only = yes
+	trigger = { tag = ENG }
+	option = {
+		name = ms98_eflv.302.a
+		add_political_power = 50
+		add_stability = 0.02
+		add_to_variable = { ms98_eng_ops_index = 8 }
+		clamp_variable = { var = ms98_eng_ops_index min = 0 max = 100 }
+		add_to_variable = { ms98_domestic_reform_score = 11 }
+		clamp_variable = { var = ms98_domestic_reform_score min = 0 max = 100 }
+		add_to_variable = { ms98_eng_dm_v1 = 0.015 }
+		clamp_variable = { var = ms98_eng_dm_v1 min = 0 max = 0.25 }
+		add_to_variable = { ms98_eng_dm_v2 = 0.015 }
+		clamp_variable = { var = ms98_eng_dm_v2 min = 0 max = 0.25 }
+		random_owned_controlled_state = { limit = { free_building_slots = { building = industrial_complex size > 0 include_locked = yes } } add_extra_state_shared_building_slots = 2 add_building_construction = { type = industrial_complex level = 1 instant_build = yes } }
+		add_popularity = { ideology = neutrality popularity = 0.03 }
+		ai_chance = { factor = 55 }
+	}
+	option = {
+		name = ms98_eflv.302.b
+		add_political_power = -25
+		add_war_support = 0.04
+		army_experience = 10
+		navy_experience = 15
+		air_experience = 25
+		add_command_power = 20
+		add_to_variable = { ms98_eng_ops_index = 9 }
+		clamp_variable = { var = ms98_eng_ops_index min = 0 max = 100 }
+		add_to_variable = { ms98_domestic_reform_score = 8 }
+		clamp_variable = { var = ms98_domestic_reform_score min = 0 max = 100 }
+		add_to_variable = { ms98_eng_dm_v1 = 0.005 }
+		clamp_variable = { var = ms98_eng_dm_v1 min = 0 max = 0.25 }
+		add_to_variable = { ms98_eng_dm_v2 = 0.01 }
+		clamp_variable = { var = ms98_eng_dm_v2 min = 0 max = 0.25 }
+		add_to_variable = { ms98_eng_dm_v3 = 0.015 }
+		clamp_variable = { var = ms98_eng_dm_v3 min = 0 max = 0.25 }
+		add_to_variable = { ms98_eng_dm_v4 = 0.01 }
+		clamp_variable = { var = ms98_eng_dm_v4 min = 0 max = 0.25 }
+		add_equipment_to_stockpile = { type = support_equipment amount = 140 producer = ENG }
+		random_owned_controlled_state = { limit = { free_building_slots = { building = arms_factory size > 0 include_locked = yes } } add_extra_state_shared_building_slots = 2 add_building_construction = { type = arms_factory level = 1 instant_build = yes } }
+		add_popularity = { ideology = democratic popularity = 0.02 }
+		ai_chance = { factor = 35 }
+	}
+	option = {
+		name = ms98_eflv.302.c
+		add_political_power = 35
+		add_stability = 0.03
+		add_war_support = -0.01
+		add_to_variable = { ms98_eng_ops_index = 10 }
+		clamp_variable = { var = ms98_eng_ops_index min = 0 max = 100 }
+		add_to_variable = { ms98_domestic_reform_score = 9 }
+		clamp_variable = { var = ms98_domestic_reform_score min = 0 max = 100 }
+		add_to_variable = { ms98_eng_dm_v1 = 0.01 }
+		clamp_variable = { var = ms98_eng_dm_v1 min = 0 max = 0.25 }
+		add_to_variable = { ms98_eng_dm_v2 = 0.01 }
+		clamp_variable = { var = ms98_eng_dm_v2 min = 0 max = 0.25 }
+		add_to_variable = { ms98_eng_dm_v4 = 0.005 }
+		clamp_variable = { var = ms98_eng_dm_v4 min = 0 max = 0.25 }
+		add_popularity = { ideology = social_democracy popularity = 0.02 }
+		ai_chance = { factor = 35 }
+	}
+}
+country_event = {
+	id = ms98_eflv.303
+	title = ms98_eflv.303.t
+	desc = ms98_eflv.303.d
+	picture = GFX_report_event_ms98_reportfit_news_y2k
+	is_triggered_only = yes
+	trigger = { tag = ENG }
+	option = {
+		name = ms98_eflv.303.a
+		add_political_power = -30
+		add_stability = -0.01
+		add_war_support = 0.05
+		navy_experience = 35
+		air_experience = 15
+		add_command_power = 20
+		add_to_variable = { ms98_eng_ops_index = 8 }
+		clamp_variable = { var = ms98_eng_ops_index min = 0 max = 100 }
+		add_to_variable = { ms98_domestic_reform_score = 6 }
+		clamp_variable = { var = ms98_domestic_reform_score min = 0 max = 100 }
+		add_to_variable = { ms98_eng_dm_v2 = 0.005 }
+		clamp_variable = { var = ms98_eng_dm_v2 min = 0 max = 0.25 }
+		add_to_variable = { ms98_eng_dm_v3 = 0.01 }
+		clamp_variable = { var = ms98_eng_dm_v3 min = 0 max = 0.25 }
+		add_to_variable = { ms98_eng_dm_v4 = 0.02 }
+		clamp_variable = { var = ms98_eng_dm_v4 min = 0 max = 0.25 }
+		random_owned_controlled_state = { limit = { is_coastal = yes free_building_slots = { building = dockyard size > 0 include_locked = yes } } add_extra_state_shared_building_slots = 2 add_building_construction = { type = dockyard level = 1 instant_build = yes } }
+		ai_chance = { factor = 55 }
+	}
+	option = {
+		name = ms98_eflv.303.b
+		add_political_power = 30
+		add_stability = 0.02
+		add_war_support = 0.01
+		army_experience = 10
+		navy_experience = 10
+		air_experience = 15
+		add_command_power = 15
+		add_to_variable = { ms98_eng_ops_index = 12 }
+		clamp_variable = { var = ms98_eng_ops_index min = 0 max = 100 }
+		add_to_variable = { ms98_domestic_reform_score = 12 }
+		clamp_variable = { var = ms98_domestic_reform_score min = 0 max = 100 }
+		add_to_variable = { ms98_eng_dm_v1 = 0.015 }
+		clamp_variable = { var = ms98_eng_dm_v1 min = 0 max = 0.25 }
+		add_to_variable = { ms98_eng_dm_v2 = 0.015 }
+		clamp_variable = { var = ms98_eng_dm_v2 min = 0 max = 0.25 }
+		add_to_variable = { ms98_eng_dm_v4 = 0.005 }
+		clamp_variable = { var = ms98_eng_dm_v4 min = 0 max = 0.25 }
+		random_owned_controlled_state = { limit = { free_building_slots = { building = industrial_complex size > 0 include_locked = yes } } add_extra_state_shared_building_slots = 2 add_building_construction = { type = industrial_complex level = 1 instant_build = yes } }
+		add_popularity = { ideology = democratic popularity = 0.02 }
+		ai_chance = { factor = 35 }
+	}
+}
+country_event = {
+	id = ms98_eflv.304
+	title = ms98_eflv.304.t
+	desc = ms98_eflv.304.d
+	picture = GFX_report_event_ms98_reportfit_world_nato_east
+	is_triggered_only = yes
+	trigger = { tag = ENG }
+	option = {
+		name = ms98_eflv.304.a
+		add_political_power = 45
+		add_stability = 0.03
+		add_command_power = 10
+		add_to_variable = { ms98_eng_ops_index = 12 }
+		clamp_variable = { var = ms98_eng_ops_index min = 0 max = 100 }
+		add_to_variable = { ms98_domestic_reform_score = 11 }
+		clamp_variable = { var = ms98_domestic_reform_score min = 0 max = 100 }
+		add_to_variable = { ms98_eng_dm_v1 = 0.015 }
+		clamp_variable = { var = ms98_eng_dm_v1 min = 0 max = 0.25 }
+		add_to_variable = { ms98_eng_dm_v2 = 0.015 }
+		clamp_variable = { var = ms98_eng_dm_v2 min = 0 max = 0.25 }
+		random_owned_controlled_state = { limit = { free_building_slots = { building = industrial_complex size > 0 include_locked = yes } } add_extra_state_shared_building_slots = 2 add_building_construction = { type = industrial_complex level = 1 instant_build = yes } }
+		ms98_step_up_edu_law = yes
+		add_to_variable = { ms98_treasury = 35 }
+		ms98_econ_recalculate = yes
+		ai_chance = { factor = 55 }
+	}
+	option = {
+		name = ms98_eflv.304.b
+		add_political_power = -15
+		add_war_support = 0.04
+		army_experience = 20
+		navy_experience = 25
+		air_experience = 20
+		add_command_power = 25
+		add_to_variable = { ms98_eng_ops_index = 10 }
+		clamp_variable = { var = ms98_eng_ops_index min = 0 max = 100 }
+		add_to_variable = { ms98_domestic_reform_score = 6 }
+		clamp_variable = { var = ms98_domestic_reform_score min = 0 max = 100 }
+		add_to_variable = { ms98_eng_dm_v2 = 0.005 }
+		clamp_variable = { var = ms98_eng_dm_v2 min = 0 max = 0.25 }
+		add_to_variable = { ms98_eng_dm_v3 = 0.015 }
+		clamp_variable = { var = ms98_eng_dm_v3 min = 0 max = 0.25 }
+		add_to_variable = { ms98_eng_dm_v4 = 0.015 }
+		clamp_variable = { var = ms98_eng_dm_v4 min = 0 max = 0.25 }
+		add_equipment_to_stockpile = { type = infantry_equipment amount = 1000 producer = ENG }
+		add_equipment_to_stockpile = { type = artillery_equipment amount = 50 producer = ENG }
+		add_equipment_to_stockpile = { type = support_equipment amount = 180 producer = ENG }
+		add_equipment_to_stockpile = { type = motorized_equipment amount = 100 producer = ENG }
+		random_owned_controlled_state = { limit = { is_coastal = yes free_building_slots = { building = dockyard size > 0 include_locked = yes } } add_extra_state_shared_building_slots = 2 add_building_construction = { type = dockyard level = 1 instant_build = yes } }
+		ms98_step_up_tradereg_law = yes
+		subtract_from_variable = { ms98_debt = 35 }
+		clamp_variable = { var = ms98_debt min = 0 }
+		ms98_econ_recalculate = yes
+		ai_chance = { factor = 35 }
+	}
+}
+country_event = {
+	id = ms98_eflv.305
+	title = ms98_eflv.305.t
+	desc = ms98_eflv.305.d
+	picture = GFX_report_event_ms98_reportfit_world_desert_fox
+	is_triggered_only = yes
+	trigger = { tag = ENG }
+	option = {
+		name = ms98_eflv.305.a
+		add_political_power = 30
+		add_stability = 0.01
+		add_war_support = 0.04
+		army_experience = 15
+		navy_experience = 35
+		air_experience = 20
+		add_command_power = 35
+		add_to_variable = { ms98_eng_ops_index = 12 }
+		clamp_variable = { var = ms98_eng_ops_index min = 0 max = 100 }
+		add_to_variable = { ms98_domestic_reform_score = 7 }
+		clamp_variable = { var = ms98_domestic_reform_score min = 0 max = 100 }
+		add_to_variable = { ms98_eng_dm_v2 = 0.005 }
+		clamp_variable = { var = ms98_eng_dm_v2 min = 0 max = 0.25 }
+		add_to_variable = { ms98_eng_dm_v3 = 0.01 }
+		clamp_variable = { var = ms98_eng_dm_v3 min = 0 max = 0.25 }
+		add_to_variable = { ms98_eng_dm_v4 = 0.02 }
+		clamp_variable = { var = ms98_eng_dm_v4 min = 0 max = 0.25 }
+		add_equipment_to_stockpile = { type = infantry_equipment amount = 800 producer = ENG }
+		add_equipment_to_stockpile = { type = support_equipment amount = 200 producer = ENG }
+		add_equipment_to_stockpile = { type = motorized_equipment amount = 100 producer = ENG }
+		random_owned_controlled_state = { limit = { is_coastal = yes free_building_slots = { building = dockyard size > 0 include_locked = yes } } add_extra_state_shared_building_slots = 2 add_building_construction = { type = dockyard level = 1 instant_build = yes } }
+		add_manpower = 8000
+		ai_chance = { factor = 55 }
+	}
+	option = {
+		name = ms98_eflv.305.b
+		add_political_power = 20
+		add_stability = 0.02
+		add_war_support = 0.04
+		army_experience = 35
+		navy_experience = 10
+		air_experience = 15
+		add_command_power = 20
+		add_to_variable = { ms98_eng_ops_index = 8 }
+		clamp_variable = { var = ms98_eng_ops_index min = 0 max = 100 }
+		add_to_variable = { ms98_domestic_reform_score = 5 }
+		clamp_variable = { var = ms98_domestic_reform_score min = 0 max = 100 }
+		add_to_variable = { ms98_eng_dm_v3 = 0.02 }
+		clamp_variable = { var = ms98_eng_dm_v3 min = 0 max = 0.25 }
+		add_to_variable = { ms98_eng_dm_v4 = 0.015 }
+		clamp_variable = { var = ms98_eng_dm_v4 min = 0 max = 0.25 }
+		add_equipment_to_stockpile = { type = infantry_equipment amount = 1200 producer = ENG }
+		add_equipment_to_stockpile = { type = artillery_equipment amount = 100 producer = ENG }
+		add_equipment_to_stockpile = { type = support_equipment amount = 160 producer = ENG }
+		add_equipment_to_stockpile = { type = motorized_equipment amount = 140 producer = ENG }
+		random_owned_controlled_state = { limit = { free_building_slots = { building = arms_factory size > 0 include_locked = yes } } add_extra_state_shared_building_slots = 2 add_building_construction = { type = arms_factory level = 1 instant_build = yes } }
+		add_manpower = 12000
+		add_popularity = { ideology = democratic popularity = 0.02 }
+		ai_chance = { factor = 35 }
+	}
+}
+country_event = {
+	id = ms98_eflv.306
+	title = ms98_eflv.306.t
+	desc = ms98_eflv.306.d
+	picture = GFX_report_event_ms98_reportfit_news_rus_nato
+	is_triggered_only = yes
+	trigger = { tag = ENG }
+	option = {
+		name = ms98_eflv.306.a
+		add_political_power = 80
+		add_stability = 0.05
+		add_war_support = 0.01
+		army_experience = 10
+		navy_experience = 15
+		air_experience = 15
+		add_command_power = 25
+		add_to_variable = { ms98_eng_ops_index = 15 }
+		clamp_variable = { var = ms98_eng_ops_index min = 0 max = 100 }
+		add_to_variable = { ms98_domestic_reform_score = 12 }
+		clamp_variable = { var = ms98_domestic_reform_score min = 0 max = 100 }
+		add_to_variable = { ms98_eng_dm_v1 = 0.02 }
+		clamp_variable = { var = ms98_eng_dm_v1 min = 0 max = 0.25 }
+		add_to_variable = { ms98_eng_dm_v2 = 0.02 }
+		clamp_variable = { var = ms98_eng_dm_v2 min = 0 max = 0.25 }
+		add_to_variable = { ms98_eng_dm_v3 = 0.01 }
+		clamp_variable = { var = ms98_eng_dm_v3 min = 0 max = 0.25 }
+		add_to_variable = { ms98_eng_dm_v4 = 0.01 }
+		clamp_variable = { var = ms98_eng_dm_v4 min = 0 max = 0.25 }
+		random_owned_controlled_state = { limit = { free_building_slots = { building = industrial_complex size > 0 include_locked = yes } } add_extra_state_shared_building_slots = 3 add_building_construction = { type = industrial_complex level = 2 instant_build = yes } }
+		add_popularity = { ideology = democratic popularity = 0.04 }
+		ms98_step_up_socsec_law = yes
+		ms98_step_up_health_law = yes
+		add_to_variable = { ms98_treasury = 60 }
+		ms98_econ_recalculate = yes
+		ai_chance = { factor = 55 }
+	}
+	option = {
+		name = ms98_eflv.306.b
+		add_political_power = 50
+		add_stability = 0.03
+		add_war_support = 0.05
+		army_experience = 20
+		navy_experience = 45
+		air_experience = 30
+		add_command_power = 35
+		add_to_variable = { ms98_eng_ops_index = 12 }
+		clamp_variable = { var = ms98_eng_ops_index min = 0 max = 100 }
+		add_to_variable = { ms98_domestic_reform_score = 8 }
+		clamp_variable = { var = ms98_domestic_reform_score min = 0 max = 100 }
+		add_to_variable = { ms98_eng_dm_v1 = 0.01 }
+		clamp_variable = { var = ms98_eng_dm_v1 min = 0 max = 0.25 }
+		add_to_variable = { ms98_eng_dm_v2 = 0.01 }
+		clamp_variable = { var = ms98_eng_dm_v2 min = 0 max = 0.25 }
+		add_to_variable = { ms98_eng_dm_v3 = 0.02 }
+		clamp_variable = { var = ms98_eng_dm_v3 min = 0 max = 0.25 }
+		add_to_variable = { ms98_eng_dm_v4 = 0.02 }
+		clamp_variable = { var = ms98_eng_dm_v4 min = 0 max = 0.25 }
+		add_equipment_to_stockpile = { type = infantry_equipment amount = 1200 producer = ENG }
+		add_equipment_to_stockpile = { type = artillery_equipment amount = 60 producer = ENG }
+		add_equipment_to_stockpile = { type = support_equipment amount = 200 producer = ENG }
+		add_equipment_to_stockpile = { type = motorized_equipment amount = 120 producer = ENG }
+		random_owned_controlled_state = { limit = { free_building_slots = { building = arms_factory size > 0 include_locked = yes } } add_extra_state_shared_building_slots = 2 add_building_construction = { type = arms_factory level = 1 instant_build = yes } }
+		random_owned_controlled_state = { limit = { is_coastal = yes free_building_slots = { building = dockyard size > 0 include_locked = yes } } add_extra_state_shared_building_slots = 2 add_building_construction = { type = dockyard level = 1 instant_build = yes } }
+		add_manpower = 15000
+		add_popularity = { ideology = neutrality popularity = 0.02 }
+		ms98_step_up_rd_law = yes
+		ms98_step_up_pension_law = yes
+		add_to_variable = { ms98_treasury = 40 }
+		ms98_econ_recalculate = yes
+		ai_chance = { factor = 35 }
+	}
+}
+
+# === ITA (401..406) ===
+country_event = {
+	id = ms98_eflv.401
+	title = ms98_eflv.401.t
+	desc = ms98_eflv.401.d
+	picture = GFX_report_event_ms98_reportfit_world_euro_launch
+	is_triggered_only = yes
+	trigger = { tag = ITA }
+	option = {
+		name = ms98_eflv.401.a
+		add_political_power = 45
+		add_stability = -0.02
+		add_to_variable = { ms98_ita_ops_index = 4 }
+		clamp_variable = { var = ms98_ita_ops_index min = 0 max = 100 }
+		add_to_variable = { ms98_domestic_reform_score = 8 }
+		clamp_variable = { var = ms98_domestic_reform_score min = 0 max = 100 }
+		add_to_variable = { ms98_ita_dm_v1 = 0.01 }
+		clamp_variable = { var = ms98_ita_dm_v1 min = 0 max = 0.25 }
+		add_to_variable = { ms98_ita_dm_v4 = 0.005 }
+		clamp_variable = { var = ms98_ita_dm_v4 min = 0 max = 0.25 }
+		random_owned_controlled_state = { limit = { free_building_slots = { building = industrial_complex size > 0 include_locked = yes } } add_extra_state_shared_building_slots = 2 add_building_construction = { type = industrial_complex level = 1 instant_build = yes } }
+		add_popularity = { ideology = democratic popularity = 0.03 }
+		add_to_variable = { ms98_treasury = 25 }
+		ms98_econ_recalculate = yes
+		ai_chance = { factor = 55 }
+	}
+	option = {
+		name = ms98_eflv.401.b
+		add_political_power = 30
+		add_stability = 0.04
+		add_war_support = -0.01
+		add_command_power = 5
+		add_to_variable = { ms98_ita_ops_index = 3 }
+		clamp_variable = { var = ms98_ita_ops_index min = 0 max = 100 }
+		add_to_variable = { ms98_domestic_reform_score = 3 }
+		clamp_variable = { var = ms98_domestic_reform_score min = 0 max = 100 }
+		add_to_variable = { ms98_ita_dm_v1 = 0.005 }
+		clamp_variable = { var = ms98_ita_dm_v1 min = 0 max = 0.25 }
+		add_to_variable = { ms98_ita_dm_v2 = 0.01 }
+		clamp_variable = { var = ms98_ita_dm_v2 min = 0 max = 0.25 }
+		add_manpower = 1500
+		add_popularity = { ideology = social_democracy popularity = 0.04 }
+		subtract_from_variable = { ms98_debt = 25 }
+		clamp_variable = { var = ms98_debt min = 0 }
+		ms98_econ_recalculate = yes
+		ai_chance = { factor = 35 }
+	}
+	option = {
+		name = ms98_eflv.401.c
+		add_political_power = 20
+		add_stability = 0.01
+		add_war_support = 0.01
+		army_experience = 5
+		add_to_variable = { ms98_ita_ops_index = 5 }
+		clamp_variable = { var = ms98_ita_ops_index min = 0 max = 100 }
+		add_to_variable = { ms98_domestic_reform_score = 5 }
+		clamp_variable = { var = ms98_domestic_reform_score min = 0 max = 100 }
+		add_to_variable = { ms98_ita_dm_v3 = 0.01 }
+		clamp_variable = { var = ms98_ita_dm_v3 min = 0 max = 0.25 }
+		add_equipment_to_stockpile = { type = infantry_equipment amount = 400 producer = ITA }
+		add_equipment_to_stockpile = { type = support_equipment amount = 50 producer = ITA }
+		random_owned_controlled_state = { limit = { free_building_slots = { building = arms_factory size > 0 include_locked = yes } } add_extra_state_shared_building_slots = 2 add_building_construction = { type = arms_factory level = 1 instant_build = yes } }
+		add_popularity = { ideology = neutrality popularity = 0.02 }
+		ai_chance = { factor = 35 }
+	}
+}
+country_event = {
+	id = ms98_eflv.402
+	title = ms98_eflv.402.t
+	desc = ms98_eflv.402.d
+	picture = GFX_report_event_ms98_reportfit_world_kosovo_air
+	is_triggered_only = yes
+	trigger = { tag = ITA }
+	option = {
+		name = ms98_eflv.402.a
+		add_political_power = 25
+		add_stability = -0.02
+		add_war_support = 0.04
+		army_experience = 5
+		navy_experience = 5
+		air_experience = 20
+		add_command_power = 15
+		add_to_variable = { ms98_ita_ops_index = 7 }
+		clamp_variable = { var = ms98_ita_ops_index min = 0 max = 100 }
+		add_to_variable = { ms98_domestic_reform_score = 4 }
+		clamp_variable = { var = ms98_domestic_reform_score min = 0 max = 100 }
+		add_to_variable = { ms98_ita_dm_v2 = 0.01 }
+		clamp_variable = { var = ms98_ita_dm_v2 min = 0 max = 0.25 }
+		add_to_variable = { ms98_ita_dm_v3 = 0.01 }
+		clamp_variable = { var = ms98_ita_dm_v3 min = 0 max = 0.25 }
+		add_equipment_to_stockpile = { type = support_equipment amount = 100 producer = ITA }
+		add_popularity = { ideology = democratic popularity = 0.02 }
+		ai_chance = { factor = 55 }
+	}
+	option = {
+		name = ms98_eflv.402.b
+		add_political_power = 40
+		add_stability = 0.04
+		add_war_support = 0.02
+		army_experience = 10
+		navy_experience = 15
+		add_command_power = 10
+		add_to_variable = { ms98_ita_ops_index = 6 }
+		clamp_variable = { var = ms98_ita_ops_index min = 0 max = 100 }
+		add_to_variable = { ms98_domestic_reform_score = 8 }
+		clamp_variable = { var = ms98_domestic_reform_score min = 0 max = 100 }
+		add_to_variable = { ms98_ita_dm_v1 = 0.01 }
+		clamp_variable = { var = ms98_ita_dm_v1 min = 0 max = 0.25 }
+		add_to_variable = { ms98_ita_dm_v4 = 0.01 }
+		clamp_variable = { var = ms98_ita_dm_v4 min = 0 max = 0.25 }
+		add_equipment_to_stockpile = { type = infantry_equipment amount = 300 producer = ITA }
+		add_equipment_to_stockpile = { type = support_equipment amount = 50 producer = ITA }
+		add_equipment_to_stockpile = { type = motorized_equipment amount = 40 producer = ITA }
+		add_manpower = 2000
+		add_popularity = { ideology = social_democracy popularity = 0.02 }
+		ai_chance = { factor = 35 }
+	}
+	option = {
+		name = ms98_eflv.402.c
+		add_political_power = 55
+		add_stability = 0.03
+		add_war_support = -0.02
+		navy_experience = 5
+		add_to_variable = { ms98_ita_ops_index = 3 }
+		clamp_variable = { var = ms98_ita_ops_index min = 0 max = 100 }
+		add_to_variable = { ms98_domestic_reform_score = 3 }
+		clamp_variable = { var = ms98_domestic_reform_score min = 0 max = 100 }
+		add_to_variable = { ms98_ita_dm_v1 = 0.005 }
+		clamp_variable = { var = ms98_ita_dm_v1 min = 0 max = 0.25 }
+		add_to_variable = { ms98_ita_dm_v2 = 0.005 }
+		clamp_variable = { var = ms98_ita_dm_v2 min = 0 max = 0.25 }
+		random_owned_controlled_state = { limit = { free_building_slots = { building = industrial_complex size > 0 include_locked = yes } } add_extra_state_shared_building_slots = 2 add_building_construction = { type = industrial_complex level = 1 instant_build = yes } }
+		add_popularity = { ideology = communism popularity = 0.02 }
+		ai_chance = { factor = 35 }
+	}
+}
+country_event = {
+	id = ms98_eflv.403
+	title = ms98_eflv.403.t
+	desc = ms98_eflv.403.d
+	picture = GFX_report_event_ms98_reportfit_news_y2k
+	is_triggered_only = yes
+	trigger = { tag = ITA }
+	option = {
+		name = ms98_eflv.403.a
+		add_political_power = 20
+		add_stability = 0.01
+		add_war_support = 0.04
+		navy_experience = 30
+		air_experience = 10
+		add_command_power = 15
+		add_to_variable = { ms98_ita_ops_index = 7 }
+		clamp_variable = { var = ms98_ita_ops_index min = 0 max = 100 }
+		add_to_variable = { ms98_domestic_reform_score = 5 }
+		clamp_variable = { var = ms98_domestic_reform_score min = 0 max = 100 }
+		add_to_variable = { ms98_ita_dm_v2 = 0.015 }
+		clamp_variable = { var = ms98_ita_dm_v2 min = 0 max = 0.25 }
+		add_to_variable = { ms98_ita_dm_v3 = 0.01 }
+		clamp_variable = { var = ms98_ita_dm_v3 min = 0 max = 0.25 }
+		random_owned_controlled_state = { limit = { is_coastal = yes free_building_slots = { building = dockyard size > 0 include_locked = yes } } add_extra_state_shared_building_slots = 3 add_building_construction = { type = dockyard level = 2 instant_build = yes } }
+		add_popularity = { ideology = neutrality popularity = 0.02 }
+		ai_chance = { factor = 55 }
+	}
+	option = {
+		name = ms98_eflv.403.b
+		add_political_power = 30
+		add_stability = 0.02
+		add_war_support = 0.02
+		army_experience = 10
+		navy_experience = 5
+		air_experience = 20
+		add_command_power = 10
+		add_to_variable = { ms98_ita_ops_index = 6 }
+		clamp_variable = { var = ms98_ita_ops_index min = 0 max = 100 }
+		add_to_variable = { ms98_domestic_reform_score = 8 }
+		clamp_variable = { var = ms98_domestic_reform_score min = 0 max = 100 }
+		add_to_variable = { ms98_ita_dm_v1 = 0.01 }
+		clamp_variable = { var = ms98_ita_dm_v1 min = 0 max = 0.25 }
+		add_to_variable = { ms98_ita_dm_v3 = 0.015 }
+		clamp_variable = { var = ms98_ita_dm_v3 min = 0 max = 0.25 }
+		add_equipment_to_stockpile = { type = artillery_equipment amount = 40 producer = ITA }
+		add_equipment_to_stockpile = { type = support_equipment amount = 80 producer = ITA }
+		random_owned_controlled_state = { limit = { free_building_slots = { building = arms_factory size > 0 include_locked = yes } } add_extra_state_shared_building_slots = 2 add_building_construction = { type = arms_factory level = 1 instant_build = yes } }
+		add_popularity = { ideology = democratic popularity = 0.03 }
+		ai_chance = { factor = 35 }
+	}
+	option = {
+		name = ms98_eflv.403.c
+		add_political_power = 45
+		add_stability = 0.04
+		navy_experience = 10
+		add_command_power = 5
+		add_to_variable = { ms98_ita_ops_index = 4 }
+		clamp_variable = { var = ms98_ita_ops_index min = 0 max = 100 }
+		add_to_variable = { ms98_domestic_reform_score = 6 }
+		clamp_variable = { var = ms98_domestic_reform_score min = 0 max = 100 }
+		add_to_variable = { ms98_ita_dm_v1 = 0.015 }
+		clamp_variable = { var = ms98_ita_dm_v1 min = 0 max = 0.25 }
+		add_to_variable = { ms98_ita_dm_v2 = 0.005 }
+		clamp_variable = { var = ms98_ita_dm_v2 min = 0 max = 0.25 }
+		add_equipment_to_stockpile = { type = infantry_equipment amount = 200 producer = ITA }
+		random_owned_controlled_state = { limit = { free_building_slots = { building = industrial_complex size > 0 include_locked = yes } } add_extra_state_shared_building_slots = 2 add_building_construction = { type = industrial_complex level = 1 instant_build = yes } }
+		random_owned_controlled_state = { limit = { is_coastal = yes free_building_slots = { building = dockyard size > 0 include_locked = yes } } add_extra_state_shared_building_slots = 2 add_building_construction = { type = dockyard level = 1 instant_build = yes } }
+		add_popularity = { ideology = social_democracy popularity = 0.02 }
+		ai_chance = { factor = 35 }
+	}
+}
+country_event = {
+	id = ms98_eflv.404
+	title = ms98_eflv.404.t
+	desc = ms98_eflv.404.d
+	picture = GFX_report_event_ms98_reportfit_wext_4
+	is_triggered_only = yes
+	trigger = { tag = ITA }
+	option = {
+		name = ms98_eflv.404.a
+		add_political_power = 25
+		add_stability = 0.01
+		add_war_support = 0.03
+		army_experience = 25
+		navy_experience = 5
+		air_experience = 5
+		add_command_power = 15
+		add_to_variable = { ms98_ita_ops_index = 10 }
+		clamp_variable = { var = ms98_ita_ops_index min = 0 max = 100 }
+		add_to_variable = { ms98_domestic_reform_score = 6 }
+		clamp_variable = { var = ms98_domestic_reform_score min = 0 max = 100 }
+		add_to_variable = { ms98_ita_dm_v2 = 0.01 }
+		clamp_variable = { var = ms98_ita_dm_v2 min = 0 max = 0.25 }
+		add_to_variable = { ms98_ita_dm_v3 = 0.015 }
+		clamp_variable = { var = ms98_ita_dm_v3 min = 0 max = 0.25 }
+		add_equipment_to_stockpile = { type = infantry_equipment amount = 500 producer = ITA }
+		add_equipment_to_stockpile = { type = artillery_equipment amount = 60 producer = ITA }
+		add_equipment_to_stockpile = { type = support_equipment amount = 80 producer = ITA }
+		add_equipment_to_stockpile = { type = motorized_equipment amount = 60 producer = ITA }
+		random_owned_controlled_state = { limit = { free_building_slots = { building = arms_factory size > 0 include_locked = yes } } add_extra_state_shared_building_slots = 2 add_building_construction = { type = arms_factory level = 1 instant_build = yes } }
+		ms98_step_up_edu_law = yes
+		add_to_variable = { ms98_treasury = 35 }
+		ms98_econ_recalculate = yes
+		ai_chance = { factor = 55 }
+	}
+	option = {
+		name = ms98_eflv.404.b
+		add_political_power = 25
+		add_stability = 0.01
+		add_war_support = 0.03
+		army_experience = 5
+		navy_experience = 25
+		air_experience = 20
+		add_command_power = 15
+		add_to_variable = { ms98_ita_ops_index = 10 }
+		clamp_variable = { var = ms98_ita_ops_index min = 0 max = 100 }
+		add_to_variable = { ms98_domestic_reform_score = 6 }
+		clamp_variable = { var = ms98_domestic_reform_score min = 0 max = 100 }
+		add_to_variable = { ms98_ita_dm_v1 = 0.005 }
+		clamp_variable = { var = ms98_ita_dm_v1 min = 0 max = 0.25 }
+		add_to_variable = { ms98_ita_dm_v2 = 0.015 }
+		clamp_variable = { var = ms98_ita_dm_v2 min = 0 max = 0.25 }
+		add_to_variable = { ms98_ita_dm_v3 = 0.005 }
+		clamp_variable = { var = ms98_ita_dm_v3 min = 0 max = 0.25 }
+		add_equipment_to_stockpile = { type = support_equipment amount = 100 producer = ITA }
+		random_owned_controlled_state = { limit = { is_coastal = yes free_building_slots = { building = dockyard size > 0 include_locked = yes } } add_extra_state_shared_building_slots = 2 add_building_construction = { type = dockyard level = 1 instant_build = yes } }
+		ms98_step_up_tradereg_law = yes
+		subtract_from_variable = { ms98_debt = 35 }
+		clamp_variable = { var = ms98_debt min = 0 }
+		ms98_econ_recalculate = yes
+		ai_chance = { factor = 35 }
+	}
+	option = {
+		name = ms98_eflv.404.c
+		add_political_power = 55
+		add_stability = 0.04
+		add_war_support = 0.01
+		army_experience = 10
+		navy_experience = 10
+		air_experience = 10
+		add_command_power = 10
+		add_to_variable = { ms98_ita_ops_index = 8 }
+		clamp_variable = { var = ms98_ita_ops_index min = 0 max = 100 }
+		add_to_variable = { ms98_domestic_reform_score = 12 }
+		clamp_variable = { var = ms98_domestic_reform_score min = 0 max = 100 }
+		add_to_variable = { ms98_ita_dm_v1 = 0.015 }
+		clamp_variable = { var = ms98_ita_dm_v1 min = 0 max = 0.25 }
+		add_to_variable = { ms98_ita_dm_v2 = 0.005 }
+		clamp_variable = { var = ms98_ita_dm_v2 min = 0 max = 0.25 }
+		add_to_variable = { ms98_ita_dm_v4 = 0.01 }
+		clamp_variable = { var = ms98_ita_dm_v4 min = 0 max = 0.25 }
+		add_equipment_to_stockpile = { type = support_equipment amount = 60 producer = ITA }
+		random_owned_controlled_state = { limit = { free_building_slots = { building = industrial_complex size > 0 include_locked = yes } } add_extra_state_shared_building_slots = 2 add_building_construction = { type = industrial_complex level = 1 instant_build = yes } }
+		add_popularity = { ideology = democratic popularity = 0.02 }
+		ai_chance = { factor = 35 }
+	}
+}
+country_event = {
+	id = ms98_eflv.405
+	title = ms98_eflv.405.t
+	desc = ms98_eflv.405.d
+	picture = GFX_report_event_ms98_reportfit_wext_9
+	is_triggered_only = yes
+	trigger = { tag = ITA }
+	option = {
+		name = ms98_eflv.405.a
+		add_political_power = 20
+		add_stability = 0.01
+		add_war_support = 0.05
+		army_experience = 25
+		navy_experience = 15
+		air_experience = 5
+		add_command_power = 20
+		add_to_variable = { ms98_ita_ops_index = 12 }
+		clamp_variable = { var = ms98_ita_ops_index min = 0 max = 100 }
+		add_to_variable = { ms98_domestic_reform_score = 5 }
+		clamp_variable = { var = ms98_domestic_reform_score min = 0 max = 100 }
+		add_to_variable = { ms98_ita_dm_v2 = 0.015 }
+		clamp_variable = { var = ms98_ita_dm_v2 min = 0 max = 0.25 }
+		add_to_variable = { ms98_ita_dm_v3 = 0.01 }
+		clamp_variable = { var = ms98_ita_dm_v3 min = 0 max = 0.25 }
+		add_equipment_to_stockpile = { type = infantry_equipment amount = 800 producer = ITA }
+		add_equipment_to_stockpile = { type = artillery_equipment amount = 80 producer = ITA }
+		add_equipment_to_stockpile = { type = support_equipment amount = 120 producer = ITA }
+		add_equipment_to_stockpile = { type = motorized_equipment amount = 80 producer = ITA }
+		add_manpower = 4000
+		ai_chance = { factor = 55 }
+	}
+	option = {
+		name = ms98_eflv.405.b
+		add_political_power = 35
+		add_stability = 0.04
+		add_war_support = 0.03
+		army_experience = 20
+		navy_experience = 10
+		air_experience = 5
+		add_command_power = 15
+		add_to_variable = { ms98_ita_ops_index = 10 }
+		clamp_variable = { var = ms98_ita_ops_index min = 0 max = 100 }
+		add_to_variable = { ms98_domestic_reform_score = 6 }
+		clamp_variable = { var = ms98_domestic_reform_score min = 0 max = 100 }
+		add_to_variable = { ms98_ita_dm_v1 = 0.005 }
+		clamp_variable = { var = ms98_ita_dm_v1 min = 0 max = 0.25 }
+		add_to_variable = { ms98_ita_dm_v2 = 0.01 }
+		clamp_variable = { var = ms98_ita_dm_v2 min = 0 max = 0.25 }
+		add_to_variable = { ms98_ita_dm_v3 = 0.005 }
+		clamp_variable = { var = ms98_ita_dm_v3 min = 0 max = 0.25 }
+		add_to_variable = { ms98_ita_dm_v4 = 0.01 }
+		clamp_variable = { var = ms98_ita_dm_v4 min = 0 max = 0.25 }
+		add_equipment_to_stockpile = { type = infantry_equipment amount = 1000 producer = ITA }
+		add_equipment_to_stockpile = { type = artillery_equipment amount = 60 producer = ITA }
+		add_equipment_to_stockpile = { type = support_equipment amount = 100 producer = ITA }
+		add_equipment_to_stockpile = { type = motorized_equipment amount = 40 producer = ITA }
+		add_manpower = 6000
+		add_popularity = { ideology = democratic popularity = 0.02 }
+		ai_chance = { factor = 35 }
+	}
+}
+country_event = {
+	id = ms98_eflv.406
+	title = ms98_eflv.406.t
+	desc = ms98_eflv.406.d
+	picture = GFX_report_event_ms98_reportfit_wext_14
+	is_triggered_only = yes
+	trigger = { tag = ITA }
+	option = {
+		name = ms98_eflv.406.a
+		add_political_power = 40
+		add_stability = 0.02
+		add_war_support = 0.06
+		army_experience = 15
+		navy_experience = 35
+		air_experience = 20
+		add_command_power = 25
+		add_to_variable = { ms98_ita_ops_index = 15 }
+		clamp_variable = { var = ms98_ita_ops_index min = 0 max = 100 }
+		add_to_variable = { ms98_domestic_reform_score = 10 }
+		clamp_variable = { var = ms98_domestic_reform_score min = 0 max = 100 }
+		add_to_variable = { ms98_ita_dm_v1 = 0.005 }
+		clamp_variable = { var = ms98_ita_dm_v1 min = 0 max = 0.25 }
+		add_to_variable = { ms98_ita_dm_v2 = 0.02 }
+		clamp_variable = { var = ms98_ita_dm_v2 min = 0 max = 0.25 }
+		add_to_variable = { ms98_ita_dm_v3 = 0.015 }
+		clamp_variable = { var = ms98_ita_dm_v3 min = 0 max = 0.25 }
+		add_equipment_to_stockpile = { type = infantry_equipment amount = 600 producer = ITA }
+		add_equipment_to_stockpile = { type = artillery_equipment amount = 60 producer = ITA }
+		add_equipment_to_stockpile = { type = support_equipment amount = 120 producer = ITA }
+		add_equipment_to_stockpile = { type = motorized_equipment amount = 60 producer = ITA }
+		random_owned_controlled_state = { limit = { free_building_slots = { building = arms_factory size > 0 include_locked = yes } } add_extra_state_shared_building_slots = 2 add_building_construction = { type = arms_factory level = 1 instant_build = yes } }
+		random_owned_controlled_state = { limit = { is_coastal = yes free_building_slots = { building = dockyard size > 0 include_locked = yes } } add_extra_state_shared_building_slots = 2 add_building_construction = { type = dockyard level = 1 instant_build = yes } }
+		add_manpower = 5000
+		add_popularity = { ideology = neutrality popularity = 0.03 }
+		ms98_step_up_socsec_law = yes
+		ms98_step_up_health_law = yes
+		add_to_variable = { ms98_treasury = 60 }
+		ms98_econ_recalculate = yes
+		ai_chance = { factor = 55 }
+	}
+	option = {
+		name = ms98_eflv.406.b
+		add_political_power = 60
+		add_stability = 0.05
+		add_war_support = 0.02
+		army_experience = 10
+		navy_experience = 15
+		air_experience = 15
+		add_command_power = 15
+		add_to_variable = { ms98_ita_ops_index = 12 }
+		clamp_variable = { var = ms98_ita_ops_index min = 0 max = 100 }
+		add_to_variable = { ms98_domestic_reform_score = 14 }
+		clamp_variable = { var = ms98_domestic_reform_score min = 0 max = 100 }
+		add_to_variable = { ms98_ita_dm_v1 = 0.02 }
+		clamp_variable = { var = ms98_ita_dm_v1 min = 0 max = 0.25 }
+		add_to_variable = { ms98_ita_dm_v2 = 0.01 }
+		clamp_variable = { var = ms98_ita_dm_v2 min = 0 max = 0.25 }
+		add_to_variable = { ms98_ita_dm_v3 = 0.01 }
+		clamp_variable = { var = ms98_ita_dm_v3 min = 0 max = 0.25 }
+		add_to_variable = { ms98_ita_dm_v4 = 0.01 }
+		clamp_variable = { var = ms98_ita_dm_v4 min = 0 max = 0.25 }
+		add_equipment_to_stockpile = { type = support_equipment amount = 100 producer = ITA }
+		random_owned_controlled_state = { limit = { free_building_slots = { building = industrial_complex size > 0 include_locked = yes } } add_extra_state_shared_building_slots = 3 add_building_construction = { type = industrial_complex level = 2 instant_build = yes } }
+		random_owned_controlled_state = { limit = { is_coastal = yes free_building_slots = { building = dockyard size > 0 include_locked = yes } } add_extra_state_shared_building_slots = 2 add_building_construction = { type = dockyard level = 1 instant_build = yes } }
+		add_popularity = { ideology = democratic popularity = 0.04 }
+		ms98_step_up_rd_law = yes
+		ms98_step_up_pension_law = yes
+		add_to_variable = { ms98_treasury = 40 }
+		ms98_econ_recalculate = yes
+		ai_chance = { factor = 35 }
+	}
+	option = {
+		name = ms98_eflv.406.c
+		add_political_power = 75
+		add_stability = 0.04
+		add_war_support = 0.04
+		army_experience = 20
+		navy_experience = 20
+		air_experience = 20
+		add_command_power = 20
+		add_to_variable = { ms98_ita_ops_index = 14 }
+		clamp_variable = { var = ms98_ita_ops_index min = 0 max = 100 }
+		add_to_variable = { ms98_domestic_reform_score = 12 }
+		clamp_variable = { var = ms98_domestic_reform_score min = 0 max = 100 }
+		add_to_variable = { ms98_ita_dm_v1 = 0.01 }
+		clamp_variable = { var = ms98_ita_dm_v1 min = 0 max = 0.25 }
+		add_to_variable = { ms98_ita_dm_v2 = 0.015 }
+		clamp_variable = { var = ms98_ita_dm_v2 min = 0 max = 0.25 }
+		add_to_variable = { ms98_ita_dm_v3 = 0.01 }
+		clamp_variable = { var = ms98_ita_dm_v3 min = 0 max = 0.25 }
+		add_to_variable = { ms98_ita_dm_v4 = 0.015 }
+		clamp_variable = { var = ms98_ita_dm_v4 min = 0 max = 0.25 }
+		add_equipment_to_stockpile = { type = infantry_equipment amount = 400 producer = ITA }
+		add_equipment_to_stockpile = { type = artillery_equipment amount = 40 producer = ITA }
+		add_equipment_to_stockpile = { type = support_equipment amount = 100 producer = ITA }
+		add_equipment_to_stockpile = { type = motorized_equipment amount = 40 producer = ITA }
+		random_owned_controlled_state = { limit = { free_building_slots = { building = industrial_complex size > 0 include_locked = yes } } add_extra_state_shared_building_slots = 2 add_building_construction = { type = industrial_complex level = 1 instant_build = yes } }
+		random_owned_controlled_state = { limit = { free_building_slots = { building = arms_factory size > 0 include_locked = yes } } add_extra_state_shared_building_slots = 2 add_building_construction = { type = arms_factory level = 1 instant_build = yes } }
+		add_manpower = 3000
+		add_popularity = { ideology = social_democracy popularity = 0.03 }
+		ai_chance = { factor = 35 }
+	}
+}
+
+# === POL (501..506) ===
+country_event = {
+	id = ms98_eflv.501
+	title = ms98_eflv.501.t
+	desc = ms98_eflv.501.d
+	picture = GFX_report_event_ms98_reportfit_world_rus_default
+	is_triggered_only = yes
+	trigger = { tag = POL }
+	option = {
+		name = ms98_eflv.501.a
+		add_political_power = 30
+		add_stability = -0.03
+		add_to_variable = { ms98_pol_ops_index = 4 }
+		clamp_variable = { var = ms98_pol_ops_index min = 0 max = 100 }
+		add_to_variable = { ms98_domestic_reform_score = 10 }
+		clamp_variable = { var = ms98_domestic_reform_score min = 0 max = 100 }
+		add_to_variable = { ms98_pol_dm_v1 = 0.015 }
+		clamp_variable = { var = ms98_pol_dm_v1 min = 0 max = 0.25 }
+		add_to_variable = { ms98_pol_dm_v3 = 0.005 }
+		clamp_variable = { var = ms98_pol_dm_v3 min = 0 max = 0.25 }
+		random_owned_controlled_state = { limit = { free_building_slots = { building = industrial_complex size > 0 include_locked = yes } } add_extra_state_shared_building_slots = 2 add_building_construction = { type = industrial_complex level = 1 instant_build = yes } }
+		add_popularity = { ideology = democratic popularity = 0.03 }
+		add_to_variable = { ms98_treasury = 25 }
+		ms98_econ_recalculate = yes
+		ai_chance = { factor = 55 }
+	}
+	option = {
+		name = ms98_eflv.501.b
+		add_political_power = 45
+		add_stability = 0.05
+		add_command_power = 5
+		add_to_variable = { ms98_pol_ops_index = 3 }
+		clamp_variable = { var = ms98_pol_ops_index min = 0 max = 100 }
+		add_to_variable = { ms98_domestic_reform_score = 5 }
+		clamp_variable = { var = ms98_domestic_reform_score min = 0 max = 100 }
+		add_to_variable = { ms98_pol_dm_v1 = 0.005 }
+		clamp_variable = { var = ms98_pol_dm_v1 min = 0 max = 0.25 }
+		add_to_variable = { ms98_pol_dm_v4 = 0.01 }
+		clamp_variable = { var = ms98_pol_dm_v4 min = 0 max = 0.25 }
+		add_manpower = 2500
+		add_popularity = { ideology = social_democracy popularity = 0.04 }
+		subtract_from_variable = { ms98_debt = 25 }
+		clamp_variable = { var = ms98_debt min = 0 }
+		ms98_econ_recalculate = yes
+		ai_chance = { factor = 35 }
+	}
+	option = {
+		name = ms98_eflv.501.c
+		add_political_power = 20
+		add_stability = 0.02
+		add_war_support = 0.02
+		army_experience = 10
+		add_command_power = 5
+		add_to_variable = { ms98_pol_ops_index = 5 }
+		clamp_variable = { var = ms98_pol_ops_index min = 0 max = 100 }
+		add_to_variable = { ms98_domestic_reform_score = 3 }
+		clamp_variable = { var = ms98_domestic_reform_score min = 0 max = 100 }
+		add_to_variable = { ms98_pol_dm_v2 = 0.005 }
+		clamp_variable = { var = ms98_pol_dm_v2 min = 0 max = 0.25 }
+		add_to_variable = { ms98_pol_dm_v3 = 0.01 }
+		clamp_variable = { var = ms98_pol_dm_v3 min = 0 max = 0.25 }
+		add_equipment_to_stockpile = { type = infantry_equipment amount = 400 producer = POL }
+		add_equipment_to_stockpile = { type = artillery_equipment amount = 30 producer = POL }
+		random_owned_controlled_state = { limit = { free_building_slots = { building = arms_factory size > 0 include_locked = yes } } add_extra_state_shared_building_slots = 2 add_building_construction = { type = arms_factory level = 1 instant_build = yes } }
+		add_popularity = { ideology = neutrality popularity = 0.02 }
+		ai_chance = { factor = 35 }
+	}
+}
+country_event = {
+	id = ms98_eflv.502
+	title = ms98_eflv.502.t
+	desc = ms98_eflv.502.d
+	picture = GFX_report_event_ms98_reportfit_world_nato_east
+	is_triggered_only = yes
+	trigger = { tag = POL }
+	option = {
+		name = ms98_eflv.502.a
+		add_political_power = 25
+		add_stability = 0.01
+		add_war_support = 0.05
+		army_experience = 20
+		navy_experience = 5
+		air_experience = 15
+		add_command_power = 15
+		add_to_variable = { ms98_pol_ops_index = 8 }
+		clamp_variable = { var = ms98_pol_ops_index min = 0 max = 100 }
+		add_to_variable = { ms98_domestic_reform_score = 6 }
+		clamp_variable = { var = ms98_domestic_reform_score min = 0 max = 100 }
+		add_to_variable = { ms98_pol_dm_v2 = 0.015 }
+		clamp_variable = { var = ms98_pol_dm_v2 min = 0 max = 0.25 }
+		add_to_variable = { ms98_pol_dm_v3 = 0.01 }
+		clamp_variable = { var = ms98_pol_dm_v3 min = 0 max = 0.25 }
+		add_equipment_to_stockpile = { type = infantry_equipment amount = 300 producer = POL }
+		add_equipment_to_stockpile = { type = support_equipment amount = 120 producer = POL }
+		random_owned_controlled_state = { limit = { free_building_slots = { building = arms_factory size > 0 include_locked = yes } } add_extra_state_shared_building_slots = 2 add_building_construction = { type = arms_factory level = 1 instant_build = yes } }
+		add_popularity = { ideology = democratic popularity = 0.03 }
+		ai_chance = { factor = 55 }
+	}
+	option = {
+		name = ms98_eflv.502.b
+		add_political_power = 35
+		add_stability = 0.03
+		add_war_support = 0.02
+		navy_experience = 25
+		add_command_power = 10
+		add_to_variable = { ms98_pol_ops_index = 5 }
+		clamp_variable = { var = ms98_pol_ops_index min = 0 max = 100 }
+		add_to_variable = { ms98_domestic_reform_score = 5 }
+		clamp_variable = { var = ms98_domestic_reform_score min = 0 max = 100 }
+		add_to_variable = { ms98_pol_dm_v1 = 0.01 }
+		clamp_variable = { var = ms98_pol_dm_v1 min = 0 max = 0.25 }
+		add_to_variable = { ms98_pol_dm_v2 = 0.005 }
+		clamp_variable = { var = ms98_pol_dm_v2 min = 0 max = 0.25 }
+		add_to_variable = { ms98_pol_dm_v4 = 0.005 }
+		clamp_variable = { var = ms98_pol_dm_v4 min = 0 max = 0.25 }
+		random_owned_controlled_state = { limit = { is_coastal = yes free_building_slots = { building = dockyard size > 0 include_locked = yes } } add_extra_state_shared_building_slots = 3 add_building_construction = { type = dockyard level = 2 instant_build = yes } }
+		add_popularity = { ideology = social_democracy popularity = 0.02 }
+		ai_chance = { factor = 35 }
+	}
+	option = {
+		name = ms98_eflv.502.c
+		add_political_power = 55
+		add_stability = 0.04
+		add_war_support = 0.01
+		army_experience = 5
+		navy_experience = 5
+		air_experience = 5
+		add_command_power = 5
+		add_to_variable = { ms98_pol_ops_index = 4 }
+		clamp_variable = { var = ms98_pol_ops_index min = 0 max = 100 }
+		add_to_variable = { ms98_domestic_reform_score = 8 }
+		clamp_variable = { var = ms98_domestic_reform_score min = 0 max = 100 }
+		add_to_variable = { ms98_pol_dm_v1 = 0.015 }
+		clamp_variable = { var = ms98_pol_dm_v1 min = 0 max = 0.25 }
+		add_to_variable = { ms98_pol_dm_v4 = 0.01 }
+		clamp_variable = { var = ms98_pol_dm_v4 min = 0 max = 0.25 }
+		add_equipment_to_stockpile = { type = support_equipment amount = 50 producer = POL }
+		random_owned_controlled_state = { limit = { free_building_slots = { building = industrial_complex size > 0 include_locked = yes } } add_extra_state_shared_building_slots = 2 add_building_construction = { type = industrial_complex level = 1 instant_build = yes } }
+		add_popularity = { ideology = neutrality popularity = 0.02 }
+		ai_chance = { factor = 35 }
+	}
+}
+country_event = {
+	id = ms98_eflv.503
+	title = ms98_eflv.503.t
+	desc = ms98_eflv.503.d
+	picture = GFX_report_event_ms98_reportfit_news_rus_nato
+	is_triggered_only = yes
+	trigger = { tag = POL }
+	option = {
+		name = ms98_eflv.503.a
+		add_political_power = 20
+		add_stability = 0.01
+		add_war_support = 0.04
+		army_experience = 25
+		air_experience = 5
+		add_command_power = 15
+		add_to_variable = { ms98_pol_ops_index = 8 }
+		clamp_variable = { var = ms98_pol_ops_index min = 0 max = 100 }
+		add_to_variable = { ms98_domestic_reform_score = 5 }
+		clamp_variable = { var = ms98_domestic_reform_score min = 0 max = 100 }
+		add_to_variable = { ms98_pol_dm_v2 = 0.015 }
+		clamp_variable = { var = ms98_pol_dm_v2 min = 0 max = 0.25 }
+		add_to_variable = { ms98_pol_dm_v3 = 0.015 }
+		clamp_variable = { var = ms98_pol_dm_v3 min = 0 max = 0.25 }
+		add_equipment_to_stockpile = { type = infantry_equipment amount = 700 producer = POL }
+		add_equipment_to_stockpile = { type = artillery_equipment amount = 70 producer = POL }
+		add_equipment_to_stockpile = { type = support_equipment amount = 80 producer = POL }
+		add_equipment_to_stockpile = { type = motorized_equipment amount = 60 producer = POL }
+		random_owned_controlled_state = { limit = { free_building_slots = { building = arms_factory size > 0 include_locked = yes } } add_extra_state_shared_building_slots = 2 add_building_construction = { type = arms_factory level = 1 instant_build = yes } }
+		add_manpower = 3000
+		ai_chance = { factor = 55 }
+	}
+	option = {
+		name = ms98_eflv.503.b
+		add_political_power = 25
+		add_stability = 0.02
+		add_war_support = 0.03
+		army_experience = 10
+		navy_experience = 5
+		air_experience = 25
+		add_command_power = 15
+		add_to_variable = { ms98_pol_ops_index = 7 }
+		clamp_variable = { var = ms98_pol_ops_index min = 0 max = 100 }
+		add_to_variable = { ms98_domestic_reform_score = 7 }
+		clamp_variable = { var = ms98_domestic_reform_score min = 0 max = 100 }
+		add_to_variable = { ms98_pol_dm_v1 = 0.005 }
+		clamp_variable = { var = ms98_pol_dm_v1 min = 0 max = 0.25 }
+		add_to_variable = { ms98_pol_dm_v2 = 0.01 }
+		clamp_variable = { var = ms98_pol_dm_v2 min = 0 max = 0.25 }
+		add_to_variable = { ms98_pol_dm_v3 = 0.005 }
+		clamp_variable = { var = ms98_pol_dm_v3 min = 0 max = 0.25 }
+		add_to_variable = { ms98_pol_dm_v4 = 0.005 }
+		clamp_variable = { var = ms98_pol_dm_v4 min = 0 max = 0.25 }
+		add_equipment_to_stockpile = { type = support_equipment amount = 140 producer = POL }
+		add_popularity = { ideology = democratic popularity = 0.02 }
+		ai_chance = { factor = 35 }
+	}
+	option = {
+		name = ms98_eflv.503.c
+		add_political_power = 35
+		add_stability = 0.02
+		add_war_support = 0.01
+		army_experience = 10
+		air_experience = 5
+		add_command_power = 5
+		add_to_variable = { ms98_pol_ops_index = 5 }
+		clamp_variable = { var = ms98_pol_ops_index min = 0 max = 100 }
+		add_to_variable = { ms98_domestic_reform_score = 8 }
+		clamp_variable = { var = ms98_domestic_reform_score min = 0 max = 100 }
+		add_to_variable = { ms98_pol_dm_v1 = 0.01 }
+		clamp_variable = { var = ms98_pol_dm_v1 min = 0 max = 0.25 }
+		add_to_variable = { ms98_pol_dm_v2 = 0.005 }
+		clamp_variable = { var = ms98_pol_dm_v2 min = 0 max = 0.25 }
+		add_to_variable = { ms98_pol_dm_v3 = 0.01 }
+		clamp_variable = { var = ms98_pol_dm_v3 min = 0 max = 0.25 }
+		add_equipment_to_stockpile = { type = infantry_equipment amount = 500 producer = POL }
+		add_equipment_to_stockpile = { type = artillery_equipment amount = 40 producer = POL }
+		add_equipment_to_stockpile = { type = motorized_equipment amount = 40 producer = POL }
+		random_owned_controlled_state = { limit = { free_building_slots = { building = industrial_complex size > 0 include_locked = yes } } add_extra_state_shared_building_slots = 2 add_building_construction = { type = industrial_complex level = 1 instant_build = yes } }
+		random_owned_controlled_state = { limit = { free_building_slots = { building = arms_factory size > 0 include_locked = yes } } add_extra_state_shared_building_slots = 2 add_building_construction = { type = arms_factory level = 1 instant_build = yes } }
+		ai_chance = { factor = 35 }
+	}
+}
+country_event = {
+	id = ms98_eflv.504
+	title = ms98_eflv.504.t
+	desc = ms98_eflv.504.d
+	picture = GFX_report_event_ms98_reportfit_wext_6
+	is_triggered_only = yes
+	trigger = { tag = POL }
+	option = {
+		name = ms98_eflv.504.a
+		add_political_power = 20
+		add_stability = 0.01
+		add_war_support = 0.04
+		army_experience = 30
+		air_experience = 5
+		add_command_power = 15
+		add_to_variable = { ms98_pol_ops_index = 10 }
+		clamp_variable = { var = ms98_pol_ops_index min = 0 max = 100 }
+		add_to_variable = { ms98_domestic_reform_score = 6 }
+		clamp_variable = { var = ms98_domestic_reform_score min = 0 max = 100 }
+		add_to_variable = { ms98_pol_dm_v2 = 0.015 }
+		clamp_variable = { var = ms98_pol_dm_v2 min = 0 max = 0.25 }
+		add_to_variable = { ms98_pol_dm_v3 = 0.01 }
+		clamp_variable = { var = ms98_pol_dm_v3 min = 0 max = 0.25 }
+		add_equipment_to_stockpile = { type = infantry_equipment amount = 600 producer = POL }
+		add_equipment_to_stockpile = { type = artillery_equipment amount = 80 producer = POL }
+		add_equipment_to_stockpile = { type = support_equipment amount = 80 producer = POL }
+		add_equipment_to_stockpile = { type = motorized_equipment amount = 70 producer = POL }
+		random_owned_controlled_state = { limit = { free_building_slots = { building = arms_factory size > 0 include_locked = yes } } add_extra_state_shared_building_slots = 2 add_building_construction = { type = arms_factory level = 1 instant_build = yes } }
+		ms98_step_up_edu_law = yes
+		add_to_variable = { ms98_treasury = 35 }
+		ms98_econ_recalculate = yes
+		ai_chance = { factor = 55 }
+	}
+	option = {
+		name = ms98_eflv.504.b
+		add_political_power = 25
+		add_stability = 0.01
+		add_war_support = 0.03
+		army_experience = 5
+		navy_experience = 25
+		air_experience = 20
+		add_command_power = 15
+		add_to_variable = { ms98_pol_ops_index = 9 }
+		clamp_variable = { var = ms98_pol_ops_index min = 0 max = 100 }
+		add_to_variable = { ms98_domestic_reform_score = 6 }
+		clamp_variable = { var = ms98_domestic_reform_score min = 0 max = 100 }
+		add_to_variable = { ms98_pol_dm_v1 = 0.005 }
+		clamp_variable = { var = ms98_pol_dm_v1 min = 0 max = 0.25 }
+		add_to_variable = { ms98_pol_dm_v2 = 0.01 }
+		clamp_variable = { var = ms98_pol_dm_v2 min = 0 max = 0.25 }
+		add_to_variable = { ms98_pol_dm_v3 = 0.005 }
+		clamp_variable = { var = ms98_pol_dm_v3 min = 0 max = 0.25 }
+		add_to_variable = { ms98_pol_dm_v4 = 0.005 }
+		clamp_variable = { var = ms98_pol_dm_v4 min = 0 max = 0.25 }
+		add_equipment_to_stockpile = { type = support_equipment amount = 100 producer = POL }
+		random_owned_controlled_state = { limit = { is_coastal = yes free_building_slots = { building = dockyard size > 0 include_locked = yes } } add_extra_state_shared_building_slots = 2 add_building_construction = { type = dockyard level = 1 instant_build = yes } }
+		ms98_step_up_tradereg_law = yes
+		subtract_from_variable = { ms98_debt = 35 }
+		clamp_variable = { var = ms98_debt min = 0 }
+		ms98_econ_recalculate = yes
+		ai_chance = { factor = 35 }
+	}
+	option = {
+		name = ms98_eflv.504.c
+		add_political_power = 50
+		add_stability = 0.04
+		add_war_support = 0.01
+		army_experience = 10
+		navy_experience = 5
+		air_experience = 10
+		add_command_power = 10
+		add_to_variable = { ms98_pol_ops_index = 8 }
+		clamp_variable = { var = ms98_pol_ops_index min = 0 max = 100 }
+		add_to_variable = { ms98_domestic_reform_score = 12 }
+		clamp_variable = { var = ms98_domestic_reform_score min = 0 max = 100 }
+		add_to_variable = { ms98_pol_dm_v1 = 0.015 }
+		clamp_variable = { var = ms98_pol_dm_v1 min = 0 max = 0.25 }
+		add_to_variable = { ms98_pol_dm_v2 = 0.005 }
+		clamp_variable = { var = ms98_pol_dm_v2 min = 0 max = 0.25 }
+		add_to_variable = { ms98_pol_dm_v3 = 0.005 }
+		clamp_variable = { var = ms98_pol_dm_v3 min = 0 max = 0.25 }
+		add_to_variable = { ms98_pol_dm_v4 = 0.01 }
+		clamp_variable = { var = ms98_pol_dm_v4 min = 0 max = 0.25 }
+		add_equipment_to_stockpile = { type = support_equipment amount = 60 producer = POL }
+		random_owned_controlled_state = { limit = { free_building_slots = { building = industrial_complex size > 0 include_locked = yes } } add_extra_state_shared_building_slots = 2 add_building_construction = { type = industrial_complex level = 1 instant_build = yes } }
+		add_popularity = { ideology = democratic popularity = 0.02 }
+		ai_chance = { factor = 35 }
+	}
+}
+country_event = {
+	id = ms98_eflv.505
+	title = ms98_eflv.505.t
+	desc = ms98_eflv.505.d
+	picture = GFX_report_event_ms98_reportfit_wext_11
+	is_triggered_only = yes
+	trigger = { tag = POL }
+	option = {
+		name = ms98_eflv.505.a
+		add_political_power = 25
+		add_stability = 0.01
+		add_war_support = 0.05
+		army_experience = 25
+		air_experience = 15
+		add_command_power = 20
+		add_to_variable = { ms98_pol_ops_index = 12 }
+		clamp_variable = { var = ms98_pol_ops_index min = 0 max = 100 }
+		add_to_variable = { ms98_domestic_reform_score = 6 }
+		clamp_variable = { var = ms98_domestic_reform_score min = 0 max = 100 }
+		add_to_variable = { ms98_pol_dm_v2 = 0.015 }
+		clamp_variable = { var = ms98_pol_dm_v2 min = 0 max = 0.25 }
+		add_to_variable = { ms98_pol_dm_v3 = 0.015 }
+		clamp_variable = { var = ms98_pol_dm_v3 min = 0 max = 0.25 }
+		add_equipment_to_stockpile = { type = infantry_equipment amount = 900 producer = POL }
+		add_equipment_to_stockpile = { type = artillery_equipment amount = 60 producer = POL }
+		add_equipment_to_stockpile = { type = support_equipment amount = 150 producer = POL }
+		add_equipment_to_stockpile = { type = motorized_equipment amount = 80 producer = POL }
+		add_manpower = 4000
+		ai_chance = { factor = 55 }
+	}
+	option = {
+		name = ms98_eflv.505.b
+		add_political_power = 30
+		add_stability = 0.04
+		add_war_support = 0.04
+		army_experience = 25
+		air_experience = 5
+		add_command_power = 15
+		add_to_variable = { ms98_pol_ops_index = 10 }
+		clamp_variable = { var = ms98_pol_ops_index min = 0 max = 100 }
+		add_to_variable = { ms98_domestic_reform_score = 5 }
+		clamp_variable = { var = ms98_domestic_reform_score min = 0 max = 100 }
+		add_to_variable = { ms98_pol_dm_v1 = 0.005 }
+		clamp_variable = { var = ms98_pol_dm_v1 min = 0 max = 0.25 }
+		add_to_variable = { ms98_pol_dm_v2 = 0.01 }
+		clamp_variable = { var = ms98_pol_dm_v2 min = 0 max = 0.25 }
+		add_to_variable = { ms98_pol_dm_v3 = 0.01 }
+		clamp_variable = { var = ms98_pol_dm_v3 min = 0 max = 0.25 }
+		add_to_variable = { ms98_pol_dm_v4 = 0.005 }
+		clamp_variable = { var = ms98_pol_dm_v4 min = 0 max = 0.25 }
+		add_equipment_to_stockpile = { type = infantry_equipment amount = 1100 producer = POL }
+		add_equipment_to_stockpile = { type = artillery_equipment amount = 80 producer = POL }
+		add_equipment_to_stockpile = { type = support_equipment amount = 100 producer = POL }
+		add_equipment_to_stockpile = { type = motorized_equipment amount = 60 producer = POL }
+		add_manpower = 6000
+		add_popularity = { ideology = neutrality popularity = 0.02 }
+		ai_chance = { factor = 35 }
+	}
+}
+country_event = {
+	id = ms98_eflv.506
+	title = ms98_eflv.506.t
+	desc = ms98_eflv.506.d
+	picture = GFX_report_event_ms98_reportfit_wext_16
+	is_triggered_only = yes
+	trigger = { tag = POL }
+	option = {
+		name = ms98_eflv.506.a
+		add_political_power = 40
+		add_stability = 0.02
+		add_war_support = 0.07
+		army_experience = 35
+		navy_experience = 15
+		air_experience = 20
+		add_command_power = 25
+		add_to_variable = { ms98_pol_ops_index = 15 }
+		clamp_variable = { var = ms98_pol_ops_index min = 0 max = 100 }
+		add_to_variable = { ms98_domestic_reform_score = 10 }
+		clamp_variable = { var = ms98_domestic_reform_score min = 0 max = 100 }
+		add_to_variable = { ms98_pol_dm_v1 = 0.005 }
+		clamp_variable = { var = ms98_pol_dm_v1 min = 0 max = 0.25 }
+		add_to_variable = { ms98_pol_dm_v2 = 0.02 }
+		clamp_variable = { var = ms98_pol_dm_v2 min = 0 max = 0.25 }
+		add_to_variable = { ms98_pol_dm_v3 = 0.015 }
+		clamp_variable = { var = ms98_pol_dm_v3 min = 0 max = 0.25 }
+		add_equipment_to_stockpile = { type = infantry_equipment amount = 800 producer = POL }
+		add_equipment_to_stockpile = { type = artillery_equipment amount = 90 producer = POL }
+		add_equipment_to_stockpile = { type = support_equipment amount = 120 producer = POL }
+		add_equipment_to_stockpile = { type = motorized_equipment amount = 80 producer = POL }
+		random_owned_controlled_state = { limit = { free_building_slots = { building = arms_factory size > 0 include_locked = yes } } add_extra_state_shared_building_slots = 2 add_building_construction = { type = arms_factory level = 1 instant_build = yes } }
+		random_owned_controlled_state = { limit = { is_coastal = yes free_building_slots = { building = dockyard size > 0 include_locked = yes } } add_extra_state_shared_building_slots = 2 add_building_construction = { type = dockyard level = 1 instant_build = yes } }
+		add_manpower = 6000
+		add_popularity = { ideology = neutrality popularity = 0.03 }
+		ms98_step_up_socsec_law = yes
+		ms98_step_up_health_law = yes
+		add_to_variable = { ms98_treasury = 60 }
+		ms98_econ_recalculate = yes
+		ai_chance = { factor = 55 }
+	}
+	option = {
+		name = ms98_eflv.506.b
+		add_political_power = 55
+		add_stability = 0.05
+		add_war_support = 0.02
+		army_experience = 15
+		navy_experience = 10
+		air_experience = 10
+		add_command_power = 15
+		add_to_variable = { ms98_pol_ops_index = 12 }
+		clamp_variable = { var = ms98_pol_ops_index min = 0 max = 100 }
+		add_to_variable = { ms98_domestic_reform_score = 15 }
+		clamp_variable = { var = ms98_domestic_reform_score min = 0 max = 100 }
+		add_to_variable = { ms98_pol_dm_v1 = 0.02 }
+		clamp_variable = { var = ms98_pol_dm_v1 min = 0 max = 0.25 }
+		add_to_variable = { ms98_pol_dm_v2 = 0.01 }
+		clamp_variable = { var = ms98_pol_dm_v2 min = 0 max = 0.25 }
+		add_to_variable = { ms98_pol_dm_v3 = 0.01 }
+		clamp_variable = { var = ms98_pol_dm_v3 min = 0 max = 0.25 }
+		add_to_variable = { ms98_pol_dm_v4 = 0.01 }
+		clamp_variable = { var = ms98_pol_dm_v4 min = 0 max = 0.25 }
+		add_equipment_to_stockpile = { type = support_equipment amount = 100 producer = POL }
+		random_owned_controlled_state = { limit = { free_building_slots = { building = industrial_complex size > 0 include_locked = yes } } add_extra_state_shared_building_slots = 3 add_building_construction = { type = industrial_complex level = 2 instant_build = yes } }
+		random_owned_controlled_state = { limit = { free_building_slots = { building = arms_factory size > 0 include_locked = yes } } add_extra_state_shared_building_slots = 2 add_building_construction = { type = arms_factory level = 1 instant_build = yes } }
+		add_popularity = { ideology = democratic popularity = 0.04 }
+		ms98_step_up_rd_law = yes
+		ms98_step_up_pension_law = yes
+		add_to_variable = { ms98_treasury = 40 }
+		ms98_econ_recalculate = yes
+		ai_chance = { factor = 35 }
+	}
+	option = {
+		name = ms98_eflv.506.c
+		add_political_power = 75
+		add_stability = 0.05
+		add_war_support = 0.04
+		army_experience = 20
+		navy_experience = 15
+		air_experience = 15
+		add_command_power = 20
+		add_to_variable = { ms98_pol_ops_index = 14 }
+		clamp_variable = { var = ms98_pol_ops_index min = 0 max = 100 }
+		add_to_variable = { ms98_domestic_reform_score = 12 }
+		clamp_variable = { var = ms98_domestic_reform_score min = 0 max = 100 }
+		add_to_variable = { ms98_pol_dm_v1 = 0.01 }
+		clamp_variable = { var = ms98_pol_dm_v1 min = 0 max = 0.25 }
+		add_to_variable = { ms98_pol_dm_v2 = 0.01 }
+		clamp_variable = { var = ms98_pol_dm_v2 min = 0 max = 0.25 }
+		add_to_variable = { ms98_pol_dm_v3 = 0.01 }
+		clamp_variable = { var = ms98_pol_dm_v3 min = 0 max = 0.25 }
+		add_to_variable = { ms98_pol_dm_v4 = 0.015 }
+		clamp_variable = { var = ms98_pol_dm_v4 min = 0 max = 0.25 }
+		add_equipment_to_stockpile = { type = infantry_equipment amount = 400 producer = POL }
+		add_equipment_to_stockpile = { type = artillery_equipment amount = 40 producer = POL }
+		add_equipment_to_stockpile = { type = support_equipment amount = 100 producer = POL }
+		add_equipment_to_stockpile = { type = motorized_equipment amount = 40 producer = POL }
+		random_owned_controlled_state = { limit = { free_building_slots = { building = industrial_complex size > 0 include_locked = yes } } add_extra_state_shared_building_slots = 2 add_building_construction = { type = industrial_complex level = 1 instant_build = yes } }
+		random_owned_controlled_state = { limit = { is_coastal = yes free_building_slots = { building = dockyard size > 0 include_locked = yes } } add_extra_state_shared_building_slots = 2 add_building_construction = { type = dockyard level = 1 instant_build = yes } }
+		add_manpower = 3000
+		add_popularity = { ideology = social_democracy popularity = 0.03 }
+		ai_chance = { factor = 35 }
+	}
+}
+
+# === SPR (601..606) ===
+country_event = {
+	id = ms98_eflv.601
+	title = ms98_eflv.601.t
+	desc = ms98_eflv.601.d
+	picture = GFX_report_event_ms98_reportfit_wext_2
+	is_triggered_only = yes
+	trigger = { tag = SPR }
+	option = {
+		name = ms98_eflv.601.a
+		add_political_power = 35
+		add_stability = 0.01
+		add_war_support = 0.03
+		army_experience = 5
+		add_command_power = 10
+		add_to_variable = { ms98_spr_ops_index = 5 }
+		clamp_variable = { var = ms98_spr_ops_index min = 0 max = 100 }
+		add_to_variable = { ms98_domestic_reform_score = 8 }
+		clamp_variable = { var = ms98_domestic_reform_score min = 0 max = 100 }
+		add_to_variable = { ms98_spr_dm_v1 = 0.01 }
+		clamp_variable = { var = ms98_spr_dm_v1 min = 0 max = 0.25 }
+		add_to_variable = { ms98_spr_dm_v2 = 0.005 }
+		clamp_variable = { var = ms98_spr_dm_v2 min = 0 max = 0.25 }
+		add_to_variable = { ms98_spr_dm_v4 = 0.005 }
+		clamp_variable = { var = ms98_spr_dm_v4 min = 0 max = 0.25 }
+		add_equipment_to_stockpile = { type = infantry_equipment amount = 200 producer = SPR }
+		add_equipment_to_stockpile = { type = support_equipment amount = 60 producer = SPR }
+		random_owned_controlled_state = { limit = { free_building_slots = { building = industrial_complex size > 0 include_locked = yes } } add_extra_state_shared_building_slots = 2 add_building_construction = { type = industrial_complex level = 1 instant_build = yes } }
+		add_popularity = { ideology = democratic popularity = 0.03 }
+		add_to_variable = { ms98_treasury = 25 }
+		ms98_econ_recalculate = yes
+		ai_chance = { factor = 55 }
+	}
+	option = {
+		name = ms98_eflv.601.b
+		add_political_power = 40
+		add_stability = 0.04
+		add_command_power = 5
+		add_to_variable = { ms98_spr_ops_index = 4 }
+		clamp_variable = { var = ms98_spr_ops_index min = 0 max = 100 }
+		add_to_variable = { ms98_domestic_reform_score = 5 }
+		clamp_variable = { var = ms98_domestic_reform_score min = 0 max = 100 }
+		add_to_variable = { ms98_spr_dm_v1 = 0.01 }
+		clamp_variable = { var = ms98_spr_dm_v1 min = 0 max = 0.25 }
+		add_to_variable = { ms98_spr_dm_v3 = 0.005 }
+		clamp_variable = { var = ms98_spr_dm_v3 min = 0 max = 0.25 }
+		random_owned_controlled_state = { limit = { free_building_slots = { building = industrial_complex size > 0 include_locked = yes } } add_extra_state_shared_building_slots = 2 add_building_construction = { type = industrial_complex level = 1 instant_build = yes } }
+		add_manpower = 1500
+		add_popularity = { ideology = social_democracy popularity = 0.02 }
+		subtract_from_variable = { ms98_debt = 25 }
+		clamp_variable = { var = ms98_debt min = 0 }
+		ms98_econ_recalculate = yes
+		ai_chance = { factor = 35 }
+	}
+	option = {
+		name = ms98_eflv.601.c
+		add_political_power = 60
+		add_stability = 0.03
+		add_war_support = 0.01
+		add_to_variable = { ms98_spr_ops_index = 3 }
+		clamp_variable = { var = ms98_spr_ops_index min = 0 max = 100 }
+		add_to_variable = { ms98_domestic_reform_score = 6 }
+		clamp_variable = { var = ms98_domestic_reform_score min = 0 max = 100 }
+		add_to_variable = { ms98_spr_dm_v1 = 0.005 }
+		clamp_variable = { var = ms98_spr_dm_v1 min = 0 max = 0.25 }
+		add_to_variable = { ms98_spr_dm_v4 = 0.01 }
+		clamp_variable = { var = ms98_spr_dm_v4 min = 0 max = 0.25 }
+		add_equipment_to_stockpile = { type = support_equipment amount = 40 producer = SPR }
+		add_popularity = { ideology = monarchism popularity = 0.02 }
+		ai_chance = { factor = 35 }
+	}
+}
+country_event = {
+	id = ms98_eflv.602
+	title = ms98_eflv.602.t
+	desc = ms98_eflv.602.d
+	picture = GFX_report_event_ms98_reportfit_world_euro_launch
+	is_triggered_only = yes
+	trigger = { tag = SPR }
+	option = {
+		name = ms98_eflv.602.a
+		add_political_power = 30
+		add_stability = 0.03
+		add_command_power = 5
+		add_to_variable = { ms98_spr_ops_index = 5 }
+		clamp_variable = { var = ms98_spr_ops_index min = 0 max = 100 }
+		add_to_variable = { ms98_domestic_reform_score = 8 }
+		clamp_variable = { var = ms98_domestic_reform_score min = 0 max = 100 }
+		add_to_variable = { ms98_spr_dm_v1 = 0.015 }
+		clamp_variable = { var = ms98_spr_dm_v1 min = 0 max = 0.25 }
+		add_to_variable = { ms98_spr_dm_v3 = 0.005 }
+		clamp_variable = { var = ms98_spr_dm_v3 min = 0 max = 0.25 }
+		add_equipment_to_stockpile = { type = motorized_equipment amount = 40 producer = SPR }
+		random_owned_controlled_state = { limit = { free_building_slots = { building = industrial_complex size > 0 include_locked = yes } } add_extra_state_shared_building_slots = 3 add_building_construction = { type = industrial_complex level = 2 instant_build = yes } }
+		add_popularity = { ideology = democratic popularity = 0.02 }
+		ai_chance = { factor = 55 }
+	}
+	option = {
+		name = ms98_eflv.602.b
+		add_political_power = 25
+		add_stability = 0.02
+		add_war_support = 0.02
+		navy_experience = 20
+		add_command_power = 10
+		add_to_variable = { ms98_spr_ops_index = 6 }
+		clamp_variable = { var = ms98_spr_ops_index min = 0 max = 100 }
+		add_to_variable = { ms98_domestic_reform_score = 6 }
+		clamp_variable = { var = ms98_domestic_reform_score min = 0 max = 100 }
+		add_to_variable = { ms98_spr_dm_v1 = 0.01 }
+		clamp_variable = { var = ms98_spr_dm_v1 min = 0 max = 0.25 }
+		add_to_variable = { ms98_spr_dm_v2 = 0.01 }
+		clamp_variable = { var = ms98_spr_dm_v2 min = 0 max = 0.25 }
+		random_owned_controlled_state = { limit = { free_building_slots = { building = industrial_complex size > 0 include_locked = yes } } add_extra_state_shared_building_slots = 2 add_building_construction = { type = industrial_complex level = 1 instant_build = yes } }
+		random_owned_controlled_state = { limit = { is_coastal = yes free_building_slots = { building = dockyard size > 0 include_locked = yes } } add_extra_state_shared_building_slots = 2 add_building_construction = { type = dockyard level = 1 instant_build = yes } }
+		add_popularity = { ideology = neutrality popularity = 0.02 }
+		ai_chance = { factor = 35 }
+	}
+	option = {
+		name = ms98_eflv.602.c
+		add_political_power = 55
+		add_stability = 0.04
+		navy_experience = 5
+		add_to_variable = { ms98_spr_ops_index = 4 }
+		clamp_variable = { var = ms98_spr_ops_index min = 0 max = 100 }
+		add_to_variable = { ms98_domestic_reform_score = 10 }
+		clamp_variable = { var = ms98_domestic_reform_score min = 0 max = 100 }
+		add_to_variable = { ms98_spr_dm_v1 = 0.01 }
+		clamp_variable = { var = ms98_spr_dm_v1 min = 0 max = 0.25 }
+		add_to_variable = { ms98_spr_dm_v4 = 0.01 }
+		clamp_variable = { var = ms98_spr_dm_v4 min = 0 max = 0.25 }
+		add_equipment_to_stockpile = { type = support_equipment amount = 60 producer = SPR }
+		add_popularity = { ideology = social_democracy popularity = 0.02 }
+		ai_chance = { factor = 35 }
+	}
+}
+country_event = {
+	id = ms98_eflv.603
+	title = ms98_eflv.603.t
+	desc = ms98_eflv.603.d
+	picture = GFX_report_event_ms98_reportfit_world_desert_fox
+	is_triggered_only = yes
+	trigger = { tag = SPR }
+	option = {
+		name = ms98_eflv.603.a
+		add_political_power = 20
+		add_stability = 0.01
+		add_war_support = 0.04
+		navy_experience = 30
+		air_experience = 15
+		add_command_power = 15
+		add_to_variable = { ms98_spr_ops_index = 8 }
+		clamp_variable = { var = ms98_spr_ops_index min = 0 max = 100 }
+		add_to_variable = { ms98_domestic_reform_score = 6 }
+		clamp_variable = { var = ms98_domestic_reform_score min = 0 max = 100 }
+		add_to_variable = { ms98_spr_dm_v2 = 0.015 }
+		clamp_variable = { var = ms98_spr_dm_v2 min = 0 max = 0.25 }
+		add_to_variable = { ms98_spr_dm_v3 = 0.01 }
+		clamp_variable = { var = ms98_spr_dm_v3 min = 0 max = 0.25 }
+		add_equipment_to_stockpile = { type = support_equipment amount = 100 producer = SPR }
+		random_owned_controlled_state = { limit = { is_coastal = yes free_building_slots = { building = dockyard size > 0 include_locked = yes } } add_extra_state_shared_building_slots = 3 add_building_construction = { type = dockyard level = 2 instant_build = yes } }
+		add_popularity = { ideology = neutrality popularity = 0.02 }
+		ai_chance = { factor = 55 }
+	}
+	option = {
+		name = ms98_eflv.603.b
+		add_political_power = 25
+		add_stability = 0.02
+		add_war_support = 0.04
+		army_experience = 20
+		navy_experience = 5
+		air_experience = 15
+		add_command_power = 15
+		add_to_variable = { ms98_spr_ops_index = 7 }
+		clamp_variable = { var = ms98_spr_ops_index min = 0 max = 100 }
+		add_to_variable = { ms98_domestic_reform_score = 4 }
+		clamp_variable = { var = ms98_domestic_reform_score min = 0 max = 100 }
+		add_to_variable = { ms98_spr_dm_v2 = 0.01 }
+		clamp_variable = { var = ms98_spr_dm_v2 min = 0 max = 0.25 }
+		add_to_variable = { ms98_spr_dm_v3 = 0.015 }
+		clamp_variable = { var = ms98_spr_dm_v3 min = 0 max = 0.25 }
+		add_equipment_to_stockpile = { type = infantry_equipment amount = 600 producer = SPR }
+		add_equipment_to_stockpile = { type = artillery_equipment amount = 50 producer = SPR }
+		add_equipment_to_stockpile = { type = support_equipment amount = 80 producer = SPR }
+		add_equipment_to_stockpile = { type = motorized_equipment amount = 70 producer = SPR }
+		random_owned_controlled_state = { limit = { free_building_slots = { building = arms_factory size > 0 include_locked = yes } } add_extra_state_shared_building_slots = 2 add_building_construction = { type = arms_factory level = 1 instant_build = yes } }
+		add_manpower = 2500
+		ai_chance = { factor = 35 }
+	}
+	option = {
+		name = ms98_eflv.603.c
+		add_political_power = 40
+		add_stability = 0.03
+		add_war_support = 0.01
+		army_experience = 5
+		navy_experience = 15
+		air_experience = 5
+		add_command_power = 5
+		add_to_variable = { ms98_spr_ops_index = 5 }
+		clamp_variable = { var = ms98_spr_ops_index min = 0 max = 100 }
+		add_to_variable = { ms98_domestic_reform_score = 9 }
+		clamp_variable = { var = ms98_domestic_reform_score min = 0 max = 100 }
+		add_to_variable = { ms98_spr_dm_v1 = 0.015 }
+		clamp_variable = { var = ms98_spr_dm_v1 min = 0 max = 0.25 }
+		add_to_variable = { ms98_spr_dm_v2 = 0.005 }
+		clamp_variable = { var = ms98_spr_dm_v2 min = 0 max = 0.25 }
+		add_to_variable = { ms98_spr_dm_v3 = 0.005 }
+		clamp_variable = { var = ms98_spr_dm_v3 min = 0 max = 0.25 }
+		add_equipment_to_stockpile = { type = support_equipment amount = 60 producer = SPR }
+		random_owned_controlled_state = { limit = { free_building_slots = { building = industrial_complex size > 0 include_locked = yes } } add_extra_state_shared_building_slots = 2 add_building_construction = { type = industrial_complex level = 1 instant_build = yes } }
+		random_owned_controlled_state = { limit = { is_coastal = yes free_building_slots = { building = dockyard size > 0 include_locked = yes } } add_extra_state_shared_building_slots = 2 add_building_construction = { type = dockyard level = 1 instant_build = yes } }
+		add_popularity = { ideology = democratic popularity = 0.02 }
+		ai_chance = { factor = 35 }
+	}
+}
+country_event = {
+	id = ms98_eflv.604
+	title = ms98_eflv.604.t
+	desc = ms98_eflv.604.d
+	picture = GFX_report_event_ms98_reportfit_wext_7
+	is_triggered_only = yes
+	trigger = { tag = SPR }
+	option = {
+		name = ms98_eflv.604.a
+		add_political_power = 25
+		add_stability = 0.01
+		add_war_support = 0.03
+		army_experience = 5
+		navy_experience = 30
+		air_experience = 15
+		add_command_power = 15
+		add_to_variable = { ms98_spr_ops_index = 10 }
+		clamp_variable = { var = ms98_spr_ops_index min = 0 max = 100 }
+		add_to_variable = { ms98_domestic_reform_score = 6 }
+		clamp_variable = { var = ms98_domestic_reform_score min = 0 max = 100 }
+		add_to_variable = { ms98_spr_dm_v1 = 0.005 }
+		clamp_variable = { var = ms98_spr_dm_v1 min = 0 max = 0.25 }
+		add_to_variable = { ms98_spr_dm_v2 = 0.015 }
+		clamp_variable = { var = ms98_spr_dm_v2 min = 0 max = 0.25 }
+		add_to_variable = { ms98_spr_dm_v3 = 0.005 }
+		clamp_variable = { var = ms98_spr_dm_v3 min = 0 max = 0.25 }
+		add_equipment_to_stockpile = { type = support_equipment amount = 100 producer = SPR }
+		random_owned_controlled_state = { limit = { is_coastal = yes free_building_slots = { building = dockyard size > 0 include_locked = yes } } add_extra_state_shared_building_slots = 2 add_building_construction = { type = dockyard level = 1 instant_build = yes } }
+		ms98_step_up_edu_law = yes
+		add_to_variable = { ms98_treasury = 35 }
+		ms98_econ_recalculate = yes
+		ai_chance = { factor = 55 }
+	}
+	option = {
+		name = ms98_eflv.604.b
+		add_political_power = 20
+		add_stability = 0.01
+		add_war_support = 0.04
+		army_experience = 25
+		navy_experience = 5
+		air_experience = 5
+		add_command_power = 15
+		add_to_variable = { ms98_spr_ops_index = 10 }
+		clamp_variable = { var = ms98_spr_ops_index min = 0 max = 100 }
+		add_to_variable = { ms98_domestic_reform_score = 6 }
+		clamp_variable = { var = ms98_domestic_reform_score min = 0 max = 100 }
+		add_to_variable = { ms98_spr_dm_v2 = 0.01 }
+		clamp_variable = { var = ms98_spr_dm_v2 min = 0 max = 0.25 }
+		add_to_variable = { ms98_spr_dm_v3 = 0.015 }
+		clamp_variable = { var = ms98_spr_dm_v3 min = 0 max = 0.25 }
+		add_equipment_to_stockpile = { type = infantry_equipment amount = 600 producer = SPR }
+		add_equipment_to_stockpile = { type = artillery_equipment amount = 60 producer = SPR }
+		add_equipment_to_stockpile = { type = support_equipment amount = 80 producer = SPR }
+		add_equipment_to_stockpile = { type = motorized_equipment amount = 80 producer = SPR }
+		random_owned_controlled_state = { limit = { free_building_slots = { building = arms_factory size > 0 include_locked = yes } } add_extra_state_shared_building_slots = 2 add_building_construction = { type = arms_factory level = 1 instant_build = yes } }
+		ms98_step_up_tradereg_law = yes
+		subtract_from_variable = { ms98_debt = 35 }
+		clamp_variable = { var = ms98_debt min = 0 }
+		ms98_econ_recalculate = yes
+		ai_chance = { factor = 35 }
+	}
+	option = {
+		name = ms98_eflv.604.c
+		add_political_power = 55
+		add_stability = 0.04
+		add_war_support = 0.01
+		army_experience = 10
+		navy_experience = 10
+		air_experience = 10
+		add_command_power = 10
+		add_to_variable = { ms98_spr_ops_index = 8 }
+		clamp_variable = { var = ms98_spr_ops_index min = 0 max = 100 }
+		add_to_variable = { ms98_domestic_reform_score = 12 }
+		clamp_variable = { var = ms98_domestic_reform_score min = 0 max = 100 }
+		add_to_variable = { ms98_spr_dm_v1 = 0.015 }
+		clamp_variable = { var = ms98_spr_dm_v1 min = 0 max = 0.25 }
+		add_to_variable = { ms98_spr_dm_v2 = 0.005 }
+		clamp_variable = { var = ms98_spr_dm_v2 min = 0 max = 0.25 }
+		add_to_variable = { ms98_spr_dm_v3 = 0.005 }
+		clamp_variable = { var = ms98_spr_dm_v3 min = 0 max = 0.25 }
+		add_to_variable = { ms98_spr_dm_v4 = 0.01 }
+		clamp_variable = { var = ms98_spr_dm_v4 min = 0 max = 0.25 }
+		add_equipment_to_stockpile = { type = support_equipment amount = 60 producer = SPR }
+		random_owned_controlled_state = { limit = { free_building_slots = { building = industrial_complex size > 0 include_locked = yes } } add_extra_state_shared_building_slots = 2 add_building_construction = { type = industrial_complex level = 1 instant_build = yes } }
+		add_popularity = { ideology = democratic popularity = 0.02 }
+		ai_chance = { factor = 35 }
+	}
+}
+country_event = {
+	id = ms98_eflv.605
+	title = ms98_eflv.605.t
+	desc = ms98_eflv.605.d
+	picture = GFX_report_event_ms98_reportfit_wext_13
+	is_triggered_only = yes
+	trigger = { tag = SPR }
+	option = {
+		name = ms98_eflv.605.a
+		add_political_power = 25
+		add_stability = 0.01
+		add_war_support = 0.05
+		army_experience = 25
+		navy_experience = 15
+		air_experience = 10
+		add_command_power = 20
+		add_to_variable = { ms98_spr_ops_index = 12 }
+		clamp_variable = { var = ms98_spr_ops_index min = 0 max = 100 }
+		add_to_variable = { ms98_domestic_reform_score = 5 }
+		clamp_variable = { var = ms98_domestic_reform_score min = 0 max = 100 }
+		add_to_variable = { ms98_spr_dm_v2 = 0.015 }
+		clamp_variable = { var = ms98_spr_dm_v2 min = 0 max = 0.25 }
+		add_to_variable = { ms98_spr_dm_v3 = 0.015 }
+		clamp_variable = { var = ms98_spr_dm_v3 min = 0 max = 0.25 }
+		add_equipment_to_stockpile = { type = infantry_equipment amount = 850 producer = SPR }
+		add_equipment_to_stockpile = { type = artillery_equipment amount = 70 producer = SPR }
+		add_equipment_to_stockpile = { type = support_equipment amount = 120 producer = SPR }
+		add_equipment_to_stockpile = { type = motorized_equipment amount = 90 producer = SPR }
+		add_manpower = 4000
+		ai_chance = { factor = 55 }
+	}
+	option = {
+		name = ms98_eflv.605.b
+		add_political_power = 30
+		add_stability = 0.04
+		add_war_support = 0.03
+		army_experience = 20
+		navy_experience = 10
+		air_experience = 5
+		add_command_power = 15
+		add_to_variable = { ms98_spr_ops_index = 10 }
+		clamp_variable = { var = ms98_spr_ops_index min = 0 max = 100 }
+		add_to_variable = { ms98_domestic_reform_score = 6 }
+		clamp_variable = { var = ms98_domestic_reform_score min = 0 max = 100 }
+		add_to_variable = { ms98_spr_dm_v1 = 0.005 }
+		clamp_variable = { var = ms98_spr_dm_v1 min = 0 max = 0.25 }
+		add_to_variable = { ms98_spr_dm_v2 = 0.01 }
+		clamp_variable = { var = ms98_spr_dm_v2 min = 0 max = 0.25 }
+		add_to_variable = { ms98_spr_dm_v3 = 0.005 }
+		clamp_variable = { var = ms98_spr_dm_v3 min = 0 max = 0.25 }
+		add_to_variable = { ms98_spr_dm_v4 = 0.01 }
+		clamp_variable = { var = ms98_spr_dm_v4 min = 0 max = 0.25 }
+		add_equipment_to_stockpile = { type = infantry_equipment amount = 1000 producer = SPR }
+		add_equipment_to_stockpile = { type = artillery_equipment amount = 60 producer = SPR }
+		add_equipment_to_stockpile = { type = support_equipment amount = 100 producer = SPR }
+		add_equipment_to_stockpile = { type = motorized_equipment amount = 60 producer = SPR }
+		add_manpower = 6000
+		add_popularity = { ideology = monarchism popularity = 0.02 }
+		ai_chance = { factor = 35 }
+	}
+}
+country_event = {
+	id = ms98_eflv.606
+	title = ms98_eflv.606.t
+	desc = ms98_eflv.606.d
+	picture = GFX_report_event_ms98_reportfit_wext_18
+	is_triggered_only = yes
+	trigger = { tag = SPR }
+	option = {
+		name = ms98_eflv.606.a
+		add_political_power = 40
+		add_stability = 0.02
+		add_war_support = 0.06
+		army_experience = 15
+		navy_experience = 35
+		air_experience = 20
+		add_command_power = 25
+		add_to_variable = { ms98_spr_ops_index = 15 }
+		clamp_variable = { var = ms98_spr_ops_index min = 0 max = 100 }
+		add_to_variable = { ms98_domestic_reform_score = 10 }
+		clamp_variable = { var = ms98_domestic_reform_score min = 0 max = 100 }
+		add_to_variable = { ms98_spr_dm_v1 = 0.005 }
+		clamp_variable = { var = ms98_spr_dm_v1 min = 0 max = 0.25 }
+		add_to_variable = { ms98_spr_dm_v2 = 0.02 }
+		clamp_variable = { var = ms98_spr_dm_v2 min = 0 max = 0.25 }
+		add_to_variable = { ms98_spr_dm_v3 = 0.015 }
+		clamp_variable = { var = ms98_spr_dm_v3 min = 0 max = 0.25 }
+		add_equipment_to_stockpile = { type = infantry_equipment amount = 600 producer = SPR }
+		add_equipment_to_stockpile = { type = artillery_equipment amount = 60 producer = SPR }
+		add_equipment_to_stockpile = { type = support_equipment amount = 120 producer = SPR }
+		add_equipment_to_stockpile = { type = motorized_equipment amount = 60 producer = SPR }
+		random_owned_controlled_state = { limit = { free_building_slots = { building = arms_factory size > 0 include_locked = yes } } add_extra_state_shared_building_slots = 2 add_building_construction = { type = arms_factory level = 1 instant_build = yes } }
+		random_owned_controlled_state = { limit = { is_coastal = yes free_building_slots = { building = dockyard size > 0 include_locked = yes } } add_extra_state_shared_building_slots = 2 add_building_construction = { type = dockyard level = 1 instant_build = yes } }
+		add_manpower = 5000
+		add_popularity = { ideology = neutrality popularity = 0.03 }
+		ms98_step_up_socsec_law = yes
+		ms98_step_up_health_law = yes
+		add_to_variable = { ms98_treasury = 60 }
+		ms98_econ_recalculate = yes
+		ai_chance = { factor = 55 }
+	}
+	option = {
+		name = ms98_eflv.606.b
+		add_political_power = 60
+		add_stability = 0.05
+		add_war_support = 0.02
+		army_experience = 10
+		navy_experience = 15
+		air_experience = 10
+		add_command_power = 15
+		add_to_variable = { ms98_spr_ops_index = 12 }
+		clamp_variable = { var = ms98_spr_ops_index min = 0 max = 100 }
+		add_to_variable = { ms98_domestic_reform_score = 15 }
+		clamp_variable = { var = ms98_domestic_reform_score min = 0 max = 100 }
+		add_to_variable = { ms98_spr_dm_v1 = 0.02 }
+		clamp_variable = { var = ms98_spr_dm_v1 min = 0 max = 0.25 }
+		add_to_variable = { ms98_spr_dm_v2 = 0.01 }
+		clamp_variable = { var = ms98_spr_dm_v2 min = 0 max = 0.25 }
+		add_to_variable = { ms98_spr_dm_v3 = 0.01 }
+		clamp_variable = { var = ms98_spr_dm_v3 min = 0 max = 0.25 }
+		add_to_variable = { ms98_spr_dm_v4 = 0.01 }
+		clamp_variable = { var = ms98_spr_dm_v4 min = 0 max = 0.25 }
+		add_equipment_to_stockpile = { type = support_equipment amount = 100 producer = SPR }
+		random_owned_controlled_state = { limit = { free_building_slots = { building = industrial_complex size > 0 include_locked = yes } } add_extra_state_shared_building_slots = 3 add_building_construction = { type = industrial_complex level = 2 instant_build = yes } }
+		random_owned_controlled_state = { limit = { is_coastal = yes free_building_slots = { building = dockyard size > 0 include_locked = yes } } add_extra_state_shared_building_slots = 2 add_building_construction = { type = dockyard level = 1 instant_build = yes } }
+		add_popularity = { ideology = democratic popularity = 0.04 }
+		ms98_step_up_rd_law = yes
+		ms98_step_up_pension_law = yes
+		add_to_variable = { ms98_treasury = 40 }
+		ms98_econ_recalculate = yes
+		ai_chance = { factor = 35 }
+	}
+	option = {
+		name = ms98_eflv.606.c
+		add_political_power = 75
+		add_stability = 0.05
+		add_war_support = 0.04
+		army_experience = 20
+		navy_experience = 20
+		air_experience = 15
+		add_command_power = 20
+		add_to_variable = { ms98_spr_ops_index = 14 }
+		clamp_variable = { var = ms98_spr_ops_index min = 0 max = 100 }
+		add_to_variable = { ms98_domestic_reform_score = 12 }
+		clamp_variable = { var = ms98_domestic_reform_score min = 0 max = 100 }
+		add_to_variable = { ms98_spr_dm_v1 = 0.01 }
+		clamp_variable = { var = ms98_spr_dm_v1 min = 0 max = 0.25 }
+		add_to_variable = { ms98_spr_dm_v2 = 0.01 }
+		clamp_variable = { var = ms98_spr_dm_v2 min = 0 max = 0.25 }
+		add_to_variable = { ms98_spr_dm_v3 = 0.01 }
+		clamp_variable = { var = ms98_spr_dm_v3 min = 0 max = 0.25 }
+		add_to_variable = { ms98_spr_dm_v4 = 0.015 }
+		clamp_variable = { var = ms98_spr_dm_v4 min = 0 max = 0.25 }
+		add_equipment_to_stockpile = { type = infantry_equipment amount = 400 producer = SPR }
+		add_equipment_to_stockpile = { type = artillery_equipment amount = 40 producer = SPR }
+		add_equipment_to_stockpile = { type = support_equipment amount = 100 producer = SPR }
+		add_equipment_to_stockpile = { type = motorized_equipment amount = 40 producer = SPR }
+		random_owned_controlled_state = { limit = { free_building_slots = { building = industrial_complex size > 0 include_locked = yes } } add_extra_state_shared_building_slots = 2 add_building_construction = { type = industrial_complex level = 1 instant_build = yes } }
+		random_owned_controlled_state = { limit = { free_building_slots = { building = arms_factory size > 0 include_locked = yes } } add_extra_state_shared_building_slots = 2 add_building_construction = { type = arms_factory level = 1 instant_build = yes } }
+		add_manpower = 3000
+		add_popularity = { ideology = monarchism popularity = 0.03 }
+		ai_chance = { factor = 35 }
+	}
+}
+
+# === YUG (701..706) ===
+country_event = {
+	id = ms98_eflv.701
+	title = ms98_eflv.701.t
+	desc = ms98_eflv.701.d
+	picture = GFX_report_event_ms98_reportfit_world_kosovo_air
+	is_triggered_only = yes
+	trigger = { tag = YUG }
+	option = {
+		name = ms98_eflv.701.a
+		add_political_power = -25
+		add_stability = -0.02
+		add_war_support = 0.03
+		army_experience = 5
+		add_command_power = 5
+		add_to_variable = { ms98_yug_ops_index = 8 }
+		clamp_variable = { var = ms98_yug_ops_index min = 0 max = 100 }
+		add_to_variable = { ms98_yug_dm_v1 = 0.01 }
+		clamp_variable = { var = ms98_yug_dm_v1 min = 0 max = 0.25 }
+		add_to_variable = { ms98_yug_dm_v4 = 0.01 }
+		clamp_variable = { var = ms98_yug_dm_v4 min = 0 max = 0.25 }
+		add_equipment_to_stockpile = { type = support_equipment amount = 120 producer = YUG }
+		add_to_variable = { ms98_treasury = 25 }
+		ms98_econ_recalculate = yes
+		ai_chance = { factor = 55 }
+	}
+	option = {
+		name = ms98_eflv.701.b
+		add_political_power = -15
+		add_stability = 0.03
+		add_war_support = -0.01
+		add_to_variable = { ms98_domestic_reform_score = 6 }
+		clamp_variable = { var = ms98_domestic_reform_score min = 0 max = 100 }
+		add_to_variable = { ms98_yug_dm_v2 = 0.015 }
+		clamp_variable = { var = ms98_yug_dm_v2 min = 0 max = 0.25 }
+		random_owned_controlled_state = { limit = { free_building_slots = { building = industrial_complex size > 0 include_locked = yes } } add_extra_state_shared_building_slots = 2 add_building_construction = { type = industrial_complex level = 1 instant_build = yes } }
+		add_popularity = { ideology = neutrality popularity = 0.02 }
+		subtract_from_variable = { ms98_debt = 25 }
+		clamp_variable = { var = ms98_debt min = 0 }
+		ms98_econ_recalculate = yes
+		ai_chance = { factor = 35 }
+	}
+	option = {
+		name = ms98_eflv.701.c
+		add_political_power = 10
+		add_stability = -0.03
+		add_war_support = 0.05
+		army_experience = 10
+		add_command_power = 10
+		add_to_variable = { ms98_yug_ops_index = 5 }
+		clamp_variable = { var = ms98_yug_ops_index min = 0 max = 100 }
+		add_to_variable = { ms98_domestic_reform_score = -2 }
+		clamp_variable = { var = ms98_domestic_reform_score min = 0 max = 100 }
+		add_to_variable = { ms98_yug_dm_v3 = 0.01 }
+		clamp_variable = { var = ms98_yug_dm_v3 min = 0 max = 0.25 }
+		add_equipment_to_stockpile = { type = infantry_equipment amount = 200 producer = YUG }
+		add_manpower = 4000
+		add_popularity = { ideology = fascism popularity = 0.02 }
+		ai_chance = { factor = 35 }
+	}
+}
+country_event = {
+	id = ms98_eflv.702
+	title = ms98_eflv.702.t
+	desc = ms98_eflv.702.d
+	picture = GFX_report_event_ms98_newsfit_belgrade
+	is_triggered_only = yes
+	trigger = { tag = YUG }
+	option = {
+		name = ms98_eflv.702.a
+		add_stability = 0.01
+		add_war_support = 0.03
+		army_experience = 8
+		air_experience = 15
+		add_command_power = 10
+		add_to_variable = { ms98_yug_ops_index = 10 }
+		clamp_variable = { var = ms98_yug_ops_index min = 0 max = 100 }
+		add_to_variable = { ms98_yug_dm_v3 = 0.015 }
+		clamp_variable = { var = ms98_yug_dm_v3 min = 0 max = 0.25 }
+		add_to_variable = { ms98_yug_dm_v4 = 0.01 }
+		clamp_variable = { var = ms98_yug_dm_v4 min = 0 max = 0.25 }
+		ai_chance = { factor = 55 }
+	}
+	option = {
+		name = ms98_eflv.702.b
+		add_political_power = -20
+		add_stability = 0.02
+		add_war_support = 0.01
+		add_to_variable = { ms98_yug_ops_index = 5 }
+		clamp_variable = { var = ms98_yug_ops_index min = 0 max = 100 }
+		add_to_variable = { ms98_domestic_reform_score = 5 }
+		clamp_variable = { var = ms98_domestic_reform_score min = 0 max = 100 }
+		add_to_variable = { ms98_yug_dm_v1 = 0.015 }
+		clamp_variable = { var = ms98_yug_dm_v1 min = 0 max = 0.25 }
+		add_to_variable = { ms98_yug_dm_v2 = 0.01 }
+		clamp_variable = { var = ms98_yug_dm_v2 min = 0 max = 0.25 }
+		random_owned_controlled_state = { limit = { free_building_slots = { building = industrial_complex size > 0 include_locked = yes } } add_extra_state_shared_building_slots = 0 add_building_construction = { type = industrial_complex level = -1 instant_build = yes } }
+		random_owned_controlled_state = { limit = { free_building_slots = { building = arms_factory size > 0 include_locked = yes } } add_extra_state_shared_building_slots = 2 add_building_construction = { type = arms_factory level = 1 instant_build = yes } }
+		ai_chance = { factor = 35 }
+	}
+	option = {
+		name = ms98_eflv.702.c
+		add_political_power = 25
+		add_stability = 0.04
+		add_war_support = 0.05
+		add_command_power = 5
+		add_equipment_to_stockpile = { type = infantry_equipment amount = 150 producer = YUG }
+		add_manpower = 6000
+		add_popularity = { ideology = communism popularity = 0.02 }
+		ai_chance = { factor = 35 }
+	}
+}
+country_event = {
+	id = ms98_eflv.703
+	title = ms98_eflv.703.t
+	desc = ms98_eflv.703.d
+	picture = GFX_report_event_ms98_reportfit_news_y2k
+	is_triggered_only = yes
+	trigger = { tag = YUG }
+	option = {
+		name = ms98_eflv.703.a
+		add_political_power = -20
+		add_stability = 0.03
+		add_war_support = 0.02
+		add_to_variable = { ms98_yug_ops_index = 6 }
+		clamp_variable = { var = ms98_yug_ops_index min = 0 max = 100 }
+		add_to_variable = { ms98_domestic_reform_score = 10 }
+		clamp_variable = { var = ms98_domestic_reform_score min = 0 max = 100 }
+		add_to_variable = { ms98_yug_dm_v2 = 0.015 }
+		clamp_variable = { var = ms98_yug_dm_v2 min = 0 max = 0.25 }
+		random_owned_controlled_state = { limit = { free_building_slots = { building = industrial_complex size > 0 include_locked = yes } } add_extra_state_shared_building_slots = 2 add_building_construction = { type = industrial_complex level = 1 instant_build = yes } }
+		ai_chance = { factor = 55 }
+	}
+	option = {
+		name = ms98_eflv.703.b
+		add_political_power = 40
+		add_stability = 0.04
+		add_war_support = -0.04
+		add_to_variable = { ms98_domestic_reform_score = 8 }
+		clamp_variable = { var = ms98_domestic_reform_score min = 0 max = 100 }
+		add_to_variable = { ms98_yug_dm_v2 = 0.01 }
+		clamp_variable = { var = ms98_yug_dm_v2 min = 0 max = 0.25 }
+		random_owned_controlled_state = { limit = { free_building_slots = { building = industrial_complex size > 0 include_locked = yes } } add_extra_state_shared_building_slots = 2 add_building_construction = { type = industrial_complex level = 1 instant_build = yes } }
+		add_popularity = { ideology = democratic popularity = 0.03 }
+		ai_chance = { factor = 35 }
+	}
+	option = {
+		name = ms98_eflv.703.c
+		add_political_power = 15
+		add_stability = -0.02
+		add_war_support = 0.04
+		army_experience = 8
+		add_command_power = 5
+		add_to_variable = { ms98_yug_ops_index = 6 }
+		clamp_variable = { var = ms98_yug_ops_index min = 0 max = 100 }
+		add_to_variable = { ms98_yug_dm_v1 = 0.015 }
+		clamp_variable = { var = ms98_yug_dm_v1 min = 0 max = 0.25 }
+		add_to_variable = { ms98_yug_dm_v4 = 0.01 }
+		clamp_variable = { var = ms98_yug_dm_v4 min = 0 max = 0.25 }
+		random_owned_controlled_state = { limit = { free_building_slots = { building = arms_factory size > 0 include_locked = yes } } add_extra_state_shared_building_slots = 2 add_building_construction = { type = arms_factory level = 1 instant_build = yes } }
+		add_popularity = { ideology = neutrality popularity = 0.02 }
+		ai_chance = { factor = 35 }
+	}
+}
+country_event = {
+	id = ms98_eflv.704
+	title = ms98_eflv.704.t
+	desc = ms98_eflv.704.d
+	picture = GFX_report_event_ms98_reportfit_wext_11
+	is_triggered_only = yes
+	trigger = { tag = YUG }
+	option = {
+		name = ms98_eflv.704.a
+		add_stability = 0.01
+		add_war_support = 0.02
+		army_experience = 10
+		air_experience = 15
+		add_command_power = 10
+		add_to_variable = { ms98_yug_ops_index = 12 }
+		clamp_variable = { var = ms98_yug_ops_index min = 0 max = 100 }
+		add_to_variable = { ms98_domestic_reform_score = 5 }
+		clamp_variable = { var = ms98_domestic_reform_score min = 0 max = 100 }
+		add_to_variable = { ms98_yug_dm_v3 = 0.015 }
+		clamp_variable = { var = ms98_yug_dm_v3 min = 0 max = 0.25 }
+		add_to_variable = { ms98_yug_dm_v4 = 0.015 }
+		clamp_variable = { var = ms98_yug_dm_v4 min = 0 max = 0.25 }
+		add_equipment_to_stockpile = { type = support_equipment amount = 150 producer = YUG }
+		ms98_step_up_edu_law = yes
+		add_to_variable = { ms98_treasury = 35 }
+		ms98_econ_recalculate = yes
+		ai_chance = { factor = 55 }
+	}
+	option = {
+		name = ms98_eflv.704.b
+		add_stability = 0.01
+		add_war_support = 0.02
+		army_experience = 18
+		add_command_power = 5
+		add_to_variable = { ms98_yug_ops_index = 8 }
+		clamp_variable = { var = ms98_yug_ops_index min = 0 max = 100 }
+		add_to_variable = { ms98_domestic_reform_score = 10 }
+		clamp_variable = { var = ms98_domestic_reform_score min = 0 max = 100 }
+		add_to_variable = { ms98_yug_dm_v1 = 0.015 }
+		clamp_variable = { var = ms98_yug_dm_v1 min = 0 max = 0.25 }
+		add_to_variable = { ms98_yug_dm_v2 = 0.01 }
+		clamp_variable = { var = ms98_yug_dm_v2 min = 0 max = 0.25 }
+		add_equipment_to_stockpile = { type = artillery_equipment amount = 40 producer = YUG }
+		add_equipment_to_stockpile = { type = motorized_equipment amount = 80 producer = YUG }
+		ms98_step_up_tradereg_law = yes
+		subtract_from_variable = { ms98_debt = 35 }
+		clamp_variable = { var = ms98_debt min = 0 }
+		ms98_econ_recalculate = yes
+		ai_chance = { factor = 35 }
+	}
+}
+country_event = {
+	id = ms98_eflv.705
+	title = ms98_eflv.705.t
+	desc = ms98_eflv.705.d
+	picture = GFX_report_event_ms98_reportfit_wext_13
+	is_triggered_only = yes
+	trigger = { tag = YUG }
+	option = {
+		name = ms98_eflv.705.a
+		add_political_power = 10
+		add_stability = 0.01
+		add_war_support = 0.03
+		army_experience = 15
+		air_experience = 10
+		add_command_power = 15
+		add_to_variable = { ms98_yug_ops_index = 8 }
+		clamp_variable = { var = ms98_yug_ops_index min = 0 max = 100 }
+		add_to_variable = { ms98_yug_dm_v3 = 0.015 }
+		clamp_variable = { var = ms98_yug_dm_v3 min = 0 max = 0.25 }
+		add_to_variable = { ms98_yug_dm_v4 = 0.005 }
+		clamp_variable = { var = ms98_yug_dm_v4 min = 0 max = 0.25 }
+		add_equipment_to_stockpile = { type = infantry_equipment amount = 450 producer = YUG }
+		add_equipment_to_stockpile = { type = support_equipment amount = 180 producer = YUG }
+		add_manpower = 3000
+		ai_chance = { factor = 55 }
+	}
+	option = {
+		name = ms98_eflv.705.b
+		add_stability = 0.01
+		add_war_support = 0.03
+		army_experience = 20
+		add_command_power = 10
+		add_to_variable = { ms98_yug_ops_index = 10 }
+		clamp_variable = { var = ms98_yug_ops_index min = 0 max = 100 }
+		add_to_variable = { ms98_domestic_reform_score = 5 }
+		clamp_variable = { var = ms98_domestic_reform_score min = 0 max = 100 }
+		add_to_variable = { ms98_yug_dm_v1 = 0.015 }
+		clamp_variable = { var = ms98_yug_dm_v1 min = 0 max = 0.25 }
+		add_to_variable = { ms98_yug_dm_v4 = 0.01 }
+		clamp_variable = { var = ms98_yug_dm_v4 min = 0 max = 0.25 }
+		add_equipment_to_stockpile = { type = artillery_equipment amount = 60 producer = YUG }
+		add_equipment_to_stockpile = { type = motorized_equipment amount = 140 producer = YUG }
+		add_manpower = 2000
+		ai_chance = { factor = 35 }
+	}
+}
+country_event = {
+	id = ms98_eflv.706
+	title = ms98_eflv.706.t
+	desc = ms98_eflv.706.d
+	picture = GFX_report_event_ms98_reportfit_wext_14
+	is_triggered_only = yes
+	trigger = { tag = YUG }
+	option = {
+		name = ms98_eflv.706.a
+		add_political_power = 30
+		add_stability = 0.04
+		add_war_support = 0.03
+		add_to_variable = { ms98_yug_ops_index = 8 }
+		clamp_variable = { var = ms98_yug_ops_index min = 0 max = 100 }
+		add_to_variable = { ms98_domestic_reform_score = 12 }
+		clamp_variable = { var = ms98_domestic_reform_score min = 0 max = 100 }
+		add_to_variable = { ms98_yug_dm_v1 = 0.02 }
+		clamp_variable = { var = ms98_yug_dm_v1 min = 0 max = 0.25 }
+		add_to_variable = { ms98_yug_dm_v2 = 0.015 }
+		clamp_variable = { var = ms98_yug_dm_v2 min = 0 max = 0.25 }
+		random_owned_controlled_state = { limit = { free_building_slots = { building = industrial_complex size > 0 include_locked = yes } } add_extra_state_shared_building_slots = 2 add_building_construction = { type = industrial_complex level = 1 instant_build = yes } }
+		random_owned_controlled_state = { limit = { free_building_slots = { building = arms_factory size > 0 include_locked = yes } } add_extra_state_shared_building_slots = 2 add_building_construction = { type = arms_factory level = 1 instant_build = yes } }
+		ms98_step_up_socsec_law = yes
+		ms98_step_up_health_law = yes
+		add_to_variable = { ms98_treasury = 60 }
+		ms98_econ_recalculate = yes
+		ai_chance = { factor = 55 }
+	}
+	option = {
+		name = ms98_eflv.706.b
+		add_political_power = 20
+		add_stability = 0.02
+		add_war_support = 0.05
+		army_experience = 20
+		air_experience = 20
+		add_command_power = 20
+		add_to_variable = { ms98_yug_ops_index = 15 }
+		clamp_variable = { var = ms98_yug_ops_index min = 0 max = 100 }
+		add_to_variable = { ms98_domestic_reform_score = 6 }
+		clamp_variable = { var = ms98_domestic_reform_score min = 0 max = 100 }
+		add_to_variable = { ms98_yug_dm_v3 = 0.02 }
+		clamp_variable = { var = ms98_yug_dm_v3 min = 0 max = 0.25 }
+		add_to_variable = { ms98_yug_dm_v4 = 0.015 }
+		clamp_variable = { var = ms98_yug_dm_v4 min = 0 max = 0.25 }
+		add_manpower = 5000
+		ms98_step_up_rd_law = yes
+		ms98_step_up_pension_law = yes
+		add_to_variable = { ms98_treasury = 40 }
+		ms98_econ_recalculate = yes
+		ai_chance = { factor = 35 }
+	}
+}
+
+# === SWE (801..806) ===
+country_event = {
+	id = ms98_eflv.801
+	title = ms98_eflv.801.t
+	desc = ms98_eflv.801.d
+	picture = GFX_report_event_ms98_reportfit_world_euro_launch
+	is_triggered_only = yes
+	trigger = { tag = SWE }
+	option = {
+		name = ms98_eflv.801.a
+		add_political_power = -10
+		add_stability = 0.02
+		add_war_support = 0.01
+		air_experience = 8
+		add_to_variable = { ms98_swe_ops_index = 8 }
+		clamp_variable = { var = ms98_swe_ops_index min = 0 max = 100 }
+		add_to_variable = { ms98_domestic_reform_score = 10 }
+		clamp_variable = { var = ms98_domestic_reform_score min = 0 max = 100 }
+		add_to_variable = { ms98_swe_dm_v2 = 0.015 }
+		clamp_variable = { var = ms98_swe_dm_v2 min = 0 max = 0.25 }
+		add_to_variable = { ms98_swe_dm_v3 = 0.01 }
+		clamp_variable = { var = ms98_swe_dm_v3 min = 0 max = 0.25 }
+		random_owned_controlled_state = { limit = { free_building_slots = { building = industrial_complex size > 0 include_locked = yes } } add_extra_state_shared_building_slots = 2 add_building_construction = { type = industrial_complex level = 1 instant_build = yes } }
+		add_to_variable = { ms98_treasury = 25 }
+		ms98_econ_recalculate = yes
+		ai_chance = { factor = 55 }
+	}
+	option = {
+		name = ms98_eflv.801.b
+		add_political_power = 10
+		add_stability = 0.02
+		add_war_support = 0.04
+		army_experience = 10
+		add_command_power = 5
+		add_to_variable = { ms98_swe_ops_index = 4 }
+		clamp_variable = { var = ms98_swe_ops_index min = 0 max = 100 }
+		add_to_variable = { ms98_swe_dm_v1 = 0.015 }
+		clamp_variable = { var = ms98_swe_dm_v1 min = 0 max = 0.25 }
+		add_equipment_to_stockpile = { type = support_equipment amount = 100 producer = SWE }
+		add_popularity = { ideology = neutrality popularity = 0.02 }
+		subtract_from_variable = { ms98_debt = 25 }
+		clamp_variable = { var = ms98_debt min = 0 }
+		ms98_econ_recalculate = yes
+		ai_chance = { factor = 35 }
+	}
+	option = {
+		name = ms98_eflv.801.c
+		add_political_power = 35
+		add_stability = 0.03
+		add_war_support = -0.02
+		add_to_variable = { ms98_domestic_reform_score = 6 }
+		clamp_variable = { var = ms98_domestic_reform_score min = 0 max = 100 }
+		add_to_variable = { ms98_swe_dm_v2 = 0.01 }
+		clamp_variable = { var = ms98_swe_dm_v2 min = 0 max = 0.25 }
+		random_owned_controlled_state = { limit = { free_building_slots = { building = industrial_complex size > 0 include_locked = yes } } add_extra_state_shared_building_slots = 2 add_building_construction = { type = industrial_complex level = 1 instant_build = yes } }
+		add_popularity = { ideology = democratic popularity = 0.02 }
+		ai_chance = { factor = 35 }
+	}
+}
+country_event = {
+	id = ms98_eflv.802
+	title = ms98_eflv.802.t
+	desc = ms98_eflv.802.d
+	picture = GFX_report_event_ms98_reportfit_wext_16
+	is_triggered_only = yes
+	trigger = { tag = SWE }
+	option = {
+		name = ms98_eflv.802.a
+		add_political_power = -15
+		add_stability = 0.01
+		add_war_support = 0.03
+		navy_experience = 15
+		air_experience = 10
+		add_command_power = 10
+		add_to_variable = { ms98_swe_ops_index = 10 }
+		clamp_variable = { var = ms98_swe_ops_index min = 0 max = 100 }
+		add_to_variable = { ms98_swe_dm_v3 = 0.015 }
+		clamp_variable = { var = ms98_swe_dm_v3 min = 0 max = 0.25 }
+		add_to_variable = { ms98_swe_dm_v4 = 0.01 }
+		clamp_variable = { var = ms98_swe_dm_v4 min = 0 max = 0.25 }
+		ai_chance = { factor = 55 }
+	}
+	option = {
+		name = ms98_eflv.802.b
+		add_political_power = 25
+		add_stability = 0.03
+		add_war_support = -0.01
+		add_to_variable = { ms98_domestic_reform_score = 10 }
+		clamp_variable = { var = ms98_domestic_reform_score min = 0 max = 100 }
+		add_to_variable = { ms98_swe_dm_v2 = 0.015 }
+		clamp_variable = { var = ms98_swe_dm_v2 min = 0 max = 0.25 }
+		random_owned_controlled_state = { limit = { free_building_slots = { building = industrial_complex size > 0 include_locked = yes } } add_extra_state_shared_building_slots = 2 add_building_construction = { type = industrial_complex level = 1 instant_build = yes } }
+		ai_chance = { factor = 35 }
+	}
+	option = {
+		name = ms98_eflv.802.c
+		add_political_power = 30
+		add_stability = 0.02
+		add_war_support = 0.02
+		navy_experience = 8
+		add_to_variable = { ms98_swe_ops_index = 4 }
+		clamp_variable = { var = ms98_swe_ops_index min = 0 max = 100 }
+		add_to_variable = { ms98_domestic_reform_score = 4 }
+		clamp_variable = { var = ms98_domestic_reform_score min = 0 max = 100 }
+		add_to_variable = { ms98_swe_dm_v3 = 0.005 }
+		clamp_variable = { var = ms98_swe_dm_v3 min = 0 max = 0.25 }
+		add_popularity = { ideology = social_democracy popularity = 0.02 }
+		ai_chance = { factor = 35 }
+	}
+}
+country_event = {
+	id = ms98_eflv.803
+	title = ms98_eflv.803.t
+	desc = ms98_eflv.803.d
+	picture = GFX_report_event_ms98_reportfit_wext_15
+	is_triggered_only = yes
+	trigger = { tag = SWE }
+	option = {
+		name = ms98_eflv.803.a
+		add_political_power = -20
+		add_stability = 0.01
+		add_war_support = 0.02
+		navy_experience = 20
+		add_command_power = 10
+		add_to_variable = { ms98_swe_ops_index = 8 }
+		clamp_variable = { var = ms98_swe_ops_index min = 0 max = 100 }
+		add_to_variable = { ms98_domestic_reform_score = 8 }
+		clamp_variable = { var = ms98_domestic_reform_score min = 0 max = 100 }
+		add_to_variable = { ms98_swe_dm_v3 = 0.015 }
+		clamp_variable = { var = ms98_swe_dm_v3 min = 0 max = 0.25 }
+		add_to_variable = { ms98_swe_dm_v4 = 0.01 }
+		clamp_variable = { var = ms98_swe_dm_v4 min = 0 max = 0.25 }
+		random_owned_controlled_state = { limit = { is_coastal = yes free_building_slots = { building = dockyard size > 0 include_locked = yes } } add_extra_state_shared_building_slots = 2 add_building_construction = { type = dockyard level = 1 instant_build = yes } }
+		ai_chance = { factor = 55 }
+	}
+	option = {
+		name = ms98_eflv.803.b
+		add_political_power = -10
+		add_stability = 0.01
+		add_war_support = 0.02
+		air_experience = 18
+		add_command_power = 5
+		add_to_variable = { ms98_swe_ops_index = 6 }
+		clamp_variable = { var = ms98_swe_ops_index min = 0 max = 100 }
+		add_to_variable = { ms98_domestic_reform_score = 6 }
+		clamp_variable = { var = ms98_domestic_reform_score min = 0 max = 100 }
+		add_to_variable = { ms98_swe_dm_v1 = 0.01 }
+		clamp_variable = { var = ms98_swe_dm_v1 min = 0 max = 0.25 }
+		add_to_variable = { ms98_swe_dm_v4 = 0.015 }
+		clamp_variable = { var = ms98_swe_dm_v4 min = 0 max = 0.25 }
+		add_equipment_to_stockpile = { type = artillery_equipment amount = 50 producer = SWE }
+		random_owned_controlled_state = { limit = { free_building_slots = { building = arms_factory size > 0 include_locked = yes } } add_extra_state_shared_building_slots = 2 add_building_construction = { type = arms_factory level = 1 instant_build = yes } }
+		ai_chance = { factor = 35 }
+	}
+	option = {
+		name = ms98_eflv.803.c
+		add_political_power = 30
+		add_stability = 0.02
+		add_war_support = -0.01
+		add_to_variable = { ms98_domestic_reform_score = 12 }
+		clamp_variable = { var = ms98_domestic_reform_score min = 0 max = 100 }
+		add_to_variable = { ms98_swe_dm_v2 = 0.015 }
+		clamp_variable = { var = ms98_swe_dm_v2 min = 0 max = 0.25 }
+		random_owned_controlled_state = { limit = { free_building_slots = { building = industrial_complex size > 0 include_locked = yes } } add_extra_state_shared_building_slots = 2 add_building_construction = { type = industrial_complex level = 1 instant_build = yes } }
+		add_popularity = { ideology = democratic popularity = 0.02 }
+		ai_chance = { factor = 35 }
+	}
+}
+country_event = {
+	id = ms98_eflv.804
+	title = ms98_eflv.804.t
+	desc = ms98_eflv.804.d
+	picture = GFX_report_event_ms98_reportfit_wext_17
+	is_triggered_only = yes
+	trigger = { tag = SWE }
+	option = {
+		name = ms98_eflv.804.a
+		add_stability = 0.01
+		add_war_support = 0.02
+		navy_experience = 15
+		air_experience = 15
+		add_command_power = 10
+		add_to_variable = { ms98_swe_ops_index = 12 }
+		clamp_variable = { var = ms98_swe_ops_index min = 0 max = 100 }
+		add_to_variable = { ms98_domestic_reform_score = 6 }
+		clamp_variable = { var = ms98_domestic_reform_score min = 0 max = 100 }
+		add_to_variable = { ms98_swe_dm_v3 = 0.015 }
+		clamp_variable = { var = ms98_swe_dm_v3 min = 0 max = 0.25 }
+		add_to_variable = { ms98_swe_dm_v4 = 0.015 }
+		clamp_variable = { var = ms98_swe_dm_v4 min = 0 max = 0.25 }
+		ms98_step_up_edu_law = yes
+		add_to_variable = { ms98_treasury = 35 }
+		ms98_econ_recalculate = yes
+		ai_chance = { factor = 55 }
+	}
+	option = {
+		name = ms98_eflv.804.b
+		add_stability = 0.02
+		add_war_support = 0.02
+		army_experience = 16
+		add_command_power = 5
+		add_to_variable = { ms98_swe_ops_index = 10 }
+		clamp_variable = { var = ms98_swe_ops_index min = 0 max = 100 }
+		add_to_variable = { ms98_domestic_reform_score = 8 }
+		clamp_variable = { var = ms98_domestic_reform_score min = 0 max = 100 }
+		add_to_variable = { ms98_swe_dm_v1 = 0.015 }
+		clamp_variable = { var = ms98_swe_dm_v1 min = 0 max = 0.25 }
+		add_to_variable = { ms98_swe_dm_v2 = 0.01 }
+		clamp_variable = { var = ms98_swe_dm_v2 min = 0 max = 0.25 }
+		add_equipment_to_stockpile = { type = support_equipment amount = 180 producer = SWE }
+		ms98_step_up_tradereg_law = yes
+		subtract_from_variable = { ms98_debt = 35 }
+		clamp_variable = { var = ms98_debt min = 0 }
+		ms98_econ_recalculate = yes
+		ai_chance = { factor = 35 }
+	}
+}
+country_event = {
+	id = ms98_eflv.805
+	title = ms98_eflv.805.t
+	desc = ms98_eflv.805.d
+	picture = GFX_report_event_ms98_reportfit_wext_18
+	is_triggered_only = yes
+	trigger = { tag = SWE }
+	option = {
+		name = ms98_eflv.805.a
+		add_political_power = 10
+		add_stability = 0.01
+		add_war_support = 0.02
+		air_experience = 22
+		add_command_power = 15
+		add_to_variable = { ms98_swe_ops_index = 10 }
+		clamp_variable = { var = ms98_swe_ops_index min = 0 max = 100 }
+		add_to_variable = { ms98_domestic_reform_score = 5 }
+		clamp_variable = { var = ms98_domestic_reform_score min = 0 max = 100 }
+		add_to_variable = { ms98_swe_dm_v3 = 0.015 }
+		clamp_variable = { var = ms98_swe_dm_v3 min = 0 max = 0.25 }
+		add_to_variable = { ms98_swe_dm_v4 = 0.01 }
+		clamp_variable = { var = ms98_swe_dm_v4 min = 0 max = 0.25 }
+		add_equipment_to_stockpile = { type = motorized_equipment amount = 100 producer = SWE }
+		ai_chance = { factor = 55 }
+	}
+	option = {
+		name = ms98_eflv.805.b
+		add_stability = 0.01
+		add_war_support = 0.03
+		army_experience = 20
+		add_command_power = 10
+		add_to_variable = { ms98_swe_ops_index = 8 }
+		clamp_variable = { var = ms98_swe_ops_index min = 0 max = 100 }
+		add_to_variable = { ms98_swe_dm_v1 = 0.015 }
+		clamp_variable = { var = ms98_swe_dm_v1 min = 0 max = 0.25 }
+		add_to_variable = { ms98_swe_dm_v3 = 0.005 }
+		clamp_variable = { var = ms98_swe_dm_v3 min = 0 max = 0.25 }
+		add_equipment_to_stockpile = { type = infantry_equipment amount = 400 producer = SWE }
+		add_equipment_to_stockpile = { type = support_equipment amount = 200 producer = SWE }
+		add_manpower = 2500
+		ai_chance = { factor = 35 }
+	}
+}
+country_event = {
+	id = ms98_eflv.806
+	title = ms98_eflv.806.t
+	desc = ms98_eflv.806.d
+	picture = GFX_report_event_ms98_reportfit_wext_19
+	is_triggered_only = yes
+	trigger = { tag = SWE }
+	option = {
+		name = ms98_eflv.806.a
+		add_political_power = 30
+		add_stability = 0.04
+		add_war_support = 0.02
+		add_to_variable = { ms98_swe_ops_index = 8 }
+		clamp_variable = { var = ms98_swe_ops_index min = 0 max = 100 }
+		add_to_variable = { ms98_domestic_reform_score = 14 }
+		clamp_variable = { var = ms98_domestic_reform_score min = 0 max = 100 }
+		add_to_variable = { ms98_swe_dm_v1 = 0.015 }
+		clamp_variable = { var = ms98_swe_dm_v1 min = 0 max = 0.25 }
+		add_to_variable = { ms98_swe_dm_v2 = 0.02 }
+		clamp_variable = { var = ms98_swe_dm_v2 min = 0 max = 0.25 }
+		random_owned_controlled_state = { limit = { free_building_slots = { building = industrial_complex size > 0 include_locked = yes } } add_extra_state_shared_building_slots = 2 add_building_construction = { type = industrial_complex level = 1 instant_build = yes } }
+		random_owned_controlled_state = { limit = { free_building_slots = { building = arms_factory size > 0 include_locked = yes } } add_extra_state_shared_building_slots = 2 add_building_construction = { type = arms_factory level = 1 instant_build = yes } }
+		ms98_step_up_socsec_law = yes
+		ms98_step_up_health_law = yes
+		add_to_variable = { ms98_treasury = 60 }
+		ms98_econ_recalculate = yes
+		ai_chance = { factor = 55 }
+	}
+	option = {
+		name = ms98_eflv.806.b
+		add_political_power = 20
+		add_stability = 0.02
+		add_war_support = 0.04
+		army_experience = 10
+		navy_experience = 20
+		air_experience = 20
+		add_command_power = 20
+		add_to_variable = { ms98_swe_ops_index = 15 }
+		clamp_variable = { var = ms98_swe_ops_index min = 0 max = 100 }
+		add_to_variable = { ms98_domestic_reform_score = 8 }
+		clamp_variable = { var = ms98_domestic_reform_score min = 0 max = 100 }
+		add_to_variable = { ms98_swe_dm_v3 = 0.02 }
+		clamp_variable = { var = ms98_swe_dm_v3 min = 0 max = 0.25 }
+		add_to_variable = { ms98_swe_dm_v4 = 0.015 }
+		clamp_variable = { var = ms98_swe_dm_v4 min = 0 max = 0.25 }
+		random_owned_controlled_state = { limit = { is_coastal = yes free_building_slots = { building = dockyard size > 0 include_locked = yes } } add_extra_state_shared_building_slots = 2 add_building_construction = { type = dockyard level = 1 instant_build = yes } }
+		ms98_step_up_rd_law = yes
+		ms98_step_up_pension_law = yes
+		add_to_variable = { ms98_treasury = 40 }
+		ms98_econ_recalculate = yes
+		ai_chance = { factor = 35 }
+	}
+}
+
+# === UKR (901..906) ===
+country_event = {
+	id = ms98_eflv.901
+	title = ms98_eflv.901.t
+	desc = ms98_eflv.901.d
+	picture = GFX_report_event_ms98_reportfit_world_rus_default
+	is_triggered_only = yes
+	trigger = { tag = UKR }
+	option = {
+		name = ms98_eflv.901.a
+		add_political_power = -25
+		add_stability = 0.02
+		add_to_variable = { ms98_domestic_reform_score = 12 }
+		clamp_variable = { var = ms98_domestic_reform_score min = 0 max = 100 }
+		add_to_variable = { ms98_ukr_dm_v2 = 0.015 }
+		clamp_variable = { var = ms98_ukr_dm_v2 min = 0 max = 0.25 }
+		add_popularity = { ideology = democratic popularity = 0.02 }
+		add_to_variable = { ms98_treasury = 25 }
+		ms98_econ_recalculate = yes
+		ai_chance = { factor = 55 }
+	}
+	option = {
+		name = ms98_eflv.901.b
+		add_political_power = -15
+		add_stability = 0.04
+		add_war_support = 0.02
+		add_to_variable = { ms98_domestic_reform_score = -4 }
+		clamp_variable = { var = ms98_domestic_reform_score min = 0 max = 100 }
+		add_to_variable = { ms98_ukr_dm_v1 = 0.01 }
+		clamp_variable = { var = ms98_ukr_dm_v1 min = 0 max = 0.25 }
+		random_owned_controlled_state = { limit = { free_building_slots = { building = industrial_complex size > 0 include_locked = yes } } add_extra_state_shared_building_slots = 2 add_building_construction = { type = industrial_complex level = 1 instant_build = yes } }
+		add_popularity = { ideology = communism popularity = 0.02 }
+		subtract_from_variable = { ms98_debt = 25 }
+		clamp_variable = { var = ms98_debt min = 0 }
+		ms98_econ_recalculate = yes
+		ai_chance = { factor = 35 }
+	}
+	option = {
+		name = ms98_eflv.901.c
+		add_political_power = 15
+		add_stability = -0.02
+		add_war_support = 0.02
+		army_experience = 5
+		add_command_power = 5
+		add_to_variable = { ms98_ukr_ops_index = 8 }
+		clamp_variable = { var = ms98_ukr_ops_index min = 0 max = 100 }
+		add_to_variable = { ms98_ukr_dm_v1 = 0.01 }
+		clamp_variable = { var = ms98_ukr_dm_v1 min = 0 max = 0.25 }
+		add_to_variable = { ms98_ukr_dm_v4 = 0.005 }
+		clamp_variable = { var = ms98_ukr_dm_v4 min = 0 max = 0.25 }
+		random_owned_controlled_state = { limit = { free_building_slots = { building = arms_factory size > 0 include_locked = yes } } add_extra_state_shared_building_slots = 2 add_building_construction = { type = arms_factory level = 1 instant_build = yes } }
+		add_popularity = { ideology = neutrality popularity = 0.02 }
+		ai_chance = { factor = 35 }
+	}
+}
+country_event = {
+	id = ms98_eflv.902
+	title = ms98_eflv.902.t
+	desc = ms98_eflv.902.d
+	picture = GFX_report_event_ms98_reportfit_world_nato_east
+	is_triggered_only = yes
+	trigger = { tag = UKR }
+	option = {
+		name = ms98_eflv.902.a
+		add_stability = 0.01
+		add_war_support = 0.03
+		army_experience = 15
+		add_command_power = 5
+		add_to_variable = { ms98_ukr_ops_index = 8 }
+		clamp_variable = { var = ms98_ukr_ops_index min = 0 max = 100 }
+		add_to_variable = { ms98_domestic_reform_score = 6 }
+		clamp_variable = { var = ms98_domestic_reform_score min = 0 max = 100 }
+		add_to_variable = { ms98_ukr_dm_v1 = 0.015 }
+		clamp_variable = { var = ms98_ukr_dm_v1 min = 0 max = 0.25 }
+		add_to_variable = { ms98_ukr_dm_v4 = 0.01 }
+		clamp_variable = { var = ms98_ukr_dm_v4 min = 0 max = 0.25 }
+		random_owned_controlled_state = { limit = { free_building_slots = { building = arms_factory size > 0 include_locked = yes } } add_extra_state_shared_building_slots = 2 add_building_construction = { type = arms_factory level = 1 instant_build = yes } }
+		ai_chance = { factor = 55 }
+	}
+	option = {
+		name = ms98_eflv.902.b
+		add_political_power = -25
+		add_stability = 0.03
+		add_to_variable = { ms98_domestic_reform_score = 14 }
+		clamp_variable = { var = ms98_domestic_reform_score min = 0 max = 100 }
+		add_to_variable = { ms98_ukr_dm_v2 = 0.015 }
+		clamp_variable = { var = ms98_ukr_dm_v2 min = 0 max = 0.25 }
+		add_popularity = { ideology = democratic popularity = 0.03 }
+		ai_chance = { factor = 35 }
+	}
+	option = {
+		name = ms98_eflv.902.c
+		add_political_power = 30
+		add_stability = 0.03
+		add_war_support = -0.01
+		add_to_variable = { ms98_domestic_reform_score = -5 }
+		clamp_variable = { var = ms98_domestic_reform_score min = 0 max = 100 }
+		add_to_variable = { ms98_ukr_dm_v2 = 0.01 }
+		clamp_variable = { var = ms98_ukr_dm_v2 min = 0 max = 0.25 }
+		random_owned_controlled_state = { limit = { free_building_slots = { building = industrial_complex size > 0 include_locked = yes } } add_extra_state_shared_building_slots = 2 add_building_construction = { type = industrial_complex level = 1 instant_build = yes } }
+		add_popularity = { ideology = neutrality popularity = 0.02 }
+		ai_chance = { factor = 35 }
+	}
+}
+country_event = {
+	id = ms98_eflv.903
+	title = ms98_eflv.903.t
+	desc = ms98_eflv.903.d
+	picture = GFX_report_event_ms98_reportfit_wext_20
+	is_triggered_only = yes
+	trigger = { tag = UKR }
+	option = {
+		name = ms98_eflv.903.a
+		add_political_power = -15
+		add_stability = 0.01
+		add_war_support = 0.01
+		air_experience = 18
+		add_to_variable = { ms98_ukr_ops_index = 6 }
+		clamp_variable = { var = ms98_ukr_ops_index min = 0 max = 100 }
+		add_to_variable = { ms98_domestic_reform_score = 12 }
+		clamp_variable = { var = ms98_domestic_reform_score min = 0 max = 100 }
+		add_to_variable = { ms98_ukr_dm_v2 = 0.01 }
+		clamp_variable = { var = ms98_ukr_dm_v2 min = 0 max = 0.25 }
+		add_to_variable = { ms98_ukr_dm_v3 = 0.015 }
+		clamp_variable = { var = ms98_ukr_dm_v3 min = 0 max = 0.25 }
+		random_owned_controlled_state = { limit = { free_building_slots = { building = industrial_complex size > 0 include_locked = yes } } add_extra_state_shared_building_slots = 2 add_building_construction = { type = industrial_complex level = 1 instant_build = yes } }
+		ai_chance = { factor = 55 }
+	}
+	option = {
+		name = ms98_eflv.903.b
+		add_political_power = -10
+		add_stability = 0.01
+		add_war_support = 0.03
+		navy_experience = 18
+		add_command_power = 5
+		add_to_variable = { ms98_ukr_ops_index = 6 }
+		clamp_variable = { var = ms98_ukr_ops_index min = 0 max = 100 }
+		add_to_variable = { ms98_domestic_reform_score = 4 }
+		clamp_variable = { var = ms98_domestic_reform_score min = 0 max = 100 }
+		add_to_variable = { ms98_ukr_dm_v4 = 0.015 }
+		clamp_variable = { var = ms98_ukr_dm_v4 min = 0 max = 0.25 }
+		random_owned_controlled_state = { limit = { is_coastal = yes free_building_slots = { building = dockyard size > 0 include_locked = yes } } add_extra_state_shared_building_slots = 2 add_building_construction = { type = dockyard level = 1 instant_build = yes } }
+		add_popularity = { ideology = neutrality popularity = 0.02 }
+		ai_chance = { factor = 35 }
+	}
+	option = {
+		name = ms98_eflv.903.c
+		add_political_power = 35
+		add_stability = 0.03
+		add_war_support = -0.02
+		add_to_variable = { ms98_domestic_reform_score = 6 }
+		clamp_variable = { var = ms98_domestic_reform_score min = 0 max = 100 }
+		add_to_variable = { ms98_ukr_dm_v2 = 0.015 }
+		clamp_variable = { var = ms98_ukr_dm_v2 min = 0 max = 0.25 }
+		random_owned_controlled_state = { limit = { free_building_slots = { building = industrial_complex size > 0 include_locked = yes } } add_extra_state_shared_building_slots = 2 add_building_construction = { type = industrial_complex level = 1 instant_build = yes } }
+		add_popularity = { ideology = social_democracy popularity = 0.02 }
+		ai_chance = { factor = 35 }
+	}
+}
+country_event = {
+	id = ms98_eflv.904
+	title = ms98_eflv.904.t
+	desc = ms98_eflv.904.d
+	picture = GFX_report_event_ms98_reportfit_wext_3
+	is_triggered_only = yes
+	trigger = { tag = UKR }
+	option = {
+		name = ms98_eflv.904.a
+		add_stability = 0.01
+		add_war_support = 0.02
+		army_experience = 18
+		add_command_power = 5
+		add_to_variable = { ms98_ukr_ops_index = 12 }
+		clamp_variable = { var = ms98_ukr_ops_index min = 0 max = 100 }
+		add_to_variable = { ms98_domestic_reform_score = 6 }
+		clamp_variable = { var = ms98_domestic_reform_score min = 0 max = 100 }
+		add_to_variable = { ms98_ukr_dm_v1 = 0.015 }
+		clamp_variable = { var = ms98_ukr_dm_v1 min = 0 max = 0.25 }
+		add_to_variable = { ms98_ukr_dm_v4 = 0.015 }
+		clamp_variable = { var = ms98_ukr_dm_v4 min = 0 max = 0.25 }
+		add_equipment_to_stockpile = { type = artillery_equipment amount = 50 producer = UKR }
+		add_equipment_to_stockpile = { type = motorized_equipment amount = 100 producer = UKR }
+		ms98_step_up_edu_law = yes
+		add_to_variable = { ms98_treasury = 35 }
+		ms98_econ_recalculate = yes
+		ai_chance = { factor = 55 }
+	}
+	option = {
+		name = ms98_eflv.904.b
+		add_stability = 0.01
+		add_war_support = 0.02
+		air_experience = 18
+		add_command_power = 10
+		add_to_variable = { ms98_ukr_ops_index = 10 }
+		clamp_variable = { var = ms98_ukr_ops_index min = 0 max = 100 }
+		add_to_variable = { ms98_domestic_reform_score = 10 }
+		clamp_variable = { var = ms98_domestic_reform_score min = 0 max = 100 }
+		add_to_variable = { ms98_ukr_dm_v2 = 0.01 }
+		clamp_variable = { var = ms98_ukr_dm_v2 min = 0 max = 0.25 }
+		add_to_variable = { ms98_ukr_dm_v3 = 0.015 }
+		clamp_variable = { var = ms98_ukr_dm_v3 min = 0 max = 0.25 }
+		add_equipment_to_stockpile = { type = support_equipment amount = 180 producer = UKR }
+		ms98_step_up_tradereg_law = yes
+		subtract_from_variable = { ms98_debt = 35 }
+		clamp_variable = { var = ms98_debt min = 0 }
+		ms98_econ_recalculate = yes
+		ai_chance = { factor = 35 }
+	}
+}
+country_event = {
+	id = ms98_eflv.905
+	title = ms98_eflv.905.t
+	desc = ms98_eflv.905.d
+	picture = GFX_report_event_ms98_reportfit_wext_7
+	is_triggered_only = yes
+	trigger = { tag = UKR }
+	option = {
+		name = ms98_eflv.905.a
+		add_stability = 0.01
+		add_war_support = 0.03
+		army_experience = 22
+		add_command_power = 15
+		add_to_variable = { ms98_ukr_ops_index = 10 }
+		clamp_variable = { var = ms98_ukr_ops_index min = 0 max = 100 }
+		add_to_variable = { ms98_domestic_reform_score = 5 }
+		clamp_variable = { var = ms98_domestic_reform_score min = 0 max = 100 }
+		add_to_variable = { ms98_ukr_dm_v1 = 0.015 }
+		clamp_variable = { var = ms98_ukr_dm_v1 min = 0 max = 0.25 }
+		add_to_variable = { ms98_ukr_dm_v4 = 0.01 }
+		clamp_variable = { var = ms98_ukr_dm_v4 min = 0 max = 0.25 }
+		add_equipment_to_stockpile = { type = artillery_equipment amount = 65 producer = UKR }
+		add_equipment_to_stockpile = { type = motorized_equipment amount = 150 producer = UKR }
+		add_manpower = 2500
+		ai_chance = { factor = 55 }
+	}
+	option = {
+		name = ms98_eflv.905.b
+		add_political_power = 10
+		add_stability = 0.01
+		add_war_support = 0.03
+		army_experience = 12
+		air_experience = 15
+		add_command_power = 15
+		add_to_variable = { ms98_ukr_ops_index = 8 }
+		clamp_variable = { var = ms98_ukr_ops_index min = 0 max = 100 }
+		add_to_variable = { ms98_domestic_reform_score = 4 }
+		clamp_variable = { var = ms98_domestic_reform_score min = 0 max = 100 }
+		add_to_variable = { ms98_ukr_dm_v3 = 0.015 }
+		clamp_variable = { var = ms98_ukr_dm_v3 min = 0 max = 0.25 }
+		add_to_variable = { ms98_ukr_dm_v4 = 0.005 }
+		clamp_variable = { var = ms98_ukr_dm_v4 min = 0 max = 0.25 }
+		add_equipment_to_stockpile = { type = infantry_equipment amount = 450 producer = UKR }
+		add_equipment_to_stockpile = { type = support_equipment amount = 200 producer = UKR }
+		add_manpower = 3500
+		ai_chance = { factor = 35 }
+	}
+}
+country_event = {
+	id = ms98_eflv.906
+	title = ms98_eflv.906.t
+	desc = ms98_eflv.906.d
+	picture = GFX_report_event_ms98_reportfit_news_rus_nato
+	is_triggered_only = yes
+	trigger = { tag = UKR }
+	option = {
+		name = ms98_eflv.906.a
+		add_political_power = 35
+		add_stability = 0.04
+		add_war_support = 0.02
+		add_to_variable = { ms98_ukr_ops_index = 8 }
+		clamp_variable = { var = ms98_ukr_ops_index min = 0 max = 100 }
+		add_to_variable = { ms98_domestic_reform_score = 14 }
+		clamp_variable = { var = ms98_domestic_reform_score min = 0 max = 100 }
+		add_to_variable = { ms98_ukr_dm_v1 = 0.02 }
+		clamp_variable = { var = ms98_ukr_dm_v1 min = 0 max = 0.25 }
+		add_to_variable = { ms98_ukr_dm_v2 = 0.015 }
+		clamp_variable = { var = ms98_ukr_dm_v2 min = 0 max = 0.25 }
+		random_owned_controlled_state = { limit = { free_building_slots = { building = industrial_complex size > 0 include_locked = yes } } add_extra_state_shared_building_slots = 2 add_building_construction = { type = industrial_complex level = 1 instant_build = yes } }
+		random_owned_controlled_state = { limit = { free_building_slots = { building = arms_factory size > 0 include_locked = yes } } add_extra_state_shared_building_slots = 2 add_building_construction = { type = arms_factory level = 1 instant_build = yes } }
+		random_owned_controlled_state = { limit = { is_coastal = yes free_building_slots = { building = dockyard size > 0 include_locked = yes } } add_extra_state_shared_building_slots = 2 add_building_construction = { type = dockyard level = 1 instant_build = yes } }
+		ms98_step_up_socsec_law = yes
+		ms98_step_up_health_law = yes
+		add_to_variable = { ms98_treasury = 60 }
+		ms98_econ_recalculate = yes
+		ai_chance = { factor = 55 }
+	}
+	option = {
+		name = ms98_eflv.906.b
+		add_political_power = 20
+		add_stability = 0.02
+		add_war_support = 0.05
+		army_experience = 18
+		navy_experience = 12
+		air_experience = 18
+		add_command_power = 20
+		add_to_variable = { ms98_ukr_ops_index = 15 }
+		clamp_variable = { var = ms98_ukr_ops_index min = 0 max = 100 }
+		add_to_variable = { ms98_domestic_reform_score = 8 }
+		clamp_variable = { var = ms98_domestic_reform_score min = 0 max = 100 }
+		add_to_variable = { ms98_ukr_dm_v3 = 0.02 }
+		clamp_variable = { var = ms98_ukr_dm_v3 min = 0 max = 0.25 }
+		add_to_variable = { ms98_ukr_dm_v4 = 0.015 }
+		clamp_variable = { var = ms98_ukr_dm_v4 min = 0 max = 0.25 }
+		add_manpower = 4000
+		ms98_step_up_rd_law = yes
+		ms98_step_up_pension_law = yes
+		add_to_variable = { ms98_treasury = 40 }
+		ms98_econ_recalculate = yes
+		ai_chance = { factor = 35 }
+	}
+}

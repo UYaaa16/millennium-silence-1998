@@ -1,0 +1,1840 @@
+# ==============================================================================
+# 9 EUROPEAN PLAYABLE COUNTRIES: EXCLUSIVE INTERACTIVE DECISION SYSTEMS (72)
+# ==============================================================================
+
+ms98_ger_ops_category = {
+	ms98_ger_ops_eastern_rail = {
+		icon = GFX_decision_generic_construction
+		available = { tag = GER }
+		cost = 40
+		days_remove = 45
+		fire_only_once = yes
+		remove_effect = {
+			random_owned_controlled_state = { limit = { free_building_slots = { building = infrastructure size > 0 include_locked = yes } } add_building_construction = { type = infrastructure level = 2 instant_build = yes } }
+			random_owned_controlled_state = { limit = { free_building_slots = { building = industrial_complex size > 1 include_locked = yes } } add_extra_state_shared_building_slots = 3 add_building_construction = { type = industrial_complex level = 2 instant_build = yes } }
+			random_owned_controlled_state = { limit = { free_building_slots = { building = ms98_economic_zone size > 0 include_locked = yes } } add_building_construction = { type = ms98_economic_zone level = 1 instant_build = yes } }
+			ms98_econ_recalculate = yes
+			add_to_variable = { ms98_ger_dm_v1 = 0.02 }
+			clamp_variable = { var = ms98_ger_dm_v1 min = 0 max = 0.25 }
+			add_to_variable = { ms98_ger_dm_v2 = 0.02 }
+			clamp_variable = { var = ms98_ger_dm_v2 min = 0 max = 0.25 }
+			add_to_variable = { ms98_ger_ops_prog = 1 }
+			add_to_variable = { ms98_ger_ops_index = 15 }
+			clamp_variable = { var = ms98_ger_ops_index min = 0 max = 100 }
+			add_to_variable = { ms98_domestic_reform_score = 8 }
+			clamp_variable = { var = ms98_domestic_reform_score min = 0 max = 100 }
+			if = { limit = { check_variable = { ms98_ger_ops_prog = 2 } NOT = { has_country_flag = ms98_ger_eflv4_fired } } set_country_flag = ms98_ger_eflv4_fired country_event = { id = ms98_eflv.104 days = 2 } }
+			if = { limit = { check_variable = { ms98_ger_ops_prog = 4 } } add_political_power = 100 add_stability = 0.06 }
+		}
+		ai_will_do = { factor = 85 }
+	}
+	ms98_ger_ops_ruhr_retool = {
+		icon = GFX_decision_generic_industry
+		available = { tag = GER }
+		cost = 45
+		days_remove = 50
+		fire_only_once = yes
+		remove_effect = {
+			51 = { add_extra_state_shared_building_slots = 3 add_building_construction = { type = arms_factory level = 2 instant_build = yes } }
+			army_experience = 30
+			add_to_variable = { ms98_ger_dm_v1 = 0.03 }
+			clamp_variable = { var = ms98_ger_dm_v1 min = 0 max = 0.25 }
+			add_to_variable = { ms98_ger_dm_v3 = 0.02 }
+			clamp_variable = { var = ms98_ger_dm_v3 min = 0 max = 0.25 }
+			add_to_variable = { ms98_ger_ops_prog = 1 }
+			add_to_variable = { ms98_ger_ops_index = 15 }
+			clamp_variable = { var = ms98_ger_ops_index min = 0 max = 100 }
+			add_to_variable = { ms98_domestic_reform_score = 8 }
+			clamp_variable = { var = ms98_domestic_reform_score min = 0 max = 100 }
+			if = { limit = { check_variable = { ms98_ger_ops_prog = 2 } NOT = { has_country_flag = ms98_ger_eflv4_fired } } set_country_flag = ms98_ger_eflv4_fired country_event = { id = ms98_eflv.104 days = 2 } }
+			if = { limit = { check_variable = { ms98_ger_ops_prog = 4 } } add_political_power = 100 add_stability = 0.06 }
+		}
+		ai_will_do = { factor = 85 }
+	}
+	ms98_ger_ops_bundeswehr_c4i = {
+		icon = GFX_decision_generic_research
+		available = { tag = GER }
+		cost = 45
+		days_remove = 45
+		fire_only_once = yes
+		remove_effect = {
+			army_experience = 30
+			air_experience = 25
+			add_command_power = 40
+			add_equipment_to_stockpile = { type = support_equipment amount = 350 producer = GER }
+			add_to_variable = { ms98_ger_dm_v3 = 0.02 }
+			clamp_variable = { var = ms98_ger_dm_v3 min = 0 max = 0.25 }
+			add_to_variable = { ms98_ger_dm_v4 = 0.03 }
+			clamp_variable = { var = ms98_ger_dm_v4 min = 0 max = 0.25 }
+			add_to_variable = { ms98_ger_ops_prog = 1 }
+			add_to_variable = { ms98_ger_ops_index = 15 }
+			clamp_variable = { var = ms98_ger_ops_index min = 0 max = 100 }
+			add_to_variable = { ms98_domestic_reform_score = 8 }
+			clamp_variable = { var = ms98_domestic_reform_score min = 0 max = 100 }
+			if = { limit = { check_variable = { ms98_ger_ops_prog = 2 } NOT = { has_country_flag = ms98_ger_eflv4_fired } } set_country_flag = ms98_ger_eflv4_fired country_event = { id = ms98_eflv.104 days = 2 } }
+			if = { limit = { check_variable = { ms98_ger_ops_prog = 4 } } add_political_power = 100 add_stability = 0.06 }
+		}
+		ai_will_do = { factor = 85 }
+	}
+	ms98_ger_ops_frankfurt_bond = {
+		icon = GFX_decision_generic_political_discourse
+		available = { tag = GER }
+		cost = 35
+		days_remove = 40
+		fire_only_once = yes
+		remove_effect = {
+			add_stability = 0.06
+			add_political_power = 80
+			ms98_step_up_corruption_law = yes
+			add_to_variable = { ms98_treasury = 45 }
+			ms98_econ_recalculate = yes
+			add_to_variable = { ms98_ger_dm_v1 = 0.02 }
+			clamp_variable = { var = ms98_ger_dm_v1 min = 0 max = 0.25 }
+			add_to_variable = { ms98_ger_dm_v2 = 0.03 }
+			clamp_variable = { var = ms98_ger_dm_v2 min = 0 max = 0.25 }
+			add_to_variable = { ms98_ger_ops_prog = 1 }
+			add_to_variable = { ms98_ger_ops_index = 15 }
+			clamp_variable = { var = ms98_ger_ops_index min = 0 max = 100 }
+			add_to_variable = { ms98_domestic_reform_score = 8 }
+			clamp_variable = { var = ms98_domestic_reform_score min = 0 max = 100 }
+			if = { limit = { check_variable = { ms98_ger_ops_prog = 2 } NOT = { has_country_flag = ms98_ger_eflv4_fired } } set_country_flag = ms98_ger_eflv4_fired country_event = { id = ms98_eflv.104 days = 2 } }
+			if = { limit = { check_variable = { ms98_ger_ops_prog = 4 } } add_political_power = 100 add_stability = 0.06 }
+		}
+		ai_will_do = { factor = 85 }
+	}
+	ms98_ger_ops_mittelstand_export = {
+		icon = GFX_decision_generic_industry
+		available = { tag = GER }
+		cost = 35
+		days_remove = 45
+		days_re_enable = 180
+		remove_effect = {
+			add_political_power = 45
+			add_stability = 0.02
+			add_fuel = 15000
+			add_to_variable = { ms98_treasury = 30 }
+			ms98_econ_recalculate = yes
+			add_to_variable = { ms98_ger_dm_v1 = 0.01 }
+			clamp_variable = { var = ms98_ger_dm_v1 min = 0 max = 0.25 }
+			add_to_variable = { ms98_ger_dm_v2 = 0.01 }
+			clamp_variable = { var = ms98_ger_dm_v2 min = 0 max = 0.25 }
+			add_to_variable = { ms98_ger_ops_index = 8 }
+			clamp_variable = { var = ms98_ger_ops_index min = 0 max = 100 }
+			add_to_variable = { ms98_domestic_reform_score = 3 }
+			clamp_variable = { var = ms98_domestic_reform_score min = 0 max = 100 }
+		}
+		ai_will_do = { factor = 35 }
+	}
+	ms98_ger_ops_panzer_exercise = {
+		icon = GFX_decision_generic_army_support
+		available = { tag = GER }
+		cost = 40
+		days_remove = 45
+		days_re_enable = 180
+		remove_effect = {
+			army_experience = 25
+			add_equipment_to_stockpile = { type = artillery_equipment amount = 180 producer = GER }
+			add_equipment_to_stockpile = { type = motorized_equipment amount = 200 producer = GER }
+			add_to_variable = { ms98_ger_dm_v3 = 0.015 }
+			clamp_variable = { var = ms98_ger_dm_v3 min = 0 max = 0.25 }
+			add_to_variable = { ms98_ger_dm_v4 = 0.01 }
+			clamp_variable = { var = ms98_ger_dm_v4 min = 0 max = 0.25 }
+			add_to_variable = { ms98_ger_ops_index = 8 }
+			clamp_variable = { var = ms98_ger_ops_index min = 0 max = 100 }
+			add_to_variable = { ms98_domestic_reform_score = 3 }
+			clamp_variable = { var = ms98_domestic_reform_score min = 0 max = 100 }
+		}
+		ai_will_do = { factor = 35 }
+	}
+	ms98_ger_ops_elite_ksk_puma = {
+		icon = GFX_decision_generic_tank
+		available = { tag = GER check_variable = { ms98_ger_ops_prog > 1 } }
+		cost = 65
+		days_remove = 60
+		fire_only_once = yes
+		remove_effect = {
+			army_experience = 45
+			add_command_power = 50
+			add_equipment_to_stockpile = { type = infantry_equipment amount = 4000 producer = GER }
+			add_equipment_to_stockpile = { type = artillery_equipment amount = 320 producer = GER }
+			add_equipment_to_stockpile = { type = support_equipment amount = 400 producer = GER }
+			add_doctrine_cost_reduction = { name = ms98_ger_ops_elite_ksk_puma cost_reduction = 0.5 uses = 1 category = land_doctrine }
+			add_to_variable = { ms98_ger_dm_v1 = 0.02 }
+			clamp_variable = { var = ms98_ger_dm_v1 min = 0 max = 0.25 }
+			add_to_variable = { ms98_ger_dm_v2 = 0.02 }
+			clamp_variable = { var = ms98_ger_dm_v2 min = 0 max = 0.25 }
+			add_to_variable = { ms98_ger_dm_v3 = 0.04 }
+			clamp_variable = { var = ms98_ger_dm_v3 min = 0 max = 0.25 }
+			add_to_variable = { ms98_ger_dm_v4 = 0.04 }
+			clamp_variable = { var = ms98_ger_dm_v4 min = 0 max = 0.25 }
+			add_to_variable = { ms98_ger_ops_index = 18 }
+			clamp_variable = { var = ms98_ger_ops_index min = 0 max = 100 }
+			country_event = { id = ms98_eflv.105 days = 2 }
+		}
+		ai_will_do = { factor = 90 }
+	}
+	ms98_ger_ops_capstone_rhine = {
+		icon = GFX_decision_generic_nationalism
+		available = { tag = GER check_variable = { ms98_ger_ops_prog > 3 } check_variable = { ms98_ger_ops_index > 59 } }
+		cost = 80
+		days_remove = 60
+		fire_only_once = yes
+		remove_effect = {
+			add_political_power = 120
+			add_stability = 0.10
+			add_war_support = 0.08
+			ms98_step_up_rd_law = yes
+			ms98_step_up_corruption_law = yes
+			add_to_variable = { ms98_treasury = 100 }
+			subtract_from_variable = { ms98_debt = 60 }
+			clamp_variable = { var = ms98_debt min = 0 }
+			ms98_econ_recalculate = yes
+			add_to_variable = { ms98_ger_dm_v1 = 0.04 }
+			clamp_variable = { var = ms98_ger_dm_v1 min = 0 max = 0.25 }
+			add_to_variable = { ms98_ger_dm_v2 = 0.04 }
+			clamp_variable = { var = ms98_ger_dm_v2 min = 0 max = 0.25 }
+			add_to_variable = { ms98_ger_dm_v3 = 0.04 }
+			clamp_variable = { var = ms98_ger_dm_v3 min = 0 max = 0.25 }
+			add_to_variable = { ms98_ger_dm_v4 = 0.04 }
+			clamp_variable = { var = ms98_ger_dm_v4 min = 0 max = 0.25 }
+			add_to_variable = { ms98_ger_ops_index = 25 }
+			clamp_variable = { var = ms98_ger_ops_index min = 0 max = 100 }
+			country_event = { id = ms98_eflv.106 days = 2 }
+		}
+		ai_will_do = { factor = 100 }
+	}
+}
+
+ms98_fra_ops_category = {
+	ms98_fra_ops_cdg_trials = {
+		icon = GFX_decision_generic_naval
+		available = { tag = FRA }
+		cost = 45
+		days_remove = 50
+		fire_only_once = yes
+		remove_effect = {
+			random_owned_controlled_state = { limit = { is_coastal = yes free_building_slots = { building = dockyard size > 0 include_locked = yes } } add_extra_state_shared_building_slots = 3 add_building_construction = { type = dockyard level = 2 instant_build = yes } }
+			navy_experience = 35
+			air_experience = 20
+			random_owned_controlled_state = { limit = { is_coastal = yes free_building_slots = { building = ms98_free_trade_port size > 0 include_locked = yes } } add_building_construction = { type = ms98_free_trade_port level = 1 instant_build = yes } }
+			ms98_econ_recalculate = yes
+			add_to_variable = { ms98_fra_dm_v1 = 0.02 }
+			clamp_variable = { var = ms98_fra_dm_v1 min = 0 max = 0.25 }
+			add_to_variable = { ms98_fra_dm_v2 = 0.02 }
+			clamp_variable = { var = ms98_fra_dm_v2 min = 0 max = 0.25 }
+			add_to_variable = { ms98_fra_dm_v3 = 0.04 }
+			clamp_variable = { var = ms98_fra_dm_v3 min = 0 max = 0.25 }
+			add_to_variable = { ms98_fra_ops_prog = 1 }
+			add_to_variable = { ms98_fra_ops_index = 15 }
+			clamp_variable = { var = ms98_fra_ops_index min = 0 max = 100 }
+			add_to_variable = { ms98_domestic_reform_score = 8 }
+			clamp_variable = { var = ms98_domestic_reform_score min = 0 max = 100 }
+			if = { limit = { check_variable = { ms98_fra_ops_prog = 2 } NOT = { has_country_flag = ms98_fra_eflv4_fired } } set_country_flag = ms98_fra_eflv4_fired country_event = { id = ms98_eflv.204 days = 2 } }
+			if = { limit = { check_variable = { ms98_fra_ops_prog = 4 } } add_political_power = 100 add_stability = 0.06 }
+		}
+		ai_will_do = { factor = 85 }
+	}
+	ms98_fra_ops_dga_modernization = {
+		icon = GFX_decision_generic_industry
+		available = { tag = FRA }
+		cost = 45
+		days_remove = 45
+		fire_only_once = yes
+		remove_effect = {
+			add_equipment_to_stockpile = { type = infantry_equipment amount = 3500 producer = FRA }
+			add_equipment_to_stockpile = { type = artillery_equipment amount = 220 producer = FRA }
+			add_equipment_to_stockpile = { type = support_equipment amount = 350 producer = FRA }
+			army_experience = 25
+			add_to_variable = { ms98_fra_dm_v1 = 0.03 }
+			clamp_variable = { var = ms98_fra_dm_v1 min = 0 max = 0.25 }
+			add_to_variable = { ms98_fra_dm_v2 = 0.01 }
+			clamp_variable = { var = ms98_fra_dm_v2 min = 0 max = 0.25 }
+			add_to_variable = { ms98_fra_ops_prog = 1 }
+			add_to_variable = { ms98_fra_ops_index = 15 }
+			clamp_variable = { var = ms98_fra_ops_index min = 0 max = 100 }
+			add_to_variable = { ms98_domestic_reform_score = 8 }
+			clamp_variable = { var = ms98_domestic_reform_score min = 0 max = 100 }
+			if = { limit = { check_variable = { ms98_fra_ops_prog = 2 } NOT = { has_country_flag = ms98_fra_eflv4_fired } } set_country_flag = ms98_fra_eflv4_fired country_event = { id = ms98_eflv.204 days = 2 } }
+			if = { limit = { check_variable = { ms98_fra_ops_prog = 4 } } add_political_power = 100 add_stability = 0.06 }
+		}
+		ai_will_do = { factor = 85 }
+	}
+	ms98_fra_ops_tgv_corridor = {
+		icon = GFX_decision_generic_construction
+		available = { tag = FRA }
+		cost = 40
+		days_remove = 45
+		fire_only_once = yes
+		remove_effect = {
+			16 = { add_extra_state_shared_building_slots = 3 add_building_construction = { type = industrial_complex level = 2 instant_build = yes } if = { limit = { free_building_slots = { building = infrastructure size > 0 } } add_building_construction = { type = infrastructure level = 2 instant_build = yes } } }
+			add_to_variable = { ms98_fra_dm_v1 = 0.03 }
+			clamp_variable = { var = ms98_fra_dm_v1 min = 0 max = 0.25 }
+			add_to_variable = { ms98_fra_dm_v4 = 0.02 }
+			clamp_variable = { var = ms98_fra_dm_v4 min = 0 max = 0.25 }
+			add_to_variable = { ms98_fra_ops_prog = 1 }
+			add_to_variable = { ms98_fra_ops_index = 15 }
+			clamp_variable = { var = ms98_fra_ops_index min = 0 max = 100 }
+			add_to_variable = { ms98_domestic_reform_score = 8 }
+			clamp_variable = { var = ms98_domestic_reform_score min = 0 max = 100 }
+			if = { limit = { check_variable = { ms98_fra_ops_prog = 2 } NOT = { has_country_flag = ms98_fra_eflv4_fired } } set_country_flag = ms98_fra_eflv4_fired country_event = { id = ms98_eflv.204 days = 2 } }
+			if = { limit = { check_variable = { ms98_fra_ops_prog = 4 } } add_political_power = 100 add_stability = 0.06 }
+		}
+		ai_will_do = { factor = 85 }
+	}
+	ms98_fra_ops_elysee_charter = {
+		icon = GFX_decision_generic_political_discourse
+		available = { tag = FRA }
+		cost = 35
+		days_remove = 40
+		fire_only_once = yes
+		remove_effect = {
+			add_political_power = 90
+			add_stability = 0.06
+			ms98_step_up_corruption_law = yes
+			add_to_variable = { ms98_treasury = 45 }
+			ms98_econ_recalculate = yes
+			add_to_variable = { ms98_fra_dm_v4 = 0.04 }
+			clamp_variable = { var = ms98_fra_dm_v4 min = 0 max = 0.25 }
+			add_to_variable = { ms98_fra_ops_prog = 1 }
+			add_to_variable = { ms98_fra_ops_index = 15 }
+			clamp_variable = { var = ms98_fra_ops_index min = 0 max = 100 }
+			add_to_variable = { ms98_domestic_reform_score = 8 }
+			clamp_variable = { var = ms98_domestic_reform_score min = 0 max = 100 }
+			if = { limit = { check_variable = { ms98_fra_ops_prog = 2 } NOT = { has_country_flag = ms98_fra_eflv4_fired } } set_country_flag = ms98_fra_eflv4_fired country_event = { id = ms98_eflv.204 days = 2 } }
+			if = { limit = { check_variable = { ms98_fra_ops_prog = 4 } } add_political_power = 100 add_stability = 0.06 }
+		}
+		ai_will_do = { factor = 85 }
+	}
+	ms98_fra_ops_ariane_export = {
+		icon = GFX_decision_generic_research
+		available = { tag = FRA }
+		cost = 35
+		days_remove = 45
+		days_re_enable = 180
+		remove_effect = {
+			add_political_power = 45
+			air_experience = 20
+			add_fuel = 15000
+			add_to_variable = { ms98_treasury = 30 }
+			ms98_econ_recalculate = yes
+			add_to_variable = { ms98_fra_dm_v1 = 0.01 }
+			clamp_variable = { var = ms98_fra_dm_v1 min = 0 max = 0.25 }
+			add_to_variable = { ms98_fra_dm_v2 = 0.015 }
+			clamp_variable = { var = ms98_fra_dm_v2 min = 0 max = 0.25 }
+			add_to_variable = { ms98_fra_dm_v4 = 0.01 }
+			clamp_variable = { var = ms98_fra_dm_v4 min = 0 max = 0.25 }
+			add_to_variable = { ms98_fra_ops_index = 8 }
+			clamp_variable = { var = ms98_fra_ops_index min = 0 max = 100 }
+			add_to_variable = { ms98_domestic_reform_score = 3 }
+			clamp_variable = { var = ms98_domestic_reform_score min = 0 max = 100 }
+		}
+		ai_will_do = { factor = 35 }
+	}
+	ms98_fra_ops_francophone_levy = {
+		icon = GFX_decision_generic_army_support
+		available = { tag = FRA }
+		cost = 40
+		days_remove = 45
+		days_re_enable = 180
+		remove_effect = {
+			navy_experience = 20
+			add_equipment_to_stockpile = { type = convoy amount = 50 producer = FRA }
+			add_manpower = 30000
+			add_to_variable = { ms98_fra_dm_v2 = 0.01 }
+			clamp_variable = { var = ms98_fra_dm_v2 min = 0 max = 0.25 }
+			add_to_variable = { ms98_fra_dm_v3 = 0.015 }
+			clamp_variable = { var = ms98_fra_dm_v3 min = 0 max = 0.25 }
+			add_to_variable = { ms98_fra_ops_index = 8 }
+			clamp_variable = { var = ms98_fra_ops_index min = 0 max = 100 }
+			add_to_variable = { ms98_domestic_reform_score = 3 }
+			clamp_variable = { var = ms98_domestic_reform_score min = 0 max = 100 }
+		}
+		ai_will_do = { factor = 35 }
+	}
+	ms98_fra_ops_elite_rafale_cdg = {
+		icon = GFX_decision_generic_air
+		available = { tag = FRA check_variable = { ms98_fra_ops_prog > 1 } }
+		cost = 65
+		days_remove = 60
+		fire_only_once = yes
+		remove_effect = {
+			air_experience = 45
+			navy_experience = 30
+			add_command_power = 50
+			add_equipment_to_stockpile = { type = motorized_equipment amount = 350 producer = FRA }
+			add_equipment_to_stockpile = { type = anti_air_equipment amount = 260 producer = FRA }
+			add_doctrine_cost_reduction = { name = ms98_fra_ops_elite_rafale_cdg cost_reduction = 0.5 uses = 1 category = air_doctrine }
+			add_to_variable = { ms98_fra_dm_v1 = 0.02 }
+			clamp_variable = { var = ms98_fra_dm_v1 min = 0 max = 0.25 }
+			add_to_variable = { ms98_fra_dm_v2 = 0.04 }
+			clamp_variable = { var = ms98_fra_dm_v2 min = 0 max = 0.25 }
+			add_to_variable = { ms98_fra_dm_v3 = 0.03 }
+			clamp_variable = { var = ms98_fra_dm_v3 min = 0 max = 0.25 }
+			add_to_variable = { ms98_fra_dm_v4 = 0.02 }
+			clamp_variable = { var = ms98_fra_dm_v4 min = 0 max = 0.25 }
+			add_to_variable = { ms98_fra_ops_index = 18 }
+			clamp_variable = { var = ms98_fra_ops_index min = 0 max = 100 }
+			country_event = { id = ms98_eflv.205 days = 2 }
+		}
+		ai_will_do = { factor = 90 }
+	}
+	ms98_fra_ops_capstone_hexagone = {
+		icon = GFX_decision_generic_nationalism
+		available = { tag = FRA check_variable = { ms98_fra_ops_prog > 3 } check_variable = { ms98_fra_ops_index > 59 } }
+		cost = 80
+		days_remove = 60
+		fire_only_once = yes
+		remove_effect = {
+			add_political_power = 120
+			add_stability = 0.10
+			add_war_support = 0.08
+			ms98_step_up_rd_law = yes
+			ms98_step_up_corruption_law = yes
+			add_to_variable = { ms98_treasury = 100 }
+			subtract_from_variable = { ms98_debt = 60 }
+			clamp_variable = { var = ms98_debt min = 0 }
+			ms98_econ_recalculate = yes
+			add_to_variable = { ms98_fra_dm_v1 = 0.04 }
+			clamp_variable = { var = ms98_fra_dm_v1 min = 0 max = 0.25 }
+			add_to_variable = { ms98_fra_dm_v2 = 0.04 }
+			clamp_variable = { var = ms98_fra_dm_v2 min = 0 max = 0.25 }
+			add_to_variable = { ms98_fra_dm_v3 = 0.04 }
+			clamp_variable = { var = ms98_fra_dm_v3 min = 0 max = 0.25 }
+			add_to_variable = { ms98_fra_dm_v4 = 0.04 }
+			clamp_variable = { var = ms98_fra_dm_v4 min = 0 max = 0.25 }
+			add_to_variable = { ms98_fra_ops_index = 25 }
+			clamp_variable = { var = ms98_fra_ops_index min = 0 max = 100 }
+			country_event = { id = ms98_eflv.206 days = 2 }
+		}
+		ai_will_do = { factor = 100 }
+	}
+}
+
+ms98_eng_ops_category = {
+	ms98_eng_ops_carrier_blueprint = {
+		icon = GFX_decision_generic_naval
+		available = { tag = ENG }
+		cost = 45
+		days_remove = 50
+		fire_only_once = yes
+		remove_effect = {
+			126 = { add_extra_state_shared_building_slots = 3 add_building_construction = { type = dockyard level = 3 instant_build = yes } }
+			navy_experience = 40
+			random_owned_controlled_state = { limit = { is_coastal = yes free_building_slots = { building = ms98_free_trade_port size > 0 include_locked = yes } } add_building_construction = { type = ms98_free_trade_port level = 1 instant_build = yes } }
+			ms98_econ_recalculate = yes
+			add_to_variable = { ms98_eng_dm_v1 = 0.05 }
+			clamp_variable = { var = ms98_eng_dm_v1 min = 0 max = 0.25 }
+			add_to_variable = { ms98_eng_dm_v2 = 0.03 }
+			clamp_variable = { var = ms98_eng_dm_v2 min = 0 max = 0.25 }
+			add_to_variable = { ms98_eng_ops_prog = 1 }
+			add_to_variable = { ms98_eng_ops_index = 15 }
+			clamp_variable = { var = ms98_eng_ops_index min = 0 max = 100 }
+			add_to_variable = { ms98_domestic_reform_score = 8 }
+			clamp_variable = { var = ms98_domestic_reform_score min = 0 max = 100 }
+			if = { limit = { check_variable = { ms98_eng_ops_prog = 2 } NOT = { has_country_flag = ms98_eng_eflv4_fired } } set_country_flag = ms98_eng_eflv4_fired country_event = { id = ms98_eflv.304 days = 2 } }
+			if = { limit = { check_variable = { ms98_eng_ops_prog = 4 } } add_political_power = 100 add_stability = 0.06 }
+		}
+		ai_will_do = { factor = 85 }
+	}
+	ms98_eng_ops_city_liquidity = {
+		icon = GFX_decision_generic_political_discourse
+		available = { tag = ENG }
+		cost = 35
+		days_remove = 40
+		fire_only_once = yes
+		remove_effect = {
+			add_political_power = 90
+			add_stability = 0.05
+			add_to_variable = { ms98_eng_dm_v3 = 0.02 }
+			clamp_variable = { var = ms98_eng_dm_v3 min = 0 max = 0.25 }
+			add_to_variable = { ms98_eng_dm_v4 = -0.02 }
+			clamp_variable = { var = ms98_eng_dm_v4 min = -0.15 max = 0 }
+			add_to_variable = { ms98_eng_ops_prog = 1 }
+			add_to_variable = { ms98_eng_ops_index = 15 }
+			clamp_variable = { var = ms98_eng_ops_index min = 0 max = 100 }
+			add_to_variable = { ms98_domestic_reform_score = 8 }
+			clamp_variable = { var = ms98_domestic_reform_score min = 0 max = 100 }
+			if = { limit = { check_variable = { ms98_eng_ops_prog = 2 } NOT = { has_country_flag = ms98_eng_eflv4_fired } } set_country_flag = ms98_eng_eflv4_fired country_event = { id = ms98_eflv.304 days = 2 } }
+			if = { limit = { check_variable = { ms98_eng_ops_prog = 4 } } add_political_power = 100 add_stability = 0.06 }
+		}
+		ai_will_do = { factor = 85 }
+	}
+	ms98_eng_ops_bae_integration = {
+		icon = GFX_decision_generic_industry
+		available = { tag = ENG }
+		cost = 45
+		days_remove = 45
+		fire_only_once = yes
+		remove_effect = {
+			128 = { add_extra_state_shared_building_slots = 3 add_building_construction = { type = arms_factory level = 2 instant_build = yes } }
+			air_experience = 30
+			add_to_variable = { ms98_eng_dm_v1 = 0.02 }
+			clamp_variable = { var = ms98_eng_dm_v1 min = 0 max = 0.25 }
+			add_to_variable = { ms98_eng_dm_v2 = 0.02 }
+			clamp_variable = { var = ms98_eng_dm_v2 min = 0 max = 0.25 }
+			add_to_variable = { ms98_eng_dm_v3 = 0.03 }
+			clamp_variable = { var = ms98_eng_dm_v3 min = 0 max = 0.25 }
+			add_to_variable = { ms98_eng_ops_prog = 1 }
+			add_to_variable = { ms98_eng_ops_index = 15 }
+			clamp_variable = { var = ms98_eng_ops_index min = 0 max = 100 }
+			add_to_variable = { ms98_domestic_reform_score = 8 }
+			clamp_variable = { var = ms98_domestic_reform_score min = 0 max = 100 }
+			if = { limit = { check_variable = { ms98_eng_ops_prog = 2 } NOT = { has_country_flag = ms98_eng_eflv4_fired } } set_country_flag = ms98_eng_eflv4_fired country_event = { id = ms98_eflv.304 days = 2 } }
+			if = { limit = { check_variable = { ms98_eng_ops_prog = 4 } } add_political_power = 100 add_stability = 0.06 }
+		}
+		ai_will_do = { factor = 85 }
+	}
+	ms98_eng_ops_ulster_policing = {
+		icon = GFX_decision_generic_army_support
+		available = { tag = ENG }
+		cost = 35
+		days_remove = 40
+		fire_only_once = yes
+		remove_effect = {
+			add_stability = 0.06
+			add_command_power = 40
+			army_experience = 25
+			ms98_step_up_corruption_law = yes
+			add_to_variable = { ms98_treasury = 45 }
+			ms98_econ_recalculate = yes
+			add_to_variable = { ms98_eng_dm_v2 = 0.02 }
+			clamp_variable = { var = ms98_eng_dm_v2 min = 0 max = 0.25 }
+			add_to_variable = { ms98_eng_dm_v4 = -0.015 }
+			clamp_variable = { var = ms98_eng_dm_v4 min = -0.15 max = 0 }
+			add_to_variable = { ms98_eng_ops_prog = 1 }
+			add_to_variable = { ms98_eng_ops_index = 15 }
+			clamp_variable = { var = ms98_eng_ops_index min = 0 max = 100 }
+			add_to_variable = { ms98_domestic_reform_score = 8 }
+			clamp_variable = { var = ms98_domestic_reform_score min = 0 max = 100 }
+			if = { limit = { check_variable = { ms98_eng_ops_prog = 2 } NOT = { has_country_flag = ms98_eng_eflv4_fired } } set_country_flag = ms98_eng_eflv4_fired country_event = { id = ms98_eflv.304 days = 2 } }
+			if = { limit = { check_variable = { ms98_eng_ops_prog = 4 } } add_political_power = 100 add_stability = 0.06 }
+		}
+		ai_will_do = { factor = 85 }
+	}
+	ms98_eng_ops_commonwealth_trade = {
+		icon = GFX_decision_generic_political_discourse
+		available = { tag = ENG }
+		cost = 35
+		days_remove = 45
+		days_re_enable = 180
+		remove_effect = {
+			add_equipment_to_stockpile = { type = convoy amount = 60 producer = ENG }
+			add_political_power = 45
+			add_to_variable = { ms98_treasury = 30 }
+			ms98_econ_recalculate = yes
+			add_to_variable = { ms98_eng_dm_v1 = 0.015 }
+			clamp_variable = { var = ms98_eng_dm_v1 min = 0 max = 0.25 }
+			add_to_variable = { ms98_eng_dm_v3 = 0.01 }
+			clamp_variable = { var = ms98_eng_dm_v3 min = 0 max = 0.25 }
+			add_to_variable = { ms98_eng_dm_v4 = -0.005 }
+			clamp_variable = { var = ms98_eng_dm_v4 min = -0.15 max = 0 }
+			add_to_variable = { ms98_eng_ops_index = 8 }
+			clamp_variable = { var = ms98_eng_ops_index min = 0 max = 100 }
+			add_to_variable = { ms98_domestic_reform_score = 3 }
+			clamp_variable = { var = ms98_domestic_reform_score min = 0 max = 100 }
+		}
+		ai_will_do = { factor = 35 }
+	}
+	ms98_eng_ops_five_eyes_drill = {
+		icon = GFX_decision_generic_research
+		available = { tag = ENG }
+		cost = 40
+		days_remove = 45
+		days_re_enable = 180
+		remove_effect = {
+			navy_experience = 25
+			air_experience = 20
+			add_command_power = 25
+			add_to_variable = { ms98_eng_dm_v2 = 0.015 }
+			clamp_variable = { var = ms98_eng_dm_v2 min = 0 max = 0.25 }
+			add_to_variable = { ms98_eng_dm_v3 = 0.01 }
+			clamp_variable = { var = ms98_eng_dm_v3 min = 0 max = 0.25 }
+			add_to_variable = { ms98_eng_ops_index = 8 }
+			clamp_variable = { var = ms98_eng_ops_index min = 0 max = 100 }
+			add_to_variable = { ms98_domestic_reform_score = 3 }
+			clamp_variable = { var = ms98_domestic_reform_score min = 0 max = 100 }
+		}
+		ai_will_do = { factor = 35 }
+	}
+	ms98_eng_ops_elite_sas_fleet = {
+		icon = GFX_decision_generic_tank
+		available = { tag = ENG check_variable = { ms98_eng_ops_prog > 1 } }
+		cost = 65
+		days_remove = 60
+		fire_only_once = yes
+		remove_effect = {
+			navy_experience = 40
+			army_experience = 35
+			add_equipment_to_stockpile = { type = infantry_equipment amount = 3500 producer = ENG }
+			add_equipment_to_stockpile = { type = support_equipment amount = 450 producer = ENG }
+			add_equipment_to_stockpile = { type = anti_air_equipment amount = 250 producer = ENG }
+			add_doctrine_cost_reduction = { name = ms98_eng_ops_elite_sas_fleet cost_reduction = 0.5 uses = 1 category = naval_doctrine }
+			add_to_variable = { ms98_eng_dm_v1 = 0.04 }
+			clamp_variable = { var = ms98_eng_dm_v1 min = 0 max = 0.25 }
+			add_to_variable = { ms98_eng_dm_v2 = 0.04 }
+			clamp_variable = { var = ms98_eng_dm_v2 min = 0 max = 0.25 }
+			add_to_variable = { ms98_eng_dm_v3 = 0.02 }
+			clamp_variable = { var = ms98_eng_dm_v3 min = 0 max = 0.25 }
+			add_to_variable = { ms98_eng_dm_v4 = -0.015 }
+			clamp_variable = { var = ms98_eng_dm_v4 min = -0.15 max = 0 }
+			add_to_variable = { ms98_eng_ops_index = 18 }
+			clamp_variable = { var = ms98_eng_ops_index min = 0 max = 100 }
+			country_event = { id = ms98_eflv.305 days = 2 }
+		}
+		ai_will_do = { factor = 90 }
+	}
+	ms98_eng_ops_capstone_global = {
+		icon = GFX_decision_generic_nationalism
+		available = { tag = ENG check_variable = { ms98_eng_ops_prog > 3 } check_variable = { ms98_eng_ops_index > 59 } }
+		cost = 80
+		days_remove = 60
+		fire_only_once = yes
+		remove_effect = {
+			add_political_power = 120
+			add_stability = 0.10
+			add_war_support = 0.08
+			ms98_step_up_rd_law = yes
+			ms98_step_up_corruption_law = yes
+			add_to_variable = { ms98_treasury = 100 }
+			subtract_from_variable = { ms98_debt = 60 }
+			clamp_variable = { var = ms98_debt min = 0 }
+			ms98_econ_recalculate = yes
+			add_to_variable = { ms98_eng_dm_v1 = 0.05 }
+			clamp_variable = { var = ms98_eng_dm_v1 min = 0 max = 0.25 }
+			add_to_variable = { ms98_eng_dm_v2 = 0.04 }
+			clamp_variable = { var = ms98_eng_dm_v2 min = 0 max = 0.25 }
+			add_to_variable = { ms98_eng_dm_v3 = 0.04 }
+			clamp_variable = { var = ms98_eng_dm_v3 min = 0 max = 0.25 }
+			add_to_variable = { ms98_eng_dm_v4 = -0.02 }
+			clamp_variable = { var = ms98_eng_dm_v4 min = -0.15 max = 0 }
+			add_to_variable = { ms98_eng_ops_index = 25 }
+			clamp_variable = { var = ms98_eng_ops_index min = 0 max = 100 }
+			country_event = { id = ms98_eflv.306 days = 2 }
+		}
+		ai_will_do = { factor = 100 }
+	}
+}
+
+ms98_ita_ops_category = {
+	ms98_ita_ops_clean_south = {
+		icon = GFX_decision_generic_political_discourse
+		available = { tag = ITA }
+		cost = 40
+		days_remove = 45
+		fire_only_once = yes
+		remove_effect = {
+			117 = { add_extra_state_shared_building_slots = 3 add_building_construction = { type = industrial_complex level = 2 instant_build = yes } }
+			add_stability = 0.05
+			random_owned_controlled_state = { limit = { free_building_slots = { building = ms98_economic_zone size > 0 include_locked = yes } } add_building_construction = { type = ms98_economic_zone level = 1 instant_build = yes } }
+			ms98_econ_recalculate = yes
+			ms98_step_up_corruption_law = yes
+			add_to_variable = { ms98_treasury = 45 }
+			ms98_econ_recalculate = yes
+			add_to_variable = { ms98_ita_dm_v1 = 0.02 }
+			clamp_variable = { var = ms98_ita_dm_v1 min = 0 max = 0.25 }
+			add_to_variable = { ms98_ita_dm_v3 = 0.04 }
+			clamp_variable = { var = ms98_ita_dm_v3 min = 0 max = 0.25 }
+			add_to_variable = { ms98_ita_ops_prog = 1 }
+			add_to_variable = { ms98_ita_ops_index = 15 }
+			clamp_variable = { var = ms98_ita_ops_index min = 0 max = 100 }
+			add_to_variable = { ms98_domestic_reform_score = 8 }
+			clamp_variable = { var = ms98_domestic_reform_score min = 0 max = 100 }
+			if = { limit = { check_variable = { ms98_ita_ops_prog = 2 } NOT = { has_country_flag = ms98_ita_eflv4_fired } } set_country_flag = ms98_ita_eflv4_fired country_event = { id = ms98_eflv.404 days = 2 } }
+			if = { limit = { check_variable = { ms98_ita_ops_prog = 4 } } add_political_power = 100 add_stability = 0.06 }
+		}
+		ai_will_do = { factor = 85 }
+	}
+	ms98_ita_ops_fiat_defense = {
+		icon = GFX_decision_generic_industry
+		available = { tag = ITA }
+		cost = 45
+		days_remove = 45
+		fire_only_once = yes
+		remove_effect = {
+			158 = { add_extra_state_shared_building_slots = 3 add_building_construction = { type = arms_factory level = 2 instant_build = yes } }
+			army_experience = 30
+			add_to_variable = { ms98_ita_dm_v1 = 0.04 }
+			clamp_variable = { var = ms98_ita_dm_v1 min = 0 max = 0.25 }
+			add_to_variable = { ms98_ita_dm_v4 = 0.02 }
+			clamp_variable = { var = ms98_ita_dm_v4 min = 0 max = 0.25 }
+			add_to_variable = { ms98_ita_ops_prog = 1 }
+			add_to_variable = { ms98_ita_ops_index = 15 }
+			clamp_variable = { var = ms98_ita_ops_index min = 0 max = 100 }
+			add_to_variable = { ms98_domestic_reform_score = 8 }
+			clamp_variable = { var = ms98_domestic_reform_score min = 0 max = 100 }
+			if = { limit = { check_variable = { ms98_ita_ops_prog = 2 } NOT = { has_country_flag = ms98_ita_eflv4_fired } } set_country_flag = ms98_ita_eflv4_fired country_event = { id = ms98_eflv.404 days = 2 } }
+			if = { limit = { check_variable = { ms98_ita_ops_prog = 4 } } add_political_power = 100 add_stability = 0.06 }
+		}
+		ai_will_do = { factor = 85 }
+	}
+	ms98_ita_ops_adriatic_patrol = {
+		icon = GFX_decision_generic_naval
+		available = { tag = ITA }
+		cost = 40
+		days_remove = 45
+		fire_only_once = yes
+		remove_effect = {
+			random_owned_controlled_state = { limit = { is_coastal = yes free_building_slots = { building = dockyard size > 0 include_locked = yes } } add_extra_state_shared_building_slots = 2 add_building_construction = { type = dockyard level = 2 instant_build = yes } }
+			navy_experience = 35
+			add_to_variable = { ms98_ita_dm_v2 = 0.05 }
+			clamp_variable = { var = ms98_ita_dm_v2 min = 0 max = 0.25 }
+			add_to_variable = { ms98_ita_dm_v4 = 0.01 }
+			clamp_variable = { var = ms98_ita_dm_v4 min = 0 max = 0.25 }
+			add_to_variable = { ms98_ita_ops_prog = 1 }
+			add_to_variable = { ms98_ita_ops_index = 15 }
+			clamp_variable = { var = ms98_ita_ops_index min = 0 max = 100 }
+			add_to_variable = { ms98_domestic_reform_score = 8 }
+			clamp_variable = { var = ms98_domestic_reform_score min = 0 max = 100 }
+			if = { limit = { check_variable = { ms98_ita_ops_prog = 2 } NOT = { has_country_flag = ms98_ita_eflv4_fired } } set_country_flag = ms98_ita_eflv4_fired country_event = { id = ms98_eflv.404 days = 2 } }
+			if = { limit = { check_variable = { ms98_ita_ops_prog = 4 } } add_political_power = 100 add_stability = 0.06 }
+		}
+		ai_will_do = { factor = 85 }
+	}
+	ms98_ita_ops_med_corridor = {
+		icon = GFX_decision_generic_construction
+		available = { tag = ITA }
+		cost = 35
+		days_remove = 40
+		fire_only_once = yes
+		remove_effect = {
+			2 = { add_building_construction = { type = infrastructure level = 2 instant_build = yes } }
+			add_political_power = 80
+			ms98_step_up_corruption_law = yes
+			add_to_variable = { ms98_treasury = 45 }
+			ms98_econ_recalculate = yes
+			add_to_variable = { ms98_ita_dm_v1 = 0.02 }
+			clamp_variable = { var = ms98_ita_dm_v1 min = 0 max = 0.25 }
+			add_to_variable = { ms98_ita_dm_v2 = 0.01 }
+			clamp_variable = { var = ms98_ita_dm_v2 min = 0 max = 0.25 }
+			add_to_variable = { ms98_ita_dm_v3 = 0.03 }
+			clamp_variable = { var = ms98_ita_dm_v3 min = 0 max = 0.25 }
+			add_to_variable = { ms98_ita_ops_prog = 1 }
+			add_to_variable = { ms98_ita_ops_index = 15 }
+			clamp_variable = { var = ms98_ita_ops_index min = 0 max = 100 }
+			add_to_variable = { ms98_domestic_reform_score = 8 }
+			clamp_variable = { var = ms98_domestic_reform_score min = 0 max = 100 }
+			if = { limit = { check_variable = { ms98_ita_ops_prog = 2 } NOT = { has_country_flag = ms98_ita_eflv4_fired } } set_country_flag = ms98_ita_eflv4_fired country_event = { id = ms98_eflv.404 days = 2 } }
+			if = { limit = { check_variable = { ms98_ita_ops_prog = 4 } } add_political_power = 100 add_stability = 0.06 }
+		}
+		ai_will_do = { factor = 85 }
+	}
+	ms98_ita_ops_mafia_crackdown = {
+		icon = GFX_decision_generic_political_discourse
+		available = { tag = ITA }
+		cost = 35
+		days_remove = 45
+		days_re_enable = 180
+		remove_effect = {
+			add_political_power = 50
+			add_stability = 0.03
+			add_to_variable = { ms98_treasury = 30 }
+			set_variable = { ms98_corruption_decay_months = 0 }
+			ms98_econ_recalculate = yes
+			add_to_variable = { ms98_ita_dm_v1 = 0.01 }
+			clamp_variable = { var = ms98_ita_dm_v1 min = 0 max = 0.25 }
+			add_to_variable = { ms98_ita_dm_v3 = 0.015 }
+			clamp_variable = { var = ms98_ita_dm_v3 min = 0 max = 0.25 }
+			add_to_variable = { ms98_ita_ops_index = 8 }
+			clamp_variable = { var = ms98_ita_ops_index min = 0 max = 100 }
+			add_to_variable = { ms98_domestic_reform_score = 3 }
+			clamp_variable = { var = ms98_domestic_reform_score min = 0 max = 100 }
+		}
+		ai_will_do = { factor = 35 }
+	}
+	ms98_ita_ops_med_merchant_boom = {
+		icon = GFX_decision_generic_naval
+		available = { tag = ITA }
+		cost = 35
+		days_remove = 45
+		days_re_enable = 180
+		remove_effect = {
+			navy_experience = 20
+			add_equipment_to_stockpile = { type = convoy amount = 60 producer = ITA }
+			add_to_variable = { ms98_ita_dm_v2 = 0.02 }
+			clamp_variable = { var = ms98_ita_dm_v2 min = 0 max = 0.25 }
+			add_to_variable = { ms98_ita_dm_v4 = 0.01 }
+			clamp_variable = { var = ms98_ita_dm_v4 min = 0 max = 0.25 }
+			add_to_variable = { ms98_ita_ops_index = 8 }
+			clamp_variable = { var = ms98_ita_ops_index min = 0 max = 100 }
+			add_to_variable = { ms98_domestic_reform_score = 3 }
+			clamp_variable = { var = ms98_domestic_reform_score min = 0 max = 100 }
+		}
+		ai_will_do = { factor = 35 }
+	}
+	ms98_ita_ops_elite_ariete_sanmarco = {
+		icon = GFX_decision_generic_tank
+		available = { tag = ITA check_variable = { ms98_ita_ops_prog > 1 } }
+		cost = 65
+		days_remove = 60
+		fire_only_once = yes
+		remove_effect = {
+			army_experience = 40
+			navy_experience = 30
+			add_equipment_to_stockpile = { type = artillery_equipment amount = 300 producer = ITA }
+			add_equipment_to_stockpile = { type = motorized_equipment amount = 300 producer = ITA }
+			add_equipment_to_stockpile = { type = support_equipment amount = 400 producer = ITA }
+			add_doctrine_cost_reduction = { name = ms98_ita_ops_elite_ariete_sanmarco cost_reduction = 0.5 uses = 1 category = land_doctrine }
+			add_to_variable = { ms98_ita_dm_v1 = 0.02 }
+			clamp_variable = { var = ms98_ita_dm_v1 min = 0 max = 0.25 }
+			add_to_variable = { ms98_ita_dm_v2 = 0.03 }
+			clamp_variable = { var = ms98_ita_dm_v2 min = 0 max = 0.25 }
+			add_to_variable = { ms98_ita_dm_v3 = 0.02 }
+			clamp_variable = { var = ms98_ita_dm_v3 min = 0 max = 0.25 }
+			add_to_variable = { ms98_ita_dm_v4 = 0.04 }
+			clamp_variable = { var = ms98_ita_dm_v4 min = 0 max = 0.25 }
+			add_to_variable = { ms98_ita_ops_index = 18 }
+			clamp_variable = { var = ms98_ita_ops_index min = 0 max = 100 }
+			country_event = { id = ms98_eflv.405 days = 2 }
+		}
+		ai_will_do = { factor = 90 }
+	}
+	ms98_ita_ops_capstone_apennine = {
+		icon = GFX_decision_generic_nationalism
+		available = { tag = ITA check_variable = { ms98_ita_ops_prog > 3 } check_variable = { ms98_ita_ops_index > 59 } }
+		cost = 80
+		days_remove = 60
+		fire_only_once = yes
+		remove_effect = {
+			add_political_power = 120
+			add_stability = 0.10
+			add_war_support = 0.08
+			ms98_step_up_rd_law = yes
+			ms98_step_up_corruption_law = yes
+			add_to_variable = { ms98_treasury = 100 }
+			subtract_from_variable = { ms98_debt = 60 }
+			clamp_variable = { var = ms98_debt min = 0 }
+			ms98_econ_recalculate = yes
+			add_to_variable = { ms98_ita_dm_v1 = 0.04 }
+			clamp_variable = { var = ms98_ita_dm_v1 min = 0 max = 0.25 }
+			add_to_variable = { ms98_ita_dm_v2 = 0.04 }
+			clamp_variable = { var = ms98_ita_dm_v2 min = 0 max = 0.25 }
+			add_to_variable = { ms98_ita_dm_v3 = 0.03 }
+			clamp_variable = { var = ms98_ita_dm_v3 min = 0 max = 0.25 }
+			add_to_variable = { ms98_ita_dm_v4 = 0.04 }
+			clamp_variable = { var = ms98_ita_dm_v4 min = 0 max = 0.25 }
+			add_to_variable = { ms98_ita_ops_index = 25 }
+			clamp_variable = { var = ms98_ita_ops_index min = 0 max = 100 }
+			country_event = { id = ms98_eflv.406 days = 2 }
+		}
+		ai_will_do = { factor = 100 }
+	}
+}
+
+ms98_pol_ops_category = {
+	ms98_pol_ops_nato_signals = {
+		icon = GFX_decision_generic_research
+		available = { tag = POL }
+		cost = 40
+		days_remove = 45
+		fire_only_once = yes
+		remove_effect = {
+			army_experience = 35
+			air_experience = 25
+			add_command_power = 40
+			add_equipment_to_stockpile = { type = support_equipment amount = 350 producer = POL }
+			random_owned_controlled_state = { limit = { free_building_slots = { building = ms98_economic_zone size > 0 include_locked = yes } } add_building_construction = { type = ms98_economic_zone level = 1 instant_build = yes } }
+			ms98_econ_recalculate = yes
+			add_to_variable = { ms98_pol_dm_v2 = 0.03 }
+			clamp_variable = { var = ms98_pol_dm_v2 min = 0 max = 0.25 }
+			add_to_variable = { ms98_pol_dm_v3 = 0.03 }
+			clamp_variable = { var = ms98_pol_dm_v3 min = 0 max = 0.25 }
+			add_to_variable = { ms98_pol_dm_v4 = 0.01 }
+			clamp_variable = { var = ms98_pol_dm_v4 min = 0 max = 0.25 }
+			add_to_variable = { ms98_pol_ops_prog = 1 }
+			add_to_variable = { ms98_pol_ops_index = 15 }
+			clamp_variable = { var = ms98_pol_ops_index min = 0 max = 100 }
+			add_to_variable = { ms98_domestic_reform_score = 8 }
+			clamp_variable = { var = ms98_domestic_reform_score min = 0 max = 100 }
+			if = { limit = { check_variable = { ms98_pol_ops_prog = 2 } NOT = { has_country_flag = ms98_pol_eflv4_fired } } set_country_flag = ms98_pol_eflv4_fired country_event = { id = ms98_eflv.504 days = 2 } }
+			if = { limit = { check_variable = { ms98_pol_ops_prog = 4 } } add_political_power = 100 add_stability = 0.06 }
+		}
+		ai_will_do = { factor = 85 }
+	}
+	ms98_pol_ops_silesia_reform = {
+		icon = GFX_decision_generic_industry
+		available = { tag = POL }
+		cost = 45
+		days_remove = 45
+		fire_only_once = yes
+		remove_effect = {
+			67 = { add_extra_state_shared_building_slots = 3 add_building_construction = { type = industrial_complex level = 2 instant_build = yes } }
+			ms98_step_up_corruption_law = yes
+			add_to_variable = { ms98_treasury = 45 }
+			ms98_econ_recalculate = yes
+			add_to_variable = { ms98_pol_dm_v1 = 0.04 }
+			clamp_variable = { var = ms98_pol_dm_v1 min = 0 max = 0.25 }
+			add_to_variable = { ms98_pol_dm_v4 = 0.03 }
+			clamp_variable = { var = ms98_pol_dm_v4 min = 0 max = 0.25 }
+			add_to_variable = { ms98_pol_ops_prog = 1 }
+			add_to_variable = { ms98_pol_ops_index = 15 }
+			clamp_variable = { var = ms98_pol_ops_index min = 0 max = 100 }
+			add_to_variable = { ms98_domestic_reform_score = 8 }
+			clamp_variable = { var = ms98_domestic_reform_score min = 0 max = 100 }
+			if = { limit = { check_variable = { ms98_pol_ops_prog = 2 } NOT = { has_country_flag = ms98_pol_eflv4_fired } } set_country_flag = ms98_pol_eflv4_fired country_event = { id = ms98_eflv.504 days = 2 } }
+			if = { limit = { check_variable = { ms98_pol_ops_prog = 4 } } add_political_power = 100 add_stability = 0.06 }
+		}
+		ai_will_do = { factor = 85 }
+	}
+	ms98_pol_ops_gdansk_yards = {
+		icon = GFX_decision_generic_naval
+		available = { tag = POL }
+		cost = 40
+		days_remove = 45
+		fire_only_once = yes
+		remove_effect = {
+			85 = { add_extra_state_shared_building_slots = 3 add_building_construction = { type = dockyard level = 2 instant_build = yes } }
+			navy_experience = 30
+			add_to_variable = { ms98_pol_dm_v1 = 0.02 }
+			clamp_variable = { var = ms98_pol_dm_v1 min = 0 max = 0.25 }
+			add_to_variable = { ms98_pol_dm_v2 = 0.02 }
+			clamp_variable = { var = ms98_pol_dm_v2 min = 0 max = 0.25 }
+			add_to_variable = { ms98_pol_dm_v4 = 0.02 }
+			clamp_variable = { var = ms98_pol_dm_v4 min = 0 max = 0.25 }
+			add_to_variable = { ms98_pol_ops_prog = 1 }
+			add_to_variable = { ms98_pol_ops_index = 15 }
+			clamp_variable = { var = ms98_pol_ops_index min = 0 max = 100 }
+			add_to_variable = { ms98_domestic_reform_score = 8 }
+			clamp_variable = { var = ms98_domestic_reform_score min = 0 max = 100 }
+			if = { limit = { check_variable = { ms98_pol_ops_prog = 2 } NOT = { has_country_flag = ms98_pol_eflv4_fired } } set_country_flag = ms98_pol_eflv4_fired country_event = { id = ms98_eflv.504 days = 2 } }
+			if = { limit = { check_variable = { ms98_pol_ops_prog = 4 } } add_political_power = 100 add_stability = 0.06 }
+		}
+		ai_will_do = { factor = 85 }
+	}
+	ms98_pol_ops_suwalki_watch = {
+		icon = GFX_decision_generic_construction
+		available = { tag = POL }
+		cost = 40
+		days_remove = 45
+		fire_only_once = yes
+		remove_effect = {
+			97 = { add_building_construction = { type = bunker level = 3 instant_build = yes } }
+			add_manpower = 65000
+			add_war_support = 0.05
+			ms98_step_up_corruption_law = yes
+			add_to_variable = { ms98_treasury = 45 }
+			ms98_econ_recalculate = yes
+			add_to_variable = { ms98_pol_dm_v2 = 0.05 }
+			clamp_variable = { var = ms98_pol_dm_v2 min = 0 max = 0.25 }
+			add_to_variable = { ms98_pol_dm_v3 = 0.01 }
+			clamp_variable = { var = ms98_pol_dm_v3 min = 0 max = 0.25 }
+			add_to_variable = { ms98_pol_ops_prog = 1 }
+			add_to_variable = { ms98_pol_ops_index = 15 }
+			clamp_variable = { var = ms98_pol_ops_index min = 0 max = 100 }
+			add_to_variable = { ms98_domestic_reform_score = 8 }
+			clamp_variable = { var = ms98_domestic_reform_score min = 0 max = 100 }
+			if = { limit = { check_variable = { ms98_pol_ops_prog = 2 } NOT = { has_country_flag = ms98_pol_eflv4_fired } } set_country_flag = ms98_pol_eflv4_fired country_event = { id = ms98_eflv.504 days = 2 } }
+			if = { limit = { check_variable = { ms98_pol_ops_prog = 4 } } add_political_power = 100 add_stability = 0.06 }
+		}
+		ai_will_do = { factor = 85 }
+	}
+	ms98_pol_ops_soviet_swap = {
+		icon = GFX_decision_generic_army_support
+		available = { tag = POL }
+		cost = 35
+		days_remove = 45
+		days_re_enable = 180
+		remove_effect = {
+			add_equipment_to_stockpile = { type = infantry_equipment amount = 2500 producer = POL }
+			add_equipment_to_stockpile = { type = anti_tank_equipment amount = 180 producer = POL }
+			army_experience = 20
+			add_to_variable = { ms98_treasury = 30 }
+			ms98_econ_recalculate = yes
+			add_to_variable = { ms98_pol_dm_v2 = 0.01 }
+			clamp_variable = { var = ms98_pol_dm_v2 min = 0 max = 0.25 }
+			add_to_variable = { ms98_pol_dm_v3 = 0.015 }
+			clamp_variable = { var = ms98_pol_dm_v3 min = 0 max = 0.25 }
+			add_to_variable = { ms98_pol_ops_index = 8 }
+			clamp_variable = { var = ms98_pol_ops_index min = 0 max = 100 }
+			add_to_variable = { ms98_domestic_reform_score = 3 }
+			clamp_variable = { var = ms98_domestic_reform_score min = 0 max = 100 }
+		}
+		ai_will_do = { factor = 35 }
+	}
+	ms98_pol_ops_eu_infra_grant = {
+		icon = GFX_decision_generic_construction
+		available = { tag = POL }
+		cost = 35
+		days_remove = 45
+		days_re_enable = 180
+		remove_effect = {
+			add_political_power = 45
+			add_stability = 0.02
+			add_to_variable = { ms98_pol_dm_v1 = 0.015 }
+			clamp_variable = { var = ms98_pol_dm_v1 min = 0 max = 0.25 }
+			add_to_variable = { ms98_pol_dm_v4 = 0.015 }
+			clamp_variable = { var = ms98_pol_dm_v4 min = 0 max = 0.25 }
+			add_to_variable = { ms98_pol_ops_index = 8 }
+			clamp_variable = { var = ms98_pol_ops_index min = 0 max = 100 }
+			add_to_variable = { ms98_domestic_reform_score = 3 }
+			clamp_variable = { var = ms98_domestic_reform_score min = 0 max = 100 }
+		}
+		ai_will_do = { factor = 35 }
+	}
+	ms98_pol_ops_elite_grom_twardy = {
+		icon = GFX_decision_generic_tank
+		available = { tag = POL check_variable = { ms98_pol_ops_prog > 1 } }
+		cost = 65
+		days_remove = 60
+		fire_only_once = yes
+		remove_effect = {
+			army_experience = 45
+			add_command_power = 50
+			add_equipment_to_stockpile = { type = artillery_equipment amount = 320 producer = POL }
+			add_equipment_to_stockpile = { type = motorized_equipment amount = 320 producer = POL }
+			add_doctrine_cost_reduction = { name = ms98_pol_ops_elite_grom_twardy cost_reduction = 0.5 uses = 1 category = land_doctrine }
+			add_to_variable = { ms98_pol_dm_v1 = 0.02 }
+			clamp_variable = { var = ms98_pol_dm_v1 min = 0 max = 0.25 }
+			add_to_variable = { ms98_pol_dm_v2 = 0.04 }
+			clamp_variable = { var = ms98_pol_dm_v2 min = 0 max = 0.25 }
+			add_to_variable = { ms98_pol_dm_v3 = 0.04 }
+			clamp_variable = { var = ms98_pol_dm_v3 min = 0 max = 0.25 }
+			add_to_variable = { ms98_pol_dm_v4 = 0.02 }
+			clamp_variable = { var = ms98_pol_dm_v4 min = 0 max = 0.25 }
+			add_to_variable = { ms98_pol_ops_index = 18 }
+			clamp_variable = { var = ms98_pol_ops_index min = 0 max = 100 }
+			country_event = { id = ms98_eflv.505 days = 2 }
+		}
+		ai_will_do = { factor = 90 }
+	}
+	ms98_pol_ops_capstone_vistula = {
+		icon = GFX_decision_generic_nationalism
+		available = { tag = POL check_variable = { ms98_pol_ops_prog > 3 } check_variable = { ms98_pol_ops_index > 59 } }
+		cost = 80
+		days_remove = 60
+		fire_only_once = yes
+		remove_effect = {
+			add_political_power = 120
+			add_stability = 0.10
+			add_war_support = 0.08
+			ms98_step_up_rd_law = yes
+			ms98_step_up_corruption_law = yes
+			add_to_variable = { ms98_treasury = 100 }
+			subtract_from_variable = { ms98_debt = 60 }
+			clamp_variable = { var = ms98_debt min = 0 }
+			ms98_econ_recalculate = yes
+			add_to_variable = { ms98_pol_dm_v1 = 0.04 }
+			clamp_variable = { var = ms98_pol_dm_v1 min = 0 max = 0.25 }
+			add_to_variable = { ms98_pol_dm_v2 = 0.04 }
+			clamp_variable = { var = ms98_pol_dm_v2 min = 0 max = 0.25 }
+			add_to_variable = { ms98_pol_dm_v3 = 0.04 }
+			clamp_variable = { var = ms98_pol_dm_v3 min = 0 max = 0.25 }
+			add_to_variable = { ms98_pol_dm_v4 = 0.04 }
+			clamp_variable = { var = ms98_pol_dm_v4 min = 0 max = 0.25 }
+			add_to_variable = { ms98_pol_ops_index = 25 }
+			clamp_variable = { var = ms98_pol_ops_index min = 0 max = 100 }
+			country_event = { id = ms98_eflv.506 days = 2 }
+		}
+		ai_will_do = { factor = 100 }
+	}
+}
+
+ms98_spr_ops_category = {
+	ms98_spr_ops_ave_rail = {
+		icon = GFX_decision_generic_construction
+		available = { tag = SPR }
+		cost = 40
+		days_remove = 45
+		fire_only_once = yes
+		remove_effect = {
+			41 = { add_extra_state_shared_building_slots = 3 add_building_construction = { type = industrial_complex level = 2 instant_build = yes } add_building_construction = { type = infrastructure level = 2 instant_build = yes } }
+			random_owned_controlled_state = { limit = { free_building_slots = { building = ms98_economic_zone size > 0 include_locked = yes } } add_building_construction = { type = ms98_economic_zone level = 1 instant_build = yes } }
+			ms98_econ_recalculate = yes
+			add_to_variable = { ms98_spr_dm_v1 = 0.06 }
+			clamp_variable = { var = ms98_spr_dm_v1 min = 0 max = 0.25 }
+			add_to_variable = { ms98_spr_dm_v3 = 0.02 }
+			clamp_variable = { var = ms98_spr_dm_v3 min = 0 max = 0.25 }
+			add_to_variable = { ms98_spr_ops_prog = 1 }
+			add_to_variable = { ms98_spr_ops_index = 15 }
+			clamp_variable = { var = ms98_spr_ops_index min = 0 max = 100 }
+			add_to_variable = { ms98_domestic_reform_score = 8 }
+			clamp_variable = { var = ms98_domestic_reform_score min = 0 max = 100 }
+			if = { limit = { check_variable = { ms98_spr_ops_prog = 2 } NOT = { has_country_flag = ms98_spr_eflv4_fired } } set_country_flag = ms98_spr_eflv4_fired country_event = { id = ms98_eflv.604 days = 2 } }
+			if = { limit = { check_variable = { ms98_spr_ops_prog = 4 } } add_political_power = 100 add_stability = 0.06 }
+		}
+		ai_will_do = { factor = 85 }
+	}
+	ms98_spr_ops_ferrol_navy = {
+		icon = GFX_decision_generic_naval
+		available = { tag = SPR }
+		cost = 45
+		days_remove = 45
+		fire_only_once = yes
+		remove_effect = {
+			171 = { add_extra_state_shared_building_slots = 3 add_building_construction = { type = dockyard level = 3 instant_build = yes } }
+			navy_experience = 35
+			add_to_variable = { ms98_spr_dm_v2 = 0.06 }
+			clamp_variable = { var = ms98_spr_dm_v2 min = 0 max = 0.25 }
+			add_to_variable = { ms98_spr_dm_v4 = 0.01 }
+			clamp_variable = { var = ms98_spr_dm_v4 min = 0 max = 0.25 }
+			add_to_variable = { ms98_spr_ops_prog = 1 }
+			add_to_variable = { ms98_spr_ops_index = 15 }
+			clamp_variable = { var = ms98_spr_ops_index min = 0 max = 100 }
+			add_to_variable = { ms98_domestic_reform_score = 8 }
+			clamp_variable = { var = ms98_domestic_reform_score min = 0 max = 100 }
+			if = { limit = { check_variable = { ms98_spr_ops_prog = 2 } NOT = { has_country_flag = ms98_spr_eflv4_fired } } set_country_flag = ms98_spr_eflv4_fired country_event = { id = ms98_eflv.604 days = 2 } }
+			if = { limit = { check_variable = { ms98_spr_ops_prog = 4 } } add_political_power = 100 add_stability = 0.06 }
+		}
+		ai_will_do = { factor = 85 }
+	}
+	ms98_spr_ops_eta_intel = {
+		icon = GFX_decision_generic_political_discourse
+		available = { tag = SPR }
+		cost = 35
+		days_remove = 40
+		fire_only_once = yes
+		remove_effect = {
+			add_stability = 0.07
+			add_political_power = 75
+			ms98_step_up_corruption_law = yes
+			add_to_variable = { ms98_treasury = 45 }
+			ms98_econ_recalculate = yes
+			add_to_variable = { ms98_spr_dm_v3 = 0.05 }
+			clamp_variable = { var = ms98_spr_dm_v3 min = 0 max = 0.25 }
+			add_to_variable = { ms98_spr_ops_prog = 1 }
+			add_to_variable = { ms98_spr_ops_index = 15 }
+			clamp_variable = { var = ms98_spr_ops_index min = 0 max = 100 }
+			add_to_variable = { ms98_domestic_reform_score = 8 }
+			clamp_variable = { var = ms98_domestic_reform_score min = 0 max = 100 }
+			if = { limit = { check_variable = { ms98_spr_ops_prog = 2 } NOT = { has_country_flag = ms98_spr_eflv4_fired } } set_country_flag = ms98_spr_eflv4_fired country_event = { id = ms98_eflv.604 days = 2 } }
+			if = { limit = { check_variable = { ms98_spr_ops_prog = 4 } } add_political_power = 100 add_stability = 0.06 }
+		}
+		ai_will_do = { factor = 85 }
+	}
+	ms98_spr_ops_tercio_rearm = {
+		icon = GFX_decision_generic_army_support
+		available = { tag = SPR }
+		cost = 40
+		days_remove = 45
+		fire_only_once = yes
+		remove_effect = {
+			army_experience = 30
+			add_equipment_to_stockpile = { type = infantry_equipment amount = 3500 producer = SPR }
+			add_equipment_to_stockpile = { type = support_equipment amount = 350 producer = SPR }
+			ms98_step_up_corruption_law = yes
+			add_to_variable = { ms98_treasury = 45 }
+			ms98_econ_recalculate = yes
+			add_to_variable = { ms98_spr_dm_v4 = 0.04 }
+			clamp_variable = { var = ms98_spr_dm_v4 min = 0 max = 0.25 }
+			add_to_variable = { ms98_spr_ops_prog = 1 }
+			add_to_variable = { ms98_spr_ops_index = 15 }
+			clamp_variable = { var = ms98_spr_ops_index min = 0 max = 100 }
+			add_to_variable = { ms98_domestic_reform_score = 8 }
+			clamp_variable = { var = ms98_domestic_reform_score min = 0 max = 100 }
+			if = { limit = { check_variable = { ms98_spr_ops_prog = 2 } NOT = { has_country_flag = ms98_spr_eflv4_fired } } set_country_flag = ms98_spr_eflv4_fired country_event = { id = ms98_eflv.604 days = 2 } }
+			if = { limit = { check_variable = { ms98_spr_ops_prog = 4 } } add_political_power = 100 add_stability = 0.06 }
+		}
+		ai_will_do = { factor = 85 }
+	}
+	ms98_spr_ops_tourism_boom = {
+		icon = GFX_decision_generic_political_discourse
+		available = { tag = SPR }
+		cost = 35
+		days_remove = 45
+		days_re_enable = 180
+		remove_effect = {
+			add_political_power = 50
+			add_stability = 0.025
+			add_to_variable = { ms98_treasury = 30 }
+			ms98_econ_recalculate = yes
+			add_to_variable = { ms98_spr_dm_v1 = 0.02 }
+			clamp_variable = { var = ms98_spr_dm_v1 min = 0 max = 0.25 }
+			add_to_variable = { ms98_spr_dm_v3 = 0.015 }
+			clamp_variable = { var = ms98_spr_dm_v3 min = 0 max = 0.25 }
+			add_to_variable = { ms98_spr_ops_index = 8 }
+			clamp_variable = { var = ms98_spr_ops_index min = 0 max = 100 }
+			add_to_variable = { ms98_domestic_reform_score = 3 }
+			clamp_variable = { var = ms98_domestic_reform_score min = 0 max = 100 }
+		}
+		ai_will_do = { factor = 35 }
+	}
+	ms98_spr_ops_strait_escort = {
+		icon = GFX_decision_generic_naval
+		available = { tag = SPR }
+		cost = 35
+		days_remove = 45
+		days_re_enable = 180
+		remove_effect = {
+			navy_experience = 25
+			add_equipment_to_stockpile = { type = convoy amount = 55 producer = SPR }
+			add_to_variable = { ms98_spr_dm_v2 = 0.02 }
+			clamp_variable = { var = ms98_spr_dm_v2 min = 0 max = 0.25 }
+			add_to_variable = { ms98_spr_dm_v4 = 0.01 }
+			clamp_variable = { var = ms98_spr_dm_v4 min = 0 max = 0.25 }
+			add_to_variable = { ms98_spr_ops_index = 8 }
+			clamp_variable = { var = ms98_spr_ops_index min = 0 max = 100 }
+			add_to_variable = { ms98_domestic_reform_score = 3 }
+			clamp_variable = { var = ms98_domestic_reform_score min = 0 max = 100 }
+		}
+		ai_will_do = { factor = 35 }
+	}
+	ms98_spr_ops_elite_legion_pizarro = {
+		icon = GFX_decision_generic_tank
+		available = { tag = SPR check_variable = { ms98_spr_ops_prog > 1 } }
+		cost = 65
+		days_remove = 60
+		fire_only_once = yes
+		remove_effect = {
+			army_experience = 40
+			add_command_power = 45
+			add_equipment_to_stockpile = { type = motorized_equipment amount = 320 producer = SPR }
+			add_equipment_to_stockpile = { type = artillery_equipment amount = 280 producer = SPR }
+			add_doctrine_cost_reduction = { name = ms98_spr_ops_elite_legion_pizarro cost_reduction = 0.5 uses = 1 category = land_doctrine }
+			add_to_variable = { ms98_spr_dm_v1 = 0.03 }
+			clamp_variable = { var = ms98_spr_dm_v1 min = 0 max = 0.25 }
+			add_to_variable = { ms98_spr_dm_v2 = 0.02 }
+			clamp_variable = { var = ms98_spr_dm_v2 min = 0 max = 0.25 }
+			add_to_variable = { ms98_spr_dm_v3 = 0.02 }
+			clamp_variable = { var = ms98_spr_dm_v3 min = 0 max = 0.25 }
+			add_to_variable = { ms98_spr_dm_v4 = 0.04 }
+			clamp_variable = { var = ms98_spr_dm_v4 min = 0 max = 0.25 }
+			add_to_variable = { ms98_spr_ops_index = 18 }
+			clamp_variable = { var = ms98_spr_ops_index min = 0 max = 100 }
+			country_event = { id = ms98_eflv.605 days = 2 }
+		}
+		ai_will_do = { factor = 90 }
+	}
+	ms98_spr_ops_capstone_iberia = {
+		icon = GFX_decision_generic_nationalism
+		available = { tag = SPR check_variable = { ms98_spr_ops_prog > 3 } check_variable = { ms98_spr_ops_index > 59 } }
+		cost = 80
+		days_remove = 60
+		fire_only_once = yes
+		remove_effect = {
+			add_political_power = 120
+			add_stability = 0.10
+			add_war_support = 0.08
+			ms98_step_up_rd_law = yes
+			ms98_step_up_corruption_law = yes
+			add_to_variable = { ms98_treasury = 100 }
+			subtract_from_variable = { ms98_debt = 60 }
+			clamp_variable = { var = ms98_debt min = 0 }
+			ms98_econ_recalculate = yes
+			add_to_variable = { ms98_spr_dm_v1 = 0.05 }
+			clamp_variable = { var = ms98_spr_dm_v1 min = 0 max = 0.25 }
+			add_to_variable = { ms98_spr_dm_v2 = 0.04 }
+			clamp_variable = { var = ms98_spr_dm_v2 min = 0 max = 0.25 }
+			add_to_variable = { ms98_spr_dm_v3 = 0.04 }
+			clamp_variable = { var = ms98_spr_dm_v3 min = 0 max = 0.25 }
+			add_to_variable = { ms98_spr_dm_v4 = 0.04 }
+			clamp_variable = { var = ms98_spr_dm_v4 min = 0 max = 0.25 }
+			add_to_variable = { ms98_spr_ops_index = 25 }
+			clamp_variable = { var = ms98_spr_ops_index min = 0 max = 100 }
+			country_event = { id = ms98_eflv.606 days = 2 }
+		}
+		ai_will_do = { factor = 100 }
+	}
+}
+
+ms98_yug_ops_category = {
+	ms98_yug_ops_zastava_surge = {
+		icon = GFX_decision_generic_industry
+		available = { tag = YUG }
+		cost = 40
+		days_remove = 45
+		fire_only_once = yes
+		remove_effect = {
+			107 = { add_extra_state_shared_building_slots = 3 add_building_construction = { type = arms_factory level = 2 instant_build = yes } }
+			add_equipment_to_stockpile = { type = infantry_equipment amount = 3500 producer = YUG }
+			random_owned_controlled_state = { limit = { free_building_slots = { building = ms98_economic_zone size > 0 include_locked = yes } } add_building_construction = { type = ms98_economic_zone level = 1 instant_build = yes } }
+			ms98_econ_recalculate = yes
+			add_to_variable = { ms98_yug_dm_v1 = 0.02 }
+			clamp_variable = { var = ms98_yug_dm_v1 min = 0 max = 0.25 }
+			add_to_variable = { ms98_yug_dm_v2 = 0.04 }
+			clamp_variable = { var = ms98_yug_dm_v2 min = 0 max = 0.25 }
+			add_to_variable = { ms98_yug_ops_prog = 1 }
+			add_to_variable = { ms98_yug_ops_index = 15 }
+			clamp_variable = { var = ms98_yug_ops_index min = 0 max = 100 }
+			add_to_variable = { ms98_domestic_reform_score = 8 }
+			clamp_variable = { var = ms98_domestic_reform_score min = 0 max = 100 }
+			if = { limit = { check_variable = { ms98_yug_ops_prog = 2 } NOT = { has_country_flag = ms98_yug_eflv4_fired } } set_country_flag = ms98_yug_eflv4_fired country_event = { id = ms98_eflv.704 days = 2 } }
+			if = { limit = { check_variable = { ms98_yug_ops_prog = 4 } } add_political_power = 100 add_stability = 0.06 }
+		}
+		ai_will_do = { factor = 85 }
+	}
+	ms98_yug_ops_bunker_network = {
+		icon = GFX_decision_generic_construction
+		available = { tag = YUG }
+		cost = 40
+		days_remove = 45
+		fire_only_once = yes
+		remove_effect = {
+			107 = { add_building_construction = { type = bunker level = 3 instant_build = yes } add_building_construction = { type = anti_air_building level = 2 instant_build = yes } }
+			add_war_support = 0.06
+			add_to_variable = { ms98_yug_dm_v1 = 0.05 }
+			clamp_variable = { var = ms98_yug_dm_v1 min = 0 max = 0.25 }
+			add_to_variable = { ms98_yug_dm_v4 = -0.02 }
+			clamp_variable = { var = ms98_yug_dm_v4 min = -0.15 max = 0 }
+			add_to_variable = { ms98_yug_ops_prog = 1 }
+			add_to_variable = { ms98_yug_ops_index = 15 }
+			clamp_variable = { var = ms98_yug_ops_index min = 0 max = 100 }
+			add_to_variable = { ms98_domestic_reform_score = 8 }
+			clamp_variable = { var = ms98_domestic_reform_score min = 0 max = 100 }
+			if = { limit = { check_variable = { ms98_yug_ops_prog = 2 } NOT = { has_country_flag = ms98_yug_eflv4_fired } } set_country_flag = ms98_yug_eflv4_fired country_event = { id = ms98_eflv.704 days = 2 } }
+			if = { limit = { check_variable = { ms98_yug_ops_prog = 4 } } add_political_power = 100 add_stability = 0.06 }
+		}
+		ai_will_do = { factor = 85 }
+	}
+	ms98_yug_ops_sanction_corridor = {
+		icon = GFX_decision_generic_political_discourse
+		available = { tag = YUG }
+		cost = 35
+		days_remove = 40
+		fire_only_once = yes
+		remove_effect = {
+			add_fuel = 25000
+			add_stability = 0.05
+			add_political_power = 65
+			add_to_variable = { ms98_yug_dm_v2 = 0.02 }
+			clamp_variable = { var = ms98_yug_dm_v2 min = 0 max = 0.25 }
+			add_to_variable = { ms98_yug_dm_v3 = -0.03 }
+			clamp_variable = { var = ms98_yug_dm_v3 min = -0.15 max = 0 }
+			add_to_variable = { ms98_yug_dm_v4 = -0.02 }
+			clamp_variable = { var = ms98_yug_dm_v4 min = -0.15 max = 0 }
+			add_to_variable = { ms98_yug_ops_prog = 1 }
+			add_to_variable = { ms98_yug_ops_index = 15 }
+			clamp_variable = { var = ms98_yug_ops_index min = 0 max = 100 }
+			add_to_variable = { ms98_domestic_reform_score = 8 }
+			clamp_variable = { var = ms98_domestic_reform_score min = 0 max = 100 }
+			if = { limit = { check_variable = { ms98_yug_ops_prog = 2 } NOT = { has_country_flag = ms98_yug_eflv4_fired } } set_country_flag = ms98_yug_eflv4_fired country_event = { id = ms98_eflv.704 days = 2 } }
+			if = { limit = { check_variable = { ms98_yug_ops_prog = 4 } } add_political_power = 100 add_stability = 0.06 }
+		}
+		ai_will_do = { factor = 85 }
+	}
+	ms98_yug_ops_partisan_readiness = {
+		icon = GFX_decision_generic_army_support
+		available = { tag = YUG }
+		cost = 35
+		days_remove = 45
+		fire_only_once = yes
+		remove_effect = {
+			add_manpower = 90000
+			army_experience = 30
+			add_equipment_to_stockpile = { type = support_equipment amount = 350 producer = YUG }
+			ms98_step_up_corruption_law = yes
+			add_to_variable = { ms98_treasury = 45 }
+			ms98_econ_recalculate = yes
+			add_to_variable = { ms98_yug_dm_v1 = 0.04 }
+			clamp_variable = { var = ms98_yug_dm_v1 min = 0 max = 0.25 }
+			add_to_variable = { ms98_yug_dm_v3 = -0.02 }
+			clamp_variable = { var = ms98_yug_dm_v3 min = -0.15 max = 0 }
+			add_to_variable = { ms98_yug_dm_v4 = -0.02 }
+			clamp_variable = { var = ms98_yug_dm_v4 min = -0.15 max = 0 }
+			add_to_variable = { ms98_yug_ops_prog = 1 }
+			add_to_variable = { ms98_yug_ops_index = 15 }
+			clamp_variable = { var = ms98_yug_ops_index min = 0 max = 100 }
+			add_to_variable = { ms98_domestic_reform_score = 8 }
+			clamp_variable = { var = ms98_domestic_reform_score min = 0 max = 100 }
+			if = { limit = { check_variable = { ms98_yug_ops_prog = 2 } NOT = { has_country_flag = ms98_yug_eflv4_fired } } set_country_flag = ms98_yug_eflv4_fired country_event = { id = ms98_eflv.704 days = 2 } }
+			if = { limit = { check_variable = { ms98_yug_ops_prog = 4 } } add_political_power = 100 add_stability = 0.06 }
+		}
+		ai_will_do = { factor = 85 }
+	}
+	ms98_yug_ops_smuggle_fuel = {
+		icon = GFX_decision_generic_industry
+		available = { tag = YUG }
+		cost = 30
+		days_remove = 40
+		days_re_enable = 180
+		remove_effect = {
+			add_fuel = 20000
+			add_equipment_to_stockpile = { type = infantry_equipment amount = 1500 producer = YUG }
+			add_to_variable = { ms98_treasury = 30 }
+			ms98_econ_recalculate = yes
+			add_to_variable = { ms98_yug_dm_v2 = 0.015 }
+			clamp_variable = { var = ms98_yug_dm_v2 min = 0 max = 0.25 }
+			add_to_variable = { ms98_yug_dm_v3 = -0.01 }
+			clamp_variable = { var = ms98_yug_dm_v3 min = -0.15 max = 0 }
+			add_to_variable = { ms98_yug_dm_v4 = -0.01 }
+			clamp_variable = { var = ms98_yug_dm_v4 min = -0.15 max = 0 }
+			add_to_variable = { ms98_yug_ops_index = 8 }
+			clamp_variable = { var = ms98_yug_ops_index min = 0 max = 100 }
+			add_to_variable = { ms98_domestic_reform_score = 3 }
+			clamp_variable = { var = ms98_domestic_reform_score min = 0 max = 100 }
+		}
+		ai_will_do = { factor = 35 }
+	}
+	ms98_yug_ops_sam_ambush_drill = {
+		icon = GFX_decision_generic_air
+		available = { tag = YUG }
+		cost = 35
+		days_remove = 45
+		days_re_enable = 180
+		remove_effect = {
+			air_experience = 20
+			army_experience = 15
+			add_equipment_to_stockpile = { type = anti_air_equipment amount = 180 producer = YUG }
+			add_to_variable = { ms98_yug_dm_v1 = 0.02 }
+			clamp_variable = { var = ms98_yug_dm_v1 min = 0 max = 0.25 }
+			add_to_variable = { ms98_yug_dm_v4 = -0.01 }
+			clamp_variable = { var = ms98_yug_dm_v4 min = -0.15 max = 0 }
+			add_to_variable = { ms98_yug_ops_index = 8 }
+			clamp_variable = { var = ms98_yug_ops_index min = 0 max = 100 }
+			add_to_variable = { ms98_domestic_reform_score = 3 }
+			clamp_variable = { var = ms98_domestic_reform_score min = 0 max = 100 }
+		}
+		ai_will_do = { factor = 35 }
+	}
+	ms98_yug_ops_elite_63para_m84 = {
+		icon = GFX_decision_generic_tank
+		available = { tag = YUG check_variable = { ms98_yug_ops_prog > 1 } }
+		cost = 60
+		days_remove = 55
+		fire_only_once = yes
+		remove_effect = {
+			army_experience = 45
+			add_command_power = 50
+			add_equipment_to_stockpile = { type = anti_tank_equipment amount = 300 producer = YUG }
+			add_equipment_to_stockpile = { type = artillery_equipment amount = 260 producer = YUG }
+			add_doctrine_cost_reduction = { name = ms98_yug_ops_elite_63para_m84 cost_reduction = 0.5 uses = 1 category = land_doctrine }
+			add_to_variable = { ms98_yug_dm_v1 = 0.04 }
+			clamp_variable = { var = ms98_yug_dm_v1 min = 0 max = 0.25 }
+			add_to_variable = { ms98_yug_dm_v2 = 0.02 }
+			clamp_variable = { var = ms98_yug_dm_v2 min = 0 max = 0.25 }
+			add_to_variable = { ms98_yug_dm_v3 = -0.02 }
+			clamp_variable = { var = ms98_yug_dm_v3 min = -0.15 max = 0 }
+			add_to_variable = { ms98_yug_dm_v4 = -0.03 }
+			clamp_variable = { var = ms98_yug_dm_v4 min = -0.15 max = 0 }
+			add_to_variable = { ms98_yug_ops_index = 18 }
+			clamp_variable = { var = ms98_yug_ops_index min = 0 max = 100 }
+			country_event = { id = ms98_eflv.705 days = 2 }
+		}
+		ai_will_do = { factor = 90 }
+	}
+	ms98_yug_ops_capstone_fortress = {
+		icon = GFX_decision_generic_nationalism
+		available = { tag = YUG check_variable = { ms98_yug_ops_prog > 3 } check_variable = { ms98_yug_ops_index > 59 } }
+		cost = 75
+		days_remove = 60
+		fire_only_once = yes
+		remove_effect = {
+			add_political_power = 120
+			add_stability = 0.10
+			add_war_support = 0.10
+			ms98_step_up_rd_law = yes
+			ms98_step_up_corruption_law = yes
+			add_to_variable = { ms98_treasury = 100 }
+			subtract_from_variable = { ms98_debt = 60 }
+			clamp_variable = { var = ms98_debt min = 0 }
+			ms98_econ_recalculate = yes
+			add_to_variable = { ms98_yug_dm_v1 = 0.05 }
+			clamp_variable = { var = ms98_yug_dm_v1 min = 0 max = 0.25 }
+			add_to_variable = { ms98_yug_dm_v2 = 0.04 }
+			clamp_variable = { var = ms98_yug_dm_v2 min = 0 max = 0.25 }
+			add_to_variable = { ms98_yug_dm_v3 = -0.03 }
+			clamp_variable = { var = ms98_yug_dm_v3 min = -0.15 max = 0 }
+			add_to_variable = { ms98_yug_dm_v4 = -0.03 }
+			clamp_variable = { var = ms98_yug_dm_v4 min = -0.15 max = 0 }
+			add_to_variable = { ms98_yug_ops_index = 25 }
+			clamp_variable = { var = ms98_yug_ops_index min = 0 max = 100 }
+			country_event = { id = ms98_eflv.706 days = 2 }
+		}
+		ai_will_do = { factor = 100 }
+	}
+}
+
+ms98_swe_ops_category = {
+	ms98_swe_ops_gripen_wing = {
+		icon = GFX_decision_generic_air
+		available = { tag = SWE }
+		cost = 45
+		days_remove = 45
+		fire_only_once = yes
+		remove_effect = {
+			air_experience = 40
+			add_equipment_to_stockpile = { type = anti_air_equipment amount = 220 producer = SWE }
+			add_tech_bonus = { name = ms98_swe_ops_gripen_wing bonus = 0.75 uses = 1 category = light_air }
+			random_owned_controlled_state = { limit = { is_coastal = yes free_building_slots = { building = ms98_free_trade_port size > 0 include_locked = yes } } add_building_construction = { type = ms98_free_trade_port level = 1 instant_build = yes } }
+			ms98_econ_recalculate = yes
+			add_to_variable = { ms98_swe_dm_v1 = 0.02 }
+			clamp_variable = { var = ms98_swe_dm_v1 min = 0 max = 0.25 }
+			add_to_variable = { ms98_swe_dm_v2 = 0.05 }
+			clamp_variable = { var = ms98_swe_dm_v2 min = 0 max = 0.25 }
+			add_to_variable = { ms98_swe_ops_prog = 1 }
+			add_to_variable = { ms98_swe_ops_index = 15 }
+			clamp_variable = { var = ms98_swe_ops_index min = 0 max = 100 }
+			add_to_variable = { ms98_domestic_reform_score = 8 }
+			clamp_variable = { var = ms98_domestic_reform_score min = 0 max = 100 }
+			if = { limit = { check_variable = { ms98_swe_ops_prog = 2 } NOT = { has_country_flag = ms98_swe_eflv4_fired } } set_country_flag = ms98_swe_eflv4_fired country_event = { id = ms98_eflv.804 days = 2 } }
+			if = { limit = { check_variable = { ms98_swe_ops_prog = 4 } } add_political_power = 100 add_stability = 0.06 }
+		}
+		ai_will_do = { factor = 85 }
+	}
+	ms98_swe_ops_gotland_asw = {
+		icon = GFX_decision_generic_naval
+		available = { tag = SWE }
+		cost = 40
+		days_remove = 45
+		fire_only_once = yes
+		remove_effect = {
+			124 = { add_building_construction = { type = bunker level = 3 instant_build = yes } add_building_construction = { type = radar_station level = 1 instant_build = yes } }
+			navy_experience = 35
+			add_to_variable = { ms98_swe_dm_v2 = 0.01 }
+			clamp_variable = { var = ms98_swe_dm_v2 min = 0 max = 0.25 }
+			add_to_variable = { ms98_swe_dm_v3 = 0.05 }
+			clamp_variable = { var = ms98_swe_dm_v3 min = 0 max = 0.25 }
+			add_to_variable = { ms98_swe_ops_prog = 1 }
+			add_to_variable = { ms98_swe_ops_index = 15 }
+			clamp_variable = { var = ms98_swe_ops_index min = 0 max = 100 }
+			add_to_variable = { ms98_domestic_reform_score = 8 }
+			clamp_variable = { var = ms98_domestic_reform_score min = 0 max = 100 }
+			if = { limit = { check_variable = { ms98_swe_ops_prog = 2 } NOT = { has_country_flag = ms98_swe_eflv4_fired } } set_country_flag = ms98_swe_eflv4_fired country_event = { id = ms98_eflv.804 days = 2 } }
+			if = { limit = { check_variable = { ms98_swe_ops_prog = 4 } } add_political_power = 100 add_stability = 0.06 }
+		}
+		ai_will_do = { factor = 85 }
+	}
+	ms98_swe_ops_kiruna_steel = {
+		icon = GFX_decision_generic_industry
+		available = { tag = SWE }
+		cost = 40
+		days_remove = 45
+		fire_only_once = yes
+		remove_effect = {
+			141 = { add_extra_state_shared_building_slots = 3 add_building_construction = { type = industrial_complex level = 2 instant_build = yes } add_resource = { type = steel amount = 12 } }
+			add_to_variable = { ms98_swe_dm_v1 = 0.01 }
+			clamp_variable = { var = ms98_swe_dm_v1 min = 0 max = 0.25 }
+			add_to_variable = { ms98_swe_dm_v4 = 0.04 }
+			clamp_variable = { var = ms98_swe_dm_v4 min = 0 max = 0.25 }
+			add_to_variable = { ms98_swe_ops_prog = 1 }
+			add_to_variable = { ms98_swe_ops_index = 15 }
+			clamp_variable = { var = ms98_swe_ops_index min = 0 max = 100 }
+			add_to_variable = { ms98_domestic_reform_score = 8 }
+			clamp_variable = { var = ms98_domestic_reform_score min = 0 max = 100 }
+			if = { limit = { check_variable = { ms98_swe_ops_prog = 2 } NOT = { has_country_flag = ms98_swe_eflv4_fired } } set_country_flag = ms98_swe_eflv4_fired country_event = { id = ms98_eflv.804 days = 2 } }
+			if = { limit = { check_variable = { ms98_swe_ops_prog = 4 } } add_political_power = 100 add_stability = 0.06 }
+		}
+		ai_will_do = { factor = 85 }
+	}
+	ms98_swe_ops_oresund_boom = {
+		icon = GFX_decision_generic_political_discourse
+		available = { tag = SWE }
+		cost = 35
+		days_remove = 40
+		fire_only_once = yes
+		remove_effect = {
+			add_political_power = 80
+			add_stability = 0.06
+			ms98_step_up_corruption_law = yes
+			add_to_variable = { ms98_treasury = 45 }
+			ms98_econ_recalculate = yes
+			add_to_variable = { ms98_swe_dm_v1 = 0.03 }
+			clamp_variable = { var = ms98_swe_dm_v1 min = 0 max = 0.25 }
+			add_to_variable = { ms98_swe_dm_v3 = 0.01 }
+			clamp_variable = { var = ms98_swe_dm_v3 min = 0 max = 0.25 }
+			add_to_variable = { ms98_swe_dm_v4 = 0.02 }
+			clamp_variable = { var = ms98_swe_dm_v4 min = 0 max = 0.25 }
+			add_to_variable = { ms98_swe_ops_prog = 1 }
+			add_to_variable = { ms98_swe_ops_index = 15 }
+			clamp_variable = { var = ms98_swe_ops_index min = 0 max = 100 }
+			add_to_variable = { ms98_domestic_reform_score = 8 }
+			clamp_variable = { var = ms98_domestic_reform_score min = 0 max = 100 }
+			if = { limit = { check_variable = { ms98_swe_ops_prog = 2 } NOT = { has_country_flag = ms98_swe_eflv4_fired } } set_country_flag = ms98_swe_eflv4_fired country_event = { id = ms98_eflv.804 days = 2 } }
+			if = { limit = { check_variable = { ms98_swe_ops_prog = 4 } } add_political_power = 100 add_stability = 0.06 }
+		}
+		ai_will_do = { factor = 85 }
+	}
+	ms98_swe_ops_roadbase_drill = {
+		icon = GFX_decision_generic_air
+		available = { tag = SWE }
+		cost = 35
+		days_remove = 45
+		days_re_enable = 180
+		remove_effect = {
+			air_experience = 25
+			add_command_power = 25
+			add_to_variable = { ms98_treasury = 30 }
+			ms98_econ_recalculate = yes
+			add_to_variable = { ms98_swe_dm_v1 = 0.01 }
+			clamp_variable = { var = ms98_swe_dm_v1 min = 0 max = 0.25 }
+			add_to_variable = { ms98_swe_dm_v2 = 0.02 }
+			clamp_variable = { var = ms98_swe_dm_v2 min = 0 max = 0.25 }
+			add_to_variable = { ms98_swe_ops_index = 8 }
+			clamp_variable = { var = ms98_swe_ops_index min = 0 max = 100 }
+			add_to_variable = { ms98_domestic_reform_score = 3 }
+			clamp_variable = { var = ms98_domestic_reform_score min = 0 max = 100 }
+		}
+		ai_will_do = { factor = 35 }
+	}
+	ms98_swe_ops_ericsson_rd = {
+		icon = GFX_decision_generic_research
+		available = { tag = SWE }
+		cost = 35
+		days_remove = 45
+		days_re_enable = 180
+		remove_effect = {
+			add_political_power = 45
+			add_stability = 0.02
+			add_to_variable = { ms98_swe_dm_v1 = 0.015 }
+			clamp_variable = { var = ms98_swe_dm_v1 min = 0 max = 0.25 }
+			add_to_variable = { ms98_swe_dm_v4 = 0.015 }
+			clamp_variable = { var = ms98_swe_dm_v4 min = 0 max = 0.25 }
+			add_to_variable = { ms98_swe_ops_index = 8 }
+			clamp_variable = { var = ms98_swe_ops_index min = 0 max = 100 }
+			add_to_variable = { ms98_domestic_reform_score = 3 }
+			clamp_variable = { var = ms98_domestic_reform_score min = 0 max = 100 }
+		}
+		ai_will_do = { factor = 35 }
+	}
+	ms98_swe_ops_elite_gripen_visby = {
+		icon = GFX_decision_generic_naval
+		available = { tag = SWE check_variable = { ms98_swe_ops_prog > 1 } }
+		cost = 65
+		days_remove = 60
+		fire_only_once = yes
+		remove_effect = {
+			air_experience = 40
+			navy_experience = 40
+			add_equipment_to_stockpile = { type = support_equipment amount = 400 producer = SWE }
+			add_equipment_to_stockpile = { type = motorized_equipment amount = 280 producer = SWE }
+			add_doctrine_cost_reduction = { name = ms98_swe_ops_elite_gripen_visby cost_reduction = 0.5 uses = 1 category = air_doctrine }
+			add_to_variable = { ms98_swe_dm_v1 = 0.02 }
+			clamp_variable = { var = ms98_swe_dm_v1 min = 0 max = 0.25 }
+			add_to_variable = { ms98_swe_dm_v2 = 0.04 }
+			clamp_variable = { var = ms98_swe_dm_v2 min = 0 max = 0.25 }
+			add_to_variable = { ms98_swe_dm_v3 = 0.04 }
+			clamp_variable = { var = ms98_swe_dm_v3 min = 0 max = 0.25 }
+			add_to_variable = { ms98_swe_dm_v4 = 0.02 }
+			clamp_variable = { var = ms98_swe_dm_v4 min = 0 max = 0.25 }
+			add_to_variable = { ms98_swe_ops_index = 18 }
+			clamp_variable = { var = ms98_swe_ops_index min = 0 max = 100 }
+			country_event = { id = ms98_eflv.805 days = 2 }
+		}
+		ai_will_do = { factor = 90 }
+	}
+	ms98_swe_ops_capstone_totaldef = {
+		icon = GFX_decision_generic_nationalism
+		available = { tag = SWE check_variable = { ms98_swe_ops_prog > 3 } check_variable = { ms98_swe_ops_index > 59 } }
+		cost = 80
+		days_remove = 60
+		fire_only_once = yes
+		remove_effect = {
+			add_political_power = 120
+			add_stability = 0.10
+			add_war_support = 0.08
+			ms98_step_up_rd_law = yes
+			ms98_step_up_corruption_law = yes
+			add_to_variable = { ms98_treasury = 100 }
+			subtract_from_variable = { ms98_debt = 60 }
+			clamp_variable = { var = ms98_debt min = 0 }
+			ms98_econ_recalculate = yes
+			add_to_variable = { ms98_swe_dm_v1 = 0.04 }
+			clamp_variable = { var = ms98_swe_dm_v1 min = 0 max = 0.25 }
+			add_to_variable = { ms98_swe_dm_v2 = 0.04 }
+			clamp_variable = { var = ms98_swe_dm_v2 min = 0 max = 0.25 }
+			add_to_variable = { ms98_swe_dm_v3 = 0.04 }
+			clamp_variable = { var = ms98_swe_dm_v3 min = 0 max = 0.25 }
+			add_to_variable = { ms98_swe_dm_v4 = 0.04 }
+			clamp_variable = { var = ms98_swe_dm_v4 min = 0 max = 0.25 }
+			add_to_variable = { ms98_swe_ops_index = 25 }
+			clamp_variable = { var = ms98_swe_ops_index min = 0 max = 100 }
+			country_event = { id = ms98_eflv.806 days = 2 }
+		}
+		ai_will_do = { factor = 100 }
+	}
+}
+
+ms98_ukr_ops_category = {
+	ms98_ukr_ops_morozov_line = {
+		icon = GFX_decision_generic_industry
+		available = { tag = UKR }
+		cost = 45
+		days_remove = 45
+		fire_only_once = yes
+		remove_effect = {
+			221 = { add_extra_state_shared_building_slots = 3 add_building_construction = { type = arms_factory level = 2 instant_build = yes } }
+			army_experience = 35
+			random_owned_controlled_state = { limit = { is_coastal = yes free_building_slots = { building = ms98_free_trade_port size > 0 include_locked = yes } } add_building_construction = { type = ms98_free_trade_port level = 1 instant_build = yes } }
+			ms98_econ_recalculate = yes
+			add_to_variable = { ms98_ukr_dm_v1 = 0.04 }
+			clamp_variable = { var = ms98_ukr_dm_v1 min = 0 max = 0.25 }
+			add_to_variable = { ms98_ukr_dm_v2 = 0.04 }
+			clamp_variable = { var = ms98_ukr_dm_v2 min = 0 max = 0.25 }
+			add_to_variable = { ms98_ukr_dm_v3 = 0.02 }
+			clamp_variable = { var = ms98_ukr_dm_v3 min = 0 max = 0.25 }
+			add_to_variable = { ms98_ukr_ops_prog = 1 }
+			add_to_variable = { ms98_ukr_ops_index = 15 }
+			clamp_variable = { var = ms98_ukr_ops_index min = 0 max = 100 }
+			add_to_variable = { ms98_domestic_reform_score = 8 }
+			clamp_variable = { var = ms98_domestic_reform_score min = 0 max = 100 }
+			if = { limit = { check_variable = { ms98_ukr_ops_prog = 2 } NOT = { has_country_flag = ms98_ukr_eflv4_fired } } set_country_flag = ms98_ukr_eflv4_fired country_event = { id = ms98_eflv.904 days = 2 } }
+			if = { limit = { check_variable = { ms98_ukr_ops_prog = 4 } } add_political_power = 100 add_stability = 0.06 }
+		}
+		ai_will_do = { factor = 85 }
+	}
+	ms98_ukr_ops_yuzhmash_aerospace = {
+		icon = GFX_decision_generic_research
+		available = { tag = UKR }
+		cost = 40
+		days_remove = 45
+		fire_only_once = yes
+		remove_effect = {
+			air_experience = 30
+			add_command_power = 40
+			add_tech_bonus = { name = ms98_ukr_ops_yuzhmash_aerospace bonus = 0.75 uses = 1 category = electronics }
+			add_to_variable = { ms98_ukr_dm_v1 = 0.02 }
+			clamp_variable = { var = ms98_ukr_dm_v1 min = 0 max = 0.25 }
+			add_to_variable = { ms98_ukr_dm_v3 = 0.03 }
+			clamp_variable = { var = ms98_ukr_dm_v3 min = 0 max = 0.25 }
+			add_to_variable = { ms98_ukr_ops_prog = 1 }
+			add_to_variable = { ms98_ukr_ops_index = 15 }
+			clamp_variable = { var = ms98_ukr_ops_index min = 0 max = 100 }
+			add_to_variable = { ms98_domestic_reform_score = 8 }
+			clamp_variable = { var = ms98_domestic_reform_score min = 0 max = 100 }
+			if = { limit = { check_variable = { ms98_ukr_ops_prog = 2 } NOT = { has_country_flag = ms98_ukr_eflv4_fired } } set_country_flag = ms98_ukr_eflv4_fired country_event = { id = ms98_eflv.904 days = 2 } }
+			if = { limit = { check_variable = { ms98_ukr_ops_prog = 4 } } add_political_power = 100 add_stability = 0.06 }
+		}
+		ai_will_do = { factor = 85 }
+	}
+	ms98_ukr_ops_odesa_port = {
+		icon = GFX_decision_generic_naval
+		available = { tag = UKR }
+		cost = 40
+		days_remove = 45
+		fire_only_once = yes
+		remove_effect = {
+			192 = { add_extra_state_shared_building_slots = 3 add_building_construction = { type = dockyard level = 2 instant_build = yes } }
+			navy_experience = 30
+			add_equipment_to_stockpile = { type = convoy amount = 50 producer = UKR }
+			add_to_variable = { ms98_ukr_dm_v1 = 0.02 }
+			clamp_variable = { var = ms98_ukr_dm_v1 min = 0 max = 0.25 }
+			add_to_variable = { ms98_ukr_dm_v3 = 0.02 }
+			clamp_variable = { var = ms98_ukr_dm_v3 min = 0 max = 0.25 }
+			add_to_variable = { ms98_ukr_dm_v4 = 0.01 }
+			clamp_variable = { var = ms98_ukr_dm_v4 min = 0 max = 0.25 }
+			add_to_variable = { ms98_ukr_ops_prog = 1 }
+			add_to_variable = { ms98_ukr_ops_index = 15 }
+			clamp_variable = { var = ms98_ukr_ops_index min = 0 max = 100 }
+			add_to_variable = { ms98_domestic_reform_score = 8 }
+			clamp_variable = { var = ms98_domestic_reform_score min = 0 max = 100 }
+			if = { limit = { check_variable = { ms98_ukr_ops_prog = 2 } NOT = { has_country_flag = ms98_ukr_eflv4_fired } } set_country_flag = ms98_ukr_eflv4_fired country_event = { id = ms98_eflv.904 days = 2 } }
+			if = { limit = { check_variable = { ms98_ukr_ops_prog = 4 } } add_political_power = 100 add_stability = 0.06 }
+		}
+		ai_will_do = { factor = 85 }
+	}
+	ms98_ukr_ops_black_earth_stabilize = {
+		icon = GFX_decision_generic_political_discourse
+		available = { tag = UKR }
+		cost = 35
+		days_remove = 40
+		fire_only_once = yes
+		remove_effect = {
+			add_stability = 0.07
+			add_fuel = 25000
+			add_political_power = 65
+			ms98_step_up_corruption_law = yes
+			add_to_variable = { ms98_treasury = 45 }
+			ms98_econ_recalculate = yes
+			add_to_variable = { ms98_ukr_dm_v4 = 0.05 }
+			clamp_variable = { var = ms98_ukr_dm_v4 min = 0 max = 0.25 }
+			add_to_variable = { ms98_ukr_ops_prog = 1 }
+			add_to_variable = { ms98_ukr_ops_index = 15 }
+			clamp_variable = { var = ms98_ukr_ops_index min = 0 max = 100 }
+			add_to_variable = { ms98_domestic_reform_score = 8 }
+			clamp_variable = { var = ms98_domestic_reform_score min = 0 max = 100 }
+			if = { limit = { check_variable = { ms98_ukr_ops_prog = 2 } NOT = { has_country_flag = ms98_ukr_eflv4_fired } } set_country_flag = ms98_ukr_eflv4_fired country_event = { id = ms98_eflv.904 days = 2 } }
+			if = { limit = { check_variable = { ms98_ukr_ops_prog = 4 } } add_political_power = 100 add_stability = 0.06 }
+		}
+		ai_will_do = { factor = 85 }
+	}
+	ms98_ukr_ops_oligarch_audit = {
+		icon = GFX_decision_generic_political_discourse
+		available = { tag = UKR }
+		cost = 35
+		days_remove = 45
+		days_re_enable = 180
+		remove_effect = {
+			add_political_power = 50
+			add_stability = 0.025
+			add_to_variable = { ms98_treasury = 30 }
+			set_variable = { ms98_corruption_decay_months = 0 }
+			ms98_econ_recalculate = yes
+			add_to_variable = { ms98_ukr_dm_v1 = 0.01 }
+			clamp_variable = { var = ms98_ukr_dm_v1 min = 0 max = 0.25 }
+			add_to_variable = { ms98_ukr_dm_v3 = 0.015 }
+			clamp_variable = { var = ms98_ukr_dm_v3 min = 0 max = 0.25 }
+			add_to_variable = { ms98_ukr_dm_v4 = 0.01 }
+			clamp_variable = { var = ms98_ukr_dm_v4 min = 0 max = 0.25 }
+			add_to_variable = { ms98_ukr_ops_index = 8 }
+			clamp_variable = { var = ms98_ukr_ops_index min = 0 max = 100 }
+			add_to_variable = { ms98_domestic_reform_score = 3 }
+			clamp_variable = { var = ms98_domestic_reform_score min = 0 max = 100 }
+		}
+		ai_will_do = { factor = 35 }
+	}
+	ms98_ukr_ops_t84_export_batch = {
+		icon = GFX_decision_generic_tank
+		available = { tag = UKR }
+		cost = 35
+		days_remove = 45
+		days_re_enable = 180
+		remove_effect = {
+			army_experience = 25
+			add_equipment_to_stockpile = { type = artillery_equipment amount = 180 producer = UKR }
+			add_to_variable = { ms98_ukr_dm_v1 = 0.015 }
+			clamp_variable = { var = ms98_ukr_dm_v1 min = 0 max = 0.25 }
+			add_to_variable = { ms98_ukr_dm_v2 = 0.015 }
+			clamp_variable = { var = ms98_ukr_dm_v2 min = 0 max = 0.25 }
+			add_to_variable = { ms98_ukr_ops_index = 8 }
+			clamp_variable = { var = ms98_ukr_ops_index min = 0 max = 100 }
+			add_to_variable = { ms98_domestic_reform_score = 3 }
+			clamp_variable = { var = ms98_domestic_reform_score min = 0 max = 100 }
+		}
+		ai_will_do = { factor = 35 }
+	}
+	ms98_ukr_ops_elite_oplot_corps = {
+		icon = GFX_decision_generic_tank
+		available = { tag = UKR check_variable = { ms98_ukr_ops_prog > 1 } }
+		cost = 65
+		days_remove = 60
+		fire_only_once = yes
+		remove_effect = {
+			army_experience = 45
+			add_command_power = 50
+			add_equipment_to_stockpile = { type = infantry_equipment amount = 4000 producer = UKR }
+			add_equipment_to_stockpile = { type = motorized_equipment amount = 350 producer = UKR }
+			add_equipment_to_stockpile = { type = artillery_equipment amount = 280 producer = UKR }
+			add_doctrine_cost_reduction = { name = ms98_ukr_ops_elite_oplot_corps cost_reduction = 0.5 uses = 1 category = land_doctrine }
+			add_to_variable = { ms98_ukr_dm_v1 = 0.03 }
+			clamp_variable = { var = ms98_ukr_dm_v1 min = 0 max = 0.25 }
+			add_to_variable = { ms98_ukr_dm_v2 = 0.04 }
+			clamp_variable = { var = ms98_ukr_dm_v2 min = 0 max = 0.25 }
+			add_to_variable = { ms98_ukr_dm_v3 = 0.03 }
+			clamp_variable = { var = ms98_ukr_dm_v3 min = 0 max = 0.25 }
+			add_to_variable = { ms98_ukr_dm_v4 = 0.02 }
+			clamp_variable = { var = ms98_ukr_dm_v4 min = 0 max = 0.25 }
+			add_to_variable = { ms98_ukr_ops_index = 18 }
+			clamp_variable = { var = ms98_ukr_ops_index min = 0 max = 100 }
+			country_event = { id = ms98_eflv.905 days = 2 }
+		}
+		ai_will_do = { factor = 90 }
+	}
+	ms98_ukr_ops_capstone_dnieper = {
+		icon = GFX_decision_generic_nationalism
+		available = { tag = UKR check_variable = { ms98_ukr_ops_prog > 3 } check_variable = { ms98_ukr_ops_index > 59 } }
+		cost = 80
+		days_remove = 60
+		fire_only_once = yes
+		remove_effect = {
+			add_political_power = 120
+			add_stability = 0.10
+			add_war_support = 0.08
+			ms98_step_up_rd_law = yes
+			ms98_step_up_corruption_law = yes
+			add_to_variable = { ms98_treasury = 100 }
+			subtract_from_variable = { ms98_debt = 60 }
+			clamp_variable = { var = ms98_debt min = 0 }
+			ms98_econ_recalculate = yes
+			add_to_variable = { ms98_ukr_dm_v1 = 0.04 }
+			clamp_variable = { var = ms98_ukr_dm_v1 min = 0 max = 0.25 }
+			add_to_variable = { ms98_ukr_dm_v2 = 0.04 }
+			clamp_variable = { var = ms98_ukr_dm_v2 min = 0 max = 0.25 }
+			add_to_variable = { ms98_ukr_dm_v3 = 0.04 }
+			clamp_variable = { var = ms98_ukr_dm_v3 min = 0 max = 0.25 }
+			add_to_variable = { ms98_ukr_dm_v4 = 0.04 }
+			clamp_variable = { var = ms98_ukr_dm_v4 min = 0 max = 0.25 }
+			add_to_variable = { ms98_ukr_ops_index = 25 }
+			clamp_variable = { var = ms98_ukr_ops_index min = 0 max = 100 }
+			country_event = { id = ms98_eflv.906 days = 2 }
+		}
+		ai_will_do = { factor = 100 }
+	}
+}

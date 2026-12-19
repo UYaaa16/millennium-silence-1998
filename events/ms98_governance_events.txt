@@ -11,7 +11,7 @@ country_event = {
 	}
 }
 
-# Social Public Spending 6-month maintenance check
+# Pension System (Tier 4-5) 6-month maintenance check
 country_event = {
 	id = ms98_gov_decline.10
 	title = ms98_gov_decline.10.t
@@ -25,53 +25,39 @@ country_event = {
 			base = 35
 			modifier = {
 				factor = 2
-				has_political_power < 350
-			}
-			# AI 维持在均衡/适度档：有足够政治点数时宁可花钱维持也不降档
-			modifier = {
-				factor = 0.05
-				has_idea = ms98_social_moderate
-				has_political_power > 299
+				has_political_power < 300
 			}
 		}
 		if = {
-			limit = { has_idea = ms98_social_extensive }
-			add_ideas = ms98_social_high
+			limit = { has_idea = ms98_pension_universal }
+			add_ideas = ms98_pension_generous
 		}
 		else_if = {
-			limit = { has_idea = ms98_social_high }
-			add_ideas = ms98_social_moderate
-		}
-		else_if = {
-			limit = { has_idea = ms98_social_moderate }
-			add_ideas = ms98_social_low
-		}
-		else_if = {
-			limit = { has_idea = ms98_social_low }
-			add_ideas = ms98_social_minimal
+			limit = { has_idea = ms98_pension_generous }
+			add_ideas = ms98_pension_standard
 		}
 	}
 
 	option = {
 		name = ms98_gov_decline.10.b
 		trigger = {
-			NOT = { has_political_power < 300 }
+			NOT = { has_political_power < 250 }
 		}
 		ai_chance = {
 			base = 65
 			modifier = {
 				factor = 0
-				has_political_power < 300
+				has_political_power < 250
 			}
 		}
-		add_political_power = -300
+		add_political_power = -250
 		hidden_effect = {
-			set_variable = { ms98_social_decay_months = 0 }
+			set_variable = { ms98_pension_decay_months = 0 }
 		}
 	}
 }
 
-# Welfare System (Tier 3-5) 6-month maintenance check
+# Social Security System (Tier 3-5) 6-month maintenance check
 country_event = {
 	id = ms98_gov_decline.11
 	title = ms98_gov_decline.11.t
@@ -85,49 +71,48 @@ country_event = {
 			base = 35
 			modifier = {
 				factor = 2
-				has_political_power < 350
+				has_political_power < 300
 			}
-			# AI 维持在均衡/适度档：有足够政治点数时宁可花钱维持也不降档
 			modifier = {
 				factor = 0.05
-				has_idea = ms98_welfare_modest
-				has_political_power > 299
+				has_idea = ms98_socsec_balanced
+				has_political_power > 249
 			}
 		}
 		if = {
-			limit = { has_idea = ms98_welfare_universal }
-			add_ideas = ms98_welfare_generous
+			limit = { has_idea = ms98_socsec_comprehensive }
+			add_ideas = ms98_socsec_expanded
 		}
 		else_if = {
-			limit = { has_idea = ms98_welfare_generous }
-			add_ideas = ms98_welfare_modest
+			limit = { has_idea = ms98_socsec_expanded }
+			add_ideas = ms98_socsec_balanced
 		}
 		else_if = {
-			limit = { has_idea = ms98_welfare_modest }
-			add_ideas = ms98_welfare_basic
+			limit = { has_idea = ms98_socsec_balanced }
+			add_ideas = ms98_socsec_austerity
 		}
 	}
 
 	option = {
 		name = ms98_gov_decline.11.b
 		trigger = {
-			NOT = { has_political_power < 300 }
+			NOT = { has_political_power < 250 }
 		}
 		ai_chance = {
 			base = 65
 			modifier = {
 				factor = 0
-				has_political_power < 300
+				has_political_power < 250
 			}
 		}
-		add_political_power = -300
+		add_political_power = -250
 		hidden_effect = {
-			set_variable = { ms98_welfare_decay_months = 0 }
+			set_variable = { ms98_socsec_decay_months = 0 }
 		}
 	}
 }
 
-# Low Welfare (Tier 1-2) 6-month social pressure event
+# Low Social Security (Tier 1-2) 6-month social pressure event
 country_event = {
 	id = ms98_gov_decline.12
 	title = ms98_gov_decline.12.t
@@ -149,12 +134,12 @@ country_event = {
 		}
 		add_political_power = -200
 		if = {
-			limit = { has_idea = ms98_welfare_none }
-			add_ideas = ms98_welfare_basic
+			limit = { has_idea = ms98_socsec_none }
+			add_ideas = ms98_socsec_austerity
 		}
 		else_if = {
-			limit = { has_idea = ms98_welfare_basic }
-			add_ideas = ms98_welfare_modest
+			limit = { has_idea = ms98_socsec_austerity }
+			add_ideas = ms98_socsec_balanced
 		}
 	}
 
@@ -166,7 +151,7 @@ country_event = {
 		custom_effect_tooltip = ms98_gov_decline_add_stack_tt
 		hidden_effect = {
 			ms98_state_decline_add_stack = yes
-			set_variable = { ms98_welfare_pressure_months = 0 }
+			set_variable = { ms98_socsec_pressure_months = 0 }
 		}
 	}
 }

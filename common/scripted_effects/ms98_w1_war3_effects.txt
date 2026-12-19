@@ -1,0 +1,564 @@
+# MS98 W1 Route (Post-War-2 Trans-Pacific WW3) Scripted Effects
+
+ms98_w1_enable_unrestricted_sandbox = {
+	set_global_flag = ms98_story_ended_sandbox
+	set_global_flag = ms98_w1_choice_made
+	clr_global_flag = ms98_w1_route_active
+	clr_global_flag = ms98_interwar_truce_active
+	clr_global_flag = ms98_cw_early_war2_lock
+
+	every_country = {
+		if = {
+			limit = { has_idea = ms98_mp_pre2001_wargoal_lock_idea }
+			remove_ideas = ms98_mp_pre2001_wargoal_lock_idea
+		}
+		set_rule = {
+			can_create_factions = yes
+			can_join_factions = yes
+			can_only_justify_war_on_threat_country = no
+			can_declare_war_on_same_ideology = yes
+			can_declare_war_without_wargoal_when_in_war = yes
+			can_not_declare_war = no
+		}
+		if = {
+			limit = {
+				OR = {
+					tag = PRC
+					is_ai = no
+				}
+				NOT = { has_idea = ms98_sandbox_unrestricted_war_idea }
+			}
+			add_ideas = ms98_sandbox_unrestricted_war_idea
+		}
+	}
+
+	if = {
+		limit = { country_exists = PRC }
+		PRC = { mark_focus_tree_layout_dirty = yes }
+	}
+	if = {
+		limit = { country_exists = USA }
+		USA = { mark_focus_tree_layout_dirty = yes }
+	}
+	custom_effect_tooltip = ms98_w1_sandbox_unlocked_tt
+}
+
+ms98_w1_enter_route_effect = {
+	set_global_flag = ms98_w1_route_active
+	set_global_flag = ms98_w1_choice_made
+	clr_global_flag = ms98_story_ended_sandbox
+	clr_global_flag = ms98_interwar_truce_active
+	clr_global_flag = ms98_cw_early_war2_lock
+
+	if = {
+		limit = { country_exists = PRC }
+		PRC = {
+			if = {
+				limit = { has_idea = ms98_sandbox_unrestricted_war_idea }
+				remove_ideas = ms98_sandbox_unrestricted_war_idea
+			}
+			mark_focus_tree_layout_dirty = yes
+		}
+	}
+	if = {
+		limit = { country_exists = USA }
+		USA = {
+			if = {
+				limit = { has_idea = ms98_sandbox_unrestricted_war_idea }
+				remove_ideas = ms98_sandbox_unrestricted_war_idea
+			}
+			mark_focus_tree_layout_dirty = yes
+		}
+	}
+
+	news_event = { id = ms98_w1_news.1 days = 1 }
+	if = {
+		limit = { country_exists = USA }
+		USA = { country_event = { id = ms98_w1.2 days = 2 } }
+	}
+	custom_effect_tooltip = ms98_w1_route_entered_tt
+}
+
+ms98_usa_war2_defeat_third_party_takeover = {
+	if = {
+		limit = {
+			country_exists = USA
+			NOT = { has_global_flag = ms98_usa_third_party_takeover }
+			NOT = { USA = { has_country_flag = ms98_usa_provisional_gov_active } }
+		}
+		set_global_flag = ms98_usa_third_party_takeover
+		USA = {
+			set_politics = {
+				ruling_party = neutrality
+				elections_allowed = no
+			}
+			set_popularities = {
+				neutrality = 58
+				democratic = 16
+				conservatism_group = 16
+				social_democracy = 5
+				communism = 3
+				fascism = 2
+			}
+			set_party_name = {
+				ideology = neutrality
+				long_name = USA_ms98_third_party_long
+				name = USA_ms98_third_party
+			}
+			add_country_leader_role = {
+				character = ms98_USA_donald_trump
+				promote_leader = yes
+				country_leader = {
+					ideology = moderatism
+					expire = "2035.1.1"
+				}
+			}
+			if = {
+				limit = {
+					NOT = { has_global_flag = ms98_war3_started }
+					NOT = { has_idea = ms98_usa_third_party_revival_idea }
+					NOT = { has_idea = ms98_usa_w1_third_party_total_war_idea }
+				}
+				add_ideas = ms98_usa_third_party_revival_idea
+			}
+		}
+		news_event = { id = ms98_w1_news.6 days = 2 }
+	}
+}
+
+ms98_usa_apply_war3_super_buff = {
+	if = {
+		limit = {
+			country_exists = USA
+			has_global_flag = ms98_war3_started
+			NOT = { has_global_flag = ms98_war3_ended }
+			NOT = { USA = { has_country_flag = ms98_usa_provisional_gov_active } }
+		}
+		if = {
+			limit = {
+				has_global_flag = ms98_war2_prc_victory
+				NOT = { has_global_flag = ms98_usa_third_party_takeover }
+			}
+			ms98_usa_war2_defeat_third_party_takeover = yes
+		}
+		if = {
+			limit = { has_global_flag = ms98_usa_third_party_takeover }
+			USA = {
+				if = {
+					limit = { has_idea = ms98_usa_third_party_revival_idea }
+					swap_ideas = {
+						remove_idea = ms98_usa_third_party_revival_idea
+						add_idea = ms98_usa_w1_third_party_total_war_idea
+					}
+				}
+				else_if = {
+					limit = { NOT = { has_idea = ms98_usa_w1_third_party_total_war_idea } }
+					add_ideas = ms98_usa_w1_third_party_total_war_idea
+				}
+			}
+		}
+	}
+}
+
+ms98_w1_launch_war3_effect = {
+	if = {
+		limit = {
+			NOT = { has_global_flag = ms98_war3_started }
+		}
+		set_global_flag = ms98_war3_started
+		set_global_flag = ms98_w1_route_active
+		set_global_flag = ms98_w1_choice_made
+		clr_global_flag = ms98_interwar_truce_active
+		clr_global_flag = ms98_cw_early_war2_lock
+
+		if = {
+			limit = {
+				country_exists = PRC
+				country_exists = USA
+				NOT = { PRC = { has_war_with = USA } }
+			}
+			PRC = {
+				declare_war_on = {
+					target = USA
+					type = annex_everything
+				}
+			}
+			every_country = {
+				limit = {
+					NOT = { tag = PRC }
+					NOT = { tag = USA }
+					OR = {
+						is_in_faction_with = PRC
+						is_subject_of = PRC
+					}
+					NOT = { has_war_with = USA }
+				}
+				declare_war_on = {
+					target = USA
+					type = annex_everything
+				}
+			}
+			every_country = {
+				limit = {
+					NOT = { tag = PRC }
+					NOT = { tag = USA }
+					OR = {
+						is_in_faction_with = USA
+						is_subject_of = USA
+					}
+					NOT = { has_war_with = PRC }
+				}
+				declare_war_on = {
+					target = PRC
+					type = annex_everything
+				}
+			}
+		}
+
+		news_event = { id = ms98_w1_news.2 days = 1 }
+		if = {
+			limit = { country_exists = USA }
+			ms98_usa_apply_war3_super_buff = yes
+			USA = { country_event = { id = ms98_w1.3 days = 1 } }
+		}
+		PRC = { mark_focus_tree_layout_dirty = yes }
+		if = {
+			limit = { country_exists = USA }
+			USA = { mark_focus_tree_layout_dirty = yes }
+		}
+	}
+	else_if = {
+		limit = {
+			country_exists = PRC
+			country_exists = USA
+			NOT = { PRC = { has_war_with = USA } }
+			NOT = { has_global_flag = ms98_war3_ended }
+		}
+		PRC = {
+			declare_war_on = {
+				target = USA
+				type = annex_everything
+			}
+		}
+	}
+}
+
+ms98_w1_ensure_prc_templates = {
+	if = {
+		limit = { NOT = { has_template = "海军陆战旅" } }
+		division_template = {
+			name = "海军陆战旅"
+			regiments = {
+				marine = { x = 0 y = 0 }
+				marine = { x = 0 y = 1 }
+				marine = { x = 0 y = 2 }
+				marine = { x = 1 y = 0 }
+				marine = { x = 1 y = 1 }
+				artillery_brigade = { x = 2 y = 0 }
+			}
+			support = {
+				engineer = { x = 0 y = 0 }
+				recon = { x = 0 y = 1 }
+			}
+		}
+	}
+	if = {
+		limit = { NOT = { has_template = "空降兵师" } }
+		division_template = {
+			name = "空降兵师"
+			regiments = {
+				paratrooper = { x = 0 y = 0 }
+				paratrooper = { x = 0 y = 1 }
+				paratrooper = { x = 0 y = 2 }
+				paratrooper = { x = 1 y = 0 }
+				paratrooper = { x = 1 y = 1 }
+				paratrooper = { x = 1 y = 2 }
+			}
+			support = {
+				engineer = { x = 0 y = 0 }
+				recon = { x = 0 y = 1 }
+			}
+		}
+	}
+	if = {
+		limit = { NOT = { has_template = "重装机械化师" } }
+		division_template = {
+			name = "重装机械化师"
+			regiments = {
+				modern_armor = { x = 0 y = 0 }
+				modern_armor = { x = 0 y = 1 }
+				modern_armor = { x = 0 y = 2 }
+				mechanized = { x = 1 y = 0 }
+				mechanized = { x = 1 y = 1 }
+				mechanized = { x = 1 y = 2 }
+				artillery_brigade = { x = 2 y = 0 }
+			}
+			support = {
+				engineer = { x = 0 y = 0 }
+				maintenance_company = { x = 0 y = 1 }
+				logistics_company = { x = 0 y = 2 }
+			}
+		}
+	}
+}
+
+ms98_w1_ensure_usa_templates = {
+	if = {
+		limit = { NOT = { has_template = "北约海军陆战旅" } }
+		division_template = {
+			name = "北约海军陆战旅"
+			regiments = {
+				marine = { x = 0 y = 0 }
+				marine = { x = 0 y = 1 }
+				marine = { x = 0 y = 2 }
+				marine = { x = 1 y = 0 }
+				marine = { x = 1 y = 1 }
+				artillery_brigade = { x = 2 y = 0 }
+			}
+			support = {
+				engineer = { x = 0 y = 0 }
+				recon = { x = 0 y = 1 }
+			}
+		}
+	}
+	if = {
+		limit = { NOT = { has_template = "北约步兵师" } }
+		division_template = {
+			name = "北约步兵师"
+			regiments = {
+				infantry = { x = 0 y = 0 }
+				infantry = { x = 0 y = 1 }
+				infantry = { x = 0 y = 2 }
+				infantry = { x = 1 y = 0 }
+				infantry = { x = 1 y = 1 }
+				infantry = { x = 1 y = 2 }
+				artillery_brigade = { x = 2 y = 0 }
+			}
+			support = {
+				engineer = { x = 0 y = 0 }
+				anti_tank = { x = 0 y = 1 }
+			}
+		}
+	}
+	if = {
+		limit = { NOT = { has_template = "北约重装机械化师" } }
+		division_template = {
+			name = "北约重装机械化师"
+			regiments = {
+				modern_armor = { x = 0 y = 0 }
+				modern_armor = { x = 0 y = 1 }
+				modern_armor = { x = 0 y = 2 }
+				mechanized = { x = 1 y = 0 }
+				mechanized = { x = 1 y = 1 }
+				mechanized = { x = 1 y = 2 }
+				artillery_brigade = { x = 2 y = 0 }
+			}
+			support = {
+				engineer = { x = 0 y = 0 }
+				logistics_company = { x = 0 y = 1 }
+			}
+		}
+	}
+	if = {
+		limit = { NOT = { has_template = "北约摩托化步兵旅" } }
+		division_template = {
+			name = "北约摩托化步兵旅"
+			regiments = {
+				motorized = { x = 0 y = 0 }
+				motorized = { x = 0 y = 1 }
+				motorized = { x = 0 y = 2 }
+				motorized = { x = 1 y = 0 }
+				artillery_brigade = { x = 2 y = 0 }
+			}
+			support = {
+				engineer = { x = 0 y = 0 }
+				recon = { x = 0 y = 1 }
+			}
+		}
+	}
+}
+
+ms98_w1_prc_victory_settlement = {
+	if = {
+		limit = { NOT = { has_global_flag = ms98_war3_ended } }
+		set_global_flag = ms98_war3_ended
+		set_global_flag = ms98_w1_prc_victory
+
+		if = {
+			limit = { country_exists = USA }
+			every_country = {
+				limit = {
+					OR = {
+						tag = USA
+						is_in_faction_with = USA
+						is_subject_of = USA
+					}
+					has_war_with = PRC
+				}
+				white_peace = PRC
+			}
+			every_country = {
+				limit = {
+					OR = {
+						tag = PRC
+						is_in_faction_with = PRC
+						is_subject_of = PRC
+					}
+					has_war_with = USA
+				}
+				white_peace = USA
+			}
+		}
+
+		every_state = {
+			limit = {
+				OR = {
+					state = 629
+					state = 630
+					state = 631
+					state = 632
+					state = 638
+					state = 642
+					state = 645
+					state = 646
+					state = 648
+					state = 727
+					state = 463
+				}
+				NOT = { is_owned_by = PRC }
+			}
+			set_demilitarized_zone = no
+			PRC = { transfer_state = PREV }
+		}
+
+		if = {
+			limit = { has_global_flag = ms98_w1_demilitarize_west_coast }
+			every_state = {
+				limit = {
+					OR = {
+						state = 378
+						state = 385
+						state = 386
+					}
+					is_owned_by = USA
+				}
+				set_demilitarized_zone = yes
+			}
+		}
+
+		PRC = {
+			if = {
+				limit = { NOT = { has_idea = ms98_prc_w1_two_oceans_hegemon_idea } }
+				add_ideas = ms98_prc_w1_two_oceans_hegemon_idea
+			}
+			add_political_power = 250
+			add_stability = 0.10
+			add_war_support = 0.10
+			mark_focus_tree_layout_dirty = yes
+		}
+		if = {
+			limit = { country_exists = USA }
+			USA = {
+				set_cosmetic_tag = MS98_USA_PROVISIONAL_GOV
+				set_country_flag = ms98_usa_provisional_gov_active
+				set_politics = {
+					ruling_party = neutrality
+					elections_allowed = no
+				}
+				set_popularities = {
+					neutrality = 55
+					democratic = 20
+					communism = 15
+					social_democracy = 5
+					conservatism_group = 5
+					fascism = 0
+				}
+				set_party_name = {
+					ideology = neutrality
+					long_name = USA_ms98_provisional_gov_party_long
+					name = USA_ms98_provisional_gov_party
+				}
+				if = { limit = { has_idea = ms98_usa_w1_homeland_alert_idea } remove_ideas = ms98_usa_w1_homeland_alert_idea }
+				if = { limit = { has_idea = ms98_usa_w1_coastal_bastion_idea } remove_ideas = ms98_usa_w1_coastal_bastion_idea }
+				if = { limit = { has_idea = ms98_usa_w1_fortress_america_idea } remove_ideas = ms98_usa_w1_fortress_america_idea }
+				if = { limit = { has_idea = ms98_usa_w1_pacific_counterarmada_idea } remove_ideas = ms98_usa_w1_pacific_counterarmada_idea }
+				if = { limit = { has_idea = ms98_usa_w1_liberty_counterstroke_idea } remove_ideas = ms98_usa_w1_liberty_counterstroke_idea }
+				if = { limit = { has_idea = ms98_usa_third_party_revival_idea } remove_ideas = ms98_usa_third_party_revival_idea }
+				if = { limit = { has_idea = ms98_usa_w1_third_party_total_war_idea } remove_ideas = ms98_usa_w1_third_party_total_war_idea }
+				if = {
+					limit = { NOT = { has_idea = ms98_usa_provisional_supervision_idea } }
+					add_ideas = ms98_usa_provisional_supervision_idea
+				}
+				mark_focus_tree_layout_dirty = yes
+			}
+		}
+		news_event = { id = ms98_w1_news.4 days = 1 }
+	}
+}
+
+ms98_w1_usa_victory_settlement = {
+	if = {
+		limit = { NOT = { has_global_flag = ms98_war3_ended } }
+		set_global_flag = ms98_war3_ended
+		set_global_flag = ms98_w1_usa_victory
+
+		if = {
+			limit = { country_exists = PRC }
+			every_country = {
+				limit = {
+					OR = {
+						tag = PRC
+						is_in_faction_with = PRC
+						is_subject_of = PRC
+					}
+					has_war_with = USA
+				}
+				white_peace = USA
+			}
+			every_country = {
+				limit = {
+					OR = {
+						tag = USA
+						is_in_faction_with = USA
+						is_subject_of = USA
+					}
+					has_war_with = PRC
+				}
+				white_peace = PRC
+			}
+		}
+
+		every_state = {
+			limit = {
+				OR = {
+					state = 638
+					state = 646
+					state = 632
+					state = 631
+					state = 630
+					state = 629
+					state = 463
+				}
+				NOT = { is_owned_by = USA }
+			}
+			set_demilitarized_zone = no
+			USA = { transfer_state = PREV }
+		}
+
+		USA = {
+			if = {
+				limit = { NOT = { has_idea = ms98_usa_w1_republic_unbroken_idea } }
+				add_ideas = ms98_usa_w1_republic_unbroken_idea
+			}
+			add_political_power = 250
+			add_stability = 0.12
+			add_war_support = 0.10
+			mark_focus_tree_layout_dirty = yes
+		}
+		if = {
+			limit = { country_exists = PRC }
+			PRC = { mark_focus_tree_layout_dirty = yes }
+		}
+		news_event = { id = ms98_w1_news.5 days = 1 }
+	}
+}

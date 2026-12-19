@@ -1,0 +1,339 @@
+ms98_w1_theater_category = {
+	# ----------------------------------------------------------
+	# PRC Trans-Pacific WW3 Theater Decisions (5)
+	# ----------------------------------------------------------
+	ms98_w1_prc_fortify_island_chain = {
+		icon = GFX_decision_generic_construction
+		visible = {
+			tag = PRC
+			has_global_flag = ms98_w1_route_active
+			NOT = { has_global_flag = ms98_war3_ended }
+		}
+		available = {
+			OR = {
+				controls_state = 638
+				controls_state = 646
+				controls_state = 632
+				controls_state = 645
+			}
+		}
+		cost = 40
+		fire_only_once = yes
+		days_remove = 30
+		remove_effect = {
+			if = {
+				limit = { controls_state = 638 }
+				638 = {
+					add_building_construction = { type = naval_base province = 12140 level = 3 instant_build = yes }
+					add_building_construction = { type = air_base level = 3 instant_build = yes }
+					add_building_construction = { type = coastal_bunker province = 12140 level = 2 instant_build = yes }
+				}
+			}
+			if = {
+				limit = { controls_state = 646 }
+				646 = {
+					add_building_construction = { type = naval_base province = 3995 level = 2 instant_build = yes }
+					add_building_construction = { type = air_base level = 2 instant_build = yes }
+				}
+			}
+			if = {
+				limit = { controls_state = 632 }
+				632 = {
+					add_building_construction = { type = naval_base province = 13047 level = 3 instant_build = yes }
+					add_building_construction = { type = air_base level = 3 instant_build = yes }
+					add_building_construction = { type = radar_station level = 2 instant_build = yes }
+				}
+			}
+			if = {
+				limit = { controls_state = 645 }
+				645 = {
+					add_building_construction = { type = air_base level = 2 instant_build = yes }
+					add_building_construction = { type = coastal_bunker province = 13025 level = 2 instant_build = yes }
+				}
+			}
+		}
+		ai_will_do = { factor = 25 }
+	}
+
+	ms98_w1_prc_emergency_landing_craft = {
+		icon = GFX_decision_generic_operation
+		visible = {
+			tag = PRC
+			has_global_flag = ms98_w1_route_active
+			NOT = { has_global_flag = ms98_war3_ended }
+		}
+		available = {
+			has_equipment = { convoy > 0 }
+		}
+		cost = 35
+		days_re_enable = 120
+		complete_effect = {
+			add_equipment_to_stockpile = { type = convoy_1 amount = 250 producer = PRC }
+			add_timed_idea = { idea = ms98_prc_w1_hawaii_assault_idea days = 90 }
+		}
+		ai_will_do = { factor = 20 }
+	}
+
+	ms98_w1_prc_hawaii_supply_bridge = {
+		icon = GFX_decision_generic_industry
+		visible = {
+			tag = PRC
+			has_global_flag = ms98_w1_route_active
+			has_global_flag = ms98_war3_started
+			NOT = { has_global_flag = ms98_war3_ended }
+		}
+		available = {
+			629 = {
+				controller = {
+					OR = {
+						tag = PRC
+						is_in_faction_with = PRC
+					}
+				}
+			}
+		}
+		cost = 50
+		fire_only_once = yes
+		days_remove = 25
+		remove_effect = {
+			629 = {
+				add_building_construction = { type = naval_base province = 4180 level = 4 instant_build = yes }
+				add_building_construction = { type = air_base level = 4 instant_build = yes }
+				add_building_construction = { type = infrastructure level = 3 instant_build = yes }
+				add_building_construction = { type = radar_station level = 2 instant_build = yes }
+			}
+			add_fuel = 80000
+			ms98_w1_ensure_prc_templates = yes
+			629 = {
+				create_unit = {
+					division = "name = \"太平洋前线陆战突击旅\" division_template = \"海军陆战旅\" start_experience_factor = 0.5"
+					owner = PRC
+				}
+				create_unit = {
+					division = "name = \"珍珠港守备陆战旅\" division_template = \"海军陆战旅\" start_experience_factor = 0.5"
+					owner = PRC
+				}
+			}
+		}
+		ai_will_do = { factor = 40 }
+	}
+
+	ms98_w1_prc_westcoast_reinforcement = {
+		icon = GFX_decision_generic_army_support
+		visible = {
+			tag = PRC
+			has_global_flag = ms98_w1_route_active
+			has_global_flag = ms98_war3_started
+			NOT = { has_global_flag = ms98_war3_ended }
+		}
+		available = {
+			OR = {
+				378 = { controller = { OR = { tag = PRC is_in_faction_with = PRC } } }
+				385 = { controller = { OR = { tag = PRC is_in_faction_with = PRC } } }
+				386 = { controller = { OR = { tag = PRC is_in_faction_with = PRC } } }
+			}
+		}
+		cost = 60
+		days_re_enable = 150
+		complete_effect = {
+			ms98_w1_ensure_prc_templates = yes
+			add_fuel = 60000
+			if = {
+				limit = { 378 = { controller = { OR = { tag = PRC is_in_faction_with = PRC } } } }
+				378 = {
+					add_building_construction = { type = naval_base province = 9671 level = 2 instant_build = yes }
+					create_unit = {
+						division = "name = \"跨洋重装增援第1师\" division_template = \"重装机械化师\" start_experience_factor = 0.45"
+						owner = PRC
+					}
+					create_unit = {
+						division = "name = \"跨洋重装增援第2师\" division_template = \"重装机械化师\" start_experience_factor = 0.45"
+						owner = PRC
+					}
+				}
+			}
+			else_if = {
+				limit = { 385 = { controller = { OR = { tag = PRC is_in_faction_with = PRC } } } }
+				385 = {
+					add_building_construction = { type = naval_base province = 12211 level = 2 instant_build = yes }
+					create_unit = {
+						division = "name = \"跨洋重装增援第1师\" division_template = \"重装机械化师\" start_experience_factor = 0.45"
+						owner = PRC
+					}
+				}
+			}
+			else_if = {
+				limit = { 386 = { controller = { OR = { tag = PRC is_in_faction_with = PRC } } } }
+				386 = {
+					add_building_construction = { type = naval_base province = 7315 level = 2 instant_build = yes }
+					create_unit = {
+						division = "name = \"跨洋重装增援第1师\" division_template = \"重装机械化师\" start_experience_factor = 0.45"
+						owner = PRC
+					}
+				}
+			}
+		}
+		ai_will_do = { factor = 35 }
+	}
+
+	ms98_w1_prc_declare_pacific_victory = {
+		icon = GFX_decision_generic_nationalism
+		visible = {
+			tag = PRC
+			has_global_flag = ms98_w1_route_active
+			has_global_flag = ms98_war3_started
+			NOT = { has_global_flag = ms98_war3_ended }
+		}
+		available = {
+			OR = {
+				NOT = { country_exists = USA }
+				USA = { has_capitulated = yes }
+				AND = {
+					361 = { controller = { OR = { tag = PRC is_in_faction_with = PRC } } }
+					358 = { controller = { OR = { tag = PRC is_in_faction_with = PRC } } }
+				}
+			}
+		}
+		cost = 0
+		fire_only_once = yes
+		complete_effect = {
+			country_event = { id = ms98_w1.7 }
+		}
+		ai_will_do = { factor = 100 }
+	}
+
+	# ----------------------------------------------------------
+	# USA Homeland Defense WW3 Theater Decisions (4)
+	# ----------------------------------------------------------
+	ms98_w1_usa_emergency_westcoast_bunkers = {
+		icon = GFX_decision_generic_construction
+		visible = {
+			tag = USA
+			has_global_flag = ms98_w1_route_active
+			NOT = { has_global_flag = ms98_war3_ended }
+		}
+		available = {
+			OR = {
+				controls_state = 378
+				controls_state = 385
+				controls_state = 386
+			}
+		}
+		cost = 40
+		fire_only_once = yes
+		days_remove = 30
+		remove_effect = {
+			if = {
+				limit = { controls_state = 378 }
+				378 = {
+					add_building_construction = { type = coastal_bunker province = 9671 level = 3 instant_build = yes }
+					add_building_construction = { type = coastal_bunker province = 9814 level = 3 instant_build = yes }
+					add_building_construction = { type = anti_air_building level = 2 instant_build = yes }
+				}
+			}
+			if = {
+				limit = { controls_state = 385 }
+				385 = {
+					add_building_construction = { type = coastal_bunker province = 12211 level = 3 instant_build = yes }
+					add_building_construction = { type = anti_air_building level = 2 instant_build = yes }
+				}
+			}
+			if = {
+				limit = { controls_state = 386 }
+				386 = {
+					add_building_construction = { type = coastal_bunker province = 7315 level = 3 instant_build = yes }
+					add_building_construction = { type = anti_air_building level = 2 instant_build = yes }
+				}
+			}
+		}
+		ai_will_do = { factor = 35 }
+	}
+
+	ms98_w1_usa_mobilize_state_militia = {
+		icon = GFX_decision_generic_army_support
+		visible = {
+			tag = USA
+			has_global_flag = ms98_w1_route_active
+			has_global_flag = ms98_war3_started
+			NOT = { has_global_flag = ms98_war3_ended }
+		}
+		available = {
+			has_war_with = PRC
+		}
+		cost = 50
+		days_re_enable = 180
+		complete_effect = {
+			ms98_w1_ensure_usa_templates = yes
+			add_manpower = 250000
+			capital_scope = {
+				create_unit = {
+					division = "name = \"国民警卫队紧急动员第1师\" division_template = \"北约步兵师\" start_experience_factor = 0.25"
+					owner = USA
+				}
+				create_unit = {
+					division = "name = \"国民警卫队紧急动员第2师\" division_template = \"北约步兵师\" start_experience_factor = 0.25"
+					owner = USA
+				}
+				create_unit = {
+					division = "name = \"国民警卫队机动第1旅\" division_template = \"北约摩托化步兵旅\" start_experience_factor = 0.25"
+					owner = USA
+				}
+			}
+		}
+		ai_will_do = { factor = 35 }
+	}
+
+	ms98_w1_usa_reclaim_hawaii_counterstrike = {
+		icon = GFX_decision_generic_operation
+		visible = {
+			tag = USA
+			has_global_flag = ms98_w1_route_active
+			has_global_flag = ms98_war3_started
+			NOT = { has_global_flag = ms98_war3_ended }
+		}
+		available = {
+			has_war_with = PRC
+			NOT = { controls_state = 629 }
+		}
+		cost = 50
+		fire_only_once = yes
+		complete_effect = {
+			add_timed_idea = { idea = ms98_usa_w1_reclaim_pacific_idea days = 180 }
+			add_equipment_to_stockpile = { type = convoy_1 amount = 200 producer = USA }
+			navy_experience = 40
+		}
+		ai_will_do = { factor = 25 }
+	}
+
+	ms98_w1_usa_declare_homeland_victory = {
+		icon = GFX_decision_generic_nationalism
+		visible = {
+			tag = USA
+			has_global_flag = ms98_w1_route_active
+			has_global_flag = ms98_war3_started
+			NOT = { has_global_flag = ms98_war3_ended }
+		}
+		available = {
+			controls_state = 378
+			controls_state = 385
+			controls_state = 386
+			controls_state = 361
+			controls_state = 358
+			OR = {
+				NOT = { country_exists = PRC }
+				PRC = { has_capitulated = yes }
+				AND = {
+					controls_state = 629
+					controls_state = 638
+					controls_state = 632
+				}
+			}
+		}
+		cost = 0
+		fire_only_once = yes
+		complete_effect = {
+			ms98_w1_usa_victory_settlement = yes
+		}
+		ai_will_do = { factor = 100 }
+	}
+}

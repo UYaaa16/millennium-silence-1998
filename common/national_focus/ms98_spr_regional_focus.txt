@@ -1,0 +1,170 @@
+focus_tree = {
+	id = ms98_spr_regional_focus
+	country = {
+		factor = 0
+		modifier = { add = 10 tag = CAT }
+		modifier = { add = 10 tag = NAV }
+		modifier = { add = 10 tag = GLC }
+		modifier = { add = 10 tag = ADU }
+	}
+	default = no
+
+	focus = {
+		id = MS98_IBR_declaration_of_sovereignty
+		icon = GFX_ms98_focus_exp_spr_review
+		x = 6
+		y = 0
+		cost = 4
+		ai_will_do = { factor = 20 }
+		completion_reward = {
+			add_political_power = 80
+			add_war_support = 0.10
+			add_stability = 0.06
+		}
+	}
+
+	focus = {
+		id = MS98_IBR_regional_guard_mobilization
+		icon = GFX_ms98_focus_exp_spr_war
+		prerequisite = { focus = MS98_IBR_declaration_of_sovereignty }
+		x = 3
+		y = 1
+		cost = 5
+		ai_will_do = { factor = 18 }
+		completion_reward = {
+			add_manpower = 45000
+			add_equipment_to_stockpile = { type = infantry_equipment amount = 3000 }
+			add_equipment_to_stockpile = { type = support_equipment amount = 250 }
+		}
+	}
+
+	focus = {
+		id = MS98_IBR_wartime_industrial_committee
+		icon = GFX_ms98_focus_exp_spr_industry
+		prerequisite = { focus = MS98_IBR_declaration_of_sovereignty }
+		x = 6
+		y = 1
+		cost = 5
+		ai_will_do = { factor = 16 }
+		completion_reward = {
+			capital_scope = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+			}
+		}
+	}
+
+	focus = {
+		id = MS98_IBR_mountain_urban_defense
+		icon = GFX_ms98_focus_exp_spr_airdef
+		prerequisite = { focus = MS98_IBR_declaration_of_sovereignty }
+		x = 9
+		y = 1
+		cost = 5
+		ai_will_do = { factor = 16 }
+		completion_reward = {
+			army_experience = 25
+			add_equipment_to_stockpile = { type = artillery_equipment amount = 200 }
+			add_equipment_to_stockpile = { type = anti_air_equipment amount = 150 }
+		}
+	}
+
+	focus = {
+		id = MS98_IBR_foreign_arms_corridor
+		icon = GFX_ms98_focus_exp_spr_armor
+		prerequisite = { focus = MS98_IBR_regional_guard_mobilization }
+		x = 3
+		y = 2
+		cost = 5
+		ai_will_do = { factor = 15 }
+		completion_reward = {
+			add_equipment_to_stockpile = { type = motorized_equipment amount = 250 }
+			add_equipment_to_stockpile = { type = artillery_equipment amount = 180 }
+			army_experience = 20
+		}
+	}
+
+	focus = {
+		id = MS98_IBR_coordinated_iberian_front
+		icon = GFX_ms98_focus_fra_common_security_charter
+		prerequisite = { focus = MS98_IBR_wartime_industrial_committee }
+		x = 6
+		y = 2
+		cost = 5
+		ai_will_do = { factor = 15 }
+		completion_reward = {
+			add_command_power = 45
+			add_doctrine_cost_reduction = { name = MS98_IBR_coordinated_iberian_front cost_reduction = 0.5 uses = 1 category = land_doctrine }
+		}
+	}
+
+	focus = {
+		id = MS98_IBR_strike_madrid_railways
+		icon = GFX_ms98_focus_exp_spr_war
+		prerequisite = { focus = MS98_IBR_mountain_urban_defense }
+		x = 9
+		y = 2
+		cost = 5
+		ai_will_do = { factor = 14 }
+		completion_reward = {
+			army_experience = 30
+			add_equipment_to_stockpile = { type = infantry_equipment amount = 2500 }
+			add_war_support = 0.06
+		}
+	}
+
+	focus = {
+		id = MS98_IBR_new_iberian_treaty
+		icon = GFX_ms98_focus_fra_common_security_charter
+		prerequisite = { focus = MS98_IBR_foreign_arms_corridor }
+		prerequisite = { focus = MS98_IBR_coordinated_iberian_front }
+		prerequisite = { focus = MS98_IBR_strike_madrid_railways }
+		available = {
+			has_war = no
+		}
+		x = 6
+		y = 3
+		cost = 6
+		ai_will_do = { factor = 20 }
+		completion_reward = {
+			add_stability = 0.12
+			add_political_power = 120
+			capital_scope = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
+			}
+		}
+	}
+
+	focus = {
+		id = MS98_IBR_eu_recognition_drive
+		icon = GFX_ms98_focus_exp_spr_industry
+		prerequisite = { focus = MS98_IBR_new_iberian_treaty }
+		x = 4
+		y = 4
+		cost = 7
+		ai_will_do = { factor = 12 }
+		completion_reward = {
+			add_research_slot = 1
+			add_political_power = 75
+		}
+	}
+
+	focus = {
+		id = MS98_IBR_sovereign_defense_force
+		icon = GFX_ms98_focus_exp_spr_armor
+		prerequisite = { focus = MS98_IBR_new_iberian_treaty }
+		x = 8
+		y = 4
+		cost = 7
+		ai_will_do = { factor = 12 }
+		completion_reward = {
+			army_experience = 40
+			capital_scope = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = arms_factory level = 2 instant_build = yes }
+			}
+		}
+	}
+}

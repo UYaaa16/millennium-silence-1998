@@ -120,6 +120,9 @@ focus_tree = {
 				add_extra_state_shared_building_slots = 2
 				add_building_construction = { type = dockyard level = 2 instant_build = yes }
 			}
+			# MS98_ORIG_BUFFED
+			navy_experience = 25
+			add_equipment_to_stockpile = { type = convoy amount = 60 producer = YUG }
 		}
 	}
 
@@ -151,6 +154,9 @@ focus_tree = {
 		completion_reward = {
 			add_tech_bonus = { name = YUG_ms98_aa_tech bonus = 1.0 uses = 2 category = cat_anti_air }
 			air_experience = 20
+			# MS98_ORIG_BUFFED
+			add_equipment_to_stockpile = { type = anti_air_equipment amount = 300 producer = YUG }
+			add_equipment_to_stockpile = { type = anti_tank_equipment amount = 280 producer = YUG }
 		}
 	}
 
@@ -164,6 +170,8 @@ focus_tree = {
 		completion_reward = {
 			add_tech_bonus = { name = YUG_ms98_armor_tech bonus = 1.0 uses = 2 category = armor }
 			army_experience = 30
+			# MS98_ORIG_BUFFED
+			add_equipment_to_stockpile = { type = motorized_equipment amount = 320 producer = YUG }
 		}
 	}
 
@@ -192,6 +200,9 @@ focus_tree = {
 		completion_reward = {
 			add_tech_bonus = { name = YUG_ms98_mountaineer_tech bonus = 1.0 uses = 1 category = mountaineers_tech }
 			add_manpower = 40000
+			# MS98_ORIG_BUFFED
+			add_equipment_to_stockpile = { type = support_equipment amount = 450 producer = YUG }
+			add_equipment_to_stockpile = { type = infantry_equipment amount = 3000 producer = YUG }
 		}
 	}
 
@@ -318,6 +329,9 @@ focus_tree = {
 		completion_reward = {
 			army_experience = 35
 			add_manpower = 60000
+			# MS98_ORIG_BUFFED
+			add_equipment_to_stockpile = { type = artillery_equipment amount = 280 producer = YUG }
+			add_command_power = 35
 		}
 	}
 
@@ -439,6 +453,8 @@ focus_tree = {
 		ai_will_do = { factor = 10 }
 		completion_reward = {
 			add_tech_bonus = { name = YUG_ms98_s3_b_tech bonus = 1.0 uses = 2 category = industry }
+			# MS98_ORIG_BUFFED
+			107 = { add_extra_state_shared_building_slots = 2 add_building_construction = { type = industrial_complex level = 1 instant_build = yes } }
 		}
 	}
 
@@ -602,6 +618,504 @@ focus_tree = {
 		completion_reward = {
 			add_political_power = 120
 			add_war_support = 0.08
+			# MS98_ORIG_BUFFED
+			add_stability = 0.06
+			add_command_power = 35
 		}
 	}
+
+	# === MS98_EURO_FOCUS_EXP_START ===
+	focus = {
+		id = YUG_ms98_exp_dinar_stabilization
+		icon = GFX_ms98_focus_exp_yug_econ
+		x = 23
+		y = 0
+		cost = 5
+		ai_will_do = { factor = 12 }
+		completion_reward = {
+			add_political_power = 80
+			add_stability = 0.04
+			107 = { add_extra_state_shared_building_slots = 2 add_building_construction = { type = industrial_complex level = 2 instant_build = yes } if = { limit = { free_building_slots = { building = ms98_economic_zone size > 0 include_locked = yes } } add_building_construction = { type = ms98_economic_zone level = 1 instant_build = yes } } }
+			add_to_variable = { ms98_treasury = 40 }
+			ms98_econ_recalculate = yes
+		}
+	}
+	focus = {
+		id = YUG_ms98_exp_pupin_digital_backbone
+		icon = GFX_ms98_focus_exp_yug_digital
+		x = 21
+		y = 1
+		cost = 5
+		prerequisite = { focus = YUG_ms98_exp_dinar_stabilization }
+		mutually_exclusive = { focus = YUG_ms98_exp_zastava_restructure }
+		ai_will_do = { factor = 12 }
+		completion_reward = {
+			add_political_power = 60
+			add_tech_bonus = { name = YUG_ms98_exp_pupin_digital_backbone bonus = 0.75 uses = 2 category = electronics }
+			107 = { add_extra_state_shared_building_slots = 1 add_building_construction = { type = ms98_data_center level = 1 instant_build = yes } add_building_construction = { type = industrial_complex level = 1 instant_build = yes } }
+			ms98_step_up_tradereg_law = yes
+		}
+	}
+	focus = {
+		id = YUG_ms98_exp_zastava_restructure
+		icon = GFX_ms98_focus_exp_yug_industry
+		x = 25
+		y = 1
+		cost = 6
+		prerequisite = { focus = YUG_ms98_exp_dinar_stabilization }
+		mutually_exclusive = { focus = YUG_ms98_exp_pupin_digital_backbone }
+		ai_will_do = { factor = 12 }
+		completion_reward = {
+			add_political_power = 60
+			add_tech_bonus = { name = YUG_ms98_exp_zastava_restructure bonus = 0.75 uses = 2 category = industry }
+			107 = { add_extra_state_shared_building_slots = 3 add_building_construction = { type = arms_factory level = 2 instant_build = yes } }
+		}
+	}
+	focus = {
+		id = YUG_ms98_exp_corridor_x_rail
+		icon = GFX_ms98_focus_exp_yug_rail
+		x = 21
+		y = 2
+		cost = 5
+		prerequisite = { focus = YUG_ms98_exp_pupin_digital_backbone }
+		ai_will_do = { factor = 12 }
+		completion_reward = {
+			45 = { if = { limit = { free_building_slots = { building = infrastructure size > 0 } } add_building_construction = { type = infrastructure level = 2 instant_build = yes } } add_extra_state_shared_building_slots = 2 add_building_construction = { type = industrial_complex level = 2 instant_build = yes } }
+		}
+	}
+	focus = {
+		id = YUG_ms98_exp_bor_copper_modernization
+		icon = GFX_ms98_focus_exp_yug_digital
+		x = 23
+		y = 2
+		cost = 5
+		prerequisite = { focus = YUG_ms98_exp_pupin_digital_backbone focus = YUG_ms98_exp_zastava_restructure }
+		ai_will_do = { factor = 12 }
+		completion_reward = {
+			add_tech_bonus = { name = YUG_ms98_exp_bor_copper_modernization bonus = 1.0 uses = 2 category = electronics }
+			108 = { add_extra_state_shared_building_slots = 2 add_building_construction = { type = ms98_wafer_fab level = 1 instant_build = yes } add_building_construction = { type = industrial_complex level = 1 instant_build = yes } }
+			ms98_step_up_edu_law = yes
+		}
+	}
+	focus = {
+		id = YUG_ms98_exp_pancevo_energy_grid
+		icon = GFX_ms98_focus_exp_yug_energy
+		x = 25
+		y = 2
+		cost = 6
+		prerequisite = { focus = YUG_ms98_exp_zastava_restructure }
+		ai_will_do = { factor = 12 }
+		completion_reward = {
+			764 = { add_extra_state_shared_building_slots = 2 add_building_construction = { type = industrial_complex level = 2 instant_build = yes } add_resource = { type = steel amount = 14 } add_resource = { type = oil amount = 6 } }
+			add_fuel = 25000
+		}
+	}
+	focus = {
+		id = YUG_ms98_exp_vojvodina_agri_bank
+		icon = GFX_ms98_focus_exp_yug_bank
+		x = 22
+		y = 3
+		cost = 5
+		prerequisite = { focus = YUG_ms98_exp_corridor_x_rail focus = YUG_ms98_exp_bor_copper_modernization }
+		ai_will_do = { factor = 12 }
+		completion_reward = {
+			add_stability = 0.06
+			add_political_power = 90
+			45 = { add_extra_state_shared_building_slots = 1 if = { limit = { free_building_slots = { building = ms98_tax_bureau size > 0 include_locked = yes } } add_building_construction = { type = ms98_tax_bureau level = 1 instant_build = yes } } add_building_construction = { type = industrial_complex level = 1 instant_build = yes } }
+			105 = { if = { limit = { free_building_slots = { building = ms98_free_trade_port size > 0 include_locked = yes } } add_building_construction = { type = ms98_free_trade_port level = 1 instant_build = yes } } }
+			ms98_econ_recalculate = yes
+		}
+	}
+	focus = {
+		id = YUG_ms98_exp_bar_port_corridor
+		icon = GFX_ms98_focus_exp_yug_industry
+		x = 24
+		y = 3
+		cost = 5
+		prerequisite = { focus = YUG_ms98_exp_bor_copper_modernization focus = YUG_ms98_exp_pancevo_energy_grid }
+		ai_will_do = { factor = 12 }
+		completion_reward = {
+			105 = { add_extra_state_shared_building_slots = 3 add_building_construction = { type = arms_factory level = 3 instant_build = yes } }
+			add_tech_bonus = { name = YUG_ms98_exp_bar_port_corridor bonus = 0.75 uses = 2 category = industry }
+		}
+	}
+	focus = {
+		id = YUG_ms98_exp_vinca_research_institute
+		icon = GFX_ms98_focus_exp_yug_science
+		x = 21
+		y = 4
+		cost = 8
+		prerequisite = { focus = YUG_ms98_exp_vojvodina_agri_bank }
+		prerequisite = { focus = YUG_ms98_exp_bar_port_corridor }
+		ai_will_do = { factor = 12 }
+		completion_reward = {
+			add_research_slot = 1
+			add_tech_bonus = { name = YUG_ms98_exp_vinca_research_institute bonus = 0.75 uses = 2 category = electronics }
+			ms98_step_up_rd_law = yes
+		}
+	}
+	focus = {
+		id = YUG_ms98_exp_small_enterprise_shield
+		icon = GFX_ms98_focus_exp_yug_econ
+		x = 25
+		y = 4
+		cost = 5
+		prerequisite = { focus = YUG_ms98_exp_bar_port_corridor }
+		ai_will_do = { factor = 12 }
+		completion_reward = {
+			108 = { add_extra_state_shared_building_slots = 2 add_building_construction = { type = industrial_complex level = 2 instant_build = yes } add_resource = { type = aluminium amount = 12 } add_resource = { type = steel amount = 12 } }
+		}
+	}
+	focus = {
+		id = YUG_ms98_exp_balkan_industrial_charter
+		icon = GFX_ms98_focus_exp_yug_science
+		x = 23
+		y = 5
+		cost = 6
+		prerequisite = { focus = YUG_ms98_exp_vinca_research_institute focus = YUG_ms98_exp_small_enterprise_shield }
+		ai_will_do = { factor = 12 }
+		completion_reward = {
+			add_ideas = ms98_yug_exp_econ_powerhouse_idea
+			add_stability = 0.06
+			add_political_power = 100
+			108 = { if = { limit = { free_building_slots = { building = ms98_economic_zone size > 1 include_locked = yes } } add_building_construction = { type = ms98_economic_zone level = 2 instant_build = yes } } else_if = { limit = { free_building_slots = { building = ms98_economic_zone size > 0 include_locked = yes } } add_building_construction = { type = ms98_economic_zone level = 1 instant_build = yes } } }
+			add_to_variable = { ms98_treasury = 80 }
+			ms98_step_up_corruption_law = yes
+		}
+	}
+	focus = {
+		id = YUG_ms98_exp_vba_counterintel
+		icon = GFX_ms98_focus_exp_yug_c4isr
+		x = 21
+		y = 6
+		cost = 5
+		prerequisite = { focus = YUG_ms98_exp_balkan_industrial_charter }
+		ai_will_do = { factor = 12 }
+		completion_reward = {
+			add_political_power = 85
+			add_tech_bonus = { name = YUG_ms98_exp_vba_counterintel bonus = 0.75 uses = 2 category = electronics }
+			add_to_variable = { ms98_yug_ops_index = 8 }
+			clamp_variable = { var = ms98_yug_ops_index min = 0 max = 100 }
+		}
+	}
+	focus = {
+		id = YUG_ms98_exp_balkan_trade_diplomacy
+		icon = GFX_ms98_focus_exp_yug_bank
+		x = 19
+		y = 7
+		cost = 5
+		prerequisite = { focus = YUG_ms98_exp_vba_counterintel }
+		ai_will_do = { factor = 12 }
+		completion_reward = {
+			add_political_power = 80
+			add_stability = 0.04
+			45 = { add_extra_state_shared_building_slots = 2 add_building_construction = { type = industrial_complex level = 2 instant_build = yes } if = { limit = { free_building_slots = { building = ms98_state_bank size > 0 include_locked = yes } } add_building_construction = { type = ms98_state_bank level = 1 instant_build = yes } } }
+			subtract_from_variable = { ms98_debt = 40 }
+			clamp_variable = { var = ms98_debt min = 0 }
+			ms98_econ_recalculate = yes
+		}
+	}
+	focus = {
+		id = YUG_ms98_exp_civil_defense_corps
+		icon = GFX_ms98_focus_exp_yug_war
+		x = 23
+		y = 7
+		cost = 5
+		prerequisite = { focus = YUG_ms98_exp_vba_counterintel }
+		ai_will_do = { factor = 12 }
+		completion_reward = {
+			add_war_support = 0.08
+			add_manpower = 85000
+			add_stability = 0.04
+			add_equipment_to_stockpile = { type = support_equipment amount = 350 producer = YUG }
+		}
+	}
+	focus = {
+		id = YUG_ms98_exp_resilient_society_compact
+		icon = GFX_ms98_focus_exp_yug_econ
+		x = 21
+		y = 8
+		cost = 5
+		prerequisite = { focus = YUG_ms98_exp_balkan_trade_diplomacy }
+		prerequisite = { focus = YUG_ms98_exp_civil_defense_corps }
+		ai_will_do = { factor = 12 }
+		completion_reward = {
+			add_ideas = ms98_yug_exp_resilience_idea
+			add_stability = 0.08
+			add_war_support = 0.06
+			add_command_power = 45
+			ms98_step_up_health_law = yes
+			ms98_step_up_socsec_law = yes
+		}
+	}
+	focus = {
+		id = YUG_ms98_exp_defense_white_paper
+		icon = GFX_ms98_focus_exp_yug_review
+		x = 30
+		y = 0
+		cost = 6
+		ai_will_do = { factor = 12 }
+		completion_reward = {
+			army_experience = 35
+			navy_experience = 25
+			air_experience = 25
+			add_command_power = 40
+			add_doctrine_cost_reduction = { name = YUG_ms98_exp_defense_white_paper cost_reduction = 0.5 uses = 1 category = land_doctrine }
+		}
+	}
+	focus = {
+		id = YUG_ms98_exp_neva_mobile_ad
+		icon = GFX_ms98_focus_exp_yug_air
+		x = 28
+		y = 1
+		cost = 6
+		prerequisite = { focus = YUG_ms98_exp_defense_white_paper }
+		mutually_exclusive = { focus = YUG_ms98_exp_m84_modernization }
+		ai_will_do = { factor = 12 }
+		completion_reward = {
+			air_experience = 35
+			add_tech_bonus = { name = YUG_ms98_exp_neva_mobile_ad bonus = 1.0 uses = 2 category = light_air }
+			107 = { if = { limit = { free_building_slots = { building = air_base size > 0 } } add_building_construction = { type = air_base level = 3 instant_build = yes } } add_extra_state_shared_building_slots = 1 add_building_construction = { type = arms_factory level = 1 instant_build = yes } }
+			add_ideas = ms98_yug_doc_ambush_idea
+		}
+	}
+	focus = {
+		id = YUG_ms98_exp_m84_modernization
+		icon = GFX_ms98_focus_exp_yug_armor
+		x = 32
+		y = 1
+		cost = 5
+		prerequisite = { focus = YUG_ms98_exp_defense_white_paper }
+		mutually_exclusive = { focus = YUG_ms98_exp_neva_mobile_ad }
+		ai_will_do = { factor = 12 }
+		completion_reward = {
+			army_experience = 30
+			add_tech_bonus = { name = YUG_ms98_exp_m84_modernization bonus = 1.0 uses = 2 category = armor }
+			45 = { add_extra_state_shared_building_slots = 2 add_building_construction = { type = arms_factory level = 2 instant_build = yes } }
+			add_ideas = ms98_yug_doc_armor_idea
+		}
+	}
+	focus = {
+		id = YUG_ms98_exp_kotor_coastal_defense
+		icon = GFX_ms98_focus_exp_yug_navy
+		x = 27
+		y = 2
+		cost = 5
+		prerequisite = { focus = YUG_ms98_exp_neva_mobile_ad }
+		ai_will_do = { factor = 12 }
+		completion_reward = {
+			navy_experience = 35
+			105 = { add_extra_state_shared_building_slots = 3 add_building_construction = { type = dockyard level = 3 instant_build = yes } }
+		}
+	}
+	focus = {
+		id = YUG_ms98_exp_airforce_sustainment
+		icon = GFX_ms98_focus_exp_yug_airdef
+		x = 29
+		y = 2
+		cost = 5
+		prerequisite = { focus = YUG_ms98_exp_neva_mobile_ad }
+		ai_will_do = { factor = 12 }
+		completion_reward = {
+			air_experience = 25
+			107 = { if = { limit = { free_building_slots = { building = radar_station size > 0 } } add_building_construction = { type = radar_station level = 2 instant_build = yes } } if = { limit = { free_building_slots = { building = anti_air_building size > 0 } } add_building_construction = { type = anti_air_building level = 3 instant_build = yes } } }
+			add_equipment_to_stockpile = { type = anti_air_equipment amount = 280 producer = YUG }
+		}
+	}
+	focus = {
+		id = YUG_ms98_exp_nora_artillery_program
+		icon = GFX_ms98_focus_exp_yug_ifv
+		x = 31
+		y = 2
+		cost = 5
+		prerequisite = { focus = YUG_ms98_exp_m84_modernization }
+		ai_will_do = { factor = 12 }
+		completion_reward = {
+			add_tech_bonus = { name = YUG_ms98_exp_nora_artillery_program bonus = 1.0 uses = 2 category = artillery }
+			add_equipment_to_stockpile = { type = artillery_equipment amount = 380 producer = YUG }
+			add_equipment_to_stockpile = { type = motorized_equipment amount = 300 producer = YUG }
+		}
+	}
+	focus = {
+		id = YUG_ms98_exp_zastava_infantry_kit
+		icon = GFX_ms98_focus_exp_yug_artillery
+		x = 33
+		y = 2
+		cost = 5
+		prerequisite = { focus = YUG_ms98_exp_m84_modernization }
+		ai_will_do = { factor = 12 }
+		completion_reward = {
+			add_command_power = 45
+			add_tech_bonus = { name = YUG_ms98_exp_zastava_infantry_kit bonus = 1.0 uses = 2 category = infantry_weapons }
+			add_equipment_to_stockpile = { type = infantry_equipment amount = 5000 producer = YUG }
+			add_equipment_to_stockpile = { type = support_equipment amount = 450 producer = YUG }
+		}
+	}
+	focus = {
+		id = YUG_ms98_exp_tivat_fleet_refit
+		icon = GFX_ms98_focus_exp_yug_sub
+		x = 27
+		y = 3
+		cost = 5
+		prerequisite = { focus = YUG_ms98_exp_kotor_coastal_defense }
+		ai_will_do = { factor = 12 }
+		completion_reward = {
+			navy_experience = 30
+			add_tech_bonus = { name = YUG_ms98_exp_tivat_fleet_refit bonus = 1.0 uses = 2 category = ss_tech }
+			105 = { add_extra_state_shared_building_slots = 1 add_building_construction = { type = dockyard level = 1 instant_build = yes } }
+		}
+	}
+	focus = {
+		id = YUG_ms98_exp_orao_strike_upgrade
+		icon = GFX_ms98_focus_exp_yug_strike
+		x = 29
+		y = 3
+		cost = 5
+		prerequisite = { focus = YUG_ms98_exp_airforce_sustainment }
+		ai_will_do = { factor = 12 }
+		completion_reward = {
+			air_experience = 35
+			add_doctrine_cost_reduction = { name = YUG_ms98_exp_orao_strike_upgrade cost_reduction = 0.5 uses = 2 category = air_doctrine }
+			add_tech_bonus = { name = YUG_ms98_exp_orao_strike_upgrade bonus = 0.75 uses = 2 category = medium_air }
+		}
+	}
+	focus = {
+		id = YUG_ms98_exp_nis_airborne_corps
+		icon = GFX_ms98_focus_exp_yug_commando
+		x = 32
+		y = 3
+		cost = 6
+		prerequisite = { focus = YUG_ms98_exp_nora_artillery_program focus = YUG_ms98_exp_zastava_infantry_kit }
+		ai_will_do = { factor = 12 }
+		completion_reward = {
+			add_ideas = ms98_yug_exp_army_doctrine_idea
+			add_doctrine_cost_reduction = { name = YUG_ms98_exp_nis_airborne_corps cost_reduction = 0.5 uses = 2 category = land_doctrine }
+			army_experience = 35
+			if = { limit = { NOT = { has_template = "贝尔格莱德特种机动旅" } } division_template = { name = "贝尔格莱德特种机动旅" regiments = { motorized = { x = 0 y = 0 } motorized = { x = 0 y = 1 } motorized = { x = 0 y = 2 } motorized = { x = 1 y = 0 } motorized = { x = 1 y = 1 } motorized = { x = 1 y = 2 } artillery_brigade = { x = 2 y = 0 } artillery_brigade = { x = 2 y = 1 } } support = { engineer = { x = 0 y = 0 } recon = { x = 0 y = 1 } signal_company = { x = 0 y = 2 } } } }
+			capital_scope = { create_unit = { division = "name = \"第63空降突击旅\" division_template = \"贝尔格莱德特种机动旅\" start_experience_factor = 0.65 start_equipment_factor = 1.0" owner = YUG } create_unit = { division = "name = \"尼什山地游击机动旅\" division_template = \"贝尔格莱德特种机动旅\" start_experience_factor = 0.65 start_equipment_factor = 1.0" owner = YUG } }
+		}
+	}
+	focus = {
+		id = YUG_ms98_exp_adriatic_maritime_watch
+		icon = GFX_ms98_focus_exp_yug_destroyer
+		x = 28
+		y = 4
+		cost = 5
+		prerequisite = { focus = YUG_ms98_exp_tivat_fleet_refit }
+		ai_will_do = { factor = 12 }
+		completion_reward = {
+			navy_experience = 30
+			add_doctrine_cost_reduction = { name = YUG_ms98_exp_adriatic_maritime_watch cost_reduction = 0.5 uses = 2 category = naval_doctrine }
+			add_equipment_to_stockpile = { type = convoy amount = 100 producer = YUG }
+		}
+	}
+	focus = {
+		id = YUG_ms98_exp_integrated_c4isr_hub
+		icon = GFX_ms98_focus_exp_yug_c4isr
+		x = 30
+		y = 5
+		cost = 6
+		prerequisite = { focus = YUG_ms98_exp_nis_airborne_corps focus = YUG_ms98_exp_orao_strike_upgrade focus = YUG_ms98_exp_adriatic_maritime_watch }
+		ai_will_do = { factor = 12 }
+		completion_reward = {
+			add_ideas = ms98_yug_exp_joint_c4isr_idea
+			107 = { add_extra_state_shared_building_slots = 1 add_building_construction = { type = ms98_c4isr_node level = 1 instant_build = yes } }
+			add_command_power = 50
+			every_army_leader = { add_planning = 1 add_logistics = 1 }
+			add_to_variable = { ms98_yug_ops_index = 15 }
+			clamp_variable = { var = ms98_yug_ops_index min = 0 max = 100 }
+		}
+	}
+	focus = {
+		id = YUG_ms98_exp_crisis_readiness_order
+		icon = GFX_ms98_focus_exp_yug_war
+		x = 11
+		y = 13
+		cost = 5
+		allow_branch = {
+			OR = {
+				has_global_flag = ms98_fsbj_war_started
+				has_war = yes
+				date > 2001.1.1
+			}
+		}
+		ai_will_do = { factor = 12 }
+		completion_reward = {
+			add_war_support = 0.12
+			add_command_power = 50
+			army_experience = 30
+			add_manpower = 60000
+		}
+	}
+	focus = {
+		id = YUG_ms98_exp_dispersed_war_industry
+		icon = GFX_ms98_focus_exp_yug_industry
+		x = 8
+		y = 14
+		cost = 6
+		prerequisite = { focus = YUG_ms98_exp_crisis_readiness_order }
+		ai_will_do = { factor = 12 }
+		completion_reward = {
+			108 = { add_extra_state_shared_building_slots = 3 add_building_construction = { type = arms_factory level = 3 instant_build = yes } }
+			add_tech_bonus = { name = YUG_ms98_exp_dispersed_war_industry bonus = 0.75 uses = 2 category = industry }
+		}
+	}
+	focus = {
+		id = YUG_ms98_exp_territorial_reserves
+		icon = GFX_ms98_focus_exp_yug_war
+		x = 14
+		y = 14
+		cost = 5
+		prerequisite = { focus = YUG_ms98_exp_crisis_readiness_order }
+		ai_will_do = { factor = 12 }
+		completion_reward = {
+			add_manpower = 150000
+			add_equipment_to_stockpile = { type = infantry_equipment amount = 6000 producer = YUG }
+			add_equipment_to_stockpile = { type = support_equipment amount = 600 producer = YUG }
+			add_equipment_to_stockpile = { type = motorized_equipment amount = 400 producer = YUG }
+		}
+	}
+	focus = {
+		id = YUG_ms98_exp_strazevica_bunker_aa
+		icon = GFX_ms98_focus_exp_yug_airdef
+		x = 9
+		y = 15
+		cost = 5
+		prerequisite = { focus = YUG_ms98_exp_dispersed_war_industry }
+		ai_will_do = { factor = 12 }
+		completion_reward = {
+			107 = { if = { limit = { free_building_slots = { building = anti_air_building size > 0 } } add_building_construction = { type = anti_air_building level = 3 instant_build = yes } } if = { limit = { free_building_slots = { building = radar_station size > 0 } } add_building_construction = { type = radar_station level = 2 instant_build = yes } } }
+			add_equipment_to_stockpile = { type = anti_air_equipment amount = 350 producer = YUG }
+		}
+	}
+	focus = {
+		id = YUG_ms98_exp_southern_frontier_corps
+		icon = GFX_ms98_focus_exp_yug_armor
+		x = 13
+		y = 15
+		cost = 5
+		prerequisite = { focus = YUG_ms98_exp_territorial_reserves }
+		ai_will_do = { factor = 12 }
+		completion_reward = {
+			army_experience = 45
+			add_doctrine_cost_reduction = { name = YUG_ms98_exp_southern_frontier_corps cost_reduction = 0.5 uses = 2 category = land_doctrine }
+			add_equipment_to_stockpile = { type = artillery_equipment amount = 450 producer = YUG }
+		}
+	}
+	focus = {
+		id = YUG_ms98_exp_iron_sovereignty_resolve
+		icon = GFX_ms98_focus_exp_yug_review
+		x = 11
+		y = 16
+		cost = 6
+		prerequisite = { focus = YUG_ms98_exp_strazevica_bunker_aa }
+		prerequisite = { focus = YUG_ms98_exp_southern_frontier_corps }
+		ai_will_do = { factor = 12 }
+		completion_reward = {
+			add_ideas = ms98_yug_exp_war_resolve_idea
+			add_war_support = 0.10
+			add_political_power = 100
+		}
+	}
+	# === MS98_EURO_FOCUS_EXP_END ===
 }

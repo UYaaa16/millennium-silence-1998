@@ -1,9 +1,710 @@
 # ==============================================================================
-# Millennium Silence 1998 - Governance & Socioeconomic Law Slots
-# Provides transparent GDP coefficient + light stability/political modifiers
+# Millennium Silence 1998 - 12-Slot Governance & Socioeconomic Law System (v2)
+# Row 1: Education / Pension / Social Security / R&D / Healthcare / Military
+# Row 2: Immigration / Penal / Trade Reg / Public Opinion / Corruption / Dev
 # ==============================================================================
 
 ideas = {
+
+	ms98_education_laws = {
+		law = yes
+		use_list_view = yes
+
+		ms98_edu_minimal = {
+			picture = ms98_edu_minimal
+			cost = 100
+			removal_cost = -1
+			level = 1
+
+			modifier = {
+				research_speed_factor = -0.08
+				consumer_goods_factor = -0.05
+				stability_factor = -0.04
+			}
+
+			on_add = {
+				ms98_governance_check_downgrades = yes
+				ms98_governance_update_auto_laws = yes
+				ms98_econ_recalculate = yes
+			}
+
+			ai_will_do = {
+				factor = 0
+			}
+			cancel_if_invalid = no
+		}
+
+		ms98_edu_low = {
+			picture = ms98_edu_low
+			cost = 100
+			removal_cost = -1
+			level = 2
+
+			modifier = {
+				research_speed_factor = -0.03
+				consumer_goods_factor = -0.02
+				stability_factor = -0.02
+			}
+
+			on_add = {
+				ms98_governance_check_downgrades = yes
+				ms98_governance_update_auto_laws = yes
+				ms98_econ_recalculate = yes
+			}
+
+			ai_will_do = {
+				factor = 0
+			}
+			cancel_if_invalid = no
+		}
+
+		ms98_edu_standard = {
+			picture = ms98_edu_standard
+			cost = 100
+			removal_cost = -1
+			level = 3
+
+			modifier = {
+				research_speed_factor = 0.02
+				production_factory_efficiency_gain_factor = 0.02
+			}
+
+			on_add = {
+				ms98_governance_check_downgrades = yes
+				ms98_governance_update_auto_laws = yes
+				ms98_econ_recalculate = yes
+			}
+
+			ai_will_do = {
+				factor = 0
+				modifier = { add = 120 has_idea = ms98_edu_standard }
+				modifier = { add = 160 OR = { has_idea = ms98_edu_minimal has_idea = ms98_edu_low } has_political_power > 200 }
+			}
+			cancel_if_invalid = no
+		}
+
+		ms98_edu_high = {
+			picture = ms98_edu_high
+			cost = 100
+			removal_cost = -1
+			level = 4
+
+			modifier = {
+				research_speed_factor = 0.06
+				production_factory_efficiency_gain_factor = 0.04
+				consumer_goods_factor = 0.03
+				stability_factor = 0.02
+			}
+
+			on_add = {
+				ms98_governance_check_downgrades = yes
+				ms98_governance_update_auto_laws = yes
+				ms98_econ_recalculate = yes
+			}
+
+			ai_will_do = {
+				factor = 0
+				modifier = { add = 100 has_idea = ms98_edu_high }
+				modifier = { add = 120 has_idea = ms98_edu_standard has_war = no has_political_power > 420 }
+			}
+			cancel_if_invalid = no
+		}
+
+		ms98_edu_extensive = {
+			picture = ms98_edu_extensive
+			cost = 100
+			removal_cost = -1
+			level = 5
+
+			available = {
+				num_of_civilian_factories > 12
+			}
+
+			modifier = {
+				research_speed_factor = 0.1
+				production_factory_efficiency_gain_factor = 0.06
+				production_factory_max_efficiency_factor = 0.03
+				consumer_goods_factor = 0.06
+				stability_factor = 0.04
+			}
+
+			on_add = {
+				ms98_governance_check_downgrades = yes
+				ms98_governance_update_auto_laws = yes
+				ms98_econ_recalculate = yes
+			}
+
+			ai_will_do = {
+				factor = 0
+				modifier = { add = 40 has_idea = ms98_edu_extensive }
+			}
+			cancel_if_invalid = no
+		}
+	}
+
+	ms98_pension_laws = {
+		law = yes
+		use_list_view = yes
+
+		ms98_pension_none = {
+			picture = ms98_pension_none
+			cost = 100
+			removal_cost = -1
+			level = 1
+
+			modifier = {
+				consumer_goods_factor = -0.06
+				stability_factor = -0.08
+				war_support_factor = -0.05
+				monthly_population = -0.05
+			}
+
+			on_add = {
+				set_variable = { ms98_pension_decay_months = 0 }
+				ms98_governance_check_downgrades = yes
+				ms98_governance_update_auto_laws = yes
+				ms98_econ_recalculate = yes
+			}
+
+			ai_will_do = {
+				factor = 0
+			}
+			cancel_if_invalid = no
+		}
+
+		ms98_pension_basic = {
+			picture = ms98_pension_basic
+			cost = 100
+			removal_cost = -1
+			level = 2
+
+			modifier = {
+				consumer_goods_factor = -0.03
+				stability_factor = -0.03
+				war_support_factor = -0.02
+			}
+
+			on_add = {
+				set_variable = { ms98_pension_decay_months = 0 }
+				ms98_governance_check_downgrades = yes
+				ms98_governance_update_auto_laws = yes
+				ms98_econ_recalculate = yes
+			}
+
+			ai_will_do = {
+				factor = 0
+			}
+			cancel_if_invalid = no
+		}
+
+		ms98_pension_standard = {
+			picture = ms98_pension_standard
+			cost = 100
+			removal_cost = -1
+			level = 3
+
+			modifier = {
+				stability_factor = 0.02
+				consumer_goods_factor = 0.01
+			}
+
+			on_add = {
+				set_variable = { ms98_pension_decay_months = 0 }
+				ms98_governance_check_downgrades = yes
+				ms98_governance_update_auto_laws = yes
+				ms98_econ_recalculate = yes
+			}
+
+			ai_will_do = {
+				factor = 0
+				modifier = { add = 120 has_idea = ms98_pension_standard }
+				modifier = { add = 150 OR = { has_idea = ms98_pension_none has_idea = ms98_pension_basic } has_political_power > 220 }
+			}
+			cancel_if_invalid = no
+		}
+
+		ms98_pension_generous = {
+			picture = ms98_pension_generous
+			cost = 100
+			removal_cost = -1
+			level = 4
+
+			modifier = {
+				stability_factor = 0.06
+				war_support_factor = 0.04
+				consumer_goods_factor = 0.04
+				drift_defence_factor = 0.08
+			}
+
+			on_add = {
+				set_variable = { ms98_pension_decay_months = 0 }
+				ms98_governance_check_downgrades = yes
+				ms98_governance_update_auto_laws = yes
+				ms98_econ_recalculate = yes
+			}
+
+			ai_will_do = {
+				factor = 0
+				modifier = { add = 90 has_idea = ms98_pension_generous }
+				modifier = { add = 80 has_idea = ms98_pension_standard has_war = no has_political_power > 450 }
+			}
+			cancel_if_invalid = no
+		}
+
+		ms98_pension_universal = {
+			picture = ms98_pension_universal
+			cost = 100
+			removal_cost = -1
+			level = 5
+
+			available = {
+				num_of_civilian_factories > 15
+			}
+
+			modifier = {
+				stability_factor = 0.1
+				war_support_factor = 0.06
+				consumer_goods_factor = 0.08
+				drift_defence_factor = 0.15
+			}
+
+			on_add = {
+				set_variable = { ms98_pension_decay_months = 0 }
+				ms98_governance_check_downgrades = yes
+				ms98_governance_update_auto_laws = yes
+				ms98_econ_recalculate = yes
+			}
+
+			ai_will_do = {
+				factor = 0
+				modifier = { add = 30 has_idea = ms98_pension_universal }
+			}
+			cancel_if_invalid = no
+		}
+	}
+
+	ms98_social_security_laws = {
+		law = yes
+		use_list_view = yes
+
+		ms98_socsec_none = {
+			picture = ms98_socsec_none
+			cost = 100
+			removal_cost = -1
+			level = 1
+
+			modifier = {
+				consumer_goods_factor = -0.08
+				stability_factor = -0.1
+				industrial_capacity_factory = -0.04
+				political_power_factor = -0.05
+			}
+
+			on_add = {
+				set_variable = { ms98_socsec_decay_months = 0 }
+				set_variable = { ms98_socsec_pressure_months = 0 }
+				ms98_governance_check_downgrades = yes
+				ms98_governance_update_auto_laws = yes
+				ms98_econ_recalculate = yes
+			}
+
+			ai_will_do = {
+				factor = 0
+			}
+			cancel_if_invalid = no
+		}
+
+		ms98_socsec_austerity = {
+			picture = ms98_socsec_austerity
+			cost = 100
+			removal_cost = -1
+			level = 2
+
+			modifier = {
+				consumer_goods_factor = -0.04
+				stability_factor = -0.04
+				industrial_capacity_factory = -0.02
+			}
+
+			on_add = {
+				set_variable = { ms98_socsec_decay_months = 0 }
+				set_variable = { ms98_socsec_pressure_months = 0 }
+				ms98_governance_check_downgrades = yes
+				ms98_governance_update_auto_laws = yes
+				ms98_econ_recalculate = yes
+			}
+
+			ai_will_do = {
+				factor = 0
+			}
+			cancel_if_invalid = no
+		}
+
+		ms98_socsec_balanced = {
+			picture = ms98_socsec_balanced
+			cost = 100
+			removal_cost = -1
+			level = 3
+
+			modifier = {
+				stability_factor = 0.02
+				production_factory_start_efficiency_factor = 0.03
+			}
+
+			on_add = {
+				set_variable = { ms98_socsec_decay_months = 0 }
+				set_variable = { ms98_socsec_pressure_months = 0 }
+				ms98_governance_check_downgrades = yes
+				ms98_governance_update_auto_laws = yes
+				ms98_econ_recalculate = yes
+			}
+
+			ai_will_do = {
+				factor = 0
+				modifier = { add = 180 OR = { has_idea = ms98_socsec_none has_idea = ms98_socsec_austerity } NOT = { AND = { original_tag = SOV has_political_power < 350 } } }
+				modifier = { add = 100 has_idea = ms98_socsec_balanced }
+			}
+			cancel_if_invalid = no
+		}
+
+		ms98_socsec_expanded = {
+			picture = ms98_socsec_expanded
+			cost = 100
+			removal_cost = -1
+			level = 4
+
+			modifier = {
+				stability_factor = 0.06
+				war_support_factor = 0.04
+				consumer_goods_factor = 0.04
+				production_speed_buildings_factor = 0.03
+			}
+
+			on_add = {
+				set_variable = { ms98_socsec_decay_months = 0 }
+				set_variable = { ms98_socsec_pressure_months = 0 }
+				ms98_governance_check_downgrades = yes
+				ms98_governance_update_auto_laws = yes
+				ms98_econ_recalculate = yes
+			}
+
+			ai_will_do = {
+				factor = 0
+				modifier = { add = 90 has_idea = ms98_socsec_expanded }
+				modifier = { add = 100 has_idea = ms98_socsec_balanced has_war = no has_political_power > 420 has_stability > 0.45 }
+			}
+			cancel_if_invalid = no
+		}
+
+		ms98_socsec_comprehensive = {
+			picture = ms98_socsec_comprehensive
+			cost = 100
+			removal_cost = -1
+			level = 5
+
+			available = {
+				num_of_civilian_factories > 15
+			}
+
+			modifier = {
+				stability_factor = 0.12
+				war_support_factor = 0.08
+				consumer_goods_factor = 0.08
+				production_speed_buildings_factor = 0.06
+				drift_defence_factor = 0.15
+			}
+
+			on_add = {
+				set_variable = { ms98_socsec_decay_months = 0 }
+				set_variable = { ms98_socsec_pressure_months = 0 }
+				ms98_governance_check_downgrades = yes
+				ms98_governance_update_auto_laws = yes
+				ms98_econ_recalculate = yes
+			}
+
+			ai_will_do = {
+				factor = 0
+				modifier = { add = 30 has_idea = ms98_socsec_comprehensive }
+			}
+			cancel_if_invalid = no
+		}
+	}
+
+	ms98_research_funding_laws = {
+		law = yes
+		use_list_view = yes
+
+		ms98_rd_minimal = {
+			picture = ms98_rd_minimal
+			cost = 100
+			removal_cost = -1
+			level = 1
+
+			modifier = {
+				research_speed_factor = -0.08
+				consumer_goods_factor = -0.04
+				decryption_factor = -0.05
+			}
+
+			on_add = {
+				ms98_governance_check_downgrades = yes
+				ms98_governance_update_auto_laws = yes
+				ms98_econ_recalculate = yes
+			}
+
+			ai_will_do = {
+				factor = 0
+			}
+			cancel_if_invalid = no
+		}
+
+		ms98_rd_low = {
+			picture = ms98_rd_low
+			cost = 100
+			removal_cost = -1
+			level = 2
+
+			modifier = {
+				research_speed_factor = -0.02
+				consumer_goods_factor = -0.01
+			}
+
+			on_add = {
+				ms98_governance_check_downgrades = yes
+				ms98_governance_update_auto_laws = yes
+				ms98_econ_recalculate = yes
+			}
+
+			ai_will_do = {
+				factor = 0
+			}
+			cancel_if_invalid = no
+		}
+
+		ms98_rd_standard = {
+			picture = ms98_rd_standard
+			cost = 100
+			removal_cost = -1
+			level = 3
+
+			modifier = {
+				research_speed_factor = 0.03
+				production_factory_max_efficiency_factor = 0.02
+			}
+
+			on_add = {
+				ms98_governance_check_downgrades = yes
+				ms98_governance_update_auto_laws = yes
+				ms98_econ_recalculate = yes
+			}
+
+			ai_will_do = {
+				factor = 0
+				modifier = { add = 110 has_idea = ms98_rd_standard }
+				modifier = { add = 140 OR = { has_idea = ms98_rd_minimal has_idea = ms98_rd_low } has_political_power > 220 }
+			}
+			cancel_if_invalid = no
+		}
+
+		ms98_rd_high = {
+			picture = ms98_rd_high
+			cost = 100
+			removal_cost = -1
+			level = 4
+
+			modifier = {
+				research_speed_factor = 0.08
+				production_factory_max_efficiency_factor = 0.04
+				consumer_goods_factor = 0.03
+				decryption_factor = 0.05
+			}
+
+			on_add = {
+				ms98_governance_check_downgrades = yes
+				ms98_governance_update_auto_laws = yes
+				ms98_econ_recalculate = yes
+			}
+
+			ai_will_do = {
+				factor = 0
+				modifier = { add = 100 has_idea = ms98_rd_high }
+				modifier = { add = 120 has_idea = ms98_rd_standard has_political_power > 420 }
+			}
+			cancel_if_invalid = no
+		}
+
+		ms98_rd_national = {
+			picture = ms98_rd_national
+			cost = 100
+			removal_cost = -1
+			level = 5
+
+			available = {
+				num_of_civilian_factories > 12
+			}
+
+			modifier = {
+				research_speed_factor = 0.14
+				production_factory_max_efficiency_factor = 0.06
+				consumer_goods_factor = 0.06
+				encryption_factor = 0.08
+				decryption_factor = 0.08
+			}
+
+			on_add = {
+				ms98_governance_check_downgrades = yes
+				ms98_governance_update_auto_laws = yes
+				ms98_econ_recalculate = yes
+			}
+
+			ai_will_do = {
+				factor = 0
+				modifier = { add = 45 has_idea = ms98_rd_national }
+			}
+			cancel_if_invalid = no
+		}
+	}
+
+	ms98_healthcare_laws = {
+		law = yes
+		use_list_view = yes
+
+		ms98_health_crisis = {
+			picture = ms98_health_crisis
+			cost = 100
+			removal_cost = -1
+			level = 1
+
+			modifier = {
+				monthly_population = -0.15
+				attrition = 0.08
+				stability_factor = -0.08
+				consumer_goods_factor = -0.05
+			}
+
+			on_add = {
+				ms98_governance_check_downgrades = yes
+				ms98_governance_update_auto_laws = yes
+				ms98_econ_recalculate = yes
+			}
+
+			ai_will_do = {
+				factor = 0
+			}
+			cancel_if_invalid = no
+		}
+
+		ms98_health_basic = {
+			picture = ms98_health_basic
+			cost = 100
+			removal_cost = -1
+			level = 2
+
+			modifier = {
+				monthly_population = -0.05
+				attrition = 0.03
+				stability_factor = -0.03
+				consumer_goods_factor = -0.02
+			}
+
+			on_add = {
+				ms98_governance_check_downgrades = yes
+				ms98_governance_update_auto_laws = yes
+				ms98_econ_recalculate = yes
+			}
+
+			ai_will_do = {
+				factor = 0
+			}
+			cancel_if_invalid = no
+		}
+
+		ms98_health_standard = {
+			picture = ms98_health_standard
+			cost = 100
+			removal_cost = -1
+			level = 3
+
+			modifier = {
+				monthly_population = 0.05
+				experience_loss_factor = -0.05
+				stability_factor = 0.02
+			}
+
+			on_add = {
+				ms98_governance_check_downgrades = yes
+				ms98_governance_update_auto_laws = yes
+				ms98_econ_recalculate = yes
+			}
+
+			ai_will_do = {
+				factor = 0
+				modifier = { add = 110 has_idea = ms98_health_standard }
+				modifier = { add = 140 OR = { has_idea = ms98_health_crisis has_idea = ms98_health_basic } has_political_power > 220 }
+			}
+			cancel_if_invalid = no
+		}
+
+		ms98_health_high = {
+			picture = ms98_health_high
+			cost = 100
+			removal_cost = -1
+			level = 4
+
+			modifier = {
+				monthly_population = 0.12
+				experience_loss_factor = -0.1
+				attrition = -0.04
+				stability_factor = 0.05
+				consumer_goods_factor = 0.03
+			}
+
+			on_add = {
+				ms98_governance_check_downgrades = yes
+				ms98_governance_update_auto_laws = yes
+				ms98_econ_recalculate = yes
+			}
+
+			ai_will_do = {
+				factor = 0
+				modifier = { add = 95 has_idea = ms98_health_high }
+				modifier = { add = 90 has_idea = ms98_health_standard has_war = no has_political_power > 420 }
+			}
+			cancel_if_invalid = no
+		}
+
+		ms98_health_advanced = {
+			picture = ms98_health_advanced
+			cost = 100
+			removal_cost = -1
+			level = 5
+
+			available = {
+				num_of_civilian_factories > 12
+			}
+
+			modifier = {
+				monthly_population = 0.2
+				experience_loss_factor = -0.15
+				attrition = -0.08
+				stability_factor = 0.08
+				war_support_factor = 0.04
+				consumer_goods_factor = 0.06
+			}
+
+			on_add = {
+				ms98_governance_check_downgrades = yes
+				ms98_governance_update_auto_laws = yes
+				ms98_econ_recalculate = yes
+			}
+
+			ai_will_do = {
+				factor = 0
+				modifier = { add = 35 has_idea = ms98_health_advanced }
+			}
+			cancel_if_invalid = no
+		}
+	}
 
 	ms98_military_spending_laws = {
 		law = yes
@@ -29,11 +730,7 @@ ideas = {
 
 			ai_will_do = {
 				factor = 0
-				modifier = {
-					add = 40
-					has_idea = ms98_mil_minimal
-					has_war = no
-				}
+				modifier = { add = 40 has_idea = ms98_mil_minimal has_war = no }
 			}
 			cancel_if_invalid = no
 		}
@@ -58,11 +755,7 @@ ideas = {
 
 			ai_will_do = {
 				factor = 0
-				modifier = {
-					add = 40
-					has_idea = ms98_mil_low
-					has_war = no
-				}
+				modifier = { add = 40 has_idea = ms98_mil_low has_war = no }
 			}
 			cancel_if_invalid = no
 		}
@@ -85,34 +778,9 @@ ideas = {
 
 			ai_will_do = {
 				factor = 0
-				# 和平时期维持常规预算
-				modifier = {
-					add = 50
-					has_idea = ms98_mil_standard
-					has_war = no
-				}
-				# 局势紧张时由象征性/节制预算上调
-				modifier = {
-					add = 60
-					has_war = no
-					threat > 0.5
-					OR = {
-						has_idea = ms98_mil_minimal
-						has_idea = ms98_mil_low
-					}
-					NOT = {
-						AND = {
-							original_tag = SOV
-							has_political_power < 350
-						}
-					}
-				}
-				# 战争结束后从战时总动员预算回落
-				modifier = {
-					add = 40
-					has_war = no
-					has_idea = ms98_mil_wartime
-				}
+				modifier = { add = 50 has_idea = ms98_mil_standard has_war = no }
+				modifier = { add = 60 has_war = no threat > 0.5 OR = { has_idea = ms98_mil_minimal has_idea = ms98_mil_low } NOT = { AND = { original_tag = SOV has_political_power < 350 } } }
+				modifier = { add = 40 has_war = no has_idea = ms98_mil_wartime }
 			}
 			cancel_if_invalid = no
 		}
@@ -138,14 +806,8 @@ ideas = {
 
 			ai_will_do = {
 				factor = 0
-				modifier = {
-					add = 150
-					has_war = yes
-				}
-				modifier = {
-					add = 60
-					has_idea = ms98_mil_high
-				}
+				modifier = { add = 150 has_war = yes }
+				modifier = { add = 60 has_idea = ms98_mil_high }
 			}
 			cancel_if_invalid = no
 		}
@@ -162,8 +824,8 @@ ideas = {
 
 			modifier = {
 				war_support_factor = 0.08
-				experience_gain_army_factor = 0.10
-				command_power_gain_mult = 0.10
+				experience_gain_army_factor = 0.1
+				command_power_gain_mult = 0.1
 				stability_factor = -0.04
 			}
 
@@ -175,82 +837,82 @@ ideas = {
 
 			ai_will_do = {
 				factor = 0
-				modifier = {
-					add = 300
-					has_war = yes
-					has_war_support > 0.4
-				}
+				modifier = { add = 300 has_war = yes has_war_support > 0.4 }
 			}
 			cancel_if_invalid = no
 		}
 	}
 
-	ms98_welfare_laws = {
+	ms98_immigration_laws = {
 		law = yes
 		use_list_view = yes
 
-		ms98_welfare_none = {
-			picture = ms98_welfare_none
+		ms98_immig_closed = {
+			picture = ms98_immig_closed
 			cost = 100
 			removal_cost = -1
 			level = 1
 
 			modifier = {
-				consumer_goods_factor = -0.40
-				war_support_factor = -0.30
-				stability_factor = -0.20
+				drift_defence_factor = 0.2
+				encryption_factor = 0.08
+				stability_factor = 0.03
+				monthly_population = -0.1
+				research_speed_factor = -0.03
 			}
 
 			on_add = {
-				set_variable = { ms98_welfare_decay_months = 0 }
-				set_variable = { ms98_welfare_pressure_months = 0 }
 				ms98_governance_check_downgrades = yes
 				ms98_governance_update_auto_laws = yes
 				ms98_econ_recalculate = yes
 			}
 
-			ai_will_do = { factor = 0 }
+			ai_will_do = {
+				factor = 0
+				modifier = { add = 60 has_idea = ms98_immig_closed }
+			}
 			cancel_if_invalid = no
 		}
 
-		ms98_welfare_basic = {
-			picture = ms98_welfare_basic
+		ms98_immig_strict = {
+			picture = ms98_immig_strict
 			cost = 100
 			removal_cost = -1
 			level = 2
 
 			modifier = {
-				consumer_goods_factor = -0.25
-				war_support_factor = -0.25
-				stability_factor = -0.10
+				drift_defence_factor = 0.1
+				encryption_factor = 0.04
+				stability_factor = 0.02
+				monthly_population = -0.03
 			}
 
 			on_add = {
-				set_variable = { ms98_welfare_decay_months = 0 }
-				set_variable = { ms98_welfare_pressure_months = 0 }
 				ms98_governance_check_downgrades = yes
 				ms98_governance_update_auto_laws = yes
 				ms98_econ_recalculate = yes
 			}
 
-			ai_will_do = { factor = 0 }
+			ai_will_do = {
+				factor = 0
+				modifier = { add = 80 has_idea = ms98_immig_strict }
+			}
 			cancel_if_invalid = no
 		}
 
-		ms98_welfare_modest = {
-			picture = ms98_welfare_modest
+		ms98_immig_skilled = {
+			picture = ms98_immig_skilled
 			cost = 100
 			removal_cost = -1
 			level = 3
 
 			modifier = {
-				consumer_goods_factor = -0.10
-				war_support_factor = -0.05
+				research_speed_factor = 0.04
+				production_factory_efficiency_gain_factor = 0.03
+				monthly_population = 0.06
 			}
 
 			on_add = {
-				set_variable = { ms98_welfare_decay_months = 0 }
-				set_variable = { ms98_welfare_pressure_months = 0 }
 				ms98_governance_check_downgrades = yes
 				ms98_governance_update_auto_laws = yes
 				ms98_econ_recalculate = yes
@@ -258,43 +920,26 @@ ideas = {
 
 			ai_will_do = {
 				factor = 0
-				# AI 至少要把福利维持在「适度现代福利」（俄罗斯优先留 PP 点欧洲/复兴决议）
-				modifier = {
-					add = 200
-					OR = {
-						has_idea = ms98_welfare_none
-						has_idea = ms98_welfare_basic
-					}
-					NOT = {
-						AND = {
-							original_tag = SOV
-							has_political_power < 350
-						}
-					}
-				}
-				modifier = {
-					add = 100
-					has_idea = ms98_welfare_modest
-				}
+				modifier = { add = 100 has_idea = ms98_immig_skilled }
 			}
 			cancel_if_invalid = no
 		}
 
-		ms98_welfare_generous = {
-			picture = ms98_welfare_generous
+		ms98_immig_open = {
+			picture = ms98_immig_open
 			cost = 100
 			removal_cost = -1
 			level = 4
 
 			modifier = {
-				war_support_factor = 0.05
-				stability_factor = 0.05
-				drift_defence_factor = 0.10
+				monthly_population = 0.18
+				production_speed_buildings_factor = 0.05
+				industrial_capacity_factory = 0.03
+				stability_factor = -0.04
+				drift_defence_factor = -0.1
 			}
 
 			on_add = {
-				set_variable = { ms98_welfare_decay_months = 0 }
-				set_variable = { ms98_welfare_pressure_months = 0 }
 				ms98_governance_check_downgrades = yes
 				ms98_governance_update_auto_laws = yes
 				ms98_econ_recalculate = yes
@@ -302,47 +947,26 @@ ideas = {
 
 			ai_will_do = {
 				factor = 0
-				modifier = {
-					add = 100
-					has_idea = ms98_welfare_generous
-				}
-				modifier = {
-					add = 120
-					has_idea = ms98_welfare_modest
-					has_war = no
-					has_political_power > 400
-					has_stability > 0.5
-					NOT = {
-						AND = {
-							original_tag = SOV
-							has_political_power < 550
-						}
-					}
-				}
+				modifier = { add = 60 has_idea = ms98_immig_open }
 			}
 			cancel_if_invalid = no
 		}
 
-		ms98_welfare_universal = {
-			picture = ms98_welfare_universal
+		ms98_immig_unrestricted = {
+			picture = ms98_immig_unrestricted
 			cost = 100
 			removal_cost = -1
 			level = 5
 
-			available = {
-				num_of_civilian_factories > 15
-			}
-
 			modifier = {
-				consumer_goods_factor = 0.15
-				war_support_factor = 0.15
-				stability_factor = 0.15
-				drift_defence_factor = 0.25
+				monthly_population = 0.3
+				conscription_factor = 0.05
+				production_speed_buildings_factor = 0.08
+				stability_factor = -0.1
+				drift_defence_factor = -0.2
 			}
 
 			on_add = {
-				set_variable = { ms98_welfare_decay_months = 0 }
-				set_variable = { ms98_welfare_pressure_months = 0 }
 				ms98_governance_check_downgrades = yes
 				ms98_governance_update_auto_laws = yes
 				ms98_econ_recalculate = yes
@@ -350,10 +974,411 @@ ideas = {
 
 			ai_will_do = {
 				factor = 0
-				modifier = {
-					add = 30
-					has_idea = ms98_welfare_universal
-				}
+				modifier = { add = 30 has_idea = ms98_immig_unrestricted }
+			}
+			cancel_if_invalid = no
+		}
+	}
+
+	ms98_penal_laws = {
+		law = yes
+		use_list_view = yes
+
+		ms98_penal_lenient = {
+			picture = ms98_penal_lenient
+			cost = 100
+			removal_cost = -1
+			level = 1
+
+			modifier = {
+				stability_factor = 0.04
+				consumer_goods_factor = -0.02
+				political_power_factor = 0.03
+				resistance_growth = 0.1
+				compliance_growth = 0.08
+			}
+
+			on_add = {
+				ms98_governance_check_downgrades = yes
+				ms98_governance_update_auto_laws = yes
+				ms98_econ_recalculate = yes
+			}
+
+			ai_will_do = {
+				factor = 0
+				modifier = { add = 50 has_idea = ms98_penal_lenient }
+			}
+			cancel_if_invalid = no
+		}
+
+		ms98_penal_rehab = {
+			picture = ms98_penal_rehab
+			cost = 100
+			removal_cost = -1
+			level = 2
+
+			modifier = {
+				stability_factor = 0.05
+				compliance_growth = 0.05
+				research_speed_factor = 0.02
+			}
+
+			on_add = {
+				ms98_governance_check_downgrades = yes
+				ms98_governance_update_auto_laws = yes
+				ms98_econ_recalculate = yes
+			}
+
+			ai_will_do = {
+				factor = 0
+				modifier = { add = 100 has_idea = ms98_penal_rehab }
+			}
+			cancel_if_invalid = no
+		}
+
+		ms98_penal_standard = {
+			picture = ms98_penal_standard
+			cost = 100
+			removal_cost = -1
+			level = 3
+
+			modifier = {
+				stability_factor = 0.02
+				resistance_growth = -0.05
+				drift_defence_factor = 0.05
+			}
+
+			on_add = {
+				ms98_governance_check_downgrades = yes
+				ms98_governance_update_auto_laws = yes
+				ms98_econ_recalculate = yes
+			}
+
+			ai_will_do = {
+				factor = 0
+				modifier = { add = 90 has_idea = ms98_penal_standard }
+			}
+			cancel_if_invalid = no
+		}
+
+		ms98_penal_strict = {
+			picture = ms98_penal_strict
+			cost = 100
+			removal_cost = -1
+			level = 4
+
+			modifier = {
+				resistance_growth = -0.15
+				drift_defence_factor = 0.15
+				encryption_factor = 0.06
+				political_power_factor = 0.05
+				stability_factor = -0.03
+			}
+
+			on_add = {
+				ms98_governance_check_downgrades = yes
+				ms98_governance_update_auto_laws = yes
+				ms98_econ_recalculate = yes
+			}
+
+			ai_will_do = {
+				factor = 0
+				modifier = { add = 60 has_idea = ms98_penal_strict }
+			}
+			cancel_if_invalid = no
+		}
+
+		ms98_penal_martial = {
+			picture = ms98_penal_martial
+			cost = 100
+			removal_cost = -1
+			level = 5
+
+			modifier = {
+				resistance_growth = -0.25
+				drift_defence_factor = 0.25
+				encryption_factor = 0.12
+				industrial_capacity_factory = 0.04
+				stability_factor = -0.08
+				compliance_growth = -0.08
+			}
+
+			on_add = {
+				ms98_governance_check_downgrades = yes
+				ms98_governance_update_auto_laws = yes
+				ms98_econ_recalculate = yes
+			}
+
+			ai_will_do = {
+				factor = 0
+				modifier = { add = 30 has_idea = ms98_penal_martial has_war = yes }
+			}
+			cancel_if_invalid = no
+		}
+	}
+
+	ms98_trade_regulation_laws = {
+		law = yes
+		use_list_view = yes
+
+		ms98_tradereg_autarky = {
+			picture = ms98_tradereg_autarky
+			cost = 100
+			removal_cost = -1
+			level = 1
+
+			modifier = {
+				local_resources_factor = 0.1
+				production_lack_of_resource_penalty_factor = -0.1
+				industrial_capacity_factory = 0.03
+				consumer_goods_factor = 0.03
+			}
+
+			on_add = {
+				ms98_governance_check_downgrades = yes
+				ms98_governance_update_auto_laws = yes
+				ms98_econ_recalculate = yes
+			}
+
+			ai_will_do = {
+				factor = 0
+				modifier = { add = 50 has_idea = ms98_tradereg_autarky }
+			}
+			cancel_if_invalid = no
+		}
+
+		ms98_tradereg_protectionist = {
+			picture = ms98_tradereg_protectionist
+			cost = 100
+			removal_cost = -1
+			level = 2
+
+			modifier = {
+				production_speed_arms_factory_factor = 0.05
+				production_speed_industrial_complex_factor = 0.04
+				local_resources_factor = 0.05
+			}
+
+			on_add = {
+				ms98_governance_check_downgrades = yes
+				ms98_governance_update_auto_laws = yes
+				ms98_econ_recalculate = yes
+			}
+
+			ai_will_do = {
+				factor = 0
+				modifier = { add = 70 has_idea = ms98_tradereg_protectionist }
+			}
+			cancel_if_invalid = no
+		}
+
+		ms98_tradereg_managed = {
+			picture = ms98_tradereg_managed
+			cost = 100
+			removal_cost = -1
+			level = 3
+
+			modifier = {
+				production_speed_buildings_factor = 0.03
+				industrial_capacity_dockyard = 0.03
+				consumer_goods_factor = -0.02
+			}
+
+			on_add = {
+				ms98_governance_check_downgrades = yes
+				ms98_governance_update_auto_laws = yes
+				ms98_econ_recalculate = yes
+			}
+
+			ai_will_do = {
+				factor = 0
+				modifier = { add = 100 has_idea = ms98_tradereg_managed }
+			}
+			cancel_if_invalid = no
+		}
+
+		ms98_tradereg_wto = {
+			picture = ms98_tradereg_wto
+			cost = 100
+			removal_cost = -1
+			level = 4
+
+			modifier = {
+				production_speed_buildings_factor = 0.06
+				research_speed_factor = 0.03
+				consumer_goods_factor = -0.04
+				local_resources_factor = -0.05
+			}
+
+			on_add = {
+				ms98_governance_check_downgrades = yes
+				ms98_governance_update_auto_laws = yes
+				ms98_econ_recalculate = yes
+			}
+
+			ai_will_do = {
+				factor = 0
+				modifier = { add = 90 has_idea = ms98_tradereg_wto }
+			}
+			cancel_if_invalid = no
+		}
+
+		ms98_tradereg_freeport = {
+			picture = ms98_tradereg_freeport
+			cost = 100
+			removal_cost = -1
+			level = 5
+
+			modifier = {
+				production_speed_buildings_factor = 0.1
+				research_speed_factor = 0.05
+				consumer_goods_factor = -0.06
+				local_resources_factor = -0.1
+				stability_factor = -0.03
+			}
+
+			on_add = {
+				ms98_governance_check_downgrades = yes
+				ms98_governance_update_auto_laws = yes
+				ms98_econ_recalculate = yes
+			}
+
+			ai_will_do = {
+				factor = 0
+				modifier = { add = 50 has_idea = ms98_tradereg_freeport }
+			}
+			cancel_if_invalid = no
+		}
+	}
+
+	ms98_public_opinion_laws = {
+		law = yes
+		use_list_view = yes
+
+		ms98_opinion_fervent = {
+			picture = ms98_opinion_fervent
+			cost = 0
+			removal_cost = -1
+			level = 5
+
+			available = { always = no }
+			allowed_to_remove = { always = no }
+
+			modifier = {
+				political_power_factor = 0.2
+				war_support_factor = 0.15
+				army_morale_factor = 0.08
+				industrial_capacity_factory = 0.05
+			}
+
+			on_add = {
+				ms98_governance_check_downgrades = yes
+				ms98_econ_recalculate = yes
+			}
+
+			ai_will_do = {
+				factor = 0
+			}
+			cancel_if_invalid = no
+		}
+
+		ms98_opinion_supportive = {
+			picture = ms98_opinion_supportive
+			cost = 0
+			removal_cost = -1
+			level = 4
+
+			available = { always = no }
+			allowed_to_remove = { always = no }
+
+			modifier = {
+				political_power_factor = 0.1
+				war_support_factor = 0.06
+				stability_factor = 0.03
+			}
+
+			on_add = {
+				ms98_governance_check_downgrades = yes
+				ms98_econ_recalculate = yes
+			}
+
+			ai_will_do = {
+				factor = 0
+			}
+			cancel_if_invalid = no
+		}
+
+		ms98_opinion_neutral = {
+			picture = ms98_opinion_neutral
+			cost = 0
+			removal_cost = -1
+			level = 3
+
+			available = { always = no }
+			allowed_to_remove = { always = no }
+
+			modifier = {
+			}
+
+			on_add = {
+				ms98_governance_check_downgrades = yes
+				ms98_econ_recalculate = yes
+			}
+
+			ai_will_do = {
+				factor = 0
+			}
+			cancel_if_invalid = no
+		}
+
+		ms98_opinion_polarized = {
+			picture = ms98_opinion_polarized
+			cost = 0
+			removal_cost = -1
+			level = 2
+
+			available = { always = no }
+			allowed_to_remove = { always = no }
+
+			modifier = {
+				political_power_factor = -0.1
+				war_support_factor = -0.08
+				stability_factor = -0.05
+			}
+
+			on_add = {
+				ms98_governance_check_downgrades = yes
+				ms98_econ_recalculate = yes
+			}
+
+			ai_will_do = {
+				factor = 0
+			}
+			cancel_if_invalid = no
+		}
+
+		ms98_opinion_turmoil = {
+			picture = ms98_opinion_turmoil
+			cost = 0
+			removal_cost = -1
+			level = 1
+
+			available = { always = no }
+			allowed_to_remove = { always = no }
+
+			modifier = {
+				political_power_factor = -0.25
+				war_support_factor = -0.2
+				industrial_capacity_factory = -0.15
+			}
+
+			on_add = {
+				ms98_governance_check_downgrades = yes
+				ms98_econ_recalculate = yes
+			}
+
+			ai_will_do = {
+				factor = 0
 			}
 			cancel_if_invalid = no
 		}
@@ -372,7 +1397,7 @@ ideas = {
 			modifier = {
 				production_factory_max_efficiency_factor = 0.05
 				industrial_capacity_factory = 0.12
-				industrial_capacity_dockyard = 0.10
+				industrial_capacity_dockyard = 0.1
 				stability_factor = 0.03
 				political_power_factor = 0.05
 			}
@@ -386,21 +1411,8 @@ ideas = {
 
 			ai_will_do = {
 				factor = 0
-				modifier = {
-					add = 100
-					has_idea = ms98_corruption_negligible
-				}
-				modifier = {
-					add = 150
-					has_idea = ms98_corruption_low
-					has_political_power > 400
-					NOT = {
-						AND = {
-							original_tag = SOV
-							has_political_power < 550
-						}
-					}
-				}
+				modifier = { add = 100 has_idea = ms98_corruption_negligible }
+				modifier = { add = 150 has_idea = ms98_corruption_low has_political_power > 400 NOT = { AND = { original_tag = SOV has_political_power < 550 } } }
 			}
 			cancel_if_invalid = no
 		}
@@ -412,10 +1424,7 @@ ideas = {
 			level = 4
 
 			available = {
-				custom_trigger_tooltip = {
-					tooltip = ms98_corruption_no_manual_worsen_tt
-					NOT = { has_idea = ms98_corruption_negligible }
-				}
+				custom_trigger_tooltip = { tooltip = ms98_corruption_no_manual_worsen_tt NOT = { has_idea = ms98_corruption_negligible } }
 			}
 
 			modifier = {
@@ -430,24 +1439,8 @@ ideas = {
 
 			ai_will_do = {
 				factor = 0
-				modifier = {
-					add = 100
-					has_idea = ms98_corruption_low
-				}
-				modifier = {
-					add = 200
-					OR = {
-						has_idea = ms98_corruption_systemic
-						has_idea = ms98_corruption_high
-						has_idea = ms98_corruption_moderate
-					}
-					NOT = {
-						AND = {
-							original_tag = SOV
-							has_political_power < 350
-						}
-					}
-				}
+				modifier = { add = 100 has_idea = ms98_corruption_low }
+				modifier = { add = 200 OR = { has_idea = ms98_corruption_systemic has_idea = ms98_corruption_high has_idea = ms98_corruption_moderate } NOT = { AND = { original_tag = SOV has_political_power < 350 } } }
 			}
 			cancel_if_invalid = no
 		}
@@ -459,16 +1452,12 @@ ideas = {
 			level = 3
 
 			available = {
-				custom_trigger_tooltip = {
-					tooltip = ms98_corruption_no_manual_worsen_tt
-					NOT = { has_idea = ms98_corruption_negligible }
-					NOT = { has_idea = ms98_corruption_low }
-				}
+				custom_trigger_tooltip = { tooltip = ms98_corruption_no_manual_worsen_tt NOT = { has_idea = ms98_corruption_negligible } NOT = { has_idea = ms98_corruption_low } }
 			}
 
 			modifier = {
 				production_factory_max_efficiency_factor = -0.05
-				industrial_capacity_factory = -0.10
+				industrial_capacity_factory = -0.1
 				industrial_capacity_dockyard = -0.08
 				political_power_factor = -0.05
 				stability_factor = -0.02
@@ -483,19 +1472,7 @@ ideas = {
 
 			ai_will_do = {
 				factor = 0
-				modifier = {
-					add = 150
-					OR = {
-						has_idea = ms98_corruption_systemic
-						has_idea = ms98_corruption_high
-					}
-					NOT = {
-						AND = {
-							original_tag = SOV
-							has_political_power < 350
-						}
-					}
-				}
+				modifier = { add = 150 OR = { has_idea = ms98_corruption_systemic has_idea = ms98_corruption_high } NOT = { AND = { original_tag = SOV has_political_power < 350 } } }
 			}
 			cancel_if_invalid = no
 		}
@@ -507,19 +1484,14 @@ ideas = {
 			level = 2
 
 			available = {
-				custom_trigger_tooltip = {
-					tooltip = ms98_corruption_no_manual_worsen_tt
-					NOT = { has_idea = ms98_corruption_negligible }
-					NOT = { has_idea = ms98_corruption_low }
-					NOT = { has_idea = ms98_corruption_moderate }
-				}
+				custom_trigger_tooltip = { tooltip = ms98_corruption_no_manual_worsen_tt NOT = { has_idea = ms98_corruption_negligible } NOT = { has_idea = ms98_corruption_low } NOT = { has_idea = ms98_corruption_moderate } }
 			}
 
 			modifier = {
 				production_factory_max_efficiency_factor = -0.12
 				industrial_capacity_factory = -0.25
-				industrial_capacity_dockyard = -0.20
-				political_power_factor = -0.10
+				industrial_capacity_dockyard = -0.2
+				political_power_factor = -0.1
 				stability_factor = -0.05
 			}
 
@@ -532,16 +1504,7 @@ ideas = {
 
 			ai_will_do = {
 				factor = 0
-				modifier = {
-					add = 100
-					has_idea = ms98_corruption_systemic
-					NOT = {
-						AND = {
-							original_tag = SOV
-							has_political_power < 350
-						}
-					}
-				}
+				modifier = { add = 100 has_idea = ms98_corruption_systemic NOT = { AND = { original_tag = SOV has_political_power < 350 } } }
 			}
 			cancel_if_invalid = no
 		}
@@ -553,16 +1516,13 @@ ideas = {
 			level = 1
 
 			available = {
-				custom_trigger_tooltip = {
-					tooltip = ms98_corruption_no_manual_worsen_tt
-					always = no
-				}
+				custom_trigger_tooltip = { tooltip = ms98_corruption_no_manual_worsen_tt always = no }
 			}
 
 			modifier = {
-				production_factory_max_efficiency_factor = -0.20
-				industrial_capacity_factory = -0.40
-				industrial_capacity_dockyard = -0.30
+				production_factory_max_efficiency_factor = -0.2
+				industrial_capacity_factory = -0.4
+				industrial_capacity_dockyard = -0.3
 				political_power_factor = -0.15
 				stability_factor = -0.08
 			}
@@ -574,175 +1534,8 @@ ideas = {
 				ms98_econ_recalculate = yes
 			}
 
-			ai_will_do = { factor = 0 }
-			cancel_if_invalid = no
-		}
-	}
-
-	ms98_social_spending_laws = {
-		law = yes
-		use_list_view = yes
-
-		ms98_social_minimal = {
-			picture = ms98_social_minimal
-			cost = 100
-			removal_cost = -1
-			level = 1
-
-			modifier = {
-				stability_factor = -0.25
-				production_speed_buildings_factor = -0.15
-				consumer_goods_expected_value = 0.05
-			}
-
-			on_add = {
-				set_variable = { ms98_social_decay_months = 0 }
-				ms98_governance_check_downgrades = yes
-				ms98_governance_update_auto_laws = yes
-				ms98_econ_recalculate = yes
-			}
-
-			ai_will_do = { factor = 0 }
-			cancel_if_invalid = no
-		}
-
-		ms98_social_low = {
-			picture = ms98_social_low
-			cost = 100
-			removal_cost = -1
-			level = 2
-
-			modifier = {
-				stability_factor = -0.20
-				production_speed_buildings_factor = -0.10
-				consumer_goods_expected_value = 0.10
-			}
-
-			on_add = {
-				set_variable = { ms98_social_decay_months = 0 }
-				ms98_governance_check_downgrades = yes
-				ms98_governance_update_auto_laws = yes
-				ms98_econ_recalculate = yes
-			}
-
-			ai_will_do = { factor = 0 }
-			cancel_if_invalid = no
-		}
-
-		ms98_social_moderate = {
-			picture = ms98_social_moderate
-			cost = 100
-			removal_cost = -1
-			level = 3
-
-			modifier = {
-				consumer_goods_expected_value = 0.15
-			}
-
-			on_add = {
-				set_variable = { ms98_social_decay_months = 0 }
-				ms98_governance_check_downgrades = yes
-				ms98_governance_update_auto_laws = yes
-				ms98_econ_recalculate = yes
-			}
-
 			ai_will_do = {
 				factor = 0
-				# AI 至少要把公共开支维持在「均衡公共开支」（俄罗斯优先留 PP 点欧洲/复兴决议）
-				modifier = {
-					add = 200
-					OR = {
-						has_idea = ms98_social_minimal
-						has_idea = ms98_social_low
-					}
-					NOT = {
-						AND = {
-							original_tag = SOV
-							has_political_power < 350
-						}
-					}
-				}
-				modifier = {
-					add = 100
-					has_idea = ms98_social_moderate
-				}
-			}
-			cancel_if_invalid = no
-		}
-
-		ms98_social_high = {
-			picture = ms98_social_high
-			cost = 100
-			removal_cost = -1
-			level = 4
-
-			modifier = {
-				stability_factor = 0.10
-				production_speed_buildings_factor = 0.10
-				consumer_goods_expected_value = 0.20
-				drift_defence_factor = 0.10
-			}
-
-			on_add = {
-				set_variable = { ms98_social_decay_months = 0 }
-				ms98_governance_check_downgrades = yes
-				ms98_governance_update_auto_laws = yes
-				ms98_econ_recalculate = yes
-			}
-
-			ai_will_do = {
-				factor = 0
-				modifier = {
-					add = 100
-					has_idea = ms98_social_high
-				}
-				modifier = {
-					add = 120
-					has_idea = ms98_social_moderate
-					has_war = no
-					has_political_power > 400
-					has_stability > 0.5
-					NOT = {
-						AND = {
-							original_tag = SOV
-							has_political_power < 550
-						}
-					}
-				}
-			}
-			cancel_if_invalid = no
-		}
-
-		ms98_social_extensive = {
-			picture = ms98_social_extensive
-			cost = 100
-			removal_cost = -1
-			level = 5
-
-			available = {
-				num_of_civilian_factories > 12
-			}
-
-			modifier = {
-				stability_factor = 0.20
-				production_speed_buildings_factor = 0.20
-				consumer_goods_expected_value = 0.25
-				drift_defence_factor = 0.25
-			}
-
-			on_add = {
-				set_variable = { ms98_social_decay_months = 0 }
-				ms98_governance_check_downgrades = yes
-				ms98_governance_update_auto_laws = yes
-				ms98_econ_recalculate = yes
-			}
-
-			ai_will_do = {
-				factor = 0
-				modifier = {
-					add = 30
-					has_idea = ms98_social_extensive
-				}
 			}
 			cancel_if_invalid = no
 		}
@@ -758,12 +1551,8 @@ ideas = {
 			removal_cost = -1
 			level = 4
 
-			available = {
-				always = no
-			}
-			allowed_to_remove = {
-				always = no
-			}
+			available = { always = no }
+			allowed_to_remove = { always = no }
 
 			modifier = {
 				stability_factor = 0.04
@@ -775,7 +1564,9 @@ ideas = {
 				ms98_econ_recalculate = yes
 			}
 
-			ai_will_do = { factor = 0 }
+			ai_will_do = {
+				factor = 0
+			}
 			cancel_if_invalid = no
 		}
 
@@ -785,12 +1576,8 @@ ideas = {
 			removal_cost = -1
 			level = 3
 
-			available = {
-				always = no
-			}
-			allowed_to_remove = {
-				always = no
-			}
+			available = { always = no }
+			allowed_to_remove = { always = no }
 
 			modifier = {
 				stability_factor = 0.02
@@ -802,7 +1589,9 @@ ideas = {
 				ms98_econ_recalculate = yes
 			}
 
-			ai_will_do = { factor = 0 }
+			ai_will_do = {
+				factor = 0
+			}
 			cancel_if_invalid = no
 		}
 
@@ -812,15 +1601,11 @@ ideas = {
 			removal_cost = -1
 			level = 2
 
-			available = {
-				always = no
-			}
-			allowed_to_remove = {
-				always = no
-			}
+			available = { always = no }
+			allowed_to_remove = { always = no }
 
 			modifier = {
-				stability_factor = 0.00
+				stability_factor = 0
 				political_power_factor = 0.01
 			}
 
@@ -829,7 +1614,9 @@ ideas = {
 				ms98_econ_recalculate = yes
 			}
 
-			ai_will_do = { factor = 0 }
+			ai_will_do = {
+				factor = 0
+			}
 			cancel_if_invalid = no
 		}
 
@@ -839,12 +1626,8 @@ ideas = {
 			removal_cost = -1
 			level = 1
 
-			available = {
-				always = no
-			}
-			allowed_to_remove = {
-				always = no
-			}
+			available = { always = no }
+			allowed_to_remove = { always = no }
 
 			modifier = {
 				stability_factor = -0.02
@@ -855,118 +1638,9 @@ ideas = {
 				ms98_econ_recalculate = yes
 			}
 
-			ai_will_do = { factor = 0 }
-			cancel_if_invalid = no
-		}
-	}
-
-	ms98_social_unity_laws = {
-		law = yes
-		use_list_view = yes
-
-		ms98_unity_all_as_one = {
-			picture = ms98_unity_all_as_one
-			cost = 0
-			removal_cost = -1
-			level = 4
-
-			available = {
-				always = no
+			ai_will_do = {
+				factor = 0
 			}
-			allowed_to_remove = {
-				always = no
-			}
-
-			modifier = {
-				political_power_factor = 0.25
-				war_support_factor = 0.20
-			}
-
-			on_add = {
-				ms98_governance_check_downgrades = yes
-				ms98_econ_recalculate = yes
-			}
-
-			ai_will_do = { factor = 0 }
-			cancel_if_invalid = no
-		}
-
-		ms98_unity_united = {
-			picture = ms98_unity_united
-			cost = 0
-			removal_cost = -1
-			level = 3
-
-			available = {
-				always = no
-			}
-			allowed_to_remove = {
-				always = no
-			}
-
-			modifier = {
-				political_power_factor = 0.10
-				war_support_factor = 0.10
-			}
-
-			on_add = {
-				ms98_governance_check_downgrades = yes
-				ms98_econ_recalculate = yes
-			}
-
-			ai_will_do = { factor = 0 }
-			cancel_if_invalid = no
-		}
-
-		ms98_unity_normal = {
-			picture = ms98_unity_normal
-			cost = 0
-			removal_cost = -1
-			level = 2
-
-			available = {
-				always = no
-			}
-			allowed_to_remove = {
-				always = no
-			}
-
-			modifier = {
-			}
-
-			on_add = {
-				ms98_governance_check_downgrades = yes
-				ms98_econ_recalculate = yes
-			}
-
-			ai_will_do = { factor = 0 }
-			cancel_if_invalid = no
-		}
-
-		ms98_unity_divided = {
-			picture = ms98_unity_divided
-			cost = 0
-			removal_cost = -1
-			level = 1
-
-			available = {
-				always = no
-			}
-			allowed_to_remove = {
-				always = no
-			}
-
-			modifier = {
-				political_power_factor = -0.25
-				war_support_factor = -0.20
-			}
-
-			on_add = {
-				ms98_governance_check_downgrades = yes
-				ms98_econ_recalculate = yes
-			}
-
-			ai_will_do = { factor = 0 }
 			cancel_if_invalid = no
 		}
 	}

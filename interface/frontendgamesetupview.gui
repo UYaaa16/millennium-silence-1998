@@ -181,21 +181,21 @@ guiTypes = {
 		iconType = {
 			name = "country_flag"
 			quadTextureSprite ="GFX_shield_medium"
-			position = { x = 26 y = 22 }
+			position = { x = 28 y = 9 }
 			Orientation = "UPPER_LEFT"
 			alwaystransparent = yes
 		}
 
 		buttonType = {
 			name = "country"
-			quadTextureSprite = "GFX_country_selection_minor_entry"
+			quadTextureSprite = "GFX_ms98_country_selection_minor_entry"
 			position = { x=0 y =0 }
 			clicksound = click_checkbox
 		}
 
 		iconType = {
 			name = "new_content"
-			position = { x = 100 y = 15 }
+			position = { x = 108 y = 6 }
 			spriteType = "GFX_unplayed_content_notification"
 			alwaystransparent = yes
 		}
@@ -652,7 +652,7 @@ guiTypes = {
 
 	containerWindowType = {
 		name ="gamesetup_interesting_countries_window"
-		size = { width = 860 height = 540 }
+		size = { width = 1220 height = 740 }
 		Orientation = center
 		origo = center
 		clipping = no
@@ -663,11 +663,11 @@ guiTypes = {
 			quadTextureSprite = "GFX_ms98_country_select_bg"
 		}
 
-		# Dark tactical dossier inner panels
+		# Bottom 3-column tactical dossier inner panels (y=432..682)
 		containerWindowType = {
 			name = "ms98_left_column_bg"
-			position = { x = 22 y = 54 }
-			size = { width = 226 height = 426 }
+			position = { x = 24 y = 432 }
+			size = { width = 300 height = 250 }
 			background = {
 				name = "bg"
 				quadTextureSprite = "GFX_ms98_select_left_panel"
@@ -676,8 +676,8 @@ guiTypes = {
 
 		containerWindowType = {
 			name = "ms98_right_top_bg"
-			position = { x = 258 y = 54 }
-			size = { width = 580 height = 164 }
+			position = { x = 334 y = 432 }
+			size = { width = 310 height = 250 }
 			background = {
 				name = "bg"
 				quadTextureSprite = "GFX_ms98_select_top_panel"
@@ -686,8 +686,8 @@ guiTypes = {
 
 		containerWindowType = {
 			name = "ms98_right_bottom_bg"
-			position = { x = 258 y = 228 }
-			size = { width = 580 height = 252 }
+			position = { x = 654 y = 432 }
+			size = { width = 542 height = 250 }
 			background = {
 				name = "bg"
 				quadTextureSprite = "GFX_ms98_select_bot_panel"
@@ -696,7 +696,7 @@ guiTypes = {
 
 		instantTextBoxType = {
 			name = "title"
-			position = { x = 230 y = 13 }
+			position = { x = 410 y = 13 }
 			textureFile = ""
 			font = "hoi_24header"
 			borderSize = { x = 0 y = 0 }
@@ -710,13 +710,13 @@ guiTypes = {
 		iconType = {
 			name = "ms98_country_watch"
 			spriteType = "GFX_ms98_lobby_watch84"
-			position = { x = 274 y = 104 }
+			position = { x = 348 y = 486 }
 			alwaystransparent = yes
 		}
 
 		ButtonType = {
 			name = "back_button"
-			position = { x = -174 y = -45 }
+			position = { x = -176 y = -46 }
 			quadTextureSprite = "GFX_ms98_select_btn_back"
 			buttonText = "BACK"
 			buttonFont = "hoi_18mbs"
@@ -728,7 +728,7 @@ guiTypes = {
 
 		ButtonType = {
 			name = "select_button"
-			position = { x = 14 y = -45 }
+			position = { x = 16 y = -46 }
 			quadTextureSprite = "GFX_ms98_select_btn_confirm"
 			buttonText = "FE_SELECT_COUNTRY"
 			buttonFont = "hoi_20b"
@@ -738,24 +738,24 @@ guiTypes = {
 			shortcut = "RETURN"
 		}
 
-		# Centered single PRC country card in left column
+		# Upper Shelf: 6 Major Countries (symmetrical 95px L/R margins, 5*176+150=1030)
 		containerWindowType = {
 			name = "countries"
-			position = { x = 60 y = 62 }
-			size = { width = 160 height = 278 }
+			position = { x = 95 y = 61 }
+			size = { width = 1030 height = 278 }
 
 			gridboxType = {
 				name = "countries_grid"
 				position = { x = 0 y = 0 }
-				size = { width = 160 height = 278 }
-				slotsize = { width = 150 height = 0 }
+				size = { width = 1030 height = 278 }
+				slotsize = { width = 176 height = 0 }
 				add_horizontal = yes
 				max_slots_vertical = 1
 				format = "UPPER_LEFT"
 			}
 		}
 
-		# Unused vanilla multi-country widgets preserved off-screen for engine stability
+		# Unused vanilla filters widget preserved off-screen for engine stability
 		OverlappingElementsBoxType = {
 			name = "filters"
 			position = { x = -2500 y = -2500 }
@@ -764,20 +764,77 @@ guiTypes = {
 			spacing = 1.0
 		}
 
+		# Middle Strip: Minor Countries (paper-clipped aged-paper flag cards)
 		containerWindowType = {
 			name = "countries_medium"
-			position = { x = -2500 y = -2500 }
-			size = { width = 10 height = 10 }
+			position = { x = 49 y = 352 }
+			size = { width = 1122 height = 70 }
 			gridboxType = {
 				name = "countries_grid"
 				position = { x = 0 y = 0 }
-				size = { width = 10 height = 10 }
-				slotsize = { width = 150 height = 0 }
+				size = { width = 1122 height = 70 }
+				slotsize = { width = 148 height = 0 }
 				add_horizontal = yes
-				max_slots_horizontal = 8
+				max_slots_horizontal = 7
 				max_slots_vertical = 1
 				format = "UPPER_LEFT"
 			}
+		}
+
+		# Non-blocking 「内容开发中」 dossier badges over all 9 non-PRC countries
+		iconType = {
+			name = "ms98_wip_badge_sov"
+			spriteType = "GFX_ms98_wip_badge_major"
+			position = { x = 325 y = 64 }
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "ms98_wip_badge_ger"
+			spriteType = "GFX_ms98_wip_badge_major"
+			position = { x = 501 y = 64 }
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "ms98_wip_badge_fra"
+			spriteType = "GFX_ms98_wip_badge_major"
+			position = { x = 677 y = 64 }
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "ms98_wip_badge_eng"
+			spriteType = "GFX_ms98_wip_badge_major"
+			position = { x = 853 y = 64 }
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "ms98_wip_badge_jap"
+			spriteType = "GFX_ms98_wip_badge_major"
+			position = { x = 1029 y = 64 }
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "ms98_wip_badge_ita"
+			spriteType = "GFX_ms98_wip_badge_minor"
+			position = { x = 107 y = 348 }
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "ms98_wip_badge_pol"
+			spriteType = "GFX_ms98_wip_badge_minor"
+			position = { x = 255 y = 348 }
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "ms98_wip_badge_kor"
+			spriteType = "GFX_ms98_wip_badge_minor"
+			position = { x = 403 y = 348 }
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "ms98_wip_badge_prk"
+			spriteType = "GFX_ms98_wip_badge_minor"
+			position = { x = 551 y = 348 }
+			alwaystransparent = yes
 		}
 
 		containerWindowType = {
@@ -796,22 +853,23 @@ guiTypes = {
 			}
 		}
 
+		# Col 2 Header Banner: Overview title
 		instantTextBoxType = {
 			name = "info_title"
-			position = { x = -2500 y = -2500 }
-			font = "hoi_18mbs"
+			position = { x = 342 y = 438 }
+			font = "hoi_20b"
 			borderSize = { x = 0 y = 0 }
 			text = "FE_COUNTRY_INFO_TITLE"
-			maxWidth = 10
-			maxHeight = 10
+			maxWidth = 294
+			maxHeight = 28
 			format = centre
 		}
 
-		# Clean aligned 5-row country dossier directly below PRC portrait card
+		# Col 1: 5-row country dossier info (pitch 36px)
 		containerWindowType = {
 			name = "info"
-			position = { x = 36 y = 348 }
-			size = { width = 198 height = 124 }
+			position = { x = 40 y = 486 }
+			size = { width = 268 height = 180 }
 
 			instantTextBoxType = {
 				name = "leader_label"
@@ -819,106 +877,106 @@ guiTypes = {
 				font = "hoi_16mbs"
 				borderSize = { x = 0 y = 0 }
 				text = "LEADER"
-				maxWidth = 82
+				maxWidth = 86
 				format = left
 				text_color_code = "L"
 			}
 
 			instantTextBoxType = {
 				name = "leader"
-				position = { x = 82 y = 0 }
+				position = { x = 88 y = 0 }
 				textureFile = ""
 				font = "hoi_16mbs"
 				borderSize = { x = 0 y = 0 }
 				text = ""
-				maxWidth = 116
+				maxWidth = 180
 				format = right
 			}
 
 			instantTextBoxType = {
 				name = "ideology_label"
-				position = { x = 0 y = 25 }
+				position = { x = 0 y = 36 }
 				textureFile = ""
 				font = "hoi_16mbs"
 				borderSize = { x = 0 y = 0 }
 				text = "IDEOLOGY"
-				maxWidth = 82
+				maxWidth = 86
 				format = left
 				text_color_code = "L"
 			}
 
 			instantTextBoxType = {
 				name = "ideology"
-				position = { x = 82 y = 25 }
+				position = { x = 88 y = 36 }
 				font = "hoi_16mbs"
 				borderSize = { x = 0 y = 0 }
-				maxWidth = 116
+				maxWidth = 180
 				format = right
 			}
 
 			instantTextBoxType = {
 				name = "government_label"
-				position = { x = 0 y = 50 }
+				position = { x = 0 y = 72 }
 				font = "hoi_16mbs"
 				borderSize = { x = 0 y = 0 }
 				text = "GOVERNMENT"
-				maxWidth = 82
+				maxWidth = 86
 				format = left
 				text_color_code = "L"
 			}
 
 			instantTextBoxType = {
 				name = "government"
-				position = { x = 82 y = 50 }
+				position = { x = 88 y = 72 }
 				font = "hoi_16mbs"
 				borderSize = { x = 0 y = 0 }
 				text = "FE_INTERESTING_COUNTRIES"
-				maxWidth = 116
+				maxWidth = 180
 				format = right
 			}
 
 			instantTextBoxType = {
 				name = "elections_label"
-				position = { x = 0 y = 75 }
+				position = { x = 0 y = 108 }
 				font = "hoi_16mbs"
 				borderSize = { x = 0 y = 0 }
 				text = "ELECTIONS"
-				maxWidth = 82
+				maxWidth = 86
 				format = left
 				text_color_code = "L"
 			}
 
 			instantTextBoxType = {
 				name = "elections"
-				position = { x = 82 y = 75 }
+				position = { x = 88 y = 108 }
 				font = "hoi_16mbs"
 				borderSize = { x = 0 y = 0 }
-				maxWidth = 116
+				maxWidth = 180
 				format = right
 			}
 
 			instantTextBoxType = {
 				name = "party_label"
-				position = { x = 0 y = 100 }
+				position = { x = 0 y = 144 }
 				font = "hoi_16mbs"
 				borderSize = { x = 0 y = 0 }
 				text = "RULING_PARTY"
-				maxWidth = 82
+				maxWidth = 86
 				format = left
 				text_color_code = "L"
 			}
 
 			instantTextBoxType = {
 				name = "party"
-				position = { x = 82 y = 100 }
+				position = { x = 88 y = 144 }
 				font = "hoi_16mbs"
 				borderSize = { x = 0 y = 0 }
-				maxWidth = 116
+				maxWidth = 180
 				format = right
 			}
 		}
 
-		# Keep minor portrait off-screen to avoid duplicating Jiang Zemin's portrait
+		# Keep minor portrait off-screen to avoid duplicating leader portraits
 		iconType = {
 			name = "minor_country_leader"
 			quadTextureSprite = "GFX_leader_unknown"
@@ -932,33 +990,34 @@ guiTypes = {
 			position = { x = -2500 y = -2500 }
 		}
 
-		# Right Top Panel: Nation Title + Ideology + 3 Spirits
+		# Col 1 Header Banner: Nation Title
 		instantTextBoxType = {
 			name = "nation_title"
-			position = { x = 278 y = 58 }
-			font = "hoi_24header"
+			position = { x = 32 y = 437 }
+			font = "hoi_20b"
 			borderSize = { x = 0 y = 0 }
-			maxWidth = 540
-			maxHeight = 36
+			maxWidth = 284
+			maxHeight = 32
 			format = centre
 			vertical_alignment = center
 		}
 
+		# Col 2: Ideology Socket + 3 National Spirit Sockets
 		containerWindowType = {
 			name = "spirit"
-			position = { x = 278 y = 114 }
-			size = { width = 540 height = 96 }
+			position = { x = 334 y = 432 }
+			size = { width = 310 height = 250 }
 
 			iconType = {
 				name = "pol_faction_icon"
 				spriteType = "GFX_pol_factions_strip"
-				position = { x = 84 y = 14 }
+				position = { x = 117 y = 60 }
 				frame = 1
 			}
 
 			containerWindowType = {
 				name = "ideas"
-				position = { x = 186 y = 14 }
+				position = { x = 30 y = 161 }
 				size = { width = 276 height = 68 }
 
 				gridboxType = {
@@ -989,25 +1048,25 @@ guiTypes = {
 			}
 		}
 
-		# Right Bottom Panel: History Briefing
+		# Col 3: History Briefing
 		instantTextBoxType = {
 			name = "history_title"
-			position = { x = 278 y = 237 }
+			position = { x = 664 y = 439 }
 			font = "hoi_20b"
 			borderSize = { x = 0 y = 0 }
 			text = "FE_COUNTRY_HISTORY_TITLE"
-			maxWidth = 540
+			maxWidth = 522
 			maxHeight = 28
 			format = centre
 		}
 
 		instantTextBoxType = {
 			name = "history"
-			position = { x = 280 y = 274 }
+			position = { x = 676 y = 478 }
 			font = "hoi_16mbs"
 			borderSize = { x = 0 y = 0 }
-			maxWidth = 532
-			maxHeight = 194
+			maxWidth = 502
+			maxHeight = 192
 			format = left
 			scrollbartype = "standardtext_slider"
 		}

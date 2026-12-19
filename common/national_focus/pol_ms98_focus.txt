@@ -165,6 +165,9 @@ focus_tree = {
 			army_experience = 25
 			air_experience = 20
 			navy_experience = 15
+			# MS98_ORIG_BUFFED
+			add_command_power = 40
+			add_doctrine_cost_reduction = { name = POL_ms98_military_overhaul cost_reduction = 0.5 uses = 1 category = land_doctrine }
 		}
 	}
 
@@ -179,6 +182,9 @@ focus_tree = {
 		search_filters = { FOCUS_FILTER_RESEARCH }
 		completion_reward = {
 			add_tech_bonus = { name = POL_ms98_twardy_armor_modernization bonus = 0.75 uses = 2 category = armor }
+			# MS98_ORIG_BUFFED
+			army_experience = 30
+			add_equipment_to_stockpile = { type = motorized_equipment amount = 350 producer = POL }
 		}
 	}
 
@@ -193,6 +199,9 @@ focus_tree = {
 		search_filters = { FOCUS_FILTER_RESEARCH }
 		completion_reward = {
 			add_tech_bonus = { name = POL_ms98_air_defense_shield bonus = 0.75 uses = 2 category = air_equipment }
+			# MS98_ORIG_BUFFED
+			air_experience = 30
+			add_equipment_to_stockpile = { type = anti_air_equipment amount = 260 producer = POL }
 		}
 	}
 
@@ -208,6 +217,9 @@ focus_tree = {
 		search_filters = { FOCUS_FILTER_WAR_SUPPORT }
 		completion_reward = {
 			add_doctrine_cost_reduction = { name = POL_ms98_grom_and_airmobile cost_reduction = 0.50 uses = 2 category = land_doctrine }
+			# MS98_ORIG_BUFFED
+			add_equipment_to_stockpile = { type = support_equipment amount = 450 producer = POL }
+			add_command_power = 35
 		}
 	}
 
@@ -253,6 +265,7 @@ focus_tree = {
 		ai_will_do = {
 			factor = 50
 			modifier = { factor = 3 is_historical_focus_on = yes }
+			modifier = { factor = 5 ms98_nato_ai_keep_regime = yes }
 		}
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		completion_reward = {
@@ -337,6 +350,9 @@ focus_tree = {
 		completion_reward = {
 			97 = { add_building_construction = { type = bunker level = 3 instant_build = yes } }
 			add_manpower = 60000
+			# MS98_ORIG_BUFFED
+			add_equipment_to_stockpile = { type = anti_tank_equipment amount = 300 producer = POL }
+			army_experience = 25
 		}
 	}
 
@@ -367,9 +383,13 @@ focus_tree = {
 		prerequisite = { focus = POL_ms98_warsaw_security_crossroads }
 		mutually_exclusive = { focus = POL_ms98_western_anchor_choice focus = POL_ms98_warsaw_red_revival }
 		cost = 6
+		available = {
+			NOT = { ms98_nato_ai_keep_regime = yes }
+		}
 		ai_will_do = {
 			factor = 40
 			modifier = { factor = 0.2 is_historical_focus_on = yes }
+			modifier = { factor = 0 ms98_nato_ai_keep_regime = yes }
 		}
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		completion_reward = {
@@ -385,7 +405,13 @@ focus_tree = {
 		y = 6
 		prerequisite = { focus = POL_ms98_marshals_intermarium }
 		cost = 7
-		ai_will_do = { factor = 55 }
+		available = {
+			NOT = { ms98_nato_ai_keep_regime = yes }
+		}
+		ai_will_do = {
+			factor = 55
+			modifier = { factor = 0 ms98_nato_ai_keep_regime = yes }
+		}
 		search_filters = { FOCUS_FILTER_INDUSTRY }
 		completion_reward = {
 			add_popularity = { ideology = neutrality popularity = 0.18 }
@@ -476,6 +502,9 @@ focus_tree = {
 		completion_reward = {
 			army_experience = 40
 			add_war_support = 0.08
+			# MS98_ORIG_BUFFED
+			add_command_power = 45
+			add_equipment_to_stockpile = { type = artillery_equipment amount = 300 producer = POL }
 		}
 	}
 
@@ -521,9 +550,13 @@ focus_tree = {
 		prerequisite = { focus = POL_ms98_warsaw_security_crossroads }
 		mutually_exclusive = { focus = POL_ms98_western_anchor_choice focus = POL_ms98_marshals_intermarium }
 		cost = 6
+		available = {
+			NOT = { ms98_nato_ai_keep_regime = yes }
+		}
 		ai_will_do = {
 			factor = 35
 			modifier = { factor = 0.1 is_historical_focus_on = yes }
+			modifier = { factor = 0 ms98_nato_ai_keep_regime = yes }
 		}
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		completion_reward = {
@@ -539,7 +572,13 @@ focus_tree = {
 		y = 6
 		prerequisite = { focus = POL_ms98_warsaw_red_revival }
 		cost = 7
-		ai_will_do = { factor = 55 }
+		available = {
+			NOT = { ms98_nato_ai_keep_regime = yes }
+		}
+		ai_will_do = {
+			factor = 55
+			modifier = { factor = 0 ms98_nato_ai_keep_regime = yes }
+		}
 		search_filters = { FOCUS_FILTER_INDUSTRY }
 		completion_reward = {
 			add_popularity = { ideology = communism popularity = 0.18 }
@@ -599,6 +638,9 @@ focus_tree = {
 		search_filters = { FOCUS_FILTER_INDUSTRY }
 		completion_reward = {
 			63 = { add_extra_state_shared_building_slots = 3 add_building_construction = { type = dockyard level = 2 instant_build = yes } }
+			# MS98_ORIG_BUFFED
+			navy_experience = 25
+			add_equipment_to_stockpile = { type = convoy amount = 80 producer = POL }
 		}
 	}
 
@@ -617,4 +659,499 @@ focus_tree = {
 			set_country_flag = ms98_pol_can_form_intermarium
 		}
 	}
+
+	# === MS98_EURO_FOCUS_EXP_START ===
+	focus = {
+		id = POL_ms98_exp_four_reforms_drive
+		icon = GFX_ms98_focus_exp_pol_econ
+		x = 21
+		y = 0
+		cost = 5
+		ai_will_do = { factor = 12 }
+		completion_reward = {
+			add_political_power = 80
+			add_stability = 0.04
+			10 = { add_extra_state_shared_building_slots = 2 add_building_construction = { type = industrial_complex level = 2 instant_build = yes } if = { limit = { free_building_slots = { building = ms98_economic_zone size > 0 include_locked = yes } } add_building_construction = { type = ms98_economic_zone level = 1 instant_build = yes } } }
+			add_to_variable = { ms98_treasury = 40 }
+			ms98_econ_recalculate = yes
+		}
+	}
+	focus = {
+		id = POL_ms98_exp_nbp_gpw_stability
+		icon = GFX_ms98_focus_exp_pol_digital
+		x = 20
+		y = 1
+		cost = 5
+		prerequisite = { focus = POL_ms98_exp_four_reforms_drive }
+		mutually_exclusive = { focus = POL_ms98_exp_a1_a2_a4_corridors }
+		ai_will_do = { factor = 12 }
+		completion_reward = {
+			add_political_power = 60
+			add_tech_bonus = { name = POL_ms98_exp_nbp_gpw_stability bonus = 0.75 uses = 2 category = electronics }
+			10 = { add_extra_state_shared_building_slots = 1 add_building_construction = { type = ms98_data_center level = 1 instant_build = yes } add_building_construction = { type = industrial_complex level = 1 instant_build = yes } }
+			ms98_step_up_tradereg_law = yes
+		}
+	}
+	focus = {
+		id = POL_ms98_exp_a1_a2_a4_corridors
+		icon = GFX_ms98_focus_exp_pol_industry
+		x = 24
+		y = 1
+		cost = 5
+		prerequisite = { focus = POL_ms98_exp_four_reforms_drive }
+		mutually_exclusive = { focus = POL_ms98_exp_nbp_gpw_stability }
+		ai_will_do = { factor = 12 }
+		completion_reward = {
+			add_political_power = 60
+			add_tech_bonus = { name = POL_ms98_exp_a1_a2_a4_corridors bonus = 0.75 uses = 2 category = industry }
+			66 = { add_extra_state_shared_building_slots = 3 add_building_construction = { type = arms_factory level = 2 instant_build = yes } }
+		}
+	}
+	focus = {
+		id = POL_ms98_exp_tpsa_wroclaw_digital
+		icon = GFX_ms98_focus_exp_pol_rail
+		x = 20
+		y = 2
+		cost = 5
+		prerequisite = { focus = POL_ms98_exp_nbp_gpw_stability }
+		ai_will_do = { factor = 12 }
+		completion_reward = {
+			66 = { if = { limit = { free_building_slots = { building = infrastructure size > 0 } } add_building_construction = { type = infrastructure level = 2 instant_build = yes } } add_extra_state_shared_building_slots = 2 add_building_construction = { type = industrial_complex level = 2 instant_build = yes } }
+		}
+	}
+	focus = {
+		id = POL_ms98_exp_orlen_naftoport_energy
+		icon = GFX_ms98_focus_exp_pol_digital
+		x = 22
+		y = 2
+		cost = 5
+		prerequisite = { focus = POL_ms98_exp_nbp_gpw_stability focus = POL_ms98_exp_a1_a2_a4_corridors }
+		ai_will_do = { factor = 12 }
+		completion_reward = {
+			add_tech_bonus = { name = POL_ms98_exp_orlen_naftoport_energy bonus = 1.0 uses = 2 category = electronics }
+			63 = { add_extra_state_shared_building_slots = 2 add_building_construction = { type = ms98_wafer_fab level = 1 instant_build = yes } add_building_construction = { type = industrial_complex level = 1 instant_build = yes } }
+			ms98_step_up_edu_law = yes
+		}
+	}
+	focus = {
+		id = POL_ms98_exp_katowice_mielec_sez
+		icon = GFX_ms98_focus_exp_pol_energy
+		x = 24
+		y = 2
+		cost = 6
+		prerequisite = { focus = POL_ms98_exp_a1_a2_a4_corridors }
+		ai_will_do = { factor = 12 }
+		completion_reward = {
+			762 = { add_extra_state_shared_building_slots = 2 add_building_construction = { type = industrial_complex level = 2 instant_build = yes } add_resource = { type = steel amount = 14 } add_resource = { type = oil amount = 6 } }
+			add_fuel = 25000
+		}
+	}
+	focus = {
+		id = POL_ms98_exp_gdansk_deepwater_port
+		icon = GFX_ms98_focus_exp_pol_bank
+		x = 21
+		y = 3
+		cost = 5
+		prerequisite = { focus = POL_ms98_exp_tpsa_wroclaw_digital focus = POL_ms98_exp_orlen_naftoport_energy }
+		ai_will_do = { factor = 12 }
+		completion_reward = {
+			add_stability = 0.06
+			add_political_power = 90
+			85 = { add_extra_state_shared_building_slots = 1 if = { limit = { free_building_slots = { building = ms98_tax_bureau size > 0 include_locked = yes } } add_building_construction = { type = ms98_tax_bureau level = 1 instant_build = yes } } add_building_construction = { type = industrial_complex level = 1 instant_build = yes } }
+			85 = { if = { limit = { free_building_slots = { building = ms98_free_trade_port size > 0 include_locked = yes } } add_building_construction = { type = ms98_free_trade_port level = 1 instant_build = yes } } }
+			ms98_econ_recalculate = yes
+		}
+	}
+	focus = {
+		id = POL_ms98_exp_eu_phare_structural
+		icon = GFX_ms98_focus_exp_pol_industry
+		x = 25
+		y = 3
+		cost = 5
+		prerequisite = { focus = POL_ms98_exp_orlen_naftoport_energy focus = POL_ms98_exp_katowice_mielec_sez }
+		ai_will_do = { factor = 12 }
+		completion_reward = {
+			86 = { add_extra_state_shared_building_slots = 3 add_building_construction = { type = arms_factory level = 3 instant_build = yes } }
+			add_tech_bonus = { name = POL_ms98_exp_eu_phare_structural bonus = 0.75 uses = 2 category = industry }
+		}
+	}
+	focus = {
+		id = POL_ms98_exp_pan_agh_research_hub
+		icon = GFX_ms98_focus_exp_pol_science
+		x = 22
+		y = 4
+		cost = 8
+		prerequisite = { focus = POL_ms98_exp_gdansk_deepwater_port }
+		prerequisite = { focus = POL_ms98_exp_eu_phare_structural }
+		ai_will_do = { factor = 12 }
+		completion_reward = {
+			add_research_slot = 1
+			add_tech_bonus = { name = POL_ms98_exp_pan_agh_research_hub bonus = 0.75 uses = 2 category = electronics }
+			ms98_step_up_rd_law = yes
+		}
+	}
+	focus = {
+		id = POL_ms98_exp_bumar_defense_holding
+		icon = GFX_ms98_focus_exp_pol_econ
+		x = 25
+		y = 4
+		cost = 6
+		prerequisite = { focus = POL_ms98_exp_eu_phare_structural }
+		ai_will_do = { factor = 12 }
+		completion_reward = {
+			66 = { add_extra_state_shared_building_slots = 2 add_building_construction = { type = industrial_complex level = 2 instant_build = yes } add_resource = { type = aluminium amount = 12 } add_resource = { type = steel amount = 12 } }
+		}
+	}
+	focus = {
+		id = POL_ms98_exp_european_tiger_2004
+		icon = GFX_ms98_focus_exp_pol_science
+		x = 24
+		y = 5
+		cost = 6
+		prerequisite = { focus = POL_ms98_exp_pan_agh_research_hub focus = POL_ms98_exp_bumar_defense_holding }
+		ai_will_do = { factor = 12 }
+		completion_reward = {
+			add_ideas = ms98_pol_exp_econ_powerhouse_idea
+			add_stability = 0.06
+			add_political_power = 100
+			66 = { if = { limit = { free_building_slots = { building = ms98_economic_zone size > 1 include_locked = yes } } add_building_construction = { type = ms98_economic_zone level = 2 instant_build = yes } } else_if = { limit = { free_building_slots = { building = ms98_economic_zone size > 0 include_locked = yes } } add_building_construction = { type = ms98_economic_zone level = 1 instant_build = yes } } }
+			add_to_variable = { ms98_treasury = 80 }
+			ms98_step_up_corruption_law = yes
+		}
+	}
+	focus = {
+		id = POL_ms98_exp_abw_aw_intel_split
+		icon = GFX_ms98_focus_exp_pol_c4isr
+		x = 24
+		y = 6
+		cost = 5
+		prerequisite = { focus = POL_ms98_exp_european_tiger_2004 }
+		ai_will_do = { factor = 12 }
+		completion_reward = {
+			add_political_power = 85
+			add_tech_bonus = { name = POL_ms98_exp_abw_aw_intel_split bonus = 0.75 uses = 2 category = electronics }
+			add_to_variable = { ms98_pol_ops_index = 8 }
+			clamp_variable = { var = ms98_pol_ops_index min = 0 max = 100 }
+		}
+	}
+	focus = {
+		id = POL_ms98_exp_visegrad_weimar_axis
+		icon = GFX_ms98_focus_exp_pol_bank
+		x = 21
+		y = 6
+		cost = 5
+		prerequisite = { focus = POL_ms98_exp_abw_aw_intel_split }
+		ai_will_do = { factor = 12 }
+		completion_reward = {
+			add_political_power = 80
+			add_stability = 0.04
+			66 = { add_extra_state_shared_building_slots = 2 add_building_construction = { type = industrial_complex level = 2 instant_build = yes } if = { limit = { free_building_slots = { building = ms98_state_bank size > 0 include_locked = yes } } add_building_construction = { type = ms98_state_bank level = 1 instant_build = yes } } }
+			subtract_from_variable = { ms98_debt = 40 }
+			clamp_variable = { var = ms98_debt min = 0 }
+			ms98_econ_recalculate = yes
+		}
+	}
+	focus = {
+		id = POL_ms98_exp_psp_crisis_centers
+		icon = GFX_ms98_focus_exp_pol_war
+		x = 27
+		y = 6
+		cost = 5
+		prerequisite = { focus = POL_ms98_exp_abw_aw_intel_split }
+		ai_will_do = { factor = 12 }
+		completion_reward = {
+			add_war_support = 0.08
+			add_manpower = 85000
+			add_stability = 0.04
+			add_equipment_to_stockpile = { type = support_equipment amount = 350 producer = POL }
+		}
+	}
+	focus = {
+		id = POL_ms98_exp_nfz_social_cohesion
+		icon = GFX_ms98_focus_exp_pol_econ
+		x = 24
+		y = 7
+		cost = 5
+		prerequisite = { focus = POL_ms98_exp_visegrad_weimar_axis }
+		prerequisite = { focus = POL_ms98_exp_psp_crisis_centers }
+		ai_will_do = { factor = 12 }
+		completion_reward = {
+			add_ideas = ms98_pol_exp_resilience_idea
+			add_stability = 0.08
+			add_war_support = 0.06
+			add_command_power = 45
+			ms98_step_up_health_law = yes
+			ms98_step_up_socsec_law = yes
+		}
+	}
+	focus = {
+		id = POL_ms98_exp_nato_program_2006
+		icon = GFX_ms98_focus_exp_pol_review
+		x = 30
+		y = 0
+		cost = 5
+		ai_will_do = { factor = 12 }
+		completion_reward = {
+			army_experience = 35
+			navy_experience = 25
+			air_experience = 25
+			add_command_power = 40
+			add_doctrine_cost_reduction = { name = POL_ms98_exp_nato_program_2006 cost_reduction = 0.5 uses = 1 category = land_doctrine }
+		}
+	}
+	focus = {
+		id = POL_ms98_exp_leopard2a4_transfer
+		icon = GFX_ms98_focus_exp_pol_armor
+		x = 28
+		y = 1
+		cost = 6
+		prerequisite = { focus = POL_ms98_exp_nato_program_2006 }
+		mutually_exclusive = { focus = POL_ms98_exp_f16_jastrzab_deal }
+		ai_will_do = { factor = 12 }
+		completion_reward = {
+			army_experience = 30
+			add_tech_bonus = { name = POL_ms98_exp_leopard2a4_transfer bonus = 1.0 uses = 2 category = armor }
+			66 = { add_extra_state_shared_building_slots = 2 add_building_construction = { type = arms_factory level = 2 instant_build = yes } }
+			add_ideas = ms98_pol_doc_hussar_idea
+		}
+	}
+	focus = {
+		id = POL_ms98_exp_f16_jastrzab_deal
+		icon = GFX_ms98_focus_exp_pol_air
+		x = 32
+		y = 1
+		cost = 6
+		prerequisite = { focus = POL_ms98_exp_nato_program_2006 }
+		mutually_exclusive = { focus = POL_ms98_exp_leopard2a4_transfer }
+		ai_will_do = { factor = 12 }
+		completion_reward = {
+			air_experience = 35
+			add_tech_bonus = { name = POL_ms98_exp_f16_jastrzab_deal bonus = 1.0 uses = 2 category = light_air }
+			86 = { if = { limit = { free_building_slots = { building = air_base size > 0 } } add_building_construction = { type = air_base level = 3 instant_build = yes } } add_extra_state_shared_building_slots = 1 add_building_construction = { type = arms_factory level = 1 instant_build = yes } }
+			add_ideas = ms98_pol_doc_skyshield_idea
+		}
+	}
+	focus = {
+		id = POL_ms98_exp_rosomak_8x8_contract
+		icon = GFX_ms98_focus_exp_pol_ifv
+		x = 27
+		y = 2
+		cost = 5
+		prerequisite = { focus = POL_ms98_exp_leopard2a4_transfer }
+		ai_will_do = { factor = 12 }
+		completion_reward = {
+			add_tech_bonus = { name = POL_ms98_exp_rosomak_8x8_contract bonus = 1.0 uses = 2 category = artillery }
+			add_equipment_to_stockpile = { type = artillery_equipment amount = 380 producer = POL }
+			add_equipment_to_stockpile = { type = motorized_equipment amount = 300 producer = POL }
+		}
+	}
+	focus = {
+		id = POL_ms98_exp_krab_spike_mesko
+		icon = GFX_ms98_focus_exp_pol_artillery
+		x = 29
+		y = 2
+		cost = 5
+		prerequisite = { focus = POL_ms98_exp_leopard2a4_transfer }
+		ai_will_do = { factor = 12 }
+		completion_reward = {
+			add_command_power = 45
+			add_tech_bonus = { name = POL_ms98_exp_krab_spike_mesko bonus = 1.0 uses = 2 category = infantry_weapons }
+			add_equipment_to_stockpile = { type = infantry_equipment amount = 5000 producer = POL }
+			add_equipment_to_stockpile = { type = support_equipment amount = 450 producer = POL }
+		}
+	}
+	focus = {
+		id = POL_ms98_exp_mig29g_nato_bridge
+		icon = GFX_ms98_focus_exp_pol_airdef
+		x = 31
+		y = 2
+		cost = 5
+		prerequisite = { focus = POL_ms98_exp_f16_jastrzab_deal }
+		ai_will_do = { factor = 12 }
+		completion_reward = {
+			air_experience = 25
+			63 = { if = { limit = { free_building_slots = { building = radar_station size > 0 } } add_building_construction = { type = radar_station level = 2 instant_build = yes } } if = { limit = { free_building_slots = { building = anti_air_building size > 0 } } add_building_construction = { type = anti_air_building level = 3 instant_build = yes } } }
+			add_equipment_to_stockpile = { type = anti_air_equipment amount = 280 producer = POL }
+		}
+	}
+	focus = {
+		id = POL_ms98_exp_perry_frigates_gawron
+		icon = GFX_ms98_focus_exp_pol_navy
+		x = 33
+		y = 2
+		cost = 6
+		prerequisite = { focus = POL_ms98_exp_f16_jastrzab_deal }
+		ai_will_do = { factor = 12 }
+		completion_reward = {
+			navy_experience = 35
+			807 = { add_extra_state_shared_building_slots = 3 add_building_construction = { type = dockyard level = 3 instant_build = yes } }
+		}
+	}
+	focus = {
+		id = POL_ms98_exp_mnd_cs_expedition
+		icon = GFX_ms98_focus_exp_pol_commando
+		x = 28
+		y = 3
+		cost = 5
+		prerequisite = { focus = POL_ms98_exp_rosomak_8x8_contract focus = POL_ms98_exp_krab_spike_mesko }
+		ai_will_do = { factor = 12 }
+		completion_reward = {
+			add_ideas = ms98_pol_exp_army_doctrine_idea
+			add_doctrine_cost_reduction = { name = POL_ms98_exp_mnd_cs_expedition cost_reduction = 0.5 uses = 2 category = land_doctrine }
+			army_experience = 35
+			if = { limit = { NOT = { has_template = "维斯瓦装甲快反旅" } } division_template = { name = "维斯瓦装甲快反旅" regiments = { motorized = { x = 0 y = 0 } motorized = { x = 0 y = 1 } motorized = { x = 0 y = 2 } motorized = { x = 1 y = 0 } motorized = { x = 1 y = 1 } motorized = { x = 1 y = 2 } artillery_brigade = { x = 2 y = 0 } artillery_brigade = { x = 2 y = 1 } } support = { engineer = { x = 0 y = 0 } recon = { x = 0 y = 1 } signal_company = { x = 0 y = 2 } } } }
+			capital_scope = { create_unit = { division = "name = \"华沙精锐突击旅\" division_template = \"维斯瓦装甲快反旅\" start_experience_factor = 0.65 start_equipment_factor = 1.0" owner = POL } create_unit = { division = "name = \"波兰雷霆机动旅\" division_template = \"维斯瓦装甲快反旅\" start_experience_factor = 0.65 start_equipment_factor = 1.0" owner = POL } }
+		}
+	}
+	focus = {
+		id = POL_ms98_exp_casa_c295_airlift
+		icon = GFX_ms98_focus_exp_pol_strike
+		x = 31
+		y = 3
+		cost = 5
+		prerequisite = { focus = POL_ms98_exp_mig29g_nato_bridge }
+		ai_will_do = { factor = 12 }
+		completion_reward = {
+			air_experience = 35
+			add_doctrine_cost_reduction = { name = POL_ms98_exp_casa_c295_airlift cost_reduction = 0.5 uses = 2 category = air_doctrine }
+			add_tech_bonus = { name = POL_ms98_exp_casa_c295_airlift bonus = 0.75 uses = 2 category = medium_air }
+		}
+	}
+	focus = {
+		id = POL_ms98_exp_orkan_rbs15_strike
+		icon = GFX_ms98_focus_exp_pol_sub
+		x = 34
+		y = 3
+		cost = 5
+		prerequisite = { focus = POL_ms98_exp_perry_frigates_gawron }
+		ai_will_do = { factor = 12 }
+		completion_reward = {
+			navy_experience = 30
+			add_tech_bonus = { name = POL_ms98_exp_orkan_rbs15_strike bonus = 1.0 uses = 2 category = ss_tech }
+			63 = { add_extra_state_shared_building_slots = 1 add_building_construction = { type = dockyard level = 1 instant_build = yes } }
+		}
+	}
+	focus = {
+		id = POL_ms98_exp_kobben_baltic_subs
+		icon = GFX_ms98_focus_exp_pol_destroyer
+		x = 33
+		y = 4
+		cost = 5
+		prerequisite = { focus = POL_ms98_exp_orkan_rbs15_strike }
+		ai_will_do = { factor = 12 }
+		completion_reward = {
+			navy_experience = 30
+			add_doctrine_cost_reduction = { name = POL_ms98_exp_kobben_baltic_subs cost_reduction = 0.5 uses = 2 category = naval_doctrine }
+			add_equipment_to_stockpile = { type = convoy amount = 100 producer = POL }
+		}
+	}
+	focus = {
+		id = POL_ms98_exp_dunaj_link16_net
+		icon = GFX_ms98_focus_exp_pol_c4isr
+		x = 30
+		y = 5
+		cost = 6
+		prerequisite = { focus = POL_ms98_exp_mnd_cs_expedition focus = POL_ms98_exp_casa_c295_airlift focus = POL_ms98_exp_kobben_baltic_subs }
+		ai_will_do = { factor = 12 }
+		completion_reward = {
+			add_ideas = ms98_pol_exp_joint_c4isr_idea
+			10 = { add_extra_state_shared_building_slots = 1 add_building_construction = { type = ms98_c4isr_node level = 1 instant_build = yes } }
+			add_command_power = 50
+			every_army_leader = { add_planning = 1 add_logistics = 1 }
+			add_to_variable = { ms98_pol_ops_index = 15 }
+			clamp_variable = { var = ms98_pol_ops_index min = 0 max = 100 }
+		}
+	}
+	focus = {
+		id = POL_ms98_exp_post2001_eastern_alert
+		icon = GFX_ms98_focus_exp_pol_war
+		x = 9
+		y = 12
+		cost = 5
+		allow_branch = {
+			OR = {
+				has_global_flag = ms98_fsbj_war_started
+				has_war = yes
+				date > 2001.1.1
+			}
+		}
+		ai_will_do = { factor = 12 }
+		completion_reward = {
+			add_war_support = 0.12
+			add_command_power = 50
+			army_experience = 30
+			add_manpower = 60000
+		}
+	}
+	focus = {
+		id = POL_ms98_exp_mesko_lucznik_surge
+		icon = GFX_ms98_focus_exp_pol_industry
+		x = 6
+		y = 13
+		cost = 6
+		prerequisite = { focus = POL_ms98_exp_post2001_eastern_alert }
+		ai_will_do = { factor = 12 }
+		completion_reward = {
+			762 = { add_extra_state_shared_building_slots = 3 add_building_construction = { type = arms_factory level = 3 instant_build = yes } }
+			add_tech_bonus = { name = POL_ms98_exp_mesko_lucznik_surge bonus = 0.75 uses = 2 category = industry }
+		}
+	}
+	focus = {
+		id = POL_ms98_exp_territorial_cadre_res
+		icon = GFX_ms98_focus_exp_pol_war
+		x = 12
+		y = 13
+		cost = 5
+		prerequisite = { focus = POL_ms98_exp_post2001_eastern_alert }
+		ai_will_do = { factor = 12 }
+		completion_reward = {
+			add_manpower = 150000
+			add_equipment_to_stockpile = { type = infantry_equipment amount = 6000 producer = POL }
+			add_equipment_to_stockpile = { type = support_equipment amount = 600 producer = POL }
+			add_equipment_to_stockpile = { type = motorized_equipment amount = 400 producer = POL }
+		}
+	}
+	focus = {
+		id = POL_ms98_exp_nur_radar_layered_aa
+		icon = GFX_ms98_focus_exp_pol_airdef
+		x = 6
+		y = 14
+		cost = 5
+		prerequisite = { focus = POL_ms98_exp_mesko_lucznik_surge }
+		ai_will_do = { factor = 12 }
+		completion_reward = {
+			63 = { if = { limit = { free_building_slots = { building = anti_air_building size > 0 } } add_building_construction = { type = anti_air_building level = 3 instant_build = yes } } if = { limit = { free_building_slots = { building = radar_station size > 0 } } add_building_construction = { type = radar_station level = 2 instant_build = yes } } }
+			add_equipment_to_stockpile = { type = anti_air_equipment amount = 350 producer = POL }
+		}
+	}
+	focus = {
+		id = POL_ms98_exp_suwalki_bug_corps
+		icon = GFX_ms98_focus_exp_pol_armor
+		x = 12
+		y = 14
+		cost = 5
+		prerequisite = { focus = POL_ms98_exp_territorial_cadre_res }
+		ai_will_do = { factor = 12 }
+		completion_reward = {
+			army_experience = 45
+			add_doctrine_cost_reduction = { name = POL_ms98_exp_suwalki_bug_corps cost_reduction = 0.5 uses = 2 category = land_doctrine }
+			add_equipment_to_stockpile = { type = artillery_equipment amount = 450 producer = POL }
+		}
+	}
+	focus = {
+		id = POL_ms98_exp_unbroken_bastion
+		icon = GFX_ms98_focus_exp_pol_review
+		x = 9
+		y = 15
+		cost = 6
+		prerequisite = { focus = POL_ms98_exp_nur_radar_layered_aa }
+		prerequisite = { focus = POL_ms98_exp_suwalki_bug_corps }
+		ai_will_do = { factor = 12 }
+		completion_reward = {
+			add_ideas = ms98_pol_exp_war_resolve_idea
+			add_war_support = 0.10
+			add_political_power = 100
+		}
+	}
+	# === MS98_EURO_FOCUS_EXP_END ===
 }

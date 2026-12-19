@@ -23,6 +23,8 @@ set_technology = {
 	sp_helicopter_artillery_observers_tech = 1
 	infantry_weapons2 = 1
 	motorised_infantry = 1
+	mechanised_infantry = 1
+	radio = 1
 	tech_logistics_company = 1
 	tech_signal_company = 1
 	interwar_artillery = 1
@@ -38,7 +40,7 @@ add_equipment_to_stockpile = {
 }
 if = {
 	limit = { has_dlc = "No Step Back" }
-	set_technology = { gwtank_chassis = 1 basic_medium_tank_chassis = 1 }
+	set_technology = { gwtank_chassis = 1 basic_medium_tank_chassis = 1 armor_tech_1 = 1 engine_tech_1 = 1 }
 }
 if = {
 	limit = { NOT = { has_dlc = "No Step Back" } }
@@ -70,3 +72,27 @@ add_ideas = {
 complete_special_project = {
 	project = sp:sp_air_radar
 }
+if = {
+	limit = { has_dlc = "No Step Back" }
+	create_equipment_variant = {
+		name = "T-72M1 主战坦克"
+		type = medium_tank_chassis_1
+		parent_version = 0
+		modules = {
+			turret_type_slot = tank_medium_three_man_tank_turret
+			main_armament_slot = tank_medium_cannon
+			suspension_type_slot = tank_torsion_bar_suspension
+			armor_type_slot = tank_welded_armor
+			engine_type_slot = tank_diesel_engine
+			special_type_slot_1 = tank_radio_1
+			special_type_slot_2 = sloped_armor
+			special_type_slot_3 = smoke_launchers
+		}
+		upgrades = {
+			tank_nsb_engine_upgrade = 6
+			tank_nsb_armor_upgrade = 6
+		}
+	}
+}
+recruit_character = ms98_POL_neutrality_leader
+recruit_character = ms98_POL_comm_leader
