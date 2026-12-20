@@ -448,6 +448,7 @@ focus_tree = {
 			add_research_slot = 1
 			add_political_power = 100
 			add_war_support = 0.08
+			mark_focus_tree_layout_dirty = yes
 		}
 	}
 
@@ -459,7 +460,10 @@ focus_tree = {
 		id = USA_ms98_fsbj_east_asia_intervention
 		icon = GFX_ms98_focus_usa_fsbj_intervention
 		allow_branch = {
-			has_global_flag = ms98_fsbj_act2_started
+			OR = {
+				has_global_flag = ms98_fsbj_act2_started
+				has_completed_focus = USA_ms98_uncontested_spectrum
+			}
 		}
 		x = 12
 		y = 6
@@ -470,17 +474,36 @@ focus_tree = {
 			OR = {
 				date > 2000.12.31
 				has_global_flag = ms98_fsbj_act2_started
+				has_completed_focus = USA_ms98_uncontested_spectrum
 			}
 		}
 		bypass = { }
 		cancel_if_invalid = yes
 		continue_if_invalid = no
 		available_if_capitulated = no
-		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_WAR_SUPPORT }
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_WAR_SUPPORT FOCUS_FILTER_ANNEXATION }
 		completion_reward = {
 			add_political_power = 60
 			add_war_support = 0.06
 			add_command_power = 25
+			if = {
+				limit = {
+					country_exists = PRK
+					NOT = { is_in_faction_with = PRK }
+					NOT = { is_subject_of = PRK }
+					NOT = { has_war_with = PRK }
+				}
+				create_wargoal = { type = annex_everything target = PRK }
+			}
+			if = {
+				limit = {
+					country_exists = PRC
+					NOT = { is_in_faction_with = PRC }
+					NOT = { is_subject_of = PRC }
+					NOT = { has_war_with = PRC }
+				}
+				create_wargoal = { type = annex_everything target = PRC }
+			}
 		}
 	}
 
@@ -530,6 +553,24 @@ focus_tree = {
 				uses = 1
 				category = air_doctrine
 			}
+			if = {
+				limit = {
+					country_exists = CUB
+					NOT = { is_in_faction_with = CUB }
+					NOT = { is_subject_of = CUB }
+					NOT = { has_war_with = CUB }
+				}
+				create_wargoal = { type = annex_everything target = CUB }
+			}
+			if = {
+				limit = {
+					country_exists = VEN
+					NOT = { is_in_faction_with = VEN }
+					NOT = { is_subject_of = VEN }
+					NOT = { has_war_with = VEN }
+				}
+				create_wargoal = { type = annex_everything target = VEN }
+			}
 		}
 	}
 
@@ -559,6 +600,24 @@ focus_tree = {
 			}
 			add_ideas = ms98_fsbj_optical_retrofit_idea
 			add_political_power = 50
+			if = {
+				limit = {
+					country_exists = IRQ
+					NOT = { is_in_faction_with = IRQ }
+					NOT = { is_subject_of = IRQ }
+					NOT = { has_war_with = IRQ }
+				}
+				create_wargoal = { type = annex_everything target = IRQ }
+			}
+			if = {
+				limit = {
+					country_exists = PER
+					NOT = { is_in_faction_with = PER }
+					NOT = { is_subject_of = PER }
+					NOT = { has_war_with = PER }
+				}
+				create_wargoal = { type = annex_everything target = PER }
+			}
 		}
 	}
 

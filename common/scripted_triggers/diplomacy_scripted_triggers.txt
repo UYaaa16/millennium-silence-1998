@@ -1389,10 +1389,22 @@ DIPLOMACY_GENERATE_WARGOAL_ENABLE_TRIGGER = {
 				option = FOCUSES_ONLY
 			}
 		}
-		# MS98: justification stays locked to focuses/events/decisions until War 2 (all content) is over
-		custom_trigger_tooltip = {
-			tooltip = MS98_RULE_WARGOALS_UNLOCK_AFTER_WAR2_TT
-			ms98_postgame_wargoals_unlocked = yes
+		# MS98: justification stays locked to focuses/events/decisions until War 2 is over,
+		# or until 2001.1.1 in Multiplayer Mode (or sandbox mode).
+		if = {
+			limit = {
+				has_global_flag = ms98_multiplayer_mode_enabled
+			}
+			custom_trigger_tooltip = {
+				tooltip = MS98_RULE_WARGOALS_UNLOCK_MP_2001_TT
+				ms98_postgame_wargoals_unlocked = yes
+			}
+		}
+		else = {
+			custom_trigger_tooltip = {
+				tooltip = MS98_RULE_WARGOALS_UNLOCK_AFTER_WAR2_TT
+				ms98_postgame_wargoals_unlocked = yes
+			}
 		}
 	}
 	if = {

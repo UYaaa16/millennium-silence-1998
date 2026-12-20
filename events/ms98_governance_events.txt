@@ -155,3 +155,35 @@ country_event = {
 		}
 	}
 }
+
+# Severe Immigration Crisis (6-12 month dynamic check; disabled under tier 5 or < 5 civ factories)
+country_event = {
+	id = ms98_gov_decline.20
+	title = ms98_gov_decline.20.t
+	desc = ms98_gov_decline.20.d
+	picture = GFX_report_event_ms98_gov_welfare_protest
+	is_triggered_only = yes
+
+	trigger = {
+		NOT = { has_idea = ms98_immig_closed }
+		num_of_civilian_factories > 4
+		any_owned_state = {
+			is_controlled_by = ROOT
+			industrial_complex > 0
+		}
+	}
+
+	option = {
+		name = ms98_gov_decline.20.a
+		random_owned_controlled_state = {
+			limit = { industrial_complex > 0 }
+			remove_building = {
+				type = industrial_complex
+				level = 1
+			}
+		}
+		hidden_effect = {
+			ms98_econ_recalculate = yes
+		}
+	}
+}

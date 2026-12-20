@@ -270,6 +270,50 @@ ms98_governance_init_country = {
 	}
 }
 
+# 每日/结算同步：4 类有全国上限的金融建筑数量、生效加成与剩余可建额度
+ms98_refresh_econ_building_counts = {
+	hidden_effect = {
+		set_variable = { ms98_bld_ez = 0 }
+		set_variable = { ms98_bld_ftz = 0 }
+		set_variable = { ms98_bld_tax = 0 }
+		set_variable = { ms98_bld_bank = 0 }
+		every_controlled_state = {
+			add_to_variable = { PREV.ms98_bld_ez = building_level@ms98_economic_zone }
+			add_to_variable = { PREV.ms98_bld_ftz = building_level@ms98_free_trade_port }
+			add_to_variable = { PREV.ms98_bld_tax = building_level@ms98_tax_bureau }
+			add_to_variable = { PREV.ms98_bld_bank = building_level@ms98_state_bank }
+		}
+		set_variable = { ms98_bld_ez_pct = ms98_bld_ez }
+		multiply_variable = { ms98_bld_ez_pct = 2 }
+		clamp_variable = { var = ms98_bld_ez_pct min = 0 max = 30 }
+		set_variable = { ms98_bld_ftz_pct = ms98_bld_ftz }
+		multiply_variable = { ms98_bld_ftz_pct = 5 }
+		clamp_variable = { var = ms98_bld_ftz_pct min = 0 max = 50 }
+		set_variable = { ms98_bld_tax_pct = ms98_bld_tax }
+		multiply_variable = { ms98_bld_tax_pct = 3 }
+		clamp_variable = { var = ms98_bld_tax_pct min = 0 max = 30 }
+		set_variable = { ms98_bld_bank_pct = ms98_bld_bank }
+		multiply_variable = { ms98_bld_bank_pct = 8 }
+		clamp_variable = { var = ms98_bld_bank_pct min = 0 max = 50 }
+		set_variable = { ms98_bld_bank_civ_pct = ms98_bld_bank }
+		multiply_variable = { ms98_bld_bank_civ_pct = 2 }
+		clamp_variable = { var = ms98_bld_bank_civ_pct min = 0 max = 20 }
+
+		set_variable = { ms98_bld_ez_rem = 15 }
+		subtract_from_variable = { ms98_bld_ez_rem = ms98_bld_ez }
+		clamp_variable = { var = ms98_bld_ez_rem min = 0 max = 15 }
+		set_variable = { ms98_bld_ftz_rem = 10 }
+		subtract_from_variable = { ms98_bld_ftz_rem = ms98_bld_ftz }
+		clamp_variable = { var = ms98_bld_ftz_rem min = 0 max = 10 }
+		set_variable = { ms98_bld_tax_rem = 10 }
+		subtract_from_variable = { ms98_bld_tax_rem = ms98_bld_tax }
+		clamp_variable = { var = ms98_bld_tax_rem min = 0 max = 10 }
+		set_variable = { ms98_bld_bank_rem = 10 }
+		subtract_from_variable = { ms98_bld_bank_rem = ms98_bld_bank }
+		clamp_variable = { var = ms98_bld_bank_rem min = 0 max = 10 }
+	}
+}
+
 ms98_calculate_gdp = {
 	# MS98 经济建筑计数（开发区 / 自贸港 / 税务稽查中心 / 国有银行）与三类工厂总量及受损量
 	hidden_effect = {
@@ -311,6 +355,19 @@ ms98_calculate_gdp = {
 		set_variable = { ms98_bld_bank_civ_pct = ms98_bld_bank }
 		multiply_variable = { ms98_bld_bank_civ_pct = 2 }
 		clamp_variable = { var = ms98_bld_bank_civ_pct min = 0 max = 20 }
+		# 剩余距全国收益上限数量（供建造界面悬浮提示）
+		set_variable = { ms98_bld_ez_rem = 15 }
+		subtract_from_variable = { ms98_bld_ez_rem = ms98_bld_ez }
+		clamp_variable = { var = ms98_bld_ez_rem min = 0 max = 15 }
+		set_variable = { ms98_bld_ftz_rem = 10 }
+		subtract_from_variable = { ms98_bld_ftz_rem = ms98_bld_ftz }
+		clamp_variable = { var = ms98_bld_ftz_rem min = 0 max = 10 }
+		set_variable = { ms98_bld_tax_rem = 10 }
+		subtract_from_variable = { ms98_bld_tax_rem = ms98_bld_tax }
+		clamp_variable = { var = ms98_bld_tax_rem min = 0 max = 10 }
+		set_variable = { ms98_bld_bank_rem = 10 }
+		subtract_from_variable = { ms98_bld_bank_rem = ms98_bld_bank }
+		clamp_variable = { var = ms98_bld_bank_rem min = 0 max = 10 }
 	}
 
 	# Split controlled domestic civilian factories (50B, intact only) vs trade-derived civilian factories (5B, 0.1x)
@@ -558,11 +615,13 @@ ms98_calculate_gdp = {
 	else_if = { limit = { has_idea = ms98_tradereg_wto } multiply_variable = { ms98_gdp_total_mult = 1.06 } }
 	else_if = { limit = { has_idea = ms98_tradereg_freeport } multiply_variable = { ms98_gdp_total_mult = 1.10 } }
 
-	# 12. Corruption Governance Law Multiplier
-	if = { limit = { has_idea = ms98_corruption_negligible } multiply_variable = { ms98_gdp_total_mult = 1.08 } }
+	# 12. Corruption Governance Law Multiplier (7-tier)
+	if = { limit = { has_idea = ms98_corruption_exemplary } multiply_variable = { ms98_gdp_total_mult = 1.16 } }
+	else_if = { limit = { has_idea = ms98_corruption_negligible } multiply_variable = { ms98_gdp_total_mult = 1.08 } }
 	else_if = { limit = { has_idea = ms98_corruption_low } multiply_variable = { ms98_gdp_total_mult = 1.03 } }
 	else_if = { limit = { has_idea = ms98_corruption_high } multiply_variable = { ms98_gdp_total_mult = 0.90 } }
 	else_if = { limit = { has_idea = ms98_corruption_systemic } multiply_variable = { ms98_gdp_total_mult = 0.80 } }
+	else_if = { limit = { has_idea = ms98_corruption_collapsed } multiply_variable = { ms98_gdp_total_mult = 0.70 } }
 
 	# 13. Public Opinion Posture Multiplier
 	if = { limit = { has_idea = ms98_opinion_turmoil } multiply_variable = { ms98_gdp_total_mult = 0.45 } }
@@ -720,7 +779,7 @@ ms98_governance_update_auto_laws = {
 		limit = {
 			has_idea = ms98_dev_developing
 			num_of_factories > 100
-			has_idea = ms98_corruption_negligible
+			OR = { has_idea = ms98_corruption_negligible has_idea = ms98_corruption_exemplary }
 			OR = { has_idea = ms98_mil_minimal has_idea = ms98_mil_low }
 			OR = { has_idea = ms98_edu_high has_idea = ms98_edu_extensive }
 			OR = { has_idea = ms98_rd_high has_idea = ms98_rd_national }
@@ -736,7 +795,7 @@ ms98_governance_update_auto_laws = {
 			has_idea = ms98_dev_developed
 			num_of_factories > 100
 			check_variable = { ms98_gdp > 9999.9 }
-			has_idea = ms98_corruption_negligible
+			OR = { has_idea = ms98_corruption_negligible has_idea = ms98_corruption_exemplary }
 			OR = { has_idea = ms98_mil_minimal has_idea = ms98_mil_low }
 			has_idea = ms98_edu_extensive
 			has_idea = ms98_rd_national
@@ -756,23 +815,91 @@ ms98_governance_update_auto_laws = {
 	ms98_governance_check_downgrades = yes
 }
 
+ms98_roll_immig_crisis_interval = {
+	random_list = {
+		1 = { set_variable = { ms98_immig_next_check_months = 6 } }
+		1 = { set_variable = { ms98_immig_next_check_months = 7 } }
+		1 = { set_variable = { ms98_immig_next_check_months = 8 } }
+		1 = { set_variable = { ms98_immig_next_check_months = 9 } }
+		1 = { set_variable = { ms98_immig_next_check_months = 10 } }
+		1 = { set_variable = { ms98_immig_next_check_months = 11 } }
+		1 = { set_variable = { ms98_immig_next_check_months = 12 } }
+	}
+}
+
 ms98_governance_monthly_tick = {
 	if = {
 		limit = { NOT = { has_country_flag = ms98_governance_laws_init } }
 		ms98_governance_init_country = yes
 	}
 
-	# Automatic corruption degradation every 6 months unless already at lowest tier
+	# Automatic corruption degradation every 6 months unless already at lowest tier (7-tier)
 	if = {
-		limit = { NOT = { has_idea = ms98_corruption_systemic } }
+		limit = { NOT = { has_idea = ms98_corruption_collapsed } }
 		add_to_variable = { ms98_corruption_decay_months = 1 }
 		if = {
 			limit = { check_variable = { ms98_corruption_decay_months > 5 } }
 			set_variable = { ms98_corruption_decay_months = 0 }
-			if = { limit = { has_idea = ms98_corruption_negligible } add_ideas = ms98_corruption_low }
+			if = { limit = { has_idea = ms98_corruption_exemplary } add_ideas = ms98_corruption_negligible }
+			else_if = { limit = { has_idea = ms98_corruption_negligible } add_ideas = ms98_corruption_low }
 			else_if = { limit = { has_idea = ms98_corruption_low } add_ideas = ms98_corruption_moderate }
 			else_if = { limit = { has_idea = ms98_corruption_moderate } add_ideas = ms98_corruption_high }
 			else_if = { limit = { has_idea = ms98_corruption_high } add_ideas = ms98_corruption_systemic }
+			else_if = { limit = { has_idea = ms98_corruption_systemic } add_ideas = ms98_corruption_collapsed }
+		}
+	}
+
+	# Immigration Crisis 6-12 month dynamic check (5=0%, 4=20%, 3=50%, 2=80%, 1=100%; requires >= 5 civ factories)
+	if = {
+		limit = { check_variable = { ms98_immig_next_check_months < 6 } }
+		ms98_roll_immig_crisis_interval = yes
+	}
+	if = {
+		limit = { has_idea = ms98_immig_closed }
+		set_variable = { ms98_immig_crisis_months = 0 }
+	}
+	else = {
+		add_to_variable = { ms98_immig_crisis_months = 1 }
+		if = {
+			limit = {
+				NOT = { check_variable = { var = ms98_immig_crisis_months value = ms98_immig_next_check_months compare = less_than } }
+			}
+			set_variable = { ms98_immig_crisis_months = 0 }
+			ms98_roll_immig_crisis_interval = yes
+			if = {
+				limit = {
+					num_of_civilian_factories > 4
+					any_owned_state = {
+						is_controlled_by = ROOT
+						industrial_complex > 0
+					}
+				}
+				if = {
+					limit = { has_idea = ms98_immig_strict }
+					random_list = {
+						20 = { country_event = { id = ms98_gov_decline.20 } }
+						80 = { }
+					}
+				}
+				else_if = {
+					limit = { has_idea = ms98_immig_skilled }
+					random_list = {
+						50 = { country_event = { id = ms98_gov_decline.20 } }
+						50 = { }
+					}
+				}
+				else_if = {
+					limit = { has_idea = ms98_immig_open }
+					random_list = {
+						80 = { country_event = { id = ms98_gov_decline.20 } }
+						20 = { }
+					}
+				}
+				else_if = {
+					limit = { has_idea = ms98_immig_unrestricted }
+					country_event = { id = ms98_gov_decline.20 }
+				}
+			}
 		}
 	}
 
@@ -865,6 +992,20 @@ ms98_econ_recalculate = {
 	add_to_temp_variable = { t_tax_mult = 1.0 }
 	multiply_variable = { ms98_tax_income = t_tax_mult }
 
+	# 移民法律额外税收收入（2级 +2% / 1级 +4%）
+	set_variable = { ms98_immig_tax_bonus = 0 }
+	if = {
+		limit = { has_idea = ms98_immig_open }
+		set_variable = { ms98_immig_tax_bonus = ms98_tax_income }
+		multiply_variable = { ms98_immig_tax_bonus = 0.02 }
+	}
+	else_if = {
+		limit = { has_idea = ms98_immig_unrestricted }
+		set_variable = { ms98_immig_tax_bonus = ms98_tax_income }
+		multiply_variable = { ms98_immig_tax_bonus = 0.04 }
+	}
+	add_to_variable = { ms98_tax_income = ms98_immig_tax_bonus }
+
 	# 3. Trade Income (linked to Trade Law; trade-derived civs count at 0.1x to prevent loop inflation)
 	set_variable = { ms98_trade_income = ms98_trade_civ_count }
 	multiply_variable = { ms98_trade_income = 0.1 }
@@ -942,12 +1083,7 @@ ms98_econ_recalculate = {
 	set_variable = { ms98_civ_expense = ms98_gdp }
 	multiply_variable = { ms98_civ_expense = 0.0045 }
 
-	# Public spending slots scale civil expenditure
-	if = { limit = { has_idea = ms98_edu_minimal } multiply_variable = { ms98_civ_expense = 0.95 } }
-	else_if = { limit = { has_idea = ms98_edu_low } multiply_variable = { ms98_civ_expense = 0.98 } }
-	else_if = { limit = { has_idea = ms98_edu_high } multiply_variable = { ms98_civ_expense = 1.05 } }
-	else_if = { limit = { has_idea = ms98_edu_extensive } multiply_variable = { ms98_civ_expense = 1.10 } }
-
+	# Public spending slots scale civil expenditure (Education is billed as exact % of tax below)
 	if = { limit = { has_idea = ms98_pension_none } multiply_variable = { ms98_civ_expense = 0.94 } }
 	else_if = { limit = { has_idea = ms98_pension_basic } multiply_variable = { ms98_civ_expense = 0.97 } }
 	else_if = { limit = { has_idea = ms98_pension_generous } multiply_variable = { ms98_civ_expense = 1.06 } }
@@ -981,9 +1117,48 @@ ms98_econ_recalculate = {
 	add_to_temp_variable = { t_bank_civ_mult = 1.0 }
 	multiply_variable = { ms98_civ_expense = t_bank_civ_mult }
 
+	# Education & Immigration tax-percentage extra spending
+	set_variable = { ms98_edu_tax_expense = 0 }
+	if = {
+		limit = { has_idea = ms98_edu_extensive }
+		set_variable = { ms98_edu_tax_expense = ms98_tax_income }
+		multiply_variable = { ms98_edu_tax_expense = 0.05 }
+	}
+	else_if = {
+		limit = { has_idea = ms98_edu_high }
+		set_variable = { ms98_edu_tax_expense = ms98_tax_income }
+		multiply_variable = { ms98_edu_tax_expense = 0.025 }
+	}
+	else_if = {
+		limit = { has_idea = ms98_edu_standard }
+		set_variable = { ms98_edu_tax_expense = ms98_tax_income }
+		multiply_variable = { ms98_edu_tax_expense = 0.01 }
+	}
+
+	set_variable = { ms98_immig_tax_expense = 0 }
+	if = {
+		limit = { has_idea = ms98_immig_closed }
+		set_variable = { ms98_immig_tax_expense = ms98_tax_income }
+		multiply_variable = { ms98_immig_tax_expense = 0.05 }
+	}
+	else_if = {
+		limit = { has_idea = ms98_immig_strict }
+		set_variable = { ms98_immig_tax_expense = ms98_tax_income }
+		multiply_variable = { ms98_immig_tax_expense = 0.025 }
+	}
+	else_if = {
+		limit = { has_idea = ms98_immig_skilled }
+		set_variable = { ms98_immig_tax_expense = ms98_tax_income }
+		multiply_variable = { ms98_immig_tax_expense = 0.01 }
+	}
+
+	set_variable = { ms98_law_tax_extra_expense = ms98_edu_tax_expense }
+	add_to_variable = { ms98_law_tax_extra_expense = ms98_immig_tax_expense }
+
 	set_variable = { ms98_monthly_expense = ms98_mil_expense }
 	add_to_variable = { ms98_monthly_expense = ms98_civ_expense }
 	add_to_variable = { ms98_monthly_expense = ms98_interest_expense }
+	add_to_variable = { ms98_monthly_expense = ms98_law_tax_extra_expense }
 
 	# 6. Net Monthly Balance & Debt-to-GDP Ratio (%)
 	set_variable = { ms98_net_balance = ms98_monthly_income }
@@ -1215,11 +1390,13 @@ ms98_governance_read_current_tiers = {
 	else_if = { limit = { has_idea = ms98_opinion_fervent } set_temp_variable = { t_opinion = 5 } }
 
 	set_temp_variable = { t_corr = 0 }
-	if = { limit = { has_idea = ms98_corruption_systemic } set_temp_variable = { t_corr = 1 } }
-	else_if = { limit = { has_idea = ms98_corruption_high } set_temp_variable = { t_corr = 2 } }
-	else_if = { limit = { has_idea = ms98_corruption_moderate } set_temp_variable = { t_corr = 3 } }
-	else_if = { limit = { has_idea = ms98_corruption_low } set_temp_variable = { t_corr = 4 } }
-	else_if = { limit = { has_idea = ms98_corruption_negligible } set_temp_variable = { t_corr = 5 } }
+	if = { limit = { has_idea = ms98_corruption_collapsed } set_temp_variable = { t_corr = 1 } }
+	else_if = { limit = { has_idea = ms98_corruption_systemic } set_temp_variable = { t_corr = 2 } }
+	else_if = { limit = { has_idea = ms98_corruption_high } set_temp_variable = { t_corr = 3 } }
+	else_if = { limit = { has_idea = ms98_corruption_moderate } set_temp_variable = { t_corr = 4 } }
+	else_if = { limit = { has_idea = ms98_corruption_low } set_temp_variable = { t_corr = 5 } }
+	else_if = { limit = { has_idea = ms98_corruption_negligible } set_temp_variable = { t_corr = 6 } }
+	else_if = { limit = { has_idea = ms98_corruption_exemplary } set_temp_variable = { t_corr = 7 } }
 
 	set_temp_variable = { t_dev = 0 }
 	if = { limit = { has_idea = ms98_dev_undeveloped } set_temp_variable = { t_dev = 1 } }
@@ -1243,6 +1420,8 @@ ms98_governance_init_tracking = {
 	set_variable = { ms98_pension_decay_months = 0 }
 	set_variable = { ms98_socsec_decay_months = 0 }
 	set_variable = { ms98_socsec_pressure_months = 0 }
+	set_variable = { ms98_immig_crisis_months = 0 }
+	ms98_roll_immig_crisis_interval = yes
 	set_country_flag = ms98_governance_track_ready
 }
 
@@ -1463,10 +1642,12 @@ ms98_step_up_pension_law = {
 }
 
 ms98_step_up_corruption_law = {
-	if = { limit = { has_idea = ms98_corruption_systemic } add_ideas = ms98_corruption_high }
+	if = { limit = { has_idea = ms98_corruption_collapsed } add_ideas = ms98_corruption_systemic }
+	else_if = { limit = { has_idea = ms98_corruption_systemic } add_ideas = ms98_corruption_high }
 	else_if = { limit = { has_idea = ms98_corruption_high } add_ideas = ms98_corruption_moderate }
 	else_if = { limit = { has_idea = ms98_corruption_moderate } add_ideas = ms98_corruption_low }
 	else_if = { limit = { has_idea = ms98_corruption_low } add_ideas = ms98_corruption_negligible }
+	else_if = { limit = { has_idea = ms98_corruption_negligible } add_ideas = ms98_corruption_exemplary }
 	else = { add_political_power = 60 }
 	set_variable = { ms98_corruption_decay_months = 0 }
 	ms98_governance_update_auto_laws = yes

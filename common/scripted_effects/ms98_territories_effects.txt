@@ -144,6 +144,13 @@ ms98_sync_chinese_historical_names = {
 		set_province_name = { id = 20594 name = MS98_VP_20594_IND }
 	}
 	if = {
+		limit = { 1046 = { OR = { is_controlled_by = PRC is_controlled_by = CHI } } }
+		1046 = { set_state_name = MS98_STATE_1046_ZH }
+	}
+	else = {
+		1046 = { reset_state_name = yes }
+	}
+	if = {
 		limit = { 526 = { OR = { is_controlled_by = PRC is_controlled_by = CHI } } }
 		526 = { set_state_name = MS98_STATE_526_ZH }
 		set_province_name = { id = 11932 name = MS98_VP_11932_ZH }

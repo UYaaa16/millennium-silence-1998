@@ -439,6 +439,7 @@ focus_tree = {
 			add_research_slot = 1
 			add_political_power = 90
 			add_war_support = 0.08
+			mark_focus_tree_layout_dirty = yes
 		}
 	}
 
@@ -449,7 +450,10 @@ focus_tree = {
 		id = KOR_ms98_p2_defcon_one_decree
 		icon = GFX_ms98_focus_kor_yeonpyeong_vigilance
 		allow_branch = {
-			has_global_flag = ms98_fsbj_act2_started
+			OR = {
+				has_global_flag = ms98_fsbj_act2_started
+				has_completed_focus = KOR_ms98_millennium_peninsula_dawn
+			}
 		}
 		x = 11
 		y = 7
@@ -599,6 +603,7 @@ focus_tree = {
 		search_filters = { FOCUS_FILTER_ARMY_XP }
 		completion_reward = {
 			add_doctrine_cost_reduction = { name = KOR_p2_doc cost_reduction = 0.50 uses = 2 category = land_doctrine }
+			mark_focus_tree_layout_dirty = yes
 		}
 	}
 
@@ -616,10 +621,20 @@ focus_tree = {
 		cancel_if_invalid = yes
 		continue_if_invalid = no
 		available_if_capitulated = no
-		search_filters = { FOCUS_FILTER_POLITICAL }
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_ANNEXATION }
 		completion_reward = {
 			add_stability = 0.06
 			add_political_power = 100
+			if = {
+				limit = {
+					country_exists = PRK
+					NOT = { is_in_faction_with = PRK }
+					NOT = { is_subject_of = PRK }
+					NOT = { has_war_with = PRK }
+				}
+				create_wargoal = { type = annex_everything target = PRK }
+			}
+			mark_focus_tree_layout_dirty = yes
 		}
 	}
 
@@ -630,7 +645,11 @@ focus_tree = {
 		id = KOR_ms98_interwar_imf_recovery_fund
 		icon = GFX_ms98_focus_kor_iw_imf
 		allow_branch = {
-			has_global_flag = ms98_war1_ended
+			OR = {
+				has_global_flag = ms98_war1_ended
+				has_completed_focus = KOR_ms98_p2_rokmil_combined_surge
+				has_completed_focus = KOR_ms98_p2_peninsula_dawn_resolve
+			}
 		}
 		x = 11
 		y = 12
@@ -778,6 +797,24 @@ focus_tree = {
 			army_experience = 50
 			random_owned_controlled_state = { add_extra_state_shared_building_slots = 2 add_building_construction = { type = arms_factory level = 1 instant_build = yes } }
 			add_tech_bonus = { name = kor_k2 bonus = 1.0 uses = 1 category = armor }
+			if = {
+				limit = {
+					country_exists = PRK
+					NOT = { is_in_faction_with = PRK }
+					NOT = { is_subject_of = PRK }
+					NOT = { has_war_with = PRK }
+				}
+				create_wargoal = { type = annex_everything target = PRK }
+			}
+			if = {
+				limit = {
+					country_exists = MAN
+					NOT = { is_in_faction_with = MAN }
+					NOT = { is_subject_of = MAN }
+					NOT = { has_war_with = MAN }
+				}
+				create_wargoal = { type = annex_everything target = MAN }
+			}
 		}
 	}
 
@@ -798,6 +835,15 @@ focus_tree = {
 		completion_reward = {
 			navy_experience = 45
 			random_owned_controlled_state = { limit = { is_coastal = yes } add_extra_state_shared_building_slots = 2 add_building_construction = { type = dockyard level = 1 instant_build = yes } }
+			if = {
+				limit = {
+					country_exists = JAP
+					NOT = { is_in_faction_with = JAP }
+					NOT = { is_subject_of = JAP }
+					NOT = { has_war_with = JAP }
+				}
+				create_wargoal = { type = annex_everything target = JAP }
+			}
 		}
 	}
 
@@ -876,6 +922,15 @@ focus_tree = {
 				add_ideas = ms98_kor_postwar_iron_vanguard_idea
 			}
 			add_political_power = 100
+			if = {
+				limit = {
+					country_exists = PRC
+					NOT = { is_in_faction_with = PRC }
+					NOT = { is_subject_of = PRC }
+					NOT = { has_war_with = PRC }
+				}
+				create_wargoal = { type = annex_everything target = PRC }
+			}
 		}
 	}
 }

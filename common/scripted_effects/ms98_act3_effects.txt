@@ -130,7 +130,16 @@ ms98_trigger_war1_prc_victory = {
 		news_event = { id = ms98_interwar_exp.1 days = 730 }
 		news_event = { id = ms98_interwar_exp.2 days = 1825 }
 		ms98_act3_cleanup_war1_spirits = yes
-		ms98_cw_init_interwar_coldwar = yes
+		every_country = {
+			limit = {
+				OR = { has_war_with = PRC has_war_with = USA }
+			}
+			set_country_flag = ms98_fought_war1_participant
+		}
+		if = {
+			limit = { NOT = { has_global_flag = ms98_multiplayer_mode_enabled } }
+			ms98_cw_init_interwar_coldwar = yes
+		}
 
 		every_country = {
 			limit = {
@@ -142,59 +151,64 @@ ms98_trigger_war1_prc_victory = {
 
 		if = {
 			limit = {
-				country_exists = PRK
-			}
-			every_country = {
-				limit = {
-					NOT = { tag = PRK }
-					has_war_with = PRK
-				}
-				white_peace = PRK
-			}
-		}
-		else = {
-			every_state = {
-				limit = {
-					is_core_of = PRK
-					OR = {
-						is_owned_by = KOR
-						is_owned_by = USA
-						is_owned_by = JAP
-					}
-				}
-				PRK = { transfer_state = PREV }
-			}
-		}
-
-		if = {
-			limit = {
-				country_exists = PRK
-			}
-			every_state = {
-				limit = {
-					OR = {
-						is_owned_by = KOR
-						is_core_of = KOR
-					}
-				}
-				add_core_of = PRK
+				NOT = { has_global_flag = ms98_multiplayer_mode_enabled }
 			}
 			if = {
-				limit = { country_exists = KOR }
-				PRK = {
-					annex_country = {
-						target = KOR
-						transfer_troops = no
+				limit = {
+					country_exists = PRK
+				}
+				every_country = {
+					limit = {
+						NOT = { tag = PRK }
+						has_war_with = PRK
 					}
+					white_peace = PRK
 				}
 			}
 			else = {
 				every_state = {
 					limit = {
-						is_core_of = KOR
-						NOT = { is_owned_by = PRK }
+						is_core_of = PRK
+						OR = {
+							is_owned_by = KOR
+							is_owned_by = USA
+							is_owned_by = JAP
+						}
 					}
 					PRK = { transfer_state = PREV }
+				}
+			}
+
+			if = {
+				limit = {
+					country_exists = PRK
+				}
+				every_state = {
+					limit = {
+						OR = {
+							is_owned_by = KOR
+							is_core_of = KOR
+						}
+					}
+					add_core_of = PRK
+				}
+				if = {
+					limit = { country_exists = KOR }
+					PRK = {
+						annex_country = {
+							target = KOR
+							transfer_troops = no
+						}
+					}
+				}
+				else = {
+					every_state = {
+						limit = {
+							is_core_of = KOR
+							NOT = { is_owned_by = PRK }
+						}
+						PRK = { transfer_state = PREV }
+					}
 				}
 			}
 		}
@@ -231,10 +245,22 @@ ms98_trigger_war1_prc_victory = {
 		news_event = { id = ms98_act3_news.1 days = 1 }
 		ms98_trigger_global_postwar_crises = yes
 		if = {
-			limit = { country_exists = SOV }
+			limit = {
+				country_exists = SOV
+				OR = {
+					NOT = { has_global_flag = ms98_multiplayer_mode_enabled }
+					AND = {
+						has_global_flag = ms98_prc_fought_sov
+						SOV = { is_ai = yes }
+					}
+				}
+			}
 			SOV = { country_event = { id = ms98_rus_cw.10 days = 20 } }
 		}
-		ms98_schedule_nato_collapse_stage1 = yes
+		if = {
+			limit = { NOT = { has_global_flag = ms98_multiplayer_mode_enabled } }
+			ms98_schedule_nato_collapse_stage1 = yes
+		}
 		if = {
 			limit = {
 				has_global_flag = ms98_prc_fought_raj
@@ -309,7 +335,16 @@ ms98_trigger_war1_prc_strategic_victory = {
 		news_event = { id = ms98_interwar_exp.1 days = 730 }
 		news_event = { id = ms98_interwar_exp.2 days = 1825 }
 		ms98_act3_cleanup_war1_spirits = yes
-		ms98_cw_init_interwar_coldwar = yes
+		every_country = {
+			limit = {
+				OR = { has_war_with = PRC has_war_with = USA }
+			}
+			set_country_flag = ms98_fought_war1_participant
+		}
+		if = {
+			limit = { NOT = { has_global_flag = ms98_multiplayer_mode_enabled } }
+			ms98_cw_init_interwar_coldwar = yes
+		}
 
 		every_country = {
 			limit = {
@@ -320,36 +355,39 @@ ms98_trigger_war1_prc_strategic_victory = {
 		}
 
 		if = {
-			limit = { country_exists = PRK }
-			every_country = {
-				limit = {
-					NOT = { tag = PRK }
-					has_war_with = PRK
-				}
-				white_peace = PRK
-			}
-		}
-
-		if = {
-			limit = {
-				has_global_flag = ms98_war1_held_seoul_at_peace
-				country_exists = PRK
-			}
-			every_state = {
-				limit = {
-					OR = {
-						is_owned_by = KOR
-						is_core_of = KOR
-					}
-				}
-				add_core_of = PRK
-			}
+			limit = { NOT = { has_global_flag = ms98_multiplayer_mode_enabled } }
 			if = {
-				limit = { country_exists = KOR }
-				PRK = {
-					annex_country = {
-						target = KOR
-						transfer_troops = no
+				limit = { country_exists = PRK }
+				every_country = {
+					limit = {
+						NOT = { tag = PRK }
+						has_war_with = PRK
+					}
+					white_peace = PRK
+				}
+			}
+
+			if = {
+				limit = {
+					has_global_flag = ms98_war1_held_seoul_at_peace
+					country_exists = PRK
+				}
+				every_state = {
+					limit = {
+						OR = {
+							is_owned_by = KOR
+							is_core_of = KOR
+						}
+					}
+					add_core_of = PRK
+				}
+				if = {
+					limit = { country_exists = KOR }
+					PRK = {
+						annex_country = {
+							target = KOR
+							transfer_troops = no
+						}
 					}
 				}
 			}
@@ -389,10 +427,22 @@ ms98_trigger_war1_prc_strategic_victory = {
 		news_event = { id = ms98_act3_news.7 days = 1 }
 		ms98_trigger_global_postwar_crises = yes
 		if = {
-			limit = { country_exists = SOV }
+			limit = {
+				country_exists = SOV
+				OR = {
+					NOT = { has_global_flag = ms98_multiplayer_mode_enabled }
+					AND = {
+						has_global_flag = ms98_prc_fought_sov
+						SOV = { is_ai = yes }
+					}
+				}
+			}
 			SOV = { country_event = { id = ms98_rus_cw.10 days = 20 } }
 		}
-		ms98_schedule_nato_collapse_stage1 = yes
+		if = {
+			limit = { NOT = { has_global_flag = ms98_multiplayer_mode_enabled } }
+			ms98_schedule_nato_collapse_stage1 = yes
+		}
 	}
 }
 
@@ -445,7 +495,16 @@ ms98_trigger_war1_prc_limited_victory = {
 		news_event = { id = ms98_interwar_exp.1 days = 730 }
 		news_event = { id = ms98_interwar_exp.2 days = 1825 }
 		ms98_act3_cleanup_war1_spirits = yes
-		ms98_cw_init_interwar_coldwar = yes
+		every_country = {
+			limit = {
+				OR = { has_war_with = PRC has_war_with = USA }
+			}
+			set_country_flag = ms98_fought_war1_participant
+		}
+		if = {
+			limit = { NOT = { has_global_flag = ms98_multiplayer_mode_enabled } }
+			ms98_cw_init_interwar_coldwar = yes
+		}
 
 		every_country = {
 			limit = {
@@ -456,7 +515,10 @@ ms98_trigger_war1_prc_limited_victory = {
 		}
 
 		if = {
-			limit = { country_exists = PRK }
+			limit = {
+				NOT = { has_global_flag = ms98_multiplayer_mode_enabled }
+				country_exists = PRK
+			}
 			every_country = {
 				limit = {
 					NOT = { tag = PRK }
@@ -500,10 +562,22 @@ ms98_trigger_war1_prc_limited_victory = {
 		news_event = { id = ms98_act3_news.8 days = 1 }
 		ms98_trigger_global_postwar_crises = yes
 		if = {
-			limit = { country_exists = SOV }
+			limit = {
+				country_exists = SOV
+				OR = {
+					NOT = { has_global_flag = ms98_multiplayer_mode_enabled }
+					AND = {
+						has_global_flag = ms98_prc_fought_sov
+						SOV = { is_ai = yes }
+					}
+				}
+			}
 			SOV = { country_event = { id = ms98_rus_cw.10 days = 20 } }
 		}
-		ms98_schedule_nato_collapse_stage1 = yes
+		if = {
+			limit = { NOT = { has_global_flag = ms98_multiplayer_mode_enabled } }
+			ms98_schedule_nato_collapse_stage1 = yes
+		}
 	}
 }
 
@@ -676,6 +750,22 @@ ms98_create_north_india_bingtuan = {
 				}
 			}
 		}
+		every_state = {
+			limit = {
+				OR = {
+					state = 1044
+					state = 1045
+					state = 1046
+				}
+				NOT = { is_owned_by = PRC }
+			}
+			set_demilitarized_zone = no
+			add_core_of = KAS
+			if = {
+				limit = { NOT = { is_owned_by = KAS } }
+				KAS = { transfer_state = PREV }
+			}
+		}
 		if = {
 			limit = { country_exists = RAJ }
 			every_state = {
@@ -733,6 +823,9 @@ ms98_demilitarize_north_india = {
 				state = 432
 				state = 990
 				state = 1035
+				state = 1044
+				state = 1045
+				state = 1046
 			}
 			is_owned_by = RAJ
 		}
@@ -1111,7 +1204,16 @@ ms98_trigger_war1_prc_defeat = {
 		news_event = { id = ms98_interwar_exp.1 days = 730 }
 		news_event = { id = ms98_interwar_exp.2 days = 1825 }
 		ms98_act3_cleanup_war1_spirits = yes
-		ms98_cw_init_interwar_coldwar = yes
+		every_country = {
+			limit = {
+				OR = { has_war_with = PRC has_war_with = USA }
+			}
+			set_country_flag = ms98_fought_war1_participant
+		}
+		if = {
+			limit = { NOT = { has_global_flag = ms98_multiplayer_mode_enabled } }
+			ms98_cw_init_interwar_coldwar = yes
+		}
 
 		every_country = {
 			limit = {
@@ -1122,35 +1224,38 @@ ms98_trigger_war1_prc_defeat = {
 		}
 
 		if = {
-			limit = {
-				country_exists = PRK
-			}
-			every_country = {
+			limit = { NOT = { has_global_flag = ms98_multiplayer_mode_enabled } }
+			if = {
 				limit = {
-					NOT = { tag = PRK }
-					has_war_with = PRK
+					country_exists = PRK
 				}
-				white_peace = PRK
-			}
-		}
-		if = {
-			limit = {
-				country_exists = KOR
-				country_exists = PRK
-			}
-			every_state = {
-				limit = {
-					OR = {
-						is_owned_by = PRK
-						is_core_of = PRK
+				every_country = {
+					limit = {
+						NOT = { tag = PRK }
+						has_war_with = PRK
 					}
+					white_peace = PRK
 				}
-				add_core_of = KOR
 			}
-			KOR = {
-				annex_country = {
-					target = PRK
-					transfer_troops = no
+			if = {
+				limit = {
+					country_exists = KOR
+					country_exists = PRK
+				}
+				every_state = {
+					limit = {
+						OR = {
+							is_owned_by = PRK
+							is_core_of = PRK
+						}
+					}
+					add_core_of = KOR
+				}
+				KOR = {
+					annex_country = {
+						target = PRK
+						transfer_troops = no
+					}
 				}
 			}
 		}
@@ -1171,7 +1276,13 @@ ms98_trigger_war1_prc_defeat = {
 		}
 
 		if = {
-			limit = { country_exists = SOV }
+			limit = {
+				country_exists = SOV
+				OR = {
+					NOT = { has_global_flag = ms98_multiplayer_mode_enabled }
+					has_global_flag = ms98_prc_fought_sov
+				}
+			}
 			if = {
 				limit = { 714 = { is_owned_by = PRC } }
 				714 = { add_core_of = PRC }
@@ -1454,8 +1565,11 @@ ms98_launch_war2_showdown = {
 			NOT = { has_global_flag = ms98_war2_started }
 		}
 		set_global_flag = ms98_war2_started
-		ms98_ga_apply_war2_europe_aid = yes
-		ms98_ga_apply_war2_americas_aid = yes
+		if = {
+			limit = { NOT = { has_global_flag = ms98_multiplayer_mode_enabled } }
+			ms98_ga_apply_war2_europe_aid = yes
+			ms98_ga_apply_war2_americas_aid = yes
+		}
 		PRC = {
 			set_country_flag = { flag = ms98_war_bgm_cooldown days = 14 value = 1 }
 		}
@@ -1503,6 +1617,9 @@ ms98_launch_war2_showdown = {
 					state = 433
 					state = 991
 					state = 1035
+					state = 1044
+					state = 1045
+					state = 1046
 				}
 			}
 			set_demilitarized_zone = no
@@ -1762,7 +1879,10 @@ ms98_trigger_war2_final_victory = {
 			}
 		}
 		news_event = { id = ms98_act3_news.6 days = 1 }
-		ms98_schedule_nato_collapse_stage2 = yes
+		if = {
+			limit = { NOT = { has_global_flag = ms98_multiplayer_mode_enabled } }
+			ms98_schedule_nato_collapse_stage2 = yes
+		}
 		ms98_ga_shutdown_postwar2 = yes
 		PRC = {
 			if = {

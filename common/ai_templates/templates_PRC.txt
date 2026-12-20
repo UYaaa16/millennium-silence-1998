@@ -1,0 +1,651 @@
+# ==============================================================================
+# Millennium Silence 1998 - Modern AI Division Templates: PRC (PLA)
+# Disjoint available_for = { PRC }
+# Zero WW2 downgrades, zero circular replace_with chains.
+# ==============================================================================
+
+armor_PRC = {
+	available_for = {
+		PRC
+	}
+	role = armor
+
+	upgrade_prio = {
+		factor = 10
+		modifier = {
+			factor = 2
+			OR = {
+				has_tech = main_battle_tank_chassis
+				has_tech = main_battle_tank
+			}
+		}
+	}
+
+	armor_PRC_mot = {
+		enable = {
+			NOT = { has_tech = mechanised_infantry }
+			OR = {
+				has_tech = basic_medium_tank_chassis
+				has_tech = basic_medium_tank
+				has_tech = gwtank_chassis
+				has_tech = gwtank
+			}
+		}
+		upgrade_prio = {
+			factor = 5
+		}
+		can_upgrade_in_field = {
+			has_manpower > 15000
+			has_equipment = { motorized_equipment > 200 }
+			has_equipment = { artillery_equipment > 80 }
+		}
+		target_template = {
+			support = {
+				engineer = 1
+				recon = 1
+				maintenance_company = 1
+				anti_air = 1
+				signal_company = 1
+			}
+			regiments = {
+				medium_armor = 6
+				motorized = 4
+				artillery_brigade = 2
+			}
+		}
+	}
+
+	armor_PRC_base = {
+		enable = {
+			has_tech = mechanised_infantry
+			OR = {
+				has_tech = basic_medium_tank_chassis
+				has_tech = basic_medium_tank
+				has_tech = gwtank_chassis
+				has_tech = gwtank
+			}
+		}
+		upgrade_prio = {
+			factor = 5
+		}
+		can_upgrade_in_field = {
+			has_manpower > 15000
+			has_equipment = { mechanized_equipment > 150 }
+			has_equipment = { artillery_equipment > 80 }
+		}
+		target_template = {
+			support = {
+				engineer = 1
+				recon = 1
+				maintenance_company = 1
+				anti_air = 1
+				signal_company = 1
+			}
+			regiments = {
+				medium_armor = 6
+				mechanized = 4
+				artillery_brigade = 2
+			}
+		}
+	}
+
+	armor_PRC_upgraded = {
+		enable = {
+			has_tech = mechanised_infantry
+			OR = {
+				has_tech = basic_medium_tank_chassis
+				has_tech = basic_medium_tank
+				has_tech = gwtank_chassis
+				has_tech = gwtank
+			}
+			num_of_military_factories > 45
+		}
+		upgrade_prio = {
+			factor = 10
+		}
+		can_upgrade_in_field = {
+			has_manpower > 20000
+			has_equipment = { mechanized_equipment > 220 }
+			has_equipment = { artillery_equipment > 100 }
+		}
+		target_template = {
+			support = {
+				engineer = 1
+				recon = 1
+				maintenance_company = 1
+				anti_air = 1
+				signal_company = 1
+			}
+			regiments = {
+				medium_armor = 6
+				mechanized = 6
+				artillery_brigade = 2
+			}
+		}
+	}
+
+	armor_PRC_modern_mbt = {
+		enable = {
+			has_tech = mechanised_infantry
+			OR = {
+				has_tech = main_battle_tank_chassis
+				has_tech = main_battle_tank
+			}
+			num_of_military_factories > 60
+		}
+		upgrade_prio = {
+			factor = 20
+		}
+		can_upgrade_in_field = {
+			has_manpower > 20000
+			has_equipment = { mechanized_equipment > 250 }
+			has_equipment = { artillery_equipment > 100 }
+		}
+		target_template = {
+			support = {
+				engineer = 1
+				recon = 1
+				maintenance_company = 1
+				anti_air = 1
+				signal_company = 1
+			}
+			regiments = {
+				modern_armor = 6
+				mechanized = 6
+				artillery_brigade = 2
+			}
+		}
+	}
+}
+
+mechanized_PRC = {
+	available_for = {
+		PRC
+	}
+	role = mechanized
+
+	upgrade_prio = {
+		factor = 10
+		modifier = {
+			factor = 2
+			OR = {
+				has_tech = main_battle_tank_chassis
+				has_tech = main_battle_tank
+			}
+		}
+	}
+
+	mechanized_PRC_base = {
+		enable = {
+			has_tech = mechanised_infantry
+			OR = {
+				has_tech = basic_medium_tank_chassis
+				has_tech = basic_medium_tank
+				has_tech = gwtank_chassis
+				has_tech = gwtank
+			}
+		}
+		upgrade_prio = {
+			factor = 5
+		}
+		can_upgrade_in_field = {
+			has_manpower > 15000
+			has_equipment = { mechanized_equipment > 220 }
+			has_equipment = { artillery_equipment > 100 }
+		}
+		target_template = {
+			support = {
+				engineer = 1
+				recon = 1
+				anti_air = 1
+				logistics_company = 1
+				signal_company = 1
+			}
+			regiments = {
+				mechanized = 6
+				medium_armor = 4
+				artillery_brigade = 3
+			}
+		}
+	}
+
+	mechanized_PRC_upgraded = {
+		enable = {
+			has_tech = mechanised_infantry
+			OR = {
+				has_tech = basic_medium_tank_chassis
+				has_tech = basic_medium_tank
+				has_tech = gwtank_chassis
+				has_tech = gwtank
+			}
+			num_of_military_factories > 50
+		}
+		upgrade_prio = {
+			factor = 10
+		}
+		can_upgrade_in_field = {
+			has_manpower > 20000
+			has_equipment = { mechanized_equipment > 260 }
+			has_equipment = { artillery_equipment > 120 }
+		}
+		target_template = {
+			support = {
+				engineer = 1
+				recon = 1
+				anti_air = 1
+				logistics_company = 1
+				signal_company = 1
+			}
+			regiments = {
+				mechanized = 7
+				medium_armor = 4
+				artillery_brigade = 3
+			}
+		}
+	}
+
+	mechanized_PRC_modern_mbt = {
+		enable = {
+			has_tech = mechanised_infantry
+			OR = {
+				has_tech = main_battle_tank_chassis
+				has_tech = main_battle_tank
+			}
+			num_of_military_factories > 60
+		}
+		upgrade_prio = {
+			factor = 20
+		}
+		can_upgrade_in_field = {
+			has_manpower > 20000
+			has_equipment = { mechanized_equipment > 280 }
+			has_equipment = { artillery_equipment > 120 }
+		}
+		target_template = {
+			support = {
+				engineer = 1
+				recon = 1
+				anti_air = 1
+				logistics_company = 1
+				signal_company = 1
+			}
+			regiments = {
+				mechanized = 7
+				modern_armor = 4
+				artillery_brigade = 3
+			}
+		}
+	}
+}
+
+motorized_PRC = {
+	available_for = {
+		PRC
+	}
+	role = motorized
+
+	upgrade_prio = {
+		factor = 6
+	}
+
+	motorized_PRC_base = {
+		enable = {
+			has_tech = motorised_infantry
+		}
+		upgrade_prio = {
+			factor = 5
+		}
+		can_upgrade_in_field = {
+			has_manpower > 15000
+			has_equipment = { motorized_equipment > 250 }
+			has_equipment = { artillery_equipment > 80 }
+		}
+		target_template = {
+			support = {
+				engineer = 1
+				recon = 1
+				anti_air = 1
+				signal_company = 1
+			}
+			regiments = {
+				motorized = 7
+				artillery_brigade = 2
+			}
+		}
+	}
+
+	motorized_PRC_upgraded = {
+		enable = {
+			has_tech = motorised_infantry
+			num_of_military_factories > 40
+		}
+		upgrade_prio = {
+			factor = 10
+		}
+		can_upgrade_in_field = {
+			has_manpower > 20000
+			has_equipment = { motorized_equipment > 350 }
+			has_equipment = { artillery_equipment > 120 }
+		}
+		target_template = {
+			support = {
+				engineer = 1
+				recon = 1
+				anti_air = 1
+				logistics_company = 1
+				signal_company = 1
+			}
+			regiments = {
+				motorized = 9
+				artillery_brigade = 3
+			}
+		}
+	}
+}
+
+mobile_PRC = {
+	available_for = {
+		PRC
+	}
+	role = mobile
+
+	upgrade_prio = {
+		factor = 4
+	}
+
+	mobile_PRC_base = {
+		enable = {
+			has_tech = motorised_infantry
+		}
+		upgrade_prio = {
+			factor = 5
+		}
+		can_upgrade_in_field = {
+			has_manpower > 15000
+			has_equipment = { motorized_equipment > 250 }
+			has_equipment = { artillery_equipment > 80 }
+		}
+		target_template = {
+			support = {
+				engineer = 1
+				recon = 1
+				anti_air = 1
+				signal_company = 1
+			}
+			regiments = {
+				motorized = 7
+				artillery_brigade = 2
+			}
+		}
+	}
+
+	mobile_PRC_upgraded = {
+		enable = {
+			has_tech = motorised_infantry
+			num_of_military_factories > 40
+		}
+		upgrade_prio = {
+			factor = 10
+		}
+		can_upgrade_in_field = {
+			has_manpower > 20000
+			has_equipment = { motorized_equipment > 350 }
+			has_equipment = { artillery_equipment > 120 }
+		}
+		target_template = {
+			support = {
+				engineer = 1
+				recon = 1
+				anti_air = 1
+				logistics_company = 1
+				signal_company = 1
+			}
+			regiments = {
+				motorized = 9
+				artillery_brigade = 3
+			}
+		}
+	}
+}
+
+infantry_PRC = {
+	available_for = {
+		PRC
+	}
+	role = infantry
+
+	upgrade_prio = {
+		factor = 10
+	}
+
+	infantry_PRC_base = {
+		upgrade_prio = {
+			factor = 5
+		}
+		can_upgrade_in_field = {
+			has_manpower > 20000
+			has_equipment = { infantry_equipment > 1200 }
+			has_equipment = { artillery_equipment > 80 }
+		}
+		target_template = {
+			support = {
+				engineer = 1
+				recon = 1
+				anti_air = 1
+				anti_tank = 1
+				artillery = 1
+			}
+			regiments = {
+				infantry = 9
+				artillery_brigade = 2
+			}
+		}
+	}
+
+	infantry_PRC_upgraded = {
+		enable = {
+			num_of_military_factories > 35
+		}
+		upgrade_prio = {
+			factor = 10
+		}
+		can_upgrade_in_field = {
+			has_manpower > 25000
+			has_equipment = { infantry_equipment > 1600 }
+			has_equipment = { artillery_equipment > 120 }
+		}
+		target_template = {
+			support = {
+				engineer = 1
+				recon = 1
+				anti_air = 1
+				anti_tank = 1
+				logistics_company = 1
+			}
+			regiments = {
+				infantry = 9
+				artillery_brigade = 3
+			}
+		}
+	}
+}
+
+mountaineers_PRC = {
+	available_for = {
+		PRC
+	}
+	role = mountaineers
+
+	upgrade_prio = {
+		factor = 4
+	}
+
+	mountaineers_PRC_base = {
+		upgrade_prio = {
+			factor = 5
+		}
+		can_upgrade_in_field = {
+			has_manpower > 10000
+			has_equipment = { infantry_equipment > 800 }
+		}
+		target_template = {
+			support = {
+				engineer = 1
+				recon = 1
+				logistics_company = 1
+			}
+			regiments = {
+				mountaineers = 8
+				artillery_brigade = 1
+			}
+		}
+	}
+
+	mountaineers_PRC_upgraded = {
+		enable = {
+			num_of_military_factories > 35
+		}
+		upgrade_prio = {
+			factor = 10
+		}
+		can_upgrade_in_field = {
+			has_manpower > 12000
+			has_equipment = { infantry_equipment > 1000 }
+			has_equipment = { artillery_equipment > 80 }
+		}
+		target_template = {
+			support = {
+				engineer = 1
+				recon = 1
+				logistics_company = 1
+				anti_air = 1
+				artillery = 1
+			}
+			regiments = {
+				mountaineers = 9
+				artillery_brigade = 2
+			}
+		}
+	}
+}
+
+marines_PRC = {
+	available_for = {
+		PRC
+	}
+	role = marines
+
+	upgrade_prio = {
+		factor = 5
+	}
+
+	marines_PRC_base = {
+		upgrade_prio = {
+			factor = 10
+		}
+		can_upgrade_in_field = {
+			has_manpower > 12000
+			has_equipment = { infantry_equipment > 900 }
+			has_equipment = { artillery_equipment > 80 }
+		}
+		target_template = {
+			support = {
+				engineer = 1
+				recon = 1
+				artillery = 1
+				anti_air = 1
+				logistics_company = 1
+			}
+			regiments = {
+				marine = 8
+				artillery_brigade = 2
+			}
+		}
+	}
+}
+
+paratroopers_PRC = {
+	available_for = {
+		PRC
+	}
+	role = paratroopers
+
+	upgrade_prio = {
+		factor = 3
+	}
+
+	paratroopers_PRC_base = {
+		upgrade_prio = {
+			factor = 10
+		}
+		can_upgrade_in_field = {
+			has_manpower > 10000
+			has_equipment = { infantry_equipment > 800 }
+		}
+		target_template = {
+			support = {
+				engineer = 1
+				recon = 1
+				anti_tank = 1
+				artillery = 1
+				anti_air = 1
+			}
+			regiments = {
+				paratrooper = 9
+			}
+		}
+	}
+}
+
+garrison_PRC = {
+	available_for = {
+		PRC
+	}
+	role = garrison
+
+	upgrade_prio = {
+		factor = 2
+	}
+
+	garrison_PRC_base = {
+		reinforce_prio = 0
+		upgrade_prio = {
+			factor = 5
+		}
+		target_template = {
+			support = {
+				engineer = 1
+				military_police = 1
+			}
+			regiments = {
+				infantry = 9
+			}
+		}
+	}
+}
+
+suppression_PRC = {
+	available_for = {
+		PRC
+	}
+	role = suppression
+
+	upgrade_prio = {
+		factor = 1
+	}
+
+	suppression_PRC_base = {
+		reinforce_prio = 0
+		upgrade_prio = {
+			factor = 5
+		}
+		target_template = {
+			support = {
+				military_police = 1
+			}
+			regiments = {
+				infantry = 6
+			}
+		}
+	}
+}

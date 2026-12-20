@@ -9,6 +9,7 @@ tags={
 picture="thumbnail.png"
 supported_version="1.20.*"
 replace_path="common/bookmarks"
+replace_path="common/ai_templates"
 replace_path="common/frontend/backgrounds"
 replace_path="common/national_focus"
 replace_path="history/states"

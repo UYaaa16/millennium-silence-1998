@@ -388,6 +388,15 @@ focus_tree = {
 			}
 			create_faction = ms98_hispanidad_order
 			add_state_claim = 118
+			if = {
+				limit = {
+					country_exists = ENG
+					NOT = { is_in_faction_with = ENG }
+					NOT = { is_subject_of = ENG }
+					NOT = { has_war_with = ENG }
+				}
+				create_wargoal = { type = annex_everything target = ENG }
+			}
 			set_country_flag = ms98_spr_route_b
 			mark_focus_tree_layout_dirty = yes
 			custom_effect_tooltip = ms98_unlock_stage3_focus_tt
@@ -415,6 +424,15 @@ focus_tree = {
 			if = {
 				limit = { POR = { exists = yes NOT = { is_in_faction_with = SPR } } }
 				create_wargoal = { type = annex_everything target = POR }
+			}
+			if = {
+				limit = {
+					country_exists = MOR
+					NOT = { is_in_faction_with = MOR }
+					NOT = { is_subject_of = MOR }
+					NOT = { has_war_with = MOR }
+				}
+				create_wargoal = { type = annex_everything target = MOR }
 			}
 			if = {
 				limit = {
@@ -553,6 +571,24 @@ focus_tree = {
 			}
 			if = {
 				limit = {
+					country_exists = MOR
+					NOT = { is_in_faction_with = MOR }
+					NOT = { is_subject_of = MOR }
+					NOT = { has_war_with = MOR }
+				}
+				create_wargoal = { type = annex_everything target = MOR }
+			}
+			if = {
+				limit = {
+					country_exists = ALG
+					NOT = { is_in_faction_with = ALG }
+					NOT = { is_subject_of = ALG }
+					NOT = { has_war_with = ALG }
+				}
+				create_wargoal = { type = puppet_wargoal_focus target = ALG }
+			}
+			if = {
+				limit = {
 					country_exists = POR
 					NOT = { is_in_faction_with = POR }
 					NOT = { has_war_with = POR }
@@ -627,6 +663,33 @@ focus_tree = {
 			# MS98_ORIG_BUFFED
 			add_war_support = 0.05
 			add_command_power = 35
+			if = {
+				limit = {
+					country_exists = FRA
+					NOT = { is_in_faction_with = FRA }
+					NOT = { is_subject_of = FRA }
+					NOT = { has_war_with = FRA }
+				}
+				create_wargoal = { type = annex_everything target = FRA }
+			}
+			if = {
+				limit = {
+					country_exists = ITA
+					NOT = { is_in_faction_with = ITA }
+					NOT = { is_subject_of = ITA }
+					NOT = { has_war_with = ITA }
+				}
+				create_wargoal = { type = annex_everything target = ITA }
+			}
+			if = {
+				limit = {
+					country_exists = TUN
+					NOT = { is_in_faction_with = TUN }
+					NOT = { is_subject_of = TUN }
+					NOT = { has_war_with = TUN }
+				}
+				create_wargoal = { type = annex_everything target = TUN }
+			}
 		}
 	}
 

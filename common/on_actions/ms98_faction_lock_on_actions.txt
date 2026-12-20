@@ -17,6 +17,10 @@ on_actions = {
 			if = {
 				limit = { has_global_flag = ms98_multiplayer_mode_enabled }
 				if = {
+					limit = { NOT = { has_global_flag = ms98_multiplayer_nato_dissolved } }
+					set_global_flag = ms98_multiplayer_nato_dissolved
+				}
+				if = {
 					limit = {
 						date > 2000.12.31
 						NOT = { has_global_flag = ms98_mp_2001_wargoal_unlocked }

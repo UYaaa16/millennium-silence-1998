@@ -1,0 +1,610 @@
+# ==============================================================================
+# Millennium Silence 1998 - Modern AI Division Templates: NATO Bloc
+# Disjoint available_for (17 tags)
+# ==============================================================================
+
+armor_NATO = {
+	available_for = {
+		USA GER ENG FRA ITA POL SPR CAN TUR HOL BEL NOR DEN POR GRE CZE HUN
+	}
+	role = armor
+
+	upgrade_prio = {
+		factor = 10
+		modifier = {
+			factor = 2
+			OR = {
+				has_tech = main_battle_tank_chassis
+				has_tech = main_battle_tank
+			}
+		}
+	}
+
+	armor_NATO_mot = {
+		enable = {
+			NOT = { has_tech = mechanised_infantry }
+			OR = {
+				has_tech = basic_medium_tank_chassis
+				has_tech = basic_medium_tank
+				has_tech = gwtank_chassis
+				has_tech = gwtank
+			}
+		}
+		upgrade_prio = {
+			factor = 5
+		}
+		can_upgrade_in_field = {
+			has_manpower > 15000
+			has_equipment = { motorized_equipment > 200 }
+			has_equipment = { artillery_equipment > 80 }
+		}
+		target_template = {
+			support = {
+				engineer = 1
+				recon = 1
+				signal_company = 1
+				anti_air = 1
+				logistics_company = 1
+			}
+			regiments = {
+				medium_armor = 5
+				motorized = 5
+				artillery_brigade = 2
+			}
+		}
+	}
+
+	armor_NATO_base = {
+		enable = {
+			has_tech = mechanised_infantry
+			OR = {
+				has_tech = basic_medium_tank_chassis
+				has_tech = basic_medium_tank
+				has_tech = gwtank_chassis
+				has_tech = gwtank
+			}
+		}
+		upgrade_prio = {
+			factor = 10
+		}
+		can_upgrade_in_field = {
+			has_manpower > 15000
+			has_equipment = { mechanized_equipment > 200 }
+			has_equipment = { artillery_equipment > 80 }
+		}
+		target_template = {
+			support = {
+				engineer = 1
+				recon = 1
+				signal_company = 1
+				anti_air = 1
+				logistics_company = 1
+			}
+			regiments = {
+				medium_armor = 6
+				mechanized = 5
+				artillery_brigade = 2
+			}
+		}
+	}
+
+	armor_NATO_modern_mbt = {
+		enable = {
+			has_tech = mechanised_infantry
+			OR = {
+				has_tech = main_battle_tank_chassis
+				has_tech = main_battle_tank
+			}
+			num_of_military_factories > 50
+		}
+		upgrade_prio = {
+			factor = 20
+		}
+		can_upgrade_in_field = {
+			has_manpower > 20000
+			has_equipment = { mechanized_equipment > 250 }
+			has_equipment = { artillery_equipment > 100 }
+		}
+		target_template = {
+			support = {
+				engineer = 1
+				recon = 1
+				signal_company = 1
+				anti_air = 1
+				logistics_company = 1
+			}
+			regiments = {
+				modern_armor = 6
+				mechanized = 6
+				artillery_brigade = 2
+			}
+		}
+	}
+}
+
+mechanized_NATO = {
+	available_for = {
+		USA GER ENG FRA ITA POL SPR CAN TUR HOL BEL NOR DEN POR GRE CZE HUN
+	}
+	role = mechanized
+
+	upgrade_prio = {
+		factor = 10
+		modifier = {
+			factor = 2
+			OR = {
+				has_tech = main_battle_tank_chassis
+				has_tech = main_battle_tank
+			}
+		}
+	}
+
+	mechanized_NATO_light = {
+		enable = {
+			has_tech = mechanised_infantry
+			OR = {
+				has_tech = basic_medium_tank_chassis
+				has_tech = basic_medium_tank
+				has_tech = gwtank_chassis
+				has_tech = gwtank
+			}
+			num_of_military_factories < 20
+		}
+		upgrade_prio = {
+			factor = 5
+		}
+		can_upgrade_in_field = {
+			has_manpower > 12000
+			has_equipment = { mechanized_equipment > 180 }
+			has_equipment = { artillery_equipment > 80 }
+		}
+		target_template = {
+			support = {
+				engineer = 1
+				recon = 1
+				logistics_company = 1
+				signal_company = 1
+				anti_air = 1
+			}
+			regiments = {
+				mechanized = 7
+				medium_armor = 2
+				artillery_brigade = 2
+			}
+		}
+	}
+
+	mechanized_NATO_base = {
+		enable = {
+			has_tech = mechanised_infantry
+			OR = {
+				has_tech = basic_medium_tank_chassis
+				has_tech = basic_medium_tank
+				has_tech = gwtank_chassis
+				has_tech = gwtank
+			}
+		}
+		upgrade_prio = {
+			factor = 10
+		}
+		can_upgrade_in_field = {
+			has_manpower > 18000
+			has_equipment = { mechanized_equipment > 240 }
+			has_equipment = { artillery_equipment > 140 }
+		}
+		target_template = {
+			support = {
+				engineer = 1
+				recon = 1
+				logistics_company = 1
+				signal_company = 1
+				anti_air = 1
+			}
+			regiments = {
+				mechanized = 6
+				medium_armor = 4
+				artillery_brigade = 4
+			}
+		}
+	}
+
+	mechanized_NATO_modern_mbt = {
+		enable = {
+			has_tech = mechanised_infantry
+			OR = {
+				has_tech = main_battle_tank_chassis
+				has_tech = main_battle_tank
+			}
+			num_of_military_factories > 50
+		}
+		upgrade_prio = {
+			factor = 20
+		}
+		can_upgrade_in_field = {
+			has_manpower > 20000
+			has_equipment = { mechanized_equipment > 260 }
+			has_equipment = { artillery_equipment > 160 }
+		}
+		target_template = {
+			support = {
+				engineer = 1
+				recon = 1
+				logistics_company = 1
+				signal_company = 1
+				anti_air = 1
+			}
+			regiments = {
+				mechanized = 6
+				modern_armor = 4
+				artillery_brigade = 4
+			}
+		}
+	}
+}
+
+motorized_NATO = {
+	available_for = {
+		USA GER ENG FRA ITA POL SPR CAN TUR HOL BEL NOR DEN POR GRE CZE HUN
+	}
+	role = motorized
+
+	upgrade_prio = {
+		factor = 6
+	}
+
+	motorized_NATO_base = {
+		enable = {
+			has_tech = motorised_infantry
+		}
+		upgrade_prio = {
+			factor = 5
+		}
+		can_upgrade_in_field = {
+			has_manpower > 12000
+			has_equipment = { motorized_equipment > 200 }
+			has_equipment = { artillery_equipment > 80 }
+		}
+		target_template = {
+			support = {
+				engineer = 1
+				recon = 1
+				anti_air = 1
+				signal_company = 1
+			}
+			regiments = {
+				motorized = 6
+				artillery_brigade = 2
+			}
+		}
+	}
+
+	motorized_NATO_upgraded = {
+		enable = {
+			has_tech = motorised_infantry
+			num_of_military_factories > 20
+		}
+		upgrade_prio = {
+			factor = 10
+		}
+		can_upgrade_in_field = {
+			has_manpower > 18000
+			has_equipment = { motorized_equipment > 320 }
+			has_equipment = { artillery_equipment > 100 }
+		}
+		target_template = {
+			support = {
+				engineer = 1
+				recon = 1
+				anti_air = 1
+				logistics_company = 1
+				signal_company = 1
+			}
+			regiments = {
+				motorized = 9
+				artillery_brigade = 2
+			}
+		}
+	}
+}
+
+mobile_NATO = {
+	available_for = {
+		USA GER ENG FRA ITA POL SPR CAN TUR HOL BEL NOR DEN POR GRE CZE HUN
+	}
+	role = mobile
+
+	upgrade_prio = {
+		factor = 4
+	}
+
+	mobile_NATO_base = {
+		enable = {
+			has_tech = motorised_infantry
+		}
+		upgrade_prio = {
+			factor = 5
+		}
+		can_upgrade_in_field = {
+			has_manpower > 12000
+			has_equipment = { motorized_equipment > 200 }
+			has_equipment = { artillery_equipment > 80 }
+		}
+		target_template = {
+			support = {
+				engineer = 1
+				recon = 1
+				anti_air = 1
+				signal_company = 1
+			}
+			regiments = {
+				motorized = 6
+				artillery_brigade = 2
+			}
+		}
+	}
+
+	mobile_NATO_upgraded = {
+		enable = {
+			has_tech = motorised_infantry
+			num_of_military_factories > 20
+		}
+		upgrade_prio = {
+			factor = 10
+		}
+		can_upgrade_in_field = {
+			has_manpower > 18000
+			has_equipment = { motorized_equipment > 320 }
+			has_equipment = { artillery_equipment > 100 }
+		}
+		target_template = {
+			support = {
+				engineer = 1
+				recon = 1
+				anti_air = 1
+				logistics_company = 1
+				signal_company = 1
+			}
+			regiments = {
+				motorized = 9
+				artillery_brigade = 2
+			}
+		}
+	}
+}
+
+infantry_NATO = {
+	available_for = {
+		USA GER ENG FRA ITA POL SPR CAN TUR HOL BEL NOR DEN POR GRE CZE HUN
+	}
+	role = infantry
+
+	upgrade_prio = {
+		factor = 10
+	}
+
+	infantry_NATO_small = {
+		enable = {
+			num_of_military_factories < 15
+		}
+		upgrade_prio = {
+			factor = 5
+		}
+		can_upgrade_in_field = {
+			has_manpower > 15000
+			has_equipment = { infantry_equipment > 1000 }
+			has_equipment = { artillery_equipment > 80 }
+		}
+		target_template = {
+			support = {
+				engineer = 1
+				recon = 1
+				anti_air = 1
+				anti_tank = 1
+			}
+			regiments = {
+				infantry = 9
+				artillery_brigade = 2
+			}
+		}
+	}
+
+	infantry_NATO_base = {
+		upgrade_prio = {
+			factor = 10
+		}
+		can_upgrade_in_field = {
+			has_manpower > 20000
+			has_equipment = { infantry_equipment > 1400 }
+			has_equipment = { artillery_equipment > 120 }
+		}
+		target_template = {
+			support = {
+				engineer = 1
+				recon = 1
+				anti_air = 1
+				anti_tank = 1
+				logistics_company = 1
+			}
+			regiments = {
+				infantry = 10
+				artillery_brigade = 3
+			}
+		}
+	}
+}
+
+marines_NATO = {
+	available_for = {
+		USA GER ENG FRA ITA POL SPR CAN TUR HOL BEL NOR DEN POR GRE CZE HUN
+	}
+	role = marines
+
+	upgrade_prio = {
+		factor = 5
+	}
+
+	marines_NATO_base = {
+		upgrade_prio = {
+			factor = 10
+		}
+		can_upgrade_in_field = {
+			has_manpower > 12000
+			has_equipment = { infantry_equipment > 900 }
+		}
+		target_template = {
+			support = {
+				engineer = 1
+				recon = 1
+				anti_air = 1
+				logistics_company = 1
+				artillery = 1
+			}
+			regiments = {
+				marine = 9
+				artillery_brigade = 1
+			}
+		}
+	}
+}
+
+mountaineers_NATO = {
+	available_for = {
+		USA GER ENG FRA ITA POL SPR CAN TUR HOL BEL NOR DEN POR GRE CZE HUN
+	}
+	role = mountaineers
+
+	upgrade_prio = {
+		factor = 4
+	}
+
+	mountaineers_NATO_base = {
+		upgrade_prio = {
+			factor = 5
+		}
+		can_upgrade_in_field = {
+			has_manpower > 10000
+			has_equipment = { infantry_equipment > 800 }
+		}
+		target_template = {
+			support = {
+				engineer = 1
+				recon = 1
+			}
+			regiments = {
+				mountaineers = 7
+				artillery_brigade = 1
+			}
+		}
+	}
+
+	mountaineers_NATO_upgraded = {
+		enable = {
+			num_of_military_factories > 20
+		}
+		upgrade_prio = {
+			factor = 10
+		}
+		can_upgrade_in_field = {
+			has_manpower > 12000
+			has_equipment = { infantry_equipment > 1000 }
+			has_equipment = { artillery_equipment > 80 }
+		}
+		target_template = {
+			support = {
+				engineer = 1
+				recon = 1
+				logistics_company = 1
+				anti_air = 1
+			}
+			regiments = {
+				mountaineers = 9
+				artillery_brigade = 2
+			}
+		}
+	}
+}
+
+paratroopers_NATO = {
+	available_for = {
+		USA GER ENG FRA ITA POL SPR CAN TUR HOL BEL NOR DEN POR GRE CZE HUN
+	}
+	role = paratroopers
+
+	upgrade_prio = {
+		factor = 3
+	}
+
+	paratroopers_NATO_base = {
+		upgrade_prio = {
+			factor = 10
+		}
+		can_upgrade_in_field = {
+			has_manpower > 10000
+			has_equipment = { infantry_equipment > 800 }
+		}
+		target_template = {
+			support = {
+				engineer = 1
+				recon = 1
+				artillery = 1
+				anti_air = 1
+			}
+			regiments = {
+				paratrooper = 9
+			}
+		}
+	}
+}
+
+garrison_NATO = {
+	available_for = {
+		USA GER ENG FRA ITA POL SPR CAN TUR HOL BEL NOR DEN POR GRE CZE HUN
+	}
+	role = garrison
+
+	upgrade_prio = {
+		factor = 2
+	}
+
+	garrison_NATO_base = {
+		reinforce_prio = 0
+		upgrade_prio = {
+			factor = 5
+		}
+		target_template = {
+			support = {
+				engineer = 1
+				military_police = 1
+			}
+			regiments = {
+				infantry = 6
+			}
+		}
+	}
+}
+
+suppression_NATO = {
+	available_for = {
+		USA GER ENG FRA ITA POL SPR CAN TUR HOL BEL NOR DEN POR GRE CZE HUN
+	}
+	role = suppression
+
+	upgrade_prio = {
+		factor = 1
+	}
+
+	suppression_NATO_base = {
+		reinforce_prio = 0
+		upgrade_prio = {
+			factor = 5
+		}
+		target_template = {
+			support = {
+				military_police = 1
+			}
+			regiments = {
+				infantry = 6
+			}
+		}
+	}
+}

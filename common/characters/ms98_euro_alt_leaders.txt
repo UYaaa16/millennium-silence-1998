@@ -118,11 +118,19 @@ characters = {
 	}
 	ms98_YUG_comm_leader = {
 		name = ms98_YUG_comm_leader
-		portraits = { civilian = { large = GFX_portrait_ms98_YUG_momir_bulatovic } }
+		portraits = { civilian = { large = GFX_portrait_ms98_YUG_momir_bulatovic small = GFX_idea_ms98_adv_YUG_momir_bulatovic } }
 		country_leader = {
 			ideology = marxism
 			expire = "2025.1.1.1"
 			id = -1
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = ms98_YUG_comm_leader
+			cost = 150
+			allowed = { original_tag = YUG }
+			available = { NOT = { has_country_leader = { character = ms98_YUG_comm_leader ruling_only = yes } } }
+			traits = { ms98_trait_YUG_momir_bulatovic }
 		}
 	}
 }

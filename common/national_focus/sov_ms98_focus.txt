@@ -440,6 +440,7 @@ focus_tree = {
 			add_research_slot = 1
 			add_political_power = 100
 			add_war_support = 0.10
+			mark_focus_tree_layout_dirty = yes
 		}
 	}
 
@@ -451,7 +452,10 @@ focus_tree = {
 		id = SOV_ms98_fsbj_2001_eurasian_gamble
 		icon = GFX_ms98_focus_sov_fsbj_gamble
 		allow_branch = {
-			has_global_flag = ms98_fsbj_act2_started
+			OR = {
+				has_global_flag = ms98_fsbj_act2_started
+				has_completed_focus = SOV_ms98_pristina_dash_doctrine
+			}
 		}
 		x = 11
 		y = 6
@@ -462,6 +466,7 @@ focus_tree = {
 			OR = {
 				date > 2000.12.31
 				has_global_flag = ms98_fsbj_act2_started
+				has_completed_focus = SOV_ms98_pristina_dash_doctrine
 			}
 		}
 		bypass = { }
@@ -550,6 +555,7 @@ focus_tree = {
 				category = armor
 			}
 			add_ideas = ms98_fsbj_optical_retrofit_idea
+			mark_focus_tree_layout_dirty = yes
 		}
 	}
 
@@ -560,7 +566,10 @@ focus_tree = {
 		id = SOV_ms98_war2_postwar_reckoning
 		icon = GFX_ms98_focus_sov_kremlin_crossroads
 		allow_branch = {
-			has_global_flag = ms98_war1_ended
+			OR = {
+				has_global_flag = ms98_war1_ended
+				has_completed_focus = SOV_ms98_fsbj_post_blackout_armor
+			}
 		}
 		x = 11
 		y = 10
@@ -702,7 +711,10 @@ focus_tree = {
 		id = SOV_ms98_interwar_ruble_stabilization
 		icon = GFX_ms98_focus_sov_iw_ruble
 		allow_branch = {
-			has_global_flag = ms98_war1_ended
+			OR = {
+				has_global_flag = ms98_war1_ended
+				has_completed_focus = SOV_ms98_fsbj_post_blackout_armor
+			}
 		}
 		x = 19
 		y = 10
@@ -764,6 +776,188 @@ focus_tree = {
 			add_war_support = 0.10
 			add_stability = 0.06
 			army_experience = 35
+		}
+	}
+
+	# ==========================================================
+	# PERMANENT EURASIAN NEAR-ABROAD EXPANSION (x=1..5, y=6..8)
+	# ==========================================================
+	focus = {
+		id = SOV_ms98_near_abroad_doctrine
+		icon = GFX_ms98_focus_sov_union_state_revival
+		prerequisite = { focus = SOV_ms98_kremlin_handover focus = SOV_ms98_pristina_dash_doctrine }
+		x = 3
+		y = 6
+		cost = 5
+		ai_will_do = { factor = 35 }
+		available = { always = yes }
+		bypass = { }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_ANNEXATION }
+		completion_reward = {
+			add_political_power = 60
+			add_war_support = 0.08
+			if = {
+				limit = {
+					country_exists = BLR
+					NOT = { is_in_faction_with = BLR }
+					NOT = { is_subject_of = BLR }
+					NOT = { has_war_with = BLR }
+				}
+				create_wargoal = { type = annex_everything target = BLR }
+			}
+			if = {
+				limit = {
+					country_exists = GEO
+					NOT = { is_in_faction_with = GEO }
+					NOT = { is_subject_of = GEO }
+					NOT = { has_war_with = GEO }
+				}
+				create_wargoal = { type = annex_everything target = GEO }
+			}
+		}
+	}
+
+	focus = {
+		id = SOV_ms98_baltic_corridor_reclamation
+		icon = GFX_ms98_focus_sov_chechen_iron_fist
+		prerequisite = { focus = SOV_ms98_near_abroad_doctrine }
+		x = 1
+		y = 7
+		cost = 6
+		ai_will_do = { factor = 30 }
+		available = { always = yes }
+		bypass = { }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_ANNEXATION FOCUS_FILTER_ARMY_XP }
+		completion_reward = {
+			army_experience = 25
+			if = {
+				limit = {
+					country_exists = EST
+					NOT = { is_in_faction_with = EST }
+					NOT = { is_subject_of = EST }
+					NOT = { has_war_with = EST }
+				}
+				create_wargoal = { type = annex_everything target = EST }
+			}
+			if = {
+				limit = {
+					country_exists = LAT
+					NOT = { is_in_faction_with = LAT }
+					NOT = { is_subject_of = LAT }
+					NOT = { has_war_with = LAT }
+				}
+				create_wargoal = { type = annex_everything target = LAT }
+			}
+			if = {
+				limit = {
+					country_exists = LIT
+					NOT = { is_in_faction_with = LIT }
+					NOT = { is_subject_of = LIT }
+					NOT = { has_war_with = LIT }
+				}
+				create_wargoal = { type = annex_everything target = LIT }
+			}
+		}
+	}
+
+	focus = {
+		id = SOV_ms98_black_sea_steppe_push
+		icon = GFX_ms98_focus_sov_russian_army_rebuild
+		prerequisite = { focus = SOV_ms98_near_abroad_doctrine }
+		x = 5
+		y = 7
+		cost = 6
+		ai_will_do = { factor = 30 }
+		available = { always = yes }
+		bypass = { }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_ANNEXATION FOCUS_FILTER_ARMY_XP }
+		completion_reward = {
+			add_state_claim = 137
+			if = {
+				limit = {
+					country_exists = UKR
+					NOT = { is_in_faction_with = UKR }
+					NOT = { is_subject_of = UKR }
+					NOT = { has_war_with = UKR }
+				}
+				create_wargoal = { type = annex_everything target = UKR }
+			}
+			if = {
+				limit = {
+					country_exists = AZR
+					NOT = { is_in_faction_with = AZR }
+					NOT = { is_subject_of = AZR }
+					NOT = { has_war_with = AZR }
+				}
+				create_wargoal = { type = annex_everything target = AZR }
+			}
+		}
+	}
+
+	focus = {
+		id = SOV_ms98_eurasian_heartland_hegemony
+		icon = GFX_ms98_focus_sov_pristina_dash_doctrine
+		prerequisite = { focus = SOV_ms98_baltic_corridor_reclamation focus = SOV_ms98_black_sea_steppe_push }
+		x = 3
+		y = 8
+		cost = 6
+		ai_will_do = { factor = 35 }
+		available = { always = yes }
+		bypass = { }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_ANNEXATION FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			random_owned_controlled_state = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = arms_factory level = 2 instant_build = yes }
+			}
+			if = {
+				limit = {
+					country_exists = KAZ
+					NOT = { is_in_faction_with = KAZ }
+					NOT = { is_subject_of = KAZ }
+					NOT = { has_war_with = KAZ }
+				}
+				create_wargoal = { type = annex_everything target = KAZ }
+			}
+			if = {
+				limit = {
+					country_exists = FIN
+					NOT = { is_in_faction_with = FIN }
+					NOT = { is_subject_of = FIN }
+					NOT = { has_war_with = FIN }
+				}
+				create_wargoal = { type = annex_everything target = FIN }
+			}
+			if = {
+				limit = {
+					country_exists = POL
+					NOT = { is_in_faction_with = POL }
+					NOT = { is_subject_of = POL }
+					NOT = { has_war_with = POL }
+				}
+				create_wargoal = { type = annex_everything target = POL }
+			}
+			if = {
+				limit = {
+					country_exists = MON
+					NOT = { is_in_faction_with = MON }
+					NOT = { is_subject_of = MON }
+					NOT = { has_war_with = MON }
+				}
+				create_wargoal = { type = annex_everything target = MON }
+			}
 		}
 	}
 

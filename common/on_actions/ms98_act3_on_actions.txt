@@ -188,6 +188,13 @@ on_actions = {
 					NOT = { has_global_flag = ms98_interwar_truce_active }
 					NOT = { has_global_flag = ms98_interwar_escalation_cooldown }
 					country_exists = USA
+					OR = {
+						NOT = { has_global_flag = ms98_multiplayer_mode_enabled }
+						AND = {
+							PRC = { is_ai = yes }
+							USA = { is_ai = yes }
+						}
+					}
 				}
 				ms98_launch_war2_showdown = yes
 			}

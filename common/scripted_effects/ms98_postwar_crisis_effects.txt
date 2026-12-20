@@ -59,6 +59,10 @@ ms98_trigger_global_postwar_crises = {
 				NOT = { tag = AST }
 				NOT = { tag = PHI }
 				OR = {
+					NOT = { has_global_flag = ms98_multiplayer_mode_enabled }
+					has_country_flag = ms98_fought_war1_participant
+				}
+				OR = {
 					is_in_faction_with = USA
 					tag = ENG
 					tag = FRA
@@ -80,6 +84,10 @@ ms98_trigger_global_postwar_crises = {
 		every_country = {
 			limit = {
 				OR = { tag = JAP tag = KOR tag = CHI tag = AST tag = PHI }
+				OR = {
+					NOT = { has_global_flag = ms98_multiplayer_mode_enabled }
+					has_country_flag = ms98_fought_war1_participant
+				}
 			}
 			add_timed_idea = {
 				idea = ms98_pacific_allies_shock_idea
@@ -91,7 +99,13 @@ ms98_trigger_global_postwar_crises = {
 
 		# 5. Russia: Siberian Exhaustion & Ruble Crash
 		if = {
-			limit = { country_exists = SOV }
+			limit = {
+				country_exists = SOV
+				OR = {
+					NOT = { has_global_flag = ms98_multiplayer_mode_enabled }
+					SOV = { has_country_flag = ms98_fought_war1_participant }
+				}
+			}
 			SOV = {
 				add_timed_idea = {
 					idea = ms98_sov_postwar_crisis_idea
@@ -104,7 +118,13 @@ ms98_trigger_global_postwar_crises = {
 
 		# 5b. North Korea: Grid & Rationing Exhaustion
 		if = {
-			limit = { country_exists = PRK }
+			limit = {
+				country_exists = PRK
+				OR = {
+					NOT = { has_global_flag = ms98_multiplayer_mode_enabled }
+					PRK = { has_country_flag = ms98_fought_war1_participant }
+				}
+			}
 			PRK = {
 				add_timed_idea = {
 					idea = ms98_prk_postwar_exhaustion_idea

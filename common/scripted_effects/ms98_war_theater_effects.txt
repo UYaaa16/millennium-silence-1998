@@ -145,7 +145,10 @@ ms98_sync_challenge_f22_stockpiles = {
 			limit = {
 				OR = {
 					tag = USA
-					tag = JAP
+					AND = {
+						tag = JAP
+						NOT = { has_global_flag = ms98_multiplayer_mode_enabled }
+					}
 					is_in_faction_with = USA
 				}
 				NOT = {
@@ -489,7 +492,10 @@ ms98_apply_challenge_difficulty_to_nato = {
 	hidden_effect = {
 		ms98_sync_challenge_f22_stockpiles = yes
 		ms98_sync_usa_challenge_navy = yes
-		ms98_sync_regional_difficulty_forces = yes
+		if = {
+			limit = { NOT = { has_global_flag = ms98_multiplayer_mode_enabled } }
+			ms98_sync_regional_difficulty_forces = yes
+		}
 	}
 }
 
@@ -871,6 +877,13 @@ ms98_nato_tianjin_main_landing = {
 			USA = { has_war_with = PRC }
 			NOT = { has_global_flag = ms98_war1_ended }
 			NOT = { has_global_flag = ms98_tianjin_landing_fired }
+			OR = {
+				NOT = { has_global_flag = ms98_multiplayer_mode_enabled }
+				AND = {
+					PRC = { is_ai = yes }
+					USA = { is_ai = yes }
+				}
+			}
 		}
 		ms98_ensure_nato_expeditionary_templates = yes
 		ms98_grant_nato_amphibious_readiness = yes
@@ -1062,6 +1075,13 @@ ms98_nato_force_beachhead_sync = {
 			country_exists = PRC
 			USA = { has_war_with = PRC }
 			NOT = { has_global_flag = ms98_war1_ended }
+			OR = {
+				NOT = { has_global_flag = ms98_multiplayer_mode_enabled }
+				AND = {
+					PRC = { is_ai = yes }
+					USA = { is_ai = yes }
+				}
+			}
 		}
 		ms98_ensure_nato_expeditionary_templates = yes
 		ms98_grant_nato_amphibious_readiness = yes
@@ -1514,6 +1534,13 @@ ms98_nato_coastal_landing_wave_qingdao = {
 			country_exists = PRC
 			USA = { has_war_with = PRC }
 			NOT = { has_global_flag = ms98_war1_ended }
+			OR = {
+				NOT = { has_global_flag = ms98_multiplayer_mode_enabled }
+				AND = {
+					PRC = { is_ai = yes }
+					USA = { is_ai = yes }
+				}
+			}
 		}
 		ms98_ensure_nato_expeditionary_templates = yes
 		ms98_grant_nato_amphibious_readiness = yes
@@ -1660,6 +1687,13 @@ ms98_nato_coastal_landing_wave_zhejiang = {
 			country_exists = PRC
 			USA = { has_war_with = PRC }
 			NOT = { has_global_flag = ms98_war1_ended }
+			OR = {
+				NOT = { has_global_flag = ms98_multiplayer_mode_enabled }
+				AND = {
+					PRC = { is_ai = yes }
+					USA = { is_ai = yes }
+				}
+			}
 		}
 		ms98_ensure_nato_expeditionary_templates = yes
 		ms98_grant_nato_amphibious_readiness = yes
@@ -1758,6 +1792,13 @@ ms98_nato_coastal_landing_wave_shanghai = {
 			country_exists = PRC
 			USA = { has_war_with = PRC }
 			NOT = { has_global_flag = ms98_war1_ended }
+			OR = {
+				NOT = { has_global_flag = ms98_multiplayer_mode_enabled }
+				AND = {
+					PRC = { is_ai = yes }
+					USA = { is_ai = yes }
+				}
+			}
 		}
 		ms98_ensure_nato_expeditionary_templates = yes
 		ms98_grant_nato_amphibious_readiness = yes
@@ -1898,6 +1939,13 @@ ms98_nato_coastal_landing_wave_fuzhou = {
 			country_exists = PRC
 			USA = { has_war_with = PRC }
 			NOT = { has_global_flag = ms98_war1_ended }
+			OR = {
+				NOT = { has_global_flag = ms98_multiplayer_mode_enabled }
+				AND = {
+					PRC = { is_ai = yes }
+					USA = { is_ai = yes }
+				}
+			}
 		}
 		ms98_ensure_nato_expeditionary_templates = yes
 		ms98_grant_nato_amphibious_readiness = yes
@@ -2033,6 +2081,13 @@ ms98_nato_coastal_landing_wave_guangzhou = {
 			country_exists = PRC
 			USA = { has_war_with = PRC }
 			NOT = { has_global_flag = ms98_war1_ended }
+			OR = {
+				NOT = { has_global_flag = ms98_multiplayer_mode_enabled }
+				AND = {
+					PRC = { is_ai = yes }
+					USA = { is_ai = yes }
+				}
+			}
 		}
 		ms98_ensure_nato_expeditionary_templates = yes
 		ms98_grant_nato_amphibious_readiness = yes
@@ -2264,6 +2319,13 @@ ms98_nato_coastal_landing_wave_hainan_zhanjiang = {
 			country_exists = PRC
 			USA = { has_war_with = PRC }
 			NOT = { has_global_flag = ms98_war1_ended }
+			OR = {
+				NOT = { has_global_flag = ms98_multiplayer_mode_enabled }
+				AND = {
+					PRC = { is_ai = yes }
+					USA = { is_ai = yes }
+				}
+			}
 		}
 		ms98_ensure_nato_expeditionary_templates = yes
 		ms98_grant_nato_amphibious_readiness = yes
@@ -2530,6 +2592,13 @@ ms98_nato_coastal_landing_wave_dalian = {
 			country_exists = PRC
 			USA = { has_war_with = PRC }
 			NOT = { has_global_flag = ms98_war1_ended }
+			OR = {
+				NOT = { has_global_flag = ms98_multiplayer_mode_enabled }
+				AND = {
+					PRC = { is_ai = yes }
+					USA = { is_ai = yes }
+				}
+			}
 		}
 		ms98_ensure_nato_expeditionary_templates = yes
 		ms98_grant_nato_amphibious_readiness = yes

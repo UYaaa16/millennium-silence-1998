@@ -2,6 +2,7 @@
 # scripted victory, or War 2 started and PRC and the USA are no longer at war (peace, capitulation or annexation)
 ms98_postgame_wargoals_unlocked = {
 	OR = {
+		has_global_flag = ms98_story_ended_sandbox
 		has_global_flag = ms98_war2_ended
 		has_global_flag = ms98_war2_prc_victory
 		AND = {
@@ -10,6 +11,14 @@ ms98_postgame_wargoals_unlocked = {
 				NOT = { country_exists = PRC }
 				NOT = { country_exists = USA }
 				NOT = { PRC = { has_war_with = USA } }
+			}
+		}
+		AND = {
+			has_global_flag = ms98_multiplayer_mode_enabled
+			is_ai = no
+			OR = {
+				date > 2000.12.31
+				has_global_flag = ms98_mp_2001_wargoal_unlocked
 			}
 		}
 	}

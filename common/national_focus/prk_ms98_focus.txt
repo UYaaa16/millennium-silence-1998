@@ -470,6 +470,7 @@ focus_tree = {
 			add_research_slot = 1
 			add_political_power = 90
 			add_war_support = 0.10
+			mark_focus_tree_layout_dirty = yes
 		}
 	}
 
@@ -480,7 +481,10 @@ focus_tree = {
 		id = PRK_ms98_p2_yalu_blood_alliance
 		icon = GFX_ms98_focus_prk_yalu_defense_pact
 		allow_branch = {
-			has_global_flag = ms98_fsbj_act2_started
+			OR = {
+				has_global_flag = ms98_fsbj_act2_started
+				has_completed_focus = PRK_ms98_yalu_defense_pact
+			}
 		}
 		x = 11
 		y = 7
@@ -626,6 +630,7 @@ focus_tree = {
 		search_filters = { FOCUS_FILTER_INDUSTRY }
 		completion_reward = {
 			random_owned_controlled_state = { add_building_construction = { type = infrastructure level = 2 instant_build = yes } }
+			mark_focus_tree_layout_dirty = yes
 		}
 	}
 
@@ -643,10 +648,20 @@ focus_tree = {
 		cancel_if_invalid = yes
 		continue_if_invalid = no
 		available_if_capitulated = no
-		search_filters = { FOCUS_FILTER_POLITICAL }
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_ANNEXATION }
 		completion_reward = {
 			add_political_power = 100
 			add_stability = 0.06
+			if = {
+				limit = {
+					country_exists = KOR
+					NOT = { is_in_faction_with = KOR }
+					NOT = { is_subject_of = KOR }
+					NOT = { has_war_with = KOR }
+				}
+				create_wargoal = { type = annex_everything target = KOR }
+			}
+			mark_focus_tree_layout_dirty = yes
 		}
 	}
 
@@ -657,7 +672,11 @@ focus_tree = {
 		id = PRK_ms98_interwar_grain_energy_ration
 		icon = GFX_ms98_focus_prk_iw_ration
 		allow_branch = {
-			has_global_flag = ms98_war1_ended
+			OR = {
+				has_global_flag = ms98_war1_ended
+				has_completed_focus = PRK_ms98_p2_rail_logistics_hardened
+				has_completed_focus = PRK_ms98_p2_all_korea_reckoning
+			}
 		}
 		x = 11
 		y = 12
@@ -763,6 +782,158 @@ focus_tree = {
 			add_stability = 0.10
 			add_war_support = 0.10
 			add_political_power = 80
+		}
+	}
+
+	# ==========================================================
+	# POST-WAR SONGUN MODERNIZATION & REGIONAL EXPANSION (y=16..18)
+	# ==========================================================
+	focus = {
+		id = PRK_ms98_postwar_songun_modernization
+		icon = GFX_ms98_focus_prk_military_first_primacy
+		prerequisite = { focus = PRK_ms98_interwar_juche_fortress_healed }
+		x = 11
+		y = 16
+		cost = 5
+		ai_will_do = { factor = 90 }
+		available = { always = yes }
+		bypass = { }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_ARMY_XP FOCUS_FILTER_RESEARCH }
+		completion_reward = {
+			random_owned_controlled_state = {
+				add_extra_state_shared_building_slots = 3
+				add_building_construction = { type = arms_factory level = 2 instant_build = yes }
+			}
+			army_experience = 35
+			add_tech_bonus = { name = PRK_songun_mod bonus = 0.75 uses = 2 category = land_doctrine }
+		}
+	}
+
+	focus = {
+		id = PRK_ms98_postwar_peninsula_unification_march
+		icon = GFX_ms98_focus_prk_storm_corps_special_warfare
+		prerequisite = { focus = PRK_ms98_postwar_songun_modernization }
+		x = 8
+		y = 17
+		cost = 6
+		ai_will_do = { factor = 85 }
+		available = { always = yes }
+		bypass = { }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_ANNEXATION FOCUS_FILTER_ARMY_XP }
+		completion_reward = {
+			every_state = {
+				limit = { is_core_of = KOR }
+				add_core_of = PRK
+			}
+			if = {
+				limit = {
+					country_exists = KOR
+					NOT = { is_in_faction_with = KOR }
+					NOT = { is_subject_of = KOR }
+					NOT = { has_war_with = KOR }
+				}
+				create_wargoal = { type = annex_everything target = KOR }
+			}
+		}
+	}
+
+	focus = {
+		id = PRK_ms98_postwar_east_sea_missile_strike
+		icon = GFX_ms98_focus_prk_kwangmyongsong_rocket_force
+		prerequisite = { focus = PRK_ms98_postwar_songun_modernization }
+		x = 14
+		y = 17
+		cost = 6
+		ai_will_do = { factor = 80 }
+		available = { always = yes }
+		bypass = { }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_ANNEXATION FOCUS_FILTER_NAVY_XP FOCUS_FILTER_RESEARCH }
+		completion_reward = {
+			random_owned_controlled_state = {
+				limit = { is_coastal = yes }
+				add_extra_state_shared_building_slots = 3
+				add_building_construction = { type = dockyard level = 2 instant_build = yes }
+			}
+			add_tech_bonus = { name = PRK_east_sea_missile bonus = 1.0 uses = 2 category = rocketry }
+			if = {
+				limit = {
+					country_exists = JAP
+					NOT = { is_in_faction_with = JAP }
+					NOT = { is_subject_of = JAP }
+					NOT = { has_war_with = JAP }
+				}
+				create_wargoal = { type = annex_everything target = JAP }
+			}
+		}
+	}
+
+	focus = {
+		id = PRK_ms98_postwar_tumen_far_east_bargain
+		icon = GFX_ms98_focus_prk_dmz_long_range_artillery
+		prerequisite = { focus = PRK_ms98_postwar_peninsula_unification_march }
+		x = 8
+		y = 18
+		cost = 6
+		ai_will_do = { factor = 60 }
+		available = { always = yes }
+		bypass = { }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_ANNEXATION FOCUS_FILTER_ARMY_XP }
+		completion_reward = {
+			add_state_claim = 408
+			army_experience = 40
+			add_war_support = 0.08
+			if = {
+				limit = {
+					country_exists = SOV
+					NOT = { is_in_faction_with = SOV }
+					NOT = { is_subject_of = SOV }
+					NOT = { has_war_with = SOV }
+				}
+				create_wargoal = { type = annex_everything target = SOV }
+			}
+		}
+	}
+
+	focus = {
+		id = PRK_ms98_postwar_iron_korean_century
+		icon = GFX_ms98_focus_prk_strong_prosperous_nation_banner
+		prerequisite = { focus = PRK_ms98_postwar_peninsula_unification_march focus = PRK_ms98_postwar_east_sea_missile_strike }
+		x = 11
+		y = 18
+		cost = 6
+		ai_will_do = { factor = 90 }
+		available = { always = yes }
+		bypass = { }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_MANPOWER FOCUS_FILTER_ANNEXATION }
+		completion_reward = {
+			add_stability = 0.08
+			add_war_support = 0.10
+			add_manpower = 180000
+			add_political_power = 120
+			if = {
+				limit = {
+					country_exists = CHI
+					NOT = { is_in_faction_with = CHI }
+					NOT = { is_subject_of = CHI }
+					NOT = { has_war_with = CHI }
+				}
+				create_wargoal = { type = annex_everything target = CHI }
+			}
 		}
 	}
 }

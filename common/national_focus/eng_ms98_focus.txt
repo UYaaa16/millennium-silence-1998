@@ -696,7 +696,10 @@ focus_tree = {
 		id = ENG_ms98_interwar_city_bailout
 		icon = GFX_ms98_focus_eng_iw_city
 		allow_branch = {
-			has_global_flag = ms98_war1_ended
+			OR = {
+				has_global_flag = ms98_war1_ended
+				date > 2002.1.1
+			}
 		}
 		x = 11
 		y = 12
@@ -967,6 +970,24 @@ focus_tree = {
 				add_ideas = ms98_eng_postwar_global_britain_idea
 			}
 			add_political_power = 120
+			if = {
+				limit = {
+					country_exists = ARG
+					NOT = { is_in_faction_with = ARG }
+					NOT = { is_subject_of = ARG }
+					NOT = { has_war_with = ARG }
+				}
+				create_wargoal = { type = annex_everything target = ARG }
+			}
+			if = {
+				limit = {
+					country_exists = IRQ
+					NOT = { is_in_faction_with = IRQ }
+					NOT = { is_subject_of = IRQ }
+					NOT = { has_war_with = IRQ }
+				}
+				create_wargoal = { type = annex_everything target = IRQ }
+			}
 		}
 	}
 
@@ -977,7 +998,10 @@ focus_tree = {
 		id = ENG_ms98_p3_whitehall_reckoning
 		icon = GFX_ms98_focus_eng_devolution_and_whitehall
 		allow_branch = {
-			has_global_flag = ms98_war1_ended
+			OR = {
+				has_global_flag = ms98_war1_ended
+				date > 2002.1.1
+			}
 		}
 		x = 21
 		y = 12
@@ -1293,6 +1317,15 @@ focus_tree = {
 			add_state_claim = 113
 			add_state_claim = 134
 			add_state_claim = 135
+			if = {
+				limit = {
+					country_exists = IRE
+					NOT = { is_in_faction_with = IRE }
+					NOT = { is_subject_of = IRE }
+					NOT = { has_war_with = IRE }
+				}
+				create_wargoal = { type = annex_everything target = IRE }
+			}
 			add_political_power = 50
 			set_country_flag = ms98_eng_route_a
 			mark_focus_tree_layout_dirty = yes
@@ -1322,6 +1355,24 @@ focus_tree = {
 			if = {
 				limit = { IRE = { exists = yes NOT = { is_in_faction_with = ENG } } }
 				create_wargoal = { type = annex_everything target = IRE }
+			}
+			if = {
+				limit = {
+					country_exists = ICE
+					NOT = { is_in_faction_with = ICE }
+					NOT = { is_subject_of = ICE }
+					NOT = { has_war_with = ICE }
+				}
+				create_wargoal = { type = annex_everything target = ICE }
+			}
+			if = {
+				limit = {
+					country_exists = NOR
+					NOT = { is_in_faction_with = NOR }
+					NOT = { is_subject_of = NOR }
+					NOT = { has_war_with = NOR }
+				}
+				create_wargoal = { type = annex_everything target = NOR }
 			}
 			if = {
 				limit = {
@@ -1584,6 +1635,42 @@ focus_tree = {
 			if = {
 				limit = { IRE = { exists = yes NOT = { is_in_faction_with = ENG } } }
 				create_wargoal = { type = puppet_wargoal_focus target = IRE }
+			}
+			if = {
+				limit = {
+					country_exists = SPR
+					NOT = { is_in_faction_with = SPR }
+					NOT = { is_subject_of = SPR }
+					NOT = { has_war_with = SPR }
+				}
+				create_wargoal = { type = puppet_wargoal_focus target = SPR }
+			}
+			if = {
+				limit = {
+					country_exists = FRA
+					NOT = { is_in_faction_with = FRA }
+					NOT = { is_subject_of = FRA }
+					NOT = { has_war_with = FRA }
+				}
+				create_wargoal = { type = puppet_wargoal_focus target = FRA }
+			}
+			if = {
+				limit = {
+					country_exists = BEL
+					NOT = { is_in_faction_with = BEL }
+					NOT = { is_subject_of = BEL }
+					NOT = { has_war_with = BEL }
+				}
+				create_wargoal = { type = puppet_wargoal_focus target = BEL }
+			}
+			if = {
+				limit = {
+					country_exists = HOL
+					NOT = { is_in_faction_with = HOL }
+					NOT = { is_subject_of = HOL }
+					NOT = { has_war_with = HOL }
+				}
+				create_wargoal = { type = puppet_wargoal_focus target = HOL }
 			}
 			if = {
 				limit = {
@@ -2177,6 +2264,24 @@ focus_tree = {
 			add_manpower = 85000
 			add_equipment_to_stockpile = { type = infantry_equipment amount = 5000 producer = ENG }
 			add_equipment_to_stockpile = { type = artillery_equipment amount = 350 producer = ENG }
+			if = {
+				limit = {
+					country_exists = ARG
+					NOT = { is_in_faction_with = ARG }
+					NOT = { is_subject_of = ARG }
+					NOT = { has_war_with = ARG }
+				}
+				create_wargoal = { type = annex_everything target = ARG }
+			}
+			if = {
+				limit = {
+					country_exists = IRQ
+					NOT = { is_in_faction_with = IRQ }
+					NOT = { is_subject_of = IRQ }
+					NOT = { has_war_with = IRQ }
+				}
+				create_wargoal = { type = annex_everything target = IRQ }
+			}
 		}
 	}
 

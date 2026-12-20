@@ -435,6 +435,7 @@ focus_tree = {
 			add_research_slot = 1
 			add_political_power = 80
 			add_war_support = 0.08
+			mark_focus_tree_layout_dirty = yes
 		}
 	}
 
@@ -445,7 +446,10 @@ focus_tree = {
 		id = CHI_ms98_p2_strait_total_defense
 		icon = GFX_ms98_focus_chi_emergency_defense_council
 		allow_branch = {
-			has_global_flag = ms98_fsbj_act2_started
+			OR = {
+				has_global_flag = ms98_fsbj_act2_started
+				has_completed_focus = CHI_ms98_millennium_island_bastion
+			}
 		}
 		x = 11
 		y = 7
@@ -595,6 +599,16 @@ focus_tree = {
 		completion_reward = {
 			add_manpower = 120000
 			army_experience = 35
+			if = {
+				limit = {
+					country_exists = PRC
+					NOT = { is_in_faction_with = PRC }
+					NOT = { is_subject_of = PRC }
+					NOT = { has_war_with = PRC }
+				}
+				create_wargoal = { type = annex_everything target = PRC }
+			}
+			mark_focus_tree_layout_dirty = yes
 		}
 	}
 
@@ -615,6 +629,7 @@ focus_tree = {
 		completion_reward = {
 			add_fuel = 35000
 			add_political_power = 90
+			mark_focus_tree_layout_dirty = yes
 		}
 	}
 
@@ -625,7 +640,11 @@ focus_tree = {
 		id = CHI_ms98_interwar_strait_emergency_fund
 		icon = GFX_ms98_focus_chi_iw_fund
 		allow_branch = {
-			has_global_flag = ms98_war1_ended
+			OR = {
+				has_global_flag = ms98_war1_ended
+				has_completed_focus = CHI_ms98_p2_reserve_island_levy
+				has_completed_focus = CHI_ms98_p2_allied_convoy_lifeline
+			}
 		}
 		x = 11
 		y = 12
@@ -794,6 +813,15 @@ focus_tree = {
 		completion_reward = {
 			navy_experience = 45
 			random_owned_controlled_state = { limit = { is_coastal = yes } add_extra_state_shared_building_slots = 2 add_building_construction = { type = dockyard level = 1 instant_build = yes } }
+			if = {
+				limit = {
+					country_exists = PHI
+					NOT = { is_in_faction_with = PHI }
+					NOT = { is_subject_of = PHI }
+					NOT = { has_war_with = PHI }
+				}
+				create_wargoal = { type = annex_everything target = PHI }
+			}
 		}
 	}
 
@@ -872,6 +900,24 @@ focus_tree = {
 				add_ideas = ms98_chi_postwar_silicon_porcupine_idea
 			}
 			add_political_power = 100
+			if = {
+				limit = {
+					country_exists = PRK
+					NOT = { is_in_faction_with = PRK }
+					NOT = { is_subject_of = PRK }
+					NOT = { has_war_with = PRK }
+				}
+				create_wargoal = { type = annex_everything target = PRK }
+			}
+			if = {
+				limit = {
+					country_exists = VIN
+					NOT = { is_in_faction_with = VIN }
+					NOT = { is_subject_of = VIN }
+					NOT = { has_war_with = VIN }
+				}
+				create_wargoal = { type = annex_everything target = VIN }
+			}
 		}
 	}
 }

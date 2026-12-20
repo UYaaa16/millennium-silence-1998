@@ -152,6 +152,45 @@ ms98_territories_integration_category = {
 		}
 	}
 
+	ms98_integrate_himalayan_frontier = {
+		icon = GFX_decision_infiltrate_state
+		allowed = { original_tag = PRC }
+		visible = {
+			OR = {
+				787 = { is_controlled_by = PRC NOT = { is_core_of = PRC } }
+				441 = { is_controlled_by = PRC NOT = { is_core_of = PRC } }
+				1044 = { is_controlled_by = PRC NOT = { is_core_of = PRC } }
+				1045 = { is_controlled_by = PRC NOT = { is_core_of = PRC } }
+				985 = { is_controlled_by = PRC NOT = { is_core_of = PRC } }
+				1046 = { is_controlled_by = PRC NOT = { is_core_of = PRC } }
+			}
+		}
+		available = { always = yes }
+		cost = 50
+		days_remove = 45
+		ai_will_do = { factor = 80 }
+		remove_effect = {
+			every_controlled_state = {
+				limit = {
+					OR = {
+						state = 787
+						state = 441
+						state = 1044
+						state = 1045
+						state = 985
+						state = 1046
+					}
+					NOT = { is_core_of = PRC }
+				}
+				add_core_of = PRC
+				add_building_construction = { type = infrastructure level = 1 instant_build = yes }
+			}
+			ms98_sync_chinese_historical_names = yes
+			add_stability = 0.02
+			custom_effect_tooltip = ms98_integrate_himalayan_frontier_tt
+		}
+	}
+
 	ms98_integrate_ryukyu = {
 		icon = GFX_decision_generic_operation
 		allowed = { original_tag = PRC }

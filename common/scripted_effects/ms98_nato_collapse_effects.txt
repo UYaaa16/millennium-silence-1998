@@ -7,6 +7,7 @@
 ms98_schedule_nato_collapse_stage1 = {
 	if = {
 		limit = {
+			NOT = { has_global_flag = ms98_multiplayer_mode_enabled }
 			NOT = { has_global_flag = ms98_nato_collapse_s1_scheduled }
 			NOT = { has_global_flag = ms98_nato_totally_collapsed }
 		}
@@ -22,8 +23,16 @@ ms98_schedule_nato_collapse_stage1 = {
 				limit = { NOT = { has_global_flag = ms98_usa_rally_chain_fired } }
 				set_global_flag = ms98_usa_rally_chain_fired
 				news_event = { id = ms98_war_story.7 days = 4 }
-				news_event = { id = ms98_war_story.8 days = 8 }
-				news_event = { id = ms98_war_story.9 days = 12 }
+				every_country = {
+					limit = {
+						OR = {
+							is_ai = no
+							tag = USA
+						}
+					}
+					country_event = { id = ms98_war_story.8 days = 8 }
+					country_event = { id = ms98_war_story.9 days = 12 }
+				}
 				USA = { country_event = { id = ms98_war_story.10 days = 14 } }
 			}
 		}
@@ -39,7 +48,10 @@ ms98_schedule_nato_collapse_stage1 = {
 
 ms98_nato_stage1_euro_exodus = {
 	if = {
-		limit = { NOT = { has_global_flag = ms98_nato_fractured } }
+		limit = {
+			NOT = { has_global_flag = ms98_multiplayer_mode_enabled }
+			NOT = { has_global_flag = ms98_nato_fractured }
+		}
 		set_global_flag = ms98_nato_fractured
 
 		every_country = {
@@ -179,7 +191,10 @@ ms98_nato_stage1_euro_exodus = {
 
 ms98_nato_stage1_30day_climax = {
 	if = {
-		limit = { NOT = { has_global_flag = ms98_nato_stage1_collapsed } }
+		limit = {
+			NOT = { has_global_flag = ms98_multiplayer_mode_enabled }
+			NOT = { has_global_flag = ms98_nato_stage1_collapsed }
+		}
 		ms98_nato_stage1_euro_exodus = yes
 		set_global_flag = ms98_nato_stage1_collapsed
 
@@ -241,7 +256,10 @@ ms98_nato_stage1_30day_climax = {
 
 ms98_schedule_nato_collapse_stage2 = {
 	if = {
-		limit = { NOT = { has_global_flag = ms98_nato_collapse_s2_scheduled } }
+		limit = {
+			NOT = { has_global_flag = ms98_multiplayer_mode_enabled }
+			NOT = { has_global_flag = ms98_nato_collapse_s2_scheduled }
+		}
 		set_global_flag = ms98_nato_collapse_s2_scheduled
 		news_event = { id = ms98_nato_col_news.3 days = 14 }
 		if = {
@@ -260,7 +278,10 @@ ms98_schedule_nato_collapse_stage2 = {
 
 ms98_nato_stage2_total_dissolution = {
 	if = {
-		limit = { NOT = { has_global_flag = ms98_nato_totally_collapsed } }
+		limit = {
+			NOT = { has_global_flag = ms98_multiplayer_mode_enabled }
+			NOT = { has_global_flag = ms98_nato_totally_collapsed }
+		}
 		set_global_flag = ms98_nato_fractured
 		set_global_flag = ms98_nato_stage1_collapsed
 		set_global_flag = ms98_nato_totally_collapsed

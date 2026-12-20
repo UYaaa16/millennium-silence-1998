@@ -97,3 +97,10 @@ NDefines.NAir.AIR_WING_AVERAGE_SIZE = 40                        -- vanilla 100 (
 NDefines.NAir.ACE_WING_SIZE = 40                                -- vanilla 100 (keeps ace bonus scaling aligned to 40-plane wings)
 NDefines.NAir.AIR_SPOTTER_NORMALIZED_AIRWING_SIZE = 40          -- vanilla 100 (full 40-plane wing gives 100% detection efficiency)
 
+-- MS98 AI Division Template Stability (prevent wasteful template churn)
+NDefines.NAI.DIVISION_TEMPLATE_DIRECT_MATCH = true
+NDefines.NAI.DAYS_BETWEEN_CHECK_BEST_TEMPLATE = 21
+NDefines.NAI.UPGRADE_DIVISION_RELUCTANCE = 14
+NDefines.NAI.UPGRADES_DEFICIT_LIMIT_DAYS = 90
+NDefines.NAI.DESIRE_USE_XP_TO_UPDATE_LAND_TEMPLATE = 1.5
+

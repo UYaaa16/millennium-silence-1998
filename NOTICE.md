@@ -195,3 +195,129 @@ This original mod content is licensed under the **[Creative Commons Attribution-
   - `ms98_art_h7_manpads5.png`：「[File:Exercise Shield 2024 (8330157).jpg](https://commons.wikimedia.org/wiki/File%3AExercise_Shield_2024_(8330157).jpg)」，Paolo Bovo (U.S. Army)，公有领域 / Public domain。
   - `ms98_art_hq9b_air_def.png`：「[File:Granit 2023 - 102 - FK-3.jpg](https://commons.wikimedia.org/wiki/File%3AGranit_2023_-_102_-_FK-3.jpg)」，Srđan Popović，[CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)。
   / Artillery, AT, and AA tech-tree wide photo cards (`gfx/interface/technologies/ms98_artillery_y2k/*.png`, reworked 2026-12-17): real photographs cropped, graded, scanlined and brass-framed; credited per item above.
+
+## 1998 欧洲九国内阁顾问、理论家与军事参谋头像（Wikimedia Commons）
+
+以下 119 张 65×67 像素顾问/参谋实拍头像源自 Wikimedia Commons（自由授权，仅经裁切、对比度微调与八角形黄铜边框装裱；其余 16 位既有角色直接复用本地领导人/将领头像）：
+
+| 文件 | 人物 | 来源文件 | 作者 | 许可 |
+| :--- | :--- | :--- | :--- | :--- |
+| `gfx/interface/ms98_politics/icons/ms98_adv_ENG_robin_cook.png` | 罗宾·库克 (Robin Cook) | File:Robin Cook official portrait.jpg | Foreign & Commonwealth Office | Attribution |
+| `gfx/interface/ms98_politics/icons/ms98_adv_ENG_jack_straw.png` | 杰克·斯特劳 (Jack Straw) | File:Jack Straw official portrait 2015 (cropped).jpg | UK Government | OGL 3 |
+| `gfx/interface/ms98_politics/icons/ms98_adv_ENG_george_robertson.png` | 乔治·罗伯逊 (George Robertson) | File:Official portrait of Lord Robertson of Port Ellen 2020 crop 2.jpg | Roger Harris | CC BY 3.0 |
+| `gfx/interface/ms98_politics/icons/ms98_adv_ENG_john_prescott.png` | 约翰·普雷斯科特 (John Prescott) | File:John Prescott official portrait (cropped) (fixed).png | Department for the Environment, Transport and the Regions | OGL 3 |
+| `gfx/interface/ms98_politics/icons/ms98_adv_ENG_peter_mandelson.png` | 彼得·曼德尔森 (Peter Mandelson) | File:Lord Mandelson official headshot 1 (54367603918) (cropped).jpg | UKinUSA from Washington, D.C., USA | CC BY-SA 2.0 |
+| `gfx/interface/ms98_politics/icons/ms98_adv_ENG_lawrence_freedman.png` | 劳伦斯·弗里德曼 (Lawrence Freedman) | File:Professor Sir Lawrence Freedman at Chatham House.jpg | Chatham House | CC BY 2.0 |
+| `gfx/interface/ms98_politics/icons/ms98_adv_ENG_michael_boyce.png` | 迈克尔·博伊斯 (Michael Boyce) | File:Official portrait of Lord Boyce crop 2.jpg | Roger Harris | CC BY 3.0 |
+| `gfx/interface/ms98_politics/icons/ms98_adv_ENG_richard_johns.png` | 格伦·托皮 (Glenn Torpy) | File:Sir Glen Torpy at the Global Air Chiefs Conference (crop).jpg | Mike Paussic, U.S. Air Force | Public domain |
+| `gfx/interface/ms98_politics/icons/ms98_adv_ENG_jock_stirrup.png` | 乔克·斯特拉普 (Jock Stirrup) | File:Official portrait of Lord Stirrup crop 2.jpg | Roger Harris | CC BY 3.0 |
+| `gfx/interface/ms98_politics/icons/ms98_adv_ENG_rupert_smith.png` | 理查德·丹纳特 (Richard Dannatt) | File:Official portrait of Lord Dannatt 2020 crop 2.jpg | Roger Harris | CC BY 3.0 |
+| `gfx/interface/ms98_politics/icons/ms98_adv_FRA_lionel_jospin.png` | 让-马克·艾罗 (Jean-Marc Ayrault) | File:Jean-Marc Ayrault-meeting Hollande.jpg | Flickr: jmayrault | CC BY 2.0 |
+| `gfx/interface/ms98_politics/icons/ms98_adv_FRA_alain_richard.png` | 阿兰·里夏尔 (Alain Richard) | File:Alain Richard (46824286014).jpg | Jacques Paquier | CC BY 2.0 |
+| `gfx/interface/ms98_politics/icons/ms98_adv_FRA_hubert_vedrine.png` | 于贝尔·韦德里纳 (Hubert Védrine) | File:Hubert Vedrine 2006 01 06.jpg | Marie-Lan Nguyen ( User:Jastrow ) | CC BY-SA 2.5 |
+| `gfx/interface/ms98_politics/icons/ms98_adv_FRA_dominique_strauss_kahn.png` | 多米尼克·斯特劳斯-卡恩 (Dominique Strauss-Kahn) | File:Strauss-Kahn, Dominique (official portrait 2008).jpg | International Monetary Fund (photographer uncredited) | Public domain |
+| `gfx/interface/ms98_politics/icons/ms98_adv_FRA_jean_pierre_chevenement.png` | 让-皮埃尔·舍韦内芒 (Jean-Pierre Chevènement) | File:2014-07-14 11-07-47 defile-militaire-belfort (cropped).jpg | Thomas Bresson | CC BY 3.0 |
+| `gfx/interface/ms98_politics/icons/ms98_adv_FRA_martine_aubry.png` | 马蒂娜·奥布里 (Martine Aubry) | File:Martine Aubry - avril 2012 (3) crop.jpg | Martine_Aubry_-_avril_2012_(3).jpg : Philippe J. derivative work: Jack Rabbit Sl | CC BY-SA 2.0 |
+| `gfx/interface/ms98_politics/icons/ms98_adv_FRA_pierre_marie_gallois.png` | 多米尼克·德维尔潘 (Dominique de Villepin) | File:Launch Republique Solidaire 2010-06-19 n05 (cropped).jpg | Marie-Lan Nguyen | CC BY 2.5 |
+| `gfx/interface/ms98_politics/icons/ms98_adv_FRA_francois_heisbourg.png` | 弗朗索瓦·埃斯堡 (François Heisbourg) | File:Katrin Göring-Eckardt, Francois Heisbourg (cropped).jpg | Heinrich-Böll-Stiftung from Berlin, Deutschland | CC BY-SA 2.0 |
+| `gfx/interface/ms98_politics/icons/ms98_adv_FRA_bernard_janvier.png` | 让-路易·若尔热兰 (Jean-Louis Georgelin) | File:Georgelin Reims 00815.JPG | G.Garitan | CC BY-SA 4.0 |
+| `gfx/interface/ms98_politics/icons/ms98_adv_FRA_jean_rannou.png` | 斯特凡·阿布里亚尔 (Stéphane Abrial) | File:General Stéphane Abrial 080524-f-1014w-154.jpg | Master Sgt. Scott Wagers | Public domain |
+| `gfx/interface/ms98_politics/icons/ms98_adv_FRA_alain_pellegrini.png` | 阿兰·佩莱格里尼 (Alain Pellegrini) | File:Alain Pellegrini.jpg | Soppakanuuna | CC BY-SA 3.0 |
+| `gfx/interface/ms98_politics/icons/ms98_adv_GER_theo_waigel.png` | 特奥·魏格尔 (Theo Waigel) | File:Theo Waigel, 2019.jpg | Peter Jirmann Jr. / Waigel RA | CC BY-SA 4.0 |
+| `gfx/interface/ms98_politics/icons/ms98_adv_GER_klaus_kinkel.png` | 克劳斯·金克尔 (Klaus Kinkel) | File:German Foreign Minister Klaus Kinkel (cropped).jpg | Helene C. Stikkel, CIV | Public domain |
+| `gfx/interface/ms98_politics/icons/ms98_adv_GER_wolfgang_schaeuble.png` | 沃尔夫冈·朔伊布勒 (Wolfgang Schäuble) | File:WSchaeuble (3x4 cropped).jpg | Wolfgang Schäuble | Public domain |
+| `gfx/interface/ms98_politics/icons/ms98_adv_GER_volker_ruehe.png` | 福尔克尔·吕厄 (Volker Rühe) | File:Volker Ruehe.jpg | Photo by Robert D. Ward | Public domain |
+| `gfx/interface/ms98_politics/icons/ms98_adv_GER_joschka_fischer.png` | 约施卡·菲舍尔 (Joschka Fischer) | File:Joschka Fischer (3x4 cropped).jpg | Heinrich-Böll-Stiftung from Berlin, Deutschland | CC BY-SA 2.0 |
+| `gfx/interface/ms98_politics/icons/ms98_adv_GER_klaus_naumann.png` | 克劳斯·瑙曼 (Klaus Naumann) | File:Klaus Naumann.jpg | Creator:ROBERT D. WARD | Public domain |
+| `gfx/interface/ms98_politics/icons/ms98_adv_GER_karl_heinz_kamp.png` | 弗朗茨·约瑟夫·容 (Franz Josef Jung) | File:Verteidigungsminister Dr. Franz Josef Jung (4909819994).jpg | Bundeswehr-Fotos Wir.Dienen.Deutschland. | CC BY 2.0 |
+| `gfx/interface/ms98_politics/icons/ms98_adv_GER_hans_rudolf_boehmer.png` | 沃尔夫冈·诺尔廷 (Wolfgang Nolting) | File:Wolfgang E. Nolting.jpg | Mass Communication Specialist 1st Class Tiffini M. Jones, U.S. Navy | Public domain |
+| `gfx/interface/ms98_politics/icons/ms98_adv_GER_rolf_portz.png` | 卡尔·米尔纳 (Karl Müllner) | File:Generalleutnant Karl Müllner.jpg | J. Patrick Fischer | CC BY-SA 4.0 |
+| `gfx/interface/ms98_politics/icons/ms98_adv_GER_wolfgang_schneiderhan.png` | 福尔克尔·维克尔 (Volker Wieker) | File:2015 Volker Wieker awarded Legion of Merit of the United States (cropped).jpg | DoD photo by Mass Communication Specialist 1st Class Daniel Hinton | Public domain |
+| `gfx/interface/ms98_politics/icons/ms98_adv_ITA_carlo_azeglio_ciampi.png` | 卡洛·阿泽利奥·钱皮 (Carlo Azeglio Ciampi) | File:Ciampi ritratto.jpg | Unknown author Unknown author | Attribution |
+| `gfx/interface/ms98_politics/icons/ms98_adv_ITA_lamberto_dini.png` | 兰贝托·迪尼 (Lamberto Dini) | File:Lamberto dini pl.jpg | Cezary p | CC BY-SA 4.0 |
+| `gfx/interface/ms98_politics/icons/ms98_adv_ITA_beniamino_andreatta.png` | 贝尼亚米诺·安德烈亚塔 (Beniamino Andreatta) | File:Beniamino Andreatta 970307-D-2987S-022.jpg | DoD photo by Helene C. Stikkel | Public domain |
+| `gfx/interface/ms98_politics/icons/ms98_adv_ITA_giorgio_napolitano.png` | 乔治·纳波利塔诺 (Giorgio Napolitano) | File:Presidente Napolitano.jpg | Unknown author Unknown author | Attribution |
+| `gfx/interface/ms98_politics/icons/ms98_adv_ITA_pier_luigi_bersani.png` | 皮埃尔·路易吉·贝尔萨尼 (Pier Luigi Bersani) | File:Pier Luigi Bersani daticamera 2013.jpg | Camera dei deputati | CC BY-SA 4.0 |
+| `gfx/interface/ms98_politics/icons/ms98_adv_ITA_massimo_dalema.png` | 马西莫·达莱马 (Massimo D'Alema) | File:Massimo D’Alema (8812707342) cropped.jpg | European University Institute from Italy | CC BY-SA 2.0 |
+| `gfx/interface/ms98_politics/icons/ms98_adv_ITA_carlo_jean.png` | 温琴佐·维斯科 (Vincenzo Visco) | File:Vincenzo Visco - Festival Economia 2013.JPG | Niccolò Caranti | CC BY-SA 3.0 |
+| `gfx/interface/ms98_politics/icons/ms98_adv_ITA_marcello_de_donno.png` | 詹保罗·迪保拉 (Giampaolo Di Paola) | File:Giampaolo Di Paola.jpg | Ministero della Difesa | CC BY 4.0 |
+| `gfx/interface/ms98_politics/icons/ms98_adv_ITA_francesco_cervoni.png` | 朱塞佩·瓦洛托 (Giuseppe Valotto) | File:Capodisme.jpg | Unknown author Unknown author | CC BY 2.5 |
+| `gfx/interface/ms98_politics/icons/ms98_adv_ITA_rolando_mosca_moschini.png` | 罗兰多·莫斯卡·莫斯基尼 (Rolando Mosca Moschini) | File:Rolando Mosca Moschini.jpg | Original file: Presidenza della Repubblica Cropped file: DoppioM | Attribution |
+| `gfx/interface/ms98_politics/icons/ms98_adv_ITA_umberto_guarnieri.png` | 塞尔焦·比拉吉 (Sergio Biraghi) | File:US Navy 050622-N-2383B-184 Adm. Biraghi was presented the Legion of Merit from Chief of Naval Operations (CNO), Adm. Vern Clark (cropped).jpg | U.S. Navy photo by Chief Photographer's Mate Johnny Bivera | Public domain |
+| `gfx/interface/ms98_politics/icons/ms98_adv_ITA_mario_arpino.png` | 马里奥·阿尔皮诺 (Mario Arpino) | File:Mario Aprino Difesa.jpg | Unknown author Unknown author | Public domain |
+| `gfx/interface/ms98_politics/icons/ms98_adv_ITA_guido_venturoni.png` | 圭多·文图罗尼 (Guido Venturoni) | File:Admiral Guido Venturoni.jpg | NATO | CC BY-SA 4.0 |
+| `gfx/interface/ms98_politics/icons/ms98_adv_ITA_andrea_fornasiero.png` | 温琴佐·坎波里尼 (Vincenzo Camporini) | File:Vincenzo Camporini.JPG | Flickr_-_Israel_Defense_Forces_-_Chief_of_Defense_Staff_of_Italy_in_Israel,_Dec_ | CC BY 2.0 |
+| `gfx/interface/ms98_politics/icons/ms98_adv_ITA_giampaolo_di_paola.png` | 路易吉·比内利·曼泰利 (Luigi Binelli Mantelli) | File:Luigi Binelli Mantelli.jpg | Chairman of the Joint Chiefs of Staff from Washington D.C, United States | Public domain |
+| `gfx/interface/ms98_politics/icons/ms98_adv_POL_jerzy_buzek.png` | 耶日·布泽克 (Jerzy Buzek) | File:Jerzy Buzek (1874–1939).jpg | Unknown author Unknown author | Public domain |
+| `gfx/interface/ms98_politics/icons/ms98_adv_POL_leszek_balcerowicz.png` | 莱谢克·巴尔采罗维奇 (Leszek Balcerowicz) | File:21. Internationales Management-Gespräch-Leszek Balcerowicz-HSGN 028-00876.jpg | Regina Kühne | CC BY-SA 4.0 |
+| `gfx/interface/ms98_politics/icons/ms98_adv_POL_bronislaw_geremek.png` | 布罗尼斯瓦夫·盖雷梅克 (Bronisław Geremek) | File:2004.05.01. Bronislaw Geremek 01.jpg | Mariusz Kubik, http://www.mariuszkubik.pl | CC BY 3.0 |
+| `gfx/interface/ms98_politics/icons/ms98_adv_POL_janusz_onyszkiewicz.png` | 雅努什·奥内什凯维奇 (Janusz Onyszkiewicz) | File:Janusz Onyszkiewicz, IEIS conference «Russia and the EU the question of trust»-101.jpg | Jwh | CC BY-SA 3.0 lu |
+| `gfx/interface/ms98_politics/icons/ms98_adv_POL_maciej_plazynski.png` | 马切伊·普瓦任斯基 (Maciej Płażyński) | File:Maciej Płażyński Kancelaria Senatu 2005.jpg | Sławomir Kaczorek | CC BY-SA 3.0 pl |
+| `gfx/interface/ms98_politics/icons/ms98_adv_POL_marek_biernacki.png` | 马雷克·别尔纳茨基 (Marek Biernacki) | File:Marek Biernacki 2015.JPG | Adrian Grycuk | CC BY-SA 3.0 pl |
+| `gfx/interface/ms98_politics/icons/ms98_adv_POL_stanislaw_koziej.png` | 斯坦尼斯瓦夫·科杰伊 (Stanisław Koziej) | File:Gen. Stanisław Koziej.jpg | Grzegorz Gołębiowski | CC BY-SA 4.0 |
+| `gfx/interface/ms98_politics/icons/ms98_adv_POL_roman_kuzniar.png` | 罗曼·库兹尼亚尔 (Roman Kuźniar) | File:Roman Kuźniar.JPG | Platforma Obywatelska RP | CC BY-SA 2.0 |
+| `gfx/interface/ms98_politics/icons/ms98_adv_POL_zbigniew_zalewski.png` | 瓦尔德马尔·斯克日普恰克 (Waldemar Skrzypczak) | File:Waldemar Skrzypczak.jpg | Chancellery of the President of the Republic of Poland | GFDL 1.2 |
+| `gfx/interface/ms98_politics/icons/ms98_adv_POL_edward_pietrzyk.png` | 爱德华·皮耶特日克 (Edward Pietrzyk) | File:Edward Pietrzyk.jpg | Chancellery of the President of the Republic of Poland | GFDL 1.2 |
+| `gfx/interface/ms98_politics/icons/ms98_adv_POL_ryszard_lukasik.png` | 罗曼·克日热莱夫斯基 (Roman Krzyżelewski) | File:Admiral.floty.Roman.Krzyzelewski.jpg | Wikimedia Commons contributor | CC BY-SA 2.5 |
+| `gfx/interface/ms98_politics/icons/ms98_adv_POL_kazimierz_dziok.png` | 安德烈·布瓦西克 (Andrzej Błasik) | File:Andrzej.Błasik.PNG | No machine-readable author provided. Stork68 assumed (based on copyright claims) | Public domain |
+| `gfx/interface/ms98_politics/icons/ms98_adv_POL_henryk_szumski.png` | 亨里克·舒姆斯基 (Henryk Szumski) | File:Henryk Szumski.jpg | The original uploader was Palladinus at Polish Wikipedia . | GFDL 1.2 |
+| `gfx/interface/ms98_politics/icons/ms98_adv_POL_franciszek_gagor.png` | 弗朗齐歇克·贡戈尔 (Franciszek Gągor) | File:2008.08.15. Gen Franciszek Gągor Fot Mariusz Kubik 01.jpg | Mariusz Kubik | CC BY 3.0 |
+| `gfx/interface/ms98_politics/icons/ms98_adv_POL_roman_polko.png` | 罗曼·波尔科 (Roman Polko) | File:Polko legitym.jpg | roman416 | Public domain |
+| `gfx/interface/ms98_politics/icons/ms98_adv_SPR_rodrigo_rato.png` | 罗德里戈·拉托 (Rodrigo Rato) | File:Rodrigo de Rato y Figaredo.jpg | International Monetary Fund | Public domain |
+| `gfx/interface/ms98_politics/icons/ms98_adv_SPR_abel_matutes.png` | 阿贝尔·马图特斯 (Abel Matutes) | File:Abel Matutes, Member of the CEC (P-002698 01-22A).jpg | Christian Lambiotte | CC BY 4.0 |
+| `gfx/interface/ms98_politics/icons/ms98_adv_SPR_eduardo_serra.png` | 爱德华多·塞拉 (Eduardo Serra) | File:Eduardo Serra.jpg | DoD photo by Helene C. Stikkel | Public domain |
+| `gfx/interface/ms98_politics/icons/ms98_adv_SPR_jaime_mayor_oreja.png` | 海梅·马约尔·奥雷哈 (Jaime Mayor Oreja) | File:Mayor Oreja.jpg | FDV | CC BY 3.0 |
+| `gfx/interface/ms98_politics/icons/ms98_adv_SPR_francisco_alvarez_cascos.png` | 弗朗西斯科·阿尔瓦雷斯-卡斯科斯 (Francisco Álvarez-Cascos) | File:Francisco Álvarez-Cascos (2010).jpg | Álvarez- Cascos y Esperanza Aguirre en la cena de Navidad PP Collado- Villalba.j | CC BY 2.0 |
+| `gfx/interface/ms98_politics/icons/ms98_adv_SPR_mariano_rajoy.png` | 马里亚诺·拉霍伊 (Mariano Rajoy) | File:Mariano Rajoy in 2018.jpg | Diego Crespo | Attribution |
+| `gfx/interface/ms98_politics/icons/ms98_adv_SPR_miguel_alonso_baquer.png` | 何塞·博诺 (José Bono) | File:José Bono 2005 (cropped a).jpg | Helene C. Stikkel | Public domain |
+| `gfx/interface/ms98_politics/icons/ms98_adv_SPR_felix_sanz_roldan.png` | 费利克斯·桑斯·罗尔丹 (Félix Sanz Roldán) | File:General Félix Sanz Roldán.jpg | https://www.flickr.com/photos/securitydefenceagenda/ | CC BY 2.0 |
+| `gfx/interface/ms98_politics/icons/ms98_adv_SPR_alfonso_pardo_de_santayana.png` | 富尔亨西奥·科尔 (Fulgencio Coll Bucher) | File:(Fulgencio Coll) Rodríguez Zapatero y la ministra de Defensa junto con la nueva cúpula de las Fuerzas Armadas. Pool Moncloa. 18 de julio de 2008 (cropped).jpeg | Ministerio de la Presidencia. Gobierno de España (Pool Moncloa) | Attribution |
+| `gfx/interface/ms98_politics/icons/ms98_adv_SPR_jose_faura.png` | 何塞·安东尼奥·阿隆索 (José Antonio Alonso) | File:José Antonio Alonso 2006 (cropped).jpg | James Bowman | Public domain |
+| `gfx/interface/ms98_politics/icons/ms98_adv_SPR_antonio_moreno_barbera.png` | 海梅·穆尼奥斯-德尔加多 (Jaime Muñoz-Delgado) | File:Ajema-munoz-delgado-g.jpg | Ministerio de Defensa de España | Attribution |
+| `gfx/interface/ms98_politics/icons/ms98_adv_SPR_juan_antonio_lombo.png` | 何塞·希门尼斯·鲁伊斯 (José Jiménez Ruiz) | File:José Jiménez Ruiz 081214-F-6426S-017.jpg | ISAF Headquarters Public Affairs Office | CC BY 2.0 |
+| `gfx/interface/ms98_politics/icons/ms98_adv_SPR_santiago_valderas.png` | 胡利奥·罗德里格斯 (Julio Rodríguez) | File:José Julio Rodríguez Fernández, Kabul, 2009.jpg | Carme_Chacón_y_José_Julio_Rodríguez_Fernández,_Kabul,_2009.jpg : isafmedia from  | CC BY 2.0 |
+| `gfx/interface/ms98_politics/icons/ms98_adv_SPR_federico_trillo.png` | 费德里科·特里略 (Federico Trillo) | File:Federico Trillo.jpg | Helene C. Stikkel | Public domain |
+| `gfx/interface/ms98_politics/icons/ms98_adv_SPR_manuel_rebollo.png` | 卡梅·查孔 (Carme Chacón) | File:Carme Chacón, 13-07-2010 (cropped).jpg | isafmedia from Kabul, Afghanistan | CC BY 2.0 |
+| `gfx/interface/ms98_politics/icons/ms98_adv_SWE_erik_asbrink.png` | 佩尔·努德尔 (Pär Nuder) | File:Par Nuder, finansminister Sverige, under nordiskt finansministermote vid Nordiska radets session i Stockholm.jpg | Magnus Fröderberg | CC BY 2.5 dk |
+| `gfx/interface/ms98_politics/icons/ms98_adv_SWE_anna_lindh.png` | 安娜·林德 (Anna Lindh) | File:Anna Lindh 2002.jpg | Vesa Lindqvist/Matti Hurme | CC BY 2.5 dk |
+| `gfx/interface/ms98_politics/icons/ms98_adv_SWE_bjorn_von_sydow.png` | 比约恩·冯·叙多夫 (Björn von Sydow) | File:Bjorn von Sydow, talman Sveriges riksdag.jpg | Magnus Fröderberg | CC BY 2.5 dk |
+| `gfx/interface/ms98_politics/icons/ms98_adv_SWE_leif_pagrotsky.png` | 莱夫·帕格罗茨基 (Leif Pagrotsky) | File:Leif Pagrotsky, Sveriges kulturminister.jpg | Johannes Jansson | CC BY 2.5 dk |
+| `gfx/interface/ms98_politics/icons/ms98_adv_SWE_bosse_ringholm.png` | 博塞·林霍尔姆 (Bosse Ringholm) | File:Bosse Ringholm.jpg | Frankie Fouganthin | CC BY-SA 4.0 |
+| `gfx/interface/ms98_politics/icons/ms98_adv_SWE_mona_sahlin.png` | 莫娜·萨林 (Mona Sahlin) | File:Mona Sahlin in 2015-4.jpg | Frankie Fouganthin | CC BY-SA 4.0 |
+| `gfx/interface/ms98_politics/icons/ms98_adv_SWE_wilhelm_agrell.png` | 威廉·阿格雷尔 (Wilhelm Agrell) | File:Wilhelm Agrell 2014-08-27 001.tiff | Bokförlaget Atlantis | CC BY 3.0 |
+| `gfx/interface/ms98_politics/icons/ms98_adv_SWE_bo_hugemark.png` | 玛戈特·瓦尔斯特伦 (Margot Wallström) | File:USIP 2023 Missing Peace Global Symposium on Conflict-Related Sexual Violence - Day 1 on 1 November 2023 - 8 (cropped).jpg | U.S. Institute of Peace | CC BY 2.0 |
+| `gfx/interface/ms98_politics/icons/ms98_adv_SWE_mertil_melin.png` | 梅蒂尔·梅林 (Mertil Melin) | File:Crown Equerry Lieutenant General Mertil Melin.jpg | Frankie Fouganthin | CC BY-SA 4.0 |
+| `gfx/interface/ms98_politics/icons/ms98_adv_SWE_alf_sandqvist.png` | 阿尔夫·桑德奎斯特 (Alf Sandqvist) | File:Alf Sandqvist.jpg | Nils Levi Lundin | Public domain |
+| `gfx/interface/ms98_politics/icons/ms98_adv_SWE_peter_nordbeck.png` | 安德斯·格伦斯塔德 (Anders Grenstad) | File:Rear Adm. Anders Grenstad & U.S. Navy Rear Adm. Joseph Kernan.jpg | MCSN JONATHAN HUSMAN | Public domain |
+| `gfx/interface/ms98_politics/icons/ms98_adv_SWE_jan_jonsson.png` | 肯特·哈斯科格 (Kent Harrskog) | File:Kent Holger Harrskog GMSF.023531.jpg | Unknown author Unknown author | PDM-owner |
+| `gfx/interface/ms98_politics/icons/ms98_adv_SWE_owe_wiktorin.png` | 斯韦克尔·约兰松 (Sverker Göranson) | File:U.S. Navy Adm. Mike Mullen, chairman of the Joint Chiefs of Staff, and Gen. Sverker Goranson.jpg | Navy Petty Officer 1st Class Chad J. McNeeley | Public domain |
+| `gfx/interface/ms98_politics/icons/ms98_adv_SWE_johan_hederstedt.png` | 约翰·赫德斯泰特 (Johan Hederstedt) | File:Johan Ivar Hederstedt GMSF.023536.jpg | Unknown author Unknown author | PDM-owner |
+| `gfx/interface/ms98_politics/icons/ms98_adv_SWE_hakan_syren.png` | 霍坎·叙伦 (Håkan Syrén) | File:Håkan Syrén Feb 2010.jpg | Tomas er | CC BY-SA 3.0 |
+| `gfx/interface/ms98_politics/icons/ms98_adv_UKR_valeriy_pustovoitenko.png` | 瓦列里·普斯托沃伊坚科 (Valeriy Pustovoitenko) | File:Valerii Pustovoitenko cr.jpg | Vics77 | CC BY-SA 4.0 |
+| `gfx/interface/ms98_politics/icons/ms98_adv_UKR_viktor_yushchenko.png` | 维克托·尤先科 (Viktor Yushchenko) | File:Портрет 3-го президента України Віктора Ющенка (cropped)(2).jpeg | Secretariat of the President of Ukraine | CC BY 4.0 |
+| `gfx/interface/ms98_politics/icons/ms98_adv_UKR_ihor_mitiukov.png` | 阿纳托利·基纳赫 (Anatoliy Kinakh) | File:Anatoliy Kinakh.jpg | Телеканал САТ-Плюс Є. Бондаренко, О. Нечепуренко | CC BY 3.0 |
+| `gfx/interface/ms98_politics/icons/ms98_adv_UKR_borys_tarasyuk.png` | 鲍里斯·塔拉修克 (Borys Tarasyuk) | File:Borys Tarasyuk 2004 (cropped).jpg | European People's Party | CC BY 2.0 |
+| `gfx/interface/ms98_politics/icons/ms98_adv_UKR_volodymyr_horbulin.png` | 弗拉基米尔·霍尔布林 (Volodymyr Horbulin) | File:Volodymyr Horbulin, June 26, 2014.jpg | NEWS UTR | CC BY 3.0 |
+| `gfx/interface/ms98_politics/icons/ms98_adv_UKR_oleksandr_kuzmuk.png` | 奥列克桑德尔·库兹穆克 (Oleksandr Kuzmuk) | File:Oleksandr Kuzmuk (cropped).jpg | ROBERT D. WARD, CIV | Public domain |
+| `gfx/interface/ms98_politics/icons/ms98_adv_UKR_oleksandr_razumkov.png` | 奥列克桑德尔·图尔奇诺夫 (Oleksandr Turchynov) | File:Oleksandr Turchynov in August 2014.jpg | Roman Kubanskiy original: Saeima | CC BY-SA 2.0 |
+| `gfx/interface/ms98_politics/icons/ms98_adv_UKR_anatoliy_hrytsenko.png` | 阿纳托利·格里岑科 (Anatoliy Hrytsenko) | File:Msc 2006-Saturday, 16.00 - 18.00-Grytsenko.jpg | Antje Wildgrube | CC BY 3.0 de |
+| `gfx/interface/ms98_politics/icons/ms98_adv_UKR_vasyl_sobkov.png` | 瓦西里·索布科夫 (Vasyl Sobkov) | File:Vasyl Sobkov.jpg | Melnikov v n | CC0 |
+| `gfx/interface/ms98_politics/icons/ms98_adv_UKR_petro_shuliak.png` | 彼得罗·舒利亚克 (Petro Shuliak) | File:Petro Shuliak.jpg | News UTR Alina Naumets, Oksana Shupyk, Yevheniy Stepanov | CC BY 3.0 |
+| `gfx/interface/ms98_politics/icons/ms98_adv_UKR_mykhailo_yezhel.png` | 米哈伊洛·叶热利 (Mykhailo Yezhel) | File:Mykhailo Yezhel.jpg | MSgt. Jerry Morrison | Public domain |
+| `gfx/interface/ms98_politics/icons/ms98_adv_UKR_viktor_strelnykov.png` | 维克托·斯特列尔尼科夫 (Viktor Strelnykov) | File:Fursa L P Near Strelnykov.png | UnderNick Official | CC BY-SA 4.0 |
+| `gfx/interface/ms98_politics/icons/ms98_adv_UKR_volodymyr_shkidchenko.png` | 弗拉基米尔·什基德琴科 (Volodymyr Shkidchenko) | File:Volodymyr Shkidchenko.jpg | R. D. Ward. | Public domain |
+| `gfx/interface/ms98_politics/icons/ms98_adv_UKR_anatoliy_lopata.png` | 弗拉基米尔·扎马纳 (Volodymyr Zamana) | File:Zamana.jpg | Uuof | CC BY-SA 4.0 |
+| `gfx/interface/ms98_politics/icons/ms98_adv_UKR_oleksandr_zatynaiko.png` | 根纳季·沃罗比约夫 (Hennadiy Vorobyov) | File:Воробйов Генадій Петрович.jpg | Unknown author Unknown author | CC BY 4.0 |
+| `gfx/interface/ms98_politics/icons/ms98_adv_YUG_radoje_kontic.png` | 拉多耶·孔蒂奇 (Radoje Kontić) | File:Stevan Kragujevic,Radoje Kontic, jugoslovenski i crnogorski politicar.JPG | Stevan Kragujević | CC BY-SA 3.0 |
+| `gfx/interface/ms98_politics/icons/ms98_adv_YUG_zivadin_jovanovic.png` | 日瓦丁·约万诺维奇 (Živadin Jovanović) | File:Živadin Jovanović Crop.jpg | Medija centar Beograd | CC BY-SA 3.0 |
+| `gfx/interface/ms98_politics/icons/ms98_adv_YUG_pavle_bulatovic.png` | 尼古拉·沙伊诺维奇 (Nikola Šainović) | File:Nikola Šainović.png | International Criminal Tribunal for the former Yugoslavia (ICTY) | CC BY 3.0 |
+| `gfx/interface/ms98_politics/icons/ms98_adv_YUG_milomir_minic.png` | 米兰·米卢蒂诺维奇 (Milan Milutinović) | File:Milan Milutinović 2005.png | International Criminal Tribunal for the Former Yugoslavia | Attribution |
+| `gfx/interface/ms98_politics/icons/ms98_adv_YUG_milutin_mrkonjic.png` | 米卢廷·姆尔科尼奇 (Milutin Mrkonjić) | File:Milutin Mrkonjić Crop.jpg | Medija centar Beograd | CC BY-SA 3.0 |
+| `gfx/interface/ms98_politics/icons/ms98_adv_YUG_radovan_radinovic.png` | 佐兰·斯坦科维奇 (Zoran Stanković) | File:Zoran Stanković MC crop.jpg | Medija centar Beograd | CC BY-SA 3.0 |
+| `gfx/interface/ms98_politics/icons/ms98_adv_YUG_branko_krga.png` | 布兰科·克尔加 (Branko Krga) | File:Бранко Крга.jpg | непознат | CC BY-SA 3.0 |
+| `gfx/interface/ms98_politics/icons/ms98_adv_YUG_momcilo_perisic.png` | 莫姆契洛·佩里希奇 (Momčilo Perišić) | File:Momčilo Perišić.jpg | ICTY staff | Attribution |
+| `gfx/interface/ms98_politics/icons/ms98_adv_YUG_dragoljub_ojdanic.png` | 柳比沙·迪科维奇 (Ljubiša Diković) | File:Ljubiša Diković.jpg | Wikimedia Commons contributor | CC BY 3.0 rs |
+| `gfx/interface/ms98_politics/icons/ms98_adv_YUG_milan_zec.png` | 德拉甘·舒塔诺瓦茨 (Dragan Šutanovac) | File:Dragan Šutanovac 2016.png | Južne vesti | CC BY 3.0 |
+| `gfx/interface/ms98_politics/icons/ms98_adv_YUG_spasoje_smiljanic.png` | 德拉甘·卡塔尼奇 (Dragan Katanić) | File:Dragan Katanic.JPG | Wikimedia Commons contributor | CC BY-SA 3.0 |
+| `gfx/interface/ms98_politics/icons/ms98_adv_YUG_vladimir_lazarevic.png` | 弗拉基米尔·拉扎雷维奇 (Vladimir Lazarević) | File:V. Lazarevic.jpg | Zlatan Behrami | CC BY-SA 4.0 |
+| `gfx/interface/ms98_politics/icons/ms98_adv_YUG_bozidar_delic.png` | 博日达尔·代利奇 (Božidar Delić) | File:General Božidar Delić (cropped).jpg | Armed Forces of Serbia and Montenegro . Present copyright owner: Serbian Armed F | CC BY 3.0 |
