@@ -462,7 +462,10 @@ focus_tree = {
 		allow_branch = {
 			OR = {
 				has_global_flag = ms98_fsbj_act2_started
-				has_completed_focus = USA_ms98_uncontested_spectrum
+				AND = {
+					has_global_flag = ms98_multiplayer_mode_enabled
+					has_completed_focus = USA_ms98_uncontested_spectrum
+				}
 			}
 		}
 		x = 12
@@ -474,7 +477,6 @@ focus_tree = {
 			OR = {
 				date > 2000.12.31
 				has_global_flag = ms98_fsbj_act2_started
-				has_completed_focus = USA_ms98_uncontested_spectrum
 			}
 		}
 		bypass = { }

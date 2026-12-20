@@ -1,8 +1,7 @@
 # ==============================================================================
 # Millennium Silence 1998 - NATO AI Regime Stability Trigger
-# When a human plays China (PRC/CHI) in normal mode, AI members of NATO
-# keep their democratic status-quo regime and do not switch to alt-history paths.
-# Human players inside NATO remain 100% unrestricted.
+# Under the 「欧洲走向：历史」 rule, AI members of NATO keep their democratic status-quo
+# regime and do not switch to alt-history paths. Human players remain unrestricted.
 # ==============================================================================
 
 ms98_nato_ai_keep_regime = {
@@ -11,8 +10,11 @@ ms98_nato_ai_keep_regime = {
 	NOT = { has_global_flag = ms98_multiplayer_nato_dissolved }
 	NOT = { has_global_flag = ms98_war2_ended }
 	NOT = { has_global_flag = ms98_story_ended_sandbox }
-	OR = {
-		PRC = { is_ai = no }
-		CHI = { is_ai = no }
-	}
+	ms98_rule_historical = yes
+}
+
+# 「欧洲走向：非历史」: AI picks alternative routes by weight.
+ms98_nato_ai_nonhistorical = {
+	is_ai = yes
+	ms98_rule_nonhistorical = yes
 }

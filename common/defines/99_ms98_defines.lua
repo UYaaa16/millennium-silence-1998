@@ -63,11 +63,16 @@ NDefines.NMilitary.CORPS_COMMANDER_DIVISIONS_CAP = 36
 NDefines.NMilitary.FIELD_MARSHAL_DIVISIONS_CAP = 36
 
 -- 15-level infrastructure overhaul (+10% construction speed per level, max +150%)
+-- + 2.25x state/province local supply scaling (compensates enlarged map & 15-level infra cap)
 NDefines.NProduction.INFRA_MAX_CONSTRUCTION_COST_EFFECT = 1.5
 NDefines.NMilitary.INFRASTRUCTURE_MOVEMENT_SPEED_IMPACT = -0.017
 NDefines.NBuildings.INFRASTRUCTURE_RESOURCE_BONUS = 0.05
-NDefines.NSupply.INFRA_TO_SUPPLY = 0.1
-NDefines.NSupply.SUPPLY_FROM_DAMAGED_INFRA = 0.05
+NDefines.NSupply.INFRA_TO_SUPPLY = 0.225                       -- 0.1 * 2.25 (vanilla 0.3 for 5-level cap)
+NDefines.NSupply.SUPPLY_FROM_DAMAGED_INFRA = 0.1125            -- 0.05 * 2.25 (50% of INFRA_TO_SUPPLY)
+NDefines.NSupply.SUPPLY_BASE_MULT = 0.45                       -- 0.2 * 2.25 (base province local supply)
+NDefines.NSupply.VP_TO_SUPPLY_BASE = 0.45                      -- 0.2 * 2.25 (base VP city supply)
+NDefines.NSupply.VP_TO_SUPPLY_BONUS_CONVERSION = 0.1125        -- 0.05 * 2.25 (VP scaling local supply)
+NDefines.NSupply.AVAILABLE_MANPOWER_STATE_SUPPLY = 0.405       -- 0.18 * 2.25 (state population supply)
 
 -- Stability & War Support range -100% to +100% (neutral point at 0% via dynamic modifiers)
 NDefines.NCountry.MIN_STABILITY = -1.0
@@ -103,4 +108,10 @@ NDefines.NAI.DAYS_BETWEEN_CHECK_BEST_TEMPLATE = 21
 NDefines.NAI.UPGRADE_DIVISION_RELUCTANCE = 14
 NDefines.NAI.UPGRADES_DEFICIT_LIMIT_DAYS = 90
 NDefines.NAI.DESIRE_USE_XP_TO_UPDATE_LAND_TEMPLATE = 1.5
+
+-- Modern active capital-ship patrol & naval dominance AI tuning
+NDefines.NNavy.MAX_SHIP_COUNT_FOR_DOMINANCE_PATROL_ROLE_ASSIGNMENT = 28 -- vanilla 15 (allows full Carrier Battle Groups on patrol)
+NDefines.NNavy.NAVAL_DOMINANCE_STRIKE_FORCE_FRACTION = 0.00035          -- vanilla 0.0006 (reduces passive port-camping dominance)
+NDefines.NNavy.STRIKE_FORCE_ON_BASE_FUEL_COST_FACTOR = 0.35             -- vanilla 0.25 (balanced with active patrols)
+NDefines.NNavy.NAVY_REPAIR_BASE_SEARCH_NON_OPERATIONAL_STR = 0.50       -- vanilla 0.65 (keeps capitals fighting instead of retreating at minor damage)
 

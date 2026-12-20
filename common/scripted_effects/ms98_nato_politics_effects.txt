@@ -1,0 +1,94 @@
+# ==============================================================================
+# Millennium Silence 1998 - NATO rework: political clock effects (block G of the ENG/FRA/GER/ITA trees)
+# ==============================================================================
+
+# A NATO member takes a radical route (both 夺权 focuses of every route call this).
+# Cohesion -10, own Atlantic commitment -30. An integrated member at war with PRC drops to limited.
+ms98_pol_radical_switch = {
+	set_country_flag = ms98_pol_radical_done
+	if = {
+		limit = { is_in_faction_with = USA }
+		set_variable = { global.ms98_nato_cohesion_delta = -10 }
+		set_variable = { global.ms98_nato_cohesion_reason = 30 }
+		ms98_nato_cohesion_apply = yes
+	}
+	set_variable = { ms98_commitment_delta = -30 }
+	ms98_commitment_add = yes
+	if = {
+		limit = {
+			has_country_flag = ms98_nato_stance_integrated
+			has_war_with = PRC
+		}
+		clr_country_flag = ms98_nato_stance_integrated
+		set_country_flag = ms98_nato_stance_limited
+	}
+}
+
+# Monarchy route 王冠调停: cohesion -5, PRC warms up.
+ms98_pol_crown_mediation = {
+	set_variable = { global.ms98_nato_cohesion_delta = -5 }
+	set_variable = { global.ms98_nato_cohesion_reason = 31 }
+	ms98_nato_cohesion_apply = yes
+	if = {
+		limit = { country_exists = PRC }
+		PRC = { add_opinion_modifier = { target = ROOT modifier = ms98_crown_mediation } }
+		add_opinion_modifier = { target = PRC modifier = ms98_crown_mediation }
+	}
+}
+
+# A route's 退出北约 endpoint: leave the alliance and make peace with PRC (no stranded war).
+ms98_pol_leave_nato = {
+	clr_country_flag = ms98_nato_stance_integrated
+	clr_country_flag = ms98_nato_stance_limited
+	set_country_flag = ms98_nato_stance_out
+	if = {
+		limit = { is_in_faction_with = USA }
+		leave_faction = yes
+	}
+	if = {
+		limit = {
+			country_exists = PRC
+			has_war_with = PRC
+		}
+		white_peace = PRC
+	}
+}
+
+# ③ 战后重组: War1 over or 2003.1.1, whichever comes first. Runs once.
+ms98_pol_open_realign_window = {
+	if = {
+		limit = {
+			NOT = { has_global_flag = ms98_pol_realign_opened }
+			OR = {
+				has_global_flag = ms98_war1_ended
+				date > 2003.1.1
+			}
+		}
+		set_global_flag = ms98_pol_realign_opened
+		every_country = {
+			limit = {
+				OR = {
+					tag = ENG
+					tag = FRA
+					tag = GER
+					tag = ITA
+				}
+			}
+			set_country_flag = ms98_realign_window
+			if = {
+				limit = {
+					is_ai = yes
+					ms98_rule_nonhistorical = yes
+				}
+				random = {
+					chance = 25
+					set_country_flag = ms98_pol_ai_radical_roll
+				}
+			}
+		}
+		if = { limit = { country_exists = ENG } ENG = { ms98_eng_realign_cost_adjust = yes } }
+		if = { limit = { country_exists = FRA } FRA = { ms98_fra_realign_cost_adjust = yes } }
+		if = { limit = { country_exists = GER } GER = { ms98_ger_realign_cost_adjust = yes } }
+		if = { limit = { country_exists = ITA } ITA = { ms98_ita_realign_cost_adjust = yes } }
+	}
+}

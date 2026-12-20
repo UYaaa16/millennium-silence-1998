@@ -1,0 +1,165 @@
+# ==============================================================================
+# Millennium Silence 1998 - NATO Cohesion (北约团结度)
+# global.ms98_nato_cohesion 0-100 (start 65). Every change goes through
+# ms98_nato_cohesion_apply. Callers set, in the same block, first:
+#   set_variable = { global.ms98_nato_cohesion_delta = <number> }
+#   set_variable = { global.ms98_nato_cohesion_reason = <id> }   (loc MS98_NATO_REASON_<id>)
+# Reason ids: 1-13 ms98_nato_story.N · 14 Kosovo · 15 Yeonpyeong · 16 两国论
+#   17 wartime drift · 18 USA losing · 19 member losing · 20 War1 PRC victory
+#   21 Art.5 limited · 22 Art.5 refusal · 23-26 PRC split decisions
+#   30 radical switch · 31 crown mediation · 32 leave integrated command
+# Country scope: ms98_atlantic_commitment 0-100, changed via ms98_commitment_add
+# (caller sets ms98_commitment_delta in that country first).
+# ==============================================================================
+
+ms98_nato_cohesion_apply = {
+	if = {
+		limit = {
+			NOT = { has_global_flag = ms98_multiplayer_nato_dissolved }
+			NOT = { has_global_flag = ms98_nato_totally_collapsed }
+		}
+		add_to_variable = { global.ms98_nato_cohesion = global.ms98_nato_cohesion_delta }
+		clamp_variable = {
+			var = global.ms98_nato_cohesion
+			min = 0
+			max = 100
+		}
+		if = {
+			limit = { NOT = { check_variable = { global.ms98_nato_cohesion_delta = 0 } } }
+			add_to_array = {
+				array = global.ms98_nato_log_reason
+				value = global.ms98_nato_cohesion_reason
+				index = 0
+			}
+			add_to_array = {
+				array = global.ms98_nato_log_delta
+				value = global.ms98_nato_cohesion_delta
+				index = 0
+			}
+			if = {
+				limit = { check_variable = { global.ms98_nato_log_reason^num > 5 } }
+				remove_from_array = { array = global.ms98_nato_log_reason index = 5 }
+				remove_from_array = { array = global.ms98_nato_log_delta index = 5 }
+			}
+		}
+		ms98_nato_cohesion_eval_tiers = yes
+	}
+	set_variable = { global.ms98_nato_cohesion_delta = 0 }
+	ms98_nato_cohesion_frame_update = yes
+}
+
+# Tier side effects, each once. Stage-1 collapse narrative is "after China wins War1",
+# so the <30 branch waits for that flag; the <15 exodus waits for War1 to be over.
+ms98_nato_cohesion_eval_tiers = {
+	if = {
+		limit = {
+			check_variable = { global.ms98_nato_cohesion < 30 }
+			has_global_flag = ms98_war1_prc_victory
+			NOT = { has_global_flag = ms98_nato_tier_s1_fired }
+		}
+		set_global_flag = ms98_nato_tier_s1_fired
+		ms98_nato_collapse_stage1_body = yes
+	}
+	if = {
+		limit = {
+			check_variable = { global.ms98_nato_cohesion < 15 }
+			has_global_flag = ms98_war1_ended
+			NOT = { has_global_flag = ms98_nato_tier_s2_fired }
+		}
+		set_global_flag = ms98_nato_tier_s2_fired
+		ms98_nato_stage1_euro_exodus = yes
+	}
+	# 一体 tier: integrated members carry the joint-command spirit
+	every_country = {
+		limit = {
+			is_in_faction_with = USA
+			has_country_flag = ms98_nato_stance_integrated
+		}
+		if = {
+			limit = {
+				ms98_nato_tier_united = yes
+				NOT = { has_idea = ms98_nato_united_command_idea }
+			}
+			add_ideas = ms98_nato_united_command_idea
+		}
+		else_if = {
+			limit = {
+				NOT = { ms98_nato_tier_united = yes }
+				has_idea = ms98_nato_united_command_idea
+			}
+			remove_ideas = ms98_nato_united_command_idea
+		}
+	}
+}
+
+ms98_commitment_add = {
+	add_to_variable = { ms98_atlantic_commitment = ms98_commitment_delta }
+	clamp_variable = {
+		var = ms98_atlantic_commitment
+		min = 0
+		max = 100
+	}
+	set_variable = { ms98_commitment_delta = 0 }
+}
+
+ms98_nato_cohesion_init = {
+	if = {
+		limit = { NOT = { has_global_flag = ms98_nato_cohesion_initialised } }
+		set_global_flag = ms98_nato_cohesion_initialised
+		set_variable = { global.ms98_nato_cohesion = 65 }
+		set_variable = { global.ms98_nato_cohesion_delta = 0 }
+		set_variable = { global.ms98_nato_cohesion_reason = 0 }
+		every_country = {
+			limit = {
+				OR = {
+					tag = USA
+					is_in_faction_with = USA
+				}
+			}
+			set_variable = { ms98_atlantic_commitment = 60 }
+		}
+		if = { limit = { country_exists = USA } USA = { set_variable = { ms98_atlantic_commitment = 100 } } }
+		if = { limit = { country_exists = ENG } ENG = { set_variable = { ms98_atlantic_commitment = 80 } } }
+		if = { limit = { country_exists = GER } GER = { set_variable = { ms98_atlantic_commitment = 65 } } }
+		if = { limit = { country_exists = ITA } ITA = { set_variable = { ms98_atlantic_commitment = 60 } } }
+		if = { limit = { country_exists = FRA } FRA = { set_variable = { ms98_atlantic_commitment = 45 } } }
+		ms98_nato_rebuild_member_list = yes
+		ms98_nato_cohesion_frame_update = yes
+	}
+}
+
+# Countries that join later (Russia wave 6 etc.) get a neutral commitment on first sight.
+ms98_nato_rebuild_member_list = {
+	clear_array = global.ms98_nato_members
+	if = {
+		limit = { country_exists = USA }
+		USA = { add_to_array = { global.ms98_nato_members = THIS } }
+	}
+	every_country = {
+		limit = {
+			is_in_faction_with = USA
+			NOT = { tag = USA }
+		}
+		if = {
+			limit = { NOT = { has_variable = ms98_atlantic_commitment } }
+			set_variable = { ms98_atlantic_commitment = 60 }
+		}
+		if = {
+			limit = { check_variable = { global.ms98_nato_members^num < 12 } }
+			add_to_array = { global.ms98_nato_members = THIS }
+		}
+	}
+}
+
+# Tier bar frame (1-21): frame k+1 shows cohesion 5*k.
+ms98_nato_cohesion_frame_update = {
+	set_variable = { global.ms98_nato_cohesion_frame = global.ms98_nato_cohesion }
+	divide_variable = { global.ms98_nato_cohesion_frame = 5 }
+	round_variable = global.ms98_nato_cohesion_frame
+	add_to_variable = { global.ms98_nato_cohesion_frame = 1 }
+	clamp_variable = {
+		var = global.ms98_nato_cohesion_frame
+		min = 1
+		max = 21
+	}
+}

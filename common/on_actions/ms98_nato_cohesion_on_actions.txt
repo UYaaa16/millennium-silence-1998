@@ -1,0 +1,35 @@
+# ==============================================================================
+# Millennium Silence 1998 - NATO Cohesion bootstrap & monthly upkeep
+# ==============================================================================
+
+on_actions = {
+	on_startup = {
+		effect = {
+			ms98_nato_cohesion_init = yes
+			if = {
+				limit = {
+					ms98_rule_prc_vs_usa = yes
+					NOT = { has_global_flag = ms98_multiplayer_mode_enabled }
+				}
+				ms98_mp_dissolve_nato = yes
+			}
+		}
+	}
+	on_monthly = {
+		effect = {
+			if = {
+				limit = {
+					tag = USA
+					has_global_flag = ms98_nato_cohesion_initialised
+				}
+				clamp_variable = {
+					var = global.ms98_nato_cohesion
+					min = 0
+					max = 100
+				}
+				ms98_nato_rebuild_member_list = yes
+				ms98_nato_cohesion_frame_update = yes
+			}
+		}
+	}
+}

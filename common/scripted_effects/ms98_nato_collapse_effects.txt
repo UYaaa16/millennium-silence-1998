@@ -4,7 +4,32 @@
 # Stage 2: Triggered after War 2 PRC Victory (total dissolution within 30 days)
 # ==============================================================================
 
+# Entry point kept for existing callers (act3 war1 PRC victory). The PRC victory is a -15
+# cohesion shock; the old schedule body (ms98_nato_collapse_stage1_body) runs only when that
+# leaves cohesion below 30 (eval_tiers usually fires it inside the apply). Otherwise NATO splits
+# by cohesion: >=50 rebuilt (ms98_nato_story.12), 30-49 European army (ms98_nato_story.13).
 ms98_schedule_nato_collapse_stage1 = {
+	if = {
+		limit = { NOT = { has_global_flag = ms98_nato_hook_war1_victory } }
+		set_global_flag = ms98_nato_hook_war1_victory
+		set_variable = { global.ms98_nato_cohesion_delta = -15 }
+		set_variable = { global.ms98_nato_cohesion_reason = 20 }
+		ms98_nato_cohesion_apply = yes
+	}
+	if = {
+		limit = { check_variable = { global.ms98_nato_cohesion < 30 } }
+		if = {
+			limit = { NOT = { has_global_flag = ms98_nato_tier_s1_fired } }
+			set_global_flag = ms98_nato_tier_s1_fired
+			ms98_nato_collapse_stage1_body = yes
+		}
+	}
+	else = {
+		ms98_nato_war1_end_split = yes
+	}
+}
+
+ms98_nato_collapse_stage1_body = {
 	if = {
 		limit = {
 			NOT = { has_global_flag = ms98_multiplayer_mode_enabled }

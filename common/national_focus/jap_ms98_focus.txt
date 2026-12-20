@@ -452,7 +452,10 @@ focus_tree = {
 		allow_branch = {
 			OR = {
 				has_global_flag = ms98_fsbj_act2_started
-				has_completed_focus = JAP_ms98_pacific_horizon_2000
+				AND = {
+					has_global_flag = ms98_multiplayer_mode_enabled
+					has_completed_focus = JAP_ms98_pacific_horizon_2000
+				}
 			}
 		}
 		x = 11
@@ -646,8 +649,13 @@ focus_tree = {
 		allow_branch = {
 			OR = {
 				has_global_flag = ms98_war1_ended
-				has_completed_focus = JAP_ms98_p2_type90_mobile_reserves
-				has_completed_focus = JAP_ms98_p2_pacific_arsenal_horizon
+				AND = {
+					has_global_flag = ms98_multiplayer_mode_enabled
+					OR = {
+						has_completed_focus = JAP_ms98_p2_type90_mobile_reserves
+						has_completed_focus = JAP_ms98_p2_pacific_arsenal_horizon
+					}
+				}
 			}
 		}
 		x = 11

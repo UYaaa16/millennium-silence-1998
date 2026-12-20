@@ -452,7 +452,10 @@ focus_tree = {
 		allow_branch = {
 			OR = {
 				has_global_flag = ms98_fsbj_act2_started
-				has_completed_focus = KOR_ms98_millennium_peninsula_dawn
+				AND = {
+					has_global_flag = ms98_multiplayer_mode_enabled
+					has_completed_focus = KOR_ms98_millennium_peninsula_dawn
+				}
 			}
 		}
 		x = 11
@@ -647,8 +650,13 @@ focus_tree = {
 		allow_branch = {
 			OR = {
 				has_global_flag = ms98_war1_ended
-				has_completed_focus = KOR_ms98_p2_rokmil_combined_surge
-				has_completed_focus = KOR_ms98_p2_peninsula_dawn_resolve
+				AND = {
+					has_global_flag = ms98_multiplayer_mode_enabled
+					OR = {
+						has_completed_focus = KOR_ms98_p2_rokmil_combined_surge
+						has_completed_focus = KOR_ms98_p2_peninsula_dawn_resolve
+					}
+				}
 			}
 		}
 		x = 11

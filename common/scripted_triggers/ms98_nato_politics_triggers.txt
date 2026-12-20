@@ -1,0 +1,123 @@
+# ==============================================================================
+# Millennium Silence 1998 - NATO rework: political clock (block G of the ENG/FRA/GER/ITA trees)
+# ② 战时危机: war on, stability <50%, ideology >30%, cohesion <50
+# ③ 战后重组: ms98_realign_window, ideology >15%
+# ④ 2008: ms98_pol_2008_window reopens the routes once more
+# soc = communism · nat = fascism · aut = neutrality · mon = monarchism
+# ==============================================================================
+
+ms98_pol_crisis_open_soc = {
+	has_global_flag = ms98_fsbj_war_started
+	NOT = { has_global_flag = ms98_war1_ended }
+	has_stability < 0.5
+	communism > 0.30
+	check_variable = { global.ms98_nato_cohesion < 50 }
+}
+
+ms98_pol_realign_open_soc = {
+	has_country_flag = ms98_realign_window
+	communism > 0.15
+}
+
+ms98_pol_route_available_soc = {
+	OR = {
+		AND = {
+			NOT = { has_country_flag = ms98_pol_radical_done }
+			OR = {
+				ms98_pol_crisis_open_soc = yes
+				ms98_pol_realign_open_soc = yes
+			}
+		}
+		AND = {
+			has_country_flag = ms98_pol_2008_window
+			communism > 0.15
+		}
+	}
+}
+
+ms98_pol_crisis_open_nat = {
+	has_global_flag = ms98_fsbj_war_started
+	NOT = { has_global_flag = ms98_war1_ended }
+	has_stability < 0.5
+	fascism > 0.30
+	check_variable = { global.ms98_nato_cohesion < 50 }
+}
+
+ms98_pol_realign_open_nat = {
+	has_country_flag = ms98_realign_window
+	fascism > 0.15
+}
+
+ms98_pol_route_available_nat = {
+	OR = {
+		AND = {
+			NOT = { has_country_flag = ms98_pol_radical_done }
+			OR = {
+				ms98_pol_crisis_open_nat = yes
+				ms98_pol_realign_open_nat = yes
+			}
+		}
+		AND = {
+			has_country_flag = ms98_pol_2008_window
+			fascism > 0.15
+		}
+	}
+}
+
+ms98_pol_crisis_open_aut = {
+	has_global_flag = ms98_fsbj_war_started
+	NOT = { has_global_flag = ms98_war1_ended }
+	has_stability < 0.5
+	neutrality > 0.30
+	check_variable = { global.ms98_nato_cohesion < 50 }
+}
+
+ms98_pol_realign_open_aut = {
+	has_country_flag = ms98_realign_window
+	neutrality > 0.15
+}
+
+ms98_pol_route_available_aut = {
+	OR = {
+		AND = {
+			NOT = { has_country_flag = ms98_pol_radical_done }
+			OR = {
+				ms98_pol_crisis_open_aut = yes
+				ms98_pol_realign_open_aut = yes
+			}
+		}
+		AND = {
+			has_country_flag = ms98_pol_2008_window
+			neutrality > 0.15
+		}
+	}
+}
+
+ms98_pol_crisis_open_mon = {
+	has_global_flag = ms98_fsbj_war_started
+	NOT = { has_global_flag = ms98_war1_ended }
+	has_stability < 0.5
+	monarchism > 0.30
+	check_variable = { global.ms98_nato_cohesion < 50 }
+}
+
+ms98_pol_realign_open_mon = {
+	has_country_flag = ms98_realign_window
+	monarchism > 0.15
+}
+
+ms98_pol_route_available_mon = {
+	OR = {
+		AND = {
+			NOT = { has_country_flag = ms98_pol_radical_done }
+			OR = {
+				ms98_pol_crisis_open_mon = yes
+				ms98_pol_realign_open_mon = yes
+			}
+		}
+		AND = {
+			has_country_flag = ms98_pol_2008_window
+			monarchism > 0.15
+		}
+	}
+}

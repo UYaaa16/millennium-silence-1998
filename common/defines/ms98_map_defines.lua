@@ -37,3 +37,11 @@ NDefines_Graphics.NGraphics.DRAW_FOW_FADE_LENGTH = 1.0
 -- wagons are scaled 0.55x in gfx/train_gfx_database/generic.txt; long trains overran short segments and hung off the track
 NDefines_Graphics.NGraphics.MIN_TRAIN_WAGON_COUNT = 2
 NDefines_Graphics.NGraphics.MAX_TRAIN_WAGON_COUNT = 4
+
+-- Compact railway bridge & track clearance for subdivided provinces (prevents spline folding/twisting on short river crossings)
+NDefines_Graphics.NGraphics.RAILWAY_BRIDGE_WIDTH = 2.0            -- vanilla 4.0
+NDefines_Graphics.NGraphics.RAILWAY_BRIDGE_LARGE_WIDTH = 2.4      -- vanilla 4.5
+NDefines_Graphics.NGraphics.RAILWAY_BRIDGE_GAP_WIDTH = 1.2        -- vanilla 2.4
+NDefines_Graphics.NGraphics.RAILWAY_BRIDGE_GAP_LARGE_WIDTH = 1.4  -- vanilla 2.6
+NDefines_Graphics.NGraphics.RAILWAY_Y_OFFSET = 0.75               -- vanilla 0.9
+NDefines_Graphics.NGraphics.RAILWAY_BRIDGE_Y_OFFSET = 0.55        -- vanilla 0.6

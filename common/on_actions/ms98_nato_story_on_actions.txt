@@ -1,0 +1,277 @@
+# ==============================================================================
+# Millennium Silence 1998 - NATO story chain (ms98_nato_story.1-11) and cohesion hooks
+# Every story event fires once (ms98_nato_story_<N>_fired). News-event cohesion changes are
+# applied here, not in the event options (a news option runs once per receiving country).
+# ==============================================================================
+
+on_actions = {
+	on_daily_USA = {
+		effect = {
+			if = {
+				limit = { has_global_flag = ms98_nato_cohesion_initialised }
+
+				# 1998.12.4 圣马洛宣言（英国决定；英法国策已提前签署时跳过）
+				if = {
+					limit = {
+						date > 1998.12.3
+						NOT = { has_global_flag = ms98_nato_story_1_fired }
+						NOT = { has_global_flag = ms98_stmalo_done }
+						country_exists = ENG
+					}
+					set_global_flag = ms98_nato_story_1_fired
+					ENG = { country_event = { id = ms98_nato_story.1 } }
+				}
+
+				# 1999.1.1 欧元启动
+				if = {
+					limit = {
+						date > 1998.12.31
+						NOT = { has_global_flag = ms98_nato_story_2_fired }
+					}
+					set_global_flag = ms98_nato_story_2_fired
+					set_variable = { global.ms98_nato_cohesion_delta = -2 }
+					set_variable = { global.ms98_nato_cohesion_reason = 2 }
+					ms98_nato_cohesion_apply = yes
+					news_event = { id = ms98_nato_story.2 }
+				}
+
+				# 1999.4.24 华盛顿峰会新战略概念
+				if = {
+					limit = {
+						date > 1999.4.23
+						NOT = { has_global_flag = ms98_nato_story_3_fired }
+					}
+					set_global_flag = ms98_nato_story_3_fired
+					set_variable = { global.ms98_nato_cohesion_delta = 5 }
+					set_variable = { global.ms98_nato_cohesion_reason = 3 }
+					ms98_nato_cohesion_apply = yes
+					news_event = { id = ms98_nato_story.3 }
+				}
+
+				# 1999.5.25 考克斯报告（星火 / 炎帝）
+				if = {
+					limit = {
+						date > 1999.5.24
+						NOT = { has_global_flag = ms98_nato_story_4_fired }
+					}
+					set_global_flag = ms98_nato_story_4_fired
+					set_global_flag = ms98_cox_report
+					set_variable = { global.ms98_nato_cohesion_delta = 4 }
+					set_variable = { global.ms98_nato_cohesion_reason = 4 }
+					ms98_nato_cohesion_apply = yes
+					news_event = { id = ms98_nato_story.4 }
+				}
+
+				# 1999.5.9 使馆被炸之后：中国选择克制或强硬
+				if = {
+					limit = {
+						date > 1999.5.8
+						NOT = { has_global_flag = ms98_nato_story_5_fired }
+						country_exists = PRC
+						PRC = { has_country_flag = ms98_belgrade_tragedy }
+					}
+					set_global_flag = ms98_nato_story_5_fired
+					PRC = { country_event = { id = ms98_nato_story.5 days = 1 } }
+				}
+
+				# 2000.7 日里诺夫斯基的动机
+				if = {
+					limit = {
+						date > 2000.7.9
+						NOT = { has_global_flag = ms98_nato_story_6_fired }
+					}
+					set_global_flag = ms98_nato_story_6_fired
+					news_event = { id = ms98_nato_story.6 }
+				}
+
+				# 2000.11.8 美国大选鹰派胜出
+				if = {
+					limit = {
+						date > 2000.11.7
+						NOT = { has_global_flag = ms98_nato_story_7_fired }
+					}
+					set_global_flag = ms98_nato_story_7_fired
+					set_variable = { global.ms98_nato_cohesion_delta = 3 }
+					set_variable = { global.ms98_nato_cohesion_reason = 7 }
+					ms98_nato_cohesion_apply = yes
+					news_event = { id = ms98_nato_story.7 }
+				}
+
+				# 2000.12.14 北约部长会议：中国问题上议程
+				if = {
+					limit = {
+						date > 2000.12.13
+						NOT = { has_global_flag = ms98_nato_story_8_fired }
+					}
+					set_global_flag = ms98_nato_story_8_fired
+					set_variable = { global.ms98_nato_cohesion_delta = 2 }
+					set_variable = { global.ms98_nato_cohesion_reason = 8 }
+					ms98_nato_cohesion_apply = yes
+					news_event = { id = ms98_nato_story.8 }
+				}
+
+				# 2001.1.6 俄罗斯入约后的东欧反弹
+				if = {
+					limit = {
+						date > 2001.1.5
+						has_global_flag = ms98_nato_wave6_fired
+						NOT = { has_global_flag = ms98_nato_story_9_fired }
+					}
+					set_global_flag = ms98_nato_story_9_fired
+					set_variable = { global.ms98_nato_cohesion_delta = -6 }
+					set_variable = { global.ms98_nato_cohesion_reason = 9 }
+					ms98_nato_cohesion_apply = yes
+					every_country = {
+						limit = {
+							OR = {
+								tag = POL
+								tag = EST
+								tag = LAT
+								tag = LIT
+							}
+							is_in_faction_with = USA
+						}
+						country_event = { id = ms98_nato_story.9 days = 1 }
+					}
+				}
+
+				# 2001.2.15 黄海事件
+				if = {
+					limit = {
+						date > 2001.2.14
+						NOT = { has_global_flag = ms98_nato_story_10_fired }
+					}
+					set_global_flag = ms98_nato_story_10_fired
+					set_variable = { global.ms98_nato_cohesion_delta = 6 }
+					set_variable = { global.ms98_nato_cohesion_reason = 10 }
+					ms98_nato_cohesion_apply = yes
+					news_event = { id = ms98_nato_story.10 }
+				}
+
+				# 2001.3.1 北大西洋理事会第五条投票（最后通牒 2001.3.22 之前三周）
+				if = {
+					limit = {
+						date > 2001.2.28
+						NOT = { has_global_flag = ms98_nato_art5_fired }
+						NOT = { has_global_flag = ms98_fsbj_war_started }
+						NOT = { has_global_flag = ms98_multiplayer_nato_dissolved }
+					}
+					set_global_flag = ms98_nato_art5_fired
+					every_country = {
+						limit = {
+							is_in_faction_with = USA
+							NOT = { tag = USA }
+							is_subject = no
+							has_capitulated = no
+						}
+						country_event = { id = ms98_nato_art5.1 }
+					}
+				}
+
+				# --- hooks on existing content ---
+				if = {
+					limit = {
+						has_global_flag = ms98_kosovo_nato_launch_fired
+						NOT = { has_global_flag = ms98_nato_hook_kosovo }
+					}
+					set_global_flag = ms98_nato_hook_kosovo
+					set_variable = { global.ms98_nato_cohesion_delta = 5 }
+					set_variable = { global.ms98_nato_cohesion_reason = 14 }
+					ms98_nato_cohesion_apply = yes
+				}
+				if = {
+					limit = {
+						has_global_flag = ms98_wnews_yeonpyeong_fired
+						NOT = { has_global_flag = ms98_nato_hook_yeonpyeong }
+					}
+					set_global_flag = ms98_nato_hook_yeonpyeong
+					set_variable = { global.ms98_nato_cohesion_delta = 2 }
+					set_variable = { global.ms98_nato_cohesion_reason = 15 }
+					ms98_nato_cohesion_apply = yes
+				}
+				if = {
+					limit = {
+						has_global_flag = ms98_wext_13_fired
+						NOT = { has_global_flag = ms98_nato_hook_two_states }
+					}
+					set_global_flag = ms98_nato_hook_two_states
+					set_variable = { global.ms98_nato_cohesion_delta = 2 }
+					set_variable = { global.ms98_nato_cohesion_reason = 16 }
+					ms98_nato_cohesion_apply = yes
+				}
+			}
+		}
+	}
+
+	# War1 drift: -1 a month, -1 more while the US is losing, -1 more if an integrated member is.
+	on_monthly_USA = {
+		effect = {
+			if = {
+				limit = {
+					has_global_flag = ms98_fsbj_war_started
+					NOT = { has_global_flag = ms98_war1_ended }
+					has_war_with = PRC
+				}
+				set_variable = { global.ms98_nato_cohesion_delta = -1 }
+				set_variable = { global.ms98_nato_cohesion_reason = 17 }
+				ms98_nato_cohesion_apply = yes
+				if = {
+					limit = { surrender_progress > 0.1 }
+					set_variable = { global.ms98_nato_cohesion_delta = -1 }
+					set_variable = { global.ms98_nato_cohesion_reason = 18 }
+					ms98_nato_cohesion_apply = yes
+				}
+				if = {
+					limit = {
+						any_country = {
+							is_in_faction_with = USA
+							has_country_flag = ms98_nato_stance_integrated
+							surrender_progress > 0.3
+						}
+					}
+					set_variable = { global.ms98_nato_cohesion_delta = -1 }
+					set_variable = { global.ms98_nato_cohesion_reason = 19 }
+					ms98_nato_cohesion_apply = yes
+				}
+			}
+		}
+	}
+
+	on_weekly_PRC = {
+		effect = {
+			# ③ 战后重组 window (War1 over or 2003.1.1); the effect runs once
+			if = {
+				limit = { NOT = { has_global_flag = ms98_pol_realign_opened } }
+				ms98_pol_open_realign_window = yes
+			}
+			# 2008.9.16 雷曼之后：英法德意政治时钟再开
+			if = {
+				limit = {
+					has_global_flag = ms98_era_7_fired
+					NOT = { has_global_flag = ms98_nato_story_11_fired }
+				}
+				set_global_flag = ms98_nato_story_11_fired
+				every_country = {
+					limit = {
+						OR = {
+							tag = ENG
+							tag = FRA
+							tag = GER
+							tag = ITA
+						}
+					}
+					country_event = { id = ms98_nato_story.11 days = 1 }
+				}
+			}
+			# War1 ended without a PRC victory (the victory path splits inside the collapse wrapper)
+			if = {
+				limit = {
+					has_global_flag = ms98_war1_ended
+					NOT = { has_global_flag = ms98_war1_prc_victory }
+					NOT = { has_global_flag = ms98_nato_war1_split_fired }
+				}
+				ms98_nato_war1_end_split = yes
+			}
+		}
+	}
+}

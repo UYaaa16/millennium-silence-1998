@@ -69,14 +69,13 @@ This original mod content is licensed under the **[Creative Commons Attribution-
 - `gfx/leaders/PRC/portrait_ms98_PRC_jiang_zemin.png`（江泽民领导人肖像）：改编自 Wikimedia Commons「[File:Vladimir Putin with Jiang Zemin-7.jpg](https://commons.wikimedia.org/wiki/File:Vladimir_Putin_with_Jiang_Zemin-7.jpg)」，来源 俄罗斯总统新闻与信息办公室（[kremlin.ru](http://www.kremlin.ru/events/photos/2000/07/125088.shtml)，2000 年 7 月 18 日，北京），依 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) 许可使用；已裁剪、替换背景、调色、加轮廓光与扫描线。 / Adapted from "Vladimir Putin with Jiang Zemin-7.jpg" by the Presidential Press and Information Office (kremlin.ru), Wikimedia Commons, CC BY 4.0; cropped, background replaced, colour-graded, rim-lit and scanlined.
 - `gfx/leaders/PAL/portrait_ms98_PAL_yasser_arafat.png`（亚西尔·阿拉法特领导人肖像）：改编自 Wikimedia Commons「[File:Yasser-arafat-1999-3 (cropped).jpg](https://commons.wikimedia.org/wiki/File:Yasser-arafat-1999-3_(cropped).jpg)」，作者 Hans Jørn Storgaard Andersen（1999 年 5 月），公有领域；已裁剪、去除旁人、替换背景、调色、加轮廓光与扫描线。 / Adapted from "Yasser-arafat-1999-3 (cropped).jpg" by Hans Jørn Storgaard Andersen (May 1999), Wikimedia Commons, public domain; cropped, bystander removed, background replaced, colour-graded, rim-lit and scanlined.
 - `gfx/leaders/MEN/portrait_ms98_MEN_elbegdorj.png`（查希亚·额勒贝格道尔吉 / 内蒙古托管专员肖像）：改编自 Wikimedia Commons「[File:Tsakhiagiin Elbegdorj (3x4 cropped).jpg](https://commons.wikimedia.org/wiki/File:Tsakhiagiin_Elbegdorj_(3x4_cropped).jpg)」，源自俄罗斯总统新闻与信息办公室（[kremlin.ru](http://kremlin.ru)）/ 蒙古国政府，依 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) 许可使用；已按 156×210 比例裁剪、缩放并加轻微暗角调色。 / Adapted from "Tsakhiagiin Elbegdorj (3x4 cropped).jpg" (Presidential Press and Information Office / kremlin.ru / Government of Mongolia), Wikimedia Commons, CC BY 4.0; cropped, resized to 156x210, and lightly graded.
-- 欧洲各国转线领导人、戴安娜王妃及西班牙内战自治国领导人肖像（25 张，均经裁剪、替换背景、红黑 C4ISR 调色、轮廓光、扫描线与 OSD 叠加加工为 `156×210` PNG）： / European alternate-route leaders, Princess Diana, and Spanish regionalist civil-war leader portraits (25 portraits, cropped, background-replaced, red C4ISR graded, rim-lit, scanlined, and OSD-overlaid to `156x210` PNG):
+- 欧洲各国转线领导人及西班牙内战自治国领导人肖像（24 张，均经裁剪、替换背景、红黑 C4ISR 调色、轮廓光、扫描线与 OSD 叠加加工为 `156×210` PNG）： / European alternate-route leaders and Spanish regionalist civil-war leader portraits (24 portraits, cropped, background-replaced, red C4ISR graded, rim-lit, scanlined, and OSD-overlaid to `156x210` PNG):
   - `gfx/leaders/GER/portrait_ms98_GER_edmund_stoiber.png`（埃德蒙德·施托伊伯 / Edmund Stoiber）：Wikimedia Commons「[File:DrEdmundStoiber.jpg](https://commons.wikimedia.org/wiki/File%3ADrEdmundStoiber.jpg)」，作者 Bayerische Staatskanzlei，许可 Attribution。
   - `gfx/leaders/GER/portrait_ms98_GER_gregor_gysi.png`（格雷戈尔·吉西 / Gregor Gysi）：Wikimedia Commons「[File:2025-01-18 Außerordentlicher Bundesparteitag Die Linke 2025 in Berlin by Sandro Halank–177.jpg](https://commons.wikimedia.org/wiki/File%3A2025-01-18_Au%C3%9Ferordentlicher_Bundesparteitag_Die_Linke_2025_in_Berlin_by_Sandro_Halank%E2%80%93177.jpg)」，作者 Sandro Halank, Wikimedia Commons，许可 [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0)。
   - `gfx/leaders/FRA/portrait_ms98_FRA_jean_marie_le_pen.png`（让-玛丽·勒庞 / Jean-Marie Le Pen）：Wikimedia Commons「[File:Le Pen Jean-Marie 1999 (3x4 cropped).jpg](https://commons.wikimedia.org/wiki/File%3ALe_Pen_Jean-Marie_1999_(3x4_cropped).jpg)」，作者 European Parliament Multimedia Centre，许可 Attribution。
   - `gfx/leaders/FRA/portrait_ms98_FRA_robert_hue.png`（罗贝尔·于 / Robert Hue）：Wikimedia Commons「[File:Robert Hue 09796.jpg](https://commons.wikimedia.org/wiki/File%3ARobert_Hue_09796.jpg)」，作者 G.Garitan，许可 [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0)。
   - `gfx/leaders/ENG/portrait_ms98_ENG_elizabeth_ii.png`（伊丽莎白二世 / Elizabeth II）：Wikimedia Commons「[File:Elizabeth II greets NASA GSFC employees, May 8, 2007 edit.jpg](https://commons.wikimedia.org/wiki/File%3AElizabeth_II_greets_NASA_GSFC_employees%2C_May_8%2C_2007_edit.jpg)」，作者 Bill Ingalls，许可 Public domain。
   - `gfx/leaders/ENG/portrait_ms98_ENG_tony_benn.png`（托尼·本恩 / Tony Benn）：Wikimedia Commons「[File:Tony Benn2.jpg](https://commons.wikimedia.org/wiki/File%3ATony_Benn2.jpg)」，作者 Isujosh，许可 [CC BY-SA 3.0](http://creativecommons.org/licenses/by-sa/3.0/)。
-  - `gfx/leaders/ENG/portrait_ms98_ENG_diana_spencer.png`（戴安娜·斯宾塞 / Diana Spencer）：Wikimedia Commons「[File:Diana, Princess of Wales 1997 (2).jpg](https://commons.wikimedia.org/wiki/File%3ADiana%2C_Princess_of_Wales_1997_(2).jpg)」，作者 John Mathew Smith & www.celebrity-photos.com from Laurel Maryland, USA ( Archived link)，许可 [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0)。
   - `gfx/leaders/ITA/portrait_ms98_ITA_gianfranco_fini.png`（詹弗兰科·菲尼 / Gianfranco Fini）：Wikimedia Commons「[File:Gianfranco Fini 2016.jpg](https://commons.wikimedia.org/wiki/File%3AGianfranco_Fini_2016.jpg)」，作者 Regola21，许可 [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0)。
   - `gfx/leaders/ITA/portrait_ms98_ITA_fausto_bertinotti.png`（福斯托·贝尔蒂诺蒂 / Fausto Bertinotti）：Wikimedia Commons「[File:Fausto Bertinotti daticamera.jpg](https://commons.wikimedia.org/wiki/File%3AFausto_Bertinotti_daticamera.jpg)」，作者 Camera dei Deputati，许可 [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0)。
   - `gfx/leaders/POL/portrait_ms98_POL_jaroslaw_kaczynski.png`（雅罗斯瓦夫·卡钦斯基 / Jarosław Kaczyński）：Wikimedia Commons「[File:Jarosław Kaczyński, wicepremier (cropped).png](https://commons.wikimedia.org/wiki/File%3AJaros%C5%82aw_Kaczy%C5%84ski%2C_wicepremier_(cropped).png)」，作者 Kancelaria Prezesa Rady Ministrów，许可 [CC BY 3.0 pl](https://creativecommons.org/licenses/by/3.0/pl/deed.en)。
@@ -108,7 +107,7 @@ This original mod content is licensed under the **[Creative Commons Attribution-
   - 俄罗斯内战：「View of Moscow Kremlin from the Red Square, 2009-06-19.jpg」，公有领域。
   - 边疆整合：「黑龙江上回望黑河（左）与海兰泡（右）及中俄国旗.jpg」，HCCB3947，[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。
   - 超级基建：「NJ2-0033 and NJ2-0075 at Yuzhufeng Railway Station (Jul 2026).jpg」，EY-猫.exe，[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。
-  - 科索沃危机：「F-117 Operation Allied Force.jpg」，美国空军，公有领域。
+  - 科索沃危机、北约团结度面板：「F-117 Operation Allied Force.jpg」，美国空军，公有领域。
   - 全频带危机：「Grumman EA-6B Prowlers of VAQ-139 in flight, in 2004 (6640863).jpg」，美国海军 PH2 Michael Watkins，公有领域。
   - 三线复兴：「Night View of the Pangang Group.jpg」，Jin0812，[CC BY 2.5](https://creativecommons.org/licenses/by/2.5/)。
   - 长江抗洪：「Black Hawks reinforce flood levees in Minot 110624-F-WA217-410.jpg」，美国空军 Senior Master Sgt. David Lipp，公有领域。
@@ -321,3 +320,51 @@ This original mod content is licensed under the **[Creative Commons Attribution-
 | `gfx/interface/ms98_politics/icons/ms98_adv_YUG_spasoje_smiljanic.png` | 德拉甘·卡塔尼奇 (Dragan Katanić) | File:Dragan Katanic.JPG | Wikimedia Commons contributor | CC BY-SA 3.0 |
 | `gfx/interface/ms98_politics/icons/ms98_adv_YUG_vladimir_lazarevic.png` | 弗拉基米尔·拉扎雷维奇 (Vladimir Lazarević) | File:V. Lazarevic.jpg | Zlatan Behrami | CC BY-SA 4.0 |
 | `gfx/interface/ms98_politics/icons/ms98_adv_YUG_bozidar_delic.png` | 博日达尔·代利奇 (Božidar Delić) | File:General Božidar Delić (cropped).jpg | Armed Forces of Serbia and Montenegro . Present copyright owner: Serbian Armed F | CC BY 3.0 |
+
+## Tech Tree Real-Photo Overhaul — Batch 1: Armor (ms98_armor_y2k, 43 icons)
+
+| Path | Tech | Wikimedia File | Author | License |
+| --- | --- | --- | --- | --- |
+| `gfx/interface/technologies/ms98_armor_y2k/arm_c3_super_proto.png` | 验证型第四代超作战坦克 | File:Rheinmetall kf51 dynamisch hohe aufloesung 1XII0825.jpg | Rheinmetall Defence | CC BY-SA 4.0 |
+| `gfx/interface/technologies/ms98_armor_y2k/arm_c6_super_mbt.png` | 第四代超作战坦克 | File:T-14 prototype from above.JPG | Boevaya mashina | CC BY-SA 4.0 |
+| `gfx/interface/technologies/ms98_armor_y2k/arm_e12_lt_gen4.png` | 第四代轻型作战坦克 | File:CV9040 3.jpg | Photo taken by BS from P18 in 2005, and therefore free to use. | CC BY-SA 2.5 |
+| `gfx/interface/technologies/ms98_armor_y2k/arm_2_cold_war_prod.png` | 冷战生产技术 | File:Bridge Layer Tank on Ajeya manufactured by Heavy Vehicles Factory (HVF) of Ordnance Factory Board.jpg | Ministry of Defence | CC BY-SA 4.0 |
+| `gfx/interface/technologies/ms98_armor_y2k/arm_a2_adv_prot.png` | 进阶主战坦克防护 | File:USMC M60A1 with Explosive Reactive Armor.jpg | JOCS Theresa L. Dunn, USN | Public domain |
+| `gfx/interface/technologies/ms98_armor_y2k/arm_a4_excellent_fcs.png` | 优秀火控 | File:The Abrams Integrated Display and Targeting System, or AIDATS,.jpg | USMC Courtesy Photo | Public domain |
+| `gfx/interface/technologies/ms98_armor_y2k/arm_a5_aps.png` | 主动防御系统 | File:Merkava Mk III tank.jpg | Staselnik | CC BY-SA 3.0 |
+| `gfx/interface/technologies/ms98_armor_y2k/arm_a6_gen3_engine.png` | 第三代主战坦克发动机 | File:Leopard2 Triebwerk.jpg | Sonaz | CC BY-SA 2.0 de |
+| `gfx/interface/technologies/ms98_armor_y2k/arm_b1_hybrid_powerpack.png` | 柴油电混引擎 | File:AGT1500 engine and M1 tank.JPEG | SGT PAUL L. ANSTINE II, USMC | Public domain |
+| `gfx/interface/technologies/ms98_armor_y2k/arm_b2_unmanned_net.png` | 无人作战平台网络 | File:Боевой многофункциональный робототехнический комплекс Уран-9 - Международного военно-технического форума АРМИЯ-2016 01.jpg | Vitaly V. Kuzmin | CC BY-SA 4.0 |
+| `gfx/interface/technologies/ms98_armor_y2k/arm_b3_aesa_radar.png` | 四面相控车载雷达 | File:ANTPQ-53.png | A proietti | CC BY-SA 4.0 |
+| `gfx/interface/technologies/ms98_armor_y2k/arm_b5_unmanned_turret.png` | 无人炮塔 | File:M113 with UT-25 Turret - Side View @ 2018 Kalayaan Parade.jpg | Rhk111 | CC BY-SA 4.0 |
+| `gfx/interface/technologies/ms98_armor_y2k/arm_b6_adv_aps.png` | 高阶主动拦截系统 | File:Arena on T-80UM-1 at Omsk.png | Ron Dritlein of TACOM | Public domain |
+| `gfx/interface/technologies/ms98_armor_y2k/arm_c1_ap_boost.png` | 全面提升穿甲模块 | File:U.S Army M1 Abrams 105 mm rounds laid out Desert Shield.jpg | Sgt. Brian Cumper | Public domain |
+| `gfx/interface/technologies/ms98_armor_y2k/arm_c2_super_armor.png` | 绝对重优势装甲 | File:Leopard 2A7.jpg | Reise Reise | CC BY-SA 4.0 |
+| `gfx/interface/technologies/ms98_armor_y2k/arm_c4_130mm_gun.png` | 130毫米滑膛炮 | File:The 120mm smooth bore tank gun, looking down the barrel. MOD 45146594.jpg | Graeme Main | OGL v1.0 |
+| `gfx/interface/technologies/ms98_armor_y2k/arm_c5_loitering.png` | 巡飞弹坦克作战模块 | File:Switchblade 300 launch.jpg | U.S. Army AMRDEC Public Affairs | Public domain |
+| `gfx/interface/technologies/ms98_armor_y2k/arm_d1_optical_rf.png` | 光学测距 | File:US Army M60 tank in German village.jpg | SSGT Bob Simons, U.S. Army photo 330-CFD-DF-ST-99-04890 | Public domain |
+| `gfx/interface/technologies/ms98_armor_y2k/arm_d2_inject_fcs.png` | 注入型火控 | File:M1 abrams loading the main gun.jpg | Wikimedia Commons contributor | Public domain |
+| `gfx/interface/technologies/ms98_armor_y2k/arm_d3_laser_rf.png` | 激光测距 | File:M1A2 Abrams Thermal Sight.jpg | Sgt. Devin Klecan | Public domain |
+| `gfx/interface/technologies/ms98_armor_y2k/arm_d4_director_fcs.png` | 指挥仪级火控 | File:Hensoldt PERI R17 A3 Bad Frankenhausen 2024.JPG | Boevaya mashina | CC BY-SA 3.0 de |
+| `gfx/interface/technologies/ms98_armor_y2k/arm_d5_modern_fcs.png` | 现代化坦克主控系统 | File:A screen capture depicts a combat situation in a digital world during a command post exercise inside the Joint Multinational Simulations Center at Joint Multinational Training Command's Camp Aachen in 120223-A-RT793-109.jpg | Michael Beaton | Public domain |
+| `gfx/interface/technologies/ms98_armor_y2k/arm_e1_lt_multirole.png` | 多用途轻坦 | File:M551 Sheridan, Joint Readiness Training Center.JPEG | Raymond Barnard | Public domain |
+| `gfx/interface/technologies/ms98_armor_y2k/arm_e2_lt_applied.png` | 轻型坦克应用化 | File:Iranian FV101 Scorpion light tanks 1980s.jpg | Unknown author Unknown author | GFDL |
+| `gfx/interface/technologies/ms98_armor_y2k/arm_e4_lt_reliability.png` | 轻型可靠化挂件 | File:A Co 2-34 Armored Regiment performs vehicle maintenaince (7084613).jpg | U.S. Army National Guard photo by Spc. Hedil Hernandez | Public domain |
+| `gfx/interface/technologies/ms98_armor_y2k/arm_e5_lt_special_armor.png` | 轻型特化装甲 | File:172nd Stryker Brigade in Mosul.jpg | USAF | Public domain |
+| `gfx/interface/technologies/ms98_armor_y2k/arm_e6_lt_fast_engine.png` | 高速轻型引擎 | File:Crews Conduct Maintenance Operation (7031287).jpg | U.S. Army photo by Sgt. Eliezer Melendez | Public domain |
+| `gfx/interface/technologies/ms98_armor_y2k/arm_e8_lt_terrain_boost.png` | 轻型坦克地形增强 | File:Canadian, New Zealand soldiers train with 1st Tank Battalion during Exercise Dawn Blitz 130620-M-XZ121-312.jpg | Sgt. Jacob Harrer | Public domain |
+| `gfx/interface/technologies/ms98_armor_y2k/arm_e10_lt_boost_engine.png` | 加速型轻坦引擎 | File:Teledyne Continental High Performance M60 Tank prototype.jpg | STAFF Sergeant Lloyd H. Cole | Public domain |
+| `gfx/interface/technologies/ms98_armor_y2k/arm_e11_lt_allterrain.png` | 全地形作战轻坦 | File:Hägglunds BvS10.jpg | joost j. bakker | CC BY 2.0 |
+| `gfx/interface/technologies/ms98_armor_y2k/arm_e13_lt_unmanned_turret.png` | 轻型无人炮塔 | File:M1296 Stryker Dragoon 190426-A-HE359-0014.jpg | Gertrud Zach | Public domain |
+| `gfx/interface/technologies/ms98_armor_y2k/arm_f1_mfg.png` | 初级坦克生产工艺 | File:POURING SAND CASTINGS AT THE FORD FOUNDRY IN DEARBORN - NARA - 549693.jpg | Joe Clark | Public domain |
+| `gfx/interface/technologies/ms98_armor_y2k/arm_f2_mfg.png` | 高精度焊接生产工艺 | File:FANUC 6-axis welding robots.jpg | Phasmatisnox | CC BY 3.0 |
+| `gfx/interface/technologies/ms98_armor_y2k/arm_f3_mfg.png` | 车身一体封装工艺 | File:23 0071298 Convair Negative Image - General Dynamics F-111 external tank production line at plant 19 building three 01-08-1969 (54235945336).jpg | San Diego Air &amp; Space Museum Archives | Public domain |
+| `gfx/interface/technologies/ms98_armor_y2k/arm_f4_mfg.png` | 模块化复合生产工艺 | File:1st AD Soldiers and Australian contractors team up to repair M1A2 Abrams tank (7944792).jpg | U.S. Army photo by Pfc. Samarion Hicks | Public domain |
+| `gfx/interface/technologies/ms98_armor_y2k/arm_f5_mfg.png` | 精密加工生产工艺 | File:Aluminum and steel parts made with CNC milling machine in NideloK.png | NideloK | CC0 |
+| `gfx/interface/technologies/ms98_armor_y2k/arm_f6_mfg.png` | 激光加工生产工艺 | File:CNC Laser Cutting Machine.jpg | S zillayali | CC BY 3.0 |
+| `gfx/interface/technologies/ms98_armor_y2k/arm_f7_mfg.png` | 数字孪生工艺 | File:Hemsö fortress museum - radar screen and terminal.jpg | Alexandar Vujadinovic | CC BY-SA 4.0 |
+| `gfx/interface/technologies/ms98_armor_y2k/arm_f8_mfg.png` | 结构及共型一体工艺 | File:Soviet T-64.JPEG | Author unknown | Public domain |
+| `gfx/interface/technologies/ms98_armor_y2k/arm_f9_mfg.png` | 全面技术应用工艺 | File:KUKA industrial robotic arm performing "The Beach" by Roy Nachum - 06.jpg | Oleg Yunakov | CC BY-SA 4.0 |
+| `gfx/interface/technologies/ms98_armor_y2k/arm_g4_shield.png` | 装甲防御强化 | File:Leopard 2A6 Ps 274-237 Lippujuhlan päivän 2017 kalustoesittely 3.JPG | MKFI | Public domain |
+| `gfx/interface/technologies/ms98_armor_y2k/arm_g5_eff_usage.png` | 高效装甲运用 | File:Iraqi Army Soldiers learn how to operate, maintain M1A1 tanks Image 5 of 5.jpg | DVIDSHUB | CC BY 2.0 |
+| `gfx/interface/technologies/ms98_armor_y2k/arm_g6_terrain_exp.png` | 装甲地形经验 | File:Merkava Mk III during a display in the Golan Heights.jpg | שי אבידן | CC BY-SA 4.0 |

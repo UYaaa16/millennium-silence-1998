@@ -1,0 +1,77 @@
+# ==============================================================================
+# Millennium Silence 1998 - NATO story chain helpers (ms98_nato_story.*)
+# ==============================================================================
+
+# War1 is over and NATO did not collapse: split by cohesion, once.
+#   >=50 rebuilt (ms98_nato_story.12) · <50 European army leaves (ms98_nato_story.13)
+# The <30 collapse is handled by ms98_schedule_nato_collapse_stage1 / eval_tiers.
+ms98_nato_war1_end_split = {
+	if = {
+		limit = {
+			has_global_flag = ms98_war1_ended
+			NOT = { has_global_flag = ms98_nato_war1_split_fired }
+			NOT = { has_global_flag = ms98_nato_collapse_s1_scheduled }
+			NOT = { has_global_flag = ms98_multiplayer_nato_dissolved }
+			NOT = { has_global_flag = ms98_nato_totally_collapsed }
+		}
+		set_global_flag = ms98_nato_war1_split_fired
+		if = {
+			limit = { check_variable = { global.ms98_nato_cohesion > 49 } }
+			news_event = { id = ms98_nato_story.12 days = 7 }
+		}
+		else = {
+			ms98_nato_euro_army_split = yes
+			news_event = { id = ms98_nato_story.13 days = 7 }
+		}
+	}
+}
+
+# ENG/FRA/GER/ITA leave the US faction; France founds the European defence union.
+ms98_nato_euro_army_split = {
+	set_global_flag = ms98_euro_army_formed
+	every_country = {
+		limit = {
+			OR = {
+				tag = ENG
+				tag = FRA
+				tag = GER
+				tag = ITA
+			}
+			is_in_faction_with = USA
+			NOT = { has_war_with = PRC }
+		}
+		leave_faction = yes
+		clr_country_flag = ms98_nato_stance_integrated
+		clr_country_flag = ms98_nato_stance_limited
+		set_country_flag = ms98_nato_stance_out
+		if = {
+			limit = { has_idea = ms98_nato_united_command_idea }
+			remove_ideas = ms98_nato_united_command_idea
+		}
+	}
+	if = {
+		limit = {
+			country_exists = FRA
+			FRA = {
+				is_in_faction = no
+				is_subject = no
+			}
+		}
+		FRA = {
+			create_faction = ms98_euro_army
+			every_country = {
+				limit = {
+					OR = {
+						tag = ENG
+						tag = GER
+						tag = ITA
+					}
+					is_in_faction = no
+					is_subject = no
+					NOT = { has_war_with = FRA }
+				}
+				FRA = { add_to_faction = PREV }
+			}
+		}
+	}
+}

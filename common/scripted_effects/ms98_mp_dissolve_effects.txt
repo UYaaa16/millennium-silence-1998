@@ -1,0 +1,105 @@
+# ==============================================================================
+# Millennium Silence 1998 - 「中美对决」 rule: dissolve NATO at game start.
+# Moved verbatim from the old multiplayer-mode decision; now fired by
+# common/on_actions/ms98_nato_cohesion_on_actions.txt under ms98_rule_prc_vs_usa.
+# ==============================================================================
+
+ms98_mp_dissolve_nato = {
+	set_global_flag = ms98_multiplayer_mode_enabled
+	set_global_flag = ms98_multiplayer_nato_dissolved
+	hidden_effect = {
+		set_global_flag = ms98_nato_wave1_fired
+		set_global_flag = ms98_nato_wave2_fired
+		set_global_flag = ms98_nato_wave3_fired
+		set_global_flag = ms98_nato_wave4_fired
+		set_global_flag = ms98_nato_wave5_fired
+		set_global_flag = ms98_nato_wave6_fired
+		if = {
+			limit = {
+				country_exists = USA
+				USA = { is_in_faction = yes }
+			}
+			every_country = {
+				limit = {
+					NOT = { tag = USA }
+					is_in_faction_with = USA
+				}
+				set_country_flag = ms98_mp_ex_nato_member
+			}
+			if = {
+				limit = { USA = { is_faction_leader = yes } }
+				every_country = {
+					limit = {
+						NOT = { tag = USA }
+						is_in_faction_with = USA
+					}
+					leave_faction = yes
+				}
+				USA = { dismantle_faction = yes }
+			}
+			else = {
+				random_country = {
+					limit = {
+						is_in_faction_with = USA
+						is_faction_leader = yes
+					}
+					save_event_target_as = ms98_mp_nato_leader
+				}
+				every_country = {
+					limit = {
+						is_in_faction_with = USA
+						NOT = { tag = event_target:ms98_mp_nato_leader }
+					}
+					leave_faction = yes
+				}
+				event_target:ms98_mp_nato_leader = {
+					dismantle_faction = yes
+				}
+			}
+		}
+		if = {
+			limit = {
+				country_exists = USA
+				country_exists = PRC
+				USA = { has_war_with = PRC }
+			}
+			every_country = {
+				limit = {
+					has_country_flag = ms98_mp_ex_nato_member
+					has_war_with = PRC
+				}
+				white_peace = PRC
+			}
+		}
+		every_country = {
+			limit = { has_country_flag = ms98_mp_ex_nato_member }
+			clr_country_flag = ms98_mp_ex_nato_member
+		}
+		every_country = {
+			limit = { is_ai = yes }
+			set_rule = {
+				can_join_factions = yes
+				can_create_factions = no
+			}
+		}
+		every_country = {
+			limit = { is_ai = no }
+			set_rule = {
+				can_create_factions = yes
+				can_join_factions = yes
+			}
+			if = {
+				limit = { date > 2000.12.31 }
+				set_global_flag = ms98_mp_2001_wargoal_unlocked
+				add_ideas = ms98_mp_post2001_wargoal_unlocked_idea
+				set_rule = {
+					can_only_justify_war_on_threat_country = no
+					can_declare_war_on_same_ideology = yes
+				}
+			}
+			else = {
+				add_ideas = ms98_mp_pre2001_wargoal_lock_idea
+			}
+		}
+	}
+}

@@ -1,0 +1,54 @@
+# NATO cohesion panel: decision-category banner + floating main window.
+scripted_gui = {
+	ms98_nato_cohesion_cat_ui = {
+		context_type = decision_category
+		window_name = "ms98_nato_cohesion_cat_window"
+
+		effects = {
+			ms98_nato_cat_open_btn_click = {
+				if = {
+					limit = { has_country_flag = ms98_nato_panel_open }
+					clr_country_flag = ms98_nato_panel_open
+				}
+				else = {
+					set_country_flag = ms98_nato_panel_open
+				}
+			}
+		}
+	}
+
+	ms98_nato_cohesion_main_gui = {
+		context_type = player_context
+		window_name = "ms98_nato_cohesion_main_window"
+
+		visible = {
+			has_country_flag = ms98_nato_panel_open
+			has_global_flag = ms98_nato_cohesion_initialised
+			NOT = { has_global_flag = ms98_multiplayer_nato_dissolved }
+			NOT = { has_global_flag = ms98_nato_totally_collapsed }
+		}
+
+		dynamic_lists = {
+			ms98_nato_member_grid = {
+				array = global.ms98_nato_members
+				entry_container = ms98_nato_member_row
+				change_scope = yes
+			}
+		}
+
+		properties = {
+			ms98_nato_tier_bar = {
+				frame = global.ms98_nato_cohesion_frame
+			}
+			ms98_nato_row_flag = {
+				image = "[This.GetFlag]"
+			}
+		}
+
+		effects = {
+			ms98_nato_main_close_btn_click = {
+				clr_country_flag = ms98_nato_panel_open
+			}
+		}
+	}
+}

@@ -525,6 +525,35 @@ ms98_fsbj_declare_nato_war = {
 			}
 		}
 	}
+	# Article 5 vote (ms98_nato_art5.1): a member that never voted counts as integrated;
+	# limited / out members leave the faction before the war so they are not dragged in.
+	every_country = {
+		limit = {
+			is_in_faction_with = USA
+			NOT = { tag = USA }
+			NOT = { has_country_flag = ms98_nato_stance_limited }
+			NOT = { has_country_flag = ms98_nato_stance_out }
+		}
+		set_country_flag = ms98_nato_stance_integrated
+	}
+	every_country = {
+		limit = {
+			is_in_faction_with = USA
+			NOT = { tag = USA }
+			OR = {
+				has_country_flag = ms98_nato_stance_limited
+				has_country_flag = ms98_nato_stance_out
+			}
+		}
+		leave_faction = yes
+		if = {
+			limit = {
+				has_country_flag = ms98_nato_stance_limited
+				country_exists = USA
+			}
+			give_military_access = USA
+		}
+	}
 	if = {
 		limit = {
 			country_exists = USA
@@ -551,6 +580,8 @@ ms98_fsbj_declare_nato_war = {
 					is_in_faction_with = USA
 					NOT = { tag = USA }
 					NOT = { has_war_with = PRC }
+					NOT = { has_country_flag = ms98_nato_stance_limited }
+					NOT = { has_country_flag = ms98_nato_stance_out }
 				}
 				add_to_war = {
 					targeted_alliance = USA

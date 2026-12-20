@@ -483,7 +483,10 @@ focus_tree = {
 		allow_branch = {
 			OR = {
 				has_global_flag = ms98_fsbj_act2_started
-				has_completed_focus = PRK_ms98_yalu_defense_pact
+				AND = {
+					has_global_flag = ms98_multiplayer_mode_enabled
+					has_completed_focus = PRK_ms98_yalu_defense_pact
+				}
 			}
 		}
 		x = 11
@@ -674,8 +677,13 @@ focus_tree = {
 		allow_branch = {
 			OR = {
 				has_global_flag = ms98_war1_ended
-				has_completed_focus = PRK_ms98_p2_rail_logistics_hardened
-				has_completed_focus = PRK_ms98_p2_all_korea_reckoning
+				AND = {
+					has_global_flag = ms98_multiplayer_mode_enabled
+					OR = {
+						has_completed_focus = PRK_ms98_p2_rail_logistics_hardened
+						has_completed_focus = PRK_ms98_p2_all_korea_reckoning
+					}
+				}
 			}
 		}
 		x = 11
