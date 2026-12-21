@@ -2,6 +2,7 @@
 
 division_template = {
 	name = "北约重装机械化师"
+	division_names_group = USA_INF_01
 	regiments = {
 		mechanized = { x = 0 y = 0 }
 		mechanized = { x = 0 y = 1 }
@@ -28,6 +29,7 @@ division_template = {
 
 division_template = {
 	name = "北约装甲师"
+	division_names_group = USA_ARM_01
 	regiments = {
 		medium_armor = { x = 0 y = 0 }
 		medium_armor = { x = 0 y = 1 }
@@ -52,6 +54,7 @@ division_template = {
 
 division_template = {
 	name = "北约步兵师"
+	division_names_group = USA_INF_01
 	regiments = {
 		infantry = { x = 0 y = 0 }
 		infantry = { x = 0 y = 1 }
@@ -75,6 +78,7 @@ division_template = {
 
 division_template = {
 	name = "北约摩托化步兵旅"
+	division_names_group = USA_INF_01
 	regiments = {
 		motorized = { x = 0 y = 0 }
 		motorized = { x = 0 y = 1 }
@@ -91,6 +95,7 @@ division_template = {
 
 division_template = {
 	name = "北约空降突击师"
+	division_names_group = USA_PAR_01
 	regiments = {
 		paratrooper = { x = 0 y = 0 }
 		paratrooper = { x = 0 y = 1 }
@@ -111,6 +116,7 @@ division_template = {
 
 division_template = {
 	name = "北约海军陆战旅"
+	division_names_group = USA_MAR_01
 	regiments = {
 		marine = { x = 0 y = 0 }
 		marine = { x = 0 y = 1 }
@@ -131,6 +137,7 @@ division_template = {
 
 division_template = {
 	name = "北约山地步兵旅"
+	division_names_group = USA_MNT_01
 	regiments = {
 		mountaineers = { x = 0 y = 0 }
 		mountaineers = { x = 0 y = 1 }
@@ -213,28 +220,39 @@ instant_effect = {
 	add_equipment_to_stockpile = { type = mechanized_equipment_1 amount = 5225 producer = USA }
 	if = { limit = { has_dlc = "No Step Back" } add_equipment_to_stockpile = { type = medium_tank_chassis_2 variant_name = "M1A2 SEP 艾布拉姆斯" amount = 2475 producer = USA } }
 	else = { add_equipment_to_stockpile = { type = medium_tank_equipment_1 amount = 2475 producer = USA } }
-	add_equipment_production = { equipment = { type = infantry_equipment_0 creator = "USA" } requested_factories = 16 progress = 0.55 efficiency = 70 industrial_manufacturer = mio:USA_springfield_armory_organization }
-	add_equipment_production = { equipment = { type = support_equipment_1 creator = "USA" } requested_factories = 9 progress = 0.50 efficiency = 65 industrial_manufacturer = mio:USA_baldwin_locomotive_works_organization }
-	add_equipment_production = { equipment = { type = artillery_equipment_1 creator = "USA" } requested_factories = 9 progress = 0.45 efficiency = 60 industrial_manufacturer = mio:USA_rock_island_arsenal_organization }
-	add_equipment_production = { equipment = { type = anti_air_equipment_1 creator = "USA" } requested_factories = 4 progress = 0.45 efficiency = 60 industrial_manufacturer = mio:USA_rock_island_arsenal_organization }
-	add_equipment_production = { equipment = { type = motorized_equipment_1 creator = "USA" } requested_factories = 6 progress = 0.55 efficiency = 65 industrial_manufacturer = mio:USA_ford_motor_company_organization }
-	add_equipment_production = { equipment = { type = motorized_equipment_1 creator = "USA" } requested_factories = 12 progress = 0.45 efficiency = 55 industrial_manufacturer = mio:USA_ford_motor_company_organization }
+	### 1998 开局军工生产线（满载分配：25座军工厂） ###
+	add_equipment_production = { equipment = { type = infantry_equipment_0 creator = "USA" } requested_factories = 4 progress = 0.65 efficiency = 75 industrial_manufacturer = mio:USA_springfield_armory_organization }
+	add_equipment_production = { equipment = { type = support_equipment_1 creator = "USA" } requested_factories = 2 progress = 0.60 efficiency = 70 industrial_manufacturer = mio:USA_baldwin_locomotive_works_organization }
+	add_equipment_production = { equipment = { type = artillery_equipment_1 creator = "USA" } requested_factories = 2 progress = 0.55 efficiency = 65 industrial_manufacturer = mio:USA_rock_island_arsenal_organization }
+	add_equipment_production = { equipment = { type = anti_air_equipment_1 creator = "USA" } requested_factories = 1 progress = 0.50 efficiency = 60 industrial_manufacturer = mio:USA_rock_island_arsenal_organization }
+	add_equipment_production = { equipment = { type = motorized_equipment_1 creator = "USA" } requested_factories = 2 progress = 0.55 efficiency = 65 industrial_manufacturer = mio:USA_ford_motor_company_organization }
+	add_equipment_production = { equipment = { type = mechanized_equipment_1 creator = "USA" } requested_factories = 2 progress = 0.50 efficiency = 60 industrial_manufacturer = mio:USA_ford_motor_company_organization }
 	if = {
 		limit = { has_dlc = "No Step Back" }
-		add_equipment_production = { equipment = { type = medium_tank_chassis_2 creator = "USA" version_name = "M1A2 SEP 艾布拉姆斯" } requested_factories = 12 progress = 0.45 efficiency = 55 industrial_manufacturer = mio:USA_army_ordnance_department_organization }
+		add_equipment_production = { equipment = { type = medium_tank_chassis_2 creator = "USA" version_name = "M1A2 SEP 艾布拉姆斯" } requested_factories = 4 progress = 0.50 efficiency = 60 industrial_manufacturer = mio:USA_army_ordnance_department_organization }
 	}
 	else = {
-		add_equipment_production = { equipment = { type = medium_tank_equipment_1 creator = "USA" } requested_factories = 12 progress = 0.45 efficiency = 55 industrial_manufacturer = mio:USA_army_ordnance_department_organization }
+		add_equipment_production = { equipment = { type = medium_tank_equipment_1 creator = "USA" } requested_factories = 4 progress = 0.50 efficiency = 60 industrial_manufacturer = mio:USA_army_ordnance_department_organization }
 	}
 	if = {
 		limit = { has_dlc = "By Blood Alone" }
-		add_equipment_production = { equipment = { type = small_plane_airframe_1 creator = "USA" version_name = "F-15C 鹰" } requested_factories = 10 progress = 0.50 efficiency = 60 industrial_manufacturer = mio:USA_north_american_aviation_organization }
-		add_equipment_production = { equipment = { type = cv_small_plane_airframe_1 creator = "USA" version_name = "F/A-18C 大黄蜂" } requested_factories = 8 progress = 0.50 efficiency = 60 industrial_manufacturer = mio:USA_grumman_organization }
-		add_equipment_production = { equipment = { type = medium_plane_airframe_1 creator = "USA" version_name = "F-15E 攻击鹰" } requested_factories = 8 progress = 0.45 efficiency = 55 industrial_manufacturer = mio:USA_lockheed_organization }
+		add_equipment_production = { equipment = { type = small_plane_airframe_1 creator = "USA" version_name = "F-15C 鹰" } requested_factories = 3 progress = 0.55 efficiency = 65 industrial_manufacturer = mio:USA_north_american_aviation_organization }
 	}
 	else = {
-		add_equipment_production = { equipment = { type = fighter_equipment_1 creator = "USA" } requested_factories = 10 progress = 0.50 efficiency = 60 industrial_manufacturer = mio:USA_north_american_aviation_organization }
-		add_equipment_production = { equipment = { type = cv_fighter_equipment_2 creator = "USA" } requested_factories = 8 progress = 0.50 efficiency = 60 industrial_manufacturer = mio:USA_grumman_organization }
-		add_equipment_production = { equipment = { type = tac_bomber_equipment_1 creator = "USA" } requested_factories = 8 progress = 0.45 efficiency = 55 industrial_manufacturer = mio:USA_lockheed_organization }
+		add_equipment_production = { equipment = { type = fighter_equipment_1 creator = "USA" } requested_factories = 3 progress = 0.55 efficiency = 65 industrial_manufacturer = mio:USA_north_american_aviation_organization }
+	}
+	if = {
+		limit = { has_dlc = "By Blood Alone" }
+		add_equipment_production = { equipment = { type = cv_small_plane_airframe_1 creator = "USA" version_name = "F/A-18C 大黄蜂" } requested_factories = 3 progress = 0.50 efficiency = 60 industrial_manufacturer = mio:USA_grumman_organization }
+	}
+	else = {
+		add_equipment_production = { equipment = { type = cv_fighter_equipment_1 creator = "USA" } requested_factories = 3 progress = 0.50 efficiency = 60 industrial_manufacturer = mio:USA_grumman_organization }
+	}
+	if = {
+		limit = { has_dlc = "By Blood Alone" }
+		add_equipment_production = { equipment = { type = medium_plane_airframe_1 creator = "USA" version_name = "F-15E 攻击鹰" } requested_factories = 2 progress = 0.45 efficiency = 55 industrial_manufacturer = mio:USA_lockheed_organization }
+	}
+	else = {
+		add_equipment_production = { equipment = { type = tac_bomber_equipment_1 creator = "USA" } requested_factories = 2 progress = 0.45 efficiency = 55 industrial_manufacturer = mio:USA_lockheed_organization }
 	}
 }

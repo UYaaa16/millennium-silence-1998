@@ -7,6 +7,7 @@ set_war_support = 0.11
 set_convoys = 20
 
 set_technology = {
+	basic_train = 1
 	ms98_pla_mod_interwar_antiair = 1
 	ms98_pla_mod_interwar_antiair_or_interwar_antitank = 1
 	infantry_weapons = 1
@@ -36,3 +37,97 @@ recruit_character = ms98_LAO_khamtai_siphandon
 complete_special_project = {
 	project = sp:sp_air_radar
 }
+
+# === MS98 1998 ASIA OOB & VARIANTS START ===
+oob = "LAO_1998"
+if = {
+	limit = { has_dlc = "By Blood Alone" }
+	set_air_oob = "LAO_1998_air_bba"
+}
+if = {
+	limit = { NOT = { has_dlc = "By Blood Alone" } }
+	set_air_oob = "LAO_1998_air_legacy"
+}
+set_technology = {
+	infantry_weapons = 1
+	infantry_weapons2 = 1
+	support_weapons = 1
+	tech_support = 1
+	tech_engineers = 1
+	tech_recon = 1
+	tech_logistics_company = 1
+	tech_signal_company = 1
+	tech_trucks = 1
+	motorised_infantry = 1
+	gw_artillery = 1
+	interwar_artillery = 1
+	artillery1 = 1
+	interwar_antiair = 1
+	interwar_antitank = 1
+	electronic_mechanical_engineering = 1
+	radio = 1
+	basic_train = 1
+	ms98_pla_mod_aa_lmg = 1
+	ms98_pla_mod_aa_hmg = 1
+	ms98_pla_mod_aa_cannon_1 = 1
+	ms98_pla_mod_early_bombs = 1
+	ms98_pla_mod_air_torpedoe_1 = 1
+	ms98_pla_mod_radio = 1
+	ms98_pla_mod_improved_radio = 1
+	ms98_pla_mod_engines_2 = 1
+	ms98_pla_mod_basic_light_battery = 1
+	ms98_pla_mod_interwar_antiair = 1
+	ms98_pla_mod_basic_battery = 1
+	ms98_pla_mod_basic_heavy_battery = 1
+	ms98_pla_mod_improved_ship_torpedo_launcher = 1
+	ms98_pla_mod_antitank1_or_artillery1 = 1
+	ms98_pla_mod_interwar_antiair_or_interwar_antitank = 1
+	ms98_pla_mod_gwtank_chassis = 1
+	tech_mountaineers = 1
+}
+if = {
+	limit = { has_dlc = "By Blood Alone" }
+	set_technology = {
+		bba_early_transport_plane = 1
+		iw_small_airframe = 1
+		iw_medium_airframe = 1
+		iw_large_airframe = 1
+		ms98_air_p1_var_sweep = 1
+		early_bombs = 1
+		air_torpedoe_1 = 1
+		aa_lmg = 1
+		engines_1 = 1
+		aircraft_construction = 1
+		survivability_studies = 1
+	}
+	create_equipment_variant = {
+		name = "MiG-21PFM 战斗机"
+		type = small_plane_airframe_0
+		modules = {
+			fixed_main_weapon_slot = aircraft_cannon_1_2x
+			fixed_auxiliary_weapon_slot_1 = heavy_mg_2x
+			engine_type_slot = engine_1_1x
+			special_type_slot_1 = drop_tanks
+			special_type_slot_2 = radio_navigation_1
+			aerodynamics_type_slot = ms98_aero_variable_sweep
+		}
+	}
+}
+if = {
+	limit = { NOT = { has_dlc = "By Blood Alone" } }
+	set_technology = {
+		early_transport_plane = 1
+		early_fighter = 1
+		cv_early_fighter = 1
+		fighter1 = 1
+		cv_fighter1 = 1
+		CAS1 = 1
+		early_bomber = 1
+		tactical_bomber1 = 1
+		strategic_bomber1 = 1
+	}
+}
+add_equipment_to_stockpile = { type = infantry_equipment_2 amount = 1400 producer = LAO }
+add_equipment_to_stockpile = { type = artillery_equipment_2 amount = 96 producer = LAO }
+add_equipment_to_stockpile = { type = support_equipment_1 amount = 160 producer = LAO }
+# === MS98 1998 ASIA OOB & VARIANTS END ===

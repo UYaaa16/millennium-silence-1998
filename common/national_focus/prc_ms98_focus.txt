@@ -853,6 +853,7 @@ focus_tree = {
 			}
 			if = {
 				limit = {
+					has_global_flag = ms98_war1_ended
 					country_exists = CHI
 					NOT = { owns_state = 524 }
 					NOT = { is_in_faction_with = CHI }
@@ -897,6 +898,7 @@ focus_tree = {
 			}
 			if = {
 				limit = {
+					has_global_flag = ms98_war1_ended
 					country_exists = MON
 					NOT = { is_in_faction_with = MON }
 					NOT = { is_subject_of = MON }
@@ -1181,9 +1183,15 @@ focus_tree = {
 			add_war_support = 0.10
 			if = {
 				limit = {
+					has_global_flag = ms98_war1_ended
 					country_exists = RAJ
 					NOT = { is_in_faction_with = RAJ }
+					NOT = { has_subject = RAJ }
 					NOT = { is_subject_of = RAJ }
+					RAJ = {
+						NOT = { is_subject_of = PRC }
+						NOT = { has_government = communism }
+					}
 					NOT = { has_war_with = RAJ }
 				}
 				create_wargoal = { type = annex_everything target = RAJ }
@@ -1759,6 +1767,15 @@ focus_tree = {
 			add_war_support = 0.08
 			add_stability = 0.05
 			add_manpower = 25000
+		
+			add_ideas = ms98_prc_info_resilience_idea
+			add_tech_bonus = {
+				name = prc_info_resilience_radar
+				bonus = 0.75
+				uses = 1
+				category = radar_tech
+				category = electronics
+			}
 		}
 	}
 
@@ -2123,6 +2140,16 @@ focus_tree = {
 			army_experience = 35
 			navy_experience = 35
 			air_experience = 35
+		
+			add_ideas = ms98_prc_pacific_joint_cmd_idea
+			random_owned_controlled_state = {
+				limit = { is_core_of = PRC is_coastal = yes }
+				add_building_construction = { type = ms98_c4isr_node level = 1 instant_build = yes }
+			}
+			random_owned_controlled_state = {
+				limit = { is_core_of = PRC is_coastal = yes }
+				add_building_construction = { type = radar_station level = 2 instant_build = yes }
+			}
 		}
 	}
 
@@ -2179,6 +2206,18 @@ focus_tree = {
 			add_war_support = 0.10
 			add_command_power = 50
 			add_political_power = 100
+		
+			add_ideas = ms98_prc_pacific_trade_shield_idea
+			add_equipment_to_stockpile = { type = convoy amount = 200 }
+			random_owned_controlled_state = {
+				limit = { is_core_of = PRC is_coastal = yes }
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = dockyard level = 2 instant_build = yes }
+			}
+			random_owned_controlled_state = {
+				limit = { is_core_of = PRC is_coastal = yes free_building_slots = { building = ms98_free_trade_port size > 0 include_locked = no } }
+				add_building_construction = { type = ms98_free_trade_port level = 1 instant_build = yes }
+			}
 		}
 	}
 
@@ -2560,6 +2599,19 @@ focus_tree = {
 		completion_reward = {
 			add_political_power = 120
 			add_command_power = 50
+		
+			add_ideas = ms98_prc_sunlit_sky_idea
+			add_tech_bonus = {
+				name = prc_sunlit_sky_tech
+				bonus = 1.0
+				uses = 2
+				category = electronics
+				category = air_equipment
+			}
+			random_owned_controlled_state = {
+				limit = { is_core_of = PRC }
+				add_building_construction = { type = ms98_satellite_station level = 1 instant_build = yes }
+			}
 		}
 	}
 
@@ -2641,6 +2693,13 @@ focus_tree = {
 		completion_reward = {
 			add_stability = 0.10
 			add_political_power = 60
+		
+			add_ideas = ms98_prc_welfare_charter_idea
+			random_owned_controlled_state = {
+				limit = { is_core_of = PRC }
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
+			}
 		}
 	}
 
@@ -2704,6 +2763,13 @@ focus_tree = {
 		completion_reward = {
 			add_political_power = 90
 			add_war_support = 0.05
+		
+			add_ideas = ms98_prc_global_south_credit_idea
+			add_offsite_building = { type = industrial_complex level = 2 }
+			random_owned_controlled_state = {
+				limit = { is_core_of = PRC }
+				add_building_construction = { type = ms98_state_bank level = 1 instant_build = yes }
+			}
 		}
 	}
 
@@ -2827,6 +2893,14 @@ focus_tree = {
 			army_experience = 50
 			add_command_power = 35
 			add_war_support = 0.06
+		
+			add_ideas = ms98_prc_red_commissar_idea
+			add_doctrine_cost_reduction = {
+				name = prc_red_commissar_doc
+				cost_reduction = 0.50
+				uses = 1
+				category = land_doctrine
+			}
 		}
 	}
 
@@ -2889,6 +2963,13 @@ focus_tree = {
 			if = { limit = { country_exists = SOV NOT = { has_war_with = SOV } } SOV = { add_opinion_modifier = { target = PRC modifier = medium_increase } } }
 			add_political_power = 80
 			add_manpower = 150000
+		
+			add_ideas = ms98_prc_eurasian_front_idea
+			random_owned_controlled_state = {
+				limit = { is_core_of = PRC }
+				add_building_construction = { type = infrastructure level = 2 instant_build = yes }
+				add_building_construction = { type = ms98_hsr_hub level = 1 instant_build = yes }
+			}
 		}
 	}
 
@@ -2910,6 +2991,20 @@ focus_tree = {
 		completion_reward = {
 			add_manpower = 250000
 			navy_experience = 35
+		
+			add_ideas = ms98_prc_sea_lane_breakout_idea
+			add_equipment_to_stockpile = { type = convoy amount = 150 }
+			add_doctrine_cost_reduction = {
+				name = prc_sea_lane_doc
+				cost_reduction = 0.50
+				uses = 2
+				category = naval_doctrine
+			}
+			random_owned_controlled_state = {
+				limit = { is_core_of = PRC is_coastal = yes }
+				add_extra_state_shared_building_slots = 3
+				add_building_construction = { type = dockyard level = 3 instant_build = yes }
+			}
 		}
 	}
 
@@ -2993,6 +3088,14 @@ focus_tree = {
 		completion_reward = {
 			add_stability = 0.10
 			add_political_power = 120
+		
+			add_ideas = ms98_prc_new_order_without_hegemon_idea
+			random_owned_controlled_state = {
+				limit = { is_core_of = PRC }
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
+				add_building_construction = { type = ms98_economic_zone level = 1 instant_build = yes }
+			}
 		}
 	}
 
@@ -3040,6 +3143,9 @@ focus_tree = {
 		completion_reward = {
 			add_manpower = 300000
 			add_war_support = 0.10
+		
+			add_ideas = ms98_prc_iron_readiness_idea
+			add_equipment_to_stockpile = { type = infantry_equipment amount = 5000 producer = PRC }
 		}
 	}
 
@@ -3251,6 +3357,15 @@ focus_tree = {
 		completion_reward = {
 			army_experience = 50
 			add_manpower = 120000
+		
+			add_ideas = ms98_prc_amphibious_wargames_idea
+			add_tech_bonus = {
+				name = prc_joint_wargames_marine
+				bonus = 0.75
+				uses = 2
+				category = marine_tech
+				category = tp_tech
+			}
 		}
 	}
 
@@ -3294,6 +3409,12 @@ focus_tree = {
 		completion_reward = {
 			add_war_support = 0.08
 			add_command_power = 40
+		
+			add_ideas = ms98_prc_iron_command_idea
+			random_owned_controlled_state = {
+				limit = { is_core_of = PRC }
+				add_building_construction = { type = ms98_c4isr_node level = 1 instant_build = yes }
+			}
 		}
 	}
 
@@ -3340,6 +3461,25 @@ focus_tree = {
 			army_experience = 40
 			navy_experience = 40
 			add_command_power = 40
+		
+			add_doctrine_cost_reduction = {
+				name = prc_shatter_pacific_navdoc
+				cost_reduction = 0.50
+				uses = 1
+				category = naval_doctrine
+			}
+			add_doctrine_cost_reduction = {
+				name = prc_shatter_pacific_airdoc
+				cost_reduction = 0.50
+				uses = 1
+				category = air_doctrine
+			}
+			add_equipment_to_stockpile = { type = support_equipment amount = 800 producer = PRC }
+			random_owned_controlled_state = {
+				limit = { is_core_of = PRC is_coastal = yes }
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = dockyard level = 2 instant_build = yes }
+			}
 		}
 	}
 
@@ -3360,6 +3500,14 @@ focus_tree = {
 		completion_reward = {
 			add_stability = 0.08
 			add_political_power = 100
+		
+			add_ideas = ms98_prc_iron_peace_idea
+			random_owned_controlled_state = {
+				limit = { is_core_of = PRC }
+				add_extra_state_shared_building_slots = 3
+				add_building_construction = { type = industrial_complex level = 3 instant_build = yes }
+				add_building_construction = { type = ms98_economic_zone level = 1 instant_build = yes }
+			}
 		}
 	}
 
@@ -3382,6 +3530,13 @@ focus_tree = {
 			add_political_power = 150
 			add_stability = 0.08
 			add_war_support = 0.08
+		
+			add_ideas = ms98_prc_pacific_deterrence_idea
+			random_owned_controlled_state = {
+				limit = { is_core_of = PRC is_coastal = yes }
+				add_extra_state_shared_building_slots = 3
+				add_building_construction = { type = dockyard level = 3 instant_build = yes }
+			}
 		}
 	}
 
@@ -3427,6 +3582,13 @@ focus_tree = {
 			add_political_power = 80
 			add_stability = 0.05
 			add_war_support = 0.06
+		
+			add_ideas = ms98_prc_martial_law_idea
+			random_owned_controlled_state = {
+				limit = { is_core_of = PRC }
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = arms_factory level = 2 instant_build = yes }
+			}
 		}
 	}
 
@@ -3721,6 +3883,10 @@ focus_tree = {
 		completion_reward = {
 			add_war_support = 0.08
 			add_manpower = 120000
+		
+			add_ideas = ms98_prc_northern_infiltration_idea
+			add_equipment_to_stockpile = { type = infantry_equipment amount = 6000 producer = PRC }
+			add_equipment_to_stockpile = { type = support_equipment amount = 500 producer = PRC }
 		}
 	}
 
@@ -3849,6 +4015,14 @@ focus_tree = {
 				set_demilitarized_zone = no
 			}
 			}
+		
+			random_owned_controlled_state = {
+				limit = { is_core_of = PRC }
+				add_extra_state_shared_building_slots = 3
+				add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
+				add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+				add_building_construction = { type = ms98_hsr_hub level = 1 instant_build = yes }
+			}
 		}
 	}
 
@@ -3870,6 +4044,13 @@ focus_tree = {
 			add_political_power = 150
 			add_stability = 0.10
 			add_war_support = 0.10
+		
+			add_ideas = ms98_prc_black_shield_triumph_idea
+			random_owned_controlled_state = {
+				limit = { is_core_of = PRC }
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = arms_factory level = 2 instant_build = yes }
+			}
 		}
 	}
 
@@ -4666,6 +4847,14 @@ focus_tree = {
 			add_political_power = 100
 			add_war_support = 0.08
 			add_command_power = 35
+		
+			add_ideas = ms98_prc_dollar_counter_idea
+			random_owned_controlled_state = {
+				limit = { is_core_of = PRC }
+				add_building_construction = { type = ms98_state_bank level = 1 instant_build = yes }
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
+			}
 		}
 	}
 
@@ -4749,6 +4938,15 @@ focus_tree = {
 			army_experience = 50
 			air_experience = 50
 			add_political_power = 100
+		
+			add_ideas = ms98_prc_modern_parity_strike_idea
+			add_tech_bonus = {
+				name = prc_modern_parity_tech
+				bonus = 0.75
+				uses = 2
+				category = air_equipment
+				category = armor
+			}
 		}
 	}
 
@@ -6437,6 +6635,10 @@ focus_tree = {
 			add_war_support = 0.08
 			add_stability = 0.06
 			add_fuel = 60000
+		
+			add_timed_idea = { idea = ms98_prc_continental_lock_idea days = 365 }
+			add_equipment_to_stockpile = { type = motorized_equipment amount = 2000 producer = PRC }
+			add_equipment_to_stockpile = { type = artillery_equipment amount = 300 producer = PRC }
 		}
 	}
 
@@ -6460,6 +6662,14 @@ focus_tree = {
 			add_political_power = 200
 			add_stability = 0.10
 			add_war_support = 0.10
+		
+			add_ideas = ms98_prc_dawn_new_century_idea
+			random_owned_controlled_state = {
+				limit = { is_core_of = PRC }
+				add_extra_state_shared_building_slots = 3
+				add_building_construction = { type = industrial_complex level = 3 instant_build = yes }
+				add_building_construction = { type = ms98_data_center level = 1 instant_build = yes }
+			}
 		}
 	}
 
@@ -6646,6 +6856,14 @@ focus_tree = {
 			add_war_support = 0.10
 			add_political_power = 100
 			army_experience = 35
+		
+			add_timed_idea = { idea = ms98_prc_phoenix_reborn_idea days = 365 }
+			random_owned_controlled_state = {
+				limit = { is_core_of = PRC }
+				add_extra_state_shared_building_slots = 3
+				add_building_construction = { type = industrial_complex level = 3 instant_build = yes }
+				add_building_construction = { type = infrastructure level = 2 instant_build = yes }
+			}
 		}
 	}
 
@@ -6870,6 +7088,14 @@ focus_tree = {
 			add_stability = 0.05
 			add_manpower = 150000
 			add_political_power = 40
+		
+			add_ideas = ms98_prc_rural_tax_relief_idea
+			random_owned_controlled_state = {
+				limit = { is_core_of = PRC }
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+				add_building_construction = { type = ms98_tax_bureau level = 1 instant_build = yes }
+			}
 		}
 	}
 
@@ -6993,9 +7219,9 @@ focus_tree = {
 			if = {
 				limit = { controls_state = 322 }
 				322 = {
-					add_building_construction = { type = supply_node level = 1 instant_build = yes province = 20593 }
+					add_building_construction = { type = supply_node level = 1 instant_build = yes province = 9550 }
 				}
-				build_railway = { level = 2 build_only_on_allied = yes fallback = yes start_province = 5033 target_province = 20593 }
+				build_railway = { level = 2 build_only_on_allied = yes fallback = yes start_province = 5033 target_province = 9550 }
 			}
 			if = {
 				limit = { controls_state = 325 }
@@ -7217,6 +7443,20 @@ focus_tree = {
 				limit = { country_exists = UZB NOT = { has_war_with = PRC } }
 				UZB = { add_opinion_modifier = { target = PRC modifier = large_increase } }
 			}
+		
+			add_doctrine_cost_reduction = {
+				name = prc_shanghai_five_doc
+				cost_reduction = 0.50
+				uses = 1
+				category = land_doctrine
+			}
+			if = {
+				limit = { 617 = { is_owned_and_controlled_by = PRC } }
+				617 = {
+					add_building_construction = { type = infrastructure level = 2 instant_build = yes }
+					add_building_construction = { type = ms98_hsr_hub level = 1 instant_build = yes }
+				}
+			}
 		}
 	}
 
@@ -7238,6 +7478,16 @@ focus_tree = {
 			add_political_power = 65
 			if = { limit = { country_exists = VIN } VIN = { add_opinion_modifier = { target = PRC modifier = large_increase } } }
 			if = { limit = { country_exists = INS } INS = { add_opinion_modifier = { target = PRC modifier = large_increase } } }
+		
+			add_equipment_to_stockpile = { type = convoy amount = 100 }
+			random_owned_controlled_state = {
+				limit = { is_core_of = PRC is_coastal = yes free_building_slots = { building = ms98_free_trade_port size > 0 include_locked = no } }
+				add_building_construction = { type = ms98_free_trade_port level = 1 instant_build = yes }
+			}
+			random_owned_controlled_state = {
+				limit = { is_core_of = PRC }
+				add_building_construction = { type = ms98_state_bank level = 1 instant_build = yes }
+			}
 		}
 	}
 
@@ -7260,6 +7510,15 @@ focus_tree = {
 			add_political_power = 100
 			add_war_support = 0.05
 			add_stability = 0.04
+		
+			add_ideas = ms98_prc_multipolar_1999_idea
+			add_tech_bonus = {
+				name = prc_multipolar_1999_tech
+				bonus = 0.50
+				uses = 1
+				category = industry
+				category = electronics
+			}
 		}
 	}
 
@@ -7287,6 +7546,12 @@ focus_tree = {
 			navy_experience = 40
 			air_experience = 40
 			add_command_power = 35
+		
+			add_ideas = ms98_prc_generational_leap_idea
+			random_owned_controlled_state = {
+				limit = { is_core_of = PRC }
+				add_building_construction = { type = ms98_c4isr_node level = 1 instant_build = yes }
+			}
 		}
 	}
 
@@ -7610,6 +7875,14 @@ focus_tree = {
 		completion_reward = {
 			add_stability = 0.05
 			add_political_power = 80
+		
+			add_timed_idea = { idea = ms98_prc_postwar_charter_idea days = 365 }
+			random_owned_controlled_state = {
+				limit = { is_core_of = PRC }
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
+				add_building_construction = { type = ms98_economic_zone level = 1 instant_build = yes }
+			}
 		}
 	}
 
@@ -7681,6 +7954,13 @@ focus_tree = {
 			add_stability = 0.06
 			add_manpower = 200000
 			add_political_power = 40
+		
+			add_ideas = ms98_prc_rural_medical_idea
+			random_owned_controlled_state = {
+				limit = { is_core_of = PRC }
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
+			}
 		}
 	}
 
@@ -7811,6 +8091,13 @@ focus_tree = {
 		completion_reward = {
 			add_political_power = 120
 			add_stability = 0.06
+		
+			add_ideas = ms98_prc_anticorruption_clean_idea
+			random_owned_controlled_state = {
+				limit = { is_core_of = PRC }
+				add_building_construction = { type = ms98_data_center level = 1 instant_build = yes }
+				add_building_construction = { type = ms98_tax_bureau level = 1 instant_build = yes }
+			}
 		}
 	}
 
@@ -8490,6 +8777,13 @@ focus_tree = {
 			add_stability = 0.08
 			add_war_support = 0.06
 			add_manpower = 250000
+		
+			add_ideas = ms98_prc_hero_monument_idea
+			random_owned_controlled_state = {
+				limit = { is_core_of = PRC }
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
+			}
 		}
 	}
 
@@ -8617,6 +8911,9 @@ focus_tree = {
 		completion_reward = {
 			add_political_power = 200
 			add_stability = 0.08
+		
+			add_ideas = ms98_prc_un_multipolar_idea
+			add_offsite_building = { type = industrial_complex level = 2 }
 		}
 	}
 

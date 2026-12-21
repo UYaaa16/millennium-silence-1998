@@ -1,0 +1,40 @@
+# ==============================================================================
+# Millennium Silence 1998 - Vietnam (VIN) Startup & Periodic Crisis On-Actions
+# ==============================================================================
+
+on_actions = {
+	on_startup = {
+		effect = {
+			if = {
+				limit = { country_exists = VIN }
+				VIN = {
+					ms98_vin_init_opening_modifiers = yes
+					# 亚洲金融风暴逐步加重事件排期 (约1998年4月 & 1998年9月)
+					country_event = { id = ms98_vin.1 days = 95 random_days = 15 }
+					country_event = { id = ms98_vin.2 days = 245 random_days = 20 }
+					# 西原骚乱：2001年2月随机日期爆发 (1998.1.1 + 1127..1154天 = 2001.2.1..2001.2.28)
+					country_event = { id = ms98_vin.30 days = 1127 random_days = 27 }
+				}
+			}
+		}
+	}
+
+	on_monthly_VIN = {
+		effect = {
+			# 若官僚腐败尚未消除，不定期由随机事件小幅加重（带120天冷却）
+			if = {
+				limit = {
+					has_dynamic_modifier = { modifier = ms98_vin_corruption_dm }
+					NOT = { has_country_flag = ms98_vin_corr_scandal_cd }
+				}
+				random_list = {
+					18 = {
+						set_country_flag = { flag = ms98_vin_corr_scandal_cd days = 120 value = 1 }
+						country_event = { id = ms98_vin.10 days = 5 random_days = 15 }
+					}
+					82 = { }
+				}
+			}
+		}
+	}
+}

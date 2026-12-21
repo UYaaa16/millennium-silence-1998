@@ -1,0 +1,266 @@
+# ==============================================================================
+# Millennium Silence 1998 - Vietnam (VIN) Crisis, Corruption, BTA & Highlands Events
+# ==============================================================================
+
+add_namespace = ms98_vin
+
+# --- 1. 亚洲金融风暴逐步加重：第二阶段 (约 1998年4月) ---
+country_event = {
+	id = ms98_vin.1
+	title = ms98_vin.1.t
+	desc = ms98_vin.1.d
+	picture = GFX_report_event_ms98_hk_finance
+	is_triggered_only = yes
+
+	trigger = {
+		tag = VIN
+		has_dynamic_modifier = { modifier = ms98_vin_afc_dm }
+	}
+
+	option = {
+		name = ms98_vin.1.a
+		set_variable = { ms98_vin_afc_stage = 2 }
+		custom_effect_tooltip = ms98_vin_afc_stage2_tt
+		add_to_variable = { ms98_vin_afc_cg = 0.08 }
+		add_to_variable = { ms98_vin_afc_ic = -0.06 }
+		add_to_variable = { ms98_vin_afc_spd = -0.08 }
+		add_to_variable = { ms98_vin_afc_stab = -0.04 }
+		clamp_variable = { var = ms98_vin_afc_cg min = 0.0 max = 0.50 }
+		clamp_variable = { var = ms98_vin_afc_ic min = -0.40 max = 0.0 }
+		clamp_variable = { var = ms98_vin_afc_spd min = -0.45 max = 0.0 }
+		clamp_variable = { var = ms98_vin_afc_stab min = -0.30 max = 0.0 }
+	}
+}
+
+# --- 2. 亚洲金融风暴最严重阶段 (约 1998年9月，若尚未颁布《企业法》则开启每3个月拆除1座民工) ---
+country_event = {
+	id = ms98_vin.2
+	title = ms98_vin.2.t
+	desc = ms98_vin.2.d
+	picture = GFX_report_event_ms98_jakarta
+	is_triggered_only = yes
+
+	trigger = {
+		tag = VIN
+		has_dynamic_modifier = { modifier = ms98_vin_afc_dm }
+		NOT = { has_completed_focus = VIN_ms98_v18 }
+	}
+
+	option = {
+		name = ms98_vin.2.a
+		set_variable = { ms98_vin_afc_stage = 3 }
+		set_country_flag = ms98_vin_afc_demolish_active
+		custom_effect_tooltip = ms98_vin_afc_stage3_tt
+		add_to_variable = { ms98_vin_afc_cg = 0.08 }
+		add_to_variable = { ms98_vin_afc_ic = -0.06 }
+		add_to_variable = { ms98_vin_afc_spd = -0.07 }
+		clamp_variable = { var = ms98_vin_afc_cg min = 0.0 max = 0.50 }
+		clamp_variable = { var = ms98_vin_afc_ic min = -0.40 max = 0.0 }
+		clamp_variable = { var = ms98_vin_afc_spd min = -0.45 max = 0.0 }
+		country_event = { id = ms98_vin.3 days = 90 }
+	}
+}
+
+# --- 3. 亚洲金融风暴危机周期：每3个月（90天）拆除1座民用工厂，直到完成 V18《企业法》 ---
+country_event = {
+	id = ms98_vin.3
+	title = ms98_vin.3.t
+	desc = ms98_vin.3.d
+	picture = GFX_report_event_ms98_hk_finance
+	is_triggered_only = yes
+
+	trigger = {
+		tag = VIN
+		has_country_flag = ms98_vin_afc_demolish_active
+		has_dynamic_modifier = { modifier = ms98_vin_afc_dm }
+		NOT = { has_completed_focus = VIN_ms98_v18 }
+	}
+
+	option = {
+		name = ms98_vin.3.a
+		if = {
+			limit = { any_owned_state = { industrial_complex > 0 } }
+			random_owned_controlled_state = {
+				limit = { industrial_complex > 0 }
+				remove_building = { type = industrial_complex level = 1 }
+			}
+		}
+		else = {
+			add_political_power = -25
+		}
+		hidden_effect = {
+			if = {
+				limit = {
+					has_country_flag = ms98_vin_afc_demolish_active
+					NOT = { has_completed_focus = VIN_ms98_v18 }
+				}
+				country_event = { id = ms98_vin.3 days = 90 }
+			}
+		}
+	}
+}
+
+# --- 10. 不定期随机腐败丑闻（小幅加重「官僚腐败」动态精神） ---
+country_event = {
+	id = ms98_vin.10
+	title = ms98_vin.10.t
+	desc = ms98_vin.10.d
+	picture = GFX_report_event_ms98_1998_beijing
+	is_triggered_only = yes
+
+	trigger = {
+		tag = VIN
+		has_dynamic_modifier = { modifier = ms98_vin_corruption_dm }
+	}
+
+	option = {
+		name = ms98_vin.10.a
+		ms98_vin_worsen_corruption_small = yes
+	}
+}
+
+# --- 20-25. 《越美双边贸易协定》(BTA) 谈判事件链 (~360天，且须在 V18 完成后至少30天终签) ---
+country_event = {
+	id = ms98_vin.20
+	title = ms98_vin.20.t
+	desc = ms98_vin.20.d
+	picture = GFX_report_event_ms98_hk_finance
+	is_triggered_only = yes
+
+	option = {
+		name = ms98_vin.20.a
+		add_political_power = -15
+		custom_effect_tooltip = ms98_vin_bta_next_tt
+		hidden_effect = {
+			country_event = { id = ms98_vin.21 days = 90 }
+		}
+	}
+}
+
+# 第90天：美国国会豁免《杰克逊—瓦尼克修正案》 -> 消除该 debuff!
+country_event = {
+	id = ms98_vin.21
+	title = ms98_vin.21.t
+	desc = ms98_vin.21.d
+	picture = GFX_report_event_ms98_hk_finance
+	is_triggered_only = yes
+
+	option = {
+		name = ms98_vin.21.a
+		if = {
+			limit = { has_idea = ms98_vin_jackson_vanik_idea }
+			remove_ideas = ms98_vin_jackson_vanik_idea
+		}
+		add_political_power = 25
+		hidden_effect = {
+			country_event = { id = ms98_vin.22 days = 120 }
+		}
+	}
+}
+
+# 第210天：关税减让与市场准入攻坚轮
+country_event = {
+	id = ms98_vin.22
+	title = ms98_vin.22.t
+	desc = ms98_vin.22.d
+	picture = GFX_report_event_ms98_belt_road
+	is_triggered_only = yes
+
+	option = {
+		name = ms98_vin.22.a
+		add_political_power = -20
+		add_stability = -0.02
+		hidden_effect = {
+			country_event = { id = ms98_vin.23 days = 150 }
+		}
+	}
+}
+
+# 第360天：文本草签完成（检查 V18 完成后是否已满30天）
+country_event = {
+	id = ms98_vin.23
+	title = ms98_vin.23.t
+	desc = ms98_vin.23.d
+	picture = GFX_report_event_ms98_belt_road
+	is_triggered_only = yes
+
+	option = {
+		name = ms98_vin.23.a
+		set_country_flag = ms98_vin_bta_ready
+		if = {
+			limit = {
+				has_country_flag = ms98_vin_v18_30d_ready
+				NOT = { has_country_flag = ms98_vin_bta_signed }
+			}
+			country_event = { id = ms98_vin.24 days = 1 }
+		}
+		else = {
+			custom_effect_tooltip = ms98_vin_bta_wait_v18_tt
+		}
+	}
+}
+
+# 隐藏事件：V18 完成30天后触发，若 BTA 谈判已满360天则立即触发最终签署事件
+country_event = {
+	id = ms98_vin.25
+	hidden = yes
+	is_triggered_only = yes
+
+	immediate = {
+		set_country_flag = ms98_vin_v18_30d_ready
+		if = {
+			limit = {
+				has_country_flag = ms98_vin_bta_ready
+				NOT = { has_country_flag = ms98_vin_bta_signed }
+			}
+			country_event = { id = ms98_vin.24 days = 1 }
+		}
+	}
+}
+
+# 最终事件：《越美双边贸易协定》正式生效（获得民族精神，将亚洲金融风暴转为余波）
+country_event = {
+	id = ms98_vin.24
+	title = ms98_vin.24.t
+	desc = ms98_vin.24.d
+	picture = GFX_report_event_ms98_belt_road
+	is_triggered_only = yes
+
+	option = {
+		name = ms98_vin.24.a
+		set_country_flag = ms98_vin_bta_signed
+		clr_country_flag = ms98_vin_afc_demolish_active
+		add_ideas = ms98_vin_bta_spirit_idea
+		if = {
+			limit = { has_dynamic_modifier = { modifier = ms98_vin_afc_dm } }
+			remove_dynamic_modifier = { modifier = ms98_vin_afc_dm }
+		}
+		if = {
+			limit = { NOT = { has_dynamic_modifier = { modifier = ms98_vin_afc_aftermath_dm } } }
+			set_variable = { ms98_vin_afca_cg = 0.08 }
+			set_variable = { ms98_vin_afca_ic = -0.06 }
+			set_variable = { ms98_vin_afca_spd = -0.08 }
+			set_variable = { ms98_vin_afca_stab = -0.05 }
+			add_dynamic_modifier = { modifier = ms98_vin_afc_aftermath_dm }
+		}
+	}
+}
+
+# --- 30. 西原骚乱 (2001年2月随机时间爆发) ---
+country_event = {
+	id = ms98_vin.30
+	title = ms98_vin.30.t
+	desc = ms98_vin.30.d
+	picture = GFX_report_event_ms98_jakarta
+	is_triggered_only = yes
+
+	trigger = {
+		tag = VIN
+		owns_state = 286
+	}
+
+	option = {
+		name = ms98_vin.30.a
+		add_ideas = ms98_vin_central_highlands_unrest_1
+	}
+}

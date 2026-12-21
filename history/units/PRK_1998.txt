@@ -2,6 +2,7 @@
 
 division_template = {
 	name = "人民军步兵师"
+	division_names_group = PRK_INF_01
 	regiments = {
 		infantry = { x = 0 y = 0 }
 		infantry = { x = 0 y = 1 }
@@ -14,7 +15,7 @@ division_template = {
 		infantry = { x = 2 y = 2 }
 		artillery_brigade = { x = 3 y = 0 }
 		artillery_brigade = { x = 3 y = 1 }
-		anti_tank_brigade = { x = 3 y = 2 }
+		anti_tank_brigade = { x = 4 y = 0 }
 	}
 	support = {
 		engineer = { x = 0 y = 0 }
@@ -27,6 +28,7 @@ division_template = {
 
 division_template = {
 	name = "人民军山地要塞旅"
+	division_names_group = MS98_GEN_MNT_01
 	regiments = {
 		mountaineers = { x = 0 y = 0 }
 		mountaineers = { x = 0 y = 1 }
@@ -50,6 +52,7 @@ division_template = {
 
 division_template = {
 	name = "人民军重炮机械化旅"
+	division_names_group = PRK_INF_01
 	regiments = {
 		motorized = { x = 0 y = 0 }
 		motorized = { x = 0 y = 1 }
@@ -73,6 +76,7 @@ division_template = {
 
 division_template = {
 	name = "人民军近卫装甲师"
+	division_names_group = PRK_INF_01
 	regiments = {
 		medium_armor = { x = 0 y = 0 }
 		medium_armor = { x = 0 y = 1 }
@@ -132,4 +136,26 @@ units = {
 	division = { name = "近卫第815机械化装甲师" location = 7155 division_template = "人民军近卫装甲师" start_experience_factor = 0.50 }
 	division = { name = "近卫第820装甲突击师" location = 1003 division_template = "人民军近卫装甲师" start_experience_factor = 0.50 }
 	division = { name = "东海近卫第425装甲师" location = 898 division_template = "人民军近卫装甲师" start_experience_factor = 0.50 }
+}
+
+instant_effect = {
+	### 1998 开局军工生产线（满载分配：10座军工厂） ###
+	add_equipment_production = { equipment = { type = infantry_equipment_0 creator = "PRK" } requested_factories = 2 progress = 0.60 efficiency = 70 industrial_manufacturer = mio:ms98_PRK_1st_machine_bureau_org }
+	add_equipment_production = { equipment = { type = support_equipment_1 creator = "PRK" } requested_factories = 1 progress = 0.55 efficiency = 65 }
+	add_equipment_production = { equipment = { type = artillery_equipment_1 creator = "PRK" } requested_factories = 2 progress = 0.50 efficiency = 62 industrial_manufacturer = mio:ms98_PRK_3rd_machine_bureau_org }
+	add_equipment_production = { equipment = { type = motorized_equipment_1 creator = "PRK" } requested_factories = 1 progress = 0.50 efficiency = 58 }
+	if = {
+		limit = { has_dlc = "No Step Back" }
+		add_equipment_production = { equipment = { type = medium_tank_chassis_1 creator = "PRK" version_name = "天马虎 主战坦克" } requested_factories = 2 progress = 0.50 efficiency = 58 industrial_manufacturer = mio:ms98_PRK_2nd_machine_bureau_org }
+	}
+	else = {
+		add_equipment_production = { equipment = { type = medium_tank_equipment_1 creator = "PRK" } requested_factories = 2 progress = 0.50 efficiency = 58 industrial_manufacturer = mio:ms98_PRK_2nd_machine_bureau_org }
+	}
+	if = {
+		limit = { has_dlc = "By Blood Alone" }
+		add_equipment_production = { equipment = { type = small_plane_airframe_0 creator = "PRK" version_name = "MiG-29 支点战斗机" } requested_factories = 2 progress = 0.50 efficiency = 60 }
+	}
+	else = {
+		add_equipment_production = { equipment = { type = fighter_equipment_1 creator = "PRK" } requested_factories = 2 progress = 0.50 efficiency = 60 }
+	}
 }

@@ -1,0 +1,77 @@
+### 1998.01.01 KAZ 现役陆军部署（7师） ###
+
+division_template = {
+	name = "哈萨克机械化步兵师"
+	division_names_group = MS98_GEN_MOT_01
+	regiments = {
+		motorized = { x = 0 y = 0 }
+		motorized = { x = 0 y = 1 }
+		motorized = { x = 0 y = 2 }
+		motorized = { x = 1 y = 0 }
+		motorized = { x = 1 y = 1 }
+		motorized = { x = 1 y = 2 }
+		medium_armor = { x = 2 y = 0 }
+		artillery_brigade = { x = 3 y = 0 }
+	}
+	support = {
+		engineer = { x = 0 y = 0 }
+		recon = { x = 0 y = 1 }
+		anti_air = { x = 0 y = 2 }
+		logistics_company = { x = 0 y = 3 }
+	}
+}
+
+division_template = {
+	name = "哈萨克装甲师"
+	division_names_group = MS98_GEN_ARM_01
+	regiments = {
+		medium_armor = { x = 0 y = 0 }
+		medium_armor = { x = 0 y = 1 }
+		medium_armor = { x = 0 y = 2 }
+		medium_armor = { x = 1 y = 0 }
+		motorized = { x = 2 y = 0 }
+		motorized = { x = 2 y = 1 }
+		motorized = { x = 2 y = 2 }
+		artillery_brigade = { x = 3 y = 0 }
+	}
+	support = {
+		engineer = { x = 0 y = 0 }
+		recon = { x = 0 y = 1 }
+		anti_air = { x = 0 y = 2 }
+		logistics_company = { x = 0 y = 3 }
+	}
+}
+
+division_template = {
+	name = "哈萨克空降旅"
+	division_names_group = MS98_GEN_PAR_01
+	regiments = {
+		paratrooper = { x = 0 y = 0 }
+		paratrooper = { x = 0 y = 1 }
+		paratrooper = { x = 0 y = 2 }
+		paratrooper = { x = 1 y = 0 }
+		paratrooper = { x = 1 y = 1 }
+		paratrooper = { x = 1 y = 2 }
+	}
+	support = {
+		engineer = { x = 0 y = 0 }
+		recon = { x = 0 y = 1 }
+	}
+}
+
+units = {
+	division = { name = "哈萨克第1装甲师" location = 1591 division_template = "哈萨克装甲师" start_experience_factor = 0.40 }
+	division = { name = "哈萨克第2装甲师" location = 12594 division_template = "哈萨克装甲师" start_experience_factor = 0.40 }
+	division = { name = "哈萨克第1机械化步兵师" location = 7341 division_template = "哈萨克机械化步兵师" start_experience_factor = 0.40 }
+	division = { name = "哈萨克第2机械化步兵师" location = 7597 division_template = "哈萨克机械化步兵师" start_experience_factor = 0.40 }
+	division = { name = "哈萨克第3机械化步兵师" location = 3618 division_template = "哈萨克机械化步兵师" start_experience_factor = 0.40 }
+	division = { name = "哈萨克第4机械化步兵师" location = 11537 division_template = "哈萨克机械化步兵师" start_experience_factor = 0.40 }
+	division = { name = "哈萨克第1空降旅" location = 10312 division_template = "哈萨克空降旅" start_experience_factor = 0.40 }
+}
+
+instant_effect = {
+	### 1998 开局军工生产线（满载分配：3座军工厂） ###
+	add_equipment_production = { equipment = { type = infantry_equipment_0 creator = "KAZ" } requested_factories = 1 progress = 0.55 efficiency = 65 }
+	add_equipment_production = { equipment = { type = support_equipment_1 creator = "KAZ" } requested_factories = 1 progress = 0.50 efficiency = 60 }
+	add_equipment_production = { equipment = { type = artillery_equipment_1 creator = "KAZ" } requested_factories = 1 progress = 0.50 efficiency = 60 }
+}

@@ -1,0 +1,1042 @@
+# ==============================================================================
+# Millennium Silence 1998 - Vietnam (VIN) 1998-2001 National Focus Tree (V1-V35)
+# ==============================================================================
+
+focus_tree = {
+	id = vin_ms98_focus_tree
+
+	country = {
+		factor = 0
+		modifier = {
+			add = 10
+			tag = VIN
+		}
+	}
+
+	default = no
+	continuous_focus_position = { x = 1400 y = 1200 }
+
+	# ==========================================================================
+	# ROOT: V1 越共八届四中全会闭幕 (7天)
+	# ==========================================================================
+	focus = {
+		id = VIN_ms98_v1
+		icon = GFX_ms98_focus_vin_v1
+		x = 9
+		y = 0
+		cost = 1
+		ai_will_do = { factor = 100 }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		completion_reward = {
+			add_political_power = 50
+			ms98_VIN_le_kha_phieu = {
+				add_country_leader_role = {
+					promote_leader = yes
+					country_leader = {
+						ideology = ms98_vin_doi_moi_socialism
+						traits = { ms98_trait_VIN_weak_base ms98_trait_VIN_military_background }
+						expire = "2020.1.1.1"
+						id = -1
+					}
+				}
+			}
+			ms98_vin_add_political_chaos = yes
+		}
+	}
+
+	# ==========================================================================
+	# FAR-LEFT: V31 筹备越共九大 (35天, 2001.1.1后)
+	# ==========================================================================
+	focus = {
+		id = VIN_ms98_v31
+		icon = GFX_ms98_focus_vin_v31
+		x = 0
+		y = 1
+		cost = 5
+		prerequisite = { focus = VIN_ms98_v1 }
+		available = {
+			date > 2001.1.1
+		}
+		ai_will_do = { factor = 40 }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		completion_reward = {
+			add_political_power = 50
+		}
+	}
+
+	# ==========================================================================
+	# DOMESTIC GOVERNANCE BRANCH: V2 -> V3 -> V4 -> V10
+	# ==========================================================================
+	focus = {
+		id = VIN_ms98_v2
+		icon = GFX_ms98_focus_vin_v2
+		x = 2
+		y = 1
+		cost = 5
+		prerequisite = { focus = VIN_ms98_v1 }
+		ai_will_do = { factor = 60 }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
+
+		completion_reward = {
+			if = {
+				limit = { has_idea = ms98_vin_peasant_unrest_1 }
+				swap_ideas = {
+					remove_idea = ms98_vin_peasant_unrest_1
+					add_idea = ms98_vin_peasant_unrest_2
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = VIN_ms98_v3
+		icon = GFX_ms98_focus_vin_v3
+		x = 2
+		y = 2
+		cost = 5
+		prerequisite = { focus = VIN_ms98_v2 }
+		ai_will_do = { factor = 60 }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
+
+		completion_reward = {
+			if = {
+				limit = { has_idea = ms98_vin_peasant_unrest_2 }
+				remove_ideas = ms98_vin_peasant_unrest_2
+			}
+			else_if = {
+				limit = { has_idea = ms98_vin_peasant_unrest_1 }
+				remove_ideas = ms98_vin_peasant_unrest_1
+			}
+			ms98_vin_weaken_corruption = yes
+		}
+	}
+
+	focus = {
+		id = VIN_ms98_v4
+		icon = GFX_ms98_focus_vin_v4
+		x = 2
+		y = 3
+		cost = 5
+		prerequisite = { focus = VIN_ms98_v3 }
+		ai_will_do = { factor = 55 }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
+
+		completion_reward = {
+			ms98_vin_weaken_corruption = yes
+			set_country_flag = ms98_vin_anticorruption_unlocked
+			custom_effect_tooltip = ms98_vin_v4_unlock_dec_tt
+		}
+	}
+
+	focus = {
+		id = VIN_ms98_v10
+		icon = GFX_ms98_focus_vin_v10
+		x = 2
+		y = 4
+		cost = 5
+		prerequisite = { focus = VIN_ms98_v4 }
+		prerequisite = { focus = VIN_ms98_v12 }
+		ai_will_do = { factor = 60 }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_STABILITY }
+
+		completion_reward = {
+			set_country_flag = ms98_vin_135_plan_unlocked
+			custom_effect_tooltip = ms98_vin_v10_unlock_dec_tt
+		}
+	}
+
+	# ==========================================================================
+	# ASIAN FINANCIAL CRISIS & ECONOMIC REFORM BRANCH:
+	# V11 -> V12 / V13 -> V14 -> V15 -> V16 / V17 (+ V9) -> V18 -> V19 / V20 -> V32
+	# ==========================================================================
+	focus = {
+		id = VIN_ms98_v11
+		icon = GFX_ms98_focus_vin_v11
+		x = 6
+		y = 1
+		cost = 5
+		prerequisite = { focus = VIN_ms98_v1 }
+		ai_will_do = { factor = 80 }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_POLITICAL }
+
+		completion_reward = {
+			set_country_flag = ms98_vin_afc_decisions_unlocked
+			custom_effect_tooltip = ms98_vin_v11_unlock_dec_tt
+		}
+	}
+
+	focus = {
+		id = VIN_ms98_v12
+		icon = GFX_ms98_focus_vin_v12
+		x = 5
+		y = 2
+		cost = 5
+		prerequisite = { focus = VIN_ms98_v11 }
+		ai_will_do = { factor = 65 }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_RESEARCH }
+
+		completion_reward = {
+			ms98_vin_weaken_afc_small = yes
+			random_owned_controlled_state = {
+				limit = { free_building_slots = { building = infrastructure size > 0 } }
+				add_building_construction = { type = infrastructure level = 1 instant_build = yes }
+			}
+			random_owned_controlled_state = {
+				limit = { free_building_slots = { building = infrastructure size > 0 } }
+				add_building_construction = { type = infrastructure level = 1 instant_build = yes }
+			}
+			random_owned_controlled_state = {
+				limit = { free_building_slots = { building = infrastructure size > 0 } }
+				add_building_construction = { type = infrastructure level = 1 instant_build = yes }
+			}
+			add_tech_bonus = {
+				name = VIN_ms98_v12
+				bonus = 0.25
+				uses = 2
+				category = industry
+			}
+		}
+	}
+
+	focus = {
+		id = VIN_ms98_v13
+		icon = GFX_ms98_focus_vin_v13
+		x = 7
+		y = 2
+		cost = 5
+		prerequisite = { focus = VIN_ms98_v11 }
+		ai_will_do = { factor = 55 }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+
+		completion_reward = {
+			ms98_vin_weaken_afc_medium = yes
+			random_owned_controlled_state = {
+				limit = { industrial_complex > 0 }
+				remove_building = { type = industrial_complex level = 1 }
+			}
+		}
+	}
+
+	focus = {
+		id = VIN_ms98_v14
+		icon = GFX_ms98_focus_vin_v14
+		x = 6
+		y = 3
+		cost = 5
+		prerequisite = { focus = VIN_ms98_v12 }
+		prerequisite = { focus = VIN_ms98_v13 }
+		ai_will_do = { factor = 65 }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+
+		completion_reward = {
+			ms98_vin_weaken_afc_small = yes
+			if = {
+				limit = { has_dynamic_modifier = { modifier = ms98_vin_afc_dm } }
+				custom_effect_tooltip = ms98_vin_v14_export_tt
+				add_to_variable = { ms98_vin_afc_export = 0.05 }
+			}
+		}
+	}
+
+	focus = {
+		id = VIN_ms98_v15
+		icon = GFX_ms98_focus_vin_v15
+		x = 6
+		y = 4
+		cost = 5
+		prerequisite = { focus = VIN_ms98_v14 }
+		ai_will_do = { factor = 65 }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+
+		completion_reward = {
+			ms98_vin_weaken_afc_medium = yes
+			if = {
+				limit = { has_dynamic_modifier = { modifier = ms98_vin_afc_dm } }
+				custom_effect_tooltip = ms98_vin_v15_pp_tt
+				add_to_variable = { ms98_vin_afc_pp = -0.10 }
+			}
+		}
+	}
+
+	focus = {
+		id = VIN_ms98_v16
+		icon = GFX_ms98_focus_vin_v16
+		x = 5
+		y = 5
+		cost = 5
+		prerequisite = { focus = VIN_ms98_v15 }
+		ai_will_do = { factor = 65 }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+
+		completion_reward = {
+			ms98_vin_weaken_afc_small = yes
+		}
+	}
+
+	focus = {
+		id = VIN_ms98_v17
+		icon = GFX_ms98_focus_vin_v17
+		x = 7
+		y = 5
+		cost = 5
+		prerequisite = { focus = VIN_ms98_v15 }
+		ai_will_do = { factor = 65 }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+
+		completion_reward = {
+			ms98_vin_weaken_afc_small = yes
+		}
+	}
+
+	focus = {
+		id = VIN_ms98_v18
+		icon = GFX_ms98_focus_vin_v18
+		x = 6
+		y = 6
+		cost = 5
+		prerequisite = { focus = VIN_ms98_v16 }
+		prerequisite = { focus = VIN_ms98_v17 }
+		prerequisite = { focus = VIN_ms98_v9 }
+		ai_will_do = { factor = 90 }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_POLITICAL }
+
+		completion_reward = {
+			ms98_vin_weaken_afc_medium = yes
+			clr_country_flag = ms98_vin_afc_demolish_active
+			set_country_flag = ms98_vin_v18_done
+			custom_effect_tooltip = ms98_vin_v18_stop_demolish_tt
+			random_owned_controlled_state = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+			}
+			random_owned_controlled_state = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+			}
+			# 30天后解锁《越美双边贸易协定》终审签署条件
+			country_event = { id = ms98_vin.25 days = 30 }
+		}
+	}
+
+	focus = {
+		id = VIN_ms98_v19
+		icon = GFX_ms98_focus_vin_v19
+		x = 5
+		y = 7
+		cost = 5
+		prerequisite = { focus = VIN_ms98_v18 }
+		ai_will_do = { factor = 65 }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+
+		completion_reward = {
+			ms98_vin_weaken_afc_small = yes
+			random_owned_controlled_state = {
+				add_extra_state_shared_building_slots = 3
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+				add_building_construction = { type = infrastructure level = 1 instant_build = yes }
+			}
+			random_owned_controlled_state = {
+				add_extra_state_shared_building_slots = 3
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+				add_building_construction = { type = infrastructure level = 1 instant_build = yes }
+			}
+		}
+	}
+
+	focus = {
+		id = VIN_ms98_v20
+		icon = GFX_ms98_focus_vin_v20
+		x = 7
+		y = 7
+		cost = 5
+		prerequisite = { focus = VIN_ms98_v18 }
+		ai_will_do = { factor = 60 }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+
+		completion_reward = {
+			ms98_vin_weaken_afc_small = yes
+		}
+	}
+
+	focus = {
+		id = VIN_ms98_v32
+		icon = GFX_ms98_focus_vin_v32
+		x = 6
+		y = 8
+		cost = 5
+		prerequisite = { focus = VIN_ms98_v19 }
+		prerequisite = { focus = VIN_ms98_v20 }
+		ai_will_do = { factor = 70 }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+
+		completion_reward = {
+			random_owned_controlled_state = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+			}
+			random_owned_controlled_state = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+			}
+			ms98_vin_weaken_afc_aftermath = yes
+		}
+	}
+
+	# ==========================================================================
+	# CENTRAL HIGHLANDS UNREST BRANCH (2001.2): V33 -> V34 / V35
+	# ==========================================================================
+	focus = {
+		id = VIN_ms98_v33
+		icon = GFX_ms98_focus_vin_v33
+		x = 4
+		y = 9
+		cost = 1
+		prerequisite = { focus = VIN_ms98_v10 }
+		prerequisite = { focus = VIN_ms98_v32 }
+		available = {
+			OR = {
+				has_idea = ms98_vin_central_highlands_unrest_1
+				has_idea = ms98_vin_central_highlands_unrest_2
+			}
+		}
+		ai_will_do = { factor = 100 }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_STABILITY FOCUS_FILTER_POLITICAL }
+
+		completion_reward = {
+			if = {
+				limit = { has_idea = ms98_vin_central_highlands_unrest_1 }
+				swap_ideas = {
+					remove_idea = ms98_vin_central_highlands_unrest_1
+					add_idea = ms98_vin_central_highlands_unrest_2
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = VIN_ms98_v34
+		icon = GFX_ms98_focus_vin_v34
+		x = 3
+		y = 10
+		cost = 5
+		prerequisite = { focus = VIN_ms98_v33 }
+		ai_will_do = { factor = 90 }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_STABILITY FOCUS_FILTER_POLITICAL }
+
+		completion_reward = {
+			if = {
+				limit = { has_idea = ms98_vin_central_highlands_unrest_2 }
+				remove_ideas = ms98_vin_central_highlands_unrest_2
+			}
+			else_if = {
+				limit = { has_idea = ms98_vin_central_highlands_unrest_1 }
+				remove_ideas = ms98_vin_central_highlands_unrest_1
+			}
+		}
+	}
+
+	focus = {
+		id = VIN_ms98_v35
+		icon = GFX_ms98_focus_vin_v35
+		x = 5
+		y = 10
+		cost = 5
+		prerequisite = { focus = VIN_ms98_v33 }
+		ai_will_do = { factor = 85 }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_STABILITY }
+
+		completion_reward = {
+			ms98_vin_weaken_afc_aftermath = yes
+			set_country_flag = ms98_vin_highlands_relief_unlocked
+			custom_effect_tooltip = ms98_vin_v35_unlock_dec_tt
+		}
+	}
+
+	# ==========================================================================
+	# DIPLOMACY BRANCH: V5 -> V6 / V7 / V21 -> V8 -> V9
+	# ==========================================================================
+	focus = {
+		id = VIN_ms98_v5
+		icon = GFX_ms98_focus_vin_v5
+		x = 11
+		y = 1
+		cost = 1
+		prerequisite = { focus = VIN_ms98_v1 }
+		ai_will_do = { factor = 75 }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		completion_reward = {
+			add_political_power = 50
+		}
+	}
+
+	focus = {
+		id = VIN_ms98_v6
+		icon = GFX_ms98_focus_vin_v6
+		x = 9
+		y = 2
+		cost = 5
+		prerequisite = { focus = VIN_ms98_v5 }
+		ai_will_do = { factor = 70 }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_INDUSTRY }
+
+		completion_reward = {
+			ms98_vin_weaken_afc_small = yes
+			every_country = {
+				limit = {
+					OR = {
+						tag = PRC
+						tag = USA
+						tag = SOV
+						tag = JAP
+						tag = KOR
+						tag = CHI
+						tag = AST
+						tag = NZL
+						tag = CAN
+						tag = MEX
+						tag = CHL
+						tag = PRU
+						tag = PNG
+						tag = INS
+						tag = MAL
+						tag = PHI
+						tag = SNG
+						tag = SIA
+					}
+				}
+				add_opinion_modifier = {
+					target = VIN
+					modifier = ms98_vin_apec_member_op
+				}
+				VIN = {
+					add_opinion_modifier = {
+						target = PREV
+						modifier = ms98_vin_apec_member_op
+					}
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = VIN_ms98_v7
+		icon = GFX_ms98_focus_vin_v7
+		x = 11
+		y = 2
+		cost = 5
+		prerequisite = { focus = VIN_ms98_v5 }
+		ai_will_do = { factor = 65 }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		completion_reward = {
+			add_political_power = 50
+			if = {
+				limit = { country_exists = PRC }
+				PRC = {
+					add_opinion_modifier = {
+						target = VIN
+						modifier = ms98_vin_china_visit_op
+					}
+				}
+				add_opinion_modifier = {
+					target = PRC
+					modifier = ms98_vin_china_visit_op
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = VIN_ms98_v21
+		icon = GFX_ms98_focus_vin_v21
+		x = 13
+		y = 2
+		cost = 1
+		prerequisite = { focus = VIN_ms98_v5 }
+		ai_will_do = { factor = 85 }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_INDUSTRY }
+
+		completion_reward = {
+			custom_effect_tooltip = ms98_vin_v21_bta_chain_tt
+			country_event = { id = ms98_vin.20 days = 7 }
+		}
+	}
+
+	focus = {
+		id = VIN_ms98_v8
+		icon = GFX_ms98_focus_vin_v8
+		x = 10
+		y = 3
+		cost = 1
+		prerequisite = { focus = VIN_ms98_v6 }
+		prerequisite = { focus = VIN_ms98_v7 }
+		prerequisite = { focus = VIN_ms98_v22 }
+		ai_will_do = { factor = 80 }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		completion_reward = {
+			custom_effect_tooltip = ms98_vin_v8_remove_wary_tt
+			every_country = {
+				limit = {
+					OR = {
+						tag = SIA
+						tag = MAL
+						tag = INS
+						tag = PHI
+						tag = SNG
+						tag = BRM
+						tag = CAM
+						tag = LAO
+					}
+				}
+				remove_opinion_modifier = {
+					target = VIN
+					modifier = ms98_vin_neighbor_wary_op
+				}
+				add_opinion_modifier = {
+					target = VIN
+					modifier = ms98_vin_asean_summit_op
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = VIN_ms98_v9
+		icon = GFX_ms98_focus_vin_v9
+		x = 10
+		y = 5
+		cost = 5
+		prerequisite = { focus = VIN_ms98_v8 }
+		prerequisite = { focus = VIN_ms98_v15 }
+		ai_will_do = { factor = 75 }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_INDUSTRY }
+
+		completion_reward = {
+			ms98_vin_weaken_afc_small = yes
+			if = {
+				limit = { country_exists = CAM }
+				CAM = {
+					add_opinion_modifier = {
+						target = VIN
+						modifier = ms98_vin_hanoi_declaration_op
+					}
+				}
+				add_opinion_modifier = {
+					target = CAM
+					modifier = ms98_vin_hanoi_declaration_op
+				}
+			}
+		}
+	}
+
+	# ==========================================================================
+	# MILITARY REFORM & ARMY-ECONOMY BRANCH:
+	# V22 -> V23 / V24 / V25 -> V30 / V28 / V29
+	# V22 + V11 + V10 -> V26 / V27
+	# ==========================================================================
+	focus = {
+		id = VIN_ms98_v22
+		icon = GFX_ms98_focus_vin_v22
+		x = 17
+		y = 1
+		cost = 5
+		prerequisite = { focus = VIN_ms98_v1 }
+		ai_will_do = { factor = 70 }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_WAR_SUPPORT }
+
+		completion_reward = {
+			ms98_vin_weaken_obsolete_army = yes
+		}
+	}
+
+	focus = {
+		id = VIN_ms98_v23
+		icon = GFX_ms98_focus_vin_v23
+		x = 15
+		y = 2
+		cost = 5
+		prerequisite = { focus = VIN_ms98_v22 }
+		ai_will_do = { factor = 70 }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_WAR_SUPPORT }
+
+		completion_reward = {
+			ms98_vin_weaken_obsolete_army = yes
+			custom_effect_tooltip = ms98_vin_v23_unlock_templates_tt
+			set_division_template_lock = { division_template = "越军步兵师" is_locked = no }
+			set_division_template_lock = { division_template = "越军机械化步兵师" is_locked = no }
+			set_division_template_lock = { division_template = "越军山地步兵师" is_locked = no }
+			set_division_template_lock = { division_template = "越军海军陆战旅" is_locked = no }
+		}
+	}
+
+	focus = {
+		id = VIN_ms98_v24
+		icon = GFX_ms98_focus_vin_v24
+		x = 17
+		y = 2
+		cost = 5
+		prerequisite = { focus = VIN_ms98_v22 }
+		ai_will_do = { factor = 60 }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_WAR_SUPPORT }
+
+		completion_reward = {
+			ms98_vin_weaken_obsolete_army = yes
+			custom_effect_tooltip = ms98_vin_v24_upgrade_air_tt
+			if = {
+				limit = { has_dlc = "By Blood Alone" }
+				create_equipment_variant = {
+					name = "MiG-21-93 现代化改装型"
+					type = small_plane_airframe_0
+					modules = {
+						fixed_main_weapon_slot = aircraft_cannon_1_2x
+						fixed_auxiliary_weapon_slot_1 = aircraft_cannon_1_2x
+						engine_type_slot = engine_1_1x
+						special_type_slot_1 = drop_tanks
+						special_type_slot_2 = radio_navigation_1
+						aerodynamics_type_slot = ms98_aero_variable_sweep
+					}
+					upgrades = {
+						plane_gun_upgrade = 3
+						plane_engine_upgrade = 2
+					}
+				}
+				create_equipment_variant = {
+					name = "Su-22M4 延寿改装型"
+					type = small_plane_cas_airframe_0
+					modules = {
+						fixed_main_weapon_slot = bomb_locks
+						fixed_auxiliary_weapon_slot_1 = rocket_rails
+						engine_type_slot = engine_1_1x
+						special_type_slot_1 = armor_plate_small
+						special_type_slot_2 = self_sealing_fuel_tanks_small
+						aerodynamics_type_slot = ms98_aero_variable_sweep
+					}
+					upgrades = {
+						plane_cas_upgrade = 3
+						plane_engine_upgrade = 2
+					}
+				}
+				add_equipment_to_stockpile = {
+					type = small_plane_airframe_0
+					variant_name = "MiG-21bis 战斗机"
+					amount = -40
+					producer = VIN
+				}
+				add_equipment_to_stockpile = {
+					type = small_plane_airframe_0
+					variant_name = "MiG-21-93 现代化改装型"
+					amount = 40
+					producer = VIN
+				}
+				add_equipment_to_stockpile = {
+					type = small_plane_cas_airframe_0
+					variant_name = "Su-22M4 装配匠攻击机"
+					amount = -20
+					producer = VIN
+				}
+				add_equipment_to_stockpile = {
+					type = small_plane_cas_airframe_0
+					variant_name = "Su-22M4 延寿改装型"
+					amount = 20
+					producer = VIN
+				}
+			}
+			else = {
+				add_equipment_to_stockpile = { type = fighter_equipment_1 amount = -40 producer = VIN }
+				add_equipment_to_stockpile = { type = fighter_equipment_2 amount = 40 producer = VIN }
+				add_equipment_to_stockpile = { type = CAS_equipment_1 amount = -20 producer = VIN }
+				add_equipment_to_stockpile = { type = CAS_equipment_2 amount = 20 producer = VIN }
+			}
+		}
+	}
+
+	focus = {
+		id = VIN_ms98_v25
+		icon = GFX_ms98_focus_vin_v25
+		x = 19
+		y = 2
+		cost = 5
+		prerequisite = { focus = VIN_ms98_v22 }
+		ai_will_do = { factor = 60 }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_WAR_SUPPORT FOCUS_FILTER_MANPOWER }
+
+		completion_reward = {
+			ms98_vin_weaken_obsolete_army = yes
+			add_manpower = 40000
+		}
+	}
+
+	focus = {
+		id = VIN_ms98_v30
+		icon = GFX_ms98_focus_vin_v30
+		x = 15
+		y = 3
+		cost = 5
+		prerequisite = { focus = VIN_ms98_v23 }
+		prerequisite = { focus = VIN_ms98_v24 }
+		prerequisite = { focus = VIN_ms98_v25 }
+		ai_will_do = { factor = 55 }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_RESEARCH }
+
+		completion_reward = {
+			if = {
+				limit = { owns_state = 286 }
+				286 = {
+					add_building_construction = { type = radar_station level = 1 instant_build = yes }
+				}
+			}
+			else = {
+				random_owned_controlled_state = {
+					limit = { is_coastal = yes }
+					add_building_construction = { type = radar_station level = 1 instant_build = yes }
+				}
+			}
+			add_tech_bonus = {
+				name = VIN_ms98_v30
+				bonus = 0.25
+				uses = 1
+				category = radar_tech
+			}
+		}
+	}
+
+	focus = {
+		id = VIN_ms98_v28
+		icon = GFX_ms98_focus_vin_v28
+		x = 17
+		y = 3
+		cost = 5
+		prerequisite = { focus = VIN_ms98_v23 }
+		prerequisite = { focus = VIN_ms98_v24 }
+		prerequisite = { focus = VIN_ms98_v25 }
+		ai_will_do = { factor = 70 }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_WAR_SUPPORT }
+
+		completion_reward = {
+			ms98_vin_weaken_obsolete_army = yes
+			custom_effect_tooltip = ms98_vin_v28_spawn_divs_tt
+			hidden_effect = {
+				division_template = {
+					name = "越军机动主力师"
+					division_names_group = MS98_GEN_MOT_01
+					regiments = {
+						motorized = { x = 0 y = 0 }
+						motorized = { x = 0 y = 1 }
+						motorized = { x = 0 y = 2 }
+						motorized = { x = 1 y = 0 }
+						motorized = { x = 1 y = 1 }
+						motorized = { x = 1 y = 2 }
+						medium_armor = { x = 2 y = 0 }
+						medium_armor = { x = 2 y = 1 }
+						artillery_brigade = { x = 3 y = 0 }
+					}
+					support = {
+						engineer = { x = 0 y = 0 }
+						recon = { x = 0 y = 1 }
+						anti_air = { x = 0 y = 2 }
+						logistics_company = { x = 0 y = 3 }
+					}
+				}
+				if = {
+					limit = { owns_state = 671 }
+					671 = {
+						create_unit = {
+							division = "name = \"北部边境第1机动主力师\" division_template = \"越军机动主力师\" start_experience_factor = 0.55"
+							owner = VIN
+						}
+					}
+				}
+				if = {
+					limit = { owns_state = 286 }
+					286 = {
+						create_unit = {
+							division = "name = \"西原中部第2机动主力师\" division_template = \"越军机动主力师\" start_experience_factor = 0.55"
+							owner = VIN
+						}
+					}
+				}
+				if = {
+					limit = { owns_state = 749 }
+					749 = {
+						create_unit = {
+							division = "name = \"湄公河三角洲第3机动主力师\" division_template = \"越军机动主力师\" start_experience_factor = 0.55"
+							owner = VIN
+						}
+					}
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = VIN_ms98_v29
+		icon = GFX_ms98_focus_vin_v29
+		x = 19
+		y = 3
+		cost = 5
+		prerequisite = { focus = VIN_ms98_v23 }
+		prerequisite = { focus = VIN_ms98_v24 }
+		prerequisite = { focus = VIN_ms98_v25 }
+		ai_will_do = { factor = 60 }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_WAR_SUPPORT }
+
+		completion_reward = {
+			ms98_vin_weaken_obsolete_army = yes
+			air_experience = 25
+		}
+	}
+
+	focus = {
+		id = VIN_ms98_v26
+		icon = GFX_ms98_focus_vin_v26
+		x = 16
+		y = 5
+		cost = 5
+		prerequisite = { focus = VIN_ms98_v22 }
+		prerequisite = { focus = VIN_ms98_v11 }
+		prerequisite = { focus = VIN_ms98_v10 }
+		ai_will_do = { factor = 75 }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_WAR_SUPPORT }
+
+		completion_reward = {
+			set_country_flag = ms98_vin_edc_unlocked
+			custom_effect_tooltip = ms98_vin_v26_unlock_dec_tt
+		}
+	}
+
+	focus = {
+		id = VIN_ms98_v27
+		icon = GFX_ms98_focus_vin_v27
+		x = 18
+		y = 5
+		cost = 5
+		prerequisite = { focus = VIN_ms98_v22 }
+		prerequisite = { focus = VIN_ms98_v11 }
+		prerequisite = { focus = VIN_ms98_v10 }
+		ai_will_do = { factor = 75 }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_RESEARCH }
+
+		completion_reward = {
+			custom_effect_tooltip = ms98_vin_v27_unlock_viettel_tt
+			random_owned_controlled_state = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = arms_factory level = 2 instant_build = yes }
+			}
+			add_tech_bonus = {
+				name = VIN_ms98_v27
+				bonus = 0.50
+				uses = 2
+				category = electronics
+			}
+		}
+	}
+}

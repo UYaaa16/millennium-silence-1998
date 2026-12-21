@@ -1,0 +1,142 @@
+# ==============================================================================
+# Millennium Silence 1998 - War 2 US armor depot
+# - M1A2 SEP v2 / M109A7 designs for the war-2 reinforcements
+# - 北约二代重装装甲师 / 北约远征自行火炮旅 templates
+# - Difficulty-scaled tank / SP artillery / rifle stockpile
+# ==============================================================================
+
+# USA scope. Designs and templates, created once.
+ms98_ensure_usa_war2_armor = {
+	if = {
+		limit = { NOT = { has_country_flag = ms98_usa_war2_armor_ready } }
+		set_country_flag = ms98_usa_war2_armor_ready
+		ms98_ensure_nato_sp_artillery_variant = yes
+		if = {
+			limit = { has_dlc = "No Step Back" }
+			create_equipment_variant = {
+				name = "M1A2 SEP v2 艾布拉姆斯"
+				type = medium_tank_chassis_3
+				allow_without_tech = yes
+				parent_version = 0
+				modules = {
+					turret_type_slot = nato_tank_turret_120_mbt
+					main_armament_slot = nato_tank_m256_120mm
+					suspension_type_slot = tank_torsion_bar_suspension
+					armor_type_slot = ms98_tank_super_armor
+					engine_type_slot = nato_tank_agt1500_turbine
+					special_type_slot_1 = ms98_tank_modern_fcs
+					special_type_slot_2 = armor_skirts
+					special_type_slot_3 = sloped_armor
+					special_type_slot_4 = smoke_launchers
+				}
+				upgrades = {
+					tank_nsb_engine_upgrade = 10
+					tank_nsb_armor_upgrade = 10
+				}
+			}
+			create_equipment_variant = {
+				name = "M109A7 帕拉丁"
+				type = modern_tank_artillery_chassis_1
+				allow_without_tech = yes
+				parent_version = 0
+				modules = {
+					turret_type_slot = nato_tank_turret_120_heavy
+					main_armament_slot = ms98_tank_howitzer_5
+					suspension_type_slot = tank_torsion_bar_suspension
+					armor_type_slot = tank_welded_armor
+					engine_type_slot = ms98_tank_engine_gen3
+					special_type_slot_1 = ms98_tank_modern_fcs
+					special_type_slot_2 = smoke_launchers
+				}
+			}
+		}
+		division_template = {
+			name = "北约二代重装装甲师"
+			regiments = {
+				medium_armor = { x = 0 y = 0 }
+				medium_armor = { x = 0 y = 1 }
+				medium_armor = { x = 0 y = 2 }
+				medium_armor = { x = 1 y = 0 }
+				medium_armor = { x = 1 y = 1 }
+				mechanized = { x = 2 y = 0 }
+				mechanized = { x = 2 y = 1 }
+				mechanized = { x = 2 y = 2 }
+				modern_sp_artillery_brigade = { x = 3 y = 0 }
+				modern_sp_artillery_brigade = { x = 3 y = 1 }
+			}
+			support = {
+				engineer = { x = 0 y = 0 }
+				recon = { x = 0 y = 1 }
+				logistics_company = { x = 0 y = 2 }
+				signal_company = { x = 0 y = 3 }
+			}
+		}
+		division_template = {
+			name = "北约远征自行火炮旅"
+			regiments = {
+				modern_sp_artillery_brigade = { x = 0 y = 0 }
+				modern_sp_artillery_brigade = { x = 0 y = 1 }
+				modern_sp_artillery_brigade = { x = 0 y = 2 }
+				modern_sp_artillery_brigade = { x = 0 y = 3 }
+				mechanized = { x = 1 y = 0 }
+				mechanized = { x = 1 y = 1 }
+			}
+			support = {
+				engineer = { x = 0 y = 0 }
+				recon = { x = 0 y = 1 }
+				logistics_company = { x = 0 y = 2 }
+				signal_company = { x = 0 y = 3 }
+			}
+		}
+	}
+}
+
+# USA scope. Stockpile for the given difficulty.
+#   普通 4000 坦克 + 2000 自行火炮 / 困难 8000 + 3000 / 极难 13000 + 6000 / 噩梦 20000 + 10000
+ms98_war2_grant_usa_armor_depot = {
+	if = {
+		limit = { has_global_flag = ms98_diff_nightmare }
+		set_temp_variable = { ms98_w2_tanks = 20000 }
+		set_temp_variable = { ms98_w2_spgs = 10000 }
+		set_temp_variable = { ms98_w2_rifles = 500000 }
+		set_variable = { ms98_w2_spg_brigades = 16 }
+	}
+	else_if = {
+		limit = { has_global_flag = ms98_diff_very_hard }
+		set_temp_variable = { ms98_w2_tanks = 13000 }
+		set_temp_variable = { ms98_w2_spgs = 6000 }
+		set_temp_variable = { ms98_w2_rifles = 400000 }
+		set_variable = { ms98_w2_spg_brigades = 10 }
+	}
+	else_if = {
+		limit = { has_global_flag = ms98_diff_hard }
+		set_temp_variable = { ms98_w2_tanks = 8000 }
+		set_temp_variable = { ms98_w2_spgs = 3000 }
+		set_temp_variable = { ms98_w2_rifles = 300000 }
+		set_variable = { ms98_w2_spg_brigades = 6 }
+	}
+	else = {
+		set_temp_variable = { ms98_w2_tanks = 4000 }
+		set_temp_variable = { ms98_w2_spgs = 2000 }
+		set_temp_variable = { ms98_w2_rifles = 200000 }
+		set_variable = { ms98_w2_spg_brigades = 4 }
+	}
+	if = {
+		limit = { has_dlc = "No Step Back" }
+		add_equipment_to_stockpile = { type = medium_tank_chassis_3 amount = ms98_w2_tanks producer = USA variant_name = "M1A2 SEP v2 艾布拉姆斯" }
+		add_equipment_to_stockpile = { type = modern_tank_artillery_chassis_1 amount = ms98_w2_spgs producer = USA variant_name = "M109A7 帕拉丁" }
+	}
+	else = {
+		add_equipment_to_stockpile = { type = medium_tank_equipment_3 amount = ms98_w2_tanks producer = USA }
+		add_equipment_to_stockpile = { type = modern_tank_artillery_equipment_1 amount = ms98_w2_spgs producer = USA }
+	}
+	add_equipment_to_stockpile = { type = infantry_equipment amount = ms98_w2_rifles producer = USA }
+	capital_scope = {
+		create_unit = {
+			division = "division_template = \"北约远征自行火炮旅\" start_experience_factor = 0.70 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+			owner = USA
+			allow_spawning_on_enemy_provs = no
+			count = USA.ms98_w2_spg_brigades
+		}
+	}
+}

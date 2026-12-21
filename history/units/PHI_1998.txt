@@ -1,0 +1,75 @@
+### 1998.01.01 PHI 现役陆军部署（8师） ###
+
+division_template = {
+	name = "菲军步兵师"
+	division_names_group = MS98_GEN_INF_01
+	regiments = {
+		infantry = { x = 0 y = 0 }
+		infantry = { x = 0 y = 1 }
+		infantry = { x = 0 y = 2 }
+		infantry = { x = 1 y = 0 }
+		infantry = { x = 1 y = 1 }
+		infantry = { x = 1 y = 2 }
+		artillery_brigade = { x = 2 y = 0 }
+	}
+	support = {
+		engineer = { x = 0 y = 0 }
+		recon = { x = 0 y = 1 }
+	}
+}
+
+division_template = {
+	name = "菲军机械化步兵师"
+	division_names_group = MS98_GEN_MOT_01
+	regiments = {
+		motorized = { x = 0 y = 0 }
+		motorized = { x = 0 y = 1 }
+		motorized = { x = 0 y = 2 }
+		motorized = { x = 1 y = 0 }
+		motorized = { x = 1 y = 1 }
+		motorized = { x = 1 y = 2 }
+		medium_armor = { x = 2 y = 0 }
+		artillery_brigade = { x = 3 y = 0 }
+	}
+	support = {
+		engineer = { x = 0 y = 0 }
+		recon = { x = 0 y = 1 }
+		anti_air = { x = 0 y = 2 }
+		logistics_company = { x = 0 y = 3 }
+	}
+}
+
+division_template = {
+	name = "菲军海军陆战旅"
+	division_names_group = MS98_GEN_MAR_01
+	regiments = {
+		marine = { x = 0 y = 0 }
+		marine = { x = 0 y = 1 }
+		marine = { x = 0 y = 2 }
+		marine = { x = 1 y = 0 }
+		marine = { x = 1 y = 1 }
+		marine = { x = 1 y = 2 }
+	}
+	support = {
+		engineer = { x = 0 y = 0 }
+		recon = { x = 0 y = 1 }
+	}
+}
+
+units = {
+	division = { name = "菲军第1机械化步兵师" location = 10265 division_template = "菲军机械化步兵师" start_experience_factor = 0.35 }
+	division = { name = "菲军第1步兵师" location = 1221 division_template = "菲军步兵师" start_experience_factor = 0.35 }
+	division = { name = "菲军第2步兵师" location = 4288 division_template = "菲军步兵师" start_experience_factor = 0.35 }
+	division = { name = "菲军第3步兵师" location = 12118 division_template = "菲军步兵师" start_experience_factor = 0.35 }
+	division = { name = "菲军第4步兵师" location = 4241 division_template = "菲军步兵师" start_experience_factor = 0.35 }
+	division = { name = "菲军第5步兵师" location = 1421 division_template = "菲军步兵师" start_experience_factor = 0.35 }
+	division = { name = "菲军第6步兵师" location = 7351 division_template = "菲军步兵师" start_experience_factor = 0.35 }
+	division = { name = "菲军第1海军陆战旅" location = 1415 division_template = "菲军海军陆战旅" start_experience_factor = 0.35 }
+}
+
+instant_effect = {
+	### 1998 开局军工生产线（满载分配：3座军工厂） ###
+	add_equipment_production = { equipment = { type = infantry_equipment_0 creator = "PHI" } requested_factories = 1 progress = 0.55 efficiency = 65 }
+	add_equipment_production = { equipment = { type = support_equipment_1 creator = "PHI" } requested_factories = 1 progress = 0.50 efficiency = 60 }
+	add_equipment_production = { equipment = { type = artillery_equipment_1 creator = "PHI" } requested_factories = 1 progress = 0.50 efficiency = 60 }
+}

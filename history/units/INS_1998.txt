@@ -1,0 +1,104 @@
+### 1998.01.01 INS 现役陆军部署（16师） ###
+
+division_template = {
+	name = "印尼步兵师"
+	division_names_group = MS98_GEN_INF_01
+	regiments = {
+		infantry = { x = 0 y = 0 }
+		infantry = { x = 0 y = 1 }
+		infantry = { x = 0 y = 2 }
+		infantry = { x = 1 y = 0 }
+		infantry = { x = 1 y = 1 }
+		infantry = { x = 1 y = 2 }
+		infantry = { x = 2 y = 0 }
+		infantry = { x = 2 y = 1 }
+		artillery_brigade = { x = 3 y = 0 }
+	}
+	support = {
+		engineer = { x = 0 y = 0 }
+		recon = { x = 0 y = 1 }
+		artillery = { x = 0 y = 2 }
+		anti_air = { x = 0 y = 3 }
+	}
+}
+
+division_template = {
+	name = "印尼机械化步兵师"
+	division_names_group = MS98_GEN_MOT_01
+	regiments = {
+		motorized = { x = 0 y = 0 }
+		motorized = { x = 0 y = 1 }
+		motorized = { x = 0 y = 2 }
+		motorized = { x = 1 y = 0 }
+		motorized = { x = 1 y = 1 }
+		motorized = { x = 1 y = 2 }
+		medium_armor = { x = 2 y = 0 }
+		artillery_brigade = { x = 3 y = 0 }
+	}
+	support = {
+		engineer = { x = 0 y = 0 }
+		recon = { x = 0 y = 1 }
+		anti_air = { x = 0 y = 2 }
+		logistics_company = { x = 0 y = 3 }
+	}
+}
+
+division_template = {
+	name = "印尼海军陆战旅"
+	division_names_group = MS98_GEN_MAR_01
+	regiments = {
+		marine = { x = 0 y = 0 }
+		marine = { x = 0 y = 1 }
+		marine = { x = 0 y = 2 }
+		marine = { x = 1 y = 0 }
+		marine = { x = 1 y = 1 }
+		marine = { x = 1 y = 2 }
+	}
+	support = {
+		engineer = { x = 0 y = 0 }
+		recon = { x = 0 y = 1 }
+	}
+}
+
+division_template = {
+	name = "印尼空降旅"
+	division_names_group = MS98_GEN_PAR_01
+	regiments = {
+		paratrooper = { x = 0 y = 0 }
+		paratrooper = { x = 0 y = 1 }
+		paratrooper = { x = 0 y = 2 }
+		paratrooper = { x = 1 y = 0 }
+		paratrooper = { x = 1 y = 1 }
+		paratrooper = { x = 1 y = 2 }
+	}
+	support = {
+		engineer = { x = 0 y = 0 }
+		recon = { x = 0 y = 1 }
+	}
+}
+
+units = {
+	division = { name = "印尼第1机械化步兵师" location = 7381 division_template = "印尼机械化步兵师" start_experience_factor = 0.38 }
+	division = { name = "印尼第2机械化步兵师" location = 7421 division_template = "印尼机械化步兵师" start_experience_factor = 0.38 }
+	division = { name = "印尼第1步兵师" location = 4652 division_template = "印尼步兵师" start_experience_factor = 0.38 }
+	division = { name = "印尼第2步兵师" location = 10322 division_template = "印尼步兵师" start_experience_factor = 0.38 }
+	division = { name = "印尼第3步兵师" location = 10382 division_template = "印尼步兵师" start_experience_factor = 0.38 }
+	division = { name = "印尼第4步兵师" location = 10153 division_template = "印尼步兵师" start_experience_factor = 0.38 }
+	division = { name = "印尼第5步兵师" location = 4361 division_template = "印尼步兵师" start_experience_factor = 0.38 }
+	division = { name = "印尼第6步兵师" location = 10263 division_template = "印尼步兵师" start_experience_factor = 0.38 }
+	division = { name = "印尼第7步兵师" location = 7384 division_template = "印尼步兵师" start_experience_factor = 0.38 }
+	division = { name = "印尼第8步兵师" location = 4279 division_template = "印尼步兵师" start_experience_factor = 0.38 }
+	division = { name = "印尼第9步兵师" location = 4434 division_template = "印尼步兵师" start_experience_factor = 0.38 }
+	division = { name = "印尼第10步兵师" location = 12212 division_template = "印尼步兵师" start_experience_factor = 0.38 }
+	division = { name = "印尼第11步兵师" location = 13398 division_template = "印尼步兵师" start_experience_factor = 0.38 }
+	division = { name = "印尼第1海军陆战旅" location = 1355 division_template = "印尼海军陆战旅" start_experience_factor = 0.38 }
+	division = { name = "印尼第2海军陆战旅" location = 10169 division_template = "印尼海军陆战旅" start_experience_factor = 0.38 }
+	division = { name = "印尼第1空降旅" location = 13387 division_template = "印尼空降旅" start_experience_factor = 0.38 }
+}
+
+instant_effect = {
+	### 1998 开局军工生产线（满载分配：3座军工厂） ###
+	add_equipment_production = { equipment = { type = infantry_equipment_0 creator = "INS" } requested_factories = 1 progress = 0.55 efficiency = 65 }
+	add_equipment_production = { equipment = { type = support_equipment_1 creator = "INS" } requested_factories = 1 progress = 0.50 efficiency = 60 }
+	add_equipment_production = { equipment = { type = artillery_equipment_1 creator = "INS" } requested_factories = 1 progress = 0.50 efficiency = 60 }
+}

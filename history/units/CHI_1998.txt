@@ -2,6 +2,7 @@
 
 division_template = {
 	name = "台军装甲师"
+	division_names_group = CHI_INF_01
 	regiments = {
 		medium_armor = { x = 0 y = 0 }
 		medium_armor = { x = 0 y = 1 }
@@ -23,6 +24,7 @@ division_template = {
 
 division_template = {
 	name = "台军机步师"
+	division_names_group = CHI_INF_01
 	regiments = {
 		mechanized = { x = 0 y = 0 }
 		mechanized = { x = 0 y = 1 }
@@ -44,6 +46,7 @@ division_template = {
 
 division_template = {
 	name = "台军步兵师"
+	division_names_group = CHI_INF_01
 	regiments = {
 		infantry = { x = 0 y = 0 }
 		infantry = { x = 0 y = 1 }
@@ -65,6 +68,7 @@ division_template = {
 
 division_template = {
 	name = "台军陆战旅"
+	division_names_group = MS98_GEN_MAR_01
 	regiments = {
 		marine = { x = 0 y = 0 }
 		marine = { x = 0 y = 1 }
@@ -125,8 +129,9 @@ instant_effect = {
 	else = {
 		add_equipment_to_stockpile = { type = medium_tank_equipment_1 amount = 180 producer = CHI }
 	}
-
-	add_equipment_production = { equipment = { type = infantry_equipment_2 creator = "CHI" } requested_factories = 1 progress = 0.50 efficiency = 65 }
-	add_equipment_production = { equipment = { type = support_equipment_1 creator = "CHI" } requested_factories = 1 progress = 0.45 efficiency = 60 }
-	add_equipment_production = { equipment = { type = artillery_equipment_1 creator = "CHI" } requested_factories = 1 progress = 0.45 efficiency = 60 }
+	### 1998 开局军工生产线（满载分配：3座军工厂 + 2座船坞） ###
+	add_equipment_production = { equipment = { type = infantry_equipment_0 creator = "CHI" } requested_factories = 1 progress = 0.55 efficiency = 65 industrial_manufacturer = mio:ms98_CHI_205_arsenal_org }
+	add_equipment_production = { equipment = { type = support_equipment_1 creator = "CHI" } requested_factories = 1 progress = 0.50 efficiency = 60 }
+	add_equipment_production = { equipment = { type = artillery_equipment_1 creator = "CHI" } requested_factories = 1 progress = 0.50 efficiency = 60 industrial_manufacturer = mio:ms98_CHI_ncsist_org }
+	add_equipment_production = { equipment = { type = convoy_1 creator = "CHI" } requested_factories = 2 progress = 0.60 amount = 12 }
 }

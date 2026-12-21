@@ -4,6 +4,7 @@
 
 ms98_act3_cleanup_war1_spirits = {
 	every_country = {
+		ms98_war1_strip_temp_war_buffs = yes
 		if = {
 			limit = { has_idea = ms98_fsbj_ew_blindness_idea }
 			remove_ideas = ms98_fsbj_ew_blindness_idea
@@ -52,6 +53,8 @@ ms98_act3_cleanup_war1_spirits = {
 	if = {
 		limit = { country_exists = PRC }
 		PRC = {
+			# Wartime spirits -> one post-war spirit at ~30% strength (runs before the removals below)
+			ms98_war1_merge_war_buffs = yes
 			ms98_pw_unlock_templates = yes
 			if = {
 				limit = { has_template = "西南山地守备师" }
@@ -111,6 +114,17 @@ ms98_trigger_war1_prc_victory = {
 			set_global_flag = ms98_war2_prc_conquered_jap
 		}
 		if = { limit = { PRC = { has_war_with = VIN } } set_global_flag = ms98_prc_fought_vin }
+		if = {
+			limit = {
+				PRC = { has_war_with = VIN }
+				OR = {
+					VIN = { has_capitulated = yes }
+					671 = { controller = { OR = { tag = PRC is_in_faction_with = PRC is_subject_of = PRC } } }
+					286 = { controller = { OR = { tag = PRC is_in_faction_with = PRC is_subject_of = PRC } } }
+				}
+			}
+			set_global_flag = ms98_war1_prc_crushed_vin
+		}
 		if = { limit = { PRC = { has_war_with = PAK } } set_global_flag = ms98_prc_fought_pak }
 		if = {
 			limit = {
@@ -147,6 +161,29 @@ ms98_trigger_war1_prc_victory = {
 				has_war_with = PRC
 			}
 			white_peace = PRC
+		}
+
+		# If China knocked out Vietnam (took Hanoi/Saigon or capitulated VIN) in War I, subjugate VIN directly instead of handing it back free
+		if = {
+			limit = {
+				NOT = { has_global_flag = ms98_multiplayer_mode_enabled }
+				has_global_flag = ms98_war1_prc_crushed_vin
+				country_exists = VIN
+				VIN = { NOT = { is_subject_of = PRC } }
+			}
+			VIN = {
+				if = { limit = { is_subject = yes NOT = { is_subject_of = PRC } } overlord = { end_puppet = PREV } }
+				if = { limit = { is_in_faction = yes NOT = { is_in_faction_with = PRC } } leave_faction = yes }
+			}
+			PRC = {
+				puppet = VIN
+				if = { limit = { is_faction_leader = yes } add_to_faction = VIN }
+				if = {
+					limit = { NOT = { has_global_flag = ms98_vin_settlement_fired } }
+					set_global_flag = ms98_vin_settlement_fired
+					country_event = { id = ms98_vin_settle.1 days = 3 }
+				}
+			}
 		}
 
 		if = {
@@ -265,6 +302,11 @@ ms98_trigger_war1_prc_victory = {
 			limit = {
 				has_global_flag = ms98_prc_fought_raj
 				country_exists = RAJ
+				RAJ = {
+					NOT = { is_subject_of = PRC }
+					NOT = { is_in_faction_with = PRC }
+					NOT = { has_government = communism }
+				}
 			}
 			ms98_create_north_india_bingtuan = yes
 			PRC = { country_event = { id = ms98_act3.60 days = 2 } }
@@ -303,6 +345,17 @@ ms98_trigger_war1_prc_strategic_victory = {
 			set_global_flag = ms98_war2_prc_conquered_jap
 		}
 		if = { limit = { PRC = { has_war_with = VIN } } set_global_flag = ms98_prc_fought_vin }
+		if = {
+			limit = {
+				PRC = { has_war_with = VIN }
+				OR = {
+					VIN = { has_capitulated = yes }
+					671 = { controller = { OR = { tag = PRC is_in_faction_with = PRC is_subject_of = PRC } } }
+					286 = { controller = { OR = { tag = PRC is_in_faction_with = PRC is_subject_of = PRC } } }
+				}
+			}
+			set_global_flag = ms98_war1_prc_crushed_vin
+		}
 		if = { limit = { PRC = { has_war_with = PAK } } set_global_flag = ms98_prc_fought_pak }
 		if = {
 			limit = {
@@ -352,6 +405,29 @@ ms98_trigger_war1_prc_strategic_victory = {
 				has_war_with = PRC
 			}
 			white_peace = PRC
+		}
+
+		# If China knocked out Vietnam (took Hanoi/Saigon or capitulated VIN) in War I, subjugate VIN directly instead of handing it back free
+		if = {
+			limit = {
+				NOT = { has_global_flag = ms98_multiplayer_mode_enabled }
+				has_global_flag = ms98_war1_prc_crushed_vin
+				country_exists = VIN
+				VIN = { NOT = { is_subject_of = PRC } }
+			}
+			VIN = {
+				if = { limit = { is_subject = yes NOT = { is_subject_of = PRC } } overlord = { end_puppet = PREV } }
+				if = { limit = { is_in_faction = yes NOT = { is_in_faction_with = PRC } } leave_faction = yes }
+			}
+			PRC = {
+				puppet = VIN
+				if = { limit = { is_faction_leader = yes } add_to_faction = VIN }
+				if = {
+					limit = { NOT = { has_global_flag = ms98_vin_settlement_fired } }
+					set_global_flag = ms98_vin_settlement_fired
+					country_event = { id = ms98_vin_settle.1 days = 3 }
+				}
+			}
 		}
 
 		if = {
@@ -475,6 +551,17 @@ ms98_trigger_war1_prc_limited_victory = {
 			set_global_flag = ms98_war2_prc_conquered_jap
 		}
 		if = { limit = { PRC = { has_war_with = VIN } } set_global_flag = ms98_prc_fought_vin }
+		if = {
+			limit = {
+				PRC = { has_war_with = VIN }
+				OR = {
+					VIN = { has_capitulated = yes }
+					671 = { controller = { OR = { tag = PRC is_in_faction_with = PRC is_subject_of = PRC } } }
+					286 = { controller = { OR = { tag = PRC is_in_faction_with = PRC is_subject_of = PRC } } }
+				}
+			}
+			set_global_flag = ms98_war1_prc_crushed_vin
+		}
 		if = { limit = { PRC = { has_war_with = PAK } } set_global_flag = ms98_prc_fought_pak }
 		if = {
 			limit = {
@@ -512,6 +599,29 @@ ms98_trigger_war1_prc_limited_victory = {
 				has_war_with = PRC
 			}
 			white_peace = PRC
+		}
+
+		# If China knocked out Vietnam (took Hanoi/Saigon or capitulated VIN) in War I, subjugate VIN directly instead of handing it back free
+		if = {
+			limit = {
+				NOT = { has_global_flag = ms98_multiplayer_mode_enabled }
+				has_global_flag = ms98_war1_prc_crushed_vin
+				country_exists = VIN
+				VIN = { NOT = { is_subject_of = PRC } }
+			}
+			VIN = {
+				if = { limit = { is_subject = yes NOT = { is_subject_of = PRC } } overlord = { end_puppet = PREV } }
+				if = { limit = { is_in_faction = yes NOT = { is_in_faction_with = PRC } } leave_faction = yes }
+			}
+			PRC = {
+				puppet = VIN
+				if = { limit = { is_faction_leader = yes } add_to_faction = VIN }
+				if = {
+					limit = { NOT = { has_global_flag = ms98_vin_settlement_fired } }
+					set_global_flag = ms98_vin_settlement_fired
+					country_event = { id = ms98_vin_settle.1 days = 3 }
+				}
+			}
 		}
 
 		if = {
@@ -842,6 +952,23 @@ ms98_annex_mongolia_direct = {
 				state = 818
 				state = 819
 				state = 820
+				state = 1047
+				state = 1048
+				state = 1049
+				state = 1050
+				state = 1051
+				state = 1052
+				state = 1053
+				state = 1054
+				state = 1055
+				state = 1056
+				state = 1057
+				state = 1058
+				state = 1059
+				state = 1060
+				state = 1061
+				state = 1062
+				state = 1063
 			}
 		}
 		set_demilitarized_zone = no
@@ -928,6 +1055,23 @@ ms98_create_mongolia_bingtuan = {
 				state = 818
 				state = 819
 				state = 820
+				state = 1047
+				state = 1048
+				state = 1049
+				state = 1050
+				state = 1051
+				state = 1052
+				state = 1053
+				state = 1054
+				state = 1055
+				state = 1056
+				state = 1057
+				state = 1058
+				state = 1059
+				state = 1060
+				state = 1061
+				state = 1062
+				state = 1063
 			}
 		}
 		set_demilitarized_zone = no
@@ -1649,6 +1793,12 @@ ms98_launch_war2_showdown = {
 						AND = {
 							OR = { tag = PHI tag = VIN }
 							has_global_flag = ms98_cw_prc_won_asean
+						}
+					}
+					NOT = {
+						AND = {
+							tag = VIN
+							has_global_flag = ms98_war1_prc_crushed_vin
 						}
 					}
 					NOT = {

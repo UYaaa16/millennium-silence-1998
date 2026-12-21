@@ -1,0 +1,441 @@
+# ==============================================================================
+# Millennium Silence 1998 - Vietnam (VIN) 1998 Leaders, Cabinet & Commanders
+# ==============================================================================
+
+characters = {
+	# ======================== COUNTRY LEADERS ========================
+
+	# 杜梅：开局国家领袖（改革的先驱者）+ 卸任后可担任政治顾问（前任总书记）
+	ms98_VIN_do_muoi = {
+		name = ms98_VIN_do_muoi
+		portraits = {
+			civilian = {
+				large = GFX_portrait_ms98_VIN_do_muoi
+				small = GFX_idea_ms98_adv_VIN_do_muoi
+			}
+		}
+		country_leader = {
+			ideology = ms98_vin_doi_moi_socialism
+			traits = { ms98_trait_VIN_reform_pioneer }
+			expire = "2020.1.1.1"
+			id = -1
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = ms98_VIN_do_muoi_adv
+			allowed = { original_tag = VIN }
+			available = {
+				NOT = { has_country_leader = { character = ms98_VIN_do_muoi ruling_only = yes } }
+			}
+			traits = { ms98_trait_VIN_former_gen_sec }
+			cost = 150
+		}
+	}
+
+	# 黎可漂：陆军上将，完成 V1（越共八届四中全会闭幕）后接任国家领袖
+	ms98_VIN_le_kha_phieu = {
+		name = ms98_VIN_le_kha_phieu
+		portraits = {
+			civilian = {
+				large = GFX_portrait_ms98_VIN_le_kha_phieu
+				small = GFX_portrait_ms98_VIN_le_kha_phieu_small
+			}
+			army = {
+				large = GFX_portrait_ms98_VIN_le_kha_phieu
+				small = GFX_portrait_ms98_VIN_le_kha_phieu_small
+			}
+		}
+		corps_commander = {
+			traits = { politically_connected infantry_officer }
+			skill = 3
+			attack_skill = 3
+			defense_skill = 3
+			planning_skill = 3
+			logistics_skill = 2
+		}
+	}
+
+	# ======================== POLITICAL ADVISORS ========================
+
+	# 陈德良：国家主席，地质学家
+	ms98_VIN_tran_duc_luong = {
+		name = ms98_VIN_tran_duc_luong
+		portraits = {
+			civilian = {
+				large = GFX_portrait_ms98_VIN_tran_duc_luong
+				small = GFX_idea_ms98_adv_VIN_tran_duc_luong
+			}
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = ms98_VIN_tran_duc_luong_adv
+			allowed = { original_tag = VIN }
+			traits = { ms98_trait_VIN_president_geologist }
+			cost = 150
+		}
+	}
+
+	# 潘文凯：政府总理，改革派
+	ms98_VIN_phan_van_khai = {
+		name = ms98_VIN_phan_van_khai
+		portraits = {
+			civilian = {
+				large = GFX_portrait_ms98_VIN_phan_van_khai
+				small = GFX_idea_ms98_adv_VIN_phan_van_khai
+			}
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = ms98_VIN_phan_van_khai_adv
+			allowed = { original_tag = VIN }
+			traits = { ms98_trait_VIN_reformist_pm }
+			cost = 150
+		}
+	}
+
+	# 农德孟：国会主席（担任领导人时不可同时作为政治顾问）
+	ms98_VIN_nong_duc_manh = {
+		name = ms98_VIN_nong_duc_manh
+		portraits = {
+			civilian = {
+				large = GFX_portrait_ms98_VIN_nong_duc_manh
+				small = GFX_idea_ms98_adv_VIN_nong_duc_manh
+			}
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = ms98_VIN_nong_duc_manh_adv
+			allowed = { original_tag = VIN }
+			available = {
+				NOT = { has_country_leader = { character = ms98_VIN_nong_duc_manh ruling_only = yes } }
+			}
+			traits = { ms98_trait_VIN_na_chairman }
+			cost = 150
+		}
+	}
+
+	# 黎明香：公安部长 + 陆军上将
+	ms98_VIN_le_minh_huong = {
+		name = ms98_VIN_le_minh_huong
+		portraits = {
+			civilian = {
+				small = GFX_idea_ms98_adv_VIN_le_minh_huong
+			}
+			army = {
+				large = GFX_Portrait_Asia_Generic_land_3
+				small = GFX_idea_ms98_adv_VIN_le_minh_huong
+			}
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = ms98_VIN_le_minh_huong_adv
+			allowed = { original_tag = VIN }
+			traits = { ms98_trait_VIN_public_security_minister }
+			cost = 150
+		}
+		corps_commander = {
+			traits = { harsh_leader infantry_officer }
+			skill = 3
+			attack_skill = 2
+			defense_skill = 4
+			planning_skill = 3
+			logistics_skill = 2
+		}
+	}
+
+	# 黎德英：前国家主席（军方）+ 陆军理论家
+	ms98_VIN_le_duc_anh = {
+		name = ms98_VIN_le_duc_anh
+		portraits = {
+			civilian = {
+				small = GFX_idea_ms98_adv_VIN_le_duc_anh
+			}
+			army = {
+				large = GFX_Portrait_Asia_Generic_land_1
+				small = GFX_idea_ms98_adv_VIN_le_duc_anh
+			}
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = ms98_VIN_le_duc_anh_adv
+			allowed = { original_tag = VIN }
+			traits = { ms98_trait_VIN_former_president_military }
+			cost = 150
+		}
+		advisor = {
+			slot = theorist
+			idea_token = ms98_VIN_le_duc_anh_theorist
+			ledger = army
+			allowed = { original_tag = VIN }
+			traits = { ms98_trait_VIN_army_theorist }
+			cost = 150
+		}
+	}
+
+	# 阮志咏：情报部长
+	ms98_VIN_nguyen_chi_vinh = {
+		name = ms98_VIN_nguyen_chi_vinh
+		portraits = {
+			civilian = {
+				small = GFX_idea_ms98_adv_VIN_nguyen_chi_vinh
+			}
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = ms98_VIN_nguyen_chi_vinh_adv
+			allowed = { original_tag = VIN }
+			traits = { ms98_trait_VIN_intel_minister }
+			cost = 150
+		}
+	}
+
+	# ======================== SERVICE CHIEFS ========================
+
+	# 范文茶：陆军部长 + 陆军上将
+	ms98_VIN_pham_van_tra = {
+		name = ms98_VIN_pham_van_tra
+		portraits = {
+			army = {
+				large = GFX_Portrait_Asia_Generic_land_1
+				small = GFX_idea_ms98_adv_VIN_pham_van_tra
+			}
+		}
+		advisor = {
+			slot = army_chief
+			idea_token = ms98_VIN_pham_van_tra_chief
+			allowed = { original_tag = VIN }
+			traits = { army_chief_organizational_2 }
+			cost = 100
+		}
+		corps_commander = {
+			traits = { career_officer jungle_rat organizer }
+			skill = 4
+			attack_skill = 3
+			defense_skill = 4
+			planning_skill = 4
+			logistics_skill = 3
+		}
+	}
+
+	# 梅春永：海军部长（近海防御）
+	ms98_VIN_mai_xuan_vinh = {
+		name = ms98_VIN_mai_xuan_vinh
+		portraits = {
+			navy = {
+				large = GFX_Portrait_Asia_Generic_navy_1
+				small = GFX_idea_ms98_adv_VIN_mai_xuan_vinh
+			}
+		}
+		advisor = {
+			slot = navy_chief
+			idea_token = ms98_VIN_mai_xuan_vinh_chief
+			allowed = { original_tag = VIN }
+			traits = { ms98_trait_VIN_coastal_defense_navy }
+			cost = 100
+		}
+	}
+
+	# 杜春功：海军部长
+	ms98_VIN_do_xuan_cong = {
+		name = ms98_VIN_do_xuan_cong
+		portraits = {
+			navy = {
+				large = GFX_Portrait_Asia_Generic_navy_2
+				small = GFX_idea_ms98_adv_VIN_do_xuan_cong
+			}
+		}
+		advisor = {
+			slot = navy_chief
+			idea_token = ms98_VIN_do_xuan_cong_chief
+			allowed = { original_tag = VIN }
+			traits = { ms98_trait_VIN_navy_chief_command }
+			cost = 100
+		}
+	}
+
+	# 阮德山：空军部长（王牌）
+	ms98_VIN_nguyen_duc_son = {
+		name = ms98_VIN_nguyen_duc_son
+		portraits = {
+			army = {
+				small = GFX_idea_ms98_adv_VIN_nguyen_duc_son
+			}
+		}
+		advisor = {
+			slot = air_chief
+			idea_token = ms98_VIN_nguyen_duc_son_chief
+			allowed = { original_tag = VIN }
+			traits = { ms98_trait_VIN_air_ace_chief }
+			cost = 100
+		}
+	}
+
+	# 阮文谷：空军部长（王牌）
+	ms98_VIN_nguyen_van_coc = {
+		name = ms98_VIN_nguyen_van_coc
+		portraits = {
+			army = {
+				small = GFX_idea_ms98_adv_VIN_nguyen_van_coc
+			}
+		}
+		advisor = {
+			slot = air_chief
+			idea_token = ms98_VIN_nguyen_van_coc_chief
+			allowed = { original_tag = VIN }
+			traits = { ms98_trait_VIN_air_ace_chief }
+			cost = 100
+		}
+	}
+
+	# ======================== MILITARY HIGH COMMAND ========================
+
+	# 黎文勇：总司令（陆）
+	ms98_VIN_le_van_dung = {
+		name = ms98_VIN_le_van_dung
+		portraits = {
+			army = {
+				small = GFX_idea_ms98_adv_VIN_le_van_dung
+			}
+		}
+		advisor = {
+			slot = high_command
+			idea_token = ms98_VIN_le_van_dung_hc
+			ledger = army
+			allowed = { original_tag = VIN }
+			traits = { army_infantry_2 }
+			cost = 100
+		}
+	}
+
+	# 冯光青：总司令（空）
+	ms98_VIN_phung_quang_thanh = {
+		name = ms98_VIN_phung_quang_thanh
+		portraits = {
+			army = {
+				small = GFX_idea_ms98_adv_VIN_phung_quang_thanh
+			}
+		}
+		advisor = {
+			slot = high_command
+			idea_token = ms98_VIN_phung_quang_thanh_hc
+			ledger = air
+			allowed = { original_tag = VIN }
+			traits = { air_air_superiority_2 }
+			cost = 100
+		}
+	}
+
+	# 阮文友：总司令（防空）
+	ms98_VIN_nguyen_van_huu = {
+		name = ms98_VIN_nguyen_van_huu
+		portraits = {
+			army = {
+				small = GFX_idea_ms98_adv_VIN_nguyen_van_huu
+			}
+		}
+		advisor = {
+			slot = high_command
+			idea_token = ms98_VIN_nguyen_van_huu_hc
+			ledger = air
+			allowed = { original_tag = VIN }
+			traits = { ms98_trait_VIN_air_defense_hc }
+			cost = 100
+		}
+	}
+
+	# 陈翰：总司令（陆）
+	ms98_VIN_tran_hanh = {
+		name = ms98_VIN_tran_hanh
+		portraits = {
+			army = {
+				small = GFX_idea_ms98_adv_VIN_tran_hanh
+			}
+		}
+		advisor = {
+			slot = high_command
+			idea_token = ms98_VIN_tran_hanh_hc
+			ledger = army
+			allowed = { original_tag = VIN }
+			traits = { army_logistics_2 }
+			cost = 100
+		}
+	}
+
+	# ======================== ADDITIONAL ARMY GENERALS & ADMIRALS ========================
+
+	# 阮春生：陆军上将
+	ms98_VIN_nguyen_xuan_sinh = {
+		name = ms98_VIN_nguyen_xuan_sinh
+		portraits = {
+			army = {
+				large = GFX_Portrait_Asia_Generic_land_4
+				small = GFX_Portrait_Asia_Generic_land_4_small
+			}
+		}
+		corps_commander = {
+			traits = { career_officer hill_fighter ranger }
+			skill = 3
+			attack_skill = 3
+			defense_skill = 3
+			planning_skill = 3
+			logistics_skill = 2
+		}
+	}
+
+	# 范清银：陆军上将
+	ms98_VIN_pham_thanh_ngan = {
+		name = ms98_VIN_pham_thanh_ngan
+		portraits = {
+			army = {
+				large = GFX_Portrait_Asia_Generic_land_5
+				small = GFX_Portrait_Asia_Generic_land_5_small
+			}
+		}
+		corps_commander = {
+			traits = { career_officer commando jungle_rat }
+			skill = 3
+			attack_skill = 3
+			defense_skill = 2
+			planning_skill = 3
+			logistics_skill = 3
+		}
+	}
+
+	# 阮文情：海军将领
+	ms98_VIN_nguyen_van_tinh = {
+		name = ms98_VIN_nguyen_van_tinh
+		portraits = {
+			navy = {
+				large = GFX_Portrait_Asia_Generic_navy_1
+				small = GFX_Portrait_Asia_Generic_navy_1_small
+			}
+		}
+		navy_leader = {
+			traits = { spotter blockade_runner }
+			skill = 3
+			attack_skill = 2
+			defense_skill = 3
+			maneuvering_skill = 3
+			coordination_skill = 3
+		}
+	}
+
+	# 陈光区：海军将领
+	ms98_VIN_tran_quang_khu = {
+		name = ms98_VIN_tran_quang_khu
+		portraits = {
+			navy = {
+				large = GFX_Portrait_Asia_Generic_navy_2
+				small = GFX_Portrait_Asia_Generic_navy_2_small
+			}
+		}
+		navy_leader = {
+			traits = { seawolf green_water_expert }
+			skill = 3
+			attack_skill = 3
+			defense_skill = 2
+			maneuvering_skill = 3
+			coordination_skill = 2
+		}
+	}
+}

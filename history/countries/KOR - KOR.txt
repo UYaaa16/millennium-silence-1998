@@ -1,4 +1,5 @@
 capital = 525
+starting_train_buffer = 2
 
 oob = "KOR_1998"
 
@@ -65,9 +66,343 @@ recruit_character = ms98_KOR_fascism_leader
 recruit_character = ms98_KOR_comm_leader
 recruit_character = ms98_KOR_cons_leader
 recruit_character = ms98_KOR_socdem_leader
+# 1998 Cabinet, Theorists, Service Chiefs, High Command & Commanders
+recruit_character = ms98_KOR_kim_jong_pil
+recruit_character = ms98_KOR_park_jie_won
+recruit_character = ms98_KOR_lee_kyu_sung
+recruit_character = ms98_KOR_lee_hae_chan
+recruit_character = ms98_KOR_lee_joon
+recruit_character = ms98_KOR_cheon_yong_taek
+recruit_character = ms98_KOR_yoo_sam_nam
+recruit_character = ms98_KOR_lee_gwang_hak
+recruit_character = ms98_KOR_kim_jin_ho
+recruit_character = ms98_KOR_kim_dong_shin
+recruit_character = ms98_KOR_yoon_kwang_ung
+recruit_character = ms98_KOR_lee_kap_jin
+recruit_character = ms98_KOR_jang_seong_man
+recruit_character = ms98_KOR_jung_young_moo
+recruit_character = ms98_KOR_cho_young_kil
+recruit_character = ms98_KOR_kil_hyung_bo
+recruit_character = ms98_KOR_lee_soo_yong
 
-# MS98: 1998 start national spirits live in history so the country-select screen shows them
+# MS98: 1998 start national spirits & exact laws
 add_ideas = {
 	ms98_afc_severe_idea
 	ms98_no_nuclear_world_idea
+	extensive_conscription
+	free_trade
+	civilian_economy
+	ms98_edu_standard
+	ms98_pension_none
+	ms98_socsec_austerity
+	ms98_rd_low
+	ms98_health_standard
+	ms98_mil_standard
+	ms98_immig_strict
+	ms98_penal_rehab
+	ms98_tradereg_managed
+	ms98_opinion_polarized
+	ms98_corruption_high
+	ms98_dev_developing
 }
+
+# === MS98 1998 ASIA OOB & VARIANTS START ===
+if = {
+	limit = { has_dlc = "Man the Guns" }
+	set_naval_oob = "KOR_1998_naval_mtg"
+}
+if = {
+	limit = { NOT = { has_dlc = "Man the Guns" } }
+	set_naval_oob = "KOR_1998_naval_legacy"
+}
+if = {
+	limit = { has_dlc = "By Blood Alone" }
+	set_air_oob = "KOR_1998_air_bba"
+}
+if = {
+	limit = { NOT = { has_dlc = "By Blood Alone" } }
+	set_air_oob = "KOR_1998_air_legacy"
+}
+set_convoys = 180
+set_technology = {
+	infantry_weapons = 1
+	infantry_weapons2 = 1
+	support_weapons = 1
+	tech_support = 1
+	tech_engineers = 1
+	tech_recon = 1
+	tech_logistics_company = 1
+	tech_signal_company = 1
+	tech_trucks = 1
+	motorised_infantry = 1
+	gw_artillery = 1
+	interwar_artillery = 1
+	artillery1 = 1
+	interwar_antiair = 1
+	interwar_antitank = 1
+	electronic_mechanical_engineering = 1
+	radio = 1
+	basic_train = 1
+	ms98_pla_mod_aa_lmg = 1
+	ms98_pla_mod_aa_hmg = 1
+	ms98_pla_mod_aa_cannon_1 = 1
+	ms98_pla_mod_early_bombs = 1
+	ms98_pla_mod_air_torpedoe_1 = 1
+	ms98_pla_mod_radio = 1
+	ms98_pla_mod_improved_radio = 1
+	ms98_pla_mod_engines_2 = 1
+	ms98_pla_mod_basic_light_battery = 1
+	ms98_pla_mod_interwar_antiair = 1
+	ms98_pla_mod_basic_battery = 1
+	ms98_pla_mod_basic_heavy_battery = 1
+	ms98_pla_mod_improved_ship_torpedo_launcher = 1
+	ms98_pla_mod_antitank1_or_artillery1 = 1
+	ms98_pla_mod_interwar_antiair_or_interwar_antitank = 1
+	ms98_pla_mod_gwtank_chassis = 1
+	mechanised_infantry = 1
+	marines = 1
+}
+if = {
+	limit = { has_dlc = "No Step Back" }
+	set_technology = {
+		gwtank_chassis = 1
+		basic_medium_tank_chassis = 1
+		armor_tech_1 = 1
+		engine_tech_1 = 1
+		improved_medium_tank_chassis = 1
+		armor_tech_2 = 1
+		engine_tech_2 = 1
+	}
+	create_equipment_variant = {
+		name = "K1 88式 主战坦克"
+		type = medium_tank_chassis_2
+		parent_version = 0
+		allow_without_tech = yes
+		modules = {
+			turret_type_slot = tank_medium_three_man_tank_turret
+			main_armament_slot = tank_medium_cannon_2
+			suspension_type_slot = tank_torsion_bar_suspension
+			armor_type_slot = tank_welded_armor
+			engine_type_slot = tank_diesel_engine
+			special_type_slot_1 = tank_radio_1
+			special_type_slot_2 = armor_skirts
+			special_type_slot_3 = sloped_armor
+			special_type_slot_4 = smoke_launchers
+		}
+		upgrades = {
+			tank_nsb_engine_upgrade = 7
+			tank_nsb_armor_upgrade = 7
+		}
+	}
+	create_equipment_variant = {
+		name = "M48A5K 巴顿坦克"
+		type = medium_tank_chassis_0
+		parent_version = 0
+		obsolete = yes
+		allow_without_tech = yes
+		modules = {
+			turret_type_slot = tank_medium_three_man_tank_turret
+			main_armament_slot = tank_medium_cannon
+			suspension_type_slot = tank_torsion_bar_suspension
+			armor_type_slot = tank_welded_armor
+			engine_type_slot = tank_diesel_engine
+			special_type_slot_1 = tank_radio_1
+			special_type_slot_2 = armor_skirts
+			special_type_slot_3 = sloped_armor
+			special_type_slot_4 = smoke_launchers
+		}
+		upgrades = {
+			tank_nsb_engine_upgrade = 3
+			tank_nsb_armor_upgrade = 3
+		}
+	}
+}
+if = {
+	limit = { NOT = { has_dlc = "No Step Back" } }
+	set_technology = {
+		gwtank = 1
+		basic_medium_tank = 1
+	}
+}
+if = {
+	limit = { has_dlc = "By Blood Alone" }
+	set_technology = {
+		bba_early_transport_plane = 1
+		iw_small_airframe = 1
+		iw_medium_airframe = 1
+		iw_large_airframe = 1
+		ms98_air_p1_var_sweep = 1
+		early_bombs = 1
+		air_torpedoe_1 = 1
+		aa_lmg = 1
+		engines_1 = 1
+		aircraft_construction = 1
+		survivability_studies = 1
+	}
+	create_equipment_variant = {
+		name = "KF-16C/D 战隼战斗机"
+		type = small_plane_airframe_0
+		modules = {
+			fixed_main_weapon_slot = aircraft_cannon_1_2x
+			fixed_auxiliary_weapon_slot_1 = heavy_mg_2x
+			engine_type_slot = engine_1_1x
+			special_type_slot_1 = drop_tanks
+			special_type_slot_2 = radio_navigation_1
+			aerodynamics_type_slot = ms98_aero_variable_sweep
+		}
+	}
+	create_equipment_variant = {
+		name = "F-4D/E 鬼怪战斗机"
+		type = small_plane_airframe_0
+		obsolete = yes
+		modules = {
+			fixed_main_weapon_slot = aircraft_cannon_1_2x
+			fixed_auxiliary_weapon_slot_1 = heavy_mg_2x
+			engine_type_slot = engine_1_1x
+			special_type_slot_1 = drop_tanks
+			special_type_slot_2 = radio_navigation_1
+			aerodynamics_type_slot = ms98_aero_variable_sweep
+		}
+	}
+	create_equipment_variant = {
+		name = "F-5E/F 虎II战斗攻击机"
+		type = small_plane_cas_airframe_0
+		modules = {
+			fixed_main_weapon_slot = bomb_locks
+			fixed_auxiliary_weapon_slot_1 = rocket_rails
+			engine_type_slot = engine_1_1x
+			special_type_slot_1 = armor_plate_small
+			special_type_slot_2 = self_sealing_fuel_tanks_small
+			aerodynamics_type_slot = ms98_aero_variable_sweep
+		}
+	}
+	create_equipment_variant = {
+		name = "P-3C/RF-4C 巡逻侦察机"
+		type = medium_plane_airframe_0
+		modules = {
+			fixed_main_weapon_slot = medium_bomb_bay
+			fixed_auxiliary_weapon_slot_1 = bomb_locks
+			engine_type_slot = engine_1_2x
+			special_type_slot_1 = radio_navigation_1
+			special_type_slot_2 = self_sealing_fuel_tanks_medium
+			aerodynamics_type_slot = ms98_aero_variable_sweep
+		}
+	}
+}
+if = {
+	limit = { NOT = { has_dlc = "By Blood Alone" } }
+	set_technology = {
+		early_transport_plane = 1
+		early_fighter = 1
+		cv_early_fighter = 1
+		fighter1 = 1
+		cv_fighter1 = 1
+		CAS1 = 1
+		early_bomber = 1
+		tactical_bomber1 = 1
+		strategic_bomber1 = 1
+	}
+}
+if = {
+	limit = { has_dlc = "Man the Guns" }
+	set_technology = {
+		early_ship_hull_light = 1
+		basic_ship_hull_light = 1
+		improved_ship_hull_light = 1
+		early_ship_hull_cruiser = 1
+		basic_ship_hull_cruiser = 1
+		basic_ship_hull_carrier = 1
+		early_ship_hull_submarine = 1
+		basic_ship_hull_submarine = 1
+		improved_ship_hull_submarine = 1
+		basic_submarine_snorkel = 1
+		improved_submarine_snorkel = 1
+		mtg_transport = 1
+		basic_battery = 1
+		basic_light_battery = 1
+		improved_light_battery = 1
+		basic_dp_light_battery = 1
+		basic_torpedo = 1
+		improved_ship_torpedo_launcher = 1
+		basic_depth_charges = 1
+		improved_depth_charges = 1
+		sonar = 1
+		improved_sonar = 1
+		basic_cruiser_armor_scheme = 1
+		fire_control_methods_1 = 1
+	}
+	create_equipment_variant = {
+		name = "广开土大王级 KDX-1驱逐舰"
+		type = ship_hull_light_3
+		parent_version = 0
+		modules = {
+			fixed_ship_battery_slot = dp_light_battery_2
+			fixed_ship_anti_air_slot = ship_anti_air_2
+			fixed_ship_fire_control_system_slot = ship_fire_control_system_1
+			fixed_ship_radar_slot = ship_radar_1
+			fixed_ship_torpedo_slot = ship_torpedo_2
+			fixed_ship_engine_slot = light_ship_engine_3
+			front_1_custom_slot = ship_depth_charge_2
+			mid_1_custom_slot = ship_anti_air_2
+			rear_1_custom_slot = ship_airplane_launcher_1
+		}
+	}
+	create_equipment_variant = {
+		name = "蔚山级 护卫舰"
+		type = ship_hull_light_2
+		parent_version = 0
+		modules = {
+			fixed_ship_battery_slot = dp_light_battery_2
+			fixed_ship_anti_air_slot = ship_anti_air_2
+			fixed_ship_fire_control_system_slot = ship_fire_control_system_1
+			fixed_ship_radar_slot = ship_radar_1
+			fixed_ship_torpedo_slot = ship_torpedo_2
+			fixed_ship_engine_slot = light_ship_engine_2
+			mid_1_custom_slot = ship_depth_charge_2
+			rear_1_custom_slot = ship_airplane_launcher_1
+		}
+	}
+	create_equipment_variant = {
+		name = "浦项级 轻型护卫舰"
+		type = ship_hull_light_1
+		parent_version = 0
+		modules = {
+			fixed_ship_battery_slot = dp_light_battery_1
+			fixed_ship_anti_air_slot = ship_anti_air_1
+			fixed_ship_fire_control_system_slot = ship_fire_control_system_1
+			fixed_ship_radar_slot = ship_radar_1
+			fixed_ship_torpedo_slot = ship_torpedo_1
+			fixed_ship_engine_slot = light_ship_engine_1
+			mid_1_custom_slot = ship_depth_charge_1
+			rear_1_custom_slot = ship_anti_air_1
+		}
+	}
+	create_equipment_variant = {
+		name = "张保皋级 209型潜艇"
+		type = ship_hull_submarine_2
+		parent_version = 0
+		modules = {
+			fixed_ship_torpedo_slot = ship_torpedo_sub_2
+			fixed_ship_engine_slot = sub_ship_engine_2
+			rear_1_custom_slot = ship_torpedo_sub_2
+		}
+	}
+}
+if = {
+	limit = { NOT = { has_dlc = "Man the Guns" } }
+	set_technology = {
+		early_destroyer = 1
+		basic_destroyer = 1
+		early_light_cruiser = 1
+		basic_light_cruiser = 1
+		basic_carrier = 1
+		early_submarine = 1
+		basic_submarine = 1
+		transport = 1
+	}
+}
+add_equipment_to_stockpile = { type = infantry_equipment_2 amount = 9100 producer = KOR }
+add_equipment_to_stockpile = { type = artillery_equipment_2 amount = 624 producer = KOR }
+add_equipment_to_stockpile = { type = support_equipment_1 amount = 1040 producer = KOR }
+add_equipment_to_stockpile = { type = motorized_equipment_1 amount = 630 producer = KOR }
+# === MS98 1998 ASIA OOB & VARIANTS END ===

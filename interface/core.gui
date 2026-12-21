@@ -3,9 +3,18 @@ guiTypes = {
 		name = "console_wnd"
 		backGround =""
 		position = { x=5 y=100 }
-		size = { x=473 y=400 }
+		size = { x=504 y=460 }
 		moveable = 0
 		orientation="UPPER_LEFT"
+
+		# Animated ominous mist & eclipse shadow behind Priestess
+		iconType = {
+			name = "ms98_console_aura"
+			spriteType = "GFX_ms98_console_aura"
+			position = { x = -16 y = -82 }
+			orientation = "UPPER_LEFT"
+			alwaystransparent = yes
+		}
 		
 		# Console list of entries
 		listBoxType = 
@@ -22,6 +31,16 @@ guiTypes = {
 			alwaystransparent = yes
 		}
 
+		# 60fps GPU CRT scan sweep & breathing crimson inner edge
+		iconType = {
+			name = "ms98_console_glass_anim"
+			spriteType = "GFX_ms98_console_glass_anim"
+			position = { x = 2 y = 66 }
+			orientation = "UPPER_LEFT"
+			alwaystransparent = yes
+		}
+
+		# Priestess character portrait (preserved intact)
 		iconType = {
 			name = "ms98_console_priestess"
 			spriteType = "GFX_ms98_console_priestess"
@@ -29,19 +48,37 @@ guiTypes = {
 			orientation = "UPPER_LEFT"
 			alwaystransparent = yes
 		}
+
+		# Animated PRTS-98 dark header telemetry & glitch bar
+		iconType = {
+			name = "ms98_console_header_fx"
+			spriteType = "GFX_ms98_console_header_fx"
+			position = { x = 200 y = 32 }
+			orientation = "UPPER_LEFT"
+			alwaystransparent = yes
+		}
 		
-		# Text edit box
+		# Text edit box (custom dark obsidian-crimson tile)
 		editBoxType = {
-			position = { x = 0 y = 410  }
+			position = { x = 22 y = 414 }
 			name = "console_edit"
-			textureFile = "gfx\\interface\\small_tiles_dialog.dds"
+			textureFile = "gfx\\interface\\ms98_console\\ms98_console_edit_tile.dds"
 			font = "Arial12"
-			borderSize = { x=4 y=4 }	
-			size = { x=500 y=40 }
+			borderSize = { x=8 y=8 }
+			size = { x=486 y=36 }
 			text = " "
 			orientation = "UPPER_LEFT"
 			instantTextBoxType = no
-			cursor = { x = 0 y = 8 }
+			cursor = { x = 0 y = 2 }
+		}
+
+		# Animated dark frame glitch, embers, ECG trace & input bar prompt housing
+		iconType = {
+			name = "ms98_console_frame_fx"
+			spriteType = "GFX_ms98_console_frame_fx"
+			position = { x = -2 y = 60 }
+			orientation = "UPPER_LEFT"
+			alwaystransparent = yes
 		}
 
 	}
@@ -50,7 +87,7 @@ guiTypes = {
 		name = "console_entry_wnd"
 		backGround =""
 		position = { x=0 y=0 }
-		size = { x=500 y=16 }
+		size = { x=460 y=16 }
 		moveable = 0
 		orientation="UPPER_LEFT"
 		
@@ -61,14 +98,13 @@ guiTypes = {
 			#textureFile = "gfx\\interface\\tiles\\tiles_dialog.tga"
 			font = "Arial12"
 			borderSize = { x=8 y=1 }
-			maxWidth = 500
+			maxWidth = 456
 			maxHeight = 16
 			fixedsize = yes
 			orientation = "UPPER_LEFT"
 		}
 	}
-	
-	textBoxType={
+		textBoxType={
 		position = { x=1 y=1 }
 		name = "ChatMemberText"
 		textureFile = "gfx\\interface\\tiles\\tiles_dialog.tga"

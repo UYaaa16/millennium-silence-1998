@@ -1,0 +1,141 @@
+add_namespace = ms98_vin_settle
+
+# Event 1: PRC War 1 Vietnam Settlement — Denounce Hanoi's Betrayal & Rebuild Socialist Government
+country_event = {
+	id = ms98_vin_settle.1
+	title = ms98_vin_settle.1.t
+	desc = ms98_vin_settle.1.d
+	picture = GFX_report_event_ms98_1998_beijing
+	is_triggered_only = yes
+
+	immediate = {
+		set_global_flag = ms98_vin_settlement_fired
+	}
+
+	# Option A: Rebuild a loyal Socialist Transitional Government across all Vietnam (Recommended)
+	option = {
+		name = ms98_vin_settle.1.a
+		ai_chance = { base = 85 }
+		add_political_power = 50
+		add_stability = 0.03
+		add_timed_idea = {
+			idea = ms98_prc_indochina_pacified_idea
+			days = 365
+		}
+		if = {
+			limit = { country_exists = VIN }
+			VIN = {
+				set_politics = {
+					ruling_party = communism
+					elections_allowed = no
+				}
+				set_popularities = {
+					communism = 92
+					neutrality = 5
+					democratic = 2
+					social_democracy = 1
+				}
+				set_cosmetic_tag = MS98_VIN_PRO_PRC_GOV
+				if = {
+					limit = { has_idea = ms98_vin_army_business_spirit_0_idea }
+					remove_ideas = ms98_vin_army_business_spirit_0_idea
+				}
+				if = {
+					limit = { has_idea = ms98_war1_reluctant_compliance_idea }
+					remove_ideas = ms98_war1_reluctant_compliance_idea
+				}
+				add_ideas = ms98_vin_rebuilt_socialist_gov_idea
+				add_stability = 0.15
+				add_opinion_modifier = { target = PRC modifier = large_increase }
+			}
+		}
+		set_global_flag = ms98_vin_rebuilt_full
+		news_event = { id = ms98_vin_settle.2 days = 1 }
+	}
+
+	# Option B: Direct PLA Northern Buffer Administration (Tonkin / 671) + Rebuilt Southern Socialist Protectorate
+	option = {
+		name = ms98_vin_settle.1.b
+		ai_chance = { base = 15 }
+		add_political_power = 40
+		add_war_support = 0.04
+		add_timed_idea = {
+			idea = ms98_prc_indochina_pacified_idea
+			days = 365
+		}
+		if = {
+			limit = {
+				country_exists = VIN
+				671 = { is_owned_by = VIN }
+				286 = { is_owned_by = VIN }
+			}
+			PRC = { transfer_state = 671 }
+			671 = {
+				add_compliance = 35
+			}
+			VIN = {
+				set_capital = { state = 286 }
+			}
+		}
+		if = {
+			limit = { country_exists = VIN }
+			VIN = {
+				set_politics = {
+					ruling_party = communism
+					elections_allowed = no
+				}
+				set_popularities = {
+					communism = 92
+					neutrality = 5
+					democratic = 2
+					social_democracy = 1
+				}
+				set_cosmetic_tag = MS98_VIN_PRO_PRC_GOV
+				if = {
+					limit = { has_idea = ms98_vin_army_business_spirit_0_idea }
+					remove_ideas = ms98_vin_army_business_spirit_0_idea
+				}
+				if = {
+					limit = { has_idea = ms98_war1_reluctant_compliance_idea }
+					remove_ideas = ms98_war1_reluctant_compliance_idea
+				}
+				add_ideas = ms98_vin_rebuilt_socialist_gov_idea
+				add_opinion_modifier = { target = PRC modifier = medium_increase }
+			}
+		}
+		set_global_flag = ms98_vin_rebuilt_partitioned
+		news_event = { id = ms98_vin_settle.2 days = 1 }
+	}
+}
+
+# Event 2: Global News — Hanoi Regime Overthrown, New Pro-Beijing Socialist Government Established
+news_event = {
+	id = ms98_vin_settle.2
+	title = ms98_vin_settle.2.t
+	desc = ms98_vin_settle.2.d
+	picture = GFX_report_event_ms98_newsfit_1998_beijing
+	major = yes
+	is_triggered_only = yes
+
+	option = {
+		name = ms98_vin_settle.2.a
+		trigger = {
+			OR = {
+				tag = PRC
+				is_in_faction_with = PRC
+				is_subject_of = PRC
+			}
+		}
+	}
+
+	option = {
+		name = ms98_vin_settle.2.b
+		trigger = {
+			NOT = {
+				tag = PRC
+				is_in_faction_with = PRC
+				is_subject_of = PRC
+			}
+		}
+	}
+}

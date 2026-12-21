@@ -1,0 +1,200 @@
+add_namespace = ms98_eng_diana
+add_namespace = ms98_eng_diana_news
+
+# 1. 阿尔玛桥隧道的奇迹：戴安娜重返肯辛顿宫
+country_event = {
+	id = ms98_eng_diana.1
+	title = ms98_eng_diana.1.t
+	desc = ms98_eng_diana.1.d
+	picture = GFX_report_event_ms98_dom_4
+	is_triggered_only = yes
+	trigger = { tag = ENG }
+
+	option = {
+		name = ms98_eng_diana.1.a
+		set_country_flag = ms98_eng_diana_alive_path
+		set_variable = { var = ms98_eng_diana_support value = 25 }
+		add_ideas = ms98_eng_diana_kensington_storm_idea
+		add_popularity = { ideology = social_democracy popularity = 0.08 }
+		add_stability = 0.04
+		ai_chance = {
+			factor = 40
+			modifier = { factor = 0 ms98_nato_ai_keep_regime = yes }
+		}
+	}
+	option = {
+		name = ms98_eng_diana.1.b
+		add_political_power = 40
+		ai_chance = {
+			factor = 60
+			modifier = { factor = 10 ms98_nato_ai_keep_regime = yes }
+		}
+	}
+}
+
+# 2. 肯辛顿宪章：打破王室沉默
+country_event = {
+	id = ms98_eng_diana.2
+	title = ms98_eng_diana.2.t
+	desc = ms98_eng_diana.2.d
+	picture = GFX_report_event_ms98_dom_17
+	is_triggered_only = yes
+	trigger = { tag = ENG }
+
+	option = {
+		name = ms98_eng_diana.2.a
+		add_to_variable = { var = ms98_eng_diana_support value = 15 }
+		if = {
+			limit = { check_variable = { var = ms98_eng_diana_support value = 100 compare = greater_than } }
+			set_variable = { var = ms98_eng_diana_support value = 100 }
+		}
+		add_popularity = { ideology = social_democracy popularity = 0.06 }
+		custom_effect_tooltip = ms98_eng_diana_support_plus_15_tt
+		ai_chance = { factor = 100 }
+	}
+}
+
+# 3. 唐宁街与白金汉宫的双重危机
+country_event = {
+	id = ms98_eng_diana.3
+	title = ms98_eng_diana.3.t
+	desc = ms98_eng_diana.3.d
+	picture = GFX_report_event_ms98_reportfit_wext_10
+	is_triggered_only = yes
+	trigger = { tag = ENG }
+
+	option = {
+		name = ms98_eng_diana.3.a
+		add_to_variable = { var = ms98_eng_diana_support value = 15 }
+		if = {
+			limit = { check_variable = { var = ms98_eng_diana_support value = 100 compare = greater_than } }
+			set_variable = { var = ms98_eng_diana_support value = 100 }
+		}
+		add_political_power = 50
+		custom_effect_tooltip = ms98_eng_diana_support_plus_15_tt
+		ai_chance = { factor = 100 }
+	}
+}
+
+# 4. 白玫瑰登顶威斯敏斯特：戴安娜执掌国政
+country_event = {
+	id = ms98_eng_diana.4
+	title = ms98_eng_diana.4.t
+	desc = ms98_eng_diana.4.d
+	picture = GFX_report_event_ms98_dom_20
+	is_triggered_only = yes
+	trigger = { tag = ENG }
+
+	option = {
+		name = ms98_eng_diana.4.a
+		set_politics = { ruling_party = social_democracy elections_allowed = yes }
+		promote_character = {
+			character = ms98_ENG_diana_spencer
+			ideology = ms98_social_democracy
+		}
+		set_cosmetic_tag = MS98_ENG_DIANA_REALM
+		if = {
+			limit = { has_idea = ms98_eng_diana_kensington_storm_idea }
+			remove_ideas = ms98_eng_diana_kensington_storm_idea
+		}
+		add_ideas = ms98_eng_diana_peoples_princess_idea
+		add_stability = 0.08
+		news_event = { id = ms98_eng_diana_news.1 days = 2 }
+		ai_chance = { factor = 100 }
+	}
+}
+
+# 5. 双子终极抉择预告：白玫瑰英联邦 vs 人民摄政铁腕
+country_event = {
+	id = ms98_eng_diana.5
+	title = ms98_eng_diana.5.t
+	desc = ms98_eng_diana.5.d
+	picture = GFX_report_event_ms98_reportfit_wext_17
+	is_triggered_only = yes
+	trigger = { tag = ENG }
+
+	option = {
+		name = ms98_eng_diana.5.a
+		add_political_power = 50
+		ai_chance = { factor = 100 }
+	}
+}
+
+# 6. 奥斯陆与渥太华的掌声：全球反地雷与人道倡议
+country_event = {
+	id = ms98_eng_diana.6
+	title = ms98_eng_diana.6.t
+	desc = ms98_eng_diana.6.d
+	picture = GFX_report_event_ms98_dom_21
+	is_triggered_only = yes
+	trigger = { tag = ENG }
+
+	option = {
+		name = ms98_eng_diana.6.a
+		add_stability = 0.06
+		add_political_power = 60
+		ai_chance = { factor = 100 }
+	}
+}
+
+# 7. 北方锈带的重生：曼彻斯特与格拉斯哥的玫瑰工厂
+country_event = {
+	id = ms98_eng_diana.7
+	title = ms98_eng_diana.7.t
+	desc = ms98_eng_diana.7.d
+	picture = GFX_report_event_ms98_dom_22
+	is_triggered_only = yes
+	trigger = { tag = ENG }
+
+	option = {
+		name = ms98_eng_diana.7.a
+		add_war_support = 0.04
+		ai_chance = { factor = 100 }
+	}
+}
+
+# 8. 爱丁堡、加的夫与贝尔法斯特的欢呼：白玫瑰大宪章
+country_event = {
+	id = ms98_eng_diana.8
+	title = ms98_eng_diana.8.t
+	desc = ms98_eng_diana.8.d
+	picture = GFX_report_event_ms98_dom_4
+	is_triggered_only = yes
+	trigger = { tag = ENG }
+
+	option = {
+		name = ms98_eng_diana.8.a
+		add_stability = 0.08
+		ai_chance = { factor = 100 }
+	}
+}
+
+# 全球新闻 1：戴安娜执掌英国国政
+news_event = {
+	id = ms98_eng_diana_news.1
+	title = ms98_eng_diana_news.1.t
+	desc = ms98_eng_diana_news.1.d
+	picture = GFX_news_event_generic_rally
+	major = yes
+	is_triggered_only = yes
+
+	option = {
+		name = ms98_eng_diana_news.1.a
+		ai_chance = { factor = 100 }
+	}
+}
+
+# 全球新闻 2：永不凋谢的英伦玫瑰
+news_event = {
+	id = ms98_eng_diana_news.2
+	title = ms98_eng_diana_news.2.t
+	desc = ms98_eng_diana_news.2.d
+	picture = GFX_news_event_generic_sign_treaty2
+	major = yes
+	is_triggered_only = yes
+
+	option = {
+		name = ms98_eng_diana_news.2.a
+		ai_chance = { factor = 100 }
+	}
+}

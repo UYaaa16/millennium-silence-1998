@@ -1,0 +1,82 @@
+# ==============================================================================
+# Millennium Silence 1998 - Vietnam (VIN) Dynamic National Spirits & State Modifiers
+# ==============================================================================
+
+# 1. 亚洲金融风暴 (动态精神)
+ms98_vin_afc_dm = {
+	icon = "GFX_idea_ms98_vin_afc_dm"
+	enable = { always = yes }
+
+	consumer_goods_factor = ms98_vin_afc_cg
+	industrial_capacity_factory = ms98_vin_afc_ic
+	production_speed_buildings_factor = ms98_vin_afc_spd
+	stability_factor = ms98_vin_afc_stab
+	political_power_gain = ms98_vin_afc_pp
+	min_export = ms98_vin_afc_export
+}
+
+# 1b. 亚洲金融风暴的余波 (完成 V21《越美双边贸易协定》事件链后转化)
+ms98_vin_afc_aftermath_dm = {
+	icon = "GFX_idea_ms98_vin_afc_aftermath_dm"
+	enable = { always = yes }
+
+	consumer_goods_factor = ms98_vin_afca_cg
+	industrial_capacity_factory = ms98_vin_afca_ic
+	production_speed_buildings_factor = ms98_vin_afca_spd
+	stability_factor = ms98_vin_afca_stab
+}
+
+# 2. 官僚腐败 (动态精神：不定期随机加重，由国策与 75 天反腐决议最终消除)
+ms98_vin_corruption_dm = {
+	icon = "GFX_idea_ms98_vin_corruption_dm"
+	enable = { always = yes }
+
+	consumer_goods_factor = ms98_vin_corr_cg
+	stability_factor = ms98_vin_corr_stab
+	production_speed_buildings_factor = ms98_vin_corr_spd
+}
+
+# 3. 冗杂而过时的人民军 (动态精神：开战前消不干净)
+ms98_vin_obsolete_army_dm = {
+	icon = "GFX_idea_ms98_vin_army_business_idea"
+	enable = { always = yes }
+
+	army_org_factor = ms98_vin_army_org
+	army_attack_factor = ms98_vin_army_atk
+	army_defence_factor = ms98_vin_army_def
+	planning_speed = ms98_vin_army_plan
+	experience_gain_army_factor = ms98_vin_army_xp
+	air_mission_efficiency = ms98_vin_army_air
+	training_time_factor = ms98_vin_army_train
+}
+
+# 4. 政治混乱 (动态精神：由 V1 引入，反腐决议推进时阶段性加重)
+ms98_vin_political_chaos_dm = {
+	icon = "GFX_idea_ms98_vin_political_chaos_dm"
+	enable = { always = yes }
+
+	political_power_factor = ms98_vin_chaos_pp
+	stability_factor = ms98_vin_chaos_stab
+}
+
+# 5. 越南中部高地 (State 286) 地块 Debuff：少数民族
+ms98_vin_central_highlands_minority_dm = {
+	icon = GFX_modifiers_ms98_vin_central_highlands_minority
+	enable = { always = yes }
+
+	local_factories = -0.15
+	state_production_speed_buildings_factor = -0.20
+	local_manpower = -0.20
+	local_resources = -0.15
+}
+
+# 6. V26 经济—国防团 地块 Buff
+ms98_vin_econ_defense_corps_dm = {
+	icon = GFX_modifiers_ms98_vin_econ_defense_corps
+	enable = { always = yes }
+
+	state_production_speed_buildings_factor = 0.10
+	local_building_slots_factor = 0.10
+	local_supplies = 0.15
+	local_resources = 0.10
+}

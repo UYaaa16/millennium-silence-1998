@@ -2,6 +2,7 @@
 
 division_template = {
 	name = "北约重装机械化师"
+	division_names_group = ENG_INF_01
 	regiments = {
 		mechanized = { x = 0 y = 0 }
 		mechanized = { x = 0 y = 1 }
@@ -28,6 +29,7 @@ division_template = {
 
 division_template = {
 	name = "北约装甲师"
+	division_names_group = ENG_ARM_01
 	regiments = {
 		medium_armor = { x = 0 y = 0 }
 		medium_armor = { x = 0 y = 1 }
@@ -52,6 +54,7 @@ division_template = {
 
 division_template = {
 	name = "北约步兵师"
+	division_names_group = ENG_INF_01
 	regiments = {
 		infantry = { x = 0 y = 0 }
 		infantry = { x = 0 y = 1 }
@@ -75,6 +78,7 @@ division_template = {
 
 division_template = {
 	name = "北约摩托化步兵旅"
+	division_names_group = ENG_INF_01
 	regiments = {
 		motorized = { x = 0 y = 0 }
 		motorized = { x = 0 y = 1 }
@@ -91,6 +95,7 @@ division_template = {
 
 division_template = {
 	name = "北约空降突击师"
+	division_names_group = ENG_PAR_01
 	regiments = {
 		paratrooper = { x = 0 y = 0 }
 		paratrooper = { x = 0 y = 1 }
@@ -111,6 +116,7 @@ division_template = {
 
 division_template = {
 	name = "北约海军陆战旅"
+	division_names_group = ENG_MAR_01
 	regiments = {
 		marine = { x = 0 y = 0 }
 		marine = { x = 0 y = 1 }
@@ -146,22 +152,23 @@ instant_effect = {
 	add_equipment_to_stockpile = { type = mechanized_equipment_1 amount = 950 producer = ENG }
 	if = { limit = { has_dlc = "No Step Back" } add_equipment_to_stockpile = { type = medium_tank_chassis_2 variant_name = "挑战者 2 主战坦克" amount = 450 producer = ENG } }
 	else = { add_equipment_to_stockpile = { type = medium_tank_equipment_1 amount = 450 producer = ENG } }
-	add_equipment_production = { equipment = { type = infantry_equipment_0 creator = "ENG" } requested_factories = 7 progress = 0.55 efficiency = 70 industrial_manufacturer = mio:ENG_rsaf_enfield_organization }
-	add_equipment_production = { equipment = { type = support_equipment_1 creator = "ENG" } requested_factories = 3 progress = 0.50 efficiency = 65 industrial_manufacturer = mio:ENG_crewe_works_organization }
-	add_equipment_production = { equipment = { type = artillery_equipment_1 creator = "ENG" } requested_factories = 3 progress = 0.45 efficiency = 60 industrial_manufacturer = mio:ENG_royal_arsenal_organization }
-	add_equipment_production = { equipment = { type = motorized_equipment_1 creator = "ENG" } requested_factories = 4 progress = 0.45 efficiency = 55 industrial_manufacturer = mio:ENG_vauxhall_automotive_organization }
+	### 1998 开局军工生产线（满载分配：6座军工厂） ###
+	add_equipment_production = { equipment = { type = infantry_equipment_0 creator = "ENG" } requested_factories = 1 progress = 0.60 efficiency = 70 industrial_manufacturer = mio:ms98_ENG_ro_smallarms_org }
+	add_equipment_production = { equipment = { type = support_equipment_1 creator = "ENG" } requested_factories = 1 progress = 0.55 efficiency = 65 }
+	add_equipment_production = { equipment = { type = artillery_equipment_1 creator = "ENG" } requested_factories = 1 progress = 0.50 efficiency = 62 industrial_manufacturer = mio:ms98_ENG_ro_art_org }
+	add_equipment_production = { equipment = { type = mechanized_equipment_1 creator = "ENG" } requested_factories = 1 progress = 0.50 efficiency = 58 industrial_manufacturer = mio:ms98_ENG_alvis_gkn_org }
 	if = {
 		limit = { has_dlc = "No Step Back" }
-		add_equipment_production = { equipment = { type = medium_tank_chassis_2 creator = "ENG" version_name = "挑战者 2 主战坦克" } requested_factories = 4 progress = 0.45 efficiency = 55 industrial_manufacturer = mio:ENG_vickers_armstrong_eng_organization }
+		add_equipment_production = { equipment = { type = medium_tank_chassis_2 creator = "ENG" version_name = "挑战者 2 主战坦克" } requested_factories = 1 progress = 0.50 efficiency = 58 industrial_manufacturer = mio:ms98_ENG_vickers_defence_org }
 	}
 	else = {
-		add_equipment_production = { equipment = { type = medium_tank_equipment_1 creator = "ENG" } requested_factories = 4 progress = 0.45 efficiency = 55 industrial_manufacturer = mio:ENG_vickers_armstrong_eng_organization }
+		add_equipment_production = { equipment = { type = medium_tank_equipment_1 creator = "ENG" } requested_factories = 1 progress = 0.50 efficiency = 58 industrial_manufacturer = mio:ms98_ENG_vickers_defence_org }
 	}
 	if = {
 		limit = { has_dlc = "By Blood Alone" }
-		add_equipment_production = { equipment = { type = small_plane_airframe_1 creator = "ENG" version_name = "狂风 F3 截击机" } requested_factories = 4 progress = 0.50 efficiency = 60 industrial_manufacturer = mio:ENG_supermarine_organization }
+		add_equipment_production = { equipment = { type = small_plane_airframe_1 creator = "ENG" version_name = "狂风 F3 截击机" } requested_factories = 1 progress = 0.50 efficiency = 60 industrial_manufacturer = mio:ms98_ENG_bae_org }
 	}
 	else = {
-		add_equipment_production = { equipment = { type = fighter_equipment_1 creator = "ENG" } requested_factories = 4 progress = 0.50 efficiency = 60 industrial_manufacturer = mio:ENG_supermarine_organization }
+		add_equipment_production = { equipment = { type = fighter_equipment_1 creator = "ENG" } requested_factories = 1 progress = 0.50 efficiency = 60 industrial_manufacturer = mio:ms98_ENG_bae_org }
 	}
 }

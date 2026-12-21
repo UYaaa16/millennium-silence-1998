@@ -15,6 +15,7 @@ ms98_nato_war1_end_split = {
 			NOT = { has_global_flag = ms98_nato_totally_collapsed }
 		}
 		set_global_flag = ms98_nato_war1_split_fired
+		ms98_nato_postwar_dissolve_europe = yes
 		if = {
 			limit = { check_variable = { global.ms98_nato_cohesion > 49 } }
 			news_event = { id = ms98_nato_story.12 days = 7 }
@@ -23,6 +24,42 @@ ms98_nato_war1_end_split = {
 			ms98_nato_euro_army_split = yes
 			news_event = { id = ms98_nato_story.13 days = 7 }
 		}
+	}
+}
+
+# Post-War-I Transatlantic Trust Crisis: Regardless of Pacific war outcome,
+# European NATO members leave the US-led alliance, opening Europe's power vacuum.
+ms98_nato_postwar_dissolve_europe = {
+	if = {
+		limit = {
+			NOT = { has_global_flag = ms98_nato_postwar_dissolved }
+			NOT = { has_global_flag = ms98_multiplayer_mode_enabled }
+		}
+		set_global_flag = ms98_nato_postwar_dissolved
+		set_global_flag = ms98_nato_fractured
+		every_country = {
+			limit = {
+				is_in_faction_with = USA
+				NOT = { tag = USA }
+				NOT = { tag = CAN }
+				NOT = { tag = JAP }
+				NOT = { tag = KOR }
+				NOT = { tag = AST }
+				NOT = { tag = NZL }
+				NOT = { tag = CHI }
+				NOT = { has_war_with = PRC }
+				capital_scope = { is_on_continent = europe }
+			}
+			leave_faction = yes
+			clr_country_flag = ms98_nato_stance_integrated
+			clr_country_flag = ms98_nato_stance_limited
+			set_country_flag = ms98_nato_stance_out
+			if = {
+				limit = { has_idea = ms98_nato_united_command_idea }
+				remove_ideas = ms98_nato_united_command_idea
+			}
+		}
+		news_event = { id = ms98_eng_nar.20 days = 14 }
 	}
 }
 

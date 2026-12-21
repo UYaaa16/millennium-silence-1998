@@ -1,11 +1,28 @@
 capital = 219
+starting_train_buffer = 3
 
 oob = "SOV_1998"
+if = {
+	limit = { has_dlc = "Man the Guns" }
+	set_naval_oob = "SOV_1998_naval_mtg"
+}
+if = {
+	limit = { NOT = { has_dlc = "Man the Guns" } }
+	set_naval_oob = "SOV_1998_naval_legacy"
+}
+if = {
+	limit = { has_dlc = "By Blood Alone" }
+	set_air_oob = "SOV_1998_air_bba"
+}
+if = {
+	limit = { NOT = { has_dlc = "By Blood Alone" } }
+	set_air_oob = "SOV_1998_air_legacy"
+}
 
 set_research_slots = 5
 set_stability = 0.11
 set_war_support = 0.09
-set_convoys = 80
+set_convoys = 220
 
 set_technology = {
 	ms98_pla_mod_aa_lmg = 1
@@ -390,7 +407,7 @@ if = {
 	limit = { has_dlc = "By Blood Alone" }
 	create_equipment_variant = {
 		name = "MiG-29 支点"
-		type = small_plane_airframe_1
+		type = small_plane_airframe_0
 		modules = {
 			fixed_main_weapon_slot = aircraft_cannon_1_2x
 			fixed_auxiliary_weapon_slot_1 = heavy_mg_2x
@@ -402,7 +419,7 @@ if = {
 	}
 	create_equipment_variant = {
 		name = "Su-27S 侧卫"
-		type = small_plane_airframe_1
+		type = small_plane_airframe_0
 		modules = {
 			fixed_main_weapon_slot = aircraft_cannon_1_2x
 			fixed_auxiliary_weapon_slot_1 = aircraft_cannon_1_2x
@@ -414,7 +431,7 @@ if = {
 	}
 	create_equipment_variant = {
 		name = "Su-25 蛙足"
-		type = small_plane_cas_airframe_1
+		type = small_plane_cas_airframe_0
 		modules = {
 			fixed_main_weapon_slot = bomb_locks
 			fixed_auxiliary_weapon_slot_1 = rocket_rails
@@ -426,7 +443,7 @@ if = {
 	}
 	create_equipment_variant = {
 		name = "Su-33 海侧卫"
-		type = cv_small_plane_airframe_1
+		type = cv_small_plane_airframe_0
 		modules = {
 			fixed_main_weapon_slot = aircraft_cannon_1_2x
 			fixed_auxiliary_weapon_slot_1 = heavy_mg_2x
@@ -438,7 +455,7 @@ if = {
 	}
 	create_equipment_variant = {
 		name = "Su-24M 击剑手"
-		type = medium_plane_airframe_1
+		type = medium_plane_airframe_0
 		modules = {
 			fixed_main_weapon_slot = medium_bomb_bay
 			fixed_auxiliary_weapon_slot_1 = torpedo_mounting
@@ -451,7 +468,7 @@ if = {
 	}
 	create_equipment_variant = {
 		name = "Tu-95MS 熊式"
-		type = large_plane_airframe_1
+		type = large_plane_airframe_0
 		modules = {
 			fixed_main_weapon_slot = large_bomb_bay
 			fixed_auxiliary_weapon_slot_1 = torpedo_mounting
@@ -463,7 +480,7 @@ if = {
 	}
 	create_equipment_variant = {
 		name = "Tu-160 海盗旗"
-		type = large_plane_airframe_1
+		type = large_plane_airframe_0
 		modules = {
 			fixed_main_weapon_slot = large_bomb_bay
 			fixed_auxiliary_weapon_slot_1 = large_bomb_bay
@@ -596,3 +613,14 @@ add_ideas = {
 	ms98_sov_command_chaos_spirit_0_idea
 	ms98_no_nuclear_world_idea
 }
+
+# === MS98 SOV 38-DIV STOCKPILE START ===
+set_technology = {
+	marines = 1
+}
+add_equipment_to_stockpile = { type = infantry_equipment_2 amount = 18000 producer = SOV }
+add_equipment_to_stockpile = { type = motorized_equipment_1 amount = 3200 producer = SOV }
+add_equipment_to_stockpile = { type = artillery_equipment_2 amount = 1400 producer = SOV }
+add_equipment_to_stockpile = { type = anti_air_equipment_2 amount = 600 producer = SOV }
+add_equipment_to_stockpile = { type = support_equipment_1 amount = 1800 producer = SOV }
+# === MS98 SOV 38-DIV STOCKPILE END ===

@@ -1,4 +1,5 @@
 capital = 527
+starting_train_buffer = 2
 
 oob = "PRK_1998"
 
@@ -117,9 +118,279 @@ complete_special_project = {
 recruit_character = ms98_PRK_fascism_leader
 recruit_character = ms98_PRK_neu_leader
 recruit_character = ms98_PRK_socdem_leader
+# 1998 Cabinet, Theorists, Chief, High Command & Commanders
+recruit_character = ms98_PRK_ju_kyu_chang
+recruit_character = ms98_PRK_kim_yong_nam
+recruit_character = ms98_PRK_kim_yong_ju
+recruit_character = ms98_PRK_hong_song_nam
+recruit_character = ms98_PRK_kim_kuk_tae
+recruit_character = ms98_PRK_paek_nam_sun
+recruit_character = ms98_PRK_kwon_tong_ha
+recruit_character = ms98_PRK_ri_yong_mu
+recruit_character = ms98_PRK_kim_yong_chun
+recruit_character = ms98_PRK_kim_kyok_sik
+recruit_character = ms98_PRK_ri_yong_ho
+recruit_character = ms98_PRK_hyon_chol_hae
+recruit_character = ms98_PRK_ri_myong_su
 
-# MS98: 1998 start national spirits live in history so the country-select screen shows them
+# MS98: 1998 start national spirits & exact laws
 add_ideas = {
 	ms98_prk_arduous_march_1998
 	ms98_no_nuclear_world_idea
+	service_by_requirement
+	closed_economy
+	ms98_prk_songun_mobilisation
+	ms98_edu_standard
+	ms98_pension_none
+	ms98_socsec_austerity
+	ms98_rd_national
+	ms98_health_crisis
+	ms98_mil_wartime
+	ms98_immig_closed
+	ms98_penal_martial
+	ms98_tradereg_autarky
+	ms98_opinion_polarized
+	ms98_corruption_systemic
+	ms98_dev_undeveloped
 }
+
+# === MS98 1998 ASIA OOB & VARIANTS START ===
+if = {
+	limit = { has_dlc = "Man the Guns" }
+	set_naval_oob = "PRK_1998_naval_mtg"
+}
+if = {
+	limit = { NOT = { has_dlc = "Man the Guns" } }
+	set_naval_oob = "PRK_1998_naval_legacy"
+}
+if = {
+	limit = { has_dlc = "By Blood Alone" }
+	set_air_oob = "PRK_1998_air_bba"
+}
+if = {
+	limit = { NOT = { has_dlc = "By Blood Alone" } }
+	set_air_oob = "PRK_1998_air_legacy"
+}
+set_convoys = 80
+set_technology = {
+	infantry_weapons = 1
+	infantry_weapons2 = 1
+	support_weapons = 1
+	tech_support = 1
+	tech_engineers = 1
+	tech_recon = 1
+	tech_logistics_company = 1
+	tech_signal_company = 1
+	tech_trucks = 1
+	motorised_infantry = 1
+	gw_artillery = 1
+	interwar_artillery = 1
+	artillery1 = 1
+	interwar_antiair = 1
+	interwar_antitank = 1
+	electronic_mechanical_engineering = 1
+	radio = 1
+	basic_train = 1
+	ms98_pla_mod_aa_lmg = 1
+	ms98_pla_mod_aa_hmg = 1
+	ms98_pla_mod_aa_cannon_1 = 1
+	ms98_pla_mod_early_bombs = 1
+	ms98_pla_mod_air_torpedoe_1 = 1
+	ms98_pla_mod_radio = 1
+	ms98_pla_mod_improved_radio = 1
+	ms98_pla_mod_engines_2 = 1
+	ms98_pla_mod_basic_light_battery = 1
+	ms98_pla_mod_interwar_antiair = 1
+	ms98_pla_mod_basic_battery = 1
+	ms98_pla_mod_basic_heavy_battery = 1
+	ms98_pla_mod_improved_ship_torpedo_launcher = 1
+	ms98_pla_mod_antitank1_or_artillery1 = 1
+	ms98_pla_mod_interwar_antiair_or_interwar_antitank = 1
+	ms98_pla_mod_gwtank_chassis = 1
+}
+if = {
+	limit = { has_dlc = "By Blood Alone" }
+	set_technology = {
+		bba_early_transport_plane = 1
+		iw_small_airframe = 1
+		iw_medium_airframe = 1
+		iw_large_airframe = 1
+		ms98_air_p1_var_sweep = 1
+		early_bombs = 1
+		air_torpedoe_1 = 1
+		aa_lmg = 1
+		engines_1 = 1
+		aircraft_construction = 1
+		survivability_studies = 1
+	}
+	create_equipment_variant = {
+		name = "MiG-29 支点战斗机"
+		type = small_plane_airframe_0
+		modules = {
+			fixed_main_weapon_slot = aircraft_cannon_1_2x
+			fixed_auxiliary_weapon_slot_1 = heavy_mg_2x
+			engine_type_slot = engine_1_1x
+			special_type_slot_1 = drop_tanks
+			special_type_slot_2 = radio_navigation_1
+			aerodynamics_type_slot = ms98_aero_variable_sweep
+		}
+	}
+	create_equipment_variant = {
+		name = "MiG-23ML 鞭挞者战斗机"
+		type = small_plane_airframe_0
+		modules = {
+			fixed_main_weapon_slot = aircraft_cannon_1_2x
+			fixed_auxiliary_weapon_slot_1 = heavy_mg_2x
+			engine_type_slot = engine_1_1x
+			special_type_slot_1 = drop_tanks
+			special_type_slot_2 = radio_navigation_1
+			aerodynamics_type_slot = ms98_aero_variable_sweep
+		}
+	}
+	create_equipment_variant = {
+		name = "MiG-21bis 鱼窝战斗机"
+		type = small_plane_airframe_0
+		obsolete = yes
+		modules = {
+			fixed_main_weapon_slot = aircraft_cannon_1_2x
+			fixed_auxiliary_weapon_slot_1 = heavy_mg_2x
+			engine_type_slot = engine_1_1x
+			special_type_slot_1 = drop_tanks
+			special_type_slot_2 = radio_navigation_1
+			aerodynamics_type_slot = ms98_aero_variable_sweep
+		}
+	}
+	create_equipment_variant = {
+		name = "歼-6/MiG-19 战斗机"
+		type = small_plane_airframe_0
+		obsolete = yes
+		modules = {
+			fixed_main_weapon_slot = aircraft_cannon_1_2x
+			fixed_auxiliary_weapon_slot_1 = heavy_mg_2x
+			engine_type_slot = engine_1_1x
+			special_type_slot_1 = drop_tanks
+			special_type_slot_2 = radio_navigation_1
+			aerodynamics_type_slot = ms98_aero_variable_sweep
+		}
+	}
+	create_equipment_variant = {
+		name = "Su-25K 蛙足攻击机"
+		type = small_plane_cas_airframe_0
+		modules = {
+			fixed_main_weapon_slot = bomb_locks
+			fixed_auxiliary_weapon_slot_1 = rocket_rails
+			engine_type_slot = engine_1_1x
+			special_type_slot_1 = armor_plate_small
+			special_type_slot_2 = self_sealing_fuel_tanks_small
+			aerodynamics_type_slot = ms98_aero_variable_sweep
+		}
+	}
+	create_equipment_variant = {
+		name = "轰-5/Il-28 轻型轰炸机"
+		type = medium_plane_airframe_0
+		modules = {
+			fixed_main_weapon_slot = medium_bomb_bay
+			fixed_auxiliary_weapon_slot_1 = bomb_locks
+			engine_type_slot = engine_1_2x
+			special_type_slot_1 = radio_navigation_1
+			special_type_slot_2 = self_sealing_fuel_tanks_medium
+			aerodynamics_type_slot = ms98_aero_variable_sweep
+		}
+	}
+}
+if = {
+	limit = { NOT = { has_dlc = "By Blood Alone" } }
+	set_technology = {
+		early_transport_plane = 1
+		early_fighter = 1
+		cv_early_fighter = 1
+		fighter1 = 1
+		cv_fighter1 = 1
+		CAS1 = 1
+		early_bomber = 1
+		tactical_bomber1 = 1
+		strategic_bomber1 = 1
+	}
+}
+if = {
+	limit = { has_dlc = "Man the Guns" }
+	set_technology = {
+		early_ship_hull_light = 1
+		basic_ship_hull_light = 1
+		improved_ship_hull_light = 1
+		early_ship_hull_cruiser = 1
+		basic_ship_hull_cruiser = 1
+		basic_ship_hull_carrier = 1
+		early_ship_hull_submarine = 1
+		basic_ship_hull_submarine = 1
+		improved_ship_hull_submarine = 1
+		basic_submarine_snorkel = 1
+		improved_submarine_snorkel = 1
+		mtg_transport = 1
+		basic_battery = 1
+		basic_light_battery = 1
+		improved_light_battery = 1
+		basic_dp_light_battery = 1
+		basic_torpedo = 1
+		improved_ship_torpedo_launcher = 1
+		basic_depth_charges = 1
+		improved_depth_charges = 1
+		sonar = 1
+		improved_sonar = 1
+		basic_cruiser_armor_scheme = 1
+		fire_control_methods_1 = 1
+	}
+	create_equipment_variant = {
+		name = "罗津级 护卫舰"
+		type = ship_hull_light_1
+		parent_version = 0
+		modules = {
+			fixed_ship_battery_slot = dp_light_battery_1
+			fixed_ship_anti_air_slot = ship_anti_air_1
+			fixed_ship_fire_control_system_slot = ship_fire_control_system_1
+			fixed_ship_radar_slot = ship_radar_1
+			fixed_ship_torpedo_slot = ship_torpedo_1
+			fixed_ship_engine_slot = light_ship_engine_1
+			mid_1_custom_slot = ship_depth_charge_1
+			rear_1_custom_slot = ship_anti_air_1
+		}
+	}
+	create_equipment_variant = {
+		name = "沙里院级 导弹轻护"
+		type = ship_hull_light_1
+		parent_version = 0
+		modules = {
+			fixed_ship_battery_slot = dp_light_battery_1
+			fixed_ship_anti_air_slot = ship_anti_air_1
+			fixed_ship_fire_control_system_slot = ship_fire_control_system_1
+			fixed_ship_radar_slot = ship_radar_1
+			fixed_ship_torpedo_slot = ship_torpedo_1
+			fixed_ship_engine_slot = light_ship_engine_1
+			mid_1_custom_slot = ship_depth_charge_1
+			rear_1_custom_slot = ship_anti_air_1
+		}
+	}
+	create_equipment_variant = {
+		name = "033/罗密欧级 常规潜艇"
+		type = ship_hull_submarine_1
+		parent_version = 0
+		modules = {
+			fixed_ship_torpedo_slot = ship_torpedo_sub_1
+			fixed_ship_engine_slot = sub_ship_engine_1
+		}
+	}
+}
+if = {
+	limit = { NOT = { has_dlc = "Man the Guns" } }
+	set_technology = {
+		early_destroyer = 1
+		basic_destroyer = 1
+		early_light_cruiser = 1
+		basic_light_cruiser = 1
+		basic_carrier = 1
+		early_submarine = 1
+		basic_submarine = 1
+		transport = 1
+	}
+}
+# === MS98 1998 ASIA OOB & VARIANTS END ===

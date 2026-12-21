@@ -63,16 +63,24 @@ NDefines.NMilitary.CORPS_COMMANDER_DIVISIONS_CAP = 36
 NDefines.NMilitary.FIELD_MARSHAL_DIVISIONS_CAP = 36
 
 -- 15-level infrastructure overhaul (+10% construction speed per level, max +150%)
--- + 2.25x state/province local supply scaling (compensates enlarged map & 15-level infra cap)
+-- + Balanced local vs. railway-hub supply: shift excess free state supply into higher railway & supply-hub throughput
+--   so armies stay well-supplied via rail logistics and 3D supply trains actively run on national railways from 1998.
 NDefines.NProduction.INFRA_MAX_CONSTRUCTION_COST_EFFECT = 1.5
 NDefines.NMilitary.INFRASTRUCTURE_MOVEMENT_SPEED_IMPACT = -0.017
 NDefines.NBuildings.INFRASTRUCTURE_RESOURCE_BONUS = 0.05
-NDefines.NSupply.INFRA_TO_SUPPLY = 0.225                       -- 0.1 * 2.25 (vanilla 0.3 for 5-level cap)
-NDefines.NSupply.SUPPLY_FROM_DAMAGED_INFRA = 0.1125            -- 0.05 * 2.25 (50% of INFRA_TO_SUPPLY)
-NDefines.NSupply.SUPPLY_BASE_MULT = 0.45                       -- 0.2 * 2.25 (base province local supply)
-NDefines.NSupply.VP_TO_SUPPLY_BASE = 0.45                      -- 0.2 * 2.25 (base VP city supply)
-NDefines.NSupply.VP_TO_SUPPLY_BONUS_CONVERSION = 0.1125        -- 0.05 * 2.25 (VP scaling local supply)
-NDefines.NSupply.AVAILABLE_MANPOWER_STATE_SUPPLY = 0.405       -- 0.18 * 2.25 (state population supply)
+NDefines.NSupply.INFRA_TO_SUPPLY = 0.08                        -- 15-level infra cap (0.8 at Lv10, 1.2 at Lv15)
+NDefines.NSupply.SUPPLY_FROM_DAMAGED_INFRA = 0.04              -- 50% of INFRA_TO_SUPPLY
+NDefines.NSupply.SUPPLY_BASE_MULT = 0.12                       -- modest base province local supply
+NDefines.NSupply.VP_TO_SUPPLY_BASE = 0.12                      -- base VP city local supply
+NDefines.NSupply.VP_TO_SUPPLY_BONUS_CONVERSION = 0.025         -- scaled for 1998 high-VP cities
+NDefines.NSupply.AVAILABLE_MANPOWER_STATE_SUPPLY = 0.05        -- scaled for 1998 3x higher global population
+NDefines.NSupply.RAILWAY_BASE_FLOW = 18.0                      -- vanilla 10.0 (abundant rail-delivered supply)
+NDefines.NSupply.RAILWAY_FLOW_PER_LEVEL = 7.0                  -- vanilla 5.0  (Lv5 rail delivers up to 53 supply)
+NDefines.NSupply.CAPITAL_INITIAL_SUPPLY_FLOW = 6.0             -- vanilla 5.0
+NDefines.NSupply.NODE_INITIAL_SUPPLY_FLOW = 4.2                -- vanilla 2.8  (compensates enlarged subdivided map)
+NDefines.NSupply.NODE_STARTING_PENALTY_PER_PROVINCE = 0.35     -- vanilla 0.50 (wider hub reach across dense provinces)
+NDefines.NSupply.NODE_ADDED_PENALTY_PER_PROVINCE = 0.45        -- vanilla 0.70 (wider hub reach across dense provinces)
+NDefines.NSupply.NAVAL_BASE_INITIAL_SUPPLY_FLOW = 4.5          -- vanilla 3.3
 
 -- Stability & War Support range -100% to +100% (neutral point at 0% via dynamic modifiers)
 NDefines.NCountry.MIN_STABILITY = -1.0

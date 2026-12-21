@@ -9,6 +9,16 @@ ms98_governance_init_country = {
 
 		# 1. National Development Status
 		if = {
+			limit = { tag = PRK }
+			add_ideas = ms98_dev_undeveloped
+			set_country_flag = ms98_1998_hist_dev
+		}
+		else_if = {
+			limit = { tag = KOR }
+			add_ideas = ms98_dev_developing
+			set_country_flag = ms98_1998_hist_dev
+		}
+		else_if = {
 			limit = {
 				OR = {
 					tag = USA tag = JAP tag = GER tag = ENG tag = FRA tag = CAN tag = HOL tag = BEL
@@ -22,7 +32,7 @@ ms98_governance_init_country = {
 		else_if = {
 			limit = {
 				OR = {
-					tag = ITA tag = SPR tag = POR tag = GRE tag = ISR tag = KOR tag = CHI tag = CZE
+					tag = ITA tag = SPR tag = POR tag = GRE tag = ISR tag = CHI tag = CZE
 					tag = POL tag = HUN tag = SLV tag = SLO tag = EST tag = SAU tag = UAE tag = QAT tag = KUW
 				}
 			}
@@ -34,7 +44,7 @@ ms98_governance_init_country = {
 				OR = {
 					tag = PRC tag = SOV tag = RAJ tag = BRA tag = MEX tag = TUR tag = INS tag = UKR
 					tag = ARG tag = CHL tag = COL tag = VEN tag = PER tag = PAK tag = SIA tag = MAL
-					tag = PHI tag = VIN tag = EGY tag = SAF tag = PRK tag = KAZ tag = BLR tag = ROM
+					tag = PHI tag = VIN tag = EGY tag = SAF tag = KAZ tag = BLR tag = ROM
 					tag = BUL tag = SER tag = YUG tag = CRO tag = AZR
 					num_of_factories > 5
 				}
@@ -47,9 +57,17 @@ ms98_governance_init_country = {
 
 		# 2. Military Spending Level
 		if = {
+			limit = { tag = PRK }
+			add_ideas = ms98_mil_wartime
+		}
+		else_if = {
+			limit = { tag = KOR }
+			add_ideas = ms98_mil_standard
+		}
+		else_if = {
 			limit = {
 				OR = {
-					tag = USA tag = SOV tag = KOR tag = PRK tag = ISR tag = SAU tag = TUR tag = PAK
+					tag = USA tag = SOV tag = ISR tag = SAU tag = TUR tag = PAK
 					tag = GRE tag = SYR tag = IRQ tag = PER tag = SER tag = YUG
 				}
 			}
@@ -80,11 +98,11 @@ ms98_governance_init_country = {
 			add_ideas = ms98_edu_extensive
 		}
 		else_if = {
-			limit = { OR = { tag = ENG tag = FRA tag = ITA tag = SPR tag = POR tag = KOR tag = CHI tag = ISR tag = AST tag = NZL tag = IRE tag = CZE tag = POL tag = HUN tag = LUX tag = ICE } }
+			limit = { OR = { tag = ENG tag = FRA tag = ITA tag = SPR tag = POR tag = CHI tag = ISR tag = AST tag = NZL tag = IRE tag = CZE tag = POL tag = HUN tag = LUX tag = ICE } }
 			add_ideas = ms98_edu_high
 		}
 		else_if = {
-			limit = { OR = { tag = PRC tag = SOV tag = UKR tag = BLR tag = KAZ tag = TUR tag = BRA tag = MEX tag = ARG tag = CHL tag = PRK tag = ROM tag = BUL tag = SER tag = YUG tag = MAL tag = SIA tag = SAU tag = UAE } }
+			limit = { OR = { tag = PRC tag = SOV tag = KOR tag = UKR tag = BLR tag = KAZ tag = TUR tag = BRA tag = MEX tag = ARG tag = CHL tag = PRK tag = ROM tag = BUL tag = SER tag = YUG tag = MAL tag = SIA tag = SAU tag = UAE } }
 			add_ideas = ms98_edu_standard
 		}
 		else_if = {
@@ -105,11 +123,11 @@ ms98_governance_init_country = {
 			add_ideas = ms98_pension_generous
 		}
 		else_if = {
-			limit = { OR = { tag = USA tag = PRC tag = POR tag = GRE tag = ISR tag = KOR tag = CHI tag = CZE tag = POL tag = HUN tag = SAU tag = UAE tag = QAT tag = KUW } }
+			limit = { OR = { tag = USA tag = PRC tag = POR tag = GRE tag = ISR tag = CHI tag = CZE tag = POL tag = HUN tag = SAU tag = UAE tag = QAT tag = KUW } }
 			add_ideas = ms98_pension_standard
 		}
 		else_if = {
-			limit = { OR = { tag = SOV tag = UKR tag = BLR tag = TUR tag = BRA tag = MEX tag = ARG tag = CHL tag = SAF tag = EGY tag = PRK tag = ROM tag = BUL tag = SER tag = YUG tag = MAL tag = SIA } }
+			limit = { OR = { tag = SOV tag = UKR tag = BLR tag = TUR tag = BRA tag = MEX tag = ARG tag = CHL tag = SAF tag = EGY tag = ROM tag = BUL tag = SER tag = YUG tag = MAL tag = SIA } }
 			add_ideas = ms98_pension_basic
 		}
 		else = {
@@ -139,11 +157,11 @@ ms98_governance_init_country = {
 
 		# 6. Research & Development Funding
 		if = {
-			limit = { OR = { tag = USA tag = JAP tag = SWE tag = FIN tag = SWI tag = GER tag = ISR } }
+			limit = { OR = { tag = USA tag = JAP tag = SWE tag = FIN tag = SWI tag = GER tag = ISR tag = PRK } }
 			add_ideas = ms98_rd_national
 		}
 		else_if = {
-			limit = { OR = { tag = ENG tag = FRA tag = CAN tag = HOL tag = BEL tag = NOR tag = DEN tag = AUS tag = AST tag = NZL tag = KOR tag = CHI tag = IRE } }
+			limit = { OR = { tag = ENG tag = FRA tag = CAN tag = HOL tag = BEL tag = NOR tag = DEN tag = AUS tag = AST tag = NZL tag = CHI tag = IRE } }
 			add_ideas = ms98_rd_high
 		}
 		else_if = {
@@ -151,7 +169,7 @@ ms98_governance_init_country = {
 			add_ideas = ms98_rd_standard
 		}
 		else_if = {
-			limit = { OR = { tag = MEX tag = ARG tag = CHL tag = INS tag = MAL tag = SIA tag = EGY tag = PRK tag = ROM tag = BUL tag = SER tag = YUG tag = PAK tag = SAU tag = UAE } }
+			limit = { OR = { tag = KOR tag = MEX tag = ARG tag = CHL tag = INS tag = MAL tag = SIA tag = EGY tag = ROM tag = BUL tag = SER tag = YUG tag = PAK tag = SAU tag = UAE } }
 			add_ideas = ms98_rd_low
 		}
 		else = {
@@ -164,15 +182,15 @@ ms98_governance_init_country = {
 			add_ideas = ms98_health_advanced
 		}
 		else_if = {
-			limit = { OR = { tag = ENG tag = ITA tag = SPR tag = POR tag = CAN tag = AST tag = NZL tag = IRE tag = ISR tag = KOR tag = CHI tag = CZE tag = ICE } }
+			limit = { OR = { tag = ENG tag = ITA tag = SPR tag = POR tag = CAN tag = AST tag = NZL tag = IRE tag = ISR tag = CHI tag = CZE tag = ICE } }
 			add_ideas = ms98_health_high
 		}
 		else_if = {
-			limit = { OR = { tag = USA tag = PRC tag = GRE tag = POL tag = HUN tag = SAU tag = UAE tag = QAT tag = KUW tag = ARG tag = CHL tag = MAL tag = TUR tag = BRA tag = MEX } }
+			limit = { OR = { tag = USA tag = PRC tag = KOR tag = GRE tag = POL tag = HUN tag = SAU tag = UAE tag = QAT tag = KUW tag = ARG tag = CHL tag = MAL tag = TUR tag = BRA tag = MEX } }
 			add_ideas = ms98_health_standard
 		}
 		else_if = {
-			limit = { OR = { tag = SOV tag = UKR tag = BLR tag = RAJ tag = INS tag = EGY tag = SAF tag = PRK tag = SIA tag = PHI tag = VIN tag = ROM tag = BUL tag = SER tag = YUG tag = PER tag = COL } }
+			limit = { OR = { tag = SOV tag = UKR tag = BLR tag = RAJ tag = INS tag = EGY tag = SAF tag = SIA tag = PHI tag = VIN tag = ROM tag = BUL tag = SER tag = YUG tag = PER tag = COL } }
 			add_ideas = ms98_health_basic
 		}
 		else = {
@@ -256,15 +274,21 @@ ms98_governance_init_country = {
 			add_ideas = ms98_corruption_systemic
 		}
 		else_if = {
-			limit = { OR = { tag = RAJ tag = BRA tag = MEX tag = TUR tag = PER tag = EGY tag = PHI tag = VIN tag = COL tag = ARG tag = ROM tag = BUL tag = SER tag = YUG } }
+			limit = { OR = { tag = KOR tag = RAJ tag = BRA tag = MEX tag = TUR tag = PER tag = EGY tag = PHI tag = VIN tag = COL tag = ARG tag = ROM tag = BUL tag = SER tag = YUG } }
 			add_ideas = ms98_corruption_high
 		}
 		else = {
 			add_ideas = ms98_corruption_moderate
 		}
 
-		# 12. Public Opinion Posture (default Neutral at 1998 start)
-		add_ideas = ms98_opinion_neutral
+		# 12. Public Opinion Posture (KOR & PRK start polarized in 1998 crisis/Arduous March)
+		if = {
+			limit = { OR = { tag = KOR tag = PRK } }
+			add_ideas = ms98_opinion_polarized
+		}
+		else = {
+			add_ideas = ms98_opinion_neutral
+		}
 		set_variable = { ms98_corruption_decay_months = 0 }
 		ms98_governance_init_tracking = yes
 	}
@@ -771,6 +795,12 @@ ms98_governance_update_auto_laws = {
 		limit = {
 			has_idea = ms98_dev_undeveloped
 			num_of_factories > 5
+			NOT = {
+				AND = {
+					original_tag = PRK
+					has_idea = ms98_prk_arduous_march_1998
+				}
+			}
 		}
 		add_ideas = ms98_dev_developing
 		set_temp_variable = { t_auto_changed = 1 }

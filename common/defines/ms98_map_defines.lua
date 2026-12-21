@@ -33,10 +33,11 @@ NDefines_Graphics.NGraphics.VICTORY_POINT_MAP_ICON_MAX_VICTORY_POINTS_FOR_PERCEN
 NDefines_Graphics.NGraphics.DRAW_FOW_CUTOFF = 0.0
 NDefines_Graphics.NGraphics.DRAW_FOW_FADE_LENGTH = 1.0
 
--- 1:1 China map: railway nodes are 3-4x denser than vanilla, so map trains are shorter (vanilla: 3 / 6 wagons) and
--- wagons are scaled 0.55x in gfx/train_gfx_database/generic.txt; long trains overran short segments and hung off the track
-NDefines_Graphics.NGraphics.MIN_TRAIN_WAGON_COUNT = 2
-NDefines_Graphics.NGraphics.MAX_TRAIN_WAGON_COUNT = 4
+-- 1:1 China map: modern train length, visibility cutoff, and lively timetable dispatch
+NDefines_Graphics.NGraphics.MIN_TRAIN_WAGON_COUNT = 3
+NDefines_Graphics.NGraphics.MAX_TRAIN_WAGON_COUNT = 5
+NDefines_Graphics.NGraphics.RAILWAY_CAMERA_CUTOFF = 450.0          -- vanilla 300.0 (keep rails & 3D trains visible at tactical zoom)
+NDefines_Graphics.NGraphics.TUNNELBANA_TIMETABLE = { 4200, 6800 }  -- vanilla { 9200, 12000 } (more frequent visible train service)
 
 -- Compact railway bridge & track clearance for subdivided provinces (prevents spline folding/twisting on short river crossings)
 NDefines_Graphics.NGraphics.RAILWAY_BRIDGE_WIDTH = 2.0            -- vanilla 4.0

@@ -19,6 +19,28 @@ ms98_india_proxy_category = {
 				has_global_flag = ms98_war2_started
 				NOT = { country_exists = KAS }
 				NOT = { country_exists = RAJ }
+				RAJ = {
+					OR = {
+						is_subject_of = PRC
+						is_in_faction_with = PRC
+						has_government = communism
+					}
+				}
+			}
+		}
+		cancel_effect = {
+			if = {
+				limit = {
+					NOT = { has_global_flag = ms98_india_proxy_war_active }
+					RAJ = {
+						OR = {
+							is_subject_of = PRC
+							is_in_faction_with = PRC
+							has_government = communism
+						}
+					}
+				}
+				set_global_flag = ms98_india_proxy_war_ended
 			}
 		}
 		is_good = yes

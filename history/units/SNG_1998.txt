@@ -1,0 +1,75 @@
+### 1998.01.01 SNG 现役陆军部署（5师） ###
+
+division_template = {
+	name = "星军步兵师"
+	division_names_group = MS98_GEN_INF_01
+	regiments = {
+		infantry = { x = 0 y = 0 }
+		infantry = { x = 0 y = 1 }
+		infantry = { x = 0 y = 2 }
+		infantry = { x = 1 y = 0 }
+		infantry = { x = 1 y = 1 }
+		infantry = { x = 1 y = 2 }
+		infantry = { x = 2 y = 0 }
+		infantry = { x = 2 y = 1 }
+		artillery_brigade = { x = 3 y = 0 }
+	}
+	support = {
+		engineer = { x = 0 y = 0 }
+		recon = { x = 0 y = 1 }
+		artillery = { x = 0 y = 2 }
+		anti_air = { x = 0 y = 3 }
+	}
+}
+
+division_template = {
+	name = "星军机械化步兵师"
+	division_names_group = MS98_GEN_MEC_01
+	regiments = {
+		mechanized = { x = 0 y = 0 }
+		mechanized = { x = 0 y = 1 }
+		mechanized = { x = 0 y = 2 }
+		mechanized = { x = 1 y = 0 }
+		mechanized = { x = 1 y = 1 }
+		mechanized = { x = 1 y = 2 }
+		medium_armor = { x = 2 y = 0 }
+		artillery_brigade = { x = 3 y = 0 }
+	}
+	support = {
+		engineer = { x = 0 y = 0 }
+		recon = { x = 0 y = 1 }
+		anti_air = { x = 0 y = 2 }
+		logistics_company = { x = 0 y = 3 }
+	}
+}
+
+division_template = {
+	name = "星军空降旅"
+	division_names_group = MS98_GEN_PAR_01
+	regiments = {
+		paratrooper = { x = 0 y = 0 }
+		paratrooper = { x = 0 y = 1 }
+		paratrooper = { x = 0 y = 2 }
+		paratrooper = { x = 1 y = 0 }
+		paratrooper = { x = 1 y = 1 }
+		paratrooper = { x = 1 y = 2 }
+	}
+	support = {
+		engineer = { x = 0 y = 0 }
+		recon = { x = 0 y = 1 }
+	}
+}
+
+units = {
+	division = { name = "星军第1机械化步兵师" location = 12299 division_template = "星军机械化步兵师" start_experience_factor = 0.55 }
+	division = { name = "星军第2机械化步兵师" location = 12299 division_template = "星军机械化步兵师" start_experience_factor = 0.55 }
+	division = { name = "星军第3机械化步兵师" location = 12299 division_template = "星军机械化步兵师" start_experience_factor = 0.55 }
+	division = { name = "星军第1步兵师" location = 12299 division_template = "星军步兵师" start_experience_factor = 0.55 }
+	division = { name = "星军第1空降旅" location = 12299 division_template = "星军空降旅" start_experience_factor = 0.55 }
+}
+
+instant_effect = {
+	### 1998 开局军工生产线（满载分配：2座军工厂） ###
+	add_equipment_production = { equipment = { type = infantry_equipment_0 creator = "SNG" } requested_factories = 1 progress = 0.55 efficiency = 65 }
+	add_equipment_production = { equipment = { type = support_equipment_1 creator = "SNG" } requested_factories = 1 progress = 0.50 efficiency = 60 }
+}

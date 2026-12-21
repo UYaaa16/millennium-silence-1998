@@ -1,0 +1,270 @@
+# ==============================================================================
+# Millennium Silence 1998 - Vietnam (VIN) Governance, Crisis & Economic Decisions
+# ==============================================================================
+
+ms98_vin_governance_category = {
+	# --- V4 解锁：推进机关反腐整顿 (75天一次，减弱官僚腐败但增加政治混乱) ---
+	ms98_vin_dec_anticorruption = {
+		icon = generic_political_discourse
+		allowed = { original_tag = VIN }
+		visible = {
+			has_country_flag = ms98_vin_anticorruption_unlocked
+			has_dynamic_modifier = { modifier = ms98_vin_corruption_dm }
+		}
+		available = {
+			has_dynamic_modifier = { modifier = ms98_vin_corruption_dm }
+		}
+		cost = 35
+		days_remove = 15
+		days_re_enable = 60
+		ai_will_do = { factor = 40 }
+
+		remove_effect = {
+			ms98_vin_weaken_corruption = yes
+			ms98_vin_add_political_chaos = yes
+		}
+	}
+
+	# --- 政治局势整固 (反腐清零或九大筹备后，逐步平息政治混乱) ---
+	ms98_vin_dec_stabilize_politics = {
+		icon = generic_nationalism
+		allowed = { original_tag = VIN }
+		visible = {
+			has_dynamic_modifier = { modifier = ms98_vin_political_chaos_dm }
+			OR = {
+				has_country_flag = ms98_vin_corruption_cleared
+				has_completed_focus = VIN_ms98_v31
+			}
+		}
+		available = {
+			has_dynamic_modifier = { modifier = ms98_vin_political_chaos_dm }
+		}
+		cost = 40
+		days_remove = 45
+		days_re_enable = 30
+		ai_will_do = { factor = 35 }
+
+		remove_effect = {
+			custom_effect_tooltip = ms98_vin_calm_political_chaos_tt
+			add_to_variable = { ms98_vin_chaos_pp = 0.06 }
+			add_to_variable = { ms98_vin_chaos_stab = 0.04 }
+			clamp_variable = { var = ms98_vin_chaos_pp min = -0.30 max = 0.0 }
+			clamp_variable = { var = ms98_vin_chaos_stab min = -0.20 max = 0.0 }
+			if = {
+				limit = {
+					check_variable = { ms98_vin_chaos_pp > -0.005 }
+					check_variable = { ms98_vin_chaos_stab > -0.005 }
+				}
+				remove_dynamic_modifier = { modifier = ms98_vin_political_chaos_dm }
+			}
+		}
+	}
+
+	# --- V10 解锁：“135”国家减贫计划 (一次180天：最欠发达两地+1基建，随机地+1民工+1槽，减弱金融风暴) ---
+	ms98_vin_dec_135_poverty = {
+		icon = generic_construction
+		allowed = { original_tag = VIN }
+		visible = {
+			has_country_flag = ms98_vin_135_plan_unlocked
+		}
+		available = {
+			num_of_controlled_states > 0
+		}
+		cost = 40
+		days_remove = 180
+		days_re_enable = 1
+		ai_will_do = { factor = 50 }
+
+		remove_effect = {
+			random_owned_controlled_state = {
+				prioritize = { 286 1068 1067 1066 1077 1072 1069 1017 1076 1070 }
+				limit = { free_building_slots = { building = infrastructure size > 0 } }
+				add_building_construction = { type = infrastructure level = 1 instant_build = yes }
+			}
+			random_owned_controlled_state = {
+				prioritize = { 1068 1067 286 1066 1077 1072 1069 1017 1076 1070 }
+				limit = { free_building_slots = { building = infrastructure size > 0 } }
+				add_building_construction = { type = infrastructure level = 1 instant_build = yes }
+			}
+			random_owned_controlled_state = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+			}
+			ms98_vin_weaken_afc_small = yes
+		}
+	}
+
+	# --- V11 解锁：有序贬值 (增加365天贬值精神 buff+debuff) ---
+	ms98_vin_dec_orderly_devaluation = {
+		icon = generic_decision
+		allowed = { original_tag = VIN }
+		visible = {
+			has_country_flag = ms98_vin_afc_decisions_unlocked
+		}
+		available = {
+			NOT = { has_idea = ms98_vin_dong_devaluation_idea }
+		}
+		cost = 25
+		fire_only_once = yes
+		ai_will_do = { factor = 45 }
+
+		complete_effect = {
+			add_timed_idea = {
+				idea = ms98_vin_dong_devaluation_idea
+				days = 365
+			}
+		}
+	}
+
+	# --- V11 解锁：外汇管制 (减弱金融风暴，对美关系-5) ---
+	ms98_vin_dec_fx_controls = {
+		icon = generic_political_discourse
+		allowed = { original_tag = VIN }
+		visible = {
+			has_country_flag = ms98_vin_afc_decisions_unlocked
+		}
+		cost = 25
+		fire_only_once = yes
+		ai_will_do = { factor = 50 }
+
+		complete_effect = {
+			ms98_vin_weaken_afc_small = yes
+			if = {
+				limit = { country_exists = USA }
+				USA = {
+					add_opinion_modifier = {
+						target = VIN
+						modifier = ms98_vin_fx_controls_usa_op
+					}
+				}
+			}
+		}
+	}
+
+	# --- V11 解锁：提高利率 (减弱金融风暴，但建设速度-、每日PP-) ---
+	ms98_vin_dec_raise_rates = {
+		icon = generic_economy
+		allowed = { original_tag = VIN }
+		visible = {
+			has_country_flag = ms98_vin_afc_decisions_unlocked
+		}
+		cost = 25
+		fire_only_once = yes
+		ai_will_do = { factor = 45 }
+
+		complete_effect = {
+			ms98_vin_weaken_afc_medium = yes
+			add_timed_idea = {
+				idea = ms98_vin_high_interest_rate_idea
+				days = 365
+			}
+		}
+	}
+
+	# --- V26 解锁：经济—国防团修建基础设施 (每个地块1次，90天：+1基建、加地块buff、减弱金融风暴) ---
+	ms98_vin_dec_edc_infra = {
+		icon = generic_construction
+		allowed = { original_tag = VIN }
+		visible = {
+			has_country_flag = ms98_vin_edc_unlocked
+		}
+		state_target = yes
+		target_array = owned_controlled_states
+		target_trigger = {
+			FROM = {
+				is_owned_and_controlled_by = ROOT
+				NOT = { has_dynamic_modifier = { modifier = ms98_vin_econ_defense_corps_dm } }
+			}
+		}
+		cost = 30
+		days_remove = 90
+		ai_will_do = { factor = 55 }
+
+		remove_effect = {
+			FROM = {
+				if = {
+					limit = { free_building_slots = { building = infrastructure size > 0 } }
+					add_building_construction = { type = infrastructure level = 1 instant_build = yes }
+				}
+				add_dynamic_modifier = { modifier = ms98_vin_econ_defense_corps_dm }
+			}
+			ms98_vin_weaken_afc_small = yes
+		}
+	}
+
+	# --- V26 解锁：开垦橡胶种植园 (每360天出现一次，180天+12橡胶) ---
+	ms98_vin_dec_edc_rubber = {
+		icon = rubber
+		allowed = { original_tag = VIN }
+		visible = {
+			has_country_flag = ms98_vin_edc_unlocked
+		}
+		cost = 25
+		days_remove = 180
+		days_re_enable = 180
+		ai_will_do = { factor = 45 }
+
+		remove_effect = {
+			if = {
+				limit = { owns_state = 286 }
+				286 = {
+					add_resource = { type = rubber amount = 12 }
+				}
+			}
+			else = {
+				random_owned_controlled_state = {
+					add_resource = { type = rubber amount = 12 }
+				}
+			}
+		}
+	}
+
+	# --- V26 解锁：开垦咖啡种植园 (每360天出现一次，180天降低金融风暴消费品系数) ---
+	ms98_vin_dec_edc_coffee = {
+		icon = generic_construction
+		allowed = { original_tag = VIN }
+		visible = {
+			has_country_flag = ms98_vin_edc_unlocked
+		}
+		cost = 25
+		days_remove = 180
+		days_re_enable = 180
+		ai_will_do = { factor = 50 }
+
+		remove_effect = {
+			ms98_vin_weaken_afc_cg_only = yes
+		}
+	}
+
+	# --- V35 解锁：西原扶贫与民族融合建设 (35天：越南中部高地消除少数民族地块debuff，+1基建+1民工+1建筑槽) ---
+	ms98_vin_dec_highlands_relief = {
+		icon = generic_construction
+		allowed = { original_tag = VIN }
+		visible = {
+			has_country_flag = ms98_vin_highlands_relief_unlocked
+		}
+		available = {
+			owns_state = 286
+			controls_state = 286
+		}
+		cost = 35
+		days_remove = 35
+		fire_only_once = yes
+		ai_will_do = { factor = 90 }
+
+		remove_effect = {
+			286 = {
+				if = {
+					limit = { has_dynamic_modifier = { modifier = ms98_vin_central_highlands_minority_dm } }
+					remove_dynamic_modifier = { modifier = ms98_vin_central_highlands_minority_dm }
+				}
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+				if = {
+					limit = { free_building_slots = { building = infrastructure size > 0 } }
+					add_building_construction = { type = infrastructure level = 1 instant_build = yes }
+				}
+			}
+		}
+	}
+}

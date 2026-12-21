@@ -2,6 +2,7 @@
 
 division_template = {
 	name = "北约重装机械化师"
+	division_names_group = MS98_GEN_MEC_01
 	regiments = {
 		mechanized = { x = 0 y = 0 }
 		mechanized = { x = 0 y = 1 }
@@ -28,6 +29,7 @@ division_template = {
 
 division_template = {
 	name = "北约装甲师"
+	division_names_group = MS98_GEN_ARM_01
 	regiments = {
 		medium_armor = { x = 0 y = 0 }
 		medium_armor = { x = 0 y = 1 }
@@ -52,6 +54,7 @@ division_template = {
 
 division_template = {
 	name = "北约摩托化步兵旅"
+	division_names_group = MS98_GEN_MOT_01
 	regiments = {
 		motorized = { x = 0 y = 0 }
 		motorized = { x = 0 y = 1 }
@@ -68,6 +71,7 @@ division_template = {
 
 division_template = {
 	name = "北约空降突击师"
+	division_names_group = MS98_GEN_PAR_01
 	regiments = {
 		paratrooper = { x = 0 y = 0 }
 		paratrooper = { x = 0 y = 1 }
@@ -97,6 +101,8 @@ instant_effect = {
 	add_equipment_to_stockpile = { type = mechanized_equipment_1 amount = 380 producer = POR }
 	if = { limit = { has_dlc = "No Step Back" } add_equipment_to_stockpile = { type = medium_tank_chassis_0 variant_name = "M60A3 巴顿" amount = 180 producer = POR } }
 	else = { add_equipment_to_stockpile = { type = medium_tank_equipment_1 amount = 180 producer = POR } }
-	add_equipment_production = { equipment = { type = infantry_equipment_0 creator = "POR" } requested_factories = 1 progress = 0.55 efficiency = 70 }
-	add_equipment_production = { equipment = { type = support_equipment_1 creator = "POR" } requested_factories = 1 progress = 0.50 efficiency = 65 }
+	### 1998 开局军工生产线（满载分配：3座军工厂） ###
+	add_equipment_production = { equipment = { type = infantry_equipment_0 creator = "POR" } requested_factories = 1 progress = 0.55 efficiency = 65 }
+	add_equipment_production = { equipment = { type = support_equipment_1 creator = "POR" } requested_factories = 1 progress = 0.50 efficiency = 60 }
+	add_equipment_production = { equipment = { type = artillery_equipment_1 creator = "POR" } requested_factories = 1 progress = 0.50 efficiency = 60 }
 }

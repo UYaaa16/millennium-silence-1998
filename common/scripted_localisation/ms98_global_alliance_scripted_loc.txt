@@ -6,6 +6,8 @@ defined_text = {
 	text = { trigger = { check_variable = { var = global.ms98_ga_selected_idx value = 2 compare = equals } } localization_key = MS98_GA_NAME_GER }
 	text = { trigger = { check_variable = { var = global.ms98_ga_selected_idx value = 3 compare = equals } } localization_key = MS98_GA_NAME_ITA }
 	text = { trigger = { check_variable = { var = global.ms98_ga_selected_idx value = 4 compare = equals } } localization_key = MS98_GA_NAME_TUR }
+	text = { trigger = { check_variable = { var = global.ms98_ga_selected_idx value = 5 compare = equals } has_global_flag = ms98_india_proxy_kas_won } localization_key = MS98_GA_NAME_RAJ_KAS }
+	text = { trigger = { check_variable = { var = global.ms98_ga_selected_idx value = 5 compare = equals } has_global_flag = ms98_india_proxy_crisis_started NOT = { has_global_flag = ms98_india_proxy_war_ended } } localization_key = MS98_GA_NAME_RAJ_CW }
 	text = { trigger = { check_variable = { var = global.ms98_ga_selected_idx value = 5 compare = equals } } localization_key = MS98_GA_NAME_RAJ }
 	text = { trigger = { check_variable = { var = global.ms98_ga_selected_idx value = 6 compare = equals } } localization_key = MS98_GA_NAME_PAK }
 	text = { trigger = { check_variable = { var = global.ms98_ga_selected_idx value = 7 compare = equals } } localization_key = MS98_GA_NAME_INS }
@@ -96,7 +98,17 @@ defined_text = { name = MS98_GA_STATUS_TUR
 	text = { trigger = { check_variable = { var = global.ms98_ga_score_TUR value = -15 compare = less_than_or_equals } } localization_key = MS98_GA_ST_EU_USA_LEAN }
 	text = { localization_key = MS98_GA_ST_EU_NEUTRAL }
 }
+defined_text = { name = MS98_GA_NAME_RAJ_DYN
+	text = { trigger = { has_global_flag = ms98_india_proxy_kas_won } localization_key = MS98_GA_NAME_RAJ_KAS }
+	text = { trigger = { has_global_flag = ms98_india_proxy_crisis_started NOT = { has_global_flag = ms98_india_proxy_war_ended } } localization_key = MS98_GA_NAME_RAJ_CW }
+	text = { localization_key = MS98_GA_NAME_RAJ }
+}
+
 defined_text = { name = MS98_GA_STATUS_RAJ
+	text = { trigger = { has_global_flag = ms98_india_proxy_kas_won } localization_key = MS98_GA_ST_RAJ_KAS_WON }
+	text = { trigger = { has_global_flag = ms98_india_proxy_crisis_started NOT = { has_global_flag = ms98_india_proxy_war_ended } } localization_key = MS98_GA_ST_RAJ_CIVIL_WAR }
+	text = { trigger = { NOT = { country_exists = RAJ } } localization_key = MS98_GA_ST_ANNEXED_PRC }
+	text = { trigger = { RAJ = { is_subject_of = PRC } } localization_key = MS98_GA_ST_SUBJUGATED_PRC }
 	text = { trigger = { RAJ = { is_in_faction_with = PRC } } localization_key = MS98_GA_ST_IN_PRC }
 	text = { trigger = { country_exists = USA RAJ = { is_in_faction_with = USA } } localization_key = MS98_GA_ST_IN_USA }
 	text = { trigger = { has_global_flag = ms98_mwto_founded RAJ = { has_country_flag = ms98_mwto_neutral_trade_signed } } localization_key = MS98_GA_ST_MWTO_NEUTRAL_SIGNED }
@@ -127,6 +139,8 @@ defined_text = { name = MS98_GA_STATUS_INS
 	text = { localization_key = MS98_GA_ST_NEUTRAL }
 }
 defined_text = { name = MS98_GA_STATUS_VIN
+	text = { trigger = { NOT = { country_exists = VIN } } localization_key = MS98_GA_ST_ANNEXED_PRC }
+	text = { trigger = { OR = { has_global_flag = ms98_war1_prc_crushed_vin VIN = { is_subject_of = PRC } } } localization_key = MS98_GA_ST_SUBJUGATED_PRC }
 	text = { trigger = { VIN = { is_in_faction_with = PRC } } localization_key = MS98_GA_ST_IN_PRC }
 	text = { trigger = { country_exists = USA VIN = { is_in_faction_with = USA } } localization_key = MS98_GA_ST_IN_USA }
 	text = { trigger = { has_global_flag = ms98_mwto_founded VIN = { has_country_flag = ms98_mwto_neutral_trade_signed } } localization_key = MS98_GA_ST_MWTO_NEUTRAL_SIGNED }

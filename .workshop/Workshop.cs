@@ -402,12 +402,42 @@ public static class WS
         for (int i = 0; i < 5; i++) using (var b = new SolidBrush(i < (hot ? 2 : 5) ? RedHot : Color.FromArgb(70, Paper))) g.FillRectangle(b, r.Right - 30 - (4 - i) * 16, r.Y + 22, 10, 10);
     }
 
-    public static void Sub(int idx, string title, string id, string desc, string photo, float fx, float fy, float zoom, int tone)
+    // divisions_large DDS folder of the NATO counters submod; Sub() skips its counter row when unset
+    public static string CountersDir;
+    static Bitmap Counter(string name)
+    {
+        byte[] b = File.ReadAllBytes(Path.Combine(CountersDir, "unit_" + name + "_icon.dds"));
+        int h = BitConverter.ToInt32(b, 12), w = BitConverter.ToInt32(b, 16);
+        var bmp = new Bitmap(w, h, PixelFormat.Format32bppArgb);
+        var d = bmp.LockBits(new Rectangle(0, 0, w, h), ImageLockMode.WriteOnly, bmp.PixelFormat);
+        System.Runtime.InteropServices.Marshal.Copy(b, 128, d.Scan0, w * h * 4);   // DDS BGRA == GDI+ ARGB in memory
+        bmp.UnlockBits(d);
+        return bmp;
+    }
+
+    public static void Sub(int idx, string title, string id, string desc, string photo, float fx, float fy, float zoom, int tone, string[] counters = null)
     {
         int w = 1200, h = 170; Graphics g; var bmp = Canvas(w, h, out g);
         Color acc = tone == 0 ? RedHot : Color.FromArgb(80, 170, 255);
         using (var ph = Duo(photo, 560, h, fx, fy, zoom, 0.2f, 1.2f, -0.02f, tone, 40 + idx, false)) g.DrawImage(ph, w - 560, 0);
         HGrad(g, new RectangleF(w - 560, 0, 300, h), Color.FromArgb(255, Ink), Color.FromArgb(0, Ink));
+        if (counters != null && CountersDir != null)
+        {
+            // a row of the submod's own counters (selected frame = left half of each strip), clear of the subscribe button
+            var im = g.InterpolationMode; var po = g.PixelOffsetMode;
+            g.InterpolationMode = InterpolationMode.NearestNeighbor; g.PixelOffsetMode = PixelOffsetMode.Half;
+            int cw = 104, ch = 57, x = 594, y = 58;
+            foreach (var n in counters)
+            {
+                using (var c = Counter(n))
+                {
+                    using (var s = new SolidBrush(Color.FromArgb(150, 0, 0, 0))) g.FillRectangle(s, x + 4, y + 5, cw, ch);
+                    g.DrawImage(c, new Rectangle(x, y, cw, ch), 0, 0, c.Width / 2, c.Height, GraphicsUnit.Pixel);
+                }
+                x += cw + 14;
+            }
+            g.InterpolationMode = im; g.PixelOffsetMode = po;
+        }
         Scan(g, new RectangleF(0, 0, w, h), 50);
         Grid(g, new RectangleF(0, 0, 700, h), 17, 12);
         using (var b = new SolidBrush(acc)) g.FillRectangle(b, 0, 0, 10, h);
@@ -485,6 +515,8 @@ public static class WS
         Sub(2, "官方萌化 (Demo)", "3853198842", "官方萌化子模组试做版（Demo）。", "honorguard.jpg", 0.5f, 0.35f, 1.4f, 0);
         Sub(3, "旧蓝色 UI", "3856283375", "喜欢旧版蓝色界面、不习惯新红色界面的玩家可以订阅。", "korea_night.jpg", 0.55f, 0.6f, 1.25f, 1);
         Sub(4, "地块粗化", "3857806859", "觉得地块太小、操作太难的玩家可以订阅这个。", "era_projects.jpg", 0.5f, 0.55f, 1.0f, 0);
+        Sub(5, "现代北约兵牌", "3860136801", "想要现代北约标准军队符号兵牌的玩家可以订阅这个。", "f117_operation_allied_force.jpg", 0.5f, 0.72f, 1.5f, 0,
+            new[] { "infantry", "modern_armor", "helicopter_brigade" });
         Community();
     }
 }

@@ -1,0 +1,33 @@
+on_actions = {
+	on_monthly_ENG = {
+		effect = {
+			if = {
+				limit = {
+					date > 1998.2.1
+					NOT = { has_country_flag = ms98_eng_diana_ev1_fired }
+					NOT = { ms98_nato_ai_keep_regime = yes }
+				}
+				set_country_flag = ms98_eng_diana_ev1_fired
+				country_event = { id = ms98_eng_diana.1 days = 3 }
+			}
+			else_if = {
+				limit = {
+					has_country_flag = ms98_eng_diana_alive_path
+					NOT = { has_country_flag = ms98_eng_diana_ev2_fired }
+					date > 1998.6.1
+				}
+				set_country_flag = ms98_eng_diana_ev2_fired
+				country_event = { id = ms98_eng_diana.2 days = 2 }
+			}
+			else_if = {
+				limit = {
+					has_country_flag = ms98_eng_diana_alive_path
+					NOT = { has_country_flag = ms98_eng_diana_ev3_fired }
+					date > 1998.11.1
+				}
+				set_country_flag = ms98_eng_diana_ev3_fired
+				country_event = { id = ms98_eng_diana.3 days = 2 }
+			}
+		}
+	}
+}

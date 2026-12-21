@@ -1,5 +1,6 @@
 division_template = {
 	name = "缅北军阀步兵师"
+	division_names_group = MS98_GEN_INF_01
 	regiments = {
 		infantry = { x = 0 y = 0 }
 		infantry = { x = 0 y = 1 }
@@ -15,6 +16,7 @@ division_template = {
 
 division_template = {
 	name = "缅北军阀炮兵师"
+	division_names_group = MS98_GEN_INF_01
 	regiments = {
 		infantry = { x = 0 y = 0 }
 		infantry = { x = 0 y = 1 }
@@ -49,13 +51,10 @@ units = {
 }
 
 instant_effect = {
-	add_equipment_production = {
-		equipment = { type = infantry_equipment_0 creator = "NMY" }
-		requested_factories = 1
-		progress = 0.5
-		efficiency = 50
-	}
 	add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 1200 producer = NMY }
 	add_equipment_to_stockpile = { type = artillery_equipment_1 amount = 300 producer = NMY }
 	add_equipment_to_stockpile = { type = support_equipment_1 amount = 200 producer = NMY }
+	### 1998 开局军工生产线（满载分配：2座军工厂） ###
+	add_equipment_production = { equipment = { type = infantry_equipment_0 creator = "NMY" } requested_factories = 1 progress = 0.55 efficiency = 65 }
+	add_equipment_production = { equipment = { type = support_equipment_1 creator = "NMY" } requested_factories = 1 progress = 0.50 efficiency = 60 }
 }

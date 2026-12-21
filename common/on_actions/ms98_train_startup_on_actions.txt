@@ -1,0 +1,85 @@
+on_actions = {
+	on_startup = {
+		effect = {
+			every_country = {
+				if = {
+					limit = {
+						NOT = { has_tech = basic_train }
+					}
+					set_technology = {
+						basic_train = 1
+						popup = no
+					}
+				}
+				if = {
+					limit = {
+						has_equipment = { train_equipment < 20 }
+					}
+					if = {
+						limit = {
+							OR = {
+								tag = PRC
+								tag = USA
+								tag = SOV
+								tag = GER
+								tag = ENG
+								tag = FRA
+								tag = ITA
+								tag = JAP
+								tag = RAJ
+							}
+						}
+						add_equipment_to_stockpile = {
+							type = train_equipment_1
+							amount = 80
+						}
+					}
+					else_if = {
+						limit = {
+							OR = {
+								tag = POL
+								tag = UKR
+								tag = SPR
+								tag = SWE
+								tag = YUG
+								tag = KOR
+								tag = PRK
+								tag = CAN
+								tag = TUR
+								tag = HOL
+								tag = BEL
+								tag = CHI
+								tag = BRA
+								tag = AST
+								tag = MEX
+								tag = ARG
+								tag = PER
+								tag = PAK
+								tag = VIN
+								tag = INS
+								tag = FIN
+								tag = CZE
+								tag = HUN
+								tag = ROM
+								tag = BUL
+								tag = KAZ
+								tag = BLR
+								tag = MON
+							}
+						}
+						add_equipment_to_stockpile = {
+							type = train_equipment_1
+							amount = 40
+						}
+					}
+					else = {
+						add_equipment_to_stockpile = {
+							type = train_equipment_1
+							amount = 15
+						}
+					}
+				}
+			}
+		}
+	}
+}

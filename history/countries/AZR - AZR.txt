@@ -7,6 +7,7 @@ set_war_support = 0.13
 set_convoys = 20
 
 set_technology = {
+	basic_train = 1
 	ms98_pla_mod_interwar_antiair = 1
 	ms98_pla_mod_interwar_antiair_or_interwar_antitank = 1
 	infantry_weapons = 1
@@ -39,3 +40,147 @@ recruit_character = ms98_AZR_heydar_aliyev
 complete_special_project = {
 	project = sp:sp_air_radar
 }
+
+# === MS98 1998 ASIA OOB & VARIANTS START ===
+oob = "AZR_1998"
+if = {
+	limit = { has_dlc = "By Blood Alone" }
+	set_air_oob = "AZR_1998_air_bba"
+}
+if = {
+	limit = { NOT = { has_dlc = "By Blood Alone" } }
+	set_air_oob = "AZR_1998_air_legacy"
+}
+set_technology = {
+	infantry_weapons = 1
+	infantry_weapons2 = 1
+	support_weapons = 1
+	tech_support = 1
+	tech_engineers = 1
+	tech_recon = 1
+	tech_logistics_company = 1
+	tech_signal_company = 1
+	tech_trucks = 1
+	motorised_infantry = 1
+	gw_artillery = 1
+	interwar_artillery = 1
+	artillery1 = 1
+	interwar_antiair = 1
+	interwar_antitank = 1
+	electronic_mechanical_engineering = 1
+	radio = 1
+	basic_train = 1
+	ms98_pla_mod_aa_lmg = 1
+	ms98_pla_mod_aa_hmg = 1
+	ms98_pla_mod_aa_cannon_1 = 1
+	ms98_pla_mod_early_bombs = 1
+	ms98_pla_mod_air_torpedoe_1 = 1
+	ms98_pla_mod_radio = 1
+	ms98_pla_mod_improved_radio = 1
+	ms98_pla_mod_engines_2 = 1
+	ms98_pla_mod_basic_light_battery = 1
+	ms98_pla_mod_interwar_antiair = 1
+	ms98_pla_mod_basic_battery = 1
+	ms98_pla_mod_basic_heavy_battery = 1
+	ms98_pla_mod_improved_ship_torpedo_launcher = 1
+	ms98_pla_mod_antitank1_or_artillery1 = 1
+	ms98_pla_mod_interwar_antiair_or_interwar_antitank = 1
+	ms98_pla_mod_gwtank_chassis = 1
+	tech_mountaineers = 1
+}
+if = {
+	limit = { has_dlc = "No Step Back" }
+	set_technology = {
+		gwtank_chassis = 1
+		basic_medium_tank_chassis = 1
+		armor_tech_1 = 1
+		engine_tech_1 = 1
+	}
+	create_equipment_variant = {
+		name = "T-72 主战坦克"
+		type = medium_tank_chassis_1
+		parent_version = 0
+		allow_without_tech = yes
+		modules = {
+			turret_type_slot = tank_medium_three_man_tank_turret
+			main_armament_slot = tank_medium_cannon
+			suspension_type_slot = tank_torsion_bar_suspension
+			armor_type_slot = tank_welded_armor
+			engine_type_slot = tank_diesel_engine
+			special_type_slot_1 = tank_radio_1
+			special_type_slot_2 = armor_skirts
+			special_type_slot_3 = sloped_armor
+			special_type_slot_4 = smoke_launchers
+		}
+		upgrades = {
+			tank_nsb_engine_upgrade = 4
+			tank_nsb_armor_upgrade = 4
+		}
+	}
+}
+if = {
+	limit = { NOT = { has_dlc = "No Step Back" } }
+	set_technology = {
+		gwtank = 1
+		basic_medium_tank = 1
+	}
+}
+if = {
+	limit = { has_dlc = "By Blood Alone" }
+	set_technology = {
+		bba_early_transport_plane = 1
+		iw_small_airframe = 1
+		iw_medium_airframe = 1
+		iw_large_airframe = 1
+		ms98_air_p1_var_sweep = 1
+		early_bombs = 1
+		air_torpedoe_1 = 1
+		aa_lmg = 1
+		engines_1 = 1
+		aircraft_construction = 1
+		survivability_studies = 1
+	}
+	create_equipment_variant = {
+		name = "MiG-25/MiG-21 战斗机"
+		type = small_plane_airframe_0
+		modules = {
+			fixed_main_weapon_slot = aircraft_cannon_1_2x
+			fixed_auxiliary_weapon_slot_1 = heavy_mg_2x
+			engine_type_slot = engine_1_1x
+			special_type_slot_1 = drop_tanks
+			special_type_slot_2 = radio_navigation_1
+			aerodynamics_type_slot = ms98_aero_variable_sweep
+		}
+	}
+	create_equipment_variant = {
+		name = "Su-25 蛙足攻击机"
+		type = small_plane_cas_airframe_0
+		modules = {
+			fixed_main_weapon_slot = bomb_locks
+			fixed_auxiliary_weapon_slot_1 = rocket_rails
+			engine_type_slot = engine_1_1x
+			special_type_slot_1 = armor_plate_small
+			special_type_slot_2 = self_sealing_fuel_tanks_small
+			aerodynamics_type_slot = ms98_aero_variable_sweep
+		}
+	}
+}
+if = {
+	limit = { NOT = { has_dlc = "By Blood Alone" } }
+	set_technology = {
+		early_transport_plane = 1
+		early_fighter = 1
+		cv_early_fighter = 1
+		fighter1 = 1
+		cv_fighter1 = 1
+		CAS1 = 1
+		early_bomber = 1
+		tactical_bomber1 = 1
+		strategic_bomber1 = 1
+	}
+}
+add_equipment_to_stockpile = { type = infantry_equipment_2 amount = 2100 producer = AZR }
+add_equipment_to_stockpile = { type = artillery_equipment_2 amount = 144 producer = AZR }
+add_equipment_to_stockpile = { type = support_equipment_1 amount = 240 producer = AZR }
+add_equipment_to_stockpile = { type = motorized_equipment_1 amount = 180 producer = AZR }
+# === MS98 1998 ASIA OOB & VARIANTS END ===

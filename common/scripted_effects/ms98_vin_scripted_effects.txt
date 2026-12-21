@@ -1,0 +1,224 @@
+# ==============================================================================
+# Millennium Silence 1998 - Vietnam (VIN) Scripted Effects for Dynamic Spirits
+# ==============================================================================
+
+ms98_vin_init_opening_modifiers = {
+	# 1. 亚洲金融风暴 (初始第一阶段，后续由事件逐步加重)
+	set_variable = { ms98_vin_afc_cg = 0.12 }
+	set_variable = { ms98_vin_afc_ic = -0.08 }
+	set_variable = { ms98_vin_afc_spd = -0.10 }
+	set_variable = { ms98_vin_afc_stab = -0.05 }
+	set_variable = { ms98_vin_afc_pp = 0.0 }
+	set_variable = { ms98_vin_afc_export = 0.0 }
+	set_variable = { ms98_vin_afc_stage = 1 }
+	add_dynamic_modifier = { modifier = ms98_vin_afc_dm }
+
+	# 2. 官僚腐败 (开局拥有，后续不定期随机事件加重，由国策与75天反腐决议消除)
+	set_variable = { ms98_vin_corr_cg = 0.14 }
+	set_variable = { ms98_vin_corr_stab = -0.10 }
+	set_variable = { ms98_vin_corr_spd = -0.15 }
+	add_dynamic_modifier = { modifier = ms98_vin_corruption_dm }
+
+	# 3. 冗杂而过时的人民军 (开局偏重，全套军事改革后在开战前仍保留余留 debuff)
+	set_variable = { ms98_vin_army_org = -0.22 }
+	set_variable = { ms98_vin_army_atk = -0.18 }
+	set_variable = { ms98_vin_army_def = -0.14 }
+	set_variable = { ms98_vin_army_plan = -0.25 }
+	set_variable = { ms98_vin_army_xp = -0.30 }
+	set_variable = { ms98_vin_army_air = -0.20 }
+	set_variable = { ms98_vin_army_train = 0.25 }
+	add_dynamic_modifier = { modifier = ms98_vin_obsolete_army_dm }
+
+	# 4. 越南中部高地 (State 286) 少数民族地块 debuff
+	if = {
+		limit = { owns_state = 286 }
+		286 = {
+			if = {
+				limit = { NOT = { has_dynamic_modifier = { modifier = ms98_vin_central_highlands_minority_dm } } }
+				add_dynamic_modifier = { modifier = ms98_vin_central_highlands_minority_dm }
+			}
+		}
+	}
+
+	# 5. 周围国家开局对越「警惕」(-25 外交关系)，由 V8（第六届东盟峰会）消除
+	every_country = {
+		limit = {
+			OR = {
+				tag = SIA
+				tag = MAL
+				tag = INS
+				tag = PHI
+				tag = SNG
+				tag = BRM
+				tag = CAM
+				tag = LAO
+			}
+		}
+		add_opinion_modifier = {
+			target = VIN
+			modifier = ms98_vin_neighbor_wary_op
+		}
+	}
+}
+
+# 小幅减弱亚洲金融风暴 (通用 clamped 减益)
+ms98_vin_weaken_afc_small = {
+	if = {
+		limit = { has_dynamic_modifier = { modifier = ms98_vin_afc_dm } }
+		custom_effect_tooltip = ms98_vin_weaken_afc_small_tt
+		add_to_variable = { ms98_vin_afc_cg = -0.025 }
+		add_to_variable = { ms98_vin_afc_ic = 0.02 }
+		add_to_variable = { ms98_vin_afc_spd = 0.025 }
+		add_to_variable = { ms98_vin_afc_stab = 0.015 }
+		clamp_variable = { var = ms98_vin_afc_cg min = 0.0 max = 0.50 }
+		clamp_variable = { var = ms98_vin_afc_ic min = -0.40 max = 0.0 }
+		clamp_variable = { var = ms98_vin_afc_spd min = -0.45 max = 0.0 }
+		clamp_variable = { var = ms98_vin_afc_stab min = -0.30 max = 0.0 }
+	}
+	else_if = {
+		limit = { has_dynamic_modifier = { modifier = ms98_vin_afc_aftermath_dm } }
+		ms98_vin_weaken_afc_aftermath = yes
+	}
+}
+
+# 中幅减弱亚洲金融风暴
+ms98_vin_weaken_afc_medium = {
+	if = {
+		limit = { has_dynamic_modifier = { modifier = ms98_vin_afc_dm } }
+		custom_effect_tooltip = ms98_vin_weaken_afc_medium_tt
+		add_to_variable = { ms98_vin_afc_cg = -0.04 }
+		add_to_variable = { ms98_vin_afc_ic = 0.03 }
+		add_to_variable = { ms98_vin_afc_spd = 0.04 }
+		add_to_variable = { ms98_vin_afc_stab = 0.025 }
+		clamp_variable = { var = ms98_vin_afc_cg min = 0.0 max = 0.50 }
+		clamp_variable = { var = ms98_vin_afc_ic min = -0.40 max = 0.0 }
+		clamp_variable = { var = ms98_vin_afc_spd min = -0.45 max = 0.0 }
+		clamp_variable = { var = ms98_vin_afc_stab min = -0.30 max = 0.0 }
+	}
+	else_if = {
+		limit = { has_dynamic_modifier = { modifier = ms98_vin_afc_aftermath_dm } }
+		ms98_vin_weaken_afc_aftermath = yes
+	}
+}
+
+# 降低亚洲金融风暴消费品系数 (V26 咖啡种植园)
+ms98_vin_weaken_afc_cg_only = {
+	if = {
+		limit = { has_dynamic_modifier = { modifier = ms98_vin_afc_dm } }
+		custom_effect_tooltip = ms98_vin_weaken_afc_cg_tt
+		add_to_variable = { ms98_vin_afc_cg = -0.03 }
+		clamp_variable = { var = ms98_vin_afc_cg min = 0.0 max = 0.50 }
+	}
+	else_if = {
+		limit = { has_dynamic_modifier = { modifier = ms98_vin_afc_aftermath_dm } }
+		custom_effect_tooltip = ms98_vin_weaken_afc_cg_tt
+		add_to_variable = { ms98_vin_afca_cg = -0.03 }
+		clamp_variable = { var = ms98_vin_afca_cg min = 0.0 max = 0.30 }
+	}
+}
+
+# 减弱亚洲金融风暴的余波 (V32 / V35)
+ms98_vin_weaken_afc_aftermath = {
+	if = {
+		limit = { has_dynamic_modifier = { modifier = ms98_vin_afc_aftermath_dm } }
+		custom_effect_tooltip = ms98_vin_weaken_afc_aftermath_tt
+		add_to_variable = { ms98_vin_afca_cg = -0.04 }
+		add_to_variable = { ms98_vin_afca_ic = 0.03 }
+		add_to_variable = { ms98_vin_afca_spd = 0.04 }
+		add_to_variable = { ms98_vin_afca_stab = 0.025 }
+		clamp_variable = { var = ms98_vin_afca_cg min = 0.0 max = 0.30 }
+		clamp_variable = { var = ms98_vin_afca_ic min = -0.25 max = 0.0 }
+		clamp_variable = { var = ms98_vin_afca_spd min = -0.25 max = 0.0 }
+		clamp_variable = { var = ms98_vin_afca_stab min = -0.15 max = 0.0 }
+		if = {
+			limit = {
+				check_variable = { ms98_vin_afca_cg < 0.005 }
+				check_variable = { ms98_vin_afca_ic > -0.005 }
+				check_variable = { ms98_vin_afca_spd > -0.005 }
+				check_variable = { ms98_vin_afca_stab > -0.005 }
+			}
+			remove_dynamic_modifier = { modifier = ms98_vin_afc_aftermath_dm }
+		}
+	}
+	else_if = {
+		limit = { has_dynamic_modifier = { modifier = ms98_vin_afc_dm } }
+		ms98_vin_weaken_afc_medium = yes
+	}
+}
+
+# 减弱官僚腐败 (达到清零阈值自动移除动态精神)
+ms98_vin_weaken_corruption = {
+	if = {
+		limit = { has_dynamic_modifier = { modifier = ms98_vin_corruption_dm } }
+		custom_effect_tooltip = ms98_vin_weaken_corruption_tt
+		add_to_variable = { ms98_vin_corr_cg = -0.04 }
+		add_to_variable = { ms98_vin_corr_stab = 0.03 }
+		add_to_variable = { ms98_vin_corr_spd = 0.04 }
+		clamp_variable = { var = ms98_vin_corr_cg min = 0.0 max = 0.40 }
+		clamp_variable = { var = ms98_vin_corr_stab min = -0.30 max = 0.0 }
+		clamp_variable = { var = ms98_vin_corr_spd min = -0.40 max = 0.0 }
+		if = {
+			limit = {
+				check_variable = { ms98_vin_corr_cg < 0.005 }
+				check_variable = { ms98_vin_corr_stab > -0.005 }
+				check_variable = { ms98_vin_corr_spd > -0.005 }
+			}
+			remove_dynamic_modifier = { modifier = ms98_vin_corruption_dm }
+			set_country_flag = ms98_vin_corruption_cleared
+		}
+	}
+}
+
+# 随机腐败丑闻小幅加重
+ms98_vin_worsen_corruption_small = {
+	if = {
+		limit = { has_dynamic_modifier = { modifier = ms98_vin_corruption_dm } }
+		custom_effect_tooltip = ms98_vin_worsen_corruption_tt
+		add_to_variable = { ms98_vin_corr_cg = 0.02 }
+		add_to_variable = { ms98_vin_corr_stab = -0.015 }
+		add_to_variable = { ms98_vin_corr_spd = -0.02 }
+		clamp_variable = { var = ms98_vin_corr_cg min = 0.0 max = 0.35 }
+		clamp_variable = { var = ms98_vin_corr_stab min = -0.25 max = 0.0 }
+		clamp_variable = { var = ms98_vin_corr_spd min = -0.35 max = 0.0 }
+	}
+}
+
+# 增加/加重「政治混乱」动态精神
+ms98_vin_add_political_chaos = {
+	if = {
+		limit = { NOT = { has_dynamic_modifier = { modifier = ms98_vin_political_chaos_dm } } }
+		set_variable = { ms98_vin_chaos_pp = -0.10 }
+		set_variable = { ms98_vin_chaos_stab = -0.05 }
+		add_dynamic_modifier = { modifier = ms98_vin_political_chaos_dm }
+	}
+	else = {
+		custom_effect_tooltip = ms98_vin_worsen_political_chaos_tt
+		add_to_variable = { ms98_vin_chaos_pp = -0.03 }
+		add_to_variable = { ms98_vin_chaos_stab = -0.02 }
+		clamp_variable = { var = ms98_vin_chaos_pp min = -0.30 max = 0.0 }
+		clamp_variable = { var = ms98_vin_chaos_stab min = -0.20 max = 0.0 }
+	}
+}
+
+# 减弱「冗杂而过时的人民军」动态精神 (每次减弱留有底限，开战前消不干净)
+ms98_vin_weaken_obsolete_army = {
+	if = {
+		limit = { has_dynamic_modifier = { modifier = ms98_vin_obsolete_army_dm } }
+		custom_effect_tooltip = ms98_vin_weaken_obsolete_army_tt
+		add_to_variable = { ms98_vin_army_org = 0.025 }
+		add_to_variable = { ms98_vin_army_atk = 0.02 }
+		add_to_variable = { ms98_vin_army_def = 0.015 }
+		add_to_variable = { ms98_vin_army_plan = 0.03 }
+		add_to_variable = { ms98_vin_army_xp = 0.035 }
+		add_to_variable = { ms98_vin_army_air = 0.025 }
+		add_to_variable = { ms98_vin_army_train = -0.03 }
+		# 保留开战前无法彻底消除的最小残余 debuff
+		clamp_variable = { var = ms98_vin_army_org min = -0.25 max = -0.05 }
+		clamp_variable = { var = ms98_vin_army_atk min = -0.20 max = -0.04 }
+		clamp_variable = { var = ms98_vin_army_def min = -0.15 max = -0.04 }
+		clamp_variable = { var = ms98_vin_army_plan min = -0.30 max = -0.05 }
+		clamp_variable = { var = ms98_vin_army_xp min = -0.35 max = -0.06 }
+		clamp_variable = { var = ms98_vin_army_air min = -0.25 max = -0.04 }
+		clamp_variable = { var = ms98_vin_army_train min = 0.05 max = 0.30 }
+	}
+}

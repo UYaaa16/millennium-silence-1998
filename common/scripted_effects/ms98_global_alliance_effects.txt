@@ -30,6 +30,17 @@ ms98_ga_init_system = {
 		set_variable = { global.ms98_ga_score_PAK = 35 }
 		set_variable = { global.ms98_ga_score_INS = 5 }
 		set_variable = { global.ms98_ga_score_VIN = 20 }
+		if = {
+			limit = {
+				OR = {
+					has_global_flag = ms98_war1_prc_crushed_vin
+					NOT = { country_exists = VIN }
+					VIN = { is_subject_of = PRC }
+					VIN = { is_in_faction_with = PRC }
+				}
+			}
+			set_variable = { global.ms98_ga_score_VIN = 100 }
+		}
 		set_variable = { global.ms98_ga_score_KAZ = 30 }
 		set_variable = { global.ms98_ga_score_SAU = -10 }
 		set_variable = { global.ms98_ga_score_EGY = 10 }
@@ -50,6 +61,18 @@ ms98_ga_init_system = {
 				}
 			}
 			PRC = { create_faction = MS98_GA_FACTION_PRC }
+			if = {
+				limit = {
+					country_exists = VIN
+					OR = {
+						has_global_flag = ms98_war1_prc_crushed_vin
+						VIN = { is_subject_of = PRC }
+					}
+					VIN = { NOT = { is_in_faction_with = PRC } NOT = { has_war_with = PRC } }
+				}
+				VIN = { if = { limit = { is_in_faction = yes } leave_faction = yes } }
+				PRC = { add_to_faction = VIN }
+			}
 			if = {
 				limit = {
 					country_exists = NMY
@@ -220,6 +243,27 @@ ms98_ga_compute_frame_for = {
 }
 
 ms98_ga_recalculate_all = {
+	# Lock defeated / subjugated / annexed War-I targets to China's sphere (no need to diplomatically woo defeated enemies!)
+	if = {
+		limit = {
+			OR = {
+				has_global_flag = ms98_war1_prc_crushed_vin
+				NOT = { country_exists = VIN }
+				VIN = { is_subject_of = PRC }
+			}
+		}
+		set_variable = { global.ms98_ga_score_VIN = 100 }
+	}
+	if = {
+		limit = {
+			OR = {
+				has_global_flag = ms98_india_proxy_kas_won
+				NOT = { country_exists = RAJ }
+				RAJ = { is_subject_of = PRC }
+			}
+		}
+		set_variable = { global.ms98_ga_score_RAJ = 100 }
+	}
 	clamp_variable = { var = global.ms98_ga_score_FRA min = -100 max = 100 }
 	clamp_variable = { var = global.ms98_ga_score_GER min = -100 max = 100 }
 	clamp_variable = { var = global.ms98_ga_score_ITA min = -100 max = 100 }
@@ -340,7 +384,7 @@ ms98_ga_recalculate_all = {
 			}
 		}
 		if = {
-			limit = { is_in_faction_with = PRC }
+			limit = { OR = { is_in_faction_with = PRC is_subject_of = PRC } }
 			add_to_variable = { global.ms98_ga_prc_allies = 1 }
 		}
 		else_if = {
@@ -351,6 +395,8 @@ ms98_ga_recalculate_all = {
 			add_to_variable = { global.ms98_ga_neutral_count = 1 }
 		}
 	}
+	if = { limit = { NOT = { country_exists = VIN } } add_to_variable = { global.ms98_ga_prc_allies = 1 } }
+	if = { limit = { NOT = { country_exists = RAJ } } add_to_variable = { global.ms98_ga_prc_allies = 1 } }
 
 	# Average global score -> global 21-frame bar
 	set_temp_variable = { ms98_ga_sum = global.ms98_ga_score_FRA }
@@ -446,6 +492,13 @@ ms98_ga_check_single_tag_threshold = {
 			NOT = { tag = ARG }
 			NOT = { tag = MEX }
 			NOT = { tag = CAN }
+			NOT = {
+				AND = {
+					tag = RAJ
+					has_global_flag = ms98_india_proxy_crisis_started
+					NOT = { has_global_flag = ms98_india_proxy_war_ended }
+				}
+			}
 			check_variable = { var = ms98_ga_tag_score value = 75 compare = greater_than_or_equals }
 			country_exists = PRC
 			NOT = { has_war_with = PRC }
@@ -469,6 +522,13 @@ ms98_ga_check_single_tag_threshold = {
 			NOT = { tag = ARG }
 			NOT = { tag = MEX }
 			NOT = { tag = CAN }
+			NOT = {
+				AND = {
+					tag = RAJ
+					has_global_flag = ms98_india_proxy_crisis_started
+					NOT = { has_global_flag = ms98_india_proxy_war_ended }
+				}
+			}
 			check_variable = { var = ms98_ga_tag_score value = -75 compare = less_than_or_equals }
 			NOT = { has_global_flag = ms98_war2_ended }
 			NOT = { has_global_flag = ms98_war2_prc_victory }
@@ -701,7 +761,7 @@ ms98_ga_ai_rival_pulse = {
 			15 = { if = { limit = { NOT = { has_global_flag = ms98_ga_eu_prc_pact_GER } } add_to_variable = { global.ms98_ga_score_GER = ms98_ga_ai_push } } }
 			10 = { if = { limit = { NOT = { has_global_flag = ms98_ga_eu_prc_pact_ITA } } add_to_variable = { global.ms98_ga_score_ITA = ms98_ga_ai_push } } }
 			10 = { if = { limit = { NOT = { has_global_flag = ms98_ga_eu_prc_pact_TUR } } add_to_variable = { global.ms98_ga_score_TUR = ms98_ga_ai_push } } }
-			20 = { add_to_variable = { global.ms98_ga_score_RAJ = ms98_ga_ai_push } }
+			20 = { if = { limit = { country_exists = RAJ NOT = { has_global_flag = ms98_india_proxy_kas_won } NOT = { AND = { has_global_flag = ms98_india_proxy_crisis_started NOT = { has_global_flag = ms98_india_proxy_war_ended } } } RAJ = { NOT = { is_subject_of = PRC } } } add_to_variable = { global.ms98_ga_score_RAJ = ms98_ga_ai_push } } }
 			15 = { add_to_variable = { global.ms98_ga_score_SAU = ms98_ga_ai_push } }
 			15 = { if = { limit = { NOT = { has_global_flag = ms98_ga_am_neutral_pact_BRA } } add_to_variable = { global.ms98_ga_score_BRA = ms98_ga_ai_push } } }
 		}
