@@ -23,6 +23,9 @@ public static class WS
     static readonly Color Gold = Color.FromArgb(232, 184, 110);
 
     public static string Ph, Ph2, Out;
+    // English plates for the English Workshop page: same art, English copy, saved as *_en.jpg
+    public static bool En;
+    static string L(string zh, string en) { return En ? en : zh; }
 
     static string P(string name)
     {
@@ -239,7 +242,7 @@ public static class WS
     {
         var enc = Array.Find(ImageCodecInfo.GetImageEncoders(), e => e.MimeType == "image/jpeg");
         var ep = new EncoderParameters(1); ep.Param[0] = new EncoderParameter(System.Drawing.Imaging.Encoder.Quality, q);
-        bmp.Save(Path.Combine(Out, name), enc, ep);
+        bmp.Save(Path.Combine(Out, En ? name.Replace(".jpg", "_en.jpg") : name), enc, ep);
     }
 
     // ---------- plates ----------
@@ -254,15 +257,26 @@ public static class WS
         Scan(g, new RectangleF(0, 0, w, h), 46);
         GlitchBars(g, new RectangleF(640, 80, 540, 420), 11, 9);
 
-        T(g, "MILLENNIUM SILENCE 1998  //  HOI4 MODERN SCENARIO", MONO, FontStyle.Bold, 17, 3, 62, 70, Color.FromArgb(255, RedHot));
-        var tb = GlitchTitle(g, "千禧静默", 136, 10, 54, 100);
-        T(g, "1998", MONO, FontStyle.Bold, 64, 4, tb.Right + 22, tb.Bottom - 70, Color.FromArgb(255, RedHot));
-        T(g, "全频带阻塞干扰", SERIF, FontStyle.Bold, 48, 10, 60, 290, Paper);
-        T(g, "FULL-SPECTRUM JAMMING", MONO, FontStyle.Bold, 20, 8, 62, 356, Color.FromArgb(220, Gold));
+        T(g, L("MILLENNIUM SILENCE 1998  //  HOI4 MODERN SCENARIO", "HEARTS OF IRON IV  //  MODERN SCENARIO MOD"), MONO, FontStyle.Bold, 17, 3, 62, 70, Color.FromArgb(255, RedHot));
+        if (En)
+        {
+            var tb = GlitchTitle(g, "MILLENNIUM SILENCE", 62, 1, 54, 124);
+            T(g, "1998", MONO, FontStyle.Bold, 56, 4, tb.Right + 24, tb.Bottom - 54, Color.FromArgb(255, RedHot));
+            T(g, "FULL-SPECTRUM JAMMING", SERIF, FontStyle.Bold, 40, 3, 60, 270, Paper);
+            T(g, "千禧静默  ·  全频带阻塞干扰", SERIF, FontStyle.Bold, 21, 6, 62, 340, Color.FromArgb(220, Gold));
+        }
+        else
+        {
+            var tb = GlitchTitle(g, "千禧静默", 136, 10, 54, 100);
+            T(g, "1998", MONO, FontStyle.Bold, 64, 4, tb.Right + 22, tb.Bottom - 70, Color.FromArgb(255, RedHot));
+            T(g, "全频带阻塞干扰", SERIF, FontStyle.Bold, 48, 10, 60, 290, Paper);
+            T(g, "FULL-SPECTRUM JAMMING", MONO, FontStyle.Bold, 20, 8, 62, 356, Color.FromArgb(220, Gold));
+        }
         using (var b = new SolidBrush(RedHot)) g.FillRectangle(b, 62, 396, 70, 4);
         using (var b = new SolidBrush(Color.FromArgb(110, RedHot))) g.FillRectangle(b, 140, 397, 420, 2);
-        Para(g, "改编自刘慈欣小说《全频带阻塞干扰》\n1998 年 1 月 1 日开局 · 2001 年第一次大战爆发\n主线剧情至 2018 年收束 · 科技树延伸至 2020 年", 21, 60, 412, 640, Color.FromArgb(235, Paper));
-        string[] chips = { "三幕主线", "1:1 中国", "现代三军", "国家机器", "列强棋局" };
+        Para(g, L("改编自刘慈欣小说《全频带阻塞干扰》\n1998 年 1 月 1 日开局 · 2001 年第一次大战爆发\n主线剧情至 2018 年收束 · 科技树延伸至 2020 年",
+            "Based on Liu Cixin's novella \"Full-Spectrum Jamming\"\nStarts 1 January 1998 · the first great war breaks out in 2001\nStoryline runs to 2018 · tech tree reaches 2020"), 21, 60, 412, 640, Color.FromArgb(235, Paper));
+        string[] chips = En ? new[] { "Three-act story", "1:1 China", "Modern forces", "State machine", "Great powers" } : new[] { "三幕主线", "1:1 中国", "现代三军", "国家机器", "列强棋局" };
         float cx = 62; for (int i = 0; i < chips.Length; i++) { Chip(g, chips[i], cx, 522, i == 0); cx += ChipW(g, chips[i]) + 10; }
 
         using (var b = new SolidBrush(Color.FromArgb(185, 8, 4, 6))) g.FillRectangle(b, w - 246, 26, 226, 78);
@@ -278,7 +292,7 @@ public static class WS
         Save(bmp, "ms98_ws_hero.jpg"); g.Dispose(); bmp.Dispose();
     }
 
-    public static void Section(int idx, string zh, string en, string photo, float fx, float fy, float zoom)
+    public static void Section(int idx, string zh, string en, string enTitle, string photo, float fx, float fy, float zoom)
     {
         int w = 1200, h = 128; Graphics g; var bmp = Canvas(w, h, out g);
         using (var ph = Duo(photo, 760, h, fx, fy, zoom, 0.12f, 1.25f, -0.06f, 0, idx, true)) g.DrawImage(ph, w - 760, 0);
@@ -289,8 +303,16 @@ public static class WS
         using (var b = new SolidBrush(Color.FromArgb(90, Red))) g.FillRectangle(b, 16, 0, 4, h);
         T(g, idx.ToString("00"), MONO, FontStyle.Bold, 76, 2, 40, 18, RedHot);
         using (var p = new Pen(Color.FromArgb(200, RedHot), 2)) g.DrawLine(p, 148, 26, 148, h - 26);
-        T(g, zh, SERIF_B, FontStyle.Regular, 46, 6, 170, 20, Paper);
-        T(g, en, MONO, FontStyle.Bold, 15, 5, 173, 86, Color.FromArgb(230, Gold), false);
+        if (En)
+        {
+            T(g, enTitle, SERIF_B, FontStyle.Regular, 44, 2, 170, 22, Paper);
+            T(g, zh + "  //  MILLENNIUM SILENCE 1998", SANS, FontStyle.Bold, 15, 4, 173, 86, Color.FromArgb(230, Gold), false);
+        }
+        else
+        {
+            T(g, zh, SERIF_B, FontStyle.Regular, 46, 6, 170, 20, Paper);
+            T(g, en, MONO, FontStyle.Bold, 15, 5, 173, 86, Color.FromArgb(230, Gold), false);
+        }
         // tick ruler along the bottom
         using (var p = new Pen(Color.FromArgb(150, RedHot), 1))
         {
@@ -343,10 +365,10 @@ public static class WS
         Scan(g, new RectangleF(0, 0, w, h), 48);
 
         T(g, kicker, MONO, FontStyle.Bold, 16, 4, 52, 52, RedHot);
-        var tb = GlitchTitle(g, title, 70, 6, 46, 78);
+        var tb = GlitchTitle(g, title, En ? 50 : 70, En ? 2 : 6, 46, 78);
         using (var b = new SolidBrush(RedHot)) g.FillRectangle(b, 52, tb.Bottom + 16, 56, 4);
         using (var b = new SolidBrush(Color.FromArgb(110, RedHot))) g.FillRectangle(b, 114, tb.Bottom + 17, 300, 2);
-        T(g, sub, SERIF, FontStyle.Bold, 25, 3, 52, tb.Bottom + 34, Color.FromArgb(245, Paper));
+        T(g, sub, SERIF, FontStyle.Bold, En ? 23 : 25, En ? 0 : 3, 52, tb.Bottom + 34, Color.FromArgb(245, Paper));
         float y = tb.Bottom + 92;
         using (var f = new Font(SANS, 19, FontStyle.Regular, GraphicsUnit.Pixel))
             foreach (var it in bullets)
@@ -381,10 +403,10 @@ public static class WS
         HGrad(g, new RectangleF(0, 0, w, h), Color.FromArgb(160, 6, 3, 4), Color.FromArgb(40, 6, 3, 4));
         Scan(g, new RectangleF(0, 0, w, h), 50);
         // two schedule blocks like a C4ISR duty roster
-        Block(g, new RectangleF(44, 56, 540, 190), "MON — FRI", "周一至周五", "北京时间 10:00 — 11:00", "每天固定普更一次", false);
-        Block(g, new RectangleF(616, 56, 540, 190), "SAT — SUN", "周六 · 周日", "时间随机", "大更一至两次", true);
+        Block(g, new RectangleF(44, 56, 540, 190), "MON — FRI", L("周一至周五", "Weekdays"), L("北京时间 10:00 — 11:00", "10:00 — 11:00 Beijing time (UTC+8)"), L("每天固定普更一次", "One regular update a day"), false);
+        Block(g, new RectangleF(616, 56, 540, 190), "SAT — SUN", L("周六 · 周日", "Weekends"), L("时间随机", "Random time"), L("大更一至两次", "One or two big updates"), true);
         T(g, "UPDATE ROSTER  //  BEIJING TIME", MONO, FontStyle.Bold, 14, 3, 44, 22, RedHot, false);
-        T(g, "作者在线 = 正在更新 ing……", SANS, FontStyle.Bold, 15, 1, w - 44, 22, Color.FromArgb(220, Paper), false, StringAlignment.Far);
+        T(g, L("作者在线 = 正在更新 ing……", "Author online = update in progress…"), SANS, FontStyle.Bold, 15, 1, w - 44, 22, Color.FromArgb(220, Paper), false, StringAlignment.Far);
         Frame(g, w, h, null, null);
         Save(bmp, "ms98_ws_schedule.jpg"); g.Dispose(); bmp.Dispose();
     }
@@ -442,7 +464,7 @@ public static class WS
         Grid(g, new RectangleF(0, 0, 700, h), 17, 12);
         using (var b = new SolidBrush(acc)) g.FillRectangle(b, 0, 0, 10, h);
         T(g, "SUBMOD " + idx.ToString("00"), MONO, FontStyle.Bold, 14, 4, 40, 26, acc, false);
-        T(g, title, SERIF_B, FontStyle.Regular, 40, 3, 38, 46, Paper);
+        T(g, title, SERIF_B, FontStyle.Regular, En ? 34 : 40, En ? 1 : 3, 38, En ? 50 : 46, Paper);
         Para(g, desc, 18, 40, 108, 640, Color.FromArgb(225, Paper));
         // id + subscribe button
         using (var b = new SolidBrush(Color.FromArgb(210, 8, 4, 6))) g.FillRectangle(b, w - 226, 18, 202, 32);
@@ -450,7 +472,7 @@ public static class WS
         var br = new RectangleF(w - 226, h - 66, 190, 40);
         using (var b = new SolidBrush(Color.FromArgb(235, tone == 0 ? Red : Color.FromArgb(30, 100, 190)))) g.FillRectangle(b, br);
         using (var p = new Pen(Color.FromArgb(230, Paper), 1)) g.DrawRectangle(p, br.X, br.Y, br.Width, br.Height);
-        T(g, "点击订阅  ▶", SANS, FontStyle.Bold, 19, 2, br.X + br.Width / 2, br.Y + 8, Paper, false, StringAlignment.Center);
+        T(g, L("点击订阅  ▶", "SUBSCRIBE  ▶"), SANS, FontStyle.Bold, 19, 2, br.X + br.Width / 2, br.Y + 8, Paper, false, StringAlignment.Center);
         using (var p = new Pen(Color.FromArgb(150, acc), 1)) g.DrawRectangle(p, 6, 6, w - 13, h - 13);
         Brackets(g, new RectangleF(6, 6, w - 13, h - 13), 16, acc, 3);
         Save(bmp, "ms98_ws_sub" + idx.ToString("00") + ".jpg"); g.Dispose(); bmp.Dispose();
@@ -464,14 +486,14 @@ public static class WS
         Vignette(g, new RectangleF(0, 0, w, h), 150);
         Scan(g, new RectangleF(0, 0, w, h), 46);
         GlitchBars(g, new RectangleF(700, 110, 480, 240), 77, 7);
-        T(g, "COMMS CHANNEL OPEN  //  欢迎反馈意见与提交 BUG", MONO, FontStyle.Bold, 16, 3, 52, 44, RedHot);
-        T(g, "官方 Q 群", SERIF, FontStyle.Bold, 30, 4, 52, 84, Paper);
+        T(g, L("COMMS CHANNEL OPEN  //  欢迎反馈意见与提交 BUG", "COMMS CHANNEL OPEN  //  FEEDBACK & BUG REPORTS WELCOME"), MONO, FontStyle.Bold, 16, 3, 52, 44, RedHot);
+        T(g, L("官方 Q 群", "Official QQ group"), SERIF, FontStyle.Bold, 30, En ? 1 : 4, 52, 84, Paper);
         GlitchTitle(g, "1135869071", 92, 4, 46, 122, StringAlignment.Near, 0);
         using (var b = new SolidBrush(RedHot)) g.FillRectangle(b, 52, 250, 56, 4);
-        T(g, "GITHUB 开源", SERIF, FontStyle.Bold, 24, 3, 52, 270, Paper);
+        T(g, L("GITHUB 开源", "Open source on GitHub"), SERIF, FontStyle.Bold, 24, En ? 1 : 3, 52, 270, Paper);
         T(g, "github.com/UYaaa16/millennium-silence-1998", MONO, FontStyle.Bold, 22, 1, 52, 306, Color.FromArgb(240, Gold));
-        T(g, "为爱发电", SERIF_B, FontStyle.Regular, 30, 8, w - 52, h - 150, RedHot, true, StringAlignment.Far);
-        T(g, "祝各位玩的开心！", SERIF_B, FontStyle.Regular, 40, 6, w - 52, h - 104, Paper, true, StringAlignment.Far);
+        T(g, L("为爱发电", "A LABOUR OF LOVE"), SERIF_B, FontStyle.Regular, En ? 26 : 30, En ? 4 : 8, w - 52, h - 150, RedHot, true, StringAlignment.Far);
+        T(g, L("祝各位玩的开心！", "Have fun, everyone!"), SERIF_B, FontStyle.Regular, 40, En ? 2 : 6, w - 52, h - 104, Paper, true, StringAlignment.Far);
         using (var b = new SolidBrush(Color.FromArgb(185, 8, 4, 6))) g.FillRectangle(b, w - 300, 22, 278, 58);
         Rec(g, w - 200, 30, "LIVE  CAM-05");
         T(g, "N39°54'  E116°23'  //  NIGHT", MONO, FontStyle.Bold, 13, 2, w - 40, 56, Color.FromArgb(190, Paper), false, StringAlignment.Far);
@@ -479,43 +501,48 @@ public static class WS
         Save(bmp, "ms98_ws_community.jpg"); g.Dispose(); bmp.Dispose();
     }
 
-    public static void All(string ph, string ph2, string outDir)
+    public static void All(string ph, string ph2, string outDir, bool en = false)
     {
-        Ph = ph; Ph2 = ph2; Out = outDir; Directory.CreateDirectory(outDir);
+        Ph = ph; Ph2 = ph2; Out = outDir; En = en; Directory.CreateDirectory(outDir);
         Hero();
-        Section(1, "关于本作", "ABOUT THE PROJECT", "troops.jpg", 0.5f, 0.42f, 1.0f);
-        Section(2, "核心特色", "CORE FEATURES", "ppi.jpg", 0.5f, 0.5f, 1.0f);
-        Section(3, "更新日程", "UPDATE SCHEDULE", "internet_ops.jpg", 0.3f, 0.45f, 1.0f);
-        Section(4, "子模组", "SUBMODS  //  OPTIONAL", "crisis_ops2.jpg", 0.5f, 0.4f, 1.0f);
-        Section(5, "社群与开源", "COMMUNITY  &  SOURCE", "territories_integration.jpg", 0.5f, 0.55f, 1.0f);
+        Section(1, "关于本作", "ABOUT THE PROJECT", "About the Project", "troops.jpg", 0.5f, 0.42f, 1.0f);
+        Section(2, "核心特色", "CORE FEATURES", "Core Features", "ppi.jpg", 0.5f, 0.5f, 1.0f);
+        Section(3, "更新日程", "UPDATE SCHEDULE", "Update Schedule", "internet_ops.jpg", 0.3f, 0.45f, 1.0f);
+        Section(4, "子模组", "SUBMODS  //  OPTIONAL", "Submods", "crisis_ops2.jpg", 0.5f, 0.4f, 1.0f);
+        Section(5, "社群与开源", "COMMUNITY  &  SOURCE", "Community & Source", "territories_integration.jpg", 0.5f, 0.55f, 1.0f);
 
-        Card("story", "STORYLINE  //  1998 — 2018", "三幕主线", "从和平改革到全频带阻塞干扰",
-            new[] { "第一幕 · 澳门回归、九八抗洪、千年虫", "第二幕 · 炎帝空间站与北约倒计时", "战间期冷战 → 第三幕 · 最终之战" },
+        Card("story", "STORYLINE  //  1998 — 2018", L("三幕主线", "THREE ACTS"), L("从和平改革到全频带阻塞干扰", "From peaceful reform to total jamming"),
+            En ? new[] { "Act I · Macau handover, '98 floods, Y2K", "Act II · Yandi station, NATO countdown", "Interwar cold war → Act III · final war" }
+               : new[] { "第一幕 · 澳门回归、九八抗洪、千年虫", "第二幕 · 炎帝空间站与北约倒计时", "战间期冷战 → 第三幕 · 最终之战" },
             new[] { new Pan("macau_handover.jpg", "ACT I · 1998", 0.42f, 0.5f, 1.0f), new Pan("fsbj_crisis.jpg", "ACT II · 2001", 0.5f, 0.45f, 1.1f, true), new Pan("honorguard.jpg", "INTERWAR", 0.55f, 0.45f, 1.3f), new Pan("j20_parade.jpg", "ACT III", 0.55f, 0.5f, 1.0f) },
             "REC  CAM-02", "2001  //  FULL-SPECTRUM JAMMING");
-        Card("map", "1:1 CHINA  //  1998 WORLD", "一比一中国", "按真实行政区重绘的 1998 年世界",
-            new[] { "按真实省界与河流重绘中国省份", "城市、铁路干线与补给枢纽按 1998 年铺设", "全球工业、基建与资源按 1998 年数据重编" },
-            new[] { new Pan("korea_night.jpg", "ISS 夜景 · 东亚", 0.42f, 0.6f, 1.25f) },
+        Card("map", "1:1 CHINA  //  1998 WORLD", L("一比一中国", "CHINA AT 1:1"), L("按真实行政区重绘的 1998 年世界", "The 1998 world, redrawn on real borders"),
+            En ? new[] { "Chinese provinces redrawn on real borders and rivers", "Cities, trunk railways and supply hubs as of 1998", "Global industry, infrastructure and resources rebuilt" }
+               : new[] { "按真实省界与河流重绘中国省份", "城市、铁路干线与补给枢纽按 1998 年铺设", "全球工业、基建与资源按 1998 年数据重编" },
+            new[] { new Pan("korea_night.jpg", L("ISS 夜景 · 东亚", "ISS NIGHT VIEW · EAST ASIA"), 0.42f, 0.6f, 1.25f) },
             "REC  SAT-03", "N38°00'  E124°00'  //  ORBIT");
-        Card("forces", "FORCES  //  TECH TO 2020", "现代三军", "歼-7E 到歼-50 · 053H3 到 004",
-            new[] { "海空全系 3D 模型 · 北约方 1:1 同场对抗", "1998—2020 真实装备科技树与生产线", "真实音效、士兵语音与照片将领" },
-            new[] { new Pan("j10_maks.jpg", "AIR · 歼-10", 0.36f, 0.45f, 1.0f), new Pan("d1_black_shield.jpg", "LAND · 99B", 0.5f, 0.5f, 1.0f), new Pan("sea_yueyang.jpg", "SEA · 岳阳舰", 0.42f, 0.5f, 1.25f) },
+        Card("forces", "FORCES  //  TECH TO 2020", L("现代三军", "MODERN FORCES"), L("歼-7E 到歼-50 · 053H3 到 004", "J-7E to J-50 · Type 053H3 to 004"),
+            En ? new[] { "Full 3D air & naval fleets vs. NATO", "Real 1998–2020 equipment tech tree", "Real sounds, voices & photo generals" }
+               : new[] { "海空全系 3D 模型 · 北约方 1:1 同场对抗", "1998—2020 真实装备科技树与生产线", "真实音效、士兵语音与照片将领" },
+            new[] { new Pan("j10_maks.jpg", L("AIR · 歼-10", "AIR · J-10"), 0.36f, 0.45f, 1.0f), new Pan("d1_black_shield.jpg", L("LAND · 99B", "LAND · TYPE 99B"), 0.5f, 0.5f, 1.0f), new Pan("sea_yueyang.jpg", L("SEA · 岳阳舰", "SEA · YUEYANG"), 0.42f, 0.5f, 1.25f) },
             "REC  CAM-04", "1999-10-01  10:21:15");
-        Card("state", "STATE MACHINE  //  ECONOMY", "国家机器", "GDP、财政、国债与六大治理体系",
-            new[] { "四档税率、三档军费，可以发债还债", "六级动员、兵役法、治理法案与选举政府", "C4ISR 面板：三峡、抗洪、星火与炎帝" },
-            new[] { new Pan("tgd.jpg", "三峡工程", 0.6f, 0.4f, 1.3f), new Pan("pangang.jpg", "三线复兴", 0.5f, 0.55f, 1.2f), new Pan("yandi.jpg", "炎帝计划", 0.5f, 0.5f, 1.3f) },
+        Card("state", "STATE MACHINE  //  ECONOMY", L("国家机器", "STATE MACHINE"), L("GDP、财政、国债与六大治理体系", "GDP, budget, debt, six governance systems"),
+            En ? new[] { "Four tax rates, three military budgets", "Six mobilisation tiers and elections", "C4ISR: Three Gorges, floods, Yandi" }
+               : new[] { "四档税率、三档军费，可以发债还债", "六级动员、兵役法、治理法案与选举政府", "C4ISR 面板：三峡、抗洪、星火与炎帝" },
+            new[] { new Pan("tgd.jpg", L("三峡工程", "THREE GORGES"), 0.6f, 0.4f, 1.3f), new Pan("pangang.jpg", L("三线复兴", "THIRD FRONT"), 0.5f, 0.55f, 1.2f), new Pan("yandi.jpg", L("炎帝计划", "PROJECT YANDI"), 0.5f, 0.5f, 1.3f) },
             "REC  CAM-06", "1998-11-08  09:30:00");
-        Card("powers", "GREAT POWERS  //  THE BOARD", "列强棋局", "红色俄罗斯、北约噩梦与亚洲变局",
-            new[] { "红色俄罗斯国策树、欧洲战线与警惕度", "北约噩梦级增援、两阶段崩溃、美国多党制", "北缅、印度兵团、外东北谈判与历史继任" },
-            new[] { new Pan("rus_cw.jpg", "红色俄罗斯", 0.3f, 0.45f, 1.5f), new Pan("kosovo_crisis.jpg", "北约 · 1999", 0.34f, 0.7f, 1.0f), new Pan("myanmar_ops.jpg", "亚洲变局", 0.45f, 0.5f, 1.2f) },
+        Card("powers", "GREAT POWERS  //  THE BOARD", L("列强棋局", "GREAT POWERS"), L("红色俄罗斯、北约噩梦与亚洲变局", "Red Russia, NATO nightmare, Asia in flux"),
+            En ? new[] { "Red Russia tree and a European front", "Nightmare NATO, a multi-party USA", "North Myanmar, Indian legions, heirs" }
+               : new[] { "红色俄罗斯国策树、欧洲战线与警惕度", "北约噩梦级增援、两阶段崩溃、美国多党制", "北缅、印度兵团、外东北谈判与历史继任" },
+            new[] { new Pan("rus_cw.jpg", L("红色俄罗斯", "RED RUSSIA"), 0.3f, 0.45f, 1.5f), new Pan("kosovo_crisis.jpg", L("北约 · 1999", "NATO · 1999"), 0.34f, 0.7f, 1.0f), new Pan("myanmar_ops.jpg", L("亚洲变局", "ASIA IN FLUX"), 0.45f, 0.5f, 1.2f) },
             "REC  CAM-07", "1999-03-24  20:00:00");
 
         Schedule();
-        Sub(1, "和谐和萌化", "3853414697", "和谐与萌化子模组，订阅后与本体一同启用。", "tiananmen_dusk.jpg", 0.6f, 0.45f, 1.0f, 0);
-        Sub(2, "官方萌化 (Demo)", "3853198842", "官方萌化子模组试做版（Demo）。", "honorguard.jpg", 0.5f, 0.35f, 1.4f, 0);
-        Sub(3, "旧蓝色 UI", "3856283375", "喜欢旧版蓝色界面、不习惯新红色界面的玩家可以订阅。", "korea_night.jpg", 0.55f, 0.6f, 1.25f, 1);
-        Sub(4, "地块粗化", "3857806859", "觉得地块太小、操作太难的玩家可以订阅这个。", "era_projects.jpg", 0.5f, 0.55f, 1.0f, 0);
-        Sub(5, "现代北约兵牌", "3860136801", "想要现代北约标准军队符号兵牌的玩家可以订阅这个。", "f117_operation_allied_force.jpg", 0.5f, 0.72f, 1.5f, 0,
+        Sub(1, L("和谐和萌化", "Censored & Anime"), "3853414697", L("和谐与萌化子模组，订阅后与本体一同启用。", "Censored + anime-style submod; enable it alongside the main mod."), "tiananmen_dusk.jpg", 0.6f, 0.45f, 1.0f, 0);
+        Sub(2, L("官方萌化 (Demo)", "Official Anime (Demo)"), "3853198842", L("官方萌化子模组试做版（Demo）。", "Demo build of the official anime-style submod."), "honorguard.jpg", 0.5f, 0.35f, 1.4f, 0);
+        Sub(3, L("旧蓝色 UI", "Classic Blue UI"), "3856283375", L("喜欢旧版蓝色界面、不习惯新红色界面的玩家可以订阅。", "For players who prefer the old blue interface to the new red one."), "korea_night.jpg", 0.55f, 0.6f, 1.25f, 1);
+        Sub(4, L("地块粗化", "Coarse Provinces"), "3857806859", L("觉得地块太小、操作太难的玩家可以订阅这个。", "For players who find the provinces too small and fiddly."), "era_projects.jpg", 0.5f, 0.55f, 1.0f, 0);
+        Sub(5, L("现代北约兵牌", "Modern NATO Counters"), "3860136801", L("想要现代北约标准军队符号兵牌的玩家可以订阅这个。", "For players who want modern NATO-standard unit counters."), "f117_operation_allied_force.jpg", 0.5f, 0.72f, 1.5f, 0,
             new[] { "infantry", "modern_armor", "helicopter_brigade" });
         Community();
     }
