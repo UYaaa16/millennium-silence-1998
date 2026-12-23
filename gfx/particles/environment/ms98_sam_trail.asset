@@ -1,0 +1,139 @@
+particle={
+	name="ms98_sam_trail_file"
+	subsystem={
+		name="smoke"
+		max_amount=210
+		slave_particles=0
+		sort="depth"
+		emitter_type="point"
+		invert=no
+		trail=no
+		local_space=no
+		billboard=yes
+		hide=no
+		texture={
+			file="gfx/particles/ms98_jet_puff.dds"
+			x=2
+			y=2
+			shader="ParticleAlphaBlend"
+		}
+		color={
+			x=228.000
+			y=230.000
+			z=234.000
+			alpha={ 155.000,smoke2 18.000 }
+		}
+		position={
+			x=0.000
+			y=0.000
+			z=0.000
+		}
+		start=0.000
+		duration=2.000
+		emitter_yaw={ 0.000 0.000 }
+		emitter_pitch={ 0.000 0.000 }
+		velocity_pitch={ 0.000 90.000 }
+		velocity_yaw={ 0.000 180.000 }
+		velocity={ 0.160 0.100 }
+		life={ 3.400 0.500 }
+		emission=96.000
+		size={ 0.950,swell 0.160 }
+		rotation={ 0.000 180.000 }
+		rotation_speed={ 0.000 26.000 }
+	}
+	subsystem={
+		name="cloud"
+		max_amount=22
+		slave_particles=0
+		sort="depth"
+		emitter_type="point"
+		invert=no
+		trail=no
+		local_space=no
+		billboard=yes
+		hide=no
+		texture={
+			file="gfx/particles/ms98_jet_puff.dds"
+			x=2
+			y=2
+			shader="ParticleAlphaBlend"
+		}
+		color={
+			x=208.000
+			y=202.000
+			z=192.000
+			alpha={ 160.000,smoke2 20.000 }
+		}
+		position={
+			x=0.000
+			y=0.000
+			z=0.000
+		}
+		start=0.000
+		duration=0.250
+		emitter_yaw={ 0.000 0.000 }
+		emitter_pitch={ 0.000 0.000 }
+		velocity_pitch={ 0.000 90.000 }
+		velocity_yaw={ 0.000 180.000 }
+		velocity={ 1.700 0.900 }
+		life={ 2.400 0.500 }
+		emission=95.000
+		size={ 1.500,grow 0.300 }
+		rotation={ 0.000 180.000 }
+		rotation_speed={ 0.000 30.000 }
+		force=drag
+	}
+	animation={
+		name="grow"
+		start=0.000
+		duration=1.000
+		repeat=no
+		minValue=0.000
+		maxValue=1.000
+		curve={
+			0.000 0.340 0.350 0.660 1.000 1.000 
+		}
+		op="MUL"
+		time="life"
+	}
+	animation={
+		name="smoke2"
+		start=0.000
+		duration=1.000
+		repeat=no
+		minValue=0.000
+		maxValue=1.000
+		curve={
+			0.000 0.000 0.050 0.900 0.140 1.000 0.450 0.620 1.000 0.000 
+		}
+		op="MUL"
+		time="life"
+	}
+	animation={
+		name="swell"
+		start=0.000
+		duration=1.000
+		repeat=no
+		minValue=0.000
+		maxValue=1.000
+		curve={
+			0.000 0.500 0.300 0.740 1.000 1.000 
+		}
+		op="MUL"
+		time="life"
+	}
+	force={
+		type="friction"
+		name="drag"
+		position={
+			0.000 0.000 0.000 
+		}
+		direction={
+			0.000 0.000 0.000 
+		}
+		local_force=yes
+		yaw=0.000
+		division=16
+		amount=2.500
+	}
+}

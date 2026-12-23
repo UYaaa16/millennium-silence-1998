@@ -519,7 +519,10 @@ focus_tree = {
 		id = ENG_ms98_p2_war_cabinet_alert
 		icon = GFX_ms98_focus_eng_strategic_defence_review
 		allow_branch = {
-			has_global_flag = ms98_fsbj_act2_started
+			OR = {
+				has_global_flag = ms98_debug_show_all_focuses
+				has_global_flag = ms98_fsbj_act2_started
+			}
 		}
 		x = 11
 		y = 7
@@ -697,8 +700,13 @@ focus_tree = {
 		icon = GFX_ms98_focus_eng_iw_city
 		allow_branch = {
 			OR = {
-				has_global_flag = ms98_war1_ended
-				date > 2002.1.1
+				has_global_flag = ms98_debug_show_all_focuses
+				AND = {
+					OR = {
+					has_global_flag = ms98_war1_ended
+					date > 2002.1.1
+					}
+				}
 			}
 		}
 		x = 11
@@ -999,8 +1007,13 @@ focus_tree = {
 		icon = GFX_ms98_focus_eng_devolution_and_whitehall
 		allow_branch = {
 			OR = {
-				has_global_flag = ms98_war1_ended
-				date > 2002.1.1
+				has_global_flag = ms98_debug_show_all_focuses
+				AND = {
+					OR = {
+					has_global_flag = ms98_war1_ended
+					date > 2002.1.1
+					}
+				}
 			}
 		}
 		x = 21
@@ -1262,7 +1275,10 @@ focus_tree = {
 		id = ENG_ms98_b2_whitehall_reform_verdict
 		icon = GFX_ms98_focus_eng_british_aerospace_electronics
 		allow_branch = {
-			has_country_flag = ms98_eng_stage2_unlocked
+			OR = {
+				has_global_flag = ms98_debug_show_all_focuses
+				has_country_flag = ms98_eng_stage2_unlocked
+			}
 		}
 		prerequisite = { focus = ENG_ms98_millennium_crown_watch }
 		x = 31
@@ -1338,7 +1354,10 @@ focus_tree = {
 		id = ENG_ms98_b2_atlantic_dominions_pact
 		icon = GFX_ms98_focus_eng_atlantic_special_pact
 		allow_branch = {
-			has_country_flag = ms98_eng_route_a
+			OR = {
+				has_global_flag = ms98_debug_show_all_focuses
+				has_country_flag = ms98_eng_route_a
+			}
 		}
 		prerequisite = { focus = ENG_ms98_b2_reclaim_celtic_sea }
 		available = { date > 2000.1.1 }
@@ -1477,7 +1496,10 @@ focus_tree = {
 		id = ENG_ms98_b2_city_aerospace_nexus
 		icon = GFX_ms98_focus_eng_bae_systems_merger
 		allow_branch = {
-			has_country_flag = ms98_eng_route_b
+			OR = {
+				has_global_flag = ms98_debug_show_all_focuses
+				has_country_flag = ms98_eng_route_b
+			}
 		}
 		prerequisite = { focus = ENG_ms98_b2_st_malo_defense_pillar }
 		x = 31
@@ -1595,7 +1617,10 @@ focus_tree = {
 		id = ENG_ms98_b2_peoples_royal_dockyards
 		icon = GFX_ms98_focus_eng_joint_rapid_reaction_force
 		allow_branch = {
-			has_country_flag = ms98_eng_route_c
+			OR = {
+				has_global_flag = ms98_debug_show_all_focuses
+				has_country_flag = ms98_eng_route_c
+			}
 		}
 		prerequisite = { focus = ENG_ms98_b2_nationalize_north_sea_yards }
 		available = { date > 2000.1.1 }
@@ -1705,10 +1730,15 @@ focus_tree = {
 		icon = GFX_ms98_focus_eng_typhoon_and_raf_strike
 		allow_branch = {
 			OR = {
-				has_country_flag = ms98_eng_route_a
-				has_country_flag = ms98_eng_route_b
-				has_country_flag = ms98_eng_route_c
-				has_country_flag = ms98_eng_route_d
+				has_global_flag = ms98_debug_show_all_focuses
+				AND = {
+					OR = {
+					has_country_flag = ms98_eng_route_a
+					has_country_flag = ms98_eng_route_b
+					has_country_flag = ms98_eng_route_c
+					has_country_flag = ms98_eng_route_d
+					}
+				}
 			}
 		}
 		prerequisite = { focus = ENG_ms98_b2_imperial_federation_triumph focus = ENG_ms98_b2_global_britain_synthesis focus = ENG_ms98_b2_albion_workers_fortress focus = ENG_ms98_diana_rose_that_never_faded }
@@ -1840,8 +1870,8 @@ focus_tree = {
 			add_command_power = 50
 			add_doctrine_cost_reduction = { name = ENG_ms98_exp_sas_16_air_assault cost_reduction = 0.5 uses = 2 category = land_doctrine }
 			add_equipment_to_stockpile = { type = support_equipment amount = 500 producer = ENG }
-			if = { limit = { NOT = { has_template = "皇家空中突击旅" } } division_template = { name = "皇家空中突击旅" regiments = { motorized = { x = 0 y = 0 } motorized = { x = 0 y = 1 } motorized = { x = 0 y = 2 } motorized = { x = 1 y = 0 } motorized = { x = 1 y = 1 } motorized = { x = 1 y = 2 } artillery_brigade = { x = 2 y = 0 } artillery_brigade = { x = 2 y = 1 } } support = { engineer = { x = 0 y = 0 } recon = { x = 0 y = 1 } signal_company = { x = 0 y = 2 } } } }
-			capital_scope = { create_unit = { division = "name = \"第16空中突击旅\" division_template = \"皇家空中突击旅\" start_experience_factor = 0.65 start_equipment_factor = 1.0" owner = ENG } create_unit = { division = "name = \"第3突击旅先锋群\" division_template = \"皇家空中突击旅\" start_experience_factor = 0.65 start_equipment_factor = 1.0" owner = ENG } }
+			if = { limit = { NOT = { has_template = "Royal Air Assault Brigade" } } division_template = { name = "Royal Air Assault Brigade" regiments = { motorized = { x = 0 y = 0 } motorized = { x = 0 y = 1 } motorized = { x = 0 y = 2 } motorized = { x = 1 y = 0 } motorized = { x = 1 y = 1 } motorized = { x = 1 y = 2 } artillery_brigade = { x = 2 y = 0 } artillery_brigade = { x = 2 y = 1 } } support = { engineer = { x = 0 y = 0 } recon = { x = 0 y = 1 } signal_company = { x = 0 y = 2 } } } }
+			capital_scope = { create_unit = { division = "name = \"16th Air Assault Brigade\" division_template = \"Royal Air Assault Brigade\" start_experience_factor = 0.65 start_equipment_factor = 1.0" owner = ENG } create_unit = { division = "name = \"3 Commando Brigade Vanguard Group\" division_template = \"Royal Air Assault Brigade\" start_experience_factor = 0.65 start_equipment_factor = 1.0" owner = ENG } }
 		}
 	}
 	focus = {
@@ -2048,7 +2078,10 @@ focus_tree = {
 		id = ENG_ms98_diana_peoples_princess_call
 		icon = GFX_ms98_focus_eng_iw_healed
 		allow_branch = {
-			has_country_flag = ms98_eng_stage2_unlocked
+			OR = {
+				has_global_flag = ms98_debug_show_all_focuses
+				has_country_flag = ms98_eng_stage2_unlocked
+			}
 		}
 		prerequisite = { focus = ENG_ms98_b2_whitehall_reform_verdict }
 		mutually_exclusive = { focus = ENG_ms98_b2_crown_imperial_charter focus = ENG_ms98_b2_european_third_way_turn focus = ENG_ms98_b2_red_albion_charter }
@@ -2098,7 +2131,10 @@ focus_tree = {
 		id = ENG_ms98_diana_nhs_national_revival
 		icon = GFX_ms98_focus_eng_iw_nhs
 		allow_branch = {
-			has_country_flag = ms98_eng_route_d
+			OR = {
+				has_global_flag = ms98_debug_show_all_focuses
+				has_country_flag = ms98_eng_route_d
+			}
 		}
 		prerequisite = { focus = ENG_ms98_diana_kensington_mandate }
 		x = 41
@@ -2123,7 +2159,10 @@ focus_tree = {
 		id = ENG_ms98_diana_white_rose_charter
 		icon = GFX_ms98_focus_eng_devolution_and_whitehall
 		allow_branch = {
-			has_country_flag = ms98_eng_route_d
+			OR = {
+				has_global_flag = ms98_debug_show_all_focuses
+				has_country_flag = ms98_eng_route_d
+			}
 		}
 		prerequisite = { focus = ENG_ms98_diana_kensington_mandate }
 		x = 44
@@ -2145,7 +2184,10 @@ focus_tree = {
 		id = ENG_ms98_diana_moral_foreign_policy
 		icon = GFX_ms98_focus_eng_european_third_way
 		allow_branch = {
-			has_country_flag = ms98_eng_route_d
+			OR = {
+				has_global_flag = ms98_debug_show_all_focuses
+				has_country_flag = ms98_eng_route_d
+			}
 		}
 		prerequisite = { focus = ENG_ms98_diana_kensington_mandate }
 		x = 47

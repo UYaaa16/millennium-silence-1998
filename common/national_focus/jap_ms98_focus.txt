@@ -451,10 +451,15 @@ focus_tree = {
 		icon = GFX_ms98_focus_jap_defense_guidelines_bill
 		allow_branch = {
 			OR = {
-				has_global_flag = ms98_fsbj_act2_started
+				has_global_flag = ms98_debug_show_all_focuses
 				AND = {
+					OR = {
+					has_global_flag = ms98_fsbj_act2_started
+					AND = {
 					has_global_flag = ms98_multiplayer_mode_enabled
 					has_completed_focus = JAP_ms98_pacific_horizon_2000
+					}
+					}
 				}
 			}
 		}
@@ -648,12 +653,17 @@ focus_tree = {
 		icon = GFX_ms98_focus_jap_iw_tokyo
 		allow_branch = {
 			OR = {
-				has_global_flag = ms98_war1_ended
+				has_global_flag = ms98_debug_show_all_focuses
 				AND = {
+					OR = {
+					has_global_flag = ms98_war1_ended
+					AND = {
 					has_global_flag = ms98_multiplayer_mode_enabled
 					OR = {
-						has_completed_focus = JAP_ms98_p2_type90_mobile_reserves
-						has_completed_focus = JAP_ms98_p2_pacific_arsenal_horizon
+					has_completed_focus = JAP_ms98_p2_type90_mobile_reserves
+					has_completed_focus = JAP_ms98_p2_pacific_arsenal_horizon
+					}
+					}
 					}
 				}
 			}

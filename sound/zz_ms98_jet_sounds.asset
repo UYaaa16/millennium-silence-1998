@@ -1,0 +1,85 @@
+# Millennium Silence 1998 - jet engines and the sound barrier. All recordings are synthesised (tools: .dev/mdl/py/jet_snd.py)
+
+sound = { name = "ms98_afterburner_01" file = "animations/ms98_afterburner_01.wav" }
+sound = { name = "ms98_afterburner_02" file = "animations/ms98_afterburner_02.wav" }
+sound = { name = "ms98_turbofan_01" file = "animations/ms98_turbofan_01.wav" }
+sound = { name = "ms98_turbofan_02" file = "animations/ms98_turbofan_02.wav" }
+sound = { name = "ms98_sonic_boom_01" file = "animations/ms98_sonic_boom_01.wav" }
+sound = { name = "ms98_sonic_boom_02" file = "animations/ms98_sonic_boom_02.wav" }
+sound = { name = "ms98_sonic_boom_03" file = "animations/ms98_sonic_boom_03.wav" }
+sound = { name = "ms98_jet_pass_01" file = "animations/ms98_jet_pass_01.wav" }
+sound = { name = "ms98_jet_pass_02" file = "animations/ms98_jet_pass_02.wav" }
+sound = { name = "ms98_jet_pass_03" file = "animations/ms98_jet_pass_03.wav" }
+
+soundeffect = {
+	name = ms98_afterburner
+	falloff = "falloff_airplane_medium"
+	loop = yes
+	random_sound_when_looping = yes
+	sounds = {
+		sound = ms98_afterburner_01
+		sound = ms98_afterburner_02
+	}
+	max_audible = 4
+	max_audible_behaviour = fail
+	is3d = yes
+	volume = 0.30
+	fade_in = 0.5
+	fade_out = 0.6
+}
+soundeffect = {
+	name = ms98_turbofan
+	falloff = "falloff_airplane_heavy"
+	loop = yes
+	random_sound_when_looping = yes
+	sounds = {
+		sound = ms98_turbofan_01
+		sound = ms98_turbofan_02
+	}
+	max_audible = 3
+	max_audible_behaviour = fail
+	is3d = yes
+	volume = 0.28
+	fade_in = 0.5
+	fade_out = 0.6
+}
+soundeffect = {
+	name = ms98_sonic_boom
+	falloff = "falloff_200"
+	sounds = {
+		sound = ms98_sonic_boom_01
+		sound = ms98_sonic_boom_02
+		sound = ms98_sonic_boom_03
+	}
+	max_audible = 2
+	max_audible_behaviour = fail
+	is3d = yes
+	volume = 0.85
+	volume_random_offset = { -0.1 0.1 }
+	playbackrate_random_offset = { -0.08 0.05 }
+}
+soundeffect = {
+	name = ms98_jet_pass
+	falloff = "falloff_100"
+	sounds = {
+		sound = ms98_jet_pass_01
+		sound = ms98_jet_pass_02
+		sound = ms98_jet_pass_03
+	}
+	max_audible = 2
+	max_audible_behaviour = fail
+	is3d = yes
+	volume = 0.60
+	volume_random_offset = { -0.1 0.1 }
+	playbackrate_random_offset = { -0.08 0.08 }
+}
+
+category = {
+	name = "Battle"
+	soundeffects = {
+		ms98_afterburner
+		ms98_turbofan
+		ms98_sonic_boom
+		ms98_jet_pass
+	}
+}

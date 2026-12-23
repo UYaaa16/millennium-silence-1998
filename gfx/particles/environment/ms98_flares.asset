@@ -1,0 +1,165 @@
+particle={
+	name="ms98_flares_file"
+	subsystem={
+		name="star"
+		max_amount=14
+		slave_particles=0
+		emitter_type="point"
+		invert=no
+		trail=no
+		local_space=no
+		billboard=yes
+		hide=no
+		texture={
+			file="gfx/particles/glow.dds"
+			x=1
+			y=1
+			shader="ParticleAdditive"
+		}
+		color={
+			x=255.000
+			y=240.000
+			z=206.000
+			alpha={ 255.000,star 0.000 }
+		}
+		position={
+			x=0.000
+			y=0.000
+			z=0.000
+		}
+		start=0.000
+		duration=1.250
+		emitter_yaw={ 0.000 0.000 }
+		emitter_pitch={ 0.000 0.000 }
+		velocity_pitch={ -22.000 30.000 }
+		velocity_yaw={ 180.000 75.000 }
+		velocity={ 2.700 0.800 }
+		life={ 1.800 0.300 }
+		emission=11.000
+		size={ 0.950,ember 0.100 }
+		rotation=0.000
+		force=fall2
+	}
+	subsystem={
+		name="smoke"
+		max_amount=120
+		slave_particles=0
+		sort="depth"
+		emitter_type="point"
+		invert=no
+		trail=no
+		local_space=no
+		billboard=yes
+		hide=no
+		texture={
+			file="gfx/particles/ms98_jet_puff.dds"
+			x=2
+			y=2
+			shader="ParticleAlphaBlend"
+		}
+		color={
+			x=226.000
+			y=228.000
+			z=233.000
+			alpha={ 62.000,smoke2 14.000 }
+		}
+		position={
+			x=0.000
+			y=0.000
+			z=0.000
+		}
+		start=0.000
+		duration=1.350
+		emitter_yaw={ 0.000 0.000 }
+		emitter_pitch={ 0.000 0.000 }
+		velocity_pitch={ -18.000 20.000 }
+		velocity_yaw={ 180.000 55.000 }
+		velocity={ 1.600 1.000 }
+		life={ 2.300 0.400 }
+		emission=78.000
+		size={ 1.250,swell 0.250 }
+		rotation={ 0.000 180.000 }
+		rotation_speed={ 0.000 30.000 }
+		force=fall1
+	}
+	animation={
+		name="ember"
+		start=0.000
+		duration=1.000
+		repeat=no
+		minValue=0.000
+		maxValue=1.000
+		curve={
+			0.000 1.000 0.600 0.750 1.000 0.350 
+		}
+		op="MUL"
+		time="life"
+	}
+	animation={
+		name="smoke2"
+		start=0.000
+		duration=1.000
+		repeat=no
+		minValue=0.000
+		maxValue=1.000
+		curve={
+			0.000 0.000 0.050 0.900 0.140 1.000 0.450 0.620 1.000 0.000 
+		}
+		op="MUL"
+		time="life"
+	}
+	animation={
+		name="star"
+		start=0.000
+		duration=1.000
+		repeat=no
+		minValue=0.000
+		maxValue=1.000
+		curve={
+			0.000 0.000 0.040 1.000 0.800 1.000 1.000 0.000 
+		}
+		op="MUL"
+		time="life"
+	}
+	animation={
+		name="swell"
+		start=0.000
+		duration=1.000
+		repeat=no
+		minValue=0.000
+		maxValue=1.000
+		curve={
+			0.000 0.500 0.300 0.740 1.000 1.000 
+		}
+		op="MUL"
+		time="life"
+	}
+	force={
+		type="planar"
+		name="fall1"
+		position={
+			0.000 0.000 0.000 
+		}
+		direction={
+			0.000 -1.000 0.000 
+		}
+		local_force=no
+		yaw=0.000
+		division=16
+		amount=0.900
+	}
+	force={
+		type="planar"
+		name="fall2"
+		position={
+			0.000 0.000 0.000 
+		}
+		direction={
+			0.000 -1.000 0.000 
+		}
+		local_force=no
+		yaw=0.000
+		division=16
+		amount=2.200
+	}
+}

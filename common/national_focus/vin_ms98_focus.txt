@@ -750,10 +750,10 @@ focus_tree = {
 		completion_reward = {
 			ms98_vin_weaken_obsolete_army = yes
 			custom_effect_tooltip = ms98_vin_v23_unlock_templates_tt
-			set_division_template_lock = { division_template = "越军步兵师" is_locked = no }
-			set_division_template_lock = { division_template = "越军机械化步兵师" is_locked = no }
-			set_division_template_lock = { division_template = "越军山地步兵师" is_locked = no }
-			set_division_template_lock = { division_template = "越军海军陆战旅" is_locked = no }
+			set_division_template_lock = { division_template = "Vietnamese Infantry Division" is_locked = no }
+			set_division_template_lock = { division_template = "Vietnamese Mechanized Infantry Division" is_locked = no }
+			set_division_template_lock = { division_template = "Vietnamese Mountain Infantry Division" is_locked = no }
+			set_division_template_lock = { division_template = "Vietnamese Marine Brigade" is_locked = no }
 		}
 	}
 
@@ -776,7 +776,7 @@ focus_tree = {
 			if = {
 				limit = { has_dlc = "By Blood Alone" }
 				create_equipment_variant = {
-					name = "MiG-21-93 现代化改装型"
+					name = "MiG-21-93 Modernized"
 					type = small_plane_airframe_0
 					modules = {
 						fixed_main_weapon_slot = aircraft_cannon_1_2x
@@ -792,7 +792,7 @@ focus_tree = {
 					}
 				}
 				create_equipment_variant = {
-					name = "Su-22M4 延寿改装型"
+					name = "Su-22M4 Life-Extended"
 					type = small_plane_cas_airframe_0
 					modules = {
 						fixed_main_weapon_slot = bomb_locks
@@ -809,25 +809,25 @@ focus_tree = {
 				}
 				add_equipment_to_stockpile = {
 					type = small_plane_airframe_0
-					variant_name = "MiG-21bis 战斗机"
+					variant_name = "MiG-21bis Fighter"
 					amount = -40
 					producer = VIN
 				}
 				add_equipment_to_stockpile = {
 					type = small_plane_airframe_0
-					variant_name = "MiG-21-93 现代化改装型"
+					variant_name = "MiG-21-93 Modernized"
 					amount = 40
 					producer = VIN
 				}
 				add_equipment_to_stockpile = {
 					type = small_plane_cas_airframe_0
-					variant_name = "Su-22M4 装配匠攻击机"
+					variant_name = "Su-22M4 Fitter Attack Aircraft"
 					amount = -20
 					producer = VIN
 				}
 				add_equipment_to_stockpile = {
 					type = small_plane_cas_airframe_0
-					variant_name = "Su-22M4 延寿改装型"
+					variant_name = "Su-22M4 Life-Extended"
 					amount = 20
 					producer = VIN
 				}
@@ -917,7 +917,7 @@ focus_tree = {
 			custom_effect_tooltip = ms98_vin_v28_spawn_divs_tt
 			hidden_effect = {
 				division_template = {
-					name = "越军机动主力师"
+					name = "PAVN Mobile Main Division"
 					division_names_group = MS98_GEN_MOT_01
 					regiments = {
 						motorized = { x = 0 y = 0 }
@@ -941,7 +941,7 @@ focus_tree = {
 					limit = { owns_state = 671 }
 					671 = {
 						create_unit = {
-							division = "name = \"北部边境第1机动主力师\" division_template = \"越军机动主力师\" start_experience_factor = 0.55"
+							division = "name = \"1st Northern Border Mobile Main Division\" division_template = \"PAVN Mobile Main Division\" start_experience_factor = 0.55"
 							owner = VIN
 						}
 					}
@@ -950,7 +950,7 @@ focus_tree = {
 					limit = { owns_state = 286 }
 					286 = {
 						create_unit = {
-							division = "name = \"西原中部第2机动主力师\" division_template = \"越军机动主力师\" start_experience_factor = 0.55"
+							division = "name = \"2nd Central Highlands Mobile Main Division\" division_template = \"PAVN Mobile Main Division\" start_experience_factor = 0.55"
 							owner = VIN
 						}
 					}
@@ -959,7 +959,7 @@ focus_tree = {
 					limit = { owns_state = 749 }
 					749 = {
 						create_unit = {
-							division = "name = \"湄公河三角洲第3机动主力师\" division_template = \"越军机动主力师\" start_experience_factor = 0.55"
+							division = "name = \"3rd Mekong Delta Mobile Main Division\" division_template = \"PAVN Mobile Main Division\" start_experience_factor = 0.55"
 							owner = VIN
 						}
 					}
@@ -1036,6 +1036,618 @@ focus_tree = {
 				bonus = 0.50
 				uses = 2
 				category = electronics
+			}
+		}
+	}
+
+	# ==========================================================================
+	# STAGE 2 - FULL-SPECTRUM WAR BRANCH (V1, V3, V4 - V17)
+	# Dynamically revealed when ms98_vin_war_branch_unlocked is set (Wave 6 / Act 2)
+	# Placed cleanly at x = 22..31, y = 0..7 to the right of Stage 1 (x = 0..19)
+	# ==========================================================================
+
+	# W-V1 山雨欲来 (7天)
+	focus = {
+		id = VIN_ms98_w_v1
+		icon = GFX_ms98_focus_prc_fsbj_red_alert
+		x = 27
+		y = 0
+		cost = 1
+		allow_branch = {
+			OR = {
+				has_global_flag = ms98_debug_show_all_focuses
+				has_country_flag = ms98_vin_war_branch_unlocked
+			}
+		}
+		ai_will_do = { factor = 200 }
+		available = { }
+		bypass = { }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_WAR_SUPPORT }
+
+		completion_reward = {
+			country_event = { id = ms98_vin_war.1 hours = 2 }
+		}
+	}
+
+	# W-V4 不义之战 (0天，由事件自动完成)
+	focus = {
+		id = VIN_ms98_w_v4
+		icon = GFX_ms98_focus_usa_fsbj_intervention
+		x = 26
+		y = 1
+		cost = 0
+		prerequisite = { focus = VIN_ms98_w_v1 }
+		mutually_exclusive = { focus = VIN_ms98_w_v3 }
+		ai_will_do = { factor = 100 }
+		available = {
+			always = no
+		}
+		bypass = { }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_WAR_SUPPORT }
+
+		completion_reward = {
+			if = {
+				limit = {
+					country_exists = PRC
+					NOT = { has_war_with = PRC }
+				}
+				declare_war_on = {
+					target = PRC
+					type = annex_everything
+				}
+			}
+			# 给予北约成员空军基地使用权和港口使用权（拒绝北约军通的 AI 倾向由 common/ai_strategy/ms98_vin_war_ai_strategy.txt 控制）
+			every_country = {
+				limit = {
+					exists = yes
+					NOT = { tag = VIN }
+					OR = {
+						tag = USA
+						is_in_faction_with = USA
+					}
+				}
+				ROOT = {
+					diplomatic_relation = {
+						country = PREV
+						relation = air_base_access
+						active = yes
+					}
+					diplomatic_relation = {
+						country = PREV
+						relation = docking_rights
+						active = yes
+					}
+				}
+			}
+			# 无心恋战的军队动态 debuff (初始 -5% 攻击)
+			set_variable = { ms98_vin_unwilling_atk = -0.05 }
+			add_dynamic_modifier = { modifier = ms98_vin_unwilling_army_dm }
+			# 混乱的动员 debuff
+			add_ideas = ms98_vin_chaotic_mobilization_idea
+			# 开启战鼓隆隆 35 天倒计时任务
+			set_variable = { ms98_vin_war_drums_count = 0 }
+			activate_mission = ms98_vin_war_drums_mission
+		}
+	}
+
+	# W-V3 坚守中立原则 (0天，由事件自动完成)
+	focus = {
+		id = VIN_ms98_w_v3
+		icon = GFX_ms98_focus_sov_fsbj_eastern_detente
+		x = 30
+		y = 1
+		cost = 0
+		prerequisite = { focus = VIN_ms98_w_v1 }
+		mutually_exclusive = { focus = VIN_ms98_w_v4 }
+		ai_will_do = { factor = 20 }
+		available = {
+			always = no
+		}
+		bypass = { }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		completion_reward = {
+			set_country_flag = ms98_vin_chose_neutrality
+			add_political_power = 25
+			custom_effect_tooltip = VIN_ms98_w_v3_neutral_tt
+		}
+	}
+
+	# W-V5 动员预备役 (14天)
+	focus = {
+		id = VIN_ms98_w_v5
+		icon = GFX_ms98_focus_sov_red_cw_mobilization
+		x = 24
+		y = 2
+		cost = 2
+		prerequisite = { focus = VIN_ms98_w_v4 }
+		ai_will_do = { factor = 120 }
+		available = { }
+		bypass = { }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_MANPOWER FOCUS_FILTER_WAR_SUPPORT }
+
+		completion_reward = {
+			if = {
+				limit = { has_idea = ms98_vin_chaotic_mobilization_idea }
+				remove_ideas = ms98_vin_chaotic_mobilization_idea
+			}
+			add_ideas = limited_conscription
+			# 冗杂而过时的人民军：攻击-5%，防御-5%，核心攻防+5%，训练时间+5%
+			if = {
+				limit = { has_dynamic_modifier = { modifier = ms98_vin_obsolete_army_dm } }
+				custom_effect_tooltip = VIN_ms98_w_v5_army_mod_tt
+				add_to_variable = { ms98_vin_army_atk = -0.05 }
+				add_to_variable = { ms98_vin_army_def = -0.05 }
+				add_to_variable = { ms98_vin_army_core_atk = 0.05 }
+				add_to_variable = { ms98_vin_army_core_def = 0.05 }
+				add_to_variable = { ms98_vin_army_train = 0.05 }
+			}
+			# 每个控制省份添加 2 个 0 训练度的六步一铲预备役师
+			division_template = {
+				name = "Vietnamese Reserve Division"
+				regiments = {
+					infantry = { x = 0 y = 0 }
+					infantry = { x = 0 y = 1 }
+					infantry = { x = 0 y = 2 }
+					infantry = { x = 1 y = 0 }
+					infantry = { x = 1 y = 1 }
+					infantry = { x = 1 y = 2 }
+				}
+				support = {
+					engineer = { x = 0 y = 0 }
+				}
+			}
+			every_owned_state = {
+				limit = {
+					is_controlled_by = VIN
+					is_core_of = VIN
+				}
+				create_unit = {
+					division = "name = \"Reserve Infantry Division\" division_template = \"Vietnamese Reserve Division\" start_experience_factor = 0.0 start_equipment_factor = 0.85"
+					owner = VIN
+					count = 2
+				}
+			}
+		}
+	}
+
+	# W-V6 战时要当平时看 (14天，与 V7 互斥)
+	focus = {
+		id = VIN_ms98_w_v6
+		icon = GFX_ms98_focus_prc_iw_relief
+		x = 28
+		y = 2
+		cost = 2
+		prerequisite = { focus = VIN_ms98_w_v4 }
+		mutually_exclusive = { focus = VIN_ms98_w_v7 }
+		ai_will_do = {
+			factor = 80
+			modifier = {
+				factor = 3
+				is_historical_focus_on = yes
+			}
+		}
+		available = { }
+		bypass = { }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_STABILITY }
+
+		completion_reward = {
+			set_country_flag = ms98_vin_phoney_war
+			custom_effect_tooltip = VIN_ms98_w_v6_phoney_war_tt
+		}
+	}
+
+	# W-V7 进入战时体制 (14天，与 V6 互斥)
+	focus = {
+		id = VIN_ms98_w_v7
+		icon = GFX_ms98_focus_prc_fsbj_war_industry
+		x = 30
+		y = 2
+		cost = 2
+		prerequisite = { focus = VIN_ms98_w_v4 }
+		mutually_exclusive = { focus = VIN_ms98_w_v6 }
+		ai_will_do = { factor = 40 }
+		available = { }
+		bypass = { }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_WAR_SUPPORT }
+
+		completion_reward = {
+			set_country_flag = ms98_vin_total_war_mode
+			custom_effect_tooltip = VIN_ms98_w_v7_total_war_tt
+		}
+	}
+
+	# W-V8 加强海岸防御 (14天)
+	focus = {
+		id = VIN_ms98_w_v8
+		icon = GFX_ms98_focus_prc_fsbj_sea_denial
+		x = 22
+		y = 3
+		cost = 2
+		prerequisite = { focus = VIN_ms98_w_v5 }
+		ai_will_do = { factor = 55 }
+		available = { }
+		bypass = { }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+
+		completion_reward = {
+			# 三大海港省份 +1 岸防工事
+			if = {
+				limit = { controls_state = 1064 }
+				1064 = {
+					add_building_construction = { type = coastal_bunker level = 1 province = 4119 instant_build = yes }
+				}
+			}
+			if = {
+				limit = { controls_state = 1073 }
+				1073 = {
+					add_building_construction = { type = coastal_bunker level = 1 province = 10309 instant_build = yes }
+				}
+			}
+			if = {
+				limit = { controls_state = 749 }
+				749 = {
+					add_building_construction = { type = coastal_bunker level = 1 province = 4401 instant_build = yes }
+				}
+			}
+			# 沱瀼（岘港—广南）及南中部海岸 5 处沿海省份各 +1 岸防工事
+			if = {
+				limit = { controls_state = 1017 }
+				1017 = {
+					add_building_construction = { type = coastal_bunker level = 1 province = 4379 instant_build = yes }
+				}
+			}
+			if = {
+				limit = { controls_state = 1073 }
+				1073 = {
+					add_building_construction = { type = coastal_bunker level = 1 province = 10137 instant_build = yes }
+				}
+			}
+			if = {
+				limit = { controls_state = 1074 }
+				1074 = {
+					add_building_construction = { type = coastal_bunker level = 1 province = 1300 instant_build = yes }
+				}
+			}
+			if = {
+				limit = { controls_state = 1075 }
+				1075 = {
+					add_building_construction = { type = coastal_bunker level = 1 province = 4405 instant_build = yes }
+				}
+			}
+			if = {
+				limit = { controls_state = 1076 }
+				1076 = {
+					add_building_construction = { type = coastal_bunker level = 1 province = 12204 instant_build = yes }
+				}
+			}
+		}
+	}
+
+	# W-V9 加强大城市防空 (14天)
+	focus = {
+		id = VIN_ms98_w_v9
+		icon = GFX_ms98_focus_chi_iw_airdef
+		x = 24
+		y = 3
+		cost = 2
+		prerequisite = { focus = VIN_ms98_w_v5 }
+		ai_will_do = { factor = 55 }
+		available = { }
+		bypass = { }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+
+		completion_reward = {
+			if = {
+				limit = { controls_state = 671 }
+				671 = {
+					add_building_construction = { type = anti_air_building level = 1 instant_build = yes }
+					add_building_construction = { type = radar_station level = 1 instant_build = yes }
+				}
+			}
+			if = {
+				limit = { controls_state = 749 }
+				749 = {
+					add_building_construction = { type = anti_air_building level = 1 instant_build = yes }
+				}
+			}
+		}
+	}
+
+	# W-V10 扩大机场容量 (14天)
+	focus = {
+		id = VIN_ms98_w_v10
+		icon = GFX_ms98_focus_eng_iw_raf
+		x = 26
+		y = 3
+		cost = 2
+		prerequisite = { focus = VIN_ms98_w_v5 }
+		ai_will_do = { factor = 85 }
+		available = { }
+		bypass = { }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+
+		completion_reward = {
+			if = {
+				limit = { controls_state = 671 }
+				671 = {
+					add_building_construction = { type = air_base level = 2 instant_build = yes }
+				}
+			}
+		}
+	}
+
+	# W-V12 美国战时无息贷款 (14天，前置 V6 或 V7)
+	focus = {
+		id = VIN_ms98_w_v12
+		icon = GFX_ms98_focus_usa_iw_bailout
+		x = 29
+		y = 3
+		cost = 2
+		prerequisite = {
+			focus = VIN_ms98_w_v6
+			focus = VIN_ms98_w_v7
+		}
+		ai_will_do = { factor = 95 }
+		available = { }
+		bypass = { }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+
+		completion_reward = {
+			if = {
+				limit = { NOT = { has_dynamic_modifier = { modifier = ms98_vin_afc_aftermath_dm } } }
+				if = {
+					limit = { has_dynamic_modifier = { modifier = ms98_vin_afc_dm } }
+					remove_dynamic_modifier = { modifier = ms98_vin_afc_dm }
+				}
+				add_dynamic_modifier = { modifier = ms98_vin_afc_aftermath_dm }
+			}
+			custom_effect_tooltip = VIN_ms98_w_v12_loan_tt
+			add_to_variable = { ms98_vin_afca_cg = -0.20 }
+			add_to_variable = { ms98_vin_afca_spd = 0.20 }
+			add_to_variable = { ms98_vin_afca_eff_cap = 0.05 }
+		}
+	}
+
+	# W-V11 美国军事特派顾问团 (14天)
+	focus = {
+		id = VIN_ms98_w_v11
+		icon = GFX_ms98_focus_usa_fsbj_pacific_cmd
+		x = 26
+		y = 4
+		cost = 2
+		prerequisite = { focus = VIN_ms98_w_v10 }
+		ai_will_do = { factor = 95 }
+		available = { }
+		bypass = { }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+
+		completion_reward = {
+			if = {
+				limit = { has_dynamic_modifier = { modifier = ms98_vin_obsolete_army_dm } }
+				custom_effect_tooltip = VIN_ms98_w_v11_us_advisors_tt
+				add_to_variable = { ms98_vin_army_atk = 0.20 }
+				add_to_variable = { ms98_vin_army_def = 0.20 }
+				add_to_variable = { ms98_vin_army_core_atk = -0.15 }
+				add_to_variable = { ms98_vin_army_core_def = -0.15 }
+				add_to_variable = { ms98_vin_army_speed = 0.05 }
+				add_to_variable = { ms98_vin_army_xp = 0.10 }
+				add_to_variable = { ms98_vin_army_org_flat = 3 }
+				add_to_variable = { ms98_vin_army_org = 0.15 }
+			}
+			army_experience = 25
+		}
+	}
+
+	# W-V13 发行战时债券 (14天)
+	focus = {
+		id = VIN_ms98_w_v13
+		icon = GFX_ms98_focus_prc_iw_fiscal
+		x = 31
+		y = 4
+		cost = 2
+		prerequisite = { focus = VIN_ms98_w_v12 }
+		ai_will_do = { factor = 70 }
+		available = { }
+		bypass = { }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+
+		completion_reward = {
+			if = {
+				limit = { NOT = { has_dynamic_modifier = { modifier = ms98_vin_afc_aftermath_dm } } }
+				if = {
+					limit = { has_dynamic_modifier = { modifier = ms98_vin_afc_dm } }
+					remove_dynamic_modifier = { modifier = ms98_vin_afc_dm }
+				}
+				add_dynamic_modifier = { modifier = ms98_vin_afc_aftermath_dm }
+			}
+			custom_effect_tooltip = VIN_ms98_w_v13_bonds_tt
+			add_to_variable = { ms98_vin_afca_cg = -0.05 }
+			add_to_variable = { ms98_vin_afca_spd = 0.05 }
+		}
+	}
+
+	# W-V14 最后一搏 (35天，开启时挂「进攻！进攻！」；占领云南/广西切「胜利就在眼前」)
+	focus = {
+		id = VIN_ms98_w_v14
+		icon = GFX_ms98_focus_sov_red_cw_offensive
+		x = 27
+		y = 5
+		cost = 5
+		prerequisite = { focus = VIN_ms98_w_v11 }
+		prerequisite = { focus = VIN_ms98_w_v12 }
+		ai_will_do = { factor = 100 }
+		available = {
+			has_war_with = PRC
+		}
+		bypass = { }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_WAR_SUPPORT }
+
+		select_effect = {
+			add_ideas = ms98_vin_attack_attack_idea
+			custom_effect_tooltip = VIN_ms98_w_v14_gamble_select_tt
+		}
+
+		completion_reward = {
+			add_war_support = 0.05
+			if = {
+				limit = {
+					OR = {
+						controls_state = 325
+						controls_state = 599
+					}
+					NOT = { has_country_flag = ms98_vin_last_gamble_won }
+				}
+				set_country_flag = ms98_vin_last_gamble_won
+				if = {
+					limit = { has_idea = ms98_vin_reluctant_belligerent_idea }
+					remove_ideas = ms98_vin_reluctant_belligerent_idea
+				}
+				add_ideas = ms98_vin_victory_in_sight_idea
+			}
+			if = {
+				limit = { has_idea = ms98_vin_attack_attack_idea }
+				remove_ideas = ms98_vin_attack_attack_idea
+			}
+		}
+	}
+
+	# W-V16 秘密与中国军队停战 (14天，与 V15 互斥)
+	focus = {
+		id = VIN_ms98_w_v16
+		icon = GFX_ms98_focus_usa_iw_truce
+		x = 25
+		y = 6
+		cost = 2
+		prerequisite = { focus = VIN_ms98_w_v14 }
+		mutually_exclusive = { focus = VIN_ms98_w_v15 }
+		ai_will_do = { factor = 100 }
+		available = {
+			NOT = { has_country_flag = ms98_vin_last_gamble_won }
+		}
+		bypass = { }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		completion_reward = {
+			custom_effect_tooltip = VIN_ms98_w_v16_freeze_front_tt
+			every_owned_state = {
+				limit = { is_core_of = VIN }
+				add_dynamic_modifier = {
+					modifier = ms98_vin_unplanned_offensive_dm
+					scope = VIN
+					days = 14
+				}
+			}
+			599 = {
+				add_dynamic_modifier = {
+					modifier = ms98_vin_unplanned_offensive_dm
+					scope = VIN
+					days = 14
+				}
+			}
+			325 = {
+				add_dynamic_modifier = {
+					modifier = ms98_vin_unplanned_offensive_dm
+					scope = VIN
+					days = 14
+				}
+			}
+		}
+	}
+
+	# W-V15 出乎意料的胜利 (14天，与 V16 互斥)
+	focus = {
+		id = VIN_ms98_w_v15
+		icon = GFX_ms98_focus_prc_fsbj_dawn
+		x = 29
+		y = 6
+		cost = 2
+		prerequisite = { focus = VIN_ms98_w_v14 }
+		mutually_exclusive = { focus = VIN_ms98_w_v16 }
+		ai_will_do = { factor = 120 }
+		available = {
+			has_country_flag = ms98_vin_last_gamble_won
+		}
+		bypass = { }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_WAR_SUPPORT }
+
+		completion_reward = {
+			add_war_support = 0.10
+		}
+	}
+
+	# W-V17 与中国的正式停战 (7天，前置 V15 或 V16，亦可由战鼓隆隆自动完成)
+	focus = {
+		id = VIN_ms98_w_v17
+		icon = GFX_ms98_focus_prc_fsbj_resilience
+		x = 27
+		y = 7
+		cost = 1
+		prerequisite = {
+			focus = VIN_ms98_w_v16
+			focus = VIN_ms98_w_v15
+		}
+		ai_will_do = { factor = 150 }
+		available = {
+			has_war_with = PRC
+		}
+		bypass = {
+			NOT = { has_war_with = PRC }
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		completion_reward = {
+			custom_effect_tooltip = VIN_ms98_w_v17_peace_offer_tt
+			PRC = {
+				country_event = { id = ms98_vin_war.10 days = 1 }
 			}
 		}
 	}

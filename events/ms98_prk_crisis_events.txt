@@ -1,0 +1,363 @@
+add_namespace = ms98_prk_crisis
+
+# ==========================================================
+# W04 EVENT: 南北发表共同宣言 自主统一迈出历史一步
+# ==========================================================
+news_event = {
+	id = ms98_prk_crisis.10
+	title = ms98_prk_crisis.10.t
+	desc = ms98_prk_crisis.10.d
+	picture = GFX_report_event_ms98_news_korea_spark
+	major = yes
+	is_triggered_only = yes
+
+	option = {
+		name = ms98_prk_crisis.10.a
+		trigger = { tag = PRK }
+	}
+	option = {
+		name = ms98_prk_crisis.10.b
+		trigger = { tag = KOR }
+	}
+	option = {
+		name = ms98_prk_crisis.10.c
+		trigger = { NOT = { tag = PRK tag = KOR } }
+	}
+}
+
+# ==========================================================
+# Z01 EVENT CHAIN: 赵明录访美行程 -> 遇刺身亡 (解锁 Z02)
+# ==========================================================
+
+# 1. 新闻：赵明录抵美 朝美关系迎来“崭新开端”
+news_event = {
+	id = ms98_prk_crisis.1
+	title = ms98_prk_crisis.1.t
+	desc = ms98_prk_crisis.1.d
+	picture = GFX_report_event_ms98_news_rus_nato
+	major = yes
+	is_triggered_only = yes
+
+	immediate = {
+		hidden_effect = {
+			PRK = {
+				news_event = { id = ms98_prk_crisis.2 days = 4 }
+			}
+		}
+	}
+
+	option = {
+		name = ms98_prk_crisis.1.a
+		trigger = { tag = PRK }
+	}
+	option = {
+		name = ms98_prk_crisis.1.b
+		trigger = { OR = { tag = USA tag = KOR } }
+	}
+	option = {
+		name = ms98_prk_crisis.1.c
+		trigger = { NOT = { tag = PRK tag = USA tag = KOR } }
+	}
+}
+
+# 2. 新闻：突发！赵明录访美遇刺身亡 -> 解锁 Z02
+news_event = {
+	id = ms98_prk_crisis.2
+	title = ms98_prk_crisis.2.t
+	desc = ms98_prk_crisis.2.d
+	picture = GFX_report_event_ms98_newsfit_fsbj_ultimatum
+	major = yes
+	is_triggered_only = yes
+
+	immediate = {
+		hidden_effect = {
+			add_threat = 8
+			PRK = {
+				set_country_flag = ms98_prk_jo_assassinated
+				add_stability = -0.08
+				add_war_support = 0.15
+				if = {
+					limit = { has_character = ms98_PRK_jo_myong_rok }
+					retire_character = ms98_PRK_jo_myong_rok
+				}
+				if = {
+					limit = { country_exists = USA }
+					add_opinion_modifier = { target = USA modifier = large_decrease }
+				}
+			}
+		}
+	}
+
+	option = {
+		name = ms98_prk_crisis.2.a
+		trigger = { tag = PRK }
+		custom_effect_tooltip = ms98_prk_crisis_unlock_z02_tt
+	}
+	option = {
+		name = ms98_prk_crisis.2.b
+		trigger = { tag = USA }
+	}
+	option = {
+		name = ms98_prk_crisis.2.c
+		trigger = { NOT = { tag = PRK tag = USA } }
+	}
+}
+
+# ==========================================================
+# Z02 EVENT CHAIN: 强硬演说 -> 导弹试射 -> 潜艇误判(非新闻) -> 平壤遇袭 -> 第二次朝鲜战争
+# ==========================================================
+
+# 3. 新闻：平壤最高领导发表强硬演说，美方坚称“个人恐怖行为”
+news_event = {
+	id = ms98_prk_crisis.3
+	title = ms98_prk_crisis.3.t
+	desc = ms98_prk_crisis.3.d
+	picture = GFX_report_event_ms98_newsfit_fsbj_alert_2001
+	major = yes
+	is_triggered_only = yes
+
+	immediate = {
+		hidden_effect = {
+			add_threat = 5
+			PRK = {
+				news_event = { id = ms98_prk_crisis.4 days = 3 }
+			}
+		}
+	}
+
+	option = {
+		name = ms98_prk_crisis.3.a
+		trigger = { tag = PRK }
+	}
+	option = {
+		name = ms98_prk_crisis.3.b
+		trigger = { OR = { tag = USA tag = KOR } }
+	}
+	option = {
+		name = ms98_prk_crisis.3.c
+		trigger = { NOT = { tag = PRK tag = USA tag = KOR } }
+	}
+}
+
+# 4. 新闻：朝方宣布实施新型导弹试射以“对等回应示威”
+news_event = {
+	id = ms98_prk_crisis.4
+	title = ms98_prk_crisis.4.t
+	desc = ms98_prk_crisis.4.d
+	picture = GFX_report_event_ms98_world_yeonpyeong
+	major = yes
+	is_triggered_only = yes
+
+	immediate = {
+		hidden_effect = {
+			add_threat = 6
+			PRK = {
+				country_event = { id = ms98_prk_crisis.5 days = 3 }
+			}
+			if = {
+				limit = { country_exists = USA }
+				USA = { country_event = { id = ms98_prk_crisis.51 days = 3 } }
+			}
+			if = {
+				limit = { country_exists = KOR }
+				KOR = { country_event = { id = ms98_prk_crisis.51 days = 3 } }
+			}
+		}
+	}
+
+	option = {
+		name = ms98_prk_crisis.4.a
+		trigger = { tag = PRK }
+	}
+	option = {
+		name = ms98_prk_crisis.4.b
+		trigger = { NOT = { tag = PRK } }
+	}
+}
+
+# 5. 非新闻国家事件（PRK）：美舰队转移途中遭电子干涉通信中断，潜艇高压战略误判发动反击
+country_event = {
+	id = ms98_prk_crisis.5
+	title = ms98_prk_crisis.5.t
+	desc = ms98_prk_crisis.5.d
+	picture = GFX_report_event_ms98_yellow_sea
+	is_triggered_only = yes
+
+	immediate = {
+		hidden_effect = {
+			news_event = { id = ms98_prk_crisis.6 days = 2 }
+		}
+	}
+
+	option = {
+		name = ms98_prk_crisis.5.a
+		add_command_power = 20
+	}
+}
+
+# 51. 非新闻国家事件（USA / KOR 视角）：某美海军常规导弹潜艇（同款深海误判叙事）
+country_event = {
+	id = ms98_prk_crisis.51
+	title = ms98_prk_crisis.51.t
+	desc = ms98_prk_crisis.51.d
+	picture = GFX_report_event_ms98_yellow_sea
+	is_triggered_only = yes
+
+	option = {
+		name = ms98_prk_crisis.51.a
+		add_war_support = 0.05
+	}
+}
+
+# 6. 新闻：平壤遭到数处巡航导弹袭击！
+news_event = {
+	id = ms98_prk_crisis.6
+	title = ms98_prk_crisis.6.t
+	desc = ms98_prk_crisis.6.d
+	picture = GFX_report_event_ms98_newsfit_belgrade
+	major = yes
+	is_triggered_only = yes
+
+	immediate = {
+		hidden_effect = {
+			add_threat = 12
+			PRK = {
+				add_war_support = 0.20
+				527 = {
+					damage_building = { type = infrastructure damage = 0.6 }
+					damage_building = { type = industrial_complex damage = 0.4 }
+				}
+				country_event = { id = ms98_prk_crisis.7 days = 2 }
+			}
+		}
+	}
+
+	option = {
+		name = ms98_prk_crisis.6.a
+		trigger = { tag = PRK }
+	}
+	option = {
+		name = ms98_prk_crisis.6.b
+		trigger = { tag = USA }
+	}
+	option = {
+		name = ms98_prk_crisis.6.c
+		trigger = { NOT = { tag = PRK tag = USA } }
+	}
+}
+
+# 7. 国家事件（PRK）：人民军全面火力覆盖与总攻令 -> 引爆第二次朝鲜战争
+country_event = {
+	id = ms98_prk_crisis.7
+	title = ms98_prk_crisis.7.t
+	desc = ms98_prk_crisis.7.d
+	picture = GFX_report_event_ms98_fsbj_radar_ruins
+	is_triggered_only = yes
+
+	option = {
+		name = ms98_prk_crisis.7.a
+		ai_chance = { factor = 100 }
+		set_global_flag = ms98_second_korean_war_started
+		every_state = {
+			limit = { is_core_of = KOR }
+			add_core_of = PRK
+		}
+		add_timed_idea = {
+			idea = ms98_prk_second_korean_war_barrage_idea
+			days = 120
+		}
+		if = {
+			limit = {
+				country_exists = KOR
+				NOT = { has_war_with = KOR }
+			}
+			declare_war_on = {
+				target = KOR
+				type = annex_everything
+			}
+		}
+		if = {
+			limit = {
+				country_exists = USA
+				NOT = { has_war_with = USA }
+			}
+			USA = { country_event = { id = ms98_prk_crisis.9 days = 1 } }
+		}
+		mark_focus_tree_layout_dirty = yes
+		hidden_effect = {
+			news_event = { id = ms98_prk_crisis.8 hours = 6 }
+		}
+	}
+}
+
+# 8. 世界新闻：第二次朝鲜战争爆发！
+news_event = {
+	id = ms98_prk_crisis.8
+	title = ms98_prk_crisis.8.t
+	desc = ms98_prk_crisis.8.d
+	picture = GFX_report_event_ms98_world_desert_fox
+	major = yes
+	is_triggered_only = yes
+
+	immediate = {
+		hidden_effect = {
+			add_threat = 15
+		}
+	}
+
+	option = {
+		name = ms98_prk_crisis.8.a
+		trigger = { tag = PRK }
+	}
+	option = {
+		name = ms98_prk_crisis.8.b
+		trigger = { OR = { tag = KOR tag = USA } }
+	}
+	option = {
+		name = ms98_prk_crisis.8.c
+		trigger = { NOT = { tag = PRK tag = KOR tag = USA } }
+	}
+}
+
+# 9. 美国干预事件：美韩共同防御条约启动
+country_event = {
+	id = ms98_prk_crisis.9
+	title = ms98_prk_crisis.9.t
+	desc = ms98_prk_crisis.9.d
+	picture = GFX_report_event_ms98_fsbj_alert_2001
+	is_triggered_only = yes
+
+	option = {
+		name = ms98_prk_crisis.9.a
+		ai_chance = { factor = 95 }
+		if = {
+			limit = {
+				country_exists = KOR
+				is_faction_leader = yes
+				KOR = { is_in_faction = no }
+			}
+			add_to_faction = KOR
+		}
+		if = {
+			limit = {
+				country_exists = PRK
+				NOT = { has_war_with = PRK }
+			}
+			declare_war_on = {
+				target = PRK
+				type = puppet_wargoal_focus
+			}
+		}
+	}
+
+	option = {
+		name = ms98_prk_crisis.9.b
+		ai_chance = { factor = 5 }
+		add_political_power = -100
+		add_stability = -0.05
+		if = {
+			limit = { country_exists = KOR }
+			KOR = { add_opinion_modifier = { target = USA modifier = large_decrease } }
+		}
+	}
+}

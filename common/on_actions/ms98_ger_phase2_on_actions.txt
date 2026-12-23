@@ -1,0 +1,18 @@
+# ==============================================================================
+# Millennium Silence 1998 - Germany Stage 2 Post-Full-Spectrum-War Trigger Hook
+# ==============================================================================
+
+on_actions = {
+	on_daily_GER = {
+		effect = {
+			if = {
+				limit = {
+					has_global_flag = ms98_war1_ended
+					NOT = { has_country_flag = ms98_ger_phase2_event_fired }
+				}
+				set_country_flag = ms98_ger_phase2_event_fired
+				country_event = { id = ms98_ger_phase2.1 days = 3 }
+			}
+		}
+	}
+}

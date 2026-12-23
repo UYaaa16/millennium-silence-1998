@@ -236,7 +236,10 @@ focus_tree = {
 		id = YUG_ms98_slavic_iron_fortress
 		icon = GFX_ms98_focus_sov_siloviki_ascendancy
 		allow_branch = {
-			has_country_flag = ms98_yug_stage2_unlocked
+			OR = {
+				has_global_flag = ms98_debug_show_all_focuses
+				has_country_flag = ms98_yug_stage2_unlocked
+			}
 		}
 		prerequisite = { focus = YUG_ms98_balkan_destiny_hour }
 		mutually_exclusive = { focus = YUG_ms98_danube_democratic_reset focus = YUG_ms98_new_titoist_revival }
@@ -294,7 +297,10 @@ focus_tree = {
 		id = YUG_ms98_reclaim_vardar_and_adriatic
 		icon = GFX_ms98_focus_sov_vdv_and_t90_corps
 		allow_branch = {
-			has_country_flag = ms98_yug_route_a
+			OR = {
+				has_global_flag = ms98_debug_show_all_focuses
+				has_country_flag = ms98_yug_route_a
+			}
 		}
 		prerequisite = { focus = YUG_ms98_bosnian_serb_corridor }
 		available = { date > 2000.1.1 }
@@ -373,7 +379,10 @@ focus_tree = {
 		id = YUG_ms98_danube_democratic_reset
 		icon = GFX_ms98_focus_ger_berlin_republic_dawn
 		allow_branch = {
-			has_country_flag = ms98_yug_stage2_unlocked
+			OR = {
+				has_global_flag = ms98_debug_show_all_focuses
+				has_country_flag = ms98_yug_stage2_unlocked
+			}
 		}
 		prerequisite = { focus = YUG_ms98_balkan_destiny_hour }
 		mutually_exclusive = { focus = YUG_ms98_slavic_iron_fortress focus = YUG_ms98_new_titoist_revival }
@@ -415,7 +424,10 @@ focus_tree = {
 		id = YUG_ms98_belgrade_trade_hub
 		icon = GFX_ms98_focus_ger_eurozone_anchor_pact
 		allow_branch = {
-			has_country_flag = ms98_yug_route_b
+			OR = {
+				has_global_flag = ms98_debug_show_all_focuses
+				has_country_flag = ms98_yug_route_b
+			}
 		}
 		prerequisite = { focus = YUG_ms98_pristina_autonomy_accord }
 		x = 8
@@ -478,7 +490,10 @@ focus_tree = {
 		id = YUG_ms98_new_titoist_revival
 		icon = GFX_ms98_focus_sov_duma_crisis
 		allow_branch = {
-			has_country_flag = ms98_yug_stage2_unlocked
+			OR = {
+				has_global_flag = ms98_debug_show_all_focuses
+				has_country_flag = ms98_yug_stage2_unlocked
+			}
 		}
 		prerequisite = { focus = YUG_ms98_balkan_destiny_hour }
 		mutually_exclusive = { focus = YUG_ms98_slavic_iron_fortress focus = YUG_ms98_danube_democratic_reset }
@@ -524,7 +539,10 @@ focus_tree = {
 		id = YUG_ms98_reunite_the_six_republics
 		icon = GFX_ms98_focus_sov_pristina_dash_doctrine
 		allow_branch = {
-			has_country_flag = ms98_yug_route_c
+			OR = {
+				has_global_flag = ms98_debug_show_all_focuses
+				has_country_flag = ms98_yug_route_c
+			}
 		}
 		prerequisite = { focus = YUG_ms98_brotherhood_and_unity_front }
 		available = { date > 2000.1.1 }
@@ -605,9 +623,14 @@ focus_tree = {
 		icon = GFX_ms98_focus_ger_normality_foreign_policy
 		allow_branch = {
 			OR = {
-				has_country_flag = ms98_yug_route_a
-				has_country_flag = ms98_yug_route_b
-				has_country_flag = ms98_yug_route_c
+				has_global_flag = ms98_debug_show_all_focuses
+				AND = {
+					OR = {
+					has_country_flag = ms98_yug_route_a
+					has_country_flag = ms98_yug_route_b
+					has_country_flag = ms98_yug_route_c
+					}
+				}
 			}
 		}
 		prerequisite = { focus = YUG_ms98_balkan_hegemon_proclamation focus = YUG_ms98_danube_federation_charter focus = YUG_ms98_red_belgrade_nonaligned_beacon }
@@ -991,8 +1014,8 @@ focus_tree = {
 			add_ideas = ms98_yug_exp_army_doctrine_idea
 			add_doctrine_cost_reduction = { name = YUG_ms98_exp_nis_airborne_corps cost_reduction = 0.5 uses = 2 category = land_doctrine }
 			army_experience = 35
-			if = { limit = { NOT = { has_template = "贝尔格莱德特种机动旅" } } division_template = { name = "贝尔格莱德特种机动旅" regiments = { motorized = { x = 0 y = 0 } motorized = { x = 0 y = 1 } motorized = { x = 0 y = 2 } motorized = { x = 1 y = 0 } motorized = { x = 1 y = 1 } motorized = { x = 1 y = 2 } artillery_brigade = { x = 2 y = 0 } artillery_brigade = { x = 2 y = 1 } } support = { engineer = { x = 0 y = 0 } recon = { x = 0 y = 1 } signal_company = { x = 0 y = 2 } } } }
-			capital_scope = { create_unit = { division = "name = \"第63空降突击旅\" division_template = \"贝尔格莱德特种机动旅\" start_experience_factor = 0.65 start_equipment_factor = 1.0" owner = YUG } create_unit = { division = "name = \"尼什山地游击机动旅\" division_template = \"贝尔格莱德特种机动旅\" start_experience_factor = 0.65 start_equipment_factor = 1.0" owner = YUG } }
+			if = { limit = { NOT = { has_template = "Belgrade Special Mobile Brigade" } } division_template = { name = "Belgrade Special Mobile Brigade" regiments = { motorized = { x = 0 y = 0 } motorized = { x = 0 y = 1 } motorized = { x = 0 y = 2 } motorized = { x = 1 y = 0 } motorized = { x = 1 y = 1 } motorized = { x = 1 y = 2 } artillery_brigade = { x = 2 y = 0 } artillery_brigade = { x = 2 y = 1 } } support = { engineer = { x = 0 y = 0 } recon = { x = 0 y = 1 } signal_company = { x = 0 y = 2 } } } }
+			capital_scope = { create_unit = { division = "name = \"63rd Airborne Assault Brigade\" division_template = \"Belgrade Special Mobile Brigade\" start_experience_factor = 0.65 start_equipment_factor = 1.0" owner = YUG } create_unit = { division = "name = \"Nis Mountain Guerrilla Mobile Brigade\" division_template = \"Belgrade Special Mobile Brigade\" start_experience_factor = 0.65 start_equipment_factor = 1.0" owner = YUG } }
 		}
 	}
 	focus = {
@@ -1034,9 +1057,14 @@ focus_tree = {
 		cost = 5
 		allow_branch = {
 			OR = {
-				has_global_flag = ms98_fsbj_war_started
-				has_war = yes
-				date > 2001.1.1
+				has_global_flag = ms98_debug_show_all_focuses
+				AND = {
+					OR = {
+					has_global_flag = ms98_fsbj_war_started
+					has_war = yes
+					date > 2001.1.1
+					}
+				}
 			}
 		}
 		ai_will_do = { factor = 12 }

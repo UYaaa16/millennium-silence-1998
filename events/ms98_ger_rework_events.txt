@@ -1,0 +1,424 @@
+# ==============================================================================
+# Millennium Silence 1998 - Germany (GER) Reworked Focus & Stage 2 Unlock Events
+# ==============================================================================
+
+add_namespace = ms98_ger_rework
+add_namespace = ms98_ger_phase2
+add_namespace = ms98_ger_eu
+
+# Triggered by Focus 5: 明亮下的阴暗
+country_event = {
+	id = ms98_ger_rework.1
+	title = ms98_ger_rework.1.t
+	desc = ms98_ger_rework.1.d
+	picture = GFX_report_event_ms98_reportfit_world_euro_launch
+
+	is_triggered_only = yes
+
+	option = {
+		name = ms98_ger_rework.1.a
+		add_political_power = 25
+	}
+}
+
+# Triggered by Focus 22: 德意志的盛世
+country_event = {
+	id = ms98_ger_rework.2
+	title = ms98_ger_rework.2.t
+	desc = ms98_ger_rework.2.d
+	picture = GFX_report_event_ms98_reportfit_wext_17
+
+	is_triggered_only = yes
+
+	option = {
+		name = ms98_ger_rework.2.a
+		add_stability = 0.03
+		add_political_power = 40
+	}
+}
+
+# ==============================================================================
+# STAGE 2 UNLOCK EVENT (Fired after Full-Spectrum War ends: ms98_war1_ended)
+# ==============================================================================
+country_event = {
+	id = ms98_ger_phase2.1
+	title = ms98_ger_phase2.1.t
+	desc = ms98_ger_phase2.1.d
+	picture = GFX_report_event_ms98_fsbj_bohai_armistice
+
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	immediate = {
+		hidden_effect = {
+			set_country_flag = ms98_ger_phase2_unlocked
+			mark_focus_tree_layout_dirty = yes
+		}
+	}
+
+	option = {
+		name = ms98_ger_phase2.1.a
+		if = {
+			limit = { has_idea = ms98_ger_golden_age_idea }
+			remove_ideas = ms98_ger_golden_age_idea
+		}
+		add_ideas = ms98_ger_postwar_shock_idea
+		add_stability = -0.06
+		add_war_support = -0.08
+		custom_effect_tooltip = GER_ms98_phase2_unlocked_tt
+	}
+}
+
+# Triggered by Focus b17: 德意志的黄昏
+country_event = {
+	id = ms98_ger_phase2.2
+	title = ms98_ger_phase2.2.t
+	desc = ms98_ger_phase2.2.d
+	picture = GFX_report_event_ms98_fsbj_blackout_factory
+
+	is_triggered_only = yes
+
+	option = {
+		name = ms98_ger_phase2.2.a
+		add_political_power = -50
+		custom_effect_tooltip = GER_ms98_twilight_reached_tt
+	}
+}
+
+# ==============================================================================
+# E28 / E29 EUROPEAN UNION FINAL VERDICT & UNIFICATION EVENTS (ms98_ger_eu)
+# ==============================================================================
+
+# E28: 最终的裁定 (Sets choice flag; actual unification triggers in E29)
+country_event = {
+	id = ms98_ger_eu.1
+	title = ms98_ger_eu.1.t
+	desc = ms98_ger_eu.1.d
+	picture = GFX_report_event_ms98_reportfit_world_euro_launch
+
+	is_triggered_only = yes
+
+	# Option A: 团结但仍有独立 (AI 100% chooses this)
+	option = {
+		name = ms98_ger_eu.1.a
+		ai_chance = {
+			base = 100
+		}
+		clr_country_flag = ms98_ger_eu_verdict_total_unity
+		set_country_flag = ms98_ger_eu_verdict_autonomy
+		add_political_power = 40
+		custom_effect_tooltip = ms98_ger_eu_verdict_autonomy_tt
+	}
+
+	# Option B: 唯有团结 (Player ambitious full-unification gamble)
+	option = {
+		name = ms98_ger_eu.1.b
+		ai_chance = {
+			base = 0
+		}
+		clr_country_flag = ms98_ger_eu_verdict_autonomy
+		set_country_flag = ms98_ger_eu_verdict_total_unity
+		add_political_power = -25
+		custom_effect_tooltip = ms98_ger_eu_verdict_total_unity_tt
+	}
+}
+
+# Path A (团结但仍有独立) - Invitation to Benelux (BEL/HOL/LUX): single option = agree (AI 100%)
+country_event = {
+	id = ms98_ger_eu.2
+	title = ms98_ger_eu.2.t
+	desc = ms98_ger_eu.2.d
+	picture = GFX_report_event_ms98_reportfit_world_euro_launch
+
+	is_triggered_only = yes
+
+	option = {
+		name = ms98_ger_eu.2.a
+		ai_chance = {
+			base = 100
+		}
+		every_owned_state = {
+			limit = { is_core_of = ROOT }
+			add_core_of = GER
+		}
+		GER = {
+			annex_country = {
+				target = ROOT
+				transfer_troops = yes
+			}
+		}
+	}
+}
+
+# Path A (团结但仍有独立) - Invitation to France & Italy (FRA/ITA): single option = become collaboration government (AI 100%)
+country_event = {
+	id = ms98_ger_eu.3
+	title = ms98_ger_eu.3.t
+	desc = ms98_ger_eu.3.d
+	picture = GFX_report_event_ms98_reportfit_world_euro_launch
+
+	is_triggered_only = yes
+
+	option = {
+		name = ms98_ger_eu.3.a
+		ai_chance = {
+			base = 100
+		}
+		if = {
+			limit = { is_in_faction = yes }
+			leave_faction = yes
+		}
+		if = {
+			limit = { has_dlc = "La Resistance" }
+			GER = {
+				set_autonomy = {
+					target = ROOT
+					autonomous_state = autonomy_collaboration_government
+					end_wars = no
+					end_civil_wars = no
+				}
+			}
+		}
+		else = {
+			GER = {
+				puppet = ROOT
+			}
+		}
+		if = {
+			limit = {
+				GER = { is_faction_leader = yes }
+				NOT = { is_in_faction_with = GER }
+			}
+			GER = { add_to_faction = ROOT }
+		}
+	}
+}
+
+# Path B (唯有团结) - Invitation to the 5 Founding Nations (FRA, ITA, BEL, HOL, LUX): 75% accept / 25% refuse
+country_event = {
+	id = ms98_ger_eu.4
+	title = ms98_ger_eu.4.t
+	desc = ms98_ger_eu.4.d
+	picture = GFX_report_event_ms98_reportfit_world_euro_launch
+
+	is_triggered_only = yes
+
+	# 75% AI accept: GER gains cores & annexes immediately (tagged for rollback if <2 total accept)
+	option = {
+		name = ms98_ger_eu.4.a
+		ai_chance = {
+			base = 75
+		}
+		GER = {
+			add_to_variable = { ms98_eu_yes_count = 1 }
+		}
+		if = {
+			limit = { tag = FRA }
+			GER = { set_country_flag = ms98_eu_yes_FRA }
+			every_owned_state = {
+				limit = { is_core_of = FRA }
+				set_state_flag = ms98_eu_temp_FRA
+				add_core_of = GER
+			}
+		}
+		else_if = {
+			limit = { tag = ITA }
+			GER = { set_country_flag = ms98_eu_yes_ITA }
+			every_owned_state = {
+				limit = { is_core_of = ITA }
+				set_state_flag = ms98_eu_temp_ITA
+				add_core_of = GER
+			}
+		}
+		else_if = {
+			limit = { tag = BEL }
+			GER = { set_country_flag = ms98_eu_yes_BEL }
+			every_owned_state = {
+				limit = { is_core_of = BEL }
+				set_state_flag = ms98_eu_temp_BEL
+				add_core_of = GER
+			}
+		}
+		else_if = {
+			limit = { tag = HOL }
+			GER = { set_country_flag = ms98_eu_yes_HOL }
+			every_owned_state = {
+				limit = { is_core_of = HOL }
+				set_state_flag = ms98_eu_temp_HOL
+				add_core_of = GER
+			}
+		}
+		else_if = {
+			limit = { tag = LUX }
+			GER = { set_country_flag = ms98_eu_yes_LUX }
+			every_owned_state = {
+				limit = { is_core_of = LUX }
+				set_state_flag = ms98_eu_temp_LUX
+				add_core_of = GER
+			}
+		}
+		GER = {
+			annex_country = {
+				target = ROOT
+				transfer_troops = yes
+			}
+		}
+	}
+
+	# 25% AI refuse
+	option = {
+		name = ms98_ger_eu.4.b
+		ai_chance = {
+			base = 25
+		}
+		GER = {
+			country_event = { id = ms98_ger_eu.6 days = 1 }
+		}
+	}
+}
+
+# Path B (唯有团结) - Final Tally & Rollback Resolution (fires on GER 5 days after E29)
+country_event = {
+	id = ms98_ger_eu.5
+	title = ms98_ger_eu.5.t
+	desc = ms98_ger_eu.5.d
+	picture = GFX_report_event_ms98_reportfit_wext_17
+
+	is_triggered_only = yes
+
+	# Branch 1: >= 2 nations agreed -> European Union succeeds!
+	option = {
+		name = ms98_ger_eu.5.a
+		trigger = {
+			check_variable = { ms98_eu_yes_count >= 2 }
+		}
+		set_cosmetic_tag = EUR_UNIFIED
+		if = {
+			limit = { is_faction_leader = yes }
+			dismantle_faction = yes
+		}
+		else_if = {
+			limit = { is_in_faction = yes }
+			leave_faction = yes
+		}
+		create_faction = ms98_eu_pact_faction
+		if = {
+			limit = { has_idea = ms98_ger_europa_dream_idea }
+			swap_ideas = {
+				remove_idea = ms98_ger_europa_dream_idea
+				add_idea = ms98_ger_united_union_idea
+			}
+		}
+		else = {
+			add_ideas = ms98_ger_united_union_idea
+		}
+		add_political_power = 150
+		add_stability = 0.10
+		# Clear temporary rollback flags since union succeeded
+		every_state = {
+			clr_state_flag = ms98_eu_temp_FRA
+			clr_state_flag = ms98_eu_temp_ITA
+			clr_state_flag = ms98_eu_temp_BEL
+			clr_state_flag = ms98_eu_temp_HOL
+			clr_state_flag = ms98_eu_temp_LUX
+		}
+		custom_effect_tooltip = ms98_ger_eu_unity_success_tt
+	}
+
+	# Branch 2: < 2 nations agreed -> Union fails! Spit out & return cores and states of any lone acceptor!
+	option = {
+		name = ms98_ger_eu.5.b
+		trigger = {
+			check_variable = { ms98_eu_yes_count < 2 }
+		}
+		if = {
+			limit = { has_country_flag = ms98_eu_yes_FRA }
+			every_owned_state = {
+				limit = { has_state_flag = ms98_eu_temp_FRA }
+				remove_core_of = GER
+				transfer_state_to = FRA
+				clr_state_flag = ms98_eu_temp_FRA
+			}
+			clr_country_flag = ms98_eu_yes_FRA
+		}
+		if = {
+			limit = { has_country_flag = ms98_eu_yes_ITA }
+			every_owned_state = {
+				limit = { has_state_flag = ms98_eu_temp_ITA }
+				remove_core_of = GER
+				transfer_state_to = ITA
+				clr_state_flag = ms98_eu_temp_ITA
+			}
+			clr_country_flag = ms98_eu_yes_ITA
+		}
+		if = {
+			limit = { has_country_flag = ms98_eu_yes_BEL }
+			every_owned_state = {
+				limit = { has_state_flag = ms98_eu_temp_BEL }
+				remove_core_of = GER
+				transfer_state_to = BEL
+				clr_state_flag = ms98_eu_temp_BEL
+			}
+			clr_country_flag = ms98_eu_yes_BEL
+		}
+		if = {
+			limit = { has_country_flag = ms98_eu_yes_HOL }
+			every_owned_state = {
+				limit = { has_state_flag = ms98_eu_temp_HOL }
+				remove_core_of = GER
+				transfer_state_to = HOL
+				clr_state_flag = ms98_eu_temp_HOL
+			}
+			clr_country_flag = ms98_eu_yes_HOL
+		}
+		if = {
+			limit = { has_country_flag = ms98_eu_yes_LUX }
+			every_owned_state = {
+				limit = { has_state_flag = ms98_eu_temp_LUX }
+				remove_core_of = GER
+				transfer_state_to = LUX
+				clr_state_flag = ms98_eu_temp_LUX
+			}
+			clr_country_flag = ms98_eu_yes_LUX
+		}
+		if = {
+			limit = { has_idea = ms98_ger_europa_dream_idea }
+			remove_ideas = ms98_ger_europa_dream_idea
+		}
+		add_ideas = ms98_ger_eu_union_failed_idea
+		add_political_power = -150
+		add_stability = -0.15
+		custom_effect_tooltip = ms98_ger_eu_unity_failed_tt
+	}
+}
+
+# Refusal notification for GER when one of the 5 nations rejects Total Unity
+country_event = {
+	id = ms98_ger_eu.6
+	title = ms98_ger_eu.6.t
+	desc = ms98_ger_eu.6.d
+	picture = GFX_report_event_ms98_fsbj_ultimatum
+
+	is_triggered_only = yes
+
+	option = {
+		name = ms98_ger_eu.6.a
+		add_political_power = -15
+	}
+}
+
+# Path A Completion Celebration Event (团结但仍有独立)
+country_event = {
+	id = ms98_ger_eu.7
+	title = ms98_ger_eu.7.t
+	desc = ms98_ger_eu.7.d
+	picture = GFX_report_event_ms98_reportfit_wext_17
+
+	is_triggered_only = yes
+
+	option = {
+		name = ms98_ger_eu.7.a
+		add_political_power = 120
+		add_stability = 0.08
+	}
+}

@@ -338,12 +338,15 @@ ms98_nato_enlargement_wave_6 = {
 			limit = {
 				country_exists = VIN
 				VIN = {
-					is_in_faction = no
 					is_subject = no
 					NOT = { has_war_with = USA }
 				}
 			}
-			USA = { add_to_faction = VIN }
+			# 越南不直接加入北约阵营，而是解锁二阶段战时国策树「山雨欲来」抉择参战或中立
+			VIN = {
+				set_country_flag = ms98_vin_war_branch_unlocked
+				mark_focus_tree_layout_dirty = yes
+			}
 		}
 		if = {
 			limit = {

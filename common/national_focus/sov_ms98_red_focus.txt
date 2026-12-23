@@ -775,7 +775,7 @@ focus_tree = {
 			ms98_rus_cw_ensure_red_guard_tpl = yes
 			capital_scope = {
 				create_unit = {
-					division = "division_template = \"红卫近卫突击师\" start_experience_factor = 0.70 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+					division = "division_template = \"Red Guards Shock Division\" start_experience_factor = 0.70 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
 					owner = ROOT
 					count = 4
 				}
@@ -1051,7 +1051,10 @@ focus_tree = {
 		id = SOV_red_euro_westward_directive
 		icon = GFX_ms98_focus_sov_red_euro_directive
 		allow_branch = {
-			has_country_flag = ms98_sov_red_euro_war_unlocked
+			OR = {
+				has_global_flag = ms98_debug_show_all_focuses
+				has_country_flag = ms98_sov_red_euro_war_unlocked
+			}
 		}
 		prerequisite = { focus = SOV_red_great_convergence }
 		relative_position_id = SOV_red_peoples_dream

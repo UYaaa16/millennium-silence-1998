@@ -1,0 +1,56 @@
+focus_tree = {
+	id = iceland_ms98_focus
+
+	country = {
+		factor = 0
+		modifier = {
+			add = 10
+			tag = ICE
+		}
+	}
+
+	default = no
+	reset_on_civilwar = no
+	continuous_focus_position = { x = 50 y = 500 }
+
+	# 滚木 (Engine int64 CFixedPoint max safe duration: 131762457 * 7 = 922,337,199 days;
+	#  999,999,999 days overflows HOI4 1.20 signed 64-bit imul in CFocus::Init to negative days)
+	focus = {
+		id = ICE_ms98_gunmu
+		icon = GFX_ms98_focus_ice_gunmu
+		x = 6
+		y = 1
+		cost = 131762457
+		ai_will_do = {
+			factor = 0
+		}
+		available = { }
+		bypass = { }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_INDUSTRY FOCUS_FILTER_WAR_SUPPORT }
+
+		completion_reward = {
+			add_ideas = ms98_ice_gunmu_god_idea
+			add_political_power = 999
+			add_manpower = 500000
+			add_stability = 1.0
+			add_war_support = 1.0
+			capital_scope = {
+				add_extra_state_shared_building_slots = 20
+				add_building_construction = {
+					type = industrial_complex
+					level = 10
+					instant_build = yes
+				}
+				add_building_construction = {
+					type = arms_factory
+					level = 10
+					instant_build = yes
+				}
+			}
+			custom_effect_tooltip = ICE_ms98_gunmu_god_tt
+		}
+	}
+}

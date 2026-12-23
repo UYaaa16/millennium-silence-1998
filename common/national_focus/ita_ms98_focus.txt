@@ -259,7 +259,10 @@ focus_tree = {
 		id = ITA_ms98_republican_consensus
 		icon = GFX_ms98_focus_fra_euro_integration_drive
 		allow_branch = {
-			has_country_flag = ms98_ita_stage2_unlocked
+			OR = {
+				has_global_flag = ms98_debug_show_all_focuses
+				has_country_flag = ms98_ita_stage2_unlocked
+			}
 		}
 		x = 5
 		y = 5
@@ -311,7 +314,10 @@ focus_tree = {
 		id = ITA_ms98_adriatic_stabilization
 		icon = GFX_ms98_focus_fra_common_security_charter
 		allow_branch = {
-			has_country_flag = ms98_ita_route_a
+			OR = {
+				has_global_flag = ms98_debug_show_all_focuses
+				has_country_flag = ms98_ita_route_a
+			}
 		}
 		x = 5
 		y = 7
@@ -375,7 +381,10 @@ focus_tree = {
 		id = ITA_ms98_new_rome_awakening
 		icon = GFX_ms98_focus_eng_millennium_crown_watch
 		allow_branch = {
-			has_country_flag = ms98_ita_stage2_unlocked
+			OR = {
+				has_global_flag = ms98_debug_show_all_focuses
+				has_country_flag = ms98_ita_stage2_unlocked
+			}
 		}
 		x = 10
 		y = 5
@@ -428,7 +437,10 @@ focus_tree = {
 		id = ITA_ms98_adriatic_reclamation
 		icon = GFX_ms98_focus_eng_amphibious_commando_corps
 		allow_branch = {
-			has_country_flag = ms98_ita_route_b
+			OR = {
+				has_global_flag = ms98_debug_show_all_focuses
+				has_country_flag = ms98_ita_route_b
+			}
 		}
 		x = 8
 		y = 7
@@ -458,7 +470,10 @@ focus_tree = {
 		id = ITA_ms98_fourth_shore_return
 		icon = GFX_ms98_focus_fra_charles_de_gaulle_taskforce
 		allow_branch = {
-			has_country_flag = ms98_ita_route_b
+			OR = {
+				has_global_flag = ms98_debug_show_all_focuses
+				has_country_flag = ms98_ita_route_b
+			}
 		}
 		x = 11
 		y = 7
@@ -540,7 +555,10 @@ focus_tree = {
 		id = ITA_ms98_bologna_red_surge
 		icon = GFX_ms98_focus_sov_kremlin_crossroads
 		allow_branch = {
-			has_country_flag = ms98_ita_stage2_unlocked
+			OR = {
+				has_global_flag = ms98_debug_show_all_focuses
+				has_country_flag = ms98_ita_stage2_unlocked
+			}
 		}
 		x = 14
 		y = 5
@@ -593,7 +611,10 @@ focus_tree = {
 		id = ITA_ms98_red_mediterranean_liberation
 		icon = GFX_ms98_focus_sov_pacific_northern_fleets
 		allow_branch = {
-			has_country_flag = ms98_ita_route_c
+			OR = {
+				has_global_flag = ms98_debug_show_all_focuses
+				has_country_flag = ms98_ita_route_c
+			}
 		}
 		x = 14
 		y = 7
@@ -1037,8 +1058,8 @@ focus_tree = {
 			add_ideas = ms98_ita_exp_army_doctrine_idea
 			add_doctrine_cost_reduction = { name = ITA_ms98_exp_alpini_folgore_corps cost_reduction = 0.5 uses = 2 category = land_doctrine }
 			army_experience = 35
-			if = { limit = { NOT = { has_template = "亚平宁精锐快反旅" } } division_template = { name = "亚平宁精锐快反旅" regiments = { motorized = { x = 0 y = 0 } motorized = { x = 0 y = 1 } motorized = { x = 0 y = 2 } motorized = { x = 1 y = 0 } motorized = { x = 1 y = 1 } motorized = { x = 1 y = 2 } artillery_brigade = { x = 2 y = 0 } artillery_brigade = { x = 2 y = 1 } } support = { engineer = { x = 0 y = 0 } recon = { x = 0 y = 1 } signal_company = { x = 0 y = 2 } } } }
-			capital_scope = { create_unit = { division = "name = \"阿尔卑斯山地快反旅\" division_template = \"亚平宁精锐快反旅\" start_experience_factor = 0.65 start_equipment_factor = 1.0" owner = ITA } create_unit = { division = "name = \"闪电空降突击旅\" division_template = \"亚平宁精锐快反旅\" start_experience_factor = 0.65 start_equipment_factor = 1.0" owner = ITA } }
+			if = { limit = { NOT = { has_template = "Apennine Elite Rapid Reaction Brigade" } } division_template = { name = "Apennine Elite Rapid Reaction Brigade" regiments = { motorized = { x = 0 y = 0 } motorized = { x = 0 y = 1 } motorized = { x = 0 y = 2 } motorized = { x = 1 y = 0 } motorized = { x = 1 y = 1 } motorized = { x = 1 y = 2 } artillery_brigade = { x = 2 y = 0 } artillery_brigade = { x = 2 y = 1 } } support = { engineer = { x = 0 y = 0 } recon = { x = 0 y = 1 } signal_company = { x = 0 y = 2 } } } }
+			capital_scope = { create_unit = { division = "name = \"Alpine Mountain Rapid Reaction Brigade\" division_template = \"Apennine Elite Rapid Reaction Brigade\" start_experience_factor = 0.65 start_equipment_factor = 1.0" owner = ITA } create_unit = { division = "name = \"Folgore Airborne Assault Brigade\" division_template = \"Apennine Elite Rapid Reaction Brigade\" start_experience_factor = 0.65 start_equipment_factor = 1.0" owner = ITA } }
 		}
 	}
 	focus = {
@@ -1081,9 +1102,14 @@ focus_tree = {
 		cost = 5
 		allow_branch = {
 			OR = {
-				has_global_flag = ms98_fsbj_war_started
-				has_war = yes
-				date > 2001.1.1
+				has_global_flag = ms98_debug_show_all_focuses
+				AND = {
+					OR = {
+					has_global_flag = ms98_fsbj_war_started
+					has_war = yes
+					date > 2001.1.1
+					}
+				}
 			}
 		}
 		ai_will_do = { factor = 12 }

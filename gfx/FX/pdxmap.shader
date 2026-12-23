@@ -320,19 +320,29 @@ PixelShader =
 			diffuse.rgb = ApplySnow( diffuse.rgb, Input.prepos, normal, vMudSnow, SnowTexture, CityLightsAndSnowNoise, vGlossiness, vSnowAlpha );
 			diffuse.rgb = GetMudColor( diffuse.rgb, vMudSnow, Input.prepos, normal, vGlossiness, vSpec, MudDiffuseGloss, MudNormalSpec, TerrainColor.rgb, CityLightsAndSnowNoise );
 							
-			// MS98 Dark Charcoal-Slate Tactical Satellite Terrain Grade (clean dark ground, no red mud)
+			// MS98 map look: grey-brown ground with a relief lit from the upper left
 			float ms98Luma = dot( diffuse.rgb, LUMINANCE_VECTOR );
-			diffuse.rgb = lerp( diffuse.rgb, float3( ms98Luma, ms98Luma, ms98Luma ), 0.62f );
-			diffuse.rgb *= float3( 0.50f, 0.52f, 0.56f );
-			float ms98Relief = saturate( dot( normal, normalize( float3( 0.35f, 0.85f, 0.35f ) ) ) );
-			diffuse.rgb *= ( 0.72f + 0.52f * ms98Relief );
-
+			diffuse.rgb = lerp( diffuse.rgb, float3( ms98Luma, ms98Luma, ms98Luma ), 0.550f ) * float3( 1.0500f, 1.0000f, 0.9500f );
+			float ms98Slope = dot( normal.xz, float2( -0.75f, 0.65f ) );
+			diffuse.rgb *= clamp( 1.0f + 1.900f * ms98Slope, 0.40f, 1.70f );
 			// Gradient Borders
 			float vBloomAlpha = 0.0f;
 			gradient_border_apply( diffuse.rgb, normal, Input.uv2, GradientBorderChannel1, GradientBorderChannel2, 1.0f, vGBCamDistOverride_GBOutlineCutoff.zw, vGBCamDistOverride_GBOutlineCutoff.xy, vBloomAlpha );
 					
 			// Secondary color mask
 			secondary_color_mask( diffuse.rgb, normal, Input.uv2, ProvinceSecondaryColorMap, vBloomAlpha );
+
+			// MS98 map look: calm country colours, relief in the fill and a light seam along the inside of the border
+			float ms98BorderMask = saturate( 1.0f - vBloomAlpha );
+			float ms98Key = dot( diffuse.rgb, LUMINANCE_VECTOR );
+			float3 ms98Fill = diffuse.rgb * clamp( pow( max( ms98Key, 0.002f ) / 0.0180f, -0.450f ), 0.65f, 1.60f );
+			ms98Fill *= clamp( 1.0f + 1.500f * ms98Slope, 0.50f, 1.60f );
+			float2 ms98BorderUV = float2( Input.uv2.x, Input.uv2.y * ( 0.5f - 0.5f / GB_TextureHeight ) );
+			float2 ms98BorderUV2 = ms98BorderUV + float2( 0.0f, 0.5f );
+			float ms98Seam = max( tex2D( GradientBorderChannel1, ms98BorderUV ).a * tex2D( GradientBorderChannel2, ms98BorderUV ).g,
+				tex2D( GradientBorderChannel1, ms98BorderUV2 ).a * tex2D( GradientBorderChannel2, ms98BorderUV2 ).g );
+			ms98Fill *= 1.0f + 0.750f * pow( saturate( ms98Seam ), 7.00f );
+			diffuse.rgb = lerp( diffuse.rgb, ms98Fill, ms98BorderMask );
 
 			LightingProperties lightingProperties;
 			lightingProperties._WorldSpacePos = Input.prepos;
@@ -382,21 +392,21 @@ PixelShader =
 			
 			float3 vOut = ComposeLightSnow(lightingProperties, diffuseLight, specularLight, vSnowAlpha);
 		
-			float ms98BorderMask = saturate( 1.0f - vBloomAlpha );
-			vOut = lerp( vOut, diffuse.rgb * 0.88f, BORDER_LIGHT_REMOVAL_FACTOR * ms98BorderMask );
+			vOut = lerp( vOut, diffuse.rgb * 1.240f, BORDER_LIGHT_REMOVAL_FACTOR * ms98BorderMask );
 
-			// MS98 Post-Border Brooding Dark Grade (preserves clean charcoal terrain & crisp country hues)
 			float ms98OutLuma = dot( vOut, LUMINANCE_VECTOR );
-			vOut = max( float3( 0.0f, 0.0f, 0.0f ), lerp( float3( ms98OutLuma, ms98OutLuma, ms98OutLuma ), vOut, 1.20f ) );
-			vOut *= lerp( 0.68f, 1.00f, saturate( ms98OutLuma * 1.90f ) );
-
+			vOut = max( float3( 0.0f, 0.0f, 0.0f ), lerp( float3( ms98OutLuma, ms98OutLuma, ms98OutLuma ), vOut, 0.840f ) );
+			vOut *= lerp( 0.820f, 1.00f, saturate( ms98OutLuma * 2.40f ) );
 			float3 vGlobeNormal = CalcGlobeNormal( Input.prepos.xz );
 			float vNightFactor = DayNightFactor( vGlobeNormal );
 
 		#ifndef LOW_END_GFX
-			float3 CityLights = tex2D( CityLightsAndSnowNoise, Input.prepos.xz * CITY_LIGHTS_TILING ).rgb;
-			float ms98CityGlow = max( vNightFactor, 0.26f );
-			vOut += CityLights * float3( 1.30f, 0.84f, 0.40f ) * CITY_LIGHTS_INTENSITY * CityLightsMask * ms98CityGlow;
+			// MS98 map look: seen from high up the lights use a wider pattern, so streets and suburbs stay visible instead of melting into blobs
+			float ms98High = cam_distance( 160.0f, 420.0f );
+			float3 CityLights = lerp( tex2D( CityLightsAndSnowNoise, Input.prepos.xz * CITY_LIGHTS_TILING ).rgb,
+				tex2D( CityLightsAndSnowNoise, Input.prepos.xz * CITY_LIGHTS_TILING / 6.00f ).rgb, ms98High );
+			CityLights = pow( max( CityLights, 0.0001f ), 1.50f );
+			vOut += CityLights * float3( 1.0000f, 0.8600f, 0.5000f ) * CITY_LIGHTS_INTENSITY * CityLightsMask * max( vNightFactor, 0.30f );
 		#endif
 
 			float3 vFOW = ApplyFOW( vOut, ShadowMap, Input.vScreenCoord );
@@ -408,6 +418,14 @@ PixelShader =
 			
 			vOut = DayNightWithBlend( vOut, vGlobeNormal, lerp(BORDER_NIGHT_DESATURATION_MAX, 1.0f, vBloomAlpha) );
 			
+			// MS98 map look: fine scanlines, darker corners and a little grain, on the map only (units and interface stay clean)
+			float2 ms98Edge = ( Input.vScreenCoord.xy / Input.vScreenCoord.w ) * 2.0f - 1.0f;
+			vOut *= 1.0f - 0.460f * saturate( dot( ms98Edge * ms98Edge, float2( 0.6f, 0.6f ) ) - 0.15f );
+		#ifdef PDX_DIRECTX_11
+			float2 ms98Dot = floor( Input.position.xy );
+			vOut *= 1.0f - 0.100f * step( 0.6f, frac( ms98Dot.y / 3.0f ) );
+			vOut *= 1.0f + 0.070f * ( frac( sin( dot( ms98Dot, float2( 12.9898f, 78.233f ) ) ) * 43758.5453f ) - 0.5f );
+		#endif
 			DebugReturn(vOut, lightingProperties, fShadowTerm);
 
 		#ifdef LOW_END_GFX

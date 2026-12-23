@@ -267,4 +267,103 @@ ms98_vin_governance_category = {
 			}
 		}
 	}
+
+	# --- 二阶段 V4 解锁：战鼓隆隆 35天循环倒计时任务 ---
+	ms98_vin_war_drums_mission = {
+		icon = generic_ignite_civil_war
+		allowed = { original_tag = VIN }
+		activation = { always = no }
+		available = {
+			OR = {
+				NOT = { has_war_with = PRC }
+				has_country_flag = ms98_vin_war_drums_stopped
+			}
+		}
+		is_good = no
+		days_mission_timeout = 35
+
+		timeout_effect = {
+			# 确保存在亚洲金融风暴的余波动态精神以便结算
+			if = {
+				limit = {
+					NOT = { has_dynamic_modifier = { modifier = ms98_vin_afc_aftermath_dm } }
+				}
+				if = {
+					limit = { has_dynamic_modifier = { modifier = ms98_vin_afc_dm } }
+					remove_dynamic_modifier = { modifier = ms98_vin_afc_dm }
+				}
+				add_dynamic_modifier = { modifier = ms98_vin_afc_aftermath_dm }
+			}
+
+			# 根据 V6（静坐战）/ 默认 / V7（战时体制）结算经济冲击
+			if = {
+				limit = { has_country_flag = ms98_vin_phoney_war }
+				custom_effect_tooltip = ms98_vin_war_drums_phoney_tt
+				add_to_variable = { ms98_vin_afca_cg = 0.025 }
+				add_to_variable = { ms98_vin_afca_stab = -0.025 }
+				add_to_variable = { ms98_vin_afca_spd = -0.025 }
+			}
+			else_if = {
+				limit = { has_country_flag = ms98_vin_total_war_mode }
+				custom_effect_tooltip = ms98_vin_war_drums_total_tt
+				add_to_variable = { ms98_vin_afca_cg = 0.10 }
+				add_to_variable = { ms98_vin_afca_stab = -0.10 }
+				add_to_variable = { ms98_vin_afca_spd = -0.10 }
+				random_owned_controlled_state = {
+					limit = { industrial_complex > 0 }
+					remove_building = { type = industrial_complex level = 1 }
+					add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+				}
+				random_owned_controlled_state = {
+					limit = { industrial_complex > 0 }
+					remove_building = { type = industrial_complex level = 1 }
+					add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+				}
+			}
+			else = {
+				custom_effect_tooltip = ms98_vin_war_drums_normal_tt
+				add_to_variable = { ms98_vin_afca_cg = 0.05 }
+				add_to_variable = { ms98_vin_afca_stab = -0.05 }
+				add_to_variable = { ms98_vin_afca_spd = -0.05 }
+			}
+
+			# 无心恋战的军队 -5% 攻击，战争支持度 -5%
+			if = {
+				limit = { has_dynamic_modifier = { modifier = ms98_vin_unwilling_army_dm } }
+				custom_effect_tooltip = ms98_vin_unwilling_army_worsen_tt
+				add_to_variable = { ms98_vin_unwilling_atk = -0.05 }
+				clamp_variable = { var = ms98_vin_unwilling_atk min = -0.50 max = 0.0 }
+			}
+			add_war_support = -0.05
+			add_to_variable = { ms98_vin_war_drums_count = 1 }
+
+			# 终止条件：战争支持度过低（<= 20%）或无战果下满 4 轮，自动完成 V17 与中国的正式停战
+			if = {
+				limit = {
+					has_war_with = PRC
+					OR = {
+						has_war_support < 0.21
+						AND = {
+							check_variable = { var = ms98_vin_war_drums_count value = 4 compare = greater_than_or_equals }
+							NOT = { has_country_flag = ms98_vin_last_gamble_won }
+							NOT = { controls_state = 325 }
+							NOT = { controls_state = 599 }
+						}
+					}
+				}
+				set_country_flag = ms98_vin_war_drums_stopped
+				if = {
+					limit = { NOT = { has_completed_focus = VIN_ms98_w_v17 } }
+					complete_national_focus = VIN_ms98_w_v17
+				}
+			}
+			else_if = {
+				limit = {
+					has_war_with = PRC
+					NOT = { has_country_flag = ms98_vin_war_drums_stopped }
+				}
+				activate_mission = ms98_vin_war_drums_mission
+			}
+		}
+	}
 }

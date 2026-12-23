@@ -461,10 +461,15 @@ focus_tree = {
 		icon = GFX_ms98_focus_usa_fsbj_intervention
 		allow_branch = {
 			OR = {
-				has_global_flag = ms98_fsbj_act2_started
+				has_global_flag = ms98_debug_show_all_focuses
 				AND = {
+					OR = {
+					has_global_flag = ms98_fsbj_act2_started
+					AND = {
 					has_global_flag = ms98_multiplayer_mode_enabled
 					has_completed_focus = USA_ms98_uncontested_spectrum
+					}
+					}
 				}
 			}
 		}
@@ -627,7 +632,10 @@ focus_tree = {
 		id = USA_ms98_war2_who_lost_pacific
 		icon = GFX_ms98_focus_usa_fsbj_intervention
 		allow_branch = {
-			has_global_flag = ms98_war1_prc_victory
+			OR = {
+				has_global_flag = ms98_debug_show_all_focuses
+				has_global_flag = ms98_war1_prc_victory
+			}
 		}
 		x = 18
 		y = 9
@@ -959,7 +967,10 @@ focus_tree = {
 		id = USA_ms98_war2_pacific_triumph
 		icon = GFX_ms98_focus_usa_fsbj_pacific_cmd
 		allow_branch = {
-			has_global_flag = ms98_war1_prc_defeat
+			OR = {
+				has_global_flag = ms98_debug_show_all_focuses
+				has_global_flag = ms98_war1_prc_defeat
+			}
 		}
 		x = 6
 		y = 9
@@ -1288,7 +1299,10 @@ focus_tree = {
 		id = USA_ms98_war2_arsenal_awakens
 		icon = GFX_ms98_focus_usa_hyperpower_arsenal
 		allow_branch = {
-			has_global_flag = ms98_war2_started
+			OR = {
+				has_global_flag = ms98_debug_show_all_focuses
+				has_global_flag = ms98_war2_started
+			}
 		}
 		x = 12
 		y = 17
@@ -1529,7 +1543,10 @@ focus_tree = {
 		id = USA_ms98_interwar_wall_street_bailout
 		icon = GFX_ms98_focus_usa_iw_bailout
 		allow_branch = {
-			has_global_flag = ms98_war1_ended
+			OR = {
+				has_global_flag = ms98_debug_show_all_focuses
+				has_global_flag = ms98_war1_ended
+			}
 		}
 		x = 27
 		y = 9
@@ -1861,7 +1878,10 @@ focus_tree = {
 		id = USA_ms98_postnato_emergency_doctrine
 		icon = GFX_ms98_focus_usa_rma_joint_vision_2010
 		allow_branch = {
-			has_global_flag = ms98_war1_ended
+			OR = {
+				has_global_flag = ms98_debug_show_all_focuses
+				has_global_flag = ms98_war1_ended
+			}
 		}
 		x = 36
 		y = 9
@@ -2172,7 +2192,10 @@ focus_tree = {
 		id = USA_ms98_w1_pacific_perimeter_alarm
 		icon = GFX_ms98_focus_usa_fsbj_pacific_cmd
 		allow_branch = {
-			has_global_flag = ms98_w1_route_active
+			OR = {
+				has_global_flag = ms98_debug_show_all_focuses
+				has_global_flag = ms98_w1_route_active
+			}
 		}
 		x = 15
 		y = 23
@@ -2235,14 +2258,14 @@ focus_tree = {
 			if = {
 				limit = { controls_state = 629 }
 				629 = {
-					create_unit = { division = "name = \"珍珠港陆战守备第1旅\" division_template = \"北约海军陆战旅\" start_experience_factor = 0.45" owner = USA }
-					create_unit = { division = "name = \"珍珠港陆战守备第2旅\" division_template = \"北约海军陆战旅\" start_experience_factor = 0.45" owner = USA }
+					create_unit = { division = "name = \"1st Pearl Harbor Marine Garrison Brigade\" division_template = \"NATO Marine Brigade\" start_experience_factor = 0.45" owner = USA }
+					create_unit = { division = "name = \"2nd Pearl Harbor Marine Garrison Brigade\" division_template = \"NATO Marine Brigade\" start_experience_factor = 0.45" owner = USA }
 				}
 			}
 			else = {
 				capital_scope = {
-					create_unit = { division = "name = \"珍珠港陆战守备第1旅\" division_template = \"北约海军陆战旅\" start_experience_factor = 0.45" owner = USA }
-					create_unit = { division = "name = \"珍珠港陆战守备第2旅\" division_template = \"北约海军陆战旅\" start_experience_factor = 0.45" owner = USA }
+					create_unit = { division = "name = \"1st Pearl Harbor Marine Garrison Brigade\" division_template = \"NATO Marine Brigade\" start_experience_factor = 0.45" owner = USA }
+					create_unit = { division = "name = \"2nd Pearl Harbor Marine Garrison Brigade\" division_template = \"NATO Marine Brigade\" start_experience_factor = 0.45" owner = USA }
 				}
 			}
 		}
@@ -2365,12 +2388,12 @@ focus_tree = {
 			add_manpower = 600000
 			ms98_w1_ensure_usa_templates = yes
 			capital_scope = {
-				create_unit = { division = "name = \"国民警卫队第1防卫师\" division_template = \"北约步兵师\" start_experience_factor = 0.3" owner = USA }
-				create_unit = { division = "name = \"国民警卫队第2防卫师\" division_template = \"北约步兵师\" start_experience_factor = 0.3" owner = USA }
-				create_unit = { division = "name = \"国民警卫队第3防卫师\" division_template = \"北约步兵师\" start_experience_factor = 0.3" owner = USA }
-				create_unit = { division = "name = \"国民警卫队第4防卫师\" division_template = \"北约步兵师\" start_experience_factor = 0.3" owner = USA }
-				create_unit = { division = "name = \"国民警卫队第5防卫师\" division_template = \"北约步兵师\" start_experience_factor = 0.3" owner = USA }
-				create_unit = { division = "name = \"国民警卫队第6防卫师\" division_template = \"北约步兵师\" start_experience_factor = 0.3" owner = USA }
+				create_unit = { division = "name = \"1st National Guard Defense Division\" division_template = \"NATO Infantry Division\" start_experience_factor = 0.3" owner = USA }
+				create_unit = { division = "name = \"2nd National Guard Defense Division\" division_template = \"NATO Infantry Division\" start_experience_factor = 0.3" owner = USA }
+				create_unit = { division = "name = \"3rd National Guard Defense Division\" division_template = \"NATO Infantry Division\" start_experience_factor = 0.3" owner = USA }
+				create_unit = { division = "name = \"4th National Guard Defense Division\" division_template = \"NATO Infantry Division\" start_experience_factor = 0.3" owner = USA }
+				create_unit = { division = "name = \"5th National Guard Defense Division\" division_template = \"NATO Infantry Division\" start_experience_factor = 0.3" owner = USA }
+				create_unit = { division = "name = \"6th National Guard Defense Division\" division_template = \"NATO Infantry Division\" start_experience_factor = 0.3" owner = USA }
 			}
 		}
 	}
@@ -2455,10 +2478,10 @@ focus_tree = {
 			add_ideas = ms98_usa_w1_fortress_america_idea
 			ms98_w1_ensure_usa_templates = yes
 			capital_scope = {
-				create_unit = { division = "name = \"本土堡垒重装第1师\" division_template = \"北约重装机械化师\" start_experience_factor = 0.5" owner = USA }
-				create_unit = { division = "name = \"本土堡垒重装第2师\" division_template = \"北约重装机械化师\" start_experience_factor = 0.5" owner = USA }
-				create_unit = { division = "name = \"本土堡垒重装第3师\" division_template = \"北约重装机械化师\" start_experience_factor = 0.5" owner = USA }
-				create_unit = { division = "name = \"本土堡垒重装第4师\" division_template = \"北约重装机械化师\" start_experience_factor = 0.5" owner = USA }
+				create_unit = { division = "name = \"1st Homeland Fortress Heavy Division\" division_template = \"NATO Heavy Mechanized Division\" start_experience_factor = 0.5" owner = USA }
+				create_unit = { division = "name = \"2nd Homeland Fortress Heavy Division\" division_template = \"NATO Heavy Mechanized Division\" start_experience_factor = 0.5" owner = USA }
+				create_unit = { division = "name = \"3rd Homeland Fortress Heavy Division\" division_template = \"NATO Heavy Mechanized Division\" start_experience_factor = 0.5" owner = USA }
+				create_unit = { division = "name = \"4th Homeland Fortress Heavy Division\" division_template = \"NATO Heavy Mechanized Division\" start_experience_factor = 0.5" owner = USA }
 			}
 		}
 	}
@@ -2531,10 +2554,10 @@ focus_tree = {
 			add_ideas = ms98_usa_w1_militia_resistance_idea
 			ms98_w1_ensure_usa_templates = yes
 			capital_scope = {
-				create_unit = { division = "name = \"自由民兵快反第1旅\" division_template = \"北约摩托化步兵旅\" start_experience_factor = 0.3" owner = USA }
-				create_unit = { division = "name = \"自由民兵快反第2旅\" division_template = \"北约摩托化步兵旅\" start_experience_factor = 0.3" owner = USA }
-				create_unit = { division = "name = \"自由民兵快反第3旅\" division_template = \"北约摩托化步兵旅\" start_experience_factor = 0.3" owner = USA }
-				create_unit = { division = "name = \"自由民兵快反第4旅\" division_template = \"北约摩托化步兵旅\" start_experience_factor = 0.3" owner = USA }
+				create_unit = { division = "name = \"1st Liberty Militia Rapid Reaction Brigade\" division_template = \"NATO Motorized Infantry Brigade\" start_experience_factor = 0.3" owner = USA }
+				create_unit = { division = "name = \"2nd Liberty Militia Rapid Reaction Brigade\" division_template = \"NATO Motorized Infantry Brigade\" start_experience_factor = 0.3" owner = USA }
+				create_unit = { division = "name = \"3rd Liberty Militia Rapid Reaction Brigade\" division_template = \"NATO Motorized Infantry Brigade\" start_experience_factor = 0.3" owner = USA }
+				create_unit = { division = "name = \"4th Liberty Militia Rapid Reaction Brigade\" division_template = \"NATO Motorized Infantry Brigade\" start_experience_factor = 0.3" owner = USA }
 			}
 		}
 	}

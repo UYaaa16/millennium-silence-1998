@@ -12,12 +12,22 @@ focus_tree = {
 	default = no
 	continuous_focus_position = { x = 0 y = 0 }
 
+	inlay_window = {
+		id = ms98_prc_icon_preview_notice_1
+		position = { x = 420 y = 24 }
+	}
+
+	inlay_window = {
+		id = ms98_prc_icon_preview_notice_2
+		position = { x = 1290 y = 546 }
+	}
+
 	# ==========================================================‍‌‌‌​​‌​​‌​‌‌‌‌​‌‌​​‌‌‌​​‌‌‌​‌​​​‌​​​​​​​‌​​​​‌​‌​‌‌​​‌‌​​‌‌‌‌​​​​‌‌​​‌‌‌‍
 	# 第一支柱：内政法治与世纪庆典 (x = 0..4)
 	# ==========================================================
 	focus = {
 		id = PRC_ms98_1998_state_council_reform
-		icon = GFX_ms98_focus_state_council
+		icon = GFX_ms98_focus_state_council_reform
 		x = 2
 		y = 0
 		cost = 4
@@ -635,11 +645,11 @@ focus_tree = {
 			}
 			custom_effect_tooltip = PRC_ms98_disarm_500k_tt
 			delete_unit_template_and_units = {
-				division_template = "乙种步兵师"
+				division_template = "Category B Infantry Division"
 				disband = yes
 			}
 			delete_unit_template_and_units = {
-				division_template = "省军区民兵预备役师"
+				division_template = "Provincial MD Militia Reserve Division"
 				disband = yes
 			}
 			country_event = { id = ms98_story.23 }
@@ -1287,7 +1297,10 @@ focus_tree = {
 		id = PRC_ms98_intervene_myanmar
 		icon = GFX_ms98_focus_prc_myanmar_intervene
 		allow_branch = {
-			has_country_flag = ms98_prc_myanmar_branch_unlocked
+			OR = {
+				has_global_flag = ms98_debug_show_all_focuses
+				has_country_flag = ms98_prc_myanmar_branch_unlocked
+			}
 		}
 		x = 42
 		y = 0
@@ -1434,12 +1447,17 @@ focus_tree = {
 		id = PRC_ms98_fsbj_2001_red_alert
 		icon = GFX_ms98_focus_prc_fsbj_red_alert
 		allow_branch = {
-			has_global_flag = ms98_fsbj_act2_started
-			NOT = { has_global_flag = ms98_war1_ended }
-			NOT = {
+			OR = {
+				has_global_flag = ms98_debug_show_all_focuses
 				AND = {
+					has_global_flag = ms98_fsbj_act2_started
+					NOT = { has_global_flag = ms98_war1_ended }
+					NOT = {
+					AND = {
 					has_global_flag = ms98_fsbj_war_started
 					has_war = no
+					}
+					}
 				}
 			}
 		}
@@ -1812,7 +1830,10 @@ focus_tree = {
 		id = PRC_ms98_v1_blue_water_horizon
 		icon = GFX_ms98_focus_dawn_2000
 		allow_branch = {
-			has_country_flag = ms98_route_v1
+			OR = {
+				has_global_flag = ms98_debug_show_all_focuses
+				has_country_flag = ms98_route_v1
+			}
 		}
 		x = 20
 		y = 12
@@ -2261,7 +2282,10 @@ focus_tree = {
 		id = PRC_ms98_v2_yandi_eternal_torch
 		icon = GFX_ms98_focus_yandi_prog
 		allow_branch = {
-			has_country_flag = ms98_route_v2
+			OR = {
+				has_global_flag = ms98_debug_show_all_focuses
+				has_country_flag = ms98_route_v2
+			}
 		}
 		x = 20
 		y = 12
@@ -2653,7 +2677,10 @@ focus_tree = {
 		id = PRC_ms98_v3_red_banner_horizon
 		icon = GFX_ms98_focus_soe_public
 		allow_branch = {
-			has_country_flag = ms98_route_v3
+			OR = {
+				has_global_flag = ms98_debug_show_all_focuses
+				has_country_flag = ms98_route_v3
+			}
 		}
 		x = 20
 		y = 12
@@ -3103,7 +3130,10 @@ focus_tree = {
 		id = PRC_ms98_v4_no_breathing_room
 		icon = GFX_ms98_focus_north_alert
 		allow_branch = {
-			has_country_flag = ms98_route_v4
+			OR = {
+				has_global_flag = ms98_debug_show_all_focuses
+				has_country_flag = ms98_route_v4
+			}
 		}
 		x = 20
 		y = 12
@@ -3544,7 +3574,10 @@ focus_tree = {
 		id = PRC_ms98_d1_black_shield_junta
 		icon = GFX_ms98_focus_prc_fsbj_red_alert
 		allow_branch = {
-			has_country_flag = ms98_route_d1
+			OR = {
+				has_global_flag = ms98_debug_show_all_focuses
+				has_country_flag = ms98_route_d1
+			}
 		}
 		x = 20
 		y = 12
@@ -4058,7 +4091,10 @@ focus_tree = {
 		id = PRC_ms98_d2_westward_to_chongqing
 		icon = GFX_ms98_focus_west_dev
 		allow_branch = {
-			has_country_flag = ms98_route_d2
+			OR = {
+				has_global_flag = ms98_debug_show_all_focuses
+				has_country_flag = ms98_route_d2
+			}
 		}
 		x = 20
 		y = 12
@@ -4568,7 +4604,10 @@ focus_tree = {
 		id = PRC_ms98_d3_coastal_openness_pivot
 		icon = GFX_ms98_focus_soe_market
 		allow_branch = {
-			has_country_flag = ms98_route_d3
+			OR = {
+				has_global_flag = ms98_debug_show_all_focuses
+				has_country_flag = ms98_route_d3
+			}
 		}
 		x = 20
 		y = 12
@@ -4975,7 +5014,10 @@ focus_tree = {
 		id = PRC_ms98_d4_hold_western_bastion
 		icon = GFX_ms98_focus_flood_98
 		allow_branch = {
-			has_country_flag = ms98_route_d4
+			OR = {
+				has_global_flag = ms98_debug_show_all_focuses
+				has_country_flag = ms98_route_d4
+			}
 		}
 		x = 20
 		y = 12
@@ -5628,8 +5670,13 @@ focus_tree = {
 		id = PRC_ms98_d5_chongqing_war_bastion
 		icon = GFX_ms98_focus_prc_d2_mountain_arsenal
 		allow_branch = {
-			has_country_flag = ms98_prc_chongqing_resistance
-			NOT = { has_global_flag = ms98_war1_ended }
+			OR = {
+				has_global_flag = ms98_debug_show_all_focuses
+				AND = {
+					has_country_flag = ms98_prc_chongqing_resistance
+					NOT = { has_global_flag = ms98_war1_ended }
+				}
+			}
 		}
 		x = 20
 		y = 12
@@ -6062,9 +6109,9 @@ focus_tree = {
 			custom_effect_tooltip = ms98_d5_elite_mountaineers_tt
 			hidden_effect = {
 				if = {
-					limit = { NOT = { has_template = "西南精锐山地反攻师" } }
+					limit = { NOT = { has_template = "Southwest Elite Mountain Counterattack Division" } }
 					division_template = {
-						name = "西南精锐山地反攻师"
+						name = "Southwest Elite Mountain Counterattack Division"
 						is_locked = yes
 						regiments = {
 							mountaineers = { x = 0 y = 0 }
@@ -6090,7 +6137,7 @@ focus_tree = {
 					limit = { controls_state = 1037 }
 					1037 = {
 						create_unit = {
-							division = "division_template = \"西南精锐山地反攻师\" start_experience_factor = 0.60 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+							division = "division_template = \"Southwest Elite Mountain Counterattack Division\" start_experience_factor = 0.60 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
 							owner = PRC
 							allow_spawning_on_enemy_provs = no
 							count = 3
@@ -6101,7 +6148,7 @@ focus_tree = {
 					limit = { controls_state = 605 }
 					605 = {
 						create_unit = {
-							division = "division_template = \"西南精锐山地反攻师\" start_experience_factor = 0.60 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+							division = "division_template = \"Southwest Elite Mountain Counterattack Division\" start_experience_factor = 0.60 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
 							owner = PRC
 							allow_spawning_on_enemy_provs = no
 							count = 3
@@ -6256,7 +6303,10 @@ focus_tree = {
 		id = PRC_ms98_war2_grand_mobilization
 		icon = GFX_ms98_focus_prc_fsbj_red_alert
 		allow_branch = {
-			has_global_flag = ms98_war2_started
+			OR = {
+				has_global_flag = ms98_debug_show_all_focuses
+				has_global_flag = ms98_war2_started
+			}
 		}
 		x = 20
 		y = 23
@@ -6680,7 +6730,10 @@ focus_tree = {
 		id = PRC_ms98_interwar_emergency_relief
 		icon = GFX_ms98_focus_prc_iw_relief
 		allow_branch = {
-			has_global_flag = ms98_war1_ended
+			OR = {
+				has_global_flag = ms98_debug_show_all_focuses
+				has_global_flag = ms98_war1_ended
+			}
 		}
 		x = 33
 		y = 12
@@ -7529,7 +7582,10 @@ focus_tree = {
 		id = PRC_ms98_iw_mil_generational_leap
 		icon = GFX_ms98_focus_full_spectrum
 		allow_branch = {
-			has_global_flag = ms98_war1_ended
+			OR = {
+				has_global_flag = ms98_debug_show_all_focuses
+				has_global_flag = ms98_war1_ended
+			}
 		}
 		x = 3
 		y = 12
@@ -7557,7 +7613,7 @@ focus_tree = {
 
 	focus = {
 		id = PRC_ms98_iw_mil_j10_j11b_fleet
-		icon = GFX_ms98_focus_j11_air
+		icon = GFX_ms98_focus_j10_fleet
 		prerequisite = { focus = PRC_ms98_iw_mil_generational_leap }
 		x = 0
 		y = 13
@@ -7860,7 +7916,10 @@ focus_tree = {
 		id = PRC_ms98_iw_dom_postwar_charter
 		icon = GFX_ms98_focus_prc_iw_relief
 		allow_branch = {
-			has_global_flag = ms98_war1_ended
+			OR = {
+				has_global_flag = ms98_debug_show_all_focuses
+				has_global_flag = ms98_war1_ended
+			}
 		}
 		x = 10
 		y = 12
@@ -8133,7 +8192,10 @@ focus_tree = {
 		id = PRC_ms98_iw_dip_postwar_grand_strategy
 		icon = GFX_ms98_focus_parade_50
 		allow_branch = {
-			has_global_flag = ms98_war1_ended
+			OR = {
+				has_global_flag = ms98_debug_show_all_focuses
+				has_global_flag = ms98_war1_ended
+			}
 		}
 		x = 42
 		y = 12
@@ -8667,7 +8729,10 @@ focus_tree = {
 		id = PRC_ms98_postwar2_pax_sinica_charter
 		icon = GFX_ms98_focus_parade_50
 		allow_branch = {
-			has_global_flag = ms98_war2_ended
+			OR = {
+				has_global_flag = ms98_debug_show_all_focuses
+				has_global_flag = ms98_war2_ended
+			}
 		}
 		x = 20
 		y = 30
@@ -8975,7 +9040,10 @@ focus_tree = {
 		id = PRC_ms98_w1_pacific_red_horizon
 		icon = GFX_ms98_focus_prc_fsbj_red_alert
 		allow_branch = {
-			has_global_flag = ms98_w1_route_active
+			OR = {
+				has_global_flag = ms98_debug_show_all_focuses
+				has_global_flag = ms98_w1_route_active
+			}
 		}
 		x = 20
 		y = 36
@@ -9081,14 +9149,14 @@ focus_tree = {
 			if = {
 				limit = { controls_state = 632 }
 				632 = {
-					create_unit = { division = "name = \"威克岛先锋陆战旅\" division_template = \"海军陆战旅\" start_experience_factor = 0.55" owner = PRC }
-					create_unit = { division = "name = \"中太平洋突击陆战旅\" division_template = \"海军陆战旅\" start_experience_factor = 0.55" owner = PRC }
+					create_unit = { division = "name = \"Wake Island Vanguard Marine Brigade\" division_template = \"Marine Brigade\" start_experience_factor = 0.55" owner = PRC }
+					create_unit = { division = "name = \"Central Pacific Marine Assault Brigade\" division_template = \"Marine Brigade\" start_experience_factor = 0.55" owner = PRC }
 				}
 			}
 			else = {
 				capital_scope = {
-					create_unit = { division = "name = \"威克岛先锋陆战旅\" division_template = \"海军陆战旅\" start_experience_factor = 0.55" owner = PRC }
-					create_unit = { division = "name = \"中太平洋突击陆战旅\" division_template = \"海军陆战旅\" start_experience_factor = 0.55" owner = PRC }
+					create_unit = { division = "name = \"Wake Island Vanguard Marine Brigade\" division_template = \"Marine Brigade\" start_experience_factor = 0.55" owner = PRC }
+					create_unit = { division = "name = \"Central Pacific Marine Assault Brigade\" division_template = \"Marine Brigade\" start_experience_factor = 0.55" owner = PRC }
 				}
 			}
 		}
@@ -9244,10 +9312,10 @@ focus_tree = {
 			add_ideas = ms98_prc_w1_heavy_amphibious_idea
 			ms98_w1_ensure_prc_templates = yes
 			capital_scope = {
-				create_unit = { division = "name = \"远洋重型登陆第1旅\" division_template = \"海军陆战旅\" start_experience_factor = 0.6" owner = PRC }
-				create_unit = { division = "name = \"远洋重型登陆第2旅\" division_template = \"海军陆战旅\" start_experience_factor = 0.6" owner = PRC }
-				create_unit = { division = "name = \"远洋重型登陆第3旅\" division_template = \"海军陆战旅\" start_experience_factor = 0.6" owner = PRC }
-				create_unit = { division = "name = \"远洋重型登陆第4旅\" division_template = \"海军陆战旅\" start_experience_factor = 0.6" owner = PRC }
+				create_unit = { division = "name = \"1st Ocean Heavy Amphibious Brigade\" division_template = \"Marine Brigade\" start_experience_factor = 0.6" owner = PRC }
+				create_unit = { division = "name = \"2nd Ocean Heavy Amphibious Brigade\" division_template = \"Marine Brigade\" start_experience_factor = 0.6" owner = PRC }
+				create_unit = { division = "name = \"3rd Ocean Heavy Amphibious Brigade\" division_template = \"Marine Brigade\" start_experience_factor = 0.6" owner = PRC }
+				create_unit = { division = "name = \"4th Ocean Heavy Amphibious Brigade\" division_template = \"Marine Brigade\" start_experience_factor = 0.6" owner = PRC }
 			}
 		}
 	}
@@ -9296,10 +9364,10 @@ focus_tree = {
 			add_ideas = ms98_prc_w1_airborne_decapitation_idea
 			ms98_w1_ensure_prc_templates = yes
 			capital_scope = {
-				create_unit = { division = "name = \"跨洋空降突击第1师\" division_template = \"空降兵师\" start_experience_factor = 0.6" owner = PRC }
-				create_unit = { division = "name = \"跨洋空降突击第2师\" division_template = \"空降兵师\" start_experience_factor = 0.6" owner = PRC }
-				create_unit = { division = "name = \"跨洋空降突击第3师\" division_template = \"空降兵师\" start_experience_factor = 0.6" owner = PRC }
-				create_unit = { division = "name = \"跨洋空降突击第4师\" division_template = \"空降兵师\" start_experience_factor = 0.6" owner = PRC }
+				create_unit = { division = "name = \"1st Transoceanic Airborne Assault Division\" division_template = \"Airborne Division\" start_experience_factor = 0.6" owner = PRC }
+				create_unit = { division = "name = \"2nd Transoceanic Airborne Assault Division\" division_template = \"Airborne Division\" start_experience_factor = 0.6" owner = PRC }
+				create_unit = { division = "name = \"3rd Transoceanic Airborne Assault Division\" division_template = \"Airborne Division\" start_experience_factor = 0.6" owner = PRC }
+				create_unit = { division = "name = \"4th Transoceanic Airborne Assault Division\" division_template = \"Airborne Division\" start_experience_factor = 0.6" owner = PRC }
 			}
 		}
 	}
@@ -9435,30 +9503,30 @@ focus_tree = {
 				378 = {
 					add_building_construction = { type = naval_base province = 9671 level = 4 instant_build = yes }
 					add_building_construction = { type = infrastructure level = 2 instant_build = yes }
-					create_unit = { division = "name = \"美西集团军重装第1师\" division_template = \"重装机械化师\" start_experience_factor = 0.55" owner = PRC }
-					create_unit = { division = "name = \"美西集团军重装第2师\" division_template = \"重装机械化师\" start_experience_factor = 0.55" owner = PRC }
-					create_unit = { division = "name = \"美西集团军重装第3师\" division_template = \"重装机械化师\" start_experience_factor = 0.55" owner = PRC }
-					create_unit = { division = "name = \"美西集团军重装第4师\" division_template = \"重装机械化师\" start_experience_factor = 0.55" owner = PRC }
+					create_unit = { division = "name = \"1st Heavy Division, West Coast Group Army\" division_template = \"Heavy Mechanized Division\" start_experience_factor = 0.55" owner = PRC }
+					create_unit = { division = "name = \"2nd Heavy Division, West Coast Group Army\" division_template = \"Heavy Mechanized Division\" start_experience_factor = 0.55" owner = PRC }
+					create_unit = { division = "name = \"3rd Heavy Division, West Coast Group Army\" division_template = \"Heavy Mechanized Division\" start_experience_factor = 0.55" owner = PRC }
+					create_unit = { division = "name = \"4th Heavy Division, West Coast Group Army\" division_template = \"Heavy Mechanized Division\" start_experience_factor = 0.55" owner = PRC }
 				}
 			}
 			else_if = {
 				limit = { 385 = { controller = { OR = { tag = PRC is_in_faction_with = PRC } } } }
 				385 = {
 					add_building_construction = { type = naval_base province = 12211 level = 4 instant_build = yes }
-					create_unit = { division = "name = \"美西集团军重装第1师\" division_template = \"重装机械化师\" start_experience_factor = 0.55" owner = PRC }
-					create_unit = { division = "name = \"美西集团军重装第2师\" division_template = \"重装机械化师\" start_experience_factor = 0.55" owner = PRC }
-					create_unit = { division = "name = \"美西集团军重装第3师\" division_template = \"重装机械化师\" start_experience_factor = 0.55" owner = PRC }
-					create_unit = { division = "name = \"美西集团军重装第4师\" division_template = \"重装机械化师\" start_experience_factor = 0.55" owner = PRC }
+					create_unit = { division = "name = \"1st Heavy Division, West Coast Group Army\" division_template = \"Heavy Mechanized Division\" start_experience_factor = 0.55" owner = PRC }
+					create_unit = { division = "name = \"2nd Heavy Division, West Coast Group Army\" division_template = \"Heavy Mechanized Division\" start_experience_factor = 0.55" owner = PRC }
+					create_unit = { division = "name = \"3rd Heavy Division, West Coast Group Army\" division_template = \"Heavy Mechanized Division\" start_experience_factor = 0.55" owner = PRC }
+					create_unit = { division = "name = \"4th Heavy Division, West Coast Group Army\" division_template = \"Heavy Mechanized Division\" start_experience_factor = 0.55" owner = PRC }
 				}
 			}
 			else_if = {
 				limit = { 386 = { controller = { OR = { tag = PRC is_in_faction_with = PRC } } } }
 				386 = {
 					add_building_construction = { type = naval_base province = 7315 level = 4 instant_build = yes }
-					create_unit = { division = "name = \"美西集团军重装第1师\" division_template = \"重装机械化师\" start_experience_factor = 0.55" owner = PRC }
-					create_unit = { division = "name = \"美西集团军重装第2师\" division_template = \"重装机械化师\" start_experience_factor = 0.55" owner = PRC }
-					create_unit = { division = "name = \"美西集团军重装第3师\" division_template = \"重装机械化师\" start_experience_factor = 0.55" owner = PRC }
-					create_unit = { division = "name = \"美西集团军重装第4师\" division_template = \"重装机械化师\" start_experience_factor = 0.55" owner = PRC }
+					create_unit = { division = "name = \"1st Heavy Division, West Coast Group Army\" division_template = \"Heavy Mechanized Division\" start_experience_factor = 0.55" owner = PRC }
+					create_unit = { division = "name = \"2nd Heavy Division, West Coast Group Army\" division_template = \"Heavy Mechanized Division\" start_experience_factor = 0.55" owner = PRC }
+					create_unit = { division = "name = \"3rd Heavy Division, West Coast Group Army\" division_template = \"Heavy Mechanized Division\" start_experience_factor = 0.55" owner = PRC }
+					create_unit = { division = "name = \"4th Heavy Division, West Coast Group Army\" division_template = \"Heavy Mechanized Division\" start_experience_factor = 0.55" owner = PRC }
 				}
 			}
 		}

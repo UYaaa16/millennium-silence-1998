@@ -21,6 +21,20 @@ on_actions = {
 						NOT = { has_global_flag = ms98_war1_ended }
 					}
 					add_to_variable = { var = ms98_prc_pw_war_days value = 1 }
+					if = {
+						limit = { has_war_with = USA }
+						set_country_flag = ms98_prc_first_war_vs_usa
+					}
+				}
+				# 2001 年之前与美国无关的小战争结束：只把计数归零，不算「一战已结束」，否则 2001 年主线会被永久锁死
+				else_if = {
+					limit = {
+						NOT = { has_global_flag = ms98_fsbj_war_started }
+						NOT = { has_global_flag = ms98_war1_ended }
+						NOT = { has_country_flag = ms98_prc_first_war_vs_usa }
+					}
+					clr_country_flag = ms98_prc_first_war_started
+					set_variable = { var = ms98_prc_pw_war_days value = 0 }
 				}
 				else = {
 					set_country_flag = ms98_prc_first_war_finished

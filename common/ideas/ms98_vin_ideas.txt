@@ -92,5 +92,77 @@ ideas = {
 				research_speed_factor = 0.04
 			}
 		}
+
+		# ======================================================================
+		# 二阶段全频带战时民族精神 (Stage 2 War-Time Spirits)
+		# ======================================================================
+
+		# V1 选项1：不情愿的参战者 (-70%攻防，+100%核心攻防，AI进攻倾向-10%，AI防御倾向+50%)
+		ms98_vin_reluctant_belligerent_idea = {
+			picture = ms98_vin_peasant_unrest_1
+			removal_cost = -1
+			modifier = {
+				army_attack_factor = -0.70
+				army_defence_factor = -0.70
+				army_core_attack_factor = 1.00
+				army_core_defence_factor = 1.00
+				ai_focus_aggressive_factor = -0.10
+				ai_focus_defense_factor = 0.50
+			}
+		}
+
+		# V4：混乱的动员 (-30%适役人口系数，-70%动员速度；由 V5 移除)
+		ms98_vin_chaotic_mobilization_idea = {
+			picture = ms98_vin_central_highlands_unrest_1
+			removal_cost = -1
+			modifier = {
+				conscription_factor = -0.30
+				mobilization_speed = -0.70
+			}
+		}
+
+		# V14 进行中：进攻！进攻！ (+50%攻击，+1000 AI进攻，-1000 AI防御，+5%损耗/人员损失)
+		ms98_vin_attack_attack_idea = {
+			picture = ms98_vin_army_business_idea
+			removal_cost = -1
+			modifier = {
+				army_attack_factor = 0.50
+				attrition = 0.05
+				experience_loss_factor = 0.05
+				ai_focus_aggressive_factor = 10.0
+				ai_focus_defense_factor = -10.0
+			}
+		}
+
+		# V14 占领云南或广西后：胜利就在眼前 (+10%攻击，+50%防御，+5%移速，+50% AI防御)
+		ms98_vin_victory_in_sight_idea = {
+			picture = ms98_vin_bta_spirit_idea
+			removal_cost = -1
+			modifier = {
+				army_attack_factor = 0.10
+				army_defence_factor = 0.50
+				army_speed_factor = 0.05
+				ai_focus_defense_factor = 0.50
+			}
+		}
+
+		# V17 中国拒绝停战：被拒绝的和平 (-50%投降界限)
+		ms98_vin_rejected_peace_idea = {
+			picture = ms98_vin_jackson_vanik_idea
+			removal_cost = -1
+			modifier = {
+				surrender_limit = -0.50
+			}
+		}
+
+		# V17 中国拒绝停战：垂死挣扎 (+15%核心领土攻防)
+		ms98_vin_desperate_struggle_idea = {
+			picture = ms98_vin_central_highlands_unrest_2
+			removal_cost = -1
+			modifier = {
+				army_core_attack_factor = 0.15
+				army_core_defence_factor = 0.15
+			}
+		}
 	}
 }

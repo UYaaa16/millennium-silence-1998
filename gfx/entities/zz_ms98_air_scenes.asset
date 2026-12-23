@@ -1,0 +1,348 @@
+# MS98: air combat with missiles, flares and burning aircraft; ground attack with guided weapons. Written by .dev/mdl/py/air_scene.py
+
+entity = {
+	name = "fighter_1_vs_fighter_1_entity"
+	pdxmesh = "ms98_sc_1v1_mesh"
+	state = { name = "pass" animation = "pass"
+		event = { time = 1.471 node = "m1" particle = "ms98_msl_motor_18_particle" keep_particle = yes sound = { soundeffect = "ms98_missile_launch" } }
+		event = { time = 1.471 node = "m1" particle = "ms98_msl_launch_particle" keep_particle = yes }
+		event = { time = 1.591 node = "h_fighter2" particle = "ms98_flares_particle" keep_particle = yes sound = { soundeffect = "ms98_flares" } }
+		event = { time = 2.367 node = "g1" particle = "ms98_air_burst_small_particle" keep_particle = yes sound = { soundeffect = "ms98_air_burst" } }
+		event = { time = 5.704 node = "m2" particle = "ms98_msl_motor_36_particle" keep_particle = yes sound = { soundeffect = "ms98_missile_launch" } }
+		event = { time = 5.704 node = "m2" particle = "ms98_msl_launch_particle" keep_particle = yes }
+		event = { time = 6.400 node = "h_fighter2" particle = "ms98_flares_particle" keep_particle = yes sound = { soundeffect = "ms98_flares" } }
+		event = { time = 7.400 node = "g2" particle = "ms98_air_burst_small_particle" keep_particle = yes sound = { soundeffect = "ms98_air_burst" } }
+	}
+	state = { name = "success" animation = "success"
+		event = { time = 1.165 node = "m1" particle = "ms98_msl_motor_18_particle" keep_particle = yes sound = { soundeffect = "ms98_missile_launch" } }
+		event = { time = 1.165 node = "m1" particle = "ms98_msl_launch_particle" keep_particle = yes }
+		event = { time = 1.285 node = "h_fighter2" particle = "ms98_flares_particle" keep_particle = yes sound = { soundeffect = "ms98_flares" } }
+		event = { time = 2.156 node = "g3" particle = "ms98_air_burst_small_particle" keep_particle = yes sound = { soundeffect = "ms98_air_burst" } }
+		event = { time = 7.765 node = "m2" particle = "ms98_msl_motor_18_particle" keep_particle = yes sound = { soundeffect = "ms98_missile_launch" } }
+		event = { time = 7.765 node = "m2" particle = "ms98_msl_launch_particle" keep_particle = yes }
+		event = { time = 7.885 node = "h_fighter2" particle = "ms98_flares_particle" keep_particle = yes sound = { soundeffect = "ms98_flares" } }
+		event = { time = 8.523 id = d_crash }
+	}
+	state = { name = "fail" animation = "fail"
+		event = { time = 0.963 node = "m1" particle = "ms98_msl_motor_26_particle" keep_particle = yes sound = { soundeffect = "ms98_missile_launch" } }
+		event = { time = 0.963 node = "m1" particle = "ms98_msl_launch_particle" keep_particle = yes }
+		event = { time = 1.150 node = "h_fighter2" particle = "ms98_flares_particle" keep_particle = yes sound = { soundeffect = "ms98_flares" } }
+		event = { time = 2.150 node = "g4" particle = "ms98_air_burst_small_particle" keep_particle = yes sound = { soundeffect = "ms98_air_burst" } }
+		event = { time = 5.295 node = "m2" particle = "ms98_msl_motor_36_particle" keep_particle = yes sound = { soundeffect = "ms98_missile_launch" } }
+		event = { time = 5.295 node = "m2" particle = "ms98_msl_launch_particle" keep_particle = yes }
+		event = { time = 6.011 node = "h_fighter1" particle = "ms98_flares_particle" keep_particle = yes sound = { soundeffect = "ms98_flares" } }
+		event = { time = 7.011 id = a_crash }
+	}
+}
+
+entity = {
+	name = "fighter_3_vs_fighter_3_entity"
+	pdxmesh = "ms98_sc_3v3_mesh"
+	state = { name = "pass" animation = "pass"
+		event = { time = 0.471 node = "m1" particle = "ms98_msl_motor_12_particle" keep_particle = yes sound = { soundeffect = "ms98_missile_launch" } }
+		event = { time = 0.471 node = "m1" particle = "ms98_msl_launch_particle" keep_particle = yes }
+		event = { time = 0.591 node = "h_defender_2" particle = "ms98_flares_particle" keep_particle = yes sound = { soundeffect = "ms98_flares" } }
+		event = { time = 0.700 id = a_2_fire }
+		event = { time = 0.837 node = "m3" particle = "ms98_msl_motor_8_particle" keep_particle = yes sound = { soundeffect = "ms98_missile_launch" } }
+		event = { time = 0.837 node = "m3" particle = "ms98_msl_launch_particle" keep_particle = yes }
+		event = { time = 0.957 node = "h_fighter_2" particle = "ms98_flares_particle" keep_particle = yes sound = { soundeffect = "ms98_flares" } }
+		event = { time = 0.971 node = "m2" particle = "ms98_msl_motor_8_particle" keep_particle = yes sound = { soundeffect = "ms98_missile_launch" } }
+		event = { time = 0.971 node = "m2" particle = "ms98_msl_launch_particle" keep_particle = yes }
+		event = { time = 1.040 id = a_2_idle }
+		event = { time = 1.091 node = "h_defender_1" particle = "ms98_flares_particle" keep_particle = yes sound = { soundeffect = "ms98_flares" } }
+		event = { time = 1.133 node = "g1" particle = "ms98_air_burst_small_particle" keep_particle = yes sound = { soundeffect = "ms98_air_burst" } }
+		event = { time = 1.233 node = "g3" particle = "ms98_air_burst_small_particle" keep_particle = yes sound = { soundeffect = "ms98_air_burst" } }
+		event = { time = 1.333 node = "g2" particle = "ms98_air_burst_small_particle" keep_particle = yes sound = { soundeffect = "ms98_air_burst" } }
+		event = { time = 3.637 node = "m5" particle = "ms98_msl_motor_18_particle" keep_particle = yes sound = { soundeffect = "ms98_missile_launch" } }
+		event = { time = 3.637 node = "m5" particle = "ms98_msl_launch_particle" keep_particle = yes }
+		event = { time = 3.737 node = "m4" particle = "ms98_msl_motor_26_particle" keep_particle = yes sound = { soundeffect = "ms98_missile_launch" } }
+		event = { time = 3.737 node = "m4" particle = "ms98_msl_launch_particle" keep_particle = yes }
+		event = { time = 3.757 node = "h_defender_3" particle = "ms98_flares_particle" keep_particle = yes sound = { soundeffect = "ms98_flares" } }
+		event = { time = 4.200 node = "h_defender_1" particle = "ms98_flares_particle" keep_particle = yes sound = { soundeffect = "ms98_flares" } }
+		event = { time = 4.700 node = "g5" particle = "ms98_air_burst_small_particle" keep_particle = yes sound = { soundeffect = "ms98_air_burst" } }
+		event = { time = 5.200 node = "g4" particle = "ms98_air_burst_small_particle" keep_particle = yes sound = { soundeffect = "ms98_air_burst" } }
+		event = { time = 5.337 node = "m6" particle = "ms98_msl_motor_8_particle" keep_particle = yes sound = { soundeffect = "ms98_missile_launch" } }
+		event = { time = 5.337 node = "m6" particle = "ms98_msl_launch_particle" keep_particle = yes }
+		event = { time = 5.457 node = "h_fighter_1" particle = "ms98_flares_particle" keep_particle = yes sound = { soundeffect = "ms98_flares" } }
+		event = { time = 5.800 node = "g6" particle = "ms98_air_burst_small_particle" keep_particle = yes sound = { soundeffect = "ms98_air_burst" } }
+	}
+	state = { name = "success" animation = "success"
+		event = { time = 0.602 node = "m3" particle = "ms98_msl_motor_12_particle" keep_particle = yes sound = { soundeffect = "ms98_missile_launch" } }
+		event = { time = 0.602 node = "m3" particle = "ms98_msl_launch_particle" keep_particle = yes }
+		event = { time = 0.635 node = "m1" particle = "ms98_msl_motor_8_particle" keep_particle = yes sound = { soundeffect = "ms98_missile_launch" } }
+		event = { time = 0.635 node = "m1" particle = "ms98_msl_launch_particle" keep_particle = yes }
+		event = { time = 0.700 id = a_2_fire }
+		event = { time = 0.722 node = "h_fighter_2" particle = "ms98_flares_particle" keep_particle = yes sound = { soundeffect = "ms98_flares" } }
+		event = { time = 0.755 node = "h_defender_3" particle = "ms98_flares_particle" keep_particle = yes sound = { soundeffect = "ms98_flares" } }
+		event = { time = 0.768 node = "m2" particle = "ms98_msl_motor_8_particle" keep_particle = yes sound = { soundeffect = "ms98_missile_launch" } }
+		event = { time = 0.768 node = "m2" particle = "ms98_msl_launch_particle" keep_particle = yes }
+		event = { time = 0.888 node = "h_defender_1" particle = "ms98_flares_particle" keep_particle = yes sound = { soundeffect = "ms98_flares" } }
+		event = { time = 1.029 id = d_3_crash }
+		event = { time = 1.040 id = a_2_idle }
+		event = { time = 1.162 node = "g8" particle = "ms98_air_burst_small_particle" keep_particle = yes sound = { soundeffect = "ms98_air_burst" } }
+		event = { time = 1.261 node = "g7" particle = "ms98_air_burst_small_particle" keep_particle = yes sound = { soundeffect = "ms98_air_burst" } }
+		event = { time = 4.652 node = "m4" particle = "ms98_msl_motor_18_particle" keep_particle = yes sound = { soundeffect = "ms98_missile_launch" } }
+		event = { time = 4.652 node = "m4" particle = "ms98_msl_launch_particle" keep_particle = yes }
+		event = { time = 4.751 node = "m5" particle = "ms98_msl_motor_18_particle" keep_particle = yes sound = { soundeffect = "ms98_missile_launch" } }
+		event = { time = 4.751 node = "m5" particle = "ms98_msl_launch_particle" keep_particle = yes }
+		event = { time = 4.772 node = "h_fighter_1" particle = "ms98_flares_particle" keep_particle = yes sound = { soundeffect = "ms98_flares" } }
+		event = { time = 4.851 node = "m6" particle = "ms98_msl_motor_12_particle" keep_particle = yes sound = { soundeffect = "ms98_missile_launch" } }
+		event = { time = 4.851 node = "m6" particle = "ms98_msl_launch_particle" keep_particle = yes }
+		event = { time = 4.871 node = "h_defender_1" particle = "ms98_flares_particle" keep_particle = yes sound = { soundeffect = "ms98_flares" } }
+		event = { time = 4.971 node = "h_defender_2" particle = "ms98_flares_particle" keep_particle = yes sound = { soundeffect = "ms98_flares" } }
+		event = { time = 5.200 id = d_2_fire }
+		event = { time = 5.411 id = a_1_crash }
+		event = { time = 5.511 id = d_1_crash }
+		event = { time = 5.540 id = d_2_idle }
+		event = { time = 5.544 id = d_2_crash }
+	}
+	state = { name = "fail" animation = "fail"
+		event = { time = 0.602 node = "m1" particle = "ms98_msl_motor_8_particle" keep_particle = yes sound = { soundeffect = "ms98_missile_launch" } }
+		event = { time = 0.602 node = "m1" particle = "ms98_msl_launch_particle" keep_particle = yes }
+		event = { time = 0.722 node = "h_fighter_1" particle = "ms98_flares_particle" keep_particle = yes sound = { soundeffect = "ms98_flares" } }
+		event = { time = 0.734 node = "m2" particle = "ms98_msl_motor_8_particle" keep_particle = yes sound = { soundeffect = "ms98_missile_launch" } }
+		event = { time = 0.734 node = "m2" particle = "ms98_msl_launch_particle" keep_particle = yes }
+		event = { time = 0.800 id = d_2_fire }
+		event = { time = 0.854 node = "h_defender_2" particle = "ms98_flares_particle" keep_particle = yes sound = { soundeffect = "ms98_flares" } }
+		event = { time = 0.996 id = a_1_crash }
+		event = { time = 1.140 id = d_2_idle }
+		event = { time = 1.162 node = "g9" particle = "ms98_air_burst_small_particle" keep_particle = yes sound = { soundeffect = "ms98_air_burst" } }
+		event = { time = 3.888 node = "m3" particle = "ms98_msl_motor_26_particle" keep_particle = yes sound = { soundeffect = "ms98_missile_launch" } }
+		event = { time = 3.888 node = "m3" particle = "ms98_msl_launch_particle" keep_particle = yes }
+		event = { time = 4.187 node = "m4" particle = "ms98_msl_motor_26_particle" keep_particle = yes sound = { soundeffect = "ms98_missile_launch" } }
+		event = { time = 4.187 node = "m4" particle = "ms98_msl_launch_particle" keep_particle = yes }
+		event = { time = 4.245 node = "h_defender_1" particle = "ms98_flares_particle" keep_particle = yes sound = { soundeffect = "ms98_flares" } }
+		event = { time = 4.544 node = "h_fighter_2" particle = "ms98_flares_particle" keep_particle = yes sound = { soundeffect = "ms98_flares" } }
+		event = { time = 5.245 id = d_1_crash }
+		event = { time = 5.544 id = a_2_crash }
+		event = { time = 5.714 node = "m5" particle = "ms98_msl_motor_8_particle" keep_particle = yes sound = { soundeffect = "ms98_missile_launch" } }
+		event = { time = 5.714 node = "m5" particle = "ms98_msl_launch_particle" keep_particle = yes }
+		event = { time = 5.834 node = "h_fighter_3" particle = "ms98_flares_particle" keep_particle = yes sound = { soundeffect = "ms98_flares" } }
+		event = { time = 6.175 id = a_3_crash }
+	}
+}
+
+entity = {
+	name = "fighter_1_vs_bomber_1_entity"
+	pdxmesh = "ms98_sc_1vb_mesh"
+	state = { name = "pass" animation = "pass"
+		event = { time = 0.692 node = "m1" particle = "ms98_msl_motor_18_particle" keep_particle = yes sound = { soundeffect = "ms98_missile_launch" } }
+		event = { time = 0.692 node = "m1" particle = "ms98_msl_launch_particle" keep_particle = yes }
+		event = { time = 0.812 node = "h_bomber" particle = "ms98_flares_particle" keep_particle = yes sound = { soundeffect = "ms98_flares" } }
+		event = { time = 1.539 node = "g1" particle = "ms98_air_burst_small_particle" keep_particle = yes sound = { soundeffect = "ms98_air_burst" } }
+		event = { time = 1.575 node = "m2" particle = "ms98_msl_motor_8_particle" keep_particle = yes sound = { soundeffect = "ms98_missile_launch" } }
+		event = { time = 1.575 node = "m2" particle = "ms98_msl_launch_particle" keep_particle = yes }
+		event = { time = 2.063 node = "g2" particle = "ms98_air_burst_small_particle" keep_particle = yes sound = { soundeffect = "ms98_air_burst" } }
+		event = { time = 2.979 node = "g3" particle = "ms98_bomb_hit_particle" keep_particle = yes sound = { soundeffect = "ms98_bomb_hit" } }
+		event = { time = 3.110 node = "g4" particle = "ms98_bomb_hit_particle" keep_particle = yes sound = { soundeffect = "ms98_bomb_hit" } }
+	}
+	state = { name = "success" animation = "success"
+		event = { time = 0.995 node = "m1" particle = "ms98_msl_motor_12_particle" keep_particle = yes sound = { soundeffect = "ms98_missile_launch" } }
+		event = { time = 0.995 node = "m1" particle = "ms98_msl_launch_particle" keep_particle = yes }
+		event = { time = 1.115 node = "h_bomber" particle = "ms98_flares_particle" keep_particle = yes sound = { soundeffect = "ms98_flares" } }
+		event = { time = 1.685 node = "h_bomber" particle = "ms98_air_burst_particle" keep_particle = yes sound = { soundeffect = "ms98_air_burst" } }
+		event = { time = 1.720 node = "h_bomber" particle = "ms98_burn_particle" keep_particle = yes }
+		event = { time = 1.986 node = "m2" particle = "ms98_msl_motor_8_particle" keep_particle = yes sound = { soundeffect = "ms98_missile_launch" } }
+		event = { time = 1.986 node = "m2" particle = "ms98_msl_launch_particle" keep_particle = yes }
+		event = { time = 2.412 id = d_crash }
+	}
+}
+
+entity = {
+	name = "fighter_1_vs_transport_1_entity"
+	pdxmesh = "ms98_sc_1vt_mesh"
+	state = { name = "pass" animation = "pass"
+		event = { time = 0.692 node = "m1" particle = "ms98_msl_motor_18_particle" keep_particle = yes sound = { soundeffect = "ms98_missile_launch" } }
+		event = { time = 0.692 node = "m1" particle = "ms98_msl_launch_particle" keep_particle = yes }
+		event = { time = 0.812 node = "h_bomber" particle = "ms98_flares_particle" keep_particle = yes sound = { soundeffect = "ms98_flares" } }
+		event = { time = 1.539 node = "g1" particle = "ms98_air_burst_small_particle" keep_particle = yes sound = { soundeffect = "ms98_air_burst" } }
+		event = { time = 1.575 node = "m2" particle = "ms98_msl_motor_8_particle" keep_particle = yes sound = { soundeffect = "ms98_missile_launch" } }
+		event = { time = 1.575 node = "m2" particle = "ms98_msl_launch_particle" keep_particle = yes }
+		event = { time = 1.695 node = "h_bomber" particle = "ms98_flares_particle" keep_particle = yes sound = { soundeffect = "ms98_flares" } }
+		event = { time = 2.063 node = "g2" particle = "ms98_air_burst_small_particle" keep_particle = yes sound = { soundeffect = "ms98_air_burst" } }
+	}
+	state = { name = "success" animation = "success"
+		event = { time = 0.995 node = "m1" particle = "ms98_msl_motor_12_particle" keep_particle = yes sound = { soundeffect = "ms98_missile_launch" } }
+		event = { time = 0.995 node = "m1" particle = "ms98_msl_launch_particle" keep_particle = yes }
+		event = { time = 1.115 node = "h_bomber" particle = "ms98_flares_particle" keep_particle = yes sound = { soundeffect = "ms98_flares" } }
+		event = { time = 1.685 node = "h_bomber" particle = "ms98_air_burst_particle" keep_particle = yes sound = { soundeffect = "ms98_air_burst" } }
+		event = { time = 1.720 node = "h_bomber" particle = "ms98_burn_particle" keep_particle = yes }
+		event = { time = 1.986 node = "m2" particle = "ms98_msl_motor_8_particle" keep_particle = yes sound = { soundeffect = "ms98_missile_launch" } }
+		event = { time = 1.986 node = "m2" particle = "ms98_msl_launch_particle" keep_particle = yes }
+		event = { time = 2.412 id = d_crash }
+	}
+}
+
+entity = {
+	name = "bomber_1_CAS_entity"
+	pdxmesh = "ms98_sc_cas1_mesh"
+	state = { name = "default" animation = "default"
+		event = { time = 0.200 node = "m1" particle = "ms98_msl_motor_8_particle" keep_particle = yes sound = { soundeffect = "ms98_missile_launch" } }
+		event = { time = 0.200 node = "m1" particle = "ms98_msl_launch_particle" keep_particle = yes }
+		event = { time = 0.363 node = "m2" particle = "ms98_msl_motor_8_particle" keep_particle = yes sound = { soundeffect = "ms98_missile_launch" } }
+		event = { time = 0.363 node = "m2" particle = "ms98_msl_launch_particle" keep_particle = yes }
+		event = { time = 0.500 id = a_fire }
+		event = { time = 0.654 node = "g1" particle = "ms98_bomb_hit_particle" keep_particle = yes sound = { soundeffect = "ms98_bomb_hit" } }
+		event = { time = 0.817 node = "g2" particle = "ms98_bomb_hit_particle" keep_particle = yes sound = { soundeffect = "ms98_bomb_hit" } }
+		event = { time = 0.920 id = a_idle }
+	}
+}
+
+entity = {
+	name = "bomber_3_CAS_entity"
+	pdxmesh = "ms98_sc_cas3_mesh"
+	state = { name = "default" animation = "default"
+		event = { time = 0.200 node = "m1" particle = "ms98_msl_motor_8_particle" keep_particle = yes sound = { soundeffect = "ms98_missile_launch" } }
+		event = { time = 0.200 node = "m1" particle = "ms98_msl_launch_particle" keep_particle = yes }
+		event = { time = 0.363 node = "m2" particle = "ms98_msl_motor_8_particle" keep_particle = yes sound = { soundeffect = "ms98_missile_launch" } }
+		event = { time = 0.363 node = "m2" particle = "ms98_msl_launch_particle" keep_particle = yes }
+		event = { time = 0.500 id = a_1_fire }
+		event = { time = 0.592 node = "m3" particle = "ms98_msl_motor_8_particle" keep_particle = yes sound = { soundeffect = "ms98_missile_launch" } }
+		event = { time = 0.592 node = "m3" particle = "ms98_msl_launch_particle" keep_particle = yes }
+		event = { time = 0.654 node = "g1" particle = "ms98_bomb_hit_particle" keep_particle = yes sound = { soundeffect = "ms98_bomb_hit" } }
+		event = { time = 0.756 node = "m4" particle = "ms98_msl_motor_8_particle" keep_particle = yes sound = { soundeffect = "ms98_missile_launch" } }
+		event = { time = 0.756 node = "m4" particle = "ms98_msl_launch_particle" keep_particle = yes }
+		event = { time = 0.817 node = "g2" particle = "ms98_bomb_hit_particle" keep_particle = yes sound = { soundeffect = "ms98_bomb_hit" } }
+		event = { time = 0.880 id = a_3_fire }
+		event = { time = 0.919 node = "m5" particle = "ms98_msl_motor_8_particle" keep_particle = yes sound = { soundeffect = "ms98_missile_launch" } }
+		event = { time = 0.919 node = "m5" particle = "ms98_msl_launch_particle" keep_particle = yes }
+		event = { time = 0.920 id = a_1_idle }
+		event = { time = 1.046 node = "g3" particle = "ms98_bomb_hit_particle" keep_particle = yes sound = { soundeffect = "ms98_bomb_hit" } }
+		event = { time = 1.115 node = "m6" particle = "ms98_msl_motor_8_particle" keep_particle = yes sound = { soundeffect = "ms98_missile_launch" } }
+		event = { time = 1.115 node = "m6" particle = "ms98_msl_launch_particle" keep_particle = yes }
+		event = { time = 1.209 node = "g4" particle = "ms98_bomb_hit_particle" keep_particle = yes sound = { soundeffect = "ms98_bomb_hit" } }
+		event = { time = 1.220 id = a_2_fire }
+		event = { time = 1.300 id = a_3_idle }
+		event = { time = 1.373 node = "g5" particle = "ms98_bomb_hit_particle" keep_particle = yes sound = { soundeffect = "ms98_bomb_hit" } }
+		event = { time = 1.536 node = "g6" particle = "ms98_bomb_hit_particle" keep_particle = yes sound = { soundeffect = "ms98_bomb_hit" } }
+		event = { time = 1.640 id = a_2_idle }
+	}
+}
+
+entity = {
+	name = "bomber_1_bombing_entity"
+	pdxmesh = "ms98_sc_bomb1_mesh"
+	state = { name = "default" animation = "default"
+		event = { time = 3.502 node = "g1" particle = "ms98_bomb_hit_particle" keep_particle = yes sound = { soundeffect = "ms98_bomb_hit" } }
+		event = { time = 3.634 node = "g2" particle = "ms98_big_hit_particle" keep_particle = yes sound = { soundeffect = "ms98_big_hit" } }
+		event = { time = 3.766 node = "g3" particle = "ms98_bomb_hit_particle" keep_particle = yes sound = { soundeffect = "ms98_bomb_hit" } }
+		event = { time = 3.899 node = "g4" particle = "ms98_bomb_hit_particle" keep_particle = yes sound = { soundeffect = "ms98_bomb_hit" } }
+	}
+}
+
+entity = {
+	name = "bomber_3_bombing_entity"
+	pdxmesh = "ms98_sc_bomb3_mesh"
+	state = { name = "default" animation = "default"
+		event = { time = 3.317 node = "g1" particle = "ms98_bomb_hit_particle" keep_particle = yes sound = { soundeffect = "ms98_bomb_hit" } }
+		event = { time = 3.449 node = "g2" particle = "ms98_bomb_hit_particle" keep_particle = yes sound = { soundeffect = "ms98_bomb_hit" } }
+		event = { time = 4.013 node = "g3" particle = "ms98_bomb_hit_particle" keep_particle = yes sound = { soundeffect = "ms98_bomb_hit" } }
+		event = { time = 4.146 node = "g4" particle = "ms98_bomb_hit_particle" keep_particle = yes sound = { soundeffect = "ms98_bomb_hit" } }
+		event = { time = 4.909 node = "g5" particle = "ms98_bomb_hit_particle" keep_particle = yes sound = { soundeffect = "ms98_bomb_hit" } }
+		event = { time = 5.041 node = "g6" particle = "ms98_bomb_hit_particle" keep_particle = yes sound = { soundeffect = "ms98_bomb_hit" } }
+	}
+}
+
+entity = {
+	name = "bomber_1_carpetbombing_entity"
+	pdxmesh = "ms98_sc_carpet1_mesh"
+	state = { name = "default" animation = "default"
+		event = { time = 3.073 node = "g1" particle = "ms98_stick_hit_particle" keep_particle = yes sound = { soundeffect = "ms98_bomb_hit" } }
+		event = { time = 3.139 node = "g2" particle = "ms98_stick_hit_particle" keep_particle = yes sound = { soundeffect = "ms98_bomb_hit" } }
+		event = { time = 3.205 node = "g3" particle = "ms98_stick_hit_particle" keep_particle = yes sound = { soundeffect = "ms98_bomb_hit" } }
+		event = { time = 3.271 node = "g4" particle = "ms98_stick_hit_particle" keep_particle = yes sound = { soundeffect = "ms98_bomb_hit" } }
+		event = { time = 3.370 node = "g5" particle = "ms98_stick_hit_particle" keep_particle = yes sound = { soundeffect = "ms98_bomb_hit" } }
+		event = { time = 3.436 node = "g6" particle = "ms98_stick_hit_particle" keep_particle = yes sound = { soundeffect = "ms98_bomb_hit" } }
+		event = { time = 3.502 node = "g7" particle = "ms98_stick_hit_particle" keep_particle = yes sound = { soundeffect = "ms98_bomb_hit" } }
+		event = { time = 3.568 node = "g8" particle = "ms98_stick_hit_particle" keep_particle = yes sound = { soundeffect = "ms98_bomb_hit" } }
+		event = { time = 3.667 node = "g9" particle = "ms98_stick_hit_particle" keep_particle = yes sound = { soundeffect = "ms98_bomb_hit" } }
+		event = { time = 3.733 node = "g10" particle = "ms98_stick_hit_particle" keep_particle = yes sound = { soundeffect = "ms98_bomb_hit" } }
+		event = { time = 3.799 node = "g11" particle = "ms98_stick_hit_particle" keep_particle = yes sound = { soundeffect = "ms98_bomb_hit" } }
+		event = { time = 3.899 node = "g12" particle = "ms98_stick_hit_particle" keep_particle = yes sound = { soundeffect = "ms98_bomb_hit" } }
+		event = { time = 3.965 node = "g13" particle = "ms98_stick_hit_particle" keep_particle = yes sound = { soundeffect = "ms98_bomb_hit" } }
+		event = { time = 4.031 node = "g14" particle = "ms98_stick_hit_particle" keep_particle = yes sound = { soundeffect = "ms98_bomb_hit" } }
+		event = { time = 4.097 node = "g15" particle = "ms98_stick_hit_particle" keep_particle = yes sound = { soundeffect = "ms98_bomb_hit" } }
+		event = { time = 4.196 node = "g16" particle = "ms98_stick_hit_particle" keep_particle = yes sound = { soundeffect = "ms98_bomb_hit" } }
+	}
+}
+
+entity = {
+	name = "bomber_3_carpetbombing_entity"
+	pdxmesh = "ms98_sc_carpet3_mesh"
+	state = { name = "default" animation = "default"
+		event = { time = 3.018 node = "g1" particle = "ms98_stick_hit_particle" keep_particle = yes sound = { soundeffect = "ms98_bomb_hit" } }
+		event = { time = 3.085 node = "g2" particle = "ms98_stick_hit_particle" keep_particle = yes sound = { soundeffect = "ms98_bomb_hit" } }
+		event = { time = 3.184 node = "g3" particle = "ms98_stick_hit_particle" keep_particle = yes sound = { soundeffect = "ms98_bomb_hit" } }
+		event = { time = 3.250 node = "g4" particle = "ms98_stick_hit_particle" keep_particle = yes sound = { soundeffect = "ms98_bomb_hit" } }
+		event = { time = 3.350 node = "g5" particle = "ms98_stick_hit_particle" keep_particle = yes sound = { soundeffect = "ms98_bomb_hit" } }
+		event = { time = 3.449 node = "g6" particle = "ms98_stick_hit_particle" keep_particle = yes sound = { soundeffect = "ms98_bomb_hit" } }
+		event = { time = 3.516 node = "g7" particle = "ms98_stick_hit_particle" keep_particle = yes sound = { soundeffect = "ms98_bomb_hit" } }
+		event = { time = 3.615 node = "g8" particle = "ms98_stick_hit_particle" keep_particle = yes sound = { soundeffect = "ms98_bomb_hit" } }
+		event = { time = 3.648 node = "g11" particle = "ms98_stick_hit_particle" keep_particle = yes sound = { soundeffect = "ms98_bomb_hit" } }
+		event = { time = 3.682 node = "g9" particle = "ms98_stick_hit_particle" keep_particle = yes sound = { soundeffect = "ms98_bomb_hit" } }
+		event = { time = 3.748 node = "g12" particle = "ms98_stick_hit_particle" keep_particle = yes sound = { soundeffect = "ms98_bomb_hit" } }
+		event = { time = 3.781 node = "g10" particle = "ms98_stick_hit_particle" keep_particle = yes sound = { soundeffect = "ms98_bomb_hit" } }
+		event = { time = 3.847 node = "g13" particle = "ms98_stick_hit_particle" keep_particle = yes sound = { soundeffect = "ms98_bomb_hit" } }
+		event = { time = 3.914 node = "g14" particle = "ms98_stick_hit_particle" keep_particle = yes sound = { soundeffect = "ms98_bomb_hit" } }
+		event = { time = 4.013 node = "g15" particle = "ms98_stick_hit_particle" keep_particle = yes sound = { soundeffect = "ms98_bomb_hit" } }
+		event = { time = 4.080 node = "g16" particle = "ms98_stick_hit_particle" keep_particle = yes sound = { soundeffect = "ms98_bomb_hit" } }
+		event = { time = 4.179 node = "g17" particle = "ms98_stick_hit_particle" keep_particle = yes sound = { soundeffect = "ms98_bomb_hit" } }
+		event = { time = 4.245 node = "g18" particle = "ms98_stick_hit_particle" keep_particle = yes sound = { soundeffect = "ms98_bomb_hit" } }
+		event = { time = 4.345 node = "g19" particle = "ms98_stick_hit_particle" keep_particle = yes sound = { soundeffect = "ms98_bomb_hit" } }
+		event = { time = 4.411 node = "g20" particle = "ms98_stick_hit_particle" keep_particle = yes sound = { soundeffect = "ms98_bomb_hit" } }
+		event = { time = 4.610 node = "g21" particle = "ms98_stick_hit_particle" keep_particle = yes sound = { soundeffect = "ms98_bomb_hit" } }
+		event = { time = 4.710 node = "g22" particle = "ms98_stick_hit_particle" keep_particle = yes sound = { soundeffect = "ms98_bomb_hit" } }
+		event = { time = 4.776 node = "g23" particle = "ms98_stick_hit_particle" keep_particle = yes sound = { soundeffect = "ms98_bomb_hit" } }
+		event = { time = 4.876 node = "g24" particle = "ms98_stick_hit_particle" keep_particle = yes sound = { soundeffect = "ms98_bomb_hit" } }
+		event = { time = 4.942 node = "g25" particle = "ms98_stick_hit_particle" keep_particle = yes sound = { soundeffect = "ms98_bomb_hit" } }
+		event = { time = 5.041 node = "g26" particle = "ms98_stick_hit_particle" keep_particle = yes sound = { soundeffect = "ms98_bomb_hit" } }
+		event = { time = 5.108 node = "g27" particle = "ms98_stick_hit_particle" keep_particle = yes sound = { soundeffect = "ms98_bomb_hit" } }
+		event = { time = 5.207 node = "g28" particle = "ms98_stick_hit_particle" keep_particle = yes sound = { soundeffect = "ms98_bomb_hit" } }
+		event = { time = 5.307 node = "g29" particle = "ms98_stick_hit_particle" keep_particle = yes sound = { soundeffect = "ms98_bomb_hit" } }
+		event = { time = 5.373 node = "g30" particle = "ms98_stick_hit_particle" keep_particle = yes sound = { soundeffect = "ms98_bomb_hit" } }
+	}
+}
+
+entity = {
+	name = "bomber_1_firebombing_entity"
+	pdxmesh = "ms98_sc_cruise1_mesh"
+	state = { name = "default" animation = "default"
+		event = { time = 1.094 node = "m1" particle = "ms98_cm_motor_particle" keep_particle = yes sound = { soundeffect = "ms98_missile_launch" } }
+		event = { time = 1.094 node = "m1" particle = "ms98_msl_launch_particle" keep_particle = yes }
+		event = { time = 1.458 node = "m2" particle = "ms98_cm_motor_particle" keep_particle = yes sound = { soundeffect = "ms98_missile_launch" } }
+		event = { time = 1.458 node = "m2" particle = "ms98_msl_launch_particle" keep_particle = yes }
+		event = { time = 1.821 node = "m3" particle = "ms98_cm_motor_particle" keep_particle = yes sound = { soundeffect = "ms98_missile_launch" } }
+		event = { time = 1.821 node = "m3" particle = "ms98_msl_launch_particle" keep_particle = yes }
+		event = { time = 2.151 node = "m4" particle = "ms98_cm_motor_particle" keep_particle = yes sound = { soundeffect = "ms98_missile_launch" } }
+		event = { time = 2.151 node = "m4" particle = "ms98_msl_launch_particle" keep_particle = yes }
+		event = { time = 2.940 node = "g1" particle = "ms98_big_hit_particle" keep_particle = yes sound = { soundeffect = "ms98_big_hit" } }
+		event = { time = 3.370 node = "g2" particle = "ms98_big_hit_particle" keep_particle = yes sound = { soundeffect = "ms98_big_hit" } }
+		event = { time = 3.799 node = "g3" particle = "ms98_big_hit_particle" keep_particle = yes sound = { soundeffect = "ms98_big_hit" } }
+		event = { time = 4.196 node = "g4" particle = "ms98_big_hit_particle" keep_particle = yes sound = { soundeffect = "ms98_big_hit" } }
+	}
+}
+
+entity = {
+	name = "bomber_3_firebombing_entity"
+	pdxmesh = "ms98_sc_cruise3_mesh"
+	state = { name = "default" animation = "default"
+		event = { time = 1.198 node = "m1" particle = "ms98_cm_motor_particle" keep_particle = yes sound = { soundeffect = "ms98_missile_launch" } }
+		event = { time = 1.198 node = "m1" particle = "ms98_msl_launch_particle" keep_particle = yes }
+		event = { time = 1.497 node = "m2" particle = "ms98_cm_motor_particle" keep_particle = yes sound = { soundeffect = "ms98_missile_launch" } }
+		event = { time = 1.497 node = "m2" particle = "ms98_msl_launch_particle" keep_particle = yes }
+		event = { time = 1.696 node = "m3" particle = "ms98_cm_motor_particle" keep_particle = yes sound = { soundeffect = "ms98_missile_launch" } }
+		event = { time = 1.696 node = "m3" particle = "ms98_msl_launch_particle" keep_particle = yes }
+		event = { time = 1.994 node = "m4" particle = "ms98_cm_motor_particle" keep_particle = yes sound = { soundeffect = "ms98_missile_launch" } }
+		event = { time = 1.994 node = "m4" particle = "ms98_msl_launch_particle" keep_particle = yes }
+		event = { time = 2.392 node = "m5" particle = "ms98_cm_motor_particle" keep_particle = yes sound = { soundeffect = "ms98_missile_launch" } }
+		event = { time = 2.392 node = "m5" particle = "ms98_msl_launch_particle" keep_particle = yes }
+		event = { time = 2.691 node = "m6" particle = "ms98_cm_motor_particle" keep_particle = yes sound = { soundeffect = "ms98_missile_launch" } }
+		event = { time = 2.691 node = "m6" particle = "ms98_msl_launch_particle" keep_particle = yes }
+		event = { time = 2.886 node = "g1" particle = "ms98_big_hit_particle" keep_particle = yes sound = { soundeffect = "ms98_big_hit" } }
+		event = { time = 3.250 node = "g2" particle = "ms98_big_hit_particle" keep_particle = yes sound = { soundeffect = "ms98_big_hit" } }
+		event = { time = 3.416 node = "g3" particle = "ms98_big_hit_particle" keep_particle = yes sound = { soundeffect = "ms98_big_hit" } }
+		event = { time = 3.748 node = "g4" particle = "ms98_big_hit_particle" keep_particle = yes sound = { soundeffect = "ms98_big_hit" } }
+		event = { time = 4.113 node = "g5" particle = "ms98_big_hit_particle" keep_particle = yes sound = { soundeffect = "ms98_big_hit" } }
+		event = { time = 4.444 node = "g6" particle = "ms98_big_hit_particle" keep_particle = yes sound = { soundeffect = "ms98_big_hit" } }
+	}
+}

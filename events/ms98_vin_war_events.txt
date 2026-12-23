@@ -1,0 +1,184 @@
+# ==============================================================================
+# Millennium Silence 1998 - Vietnam (VIN) Stage 2 Full-Spectrum War Events
+# ==============================================================================
+
+add_namespace = ms98_vin_war
+
+# --- 1. V1「山雨欲来」触发：美国要求我们参战 ---
+country_event = {
+	id = ms98_vin_war.1
+	title = ms98_vin_war.1.t
+	desc = ms98_vin_war.1.d
+	picture = GFX_report_event_ms98_fsbj_ultimatum
+
+	is_triggered_only = yes
+
+	# 选项 1：部分倒向北约（历史模式 AI 选择）
+	option = {
+		name = ms98_vin_war.1.a
+		ai_chance = {
+			base = 80
+			modifier = {
+				factor = 10
+				is_historical_focus_on = yes
+			}
+		}
+		add_ideas = ms98_vin_reluctant_belligerent_idea
+		if = {
+			limit = { NOT = { has_dynamic_modifier = { modifier = ms98_vin_afc_aftermath_dm } } }
+			if = {
+				limit = { has_dynamic_modifier = { modifier = ms98_vin_afc_dm } }
+				remove_dynamic_modifier = { modifier = ms98_vin_afc_dm }
+			}
+			add_dynamic_modifier = { modifier = ms98_vin_afc_aftermath_dm }
+		}
+		custom_effect_tooltip = ms98_vin_war1_opt1_afca_tt
+		add_to_variable = { ms98_vin_afca_pp = 0.05 }
+		add_to_variable = { ms98_vin_afca_cg = -0.05 }
+		add_to_variable = { ms98_vin_afca_eff_gain = 0.05 }
+		add_to_variable = { ms98_vin_afca_arms_spd = 0.05 }
+		if = {
+			limit = { NOT = { has_completed_focus = VIN_ms98_w_v4 } }
+			complete_national_focus = VIN_ms98_w_v4
+		}
+	}
+
+	# 选项 2：坚决保持中立
+	option = {
+		name = ms98_vin_war.1.b
+		ai_chance = {
+			base = 20
+			modifier = {
+				factor = 0
+				is_historical_focus_on = yes
+			}
+		}
+		if = {
+			limit = { NOT = { has_dynamic_modifier = { modifier = ms98_vin_afc_aftermath_dm } } }
+			if = {
+				limit = { has_dynamic_modifier = { modifier = ms98_vin_afc_dm } }
+				remove_dynamic_modifier = { modifier = ms98_vin_afc_dm }
+			}
+			add_dynamic_modifier = { modifier = ms98_vin_afc_aftermath_dm }
+		}
+		custom_effect_tooltip = ms98_vin_war1_opt2_afca_tt
+		add_to_variable = { ms98_vin_afca_cg = 0.30 }
+		add_to_variable = { ms98_vin_afca_spd = -0.20 }
+		add_to_variable = { ms98_vin_afca_ic = -0.20 }
+		add_to_variable = { ms98_vin_afca_eff_gain = -0.25 }
+		add_to_variable = { ms98_vin_afca_dock = -0.30 }
+		add_to_variable = { ms98_vin_afca_stab = -0.10 }
+		every_country = {
+			limit = {
+				exists = yes
+				OR = {
+					tag = USA
+					is_in_faction_with = USA
+				}
+			}
+			send_embargo = VIN
+		}
+		if = {
+			limit = { NOT = { has_completed_focus = VIN_ms98_w_v3 } }
+			complete_national_focus = VIN_ms98_w_v3
+		}
+	}
+}
+
+# --- 10. V17「与中国的正式停战」触发给 PRC：越南的求和 ---
+country_event = {
+	id = ms98_vin_war.10
+	title = ms98_vin_war.10.t
+	desc = ms98_vin_war.10.d
+	picture = GFX_report_event_ms98_fsbj_bohai_armistice
+
+	is_triggered_only = yes
+
+	# 选项 1：接受停战（-50 PP，与越南白和）
+	option = {
+		name = ms98_vin_war.10.a
+		ai_chance = {
+			base = 80
+		}
+		add_political_power = -50
+		if = {
+			limit = { has_war_with = VIN }
+			white_peace = VIN
+		}
+		VIN = {
+			country_event = { id = ms98_vin_war.11 days = 1 }
+		}
+	}
+
+	# 选项 2：拒绝停战（-10%稳定度，-10%战争支持度，-200 PP）
+	option = {
+		name = ms98_vin_war.10.b
+		ai_chance = {
+			base = 20
+		}
+		add_stability = -0.10
+		add_war_support = -0.10
+		add_political_power = -200
+		VIN = {
+			country_event = { id = ms98_vin_war.12 days = 1 }
+		}
+	}
+}
+
+# --- 11. 中国同意停战（通知 VIN） ---
+country_event = {
+	id = ms98_vin_war.11
+	title = ms98_vin_war.11.t
+	desc = ms98_vin_war.11.d
+	picture = GFX_report_event_ms98_fsbj_armor_ceasefire
+
+	is_triggered_only = yes
+
+	option = {
+		name = ms98_vin_war.11.a
+		set_country_flag = ms98_vin_war_drums_stopped
+		if = {
+			limit = { has_war_with = PRC }
+			white_peace = PRC
+		}
+		if = {
+			limit = { has_idea = ms98_vin_reluctant_belligerent_idea }
+			remove_ideas = ms98_vin_reluctant_belligerent_idea
+		}
+		if = {
+			limit = { has_dynamic_modifier = { modifier = ms98_vin_unwilling_army_dm } }
+			remove_dynamic_modifier = { modifier = ms98_vin_unwilling_army_dm }
+		}
+		if = {
+			limit = { has_completed_focus = VIN_ms98_w_v15 }
+			custom_effect_tooltip = ms98_vin_peace_v15_large_relief_tt
+			add_to_variable = { ms98_vin_afca_cg = -0.15 }
+			add_to_variable = { ms98_vin_afca_spd = 0.15 }
+			add_to_variable = { ms98_vin_afca_ic = 0.10 }
+			add_to_variable = { ms98_vin_afca_stab = 0.10 }
+		}
+		else = {
+			custom_effect_tooltip = ms98_vin_peace_small_relief_tt
+			add_to_variable = { ms98_vin_afca_cg = -0.05 }
+			add_to_variable = { ms98_vin_afca_spd = 0.05 }
+			add_to_variable = { ms98_vin_afca_stab = 0.05 }
+		}
+	}
+}
+
+# --- 12. 中国拒绝停战（通知 VIN） ---
+country_event = {
+	id = ms98_vin_war.12
+	title = ms98_vin_war.12.t
+	desc = ms98_vin_war.12.d
+	picture = GFX_report_event_ms98_fsbj_alert_2001
+
+	is_triggered_only = yes
+
+	option = {
+		name = ms98_vin_war.12.a
+		set_country_flag = ms98_vin_war_drums_stopped
+		add_ideas = ms98_vin_rejected_peace_idea
+		add_ideas = ms98_vin_desperate_struggle_idea
+	}
+}

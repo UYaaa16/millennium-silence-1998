@@ -1,0 +1,336 @@
+# ==============================================================================
+# Millennium Silence 1998 - Simplified Debug Master Panel Decisions
+# ==============================================================================
+
+ms98_debug_master_category = {
+	# 1A. 显示所有隐藏国策 (全 18 国共 109 个 allow_branch 分支)
+	ms98_dbg_show_all_hidden_focuses = {
+		icon = GFX_decision_generic_research
+		visible = {
+			is_ai = no
+			NOT = { has_global_flag = ms98_debug_show_all_focuses }
+			OR = {
+				is_debug = yes
+				has_global_flag = ms98_debug_panel_enabled
+			}
+		}
+		available = { always = yes }
+		cost = 0
+		days_re_enable = 0
+		complete_effect = {
+			set_global_flag = ms98_debug_show_all_focuses
+			every_country = {
+				mark_focus_tree_layout_dirty = yes
+			}
+			custom_effect_tooltip = ms98_dbg_show_all_hidden_focuses_tt
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	# 1B. 恢复正常隐藏国策
+	ms98_dbg_hide_all_hidden_focuses = {
+		icon = GFX_decision_generic_political_discourse
+		visible = {
+			is_ai = no
+			has_global_flag = ms98_debug_show_all_focuses
+			OR = {
+				is_debug = yes
+				has_global_flag = ms98_debug_panel_enabled
+			}
+		}
+		available = { always = yes }
+		cost = 0
+		days_re_enable = 0
+		complete_effect = {
+			clr_global_flag = ms98_debug_show_all_focuses
+			every_country = {
+				mark_focus_tree_layout_dirty = yes
+			}
+			custom_effect_tooltip = ms98_dbg_hide_all_hidden_focuses_tt
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	# 2. 常用沙盒：一键补满当前国家资源/经验/国库
+	ms98_dbg_master_quick_boost = {
+		icon = GFX_decision_generic_industry
+		visible = {
+			is_ai = no
+			OR = {
+				is_debug = yes
+				has_global_flag = ms98_debug_panel_enabled
+			}
+		}
+		available = { always = yes }
+		cost = 0
+		days_re_enable = 0
+		complete_effect = {
+			add_political_power = 2000
+			army_experience = 500
+			navy_experience = 500
+			air_experience = 500
+			add_command_power = 200
+			add_manpower = 100000
+			add_fuel = 100000
+			add_equipment_to_stockpile = { type = convoy amount = 500 }
+			add_to_variable = { ms98_treasury = 500 }
+			set_variable = { ms98_debt = 0 }
+			ms98_econ_recalculate = yes
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	# 3. 一键停战：当前国家与全部交战国白和
+	ms98_dbg_master_white_peace = {
+		icon = GFX_decision_generic_nationalism
+		visible = {
+			is_ai = no
+			has_war = yes
+			OR = {
+				is_debug = yes
+				has_global_flag = ms98_debug_panel_enabled
+			}
+		}
+		available = { always = yes }
+		cost = 0
+		days_re_enable = 0
+		complete_effect = {
+			every_enemy_country = {
+				white_peace = ROOT
+			}
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	# 4. 关键节点：立即触发北约全部扩员并打响一战（全频带战争）
+	ms98_dbg_master_start_war1 = {
+		icon = GFX_decision_generic_prepare_civil_war
+		cost = 0
+		days_re_enable = 0
+		visible = {
+			is_ai = no
+			NOT = { has_global_flag = ms98_war1_ended }
+			OR = {
+				is_debug = yes
+				has_global_flag = ms98_debug_panel_enabled
+			}
+		}
+		available = {
+			always = yes
+		}
+		complete_effect = {
+			if = {
+				limit = { NOT = { has_global_flag = ms98_nato_wave6_fired } }
+				ms98_nato_enlargement_wave_6 = yes
+			}
+			ms98_dbg_start_war1_now = yes
+		}
+		ai_will_do = {
+			factor = 0
+		}
+	}
+
+	# 5. 关键节点：一键结算一战中国胜利（解锁各国战后/二阶段国策）
+	ms98_dbg_master_end_war1_win = {
+		icon = GFX_decision_generic_operation
+		visible = {
+			is_ai = no
+			NOT = { has_global_flag = ms98_war1_ended }
+			OR = {
+				is_debug = yes
+				has_global_flag = ms98_debug_panel_enabled
+			}
+		}
+		available = { always = yes }
+		cost = 0
+		days_re_enable = 0
+		complete_effect = {
+			clr_global_flag = ms98_war1_ended
+			clr_global_flag = ms98_war1_prc_defeat
+			clr_global_flag = ms98_war1_prc_victory
+			ms98_trigger_war1_prc_victory = yes
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	# 6. 关键节点：一键结算一战中国失利（进入战败线与各国战后二阶段）
+	ms98_dbg_master_end_war1_lose = {
+		icon = GFX_decision_generic_fortification
+		visible = {
+			is_ai = no
+			NOT = { has_global_flag = ms98_war1_ended }
+			OR = {
+				is_debug = yes
+				has_global_flag = ms98_debug_panel_enabled
+			}
+		}
+		available = { always = yes }
+		cost = 0
+		days_re_enable = 0
+		complete_effect = {
+			clr_global_flag = ms98_war1_ended
+			clr_global_flag = ms98_war1_prc_victory
+			clr_global_flag = ms98_war1_prc_defeat
+			ms98_trigger_war1_prc_defeat = yes
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	# --- 4 个按需展开的旧版专项调试抽屉开关（默认全部折叠隐藏） ---
+
+	# 抽屉 1：剧情 / 一二三战 / V1-D4 路线
+	ms98_dbg_drawer_story_on = {
+		icon = GFX_decision_generic_political_discourse
+		visible = {
+			is_ai = no
+			NOT = { has_global_flag = ms98_dbg_drawer_story_open }
+			OR = {
+				is_debug = yes
+				has_global_flag = ms98_debug_panel_enabled
+			}
+		}
+		available = { always = yes }
+		cost = 0
+		days_re_enable = 0
+		complete_effect = {
+			set_global_flag = ms98_dbg_drawer_story_open
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	ms98_dbg_drawer_story_off = {
+		icon = GFX_decision_generic_political_discourse
+		visible = {
+			is_ai = no
+			has_global_flag = ms98_dbg_drawer_story_open
+			OR = {
+				is_debug = yes
+				has_global_flag = ms98_debug_panel_enabled
+			}
+		}
+		available = { always = yes }
+		cost = 0
+		days_re_enable = 0
+		complete_effect = {
+			clr_global_flag = ms98_dbg_drawer_story_open
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	# 抽屉 2：沙盒详情 / 西部大开发 / 新冷战 / 专项系统
+	ms98_dbg_drawer_systems_on = {
+		icon = GFX_decision_generic_economy
+		visible = {
+			is_ai = no
+			NOT = { has_global_flag = ms98_dbg_drawer_systems_open }
+			OR = {
+				is_debug = yes
+				has_global_flag = ms98_debug_panel_enabled
+			}
+		}
+		available = { always = yes }
+		cost = 0
+		days_re_enable = 0
+		complete_effect = {
+			set_global_flag = ms98_dbg_drawer_systems_open
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	ms98_dbg_drawer_systems_off = {
+		icon = GFX_decision_generic_economy
+		visible = {
+			is_ai = no
+			has_global_flag = ms98_dbg_drawer_systems_open
+			OR = {
+				is_debug = yes
+				has_global_flag = ms98_debug_panel_enabled
+			}
+		}
+		available = { always = yes }
+		cost = 0
+		days_re_enable = 0
+		complete_effect = {
+			clr_global_flag = ms98_dbg_drawer_systems_open
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	# 抽屉 3：台海 / 瓦良格 / 兵团 / 缅甸 / 印度专项
+	ms98_dbg_drawer_regional_on = {
+		icon = GFX_decision_generic_operation
+		visible = {
+			is_ai = no
+			NOT = { has_global_flag = ms98_dbg_drawer_regional_open }
+			OR = {
+				is_debug = yes
+				has_global_flag = ms98_debug_panel_enabled
+			}
+		}
+		available = { always = yes }
+		cost = 0
+		days_re_enable = 0
+		complete_effect = {
+			set_global_flag = ms98_dbg_drawer_regional_open
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	ms98_dbg_drawer_regional_off = {
+		icon = GFX_decision_generic_operation
+		visible = {
+			is_ai = no
+			has_global_flag = ms98_dbg_drawer_regional_open
+			OR = {
+				is_debug = yes
+				has_global_flag = ms98_debug_panel_enabled
+			}
+		}
+		available = { always = yes }
+		cost = 0
+		days_re_enable = 0
+		complete_effect = {
+			clr_global_flag = ms98_dbg_drawer_regional_open
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	# 抽屉 4：地图版图与地名测试
+	ms98_dbg_drawer_map_on = {
+		icon = GFX_decision_generic_fortification
+		visible = {
+			is_ai = no
+			NOT = { has_global_flag = ms98_dbg_drawer_map_open }
+			OR = {
+				is_debug = yes
+				has_global_flag = ms98_debug_panel_enabled
+			}
+		}
+		available = { always = yes }
+		cost = 0
+		days_re_enable = 0
+		complete_effect = {
+			set_global_flag = ms98_dbg_drawer_map_open
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	ms98_dbg_drawer_map_off = {
+		icon = GFX_decision_generic_fortification
+		visible = {
+			is_ai = no
+			has_global_flag = ms98_dbg_drawer_map_open
+			OR = {
+				is_debug = yes
+				has_global_flag = ms98_debug_panel_enabled
+			}
+		}
+		available = { always = yes }
+		cost = 0
+		days_re_enable = 0
+		complete_effect = {
+			clr_global_flag = ms98_dbg_drawer_map_open
+		}
+		ai_will_do = { factor = 0 }
+	}
+}

@@ -241,7 +241,10 @@ focus_tree = {
 		id = SPR_ms98_euro_mediterranean_pact
 		icon = GFX_ms98_focus_fra_euro_integration_drive
 		allow_branch = {
-			has_country_flag = ms98_spr_stage2_unlocked
+			OR = {
+				has_global_flag = ms98_debug_show_all_focuses
+				has_country_flag = ms98_spr_stage2_unlocked
+			}
 		}
 		prerequisite = { focus = SPR_ms98_sovereignty_debate }
 		mutually_exclusive = { focus = SPR_ms98_hispanidad_restoration focus = SPR_ms98_red_iberian_commune }
@@ -285,7 +288,10 @@ focus_tree = {
 		id = SPR_ms98_maghreb_energy_bridge
 		icon = GFX_ms98_focus_fra_paris_tech_corridor
 		allow_branch = {
-			has_country_flag = ms98_spr_route_a
+			OR = {
+				has_global_flag = ms98_debug_show_all_focuses
+				has_country_flag = ms98_spr_route_a
+			}
 		}
 		prerequisite = { focus = SPR_ms98_lisbon_madrid_axis }
 		x = 6
@@ -345,7 +351,10 @@ focus_tree = {
 		id = SPR_ms98_hispanidad_restoration
 		icon = GFX_ms98_focus_ger_millennium_mitteleuropa
 		allow_branch = {
-			has_country_flag = ms98_spr_stage2_unlocked
+			OR = {
+				has_global_flag = ms98_debug_show_all_focuses
+				has_country_flag = ms98_spr_stage2_unlocked
+			}
 		}
 		prerequisite = { focus = SPR_ms98_sovereignty_debate }
 		mutually_exclusive = { focus = SPR_ms98_euro_mediterranean_pact focus = SPR_ms98_red_iberian_commune }
@@ -408,7 +417,10 @@ focus_tree = {
 		id = SPR_ms98_iberian_crown_unification
 		icon = GFX_ms98_focus_ger_leopard2_a5_panzerkorps
 		allow_branch = {
-			has_country_flag = ms98_spr_route_b
+			OR = {
+				has_global_flag = ms98_debug_show_all_focuses
+				has_country_flag = ms98_spr_route_b
+			}
 		}
 		prerequisite = { focus = SPR_ms98_reclaim_the_rock }
 		available = { date > 2000.1.1 }
@@ -497,7 +509,10 @@ focus_tree = {
 		id = SPR_ms98_red_iberian_commune
 		icon = GFX_ms98_focus_sov_duma_crisis
 		allow_branch = {
-			has_country_flag = ms98_spr_stage2_unlocked
+			OR = {
+				has_global_flag = ms98_debug_show_all_focuses
+				has_country_flag = ms98_spr_stage2_unlocked
+			}
 		}
 		prerequisite = { focus = SPR_ms98_sovereignty_debate }
 		mutually_exclusive = { focus = SPR_ms98_euro_mediterranean_pact focus = SPR_ms98_hispanidad_restoration }
@@ -555,7 +570,10 @@ focus_tree = {
 		id = SPR_ms98_liberate_tagus_workers
 		icon = GFX_ms98_focus_sov_russian_army_rebuild
 		allow_branch = {
-			has_country_flag = ms98_spr_route_c
+			OR = {
+				has_global_flag = ms98_debug_show_all_focuses
+				has_country_flag = ms98_spr_route_c
+			}
 		}
 		prerequisite = { focus = SPR_ms98_barcelona_workers_councils }
 		available = { date > 2000.1.1 }
@@ -647,9 +665,14 @@ focus_tree = {
 		icon = GFX_ms98_focus_fra_multipolar_tricolor
 		allow_branch = {
 			OR = {
-				has_country_flag = ms98_spr_route_a
-				has_country_flag = ms98_spr_route_b
-				has_country_flag = ms98_spr_route_c
+				has_global_flag = ms98_debug_show_all_focuses
+				AND = {
+					OR = {
+					has_country_flag = ms98_spr_route_a
+					has_country_flag = ms98_spr_route_b
+					has_country_flag = ms98_spr_route_c
+					}
+				}
 			}
 		}
 		prerequisite = { focus = SPR_ms98_european_south_bastion focus = SPR_ms98_hispanic_imperium_reborn focus = SPR_ms98_third_republic_banner }
@@ -1029,8 +1052,8 @@ focus_tree = {
 			add_ideas = ms98_spr_exp_army_doctrine_idea
 			add_doctrine_cost_reduction = { name = SPR_ms98_exp_legion_brilat_rapid cost_reduction = 0.5 uses = 2 category = land_doctrine }
 			army_experience = 35
-			if = { limit = { NOT = { has_template = "伊比利亚军团快反旅" } } division_template = { name = "伊比利亚军团快反旅" regiments = { motorized = { x = 0 y = 0 } motorized = { x = 0 y = 1 } motorized = { x = 0 y = 2 } motorized = { x = 1 y = 0 } motorized = { x = 1 y = 1 } motorized = { x = 1 y = 2 } artillery_brigade = { x = 2 y = 0 } artillery_brigade = { x = 2 y = 1 } } support = { engineer = { x = 0 y = 0 } recon = { x = 0 y = 1 } signal_company = { x = 0 y = 2 } } } }
-			capital_scope = { create_unit = { division = "name = \"外籍军团第一突击旅\" division_template = \"伊比利亚军团快反旅\" start_experience_factor = 0.65 start_equipment_factor = 1.0" owner = SPR } create_unit = { division = "name = \"卡斯蒂利亚两栖快反旅\" division_template = \"伊比利亚军团快反旅\" start_experience_factor = 0.65 start_equipment_factor = 1.0" owner = SPR } }
+			if = { limit = { NOT = { has_template = "Iberian Legion Rapid Reaction Brigade" } } division_template = { name = "Iberian Legion Rapid Reaction Brigade" regiments = { motorized = { x = 0 y = 0 } motorized = { x = 0 y = 1 } motorized = { x = 0 y = 2 } motorized = { x = 1 y = 0 } motorized = { x = 1 y = 1 } motorized = { x = 1 y = 2 } artillery_brigade = { x = 2 y = 0 } artillery_brigade = { x = 2 y = 1 } } support = { engineer = { x = 0 y = 0 } recon = { x = 0 y = 1 } signal_company = { x = 0 y = 2 } } } }
+			capital_scope = { create_unit = { division = "name = \"1st Legion Assault Brigade\" division_template = \"Iberian Legion Rapid Reaction Brigade\" start_experience_factor = 0.65 start_equipment_factor = 1.0" owner = SPR } create_unit = { division = "name = \"Castile Amphibious Rapid Reaction Brigade\" division_template = \"Iberian Legion Rapid Reaction Brigade\" start_experience_factor = 0.65 start_equipment_factor = 1.0" owner = SPR } }
 			add_ideas = ms98_spr_doc_legion_idea
 		}
 	}
@@ -1105,9 +1128,14 @@ focus_tree = {
 		cost = 5
 		allow_branch = {
 			OR = {
-				has_global_flag = ms98_fsbj_war_started
-				has_war = yes
-				date > 2001.1.1
+				has_global_flag = ms98_debug_show_all_focuses
+				AND = {
+					OR = {
+					has_global_flag = ms98_fsbj_war_started
+					has_war = yes
+					date > 2001.1.1
+					}
+				}
 			}
 		}
 		ai_will_do = { factor = 12 }
@@ -1198,8 +1226,13 @@ focus_tree = {
 		icon = GFX_ms98_focus_exp_spr_war
 		allow_branch = {
 			OR = {
-				has_country_flag = ms98_spr_cw_active
-				has_country_flag = ms98_spr_cw_victory
+				has_global_flag = ms98_debug_show_all_focuses
+				AND = {
+					OR = {
+					has_country_flag = ms98_spr_cw_active
+					has_country_flag = ms98_spr_cw_victory
+					}
+				}
 			}
 		}
 		x = 42

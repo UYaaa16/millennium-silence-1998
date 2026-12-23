@@ -1,3 +1,9 @@
+# ==============================================================================
+# Millennium Silence 1998 - Germany (GER) Reworked National Focus Tree
+# Stage 1 (1-22, A1-A9) + Stage 2 Post-Full-Spectrum-War Branch (b1-b17)
+# Right-side space below A9 (x=16..24, y>=5) reserved for future C1-C21 branch.
+# ==============================================================================
+
 focus_tree = {
 	id = ger_ms98_focus_tree
 
@@ -10,1953 +16,2986 @@ focus_tree = {
 	}
 
 	default = no
-	continuous_focus_position = { x = 0 y = 0 }
+	continuous_focus_position = { x = 1600 y = 1400 }
 
+	# ==========================================================================
+	# STAGE 1 - LEFT TREE: DOMESTIC CONSOLIDATION & MILLENNIUM ZENITH (1 - 22)
+	# ==========================================================================
+
+	# 1 团结的德意志
 	focus = {
-		id = GER_ms98_berlin_republic_dawn
+		id = GER_ms98_f1
 		icon = GFX_ms98_focus_ger_berlin_republic_dawn
-		x = 11
+		x = 6
 		y = 0
-		cost = 5
-		ai_will_do = {
-			factor = 50
-		}
+		cost = 4
+		ai_will_do = { factor = 100 }
 		available = { }
 		bypass = { }
 		cancel_if_invalid = yes
 		continue_if_invalid = no
 		available_if_capitulated = no
-		search_filters = { FOCUS_FILTER_POLITICAL }
-		completion_reward = {
-			add_political_power = 90
-			add_stability = 0.04
-			add_to_variable = { ms98_domestic_reform_score = 15 }
-			custom_effect_tooltip = ms98_reform_score_plus_15_tt
-		}
-	}
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
 
-	focus = {
-		id = GER_ms98_bundestag_1998_turn
-		icon = GFX_ms98_focus_ger_bundestag_1998_turn
-		x = 11
-		y = 1
-		prerequisite = { focus = GER_ms98_berlin_republic_dawn }
-		cost = 6
-		ai_will_do = {
-			factor = 50
-		}
-		available = { }
-		bypass = { }
-		cancel_if_invalid = yes
-		continue_if_invalid = no
-		available_if_capitulated = no
-		search_filters = { FOCUS_FILTER_POLITICAL }
 		completion_reward = {
 			add_political_power = 75
+			add_stability = 0.04
 		}
 	}
 
+	# 2 光明的元年
 	focus = {
-		id = GER_ms98_schroder_red_green_agenda
-		icon = GFX_ms98_focus_ger_schroder_red_green_agenda
-		x = 9
+		id = GER_ms98_f2
+		icon = GFX_ms98_focus_ger_bundestag_1998_turn
+		x = 6
+		y = 1
+		cost = 5
+		prerequisite = { focus = GER_ms98_f1 }
+		ai_will_do = { factor = 90 }
+		available = { }
+		bypass = { }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		completion_reward = {
+			add_political_power = 60
+			add_stability = 0.03
+			add_war_support = 0.02
+		}
+	}
+
+	# 3 繁荣的经济
+	focus = {
+		id = GER_ms98_f3
+		icon = GFX_ms98_focus_ger_mittelstand_innovation_surge
+		x = 4
 		y = 2
-		prerequisite = { focus = GER_ms98_bundestag_1998_turn }
-		mutually_exclusive = { focus = GER_ms98_normality_foreign_policy }
-		cost = 6
-		ai_will_do = {
-			factor = 50
-			modifier = {
-				factor = 3
-				is_historical_focus_on = yes
+		cost = 5
+		prerequisite = { focus = GER_ms98_f2 }
+		ai_will_do = { factor = 80 }
+		available = { }
+		bypass = { }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+
+		completion_reward = {
+			55 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = industrial_complex
+					level = 1
+					instant_build = yes
+				}
+			}
+			57 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = industrial_complex
+					level = 1
+					instant_build = yes
+				}
 			}
 		}
+	}
+
+	# 4 安定的社会
+	focus = {
+		id = GER_ms98_f4
+		icon = GFX_ms98_focus_ger_schroder_red_green_agenda
+		x = 8
+		y = 2
+		cost = 5
+		prerequisite = { focus = GER_ms98_f2 }
+		ai_will_do = { factor = 80 }
+		available = { }
+		bypass = { }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
+
+		completion_reward = {
+			add_stability = 0.05
+			add_political_power = 50
+			add_popularity = {
+				ideology = democratic
+				popularity = 0.04
+			}
+		}
+	}
+
+	# 5 明亮下的阴暗
+	focus = {
+		id = GER_ms98_f5
+		icon = GFX_ms98_focus_ger_berlin_chancellery_order
+		x = 6
+		y = 3
+		cost = 4
+		prerequisite = { focus = GER_ms98_f3 }
+		prerequisite = { focus = GER_ms98_f4 }
+		ai_will_do = { factor = 85 }
+		available = { }
+		bypass = { }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		completion_reward = {
+			add_political_power = 40
+			add_stability = -0.03
+			country_event = { id = ms98_ger_rework.1 days = 2 }
+		}
+	}
+
+	# 6 不可磨灭的分歧
+	focus = {
+		id = GER_ms98_f6
+		icon = GFX_ms98_focus_eng_devolution_and_whitehall
+		x = 1
+		y = 4
+		cost = 5
+		prerequisite = { focus = GER_ms98_f5 }
+		ai_will_do = { factor = 70 }
 		available = { }
 		bypass = { }
 		cancel_if_invalid = yes
 		continue_if_invalid = no
 		available_if_capitulated = no
 		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_INDUSTRY }
+
 		completion_reward = {
-			add_ideas = GER_ms98_european_engine_idea
-			add_stability = 0.04
+			add_political_power = 45
+			add_stability = -0.02
 		}
 	}
 
+	# 7 往日历史的回响
 	focus = {
-		id = GER_ms98_eurozone_anchor_pact
-		icon = GFX_ms98_focus_ger_eurozone_anchor_pact
-		x = 8
-		y = 3
-		prerequisite = { focus = GER_ms98_schroder_red_green_agenda }
-		cost = 6
-		ai_will_do = {
-			factor = 50
-		}
-		available = { }
-		bypass = { }
-		cancel_if_invalid = yes
-		continue_if_invalid = no
-		available_if_capitulated = no
-		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_POLITICAL }
-		completion_reward = {
-			add_political_power = 60
-			55 = { add_extra_state_shared_building_slots = 2 add_building_construction = { type = industrial_complex level = 1 instant_build = yes } }
-		}
-	}
-
-	focus = {
-		id = GER_ms98_normality_foreign_policy
+		id = GER_ms98_f7
 		icon = GFX_ms98_focus_ger_normality_foreign_policy
-		x = 13
-		y = 2
-		prerequisite = { focus = GER_ms98_bundestag_1998_turn }
-		mutually_exclusive = { focus = GER_ms98_schroder_red_green_agenda }
-		cost = 6
-		ai_will_do = {
-			factor = 50
-			modifier = {
-				factor = 0.25
-				is_historical_focus_on = yes
-			}
-		}
+		x = 6
+		y = 4
+		cost = 5
+		prerequisite = { focus = GER_ms98_f5 }
+		ai_will_do = { factor = 70 }
 		available = { }
 		bypass = { }
 		cancel_if_invalid = yes
 		continue_if_invalid = no
 		available_if_capitulated = no
-		search_filters = { FOCUS_FILTER_WAR_SUPPORT FOCUS_FILTER_POLITICAL }
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
+
 		completion_reward = {
-			add_ideas = GER_ms98_berlin_sovereignty_idea
-			add_war_support = 0.08
+			add_political_power = 50
+			add_stability = -0.02
 		}
 	}
 
+	# 8 危机中的军队
 	focus = {
-		id = GER_ms98_eu_rapid_corps_leadership
-		icon = GFX_ms98_focus_ger_eu_rapid_corps_leadership
-		x = 14
-		y = 3
-		prerequisite = { focus = GER_ms98_normality_foreign_policy }
-		cost = 6
-		ai_will_do = {
-			factor = 50
-		}
+		id = GER_ms98_f8
+		icon = GFX_ms98_focus_ger_bundeswehr_out_of_area
+		x = 11
+		y = 4
+		cost = 5
+		prerequisite = { focus = GER_ms98_f5 }
+		ai_will_do = { factor = 75 }
 		available = { }
 		bypass = { }
 		cancel_if_invalid = yes
 		continue_if_invalid = no
 		available_if_capitulated = no
 		search_filters = { FOCUS_FILTER_ARMY_XP FOCUS_FILTER_WAR_SUPPORT }
+
+		completion_reward = {
+			army_experience = 25
+			add_command_power = 20
+			add_war_support = 0.03
+		}
+	}
+
+	# 9 不满的东德人
+	focus = {
+		id = GER_ms98_f9
+		icon = GFX_ms98_focus_ger_build_up_east_reform
+		x = 1
+		y = 5
+		cost = 5
+		prerequisite = { focus = GER_ms98_f6 }
+		ai_will_do = { factor = 70 }
+		available = { }
+		bypass = { }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_STABILITY }
+
+		completion_reward = {
+			64 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = industrial_complex
+					level = 1
+					instant_build = yes
+				}
+			}
+			65 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = infrastructure
+					level = 1
+					instant_build = yes
+				}
+			}
+			add_stability = 0.03
+		}
+	}
+
+	# 10 狂怒无能的极左
+	focus = {
+		id = GER_ms98_f10
+		icon = GFX_ms98_focus_sov_red_pol_cells
+		x = 5
+		y = 5
+		cost = 5
+		prerequisite = { focus = GER_ms98_f7 }
+		ai_will_do = { factor = 65 }
+		available = { }
+		bypass = { }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
+
+		completion_reward = {
+			add_popularity = {
+				ideology = communism
+				popularity = -0.05
+			}
+			add_stability = 0.03
+			add_political_power = 30
+		}
+	}
+
+	# 11 阴暗扭曲的极右
+	focus = {
+		id = GER_ms98_f11
+		icon = GFX_ms98_focus_sov_red_pol_purge
+		x = 7
+		y = 5
+		cost = 5
+		prerequisite = { focus = GER_ms98_f7 }
+		ai_will_do = { factor = 65 }
+		available = { }
+		bypass = { }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
+
+		completion_reward = {
+			add_popularity = {
+				ideology = fascism
+				popularity = -0.05
+			}
+			add_stability = 0.03
+			add_political_power = 30
+		}
+	}
+
+	# 12 不堪的训练
+	focus = {
+		id = GER_ms98_f12
+		icon = GFX_ms98_focus_ger_crisis_reaction_forces_krk
+		x = 10
+		y = 5
+		cost = 5
+		prerequisite = { focus = GER_ms98_f8 }
+		ai_will_do = { factor = 75 }
+		available = { }
+		bypass = { }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+
 		completion_reward = {
 			army_experience = 30
 			add_command_power = 25
 		}
 	}
 
+	# 13 缺兵少弹的采购
 	focus = {
-		id = GER_ms98_berlin_chancellery_order
-		icon = GFX_ms98_focus_ger_berlin_chancellery_order
-		x = 11
-		y = 4
-		prerequisite = { focus = GER_ms98_eurozone_anchor_pact focus = GER_ms98_eu_rapid_corps_leadership }
-		cost = 6
-		ai_will_do = {
-			factor = 50
-		}
-		available = { }
-		bypass = { }
-		cancel_if_invalid = yes
-		continue_if_invalid = no
-		available_if_capitulated = no
-		search_filters = { FOCUS_FILTER_POLITICAL }
-		completion_reward = {
-			if = {
-				limit = { has_idea = GER_ms98_european_engine_idea }
-				swap_ideas = {
-					remove_idea = GER_ms98_european_engine_idea
-					add_idea = GER_ms98_berlin_republic_idea
-				}
-			}
-			else_if = {
-				limit = { has_idea = GER_ms98_berlin_sovereignty_idea }
-				swap_ideas = {
-					remove_idea = GER_ms98_berlin_sovereignty_idea
-					add_idea = GER_ms98_berlin_republic_idea
-				}
-			}
-			else = {
-				add_ideas = GER_ms98_berlin_republic_idea
-			}
-			add_political_power = 75
-			add_to_variable = { ms98_domestic_reform_score = 15 }
-			custom_effect_tooltip = ms98_reform_score_plus_15_tt
-			if = {
-				limit = { NOT = { has_country_leader_with_trait = ms98_lt_focus_european_anchor } }
-				add_country_leader_trait = ms98_lt_focus_european_anchor
-			}
-		}
-	}
-
-	focus = {
-		id = GER_ms98_build_up_east_reform
-		icon = GFX_ms98_focus_ger_build_up_east_reform
-		x = 3
-		y = 0
-		cost = 5
-		ai_will_do = {
-			factor = 50
-		}
-		available = { }
-		bypass = { }
-		cancel_if_invalid = yes
-		continue_if_invalid = no
-		available_if_capitulated = no
-		search_filters = { FOCUS_FILTER_INDUSTRY }
-		completion_reward = {
-			64 = { add_extra_state_shared_building_slots = 2 add_building_construction = { type = industrial_complex level = 1 instant_build = yes } }
-		}
-	}
-
-	focus = {
-		id = GER_ms98_ruhr_baden_high_tech
-		icon = GFX_ms98_focus_ger_ruhr_baden_high_tech
-		x = 1
-		y = 1
-		prerequisite = { focus = GER_ms98_build_up_east_reform }
-		cost = 6
-		ai_will_do = {
-			factor = 50
-		}
-		available = { }
-		bypass = { }
-		cancel_if_invalid = yes
-		continue_if_invalid = no
-		available_if_capitulated = no
-		search_filters = { FOCUS_FILTER_INDUSTRY }
-		completion_reward = {
-			add_ideas = GER_ms98_precision_export_idea
-			50 = { add_extra_state_shared_building_slots = 2 add_building_construction = { type = industrial_complex level = 1 instant_build = yes } }
-			52 = { add_extra_state_shared_building_slots = 2 add_building_construction = { type = industrial_complex level = 1 instant_build = yes } }
-		}
-	}
-
-	focus = {
-		id = GER_ms98_trans_european_autobahn
-		icon = GFX_ms98_focus_ger_trans_european_autobahn
-		x = 5
-		y = 1
-		prerequisite = { focus = GER_ms98_build_up_east_reform }
-		cost = 6
-		ai_will_do = {
-			factor = 50
-		}
-		available = { }
-		bypass = { }
-		cancel_if_invalid = yes
-		continue_if_invalid = no
-		available_if_capitulated = no
-		search_filters = { FOCUS_FILTER_INDUSTRY }
-		completion_reward = {
-			64 = { add_building_construction = { type = infrastructure level = 2 instant_build = yes } }
-			55 = { add_extra_state_shared_building_slots = 1 add_building_construction = { type = infrastructure level = 2 instant_build = yes } add_building_construction = { type = synthetic_refinery level = 1 instant_build = yes } }
-		}
-	}
-
-	focus = {
-		id = GER_ms98_krauss_maffei_defence_hub
+		id = GER_ms98_f13
 		icon = GFX_ms98_focus_ger_krauss_maffei_defence_hub
-		x = 3
-		y = 2
-		prerequisite = { focus = GER_ms98_ruhr_baden_high_tech }
-		prerequisite = { focus = GER_ms98_trans_european_autobahn }
-		cost = 6
-		ai_will_do = {
-			factor = 50
-		}
+		x = 12
+		y = 5
+		cost = 5
+		prerequisite = { focus = GER_ms98_f8 }
+		ai_will_do = { factor = 75 }
 		available = { }
 		bypass = { }
 		cancel_if_invalid = yes
 		continue_if_invalid = no
 		available_if_capitulated = no
-		search_filters = { FOCUS_FILTER_INDUSTRY }
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_WAR_SUPPORT }
+
 		completion_reward = {
-			54 = { add_extra_state_shared_building_slots = 2 add_building_construction = { type = arms_factory level = 1 instant_build = yes } }
-			64 = { add_extra_state_shared_building_slots = 2 add_building_construction = { type = arms_factory level = 1 instant_build = yes } }
+			add_equipment_to_stockpile = {
+				type = infantry_equipment
+				amount = 3000
+				producer = GER
+			}
+			add_equipment_to_stockpile = {
+				type = support_equipment
+				amount = 400
+				producer = GER
+			}
+			add_war_support = 0.03
 		}
 	}
 
+	# 14 巴伐利亚的声响
 	focus = {
-		id = GER_ms98_mittelstand_innovation_surge
-		icon = GFX_ms98_focus_ger_mittelstand_innovation_surge
-		x = 3
-		y = 3
-		prerequisite = { focus = GER_ms98_krauss_maffei_defence_hub }
-		cost = 6
-		ai_will_do = {
-			factor = 50
+		id = GER_ms98_f14
+		icon = GFX_ms98_focus_ger_ruhr_baden_high_tech
+		x = 0
+		y = 6
+		cost = 5
+		prerequisite = { focus = GER_ms98_f9 }
+		ai_will_do = { factor = 70 }
+		available = { }
+		bypass = { }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_POLITICAL }
+
+		completion_reward = {
+			53 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = industrial_complex
+					level = 1
+					instant_build = yes
+				}
+			}
+			54 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = infrastructure
+					level = 1
+					instant_build = yes
+				}
+			}
+			add_political_power = 40
 		}
+	}
+
+	# 15 西德的优越与不同
+	focus = {
+		id = GER_ms98_f15
+		icon = GFX_ms98_focus_ger_trans_european_autobahn
+		x = 2
+		y = 6
+		cost = 5
+		prerequisite = { focus = GER_ms98_f9 }
+		ai_will_do = { factor = 70 }
+		available = { }
+		bypass = { }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_STABILITY }
+
+		completion_reward = {
+			42 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = industrial_complex
+					level = 1
+					instant_build = yes
+				}
+			}
+			61 = {
+				add_building_construction = {
+					type = infrastructure
+					level = 1
+					instant_build = yes
+				}
+			}
+			add_stability = 0.03
+		}
+	}
+
+	# 16 联邦调查局仍在工作
+	focus = {
+		id = GER_ms98_f16
+		icon = GFX_ms98_focus_fra_dga_c4isr_network
+		x = 6
+		y = 6
+		cost = 5
+		prerequisite = { focus = GER_ms98_f10 }
+		prerequisite = { focus = GER_ms98_f11 }
+		ai_will_do = { factor = 70 }
+		available = { }
+		bypass = { }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
+
+		completion_reward = {
+			add_ideas = ms98_ger_bfv_vigilance_idea
+			add_stability = 0.03
+		}
+	}
+
+	# 17 强化联邦训练
+	focus = {
+		id = GER_ms98_f17
+		icon = GFX_ms98_focus_ger_leopard2_a5_panzerkorps
+		x = 10
+		y = 6
+		cost = 5
+		prerequisite = { focus = GER_ms98_f12 }
+		ai_will_do = { factor = 75 }
+		available = { }
+		bypass = { }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_ARMY_XP FOCUS_FILTER_RESEARCH }
+
+		completion_reward = {
+			army_experience = 40
+			add_doctrine_cost_reduction = {
+				name = GER_ms98_f17
+				cost_reduction = 0.5
+				uses = 2
+				category = land_doctrine
+			}
+		}
+	}
+
+	# 18 重修采购条例
+	focus = {
+		id = GER_ms98_f18
+		icon = GFX_ms98_focus_ger_luftwaffe_eurofighter_wing
+		x = 12
+		y = 6
+		cost = 5
+		prerequisite = { focus = GER_ms98_f13 }
+		ai_will_do = { factor = 75 }
 		available = { }
 		bypass = { }
 		cancel_if_invalid = yes
 		continue_if_invalid = no
 		available_if_capitulated = no
 		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_RESEARCH }
+
 		completion_reward = {
-			if = {
-				limit = { has_idea = GER_ms98_precision_export_idea }
-				swap_ideas = {
-					remove_idea = GER_ms98_precision_export_idea
-					add_idea = GER_ms98_industrial_powerhouse_idea
+			53 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = arms_factory
+					level = 2
+					instant_build = yes
 				}
 			}
-			else = {
-				add_ideas = GER_ms98_industrial_powerhouse_idea
+			57 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = arms_factory
+					level = 1
+					instant_build = yes
+				}
 			}
-			add_tech_bonus = { name = GER_ms98_ind_bonus bonus = 0.75 uses = 2 category = industry }
-			add_tech_bonus = { name = GER_ms98_elec_bonus bonus = 0.75 uses = 1 category = electronics }
+			add_tech_bonus = {
+				name = GER_ms98_f18
+				bonus = 0.5
+				uses = 2
+				category = armor
+				category = infantry_weapons
+			}
 		}
 	}
 
+	# 19 不同但统一的德意志
 	focus = {
-		id = GER_ms98_bundeswehr_out_of_area
-		icon = GFX_ms98_focus_ger_bundeswehr_out_of_area
-		x = 19
-		y = 0
-		cost = 6
-		ai_will_do = {
-			factor = 50
-		}
+		id = GER_ms98_f19
+		icon = GFX_ms98_focus_ger_iw_ruhr
+		x = 1
+		y = 7
+		cost = 5
+		prerequisite = { focus = GER_ms98_f14 }
+		prerequisite = { focus = GER_ms98_f15 }
+		ai_will_do = { factor = 80 }
 		available = { }
 		bypass = { }
 		cancel_if_invalid = yes
 		continue_if_invalid = no
 		available_if_capitulated = no
-		search_filters = { FOCUS_FILTER_ARMY_XP }
-		completion_reward = {
-			army_experience = 25
-			add_doctrine_cost_reduction = { name = GER_ms98_land_doc cost_reduction = 0.5 uses = 2 category = land_doctrine }
-		}
-	}
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_INDUSTRY FOCUS_FILTER_STABILITY }
 
-	focus = {
-		id = GER_ms98_leopard2_a5_panzerkorps
-		icon = GFX_ms98_focus_ger_leopard2_a5_panzerkorps
-		x = 17
-		y = 1
-		prerequisite = { focus = GER_ms98_bundeswehr_out_of_area }
-		cost = 6
-		ai_will_do = {
-			factor = 50
-		}
-		available = { }
-		bypass = { }
-		cancel_if_invalid = yes
-		continue_if_invalid = no
-		available_if_capitulated = no
-		search_filters = { FOCUS_FILTER_ARMY_XP FOCUS_FILTER_RESEARCH }
-		completion_reward = {
-			add_ideas = GER_ms98_bundeswehr_reformed_idea
-			add_tech_bonus = { name = GER_ms98_armor_bonus bonus = 0.75 uses = 2 category = armor }
-			add_tech_bonus = { name = GER_ms98_art_bonus bonus = 0.75 uses = 1 category = artillery }
-		}
-	}
-
-	focus = {
-		id = GER_ms98_luftwaffe_eurofighter_wing
-		icon = GFX_ms98_focus_ger_luftwaffe_eurofighter_wing
-		x = 21
-		y = 1
-		prerequisite = { focus = GER_ms98_bundeswehr_out_of_area }
-		cost = 6
-		ai_will_do = {
-			factor = 50
-		}
-		available = { }
-		bypass = { }
-		cancel_if_invalid = yes
-		continue_if_invalid = no
-		available_if_capitulated = no
-		search_filters = { FOCUS_FILTER_AIR_XP FOCUS_FILTER_RESEARCH }
-		completion_reward = {
-			air_experience = 30
-			add_tech_bonus = { name = GER_ms98_air_bonus bonus = 0.75 uses = 2 category = light_fighter }
-			add_doctrine_cost_reduction = { name = GER_ms98_air_doc cost_reduction = 0.5 uses = 1 category = air_doctrine }
-		}
-	}
-
-	focus = {
-		id = GER_ms98_baltic_nordic_naval_guard
-		icon = GFX_ms98_focus_ger_baltic_nordic_naval_guard
-		x = 19
-		y = 2
-		prerequisite = { focus = GER_ms98_leopard2_a5_panzerkorps }
-		prerequisite = { focus = GER_ms98_luftwaffe_eurofighter_wing }
-		cost = 6
-		ai_will_do = {
-			factor = 50
-		}
-		available = { }
-		bypass = { }
-		cancel_if_invalid = yes
-		continue_if_invalid = no
-		available_if_capitulated = no
-		search_filters = { FOCUS_FILTER_NAVY_XP FOCUS_FILTER_INDUSTRY }
-		completion_reward = {
-			navy_experience = 30
-			58 = { add_extra_state_shared_building_slots = 2 add_building_construction = { type = dockyard level = 1 instant_build = yes } }
-			add_tech_bonus = { name = GER_ms98_ss_bonus bonus = 0.75 uses = 1 category = ss_tech }
-		}
-	}
-
-	focus = {
-		id = GER_ms98_crisis_reaction_forces_krk
-		icon = GFX_ms98_focus_ger_crisis_reaction_forces_krk
-		x = 19
-		y = 3
-		prerequisite = { focus = GER_ms98_baltic_nordic_naval_guard }
-		cost = 6
-		ai_will_do = {
-			factor = 50
-		}
-		available = { }
-		bypass = { }
-		cancel_if_invalid = yes
-		continue_if_invalid = no
-		available_if_capitulated = no
-		search_filters = { FOCUS_FILTER_RESEARCH FOCUS_FILTER_ARMY_XP }
-		completion_reward = {
-			add_tech_bonus = { name = GER_ms98_radar_bonus bonus = 0.75 uses = 1 category = radar_tech }
-			add_tech_bonus = { name = GER_ms98_inf_bonus bonus = 0.75 uses = 1 category = infantry_weapons }
-		}
-	}
-
-	focus = {
-		id = GER_ms98_b1_clear_unification_debt
-		icon = GFX_ms98_focus_ger_build_up_east_reform
-		x = 3
-		y = 4
-		prerequisite = { focus = GER_ms98_mittelstand_innovation_surge }
-		cost = 7
-		ai_will_do = { factor = 70 }
-		available = { always = yes }
-		search_filters = { FOCUS_FILTER_INDUSTRY }
 		completion_reward = {
 			if = {
 				limit = { has_idea = ms98_ger_unification_burden_1998 }
-				remove_ideas = ms98_ger_unification_burden_1998
-			}
-			add_to_variable = { ms98_domestic_reform_score = 20 }
-			custom_effect_tooltip = ms98_reform_score_plus_20_tt
-			51 = { add_extra_state_shared_building_slots = 2 add_building_construction = { type = industrial_complex level = 2 instant_build = yes } }
-		}
-	}
-
-	focus = {
-		id = GER_ms98_b1_end_peace_dividend
-		icon = GFX_ms98_focus_ger_krauss_maffei_defence_hub
-		x = 19
-		y = 4
-		prerequisite = { focus = GER_ms98_crisis_reaction_forces_krk }
-		cost = 7
-		ai_will_do = { factor = 70 }
-		available = { always = yes }
-		search_filters = { FOCUS_FILTER_WAR_SUPPORT }
-		completion_reward = {
-			if = {
-				limit = { has_idea = ms98_ger_peace_dividend_1998 }
-				remove_ideas = ms98_ger_peace_dividend_1998
-			}
-			add_to_variable = { ms98_domestic_reform_score = 20 }
-			custom_effect_tooltip = ms98_reform_score_plus_20_tt
-			add_war_support = 0.06
-			52 = { add_extra_state_shared_building_slots = 2 add_building_construction = { type = arms_factory level = 2 instant_build = yes } }
-		}
-	}
-
-	focus = {
-		id = GER_ms98_millennium_mitteleuropa
-		icon = GFX_ms98_focus_ger_millennium_mitteleuropa
-		x = 11
-		y = 5
-		prerequisite = { focus = GER_ms98_berlin_chancellery_order }
-		prerequisite = { focus = GER_ms98_b1_clear_unification_debt focus = GER_ms98_b1_end_peace_dividend }
-		cost = 6
-		ai_will_do = {
-			factor = 50
-		}
-		available = {
-			date > 1999.3.1
-			check_variable = { var = ms98_domestic_reform_score value = 60 compare = greater_than_or_equals }
-		}
-		bypass = { }
-		cancel_if_invalid = yes
-		continue_if_invalid = no
-		available_if_capitulated = no
-		search_filters = { FOCUS_FILTER_RESEARCH FOCUS_FILTER_POLITICAL }
-		completion_reward = {
-			add_research_slot = 1
-			add_political_power = 100
-			add_war_support = 0.08
-			set_country_flag = ms98_ger_stage2_unlocked
-			mark_focus_tree_layout_dirty = yes
-			custom_effect_tooltip = ms98_unlock_stage2_focus_tt
-			country_event = { id = ms98_euro_regime.1 days = 1 }
-		}
-	}
-
-	# ==========================================================
-	# ACT II: 2001 全面战争爆发后战时二阶段国策树 (y=7..10)
-	# ==========================================================
-	focus = {
-		id = GER_ms98_p2_bundestag_war_mandate
-		icon = GFX_ms98_focus_ger_berlin_chancellery_order
-		allow_branch = {
-			has_global_flag = ms98_fsbj_act2_started
-		}
-		x = 11
-		y = 7
-		cost = 4
-		ai_will_do = { factor = 85 }
-		available = { always = yes }
-		bypass = {  }
-		cancel_if_invalid = yes
-		continue_if_invalid = no
-		available_if_capitulated = no
-		search_filters = { FOCUS_FILTER_POLITICAL }
-		completion_reward = {
-			add_political_power = 80
-			add_war_support = 0.08
-		}
-	}
-
-	focus = {
-		id = GER_ms98_p2_panzerkorps_eastern_rail
-		icon = GFX_ms98_focus_ger_leopard2_a5_panzerkorps
-		prerequisite = { focus = GER_ms98_p2_bundestag_war_mandate }
-		x = 9
-		y = 8
-		cost = 5
-		ai_will_do = { factor = 85 }
-		available = { always = yes }
-		bypass = {  }
-		cancel_if_invalid = yes
-		continue_if_invalid = no
-		available_if_capitulated = no
-		search_filters = { FOCUS_FILTER_ARMY_XP }
-		completion_reward = {
-			if = {
-				limit = { has_idea = GER_ms98_bundeswehr_reformed_idea }
 				swap_ideas = {
-					remove_idea = GER_ms98_bundeswehr_reformed_idea
-					add_idea = ms98_ger_war_bundeswehr_idea
+					remove_idea = ms98_ger_unification_burden_1998
+					add_idea = ms98_ger_unified_federalism_idea
 				}
 			}
 			else = {
-				add_ideas = ms98_ger_war_bundeswehr_idea
+				add_ideas = ms98_ger_unified_federalism_idea
 			}
-			army_experience = 45
+			add_stability = 0.05
 		}
 	}
 
+	# 20 稳定光明的未来
 	focus = {
-		id = GER_ms98_p2_ruhr_war_factories
-		icon = GFX_ms98_focus_ger_krauss_maffei_defence_hub
-		prerequisite = { focus = GER_ms98_p2_bundestag_war_mandate }
-		x = 13
-		y = 8
-		cost = 5
-		ai_will_do = { factor = 85 }
-		available = { always = yes }
-		bypass = {  }
-		cancel_if_invalid = yes
-		continue_if_invalid = no
-		available_if_capitulated = no
-		search_filters = { FOCUS_FILTER_INDUSTRY }
-		completion_reward = {
-			random_owned_controlled_state = {
-				add_extra_state_shared_building_slots = 3
-				add_building_construction = { type = arms_factory level = 2 instant_build = yes }
-			}
-		}
-	}
-
-	focus = {
-		id = GER_ms98_p2_krk_expeditionary_wing
-		icon = GFX_ms98_focus_ger_crisis_reaction_forces_krk
-		prerequisite = { focus = GER_ms98_p2_panzerkorps_eastern_rail }
-		x = 7
-		y = 9
-		cost = 5
-		ai_will_do = { factor = 85 }
-		available = { always = yes }
-		bypass = {  }
-		cancel_if_invalid = yes
-		continue_if_invalid = no
-		available_if_capitulated = no
-		search_filters = { FOCUS_FILTER_ARMY_XP }
-		completion_reward = {
-			add_equipment_to_stockpile = { type = mechanized_equipment amount = 600 }
-			add_command_power = 30
-		}
-	}
-
-	focus = {
-		id = GER_ms98_p2_eurofighter_air_shield
-		icon = GFX_ms98_focus_ger_luftwaffe_eurofighter_wing
-		prerequisite = { focus = GER_ms98_p2_panzerkorps_eastern_rail }
-		prerequisite = { focus = GER_ms98_p2_ruhr_war_factories }
-		x = 11
-		y = 9
-		cost = 5
-		ai_will_do = { factor = 85 }
-		available = { always = yes }
-		bypass = {  }
-		cancel_if_invalid = yes
-		continue_if_invalid = no
-		available_if_capitulated = no
-		search_filters = { FOCUS_FILTER_AIR_XP }
-		completion_reward = {
-			air_experience = 45
-			add_tech_bonus = { name = GER_p2_air bonus = 0.75 uses = 1 category = air_equipment }
-		}
-	}
-
-	focus = {
-		id = GER_ms98_p2_baltic_escort_corvettes
-		icon = GFX_ms98_focus_ger_baltic_nordic_naval_guard
-		prerequisite = { focus = GER_ms98_p2_ruhr_war_factories }
-		x = 15
-		y = 9
-		cost = 5
-		ai_will_do = { factor = 85 }
-		available = { always = yes }
-		bypass = {  }
-		cancel_if_invalid = yes
-		continue_if_invalid = no
-		available_if_capitulated = no
-		search_filters = { FOCUS_FILTER_NAVY_XP }
-		completion_reward = {
-			navy_experience = 35
-			add_equipment_to_stockpile = { type = convoy amount = 140 }
-		}
-	}
-
-	focus = {
-		id = GER_ms98_p2_mittelstand_war_tech
-		icon = GFX_ms98_focus_ger_mittelstand_innovation_surge
-		prerequisite = { focus = GER_ms98_p2_krk_expeditionary_wing }
-		prerequisite = { focus = GER_ms98_p2_eurofighter_air_shield }
-		x = 9
-		y = 10
-		cost = 6
-		ai_will_do = { factor = 85 }
-		available = { always = yes }
-		bypass = {  }
-		cancel_if_invalid = yes
-		continue_if_invalid = no
-		available_if_capitulated = no
-		search_filters = { FOCUS_FILTER_RESEARCH }
-		completion_reward = {
-			add_tech_bonus = { name = GER_p2_armor bonus = 0.75 uses = 2 category = armor }
-		}
-	}
-
-	focus = {
-		id = GER_ms98_p2_eu_coalition_backbone
-		icon = GFX_ms98_focus_ger_millennium_mitteleuropa
-		prerequisite = { focus = GER_ms98_p2_eurofighter_air_shield }
-		prerequisite = { focus = GER_ms98_p2_baltic_escort_corvettes }
-		x = 13
-		y = 10
-		cost = 6
-		ai_will_do = { factor = 85 }
-		available = { always = yes }
-		bypass = {  }
-		cancel_if_invalid = yes
-		continue_if_invalid = no
-		available_if_capitulated = no
-		search_filters = { FOCUS_FILTER_POLITICAL }
-		completion_reward = {
-			add_manpower = 120000
-			add_political_power = 100
-		}
-	}
-
-	# ==========================================================
-	# INTERWAR RECOVERY & REARMAMENT BRANCH (x=8..14, y=12..15)
-	# ==========================================================
-	focus = {
-		id = GER_ms98_interwar_bundesbank_anchor
-		icon = GFX_ms98_focus_ger_iw_bundesbank
-		allow_branch = {
-			OR = {
-				has_global_flag = ms98_war1_ended
-				date > 2002.1.1
-			}
-		}
-		x = 11
-		y = 12
-		cost = 5
-		ai_will_do = { factor = 95 }
-		available = { always = yes }
-		bypass = {  }
-		cancel_if_invalid = yes
-		continue_if_invalid = no
-		available_if_capitulated = no
-		search_filters = { FOCUS_FILTER_STABILITY FOCUS_FILTER_POLITICAL }
-		completion_reward = {
-			add_stability = 0.06
-			add_political_power = 80
-		}
-	}
-
-	focus = {
-		id = GER_ms98_interwar_ruhr_labor_pact
-		icon = GFX_ms98_focus_ger_iw_ruhr
-		prerequisite = { focus = GER_ms98_interwar_bundesbank_anchor }
-		x = 8
-		y = 13
-		cost = 6
-		ai_will_do = { factor = 95 }
-		available = { always = yes }
-		bypass = {  }
-		cancel_if_invalid = yes
-		continue_if_invalid = no
-		available_if_capitulated = no
-		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_STABILITY }
-		completion_reward = {
-			ms98_downgrade_or_clear_eu_postwar = yes
-			add_stability = 0.08
-			random_owned_controlled_state = {
-				add_extra_state_shared_building_slots = 2
-				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
-			}
-		}
-	}
-
-	focus = {
-		id = GER_ms98_interwar_bundeswehr_reform
-		icon = GFX_ms98_focus_ger_iw_bundeswehr
-		prerequisite = { focus = GER_ms98_interwar_bundesbank_anchor }
-		x = 14
-		y = 13
-		cost = 6
-		ai_will_do = { factor = 95 }
-		available = { always = yes }
-		bypass = {  }
-		cancel_if_invalid = yes
-		continue_if_invalid = no
-		available_if_capitulated = no
-		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_ARMY_XP }
-		completion_reward = {
-			random_owned_controlled_state = {
-				add_extra_state_shared_building_slots = 2
-				add_building_construction = { type = arms_factory level = 1 instant_build = yes }
-			}
-			army_experience = 40
-		}
-	}
-
-	focus = {
-		id = GER_ms98_interwar_leopard_depot_rebuild
-		icon = GFX_ms98_focus_ger_iw_leopard
-		prerequisite = { focus = GER_ms98_interwar_ruhr_labor_pact }
-		prerequisite = { focus = GER_ms98_interwar_bundeswehr_reform }
-		x = 11
-		y = 14
-		cost = 6
-		ai_will_do = { factor = 95 }
-		available = { always = yes }
-		bypass = {  }
-		cancel_if_invalid = yes
-		continue_if_invalid = no
-		available_if_capitulated = no
-		search_filters = { FOCUS_FILTER_RESEARCH FOCUS_FILTER_INDUSTRY }
-		completion_reward = {
-			add_tech_bonus = { name = GER_ms98_interwar_leopard_depot_rebuild_tech bonus = 0.75 uses = 2 category = armor }
-			add_equipment_to_stockpile = { type = infantry_equipment amount = 6000 }
-		}
-	}
-
-	focus = {
-		id = GER_ms98_interwar_european_engine_reborn
+		id = GER_ms98_f20
 		icon = GFX_ms98_focus_ger_iw_engine
-		prerequisite = { focus = GER_ms98_interwar_leopard_depot_rebuild }
-		x = 11
-		y = 15
-		cost = 6
-		ai_will_do = { factor = 100 }
-		available = { always = yes }
-		bypass = {  }
-		cancel_if_invalid = yes
-		continue_if_invalid = no
-		available_if_capitulated = no
-		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_WAR_SUPPORT }
-		completion_reward = {
-			if = { limit = { has_idea = ms98_nato_eu_postwar_fracture_idea } remove_ideas = ms98_nato_eu_postwar_fracture_idea }
-			if = { limit = { has_idea = ms98_nato_eu_postwar_recovery_idea } remove_ideas = ms98_nato_eu_postwar_recovery_idea }
-			add_stability = 0.10
-			add_war_support = 0.10
-			add_political_power = 80
-		}
-	}
-
-	# POST-WAR ZEITENWENDE & NATO ARMORED CORE (y=16..19)
-	focus = {
-		id = GER_ms98_postwar_zeitenwende_speech
-		icon = GFX_ms98_focus_ger_berlin_chancellery_order
-		prerequisite = { focus = GER_ms98_interwar_european_engine_reborn }
-		x = 11
-		y = 16
+		x = 6
+		y = 7
 		cost = 5
-		ai_will_do = { factor = 90 }
-		available = { always = yes }
-		bypass = {  }
-		cancel_if_invalid = yes
-		continue_if_invalid = no
-		available_if_capitulated = no
-		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_WAR_SUPPORT }
-		completion_reward = {
-			add_political_power = 80
-			add_war_support = 0.08
-			add_command_power = 35
-		}
-	}
-
-	focus = {
-		id = GER_ms98_postwar_special_defense_fund
-		icon = GFX_ms98_focus_ger_iw_bundesbank
-		prerequisite = { focus = GER_ms98_postwar_zeitenwende_speech }
-		x = 7
-		y = 17
-		cost = 6
-		ai_will_do = { factor = 90 }
-		available = { always = yes }
-		bypass = {  }
-		cancel_if_invalid = yes
-		continue_if_invalid = no
-		available_if_capitulated = no
-		search_filters = { FOCUS_FILTER_INDUSTRY }
-		completion_reward = {
-			random_owned_controlled_state = { add_extra_state_shared_building_slots = 3 add_building_construction = { type = arms_factory level = 2 instant_build = yes } }
-		}
-	}
-
-	focus = {
-		id = GER_ms98_postwar_nato_eastern_shield
-		icon = GFX_ms98_focus_ger_eu_rapid_corps_leadership
-		prerequisite = { focus = GER_ms98_postwar_zeitenwende_speech }
-		x = 11
-		y = 17
-		cost = 5
-		ai_will_do = { factor = 90 }
-		available = { always = yes }
-		bypass = {  }
-		cancel_if_invalid = yes
-		continue_if_invalid = no
-		available_if_capitulated = no
-		search_filters = { FOCUS_FILTER_ARMY_XP }
-		completion_reward = {
-			army_experience = 45
-			add_manpower = 120000
-		}
-	}
-
-	focus = {
-		id = GER_ms98_postwar_euro_rail_tank_corridor
-		icon = GFX_ms98_focus_ger_trans_european_autobahn
-		prerequisite = { focus = GER_ms98_postwar_zeitenwende_speech }
-		x = 15
-		y = 17
-		cost = 5
-		ai_will_do = { factor = 90 }
-		available = { always = yes }
-		bypass = {  }
-		cancel_if_invalid = yes
-		continue_if_invalid = no
-		available_if_capitulated = no
-		search_filters = { FOCUS_FILTER_INDUSTRY }
-		completion_reward = {
-			every_owned_state = { limit = { is_core_of = GER } add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
-			add_equipment_to_stockpile = { type = train_equipment amount = 100 producer = GER }
-		}
-	}
-
-	focus = {
-		id = GER_ms98_postwar_leopard2a6_puma_corps
-		icon = GFX_ms98_focus_ger_leopard2_a5_panzerkorps
-		prerequisite = { focus = GER_ms98_postwar_special_defense_fund }
-		prerequisite = { focus = GER_ms98_postwar_nato_eastern_shield }
-		x = 9
-		y = 18
-		cost = 6
-		ai_will_do = { factor = 90 }
-		available = { always = yes }
-		bypass = {  }
-		cancel_if_invalid = yes
-		continue_if_invalid = no
-		available_if_capitulated = no
-		search_filters = { FOCUS_FILTER_ARMY_XP FOCUS_FILTER_RESEARCH }
-		completion_reward = {
-			add_tech_bonus = { name = ger_leo2a6 bonus = 1.0 uses = 2 category = armor }
-			add_equipment_to_stockpile = { type = mechanized_equipment amount = 300 producer = GER }
-		}
-	}
-
-	focus = {
-		id = GER_ms98_postwar_luftwaffe_meteor_wing
-		icon = GFX_ms98_focus_ger_luftwaffe_eurofighter_wing
-		prerequisite = { focus = GER_ms98_postwar_nato_eastern_shield }
-		prerequisite = { focus = GER_ms98_postwar_euro_rail_tank_corridor }
-		x = 13
-		y = 18
-		cost = 6
-		ai_will_do = { factor = 90 }
-		available = { always = yes }
-		bypass = {  }
-		cancel_if_invalid = yes
-		continue_if_invalid = no
-		available_if_capitulated = no
-		search_filters = { FOCUS_FILTER_RESEARCH }
-		completion_reward = {
-			air_experience = 45
-			add_tech_bonus = { name = ger_air_meteor bonus = 1.0 uses = 2 category = air_equipment }
-		}
-	}
-
-	focus = {
-		id = GER_ms98_postwar_european_armored_backbone
-		icon = GFX_ms98_focus_ger_millennium_mitteleuropa
-		prerequisite = { focus = GER_ms98_postwar_leopard2a6_puma_corps }
-		prerequisite = { focus = GER_ms98_postwar_luftwaffe_meteor_wing }
-		x = 11
-		y = 19
-		cost = 6
-		ai_will_do = { factor = 100 }
-		available = { always = yes }
-		bypass = {  }
-		cancel_if_invalid = yes
-		continue_if_invalid = no
-		available_if_capitulated = no
-		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_INDUSTRY }
-		completion_reward = {
-			if = {
-				limit = { has_idea = ms98_ger_war_bundeswehr_idea }
-				swap_ideas = {
-					remove_idea = ms98_ger_war_bundeswehr_idea
-					add_idea = ms98_ger_postwar_zeitenwende_idea
-				}
-			}
-			else_if = {
-				limit = { has_idea = GER_ms98_bundeswehr_reformed_idea }
-				swap_ideas = {
-					remove_idea = GER_ms98_bundeswehr_reformed_idea
-					add_idea = ms98_ger_postwar_zeitenwende_idea
-				}
-			}
-			else = {
-				add_ideas = ms98_ger_postwar_zeitenwende_idea
-			}
-			add_political_power = 120
-		}
-	}
-
-	# ==========================================================
-	# EXPANSION: POST-WAR-1 / POST-NATO GERMANY & EUROPEAN ENGINE (x=19..23, y=12..16)
-	# ==========================================================
-	focus = {
-		id = GER_ms98_p3_berlin_post_nato_crossroads
-		icon = GFX_ms98_focus_ger_berlin_republic_dawn
-		allow_branch = {
-			OR = {
-				has_global_flag = ms98_war1_ended
-				date > 2002.1.1
-			}
-		}
-		x = 21
-		y = 12
-		cost = 5
-		ai_will_do = { factor = 95 }
-		available = { always = yes }
-		bypass = {  }
+		prerequisite = { focus = GER_ms98_f16 }
+		ai_will_do = { factor = 80 }
+		available = { }
+		bypass = { }
 		cancel_if_invalid = yes
 		continue_if_invalid = no
 		available_if_capitulated = no
 		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
+
 		completion_reward = {
-			add_political_power = 80
+			if = {
+				limit = { has_idea = ms98_ger_bfv_vigilance_idea }
+				swap_ideas = {
+					remove_idea = ms98_ger_bfv_vigilance_idea
+					add_idea = ms98_ger_stable_republic_idea
+				}
+			}
+			else = {
+				add_ideas = ms98_ger_stable_republic_idea
+			}
+			add_political_power = 75
 			add_stability = 0.04
 		}
 	}
 
+	# 21 改革中的德军
 	focus = {
-		id = GER_ms98_p3_new_ostpolitik_eurasia
-		icon = GFX_ms98_focus_ger_normality_foreign_policy
-		prerequisite = { focus = GER_ms98_p3_berlin_post_nato_crossroads }
-		mutually_exclusive = { focus = GER_ms98_p3_continental_defense_fortress }
-		x = 19
-		y = 13
+		id = GER_ms98_f21
+		icon = GFX_ms98_focus_ger_iw_bundeswehr
+		x = 11
+		y = 7
 		cost = 5
+		prerequisite = { focus = GER_ms98_f17 }
+		prerequisite = { focus = GER_ms98_f18 }
 		ai_will_do = { factor = 85 }
-		available = { always = yes }
-		bypass = {  }
-		cancel_if_invalid = yes
-		continue_if_invalid = no
-		available_if_capitulated = no
-		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_INDUSTRY }
-		completion_reward = {
-			if = {
-				limit = { has_idea = ms98_nato_col_euro_turmoil_idea }
-				remove_ideas = ms98_nato_col_euro_turmoil_idea
-			}
-			if = {
-				limit = { has_idea = GER_ms98_industrial_powerhouse_idea }
-				swap_ideas = {
-					remove_idea = GER_ms98_industrial_powerhouse_idea
-					add_idea = ger_ms98_p3_eurasian_corridor_idea
-				}
-			}
-			else_if = {
-				limit = { has_idea = GER_ms98_precision_export_idea }
-				swap_ideas = {
-					remove_idea = GER_ms98_precision_export_idea
-					add_idea = ger_ms98_p3_eurasian_corridor_idea
-				}
-			}
-			else = {
-				add_ideas = ger_ms98_p3_eurasian_corridor_idea
-			}
-			hidden_effect = {
-				if = {
-					limit = { has_global_flag = ms98_ga_active }
-					add_to_variable = { var = global.ms98_ga_score_GER value = 12 }
-					ms98_fe_ga_clamp_and_refresh = yes
-				}
-			}
-			custom_effect_tooltip = ms98_fe_ga_ger_plus_12_tt
-		}
-	}
-
-	focus = {
-		id = GER_ms98_p3_continental_defense_fortress
-		icon = GFX_ms98_focus_ger_berlin_chancellery_order
-		prerequisite = { focus = GER_ms98_p3_berlin_post_nato_crossroads }
-		mutually_exclusive = { focus = GER_ms98_p3_new_ostpolitik_eurasia }
-		x = 23
-		y = 13
-		cost = 5
-		ai_will_do = { factor = 85 }
-		available = { always = yes }
-		bypass = {  }
+		available = { }
+		bypass = { }
 		cancel_if_invalid = yes
 		continue_if_invalid = no
 		available_if_capitulated = no
 		search_filters = { FOCUS_FILTER_ARMY_XP FOCUS_FILTER_WAR_SUPPORT }
+
 		completion_reward = {
 			if = {
-				limit = { has_idea = ms98_nato_col_euro_turmoil_idea }
-				remove_ideas = ms98_nato_col_euro_turmoil_idea
-			}
-			army_experience = 35
-			add_war_support = 0.05
-			hidden_effect = {
-				if = {
-					limit = { has_global_flag = ms98_ga_active }
-					add_to_variable = { var = global.ms98_ga_score_GER value = -10 }
-					ms98_fe_ga_clamp_and_refresh = yes
-				}
-			}
-			custom_effect_tooltip = ms98_fe_ga_ger_minus_10_tt
-		}
-	}
-
-	focus = {
-		id = GER_ms98_p3_agenda_2010_industrial
-		icon = GFX_ms98_focus_ger_schroder_red_green_agenda
-		prerequisite = { focus = GER_ms98_p3_new_ostpolitik_eurasia }
-		x = 19
-		y = 14
-		cost = 5
-		ai_will_do = { factor = 90 }
-		available = { always = yes }
-		bypass = {  }
-		cancel_if_invalid = yes
-		continue_if_invalid = no
-		available_if_capitulated = no
-		search_filters = { FOCUS_FILTER_INDUSTRY }
-		completion_reward = {
-			random_owned_controlled_state = {
-				limit = { is_core_of = GER }
-				add_extra_state_shared_building_slots = 2
-				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
-			}
-		}
-	}
-
-	focus = {
-		id = GER_ms98_p3_rheinmetall_panzer_surge
-		icon = GFX_ms98_focus_ger_leopard2_a5_panzerkorps
-		prerequisite = { focus = GER_ms98_p3_new_ostpolitik_eurasia focus = GER_ms98_p3_continental_defense_fortress }
-		x = 21
-		y = 14
-		cost = 5
-		ai_will_do = { factor = 90 }
-		available = { always = yes }
-		bypass = {  }
-		cancel_if_invalid = yes
-		continue_if_invalid = no
-		available_if_capitulated = no
-		search_filters = { FOCUS_FILTER_ARMY_XP FOCUS_FILTER_INDUSTRY }
-		completion_reward = {
-			army_experience = 35
-			add_tech_bonus = { name = ger_p3_armor bonus = 0.75 uses = 2 category = armor }
-			random_owned_controlled_state = {
-				limit = { is_core_of = GER }
-				add_extra_state_shared_building_slots = 1
-				add_building_construction = { type = arms_factory level = 1 instant_build = yes }
-			}
-		}
-	}
-
-	focus = {
-		id = GER_ms98_p3_baltic_type212_navy
-		icon = GFX_ms98_focus_ger_baltic_nordic_naval_guard
-		prerequisite = { focus = GER_ms98_p3_continental_defense_fortress }
-		x = 23
-		y = 14
-		cost = 5
-		ai_will_do = { factor = 85 }
-		available = { always = yes }
-		bypass = {  }
-		cancel_if_invalid = yes
-		continue_if_invalid = no
-		available_if_capitulated = no
-		search_filters = { FOCUS_FILTER_NAVY_XP FOCUS_FILTER_INDUSTRY }
-		completion_reward = {
-			navy_experience = 35
-			add_tech_bonus = { name = ger_p3_212 bonus = 0.75 uses = 1 category = ss_tech }
-			random_owned_controlled_state = {
-				limit = { is_coastal = yes is_core_of = GER }
-				add_extra_state_shared_building_slots = 2
-				add_building_construction = { type = dockyard level = 1 instant_build = yes }
-			}
-		}
-	}
-
-	focus = {
-		id = GER_ms98_p3_euro_corps_franco_german
-		icon = GFX_ms98_focus_ger_eu_rapid_corps_leadership
-		prerequisite = { focus = GER_ms98_p3_agenda_2010_industrial focus = GER_ms98_p3_rheinmetall_panzer_surge }
-		x = 19
-		y = 15
-		cost = 5
-		ai_will_do = { factor = 90 }
-		available = { always = yes }
-		bypass = {  }
-		cancel_if_invalid = yes
-		continue_if_invalid = no
-		available_if_capitulated = no
-		search_filters = { FOCUS_FILTER_ARMY_XP }
-		completion_reward = {
-			army_experience = 35
-			add_doctrine_cost_reduction = { name = ger_p3_doc cost_reduction = 0.50 uses = 2 category = land_doctrine }
-		}
-	}
-
-	focus = {
-		id = GER_ms98_p3_mittelstand_precision_tech
-		icon = GFX_ms98_focus_ger_mittelstand_innovation_surge
-		prerequisite = { focus = GER_ms98_p3_rheinmetall_panzer_surge }
-		x = 21
-		y = 15
-		cost = 5
-		ai_will_do = { factor = 90 }
-		available = { always = yes }
-		bypass = {  }
-		cancel_if_invalid = yes
-		continue_if_invalid = no
-		available_if_capitulated = no
-		search_filters = { FOCUS_FILTER_RESEARCH }
-		completion_reward = {
-			add_tech_bonus = { name = ger_p3_tech bonus = 0.75 uses = 2 category = industry category = electronics }
-		}
-	}
-
-	focus = {
-		id = GER_ms98_p3_nordic_alpine_energy_net
-		icon = GFX_ms98_focus_ger_ruhr_baden_high_tech
-		prerequisite = { focus = GER_ms98_p3_baltic_type212_navy focus = GER_ms98_p3_rheinmetall_panzer_surge }
-		x = 23
-		y = 15
-		cost = 5
-		ai_will_do = { factor = 85 }
-		available = { always = yes }
-		bypass = {  }
-		cancel_if_invalid = yes
-		continue_if_invalid = no
-		available_if_capitulated = no
-		search_filters = { FOCUS_FILTER_INDUSTRY }
-		completion_reward = {
-			add_fuel = 50000
-			random_owned_controlled_state = {
-				limit = { is_core_of = GER }
-				add_building_construction = { type = infrastructure level = 2 instant_build = yes }
-			}
-		}
-	}
-
-	focus = {
-		id = GER_ms98_p3_heart_of_new_europe
-		icon = GFX_ms98_focus_ger_iw_engine
-		prerequisite = { focus = GER_ms98_p3_mittelstand_precision_tech }
-		prerequisite = { focus = GER_ms98_p3_euro_corps_franco_german focus = GER_ms98_p3_nordic_alpine_energy_net }
-		x = 21
-		y = 16
-		cost = 6
-		ai_will_do = { factor = 100 }
-		available = { always = yes }
-		bypass = {  }
-		cancel_if_invalid = yes
-		continue_if_invalid = no
-		available_if_capitulated = no
-		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_RESEARCH FOCUS_FILTER_STABILITY }
-		completion_reward = {
-			if = {
-				limit = { has_idea = GER_ms98_berlin_republic_idea }
+				limit = { has_idea = ms98_ger_peace_dividend_1998 }
 				swap_ideas = {
-					remove_idea = GER_ms98_berlin_republic_idea
-					add_idea = ger_ms98_p3_heart_of_europe_idea
-				}
-			}
-			else_if = {
-				limit = { has_idea = GER_ms98_european_engine_idea }
-				swap_ideas = {
-					remove_idea = GER_ms98_european_engine_idea
-					add_idea = ger_ms98_p3_heart_of_europe_idea
-				}
-			}
-			else_if = {
-				limit = { has_idea = GER_ms98_berlin_sovereignty_idea }
-				swap_ideas = {
-					remove_idea = GER_ms98_berlin_sovereignty_idea
-					add_idea = ger_ms98_p3_heart_of_europe_idea
+					remove_idea = ms98_ger_peace_dividend_1998
+					add_idea = ms98_ger_bundeswehr_reforming_idea
 				}
 			}
 			else = {
-				add_ideas = ger_ms98_p3_heart_of_europe_idea
+				add_ideas = ms98_ger_bundeswehr_reforming_idea
+			}
+			army_experience = 35
+			add_war_support = 0.05
+		}
+	}
+
+	# 22 德意志的盛世
+	focus = {
+		id = GER_ms98_f22
+		icon = GFX_ms98_focus_ger_millennium_mitteleuropa
+		x = 6
+		y = 8
+		cost = 5
+		prerequisite = { focus = GER_ms98_f19 }
+		prerequisite = { focus = GER_ms98_f20 }
+		prerequisite = { focus = GER_ms98_f21 }
+		ai_will_do = { factor = 100 }
+		available = { }
+		bypass = { }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_INDUSTRY FOCUS_FILTER_STABILITY }
+
+		completion_reward = {
+			add_ideas = ms98_ger_golden_age_idea
+			add_political_power = 100
+			add_stability = 0.05
+			country_event = { id = ms98_ger_rework.2 days = 2 }
+		}
+	}
+
+	# ==========================================================================
+	# STAGE 1 - RIGHT TREE: EUROPEAN UNION INTEGRATION (A1 - A9)
+	# (Space below A9 at x=16..24, y>=5 is reserved for future C1-C21)
+	# ==========================================================================
+
+	# a1 欧盟预算案修正
+	focus = {
+		id = GER_ms98_a1
+		icon = GFX_ms98_focus_ger_eurozone_anchor_pact
+		x = 18
+		y = 0
+		cost = 5
+		ai_will_do = { factor = 55 }
+		available = { }
+		bypass = { }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_POLITICAL }
+
+		completion_reward = {
+			add_political_power = 60
+			55 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = industrial_complex
+					level = 1
+					instant_build = yes
+				}
 			}
 		}
 	}
 
-	# ==============================================================================
-	# STAGE 2 & STAGE 3 HIDDEN BRANCHES (allow_branch + mark_focus_tree_layout_dirty)
-	# ==============================================================================
+	# a2 召开欧洲会议
 	focus = {
-		id = GER_ms98_b1_berlin_reform_verdict
-		icon = GFX_ms98_focus_ger_mittelstand_innovation_surge
-		allow_branch = {
-			has_country_flag = ms98_ger_stage2_unlocked
-		}
-		x = 31
-		y = 1
-		prerequisite = { focus = GER_ms98_millennium_mitteleuropa }
-		cost = 6
-		ai_will_do = { factor = 70 }
+		id = GER_ms98_a2
+		icon = GFX_ms98_focus_fra_elysee_european_vision
+		x = 20
+		y = 0
+		cost = 5
+		ai_will_do = { factor = 55 }
+		available = { }
+		bypass = { }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
 		search_filters = { FOCUS_FILTER_POLITICAL }
+
 		completion_reward = {
+			add_political_power = 50
+			every_country = {
+				limit = {
+					exists = yes
+					NOT = { has_war_with = GER }
+					OR = {
+						tag = FRA
+						tag = ITA
+						tag = ENG
+						tag = HOL
+						tag = BEL
+						tag = SPR
+						tag = AUS
+					}
+				}
+				add_opinion_modifier = {
+					target = GER
+					modifier = large_increase
+				}
+			}
+		}
+	}
+
+	# a3 与欧盟各国协商
+	focus = {
+		id = GER_ms98_a3
+		icon = GFX_ms98_focus_fra_euro_convergence_engine
+		x = 22
+		y = 0
+		cost = 5
+		ai_will_do = { factor = 55 }
+		available = { }
+		bypass = { }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_INDUSTRY }
+
+		completion_reward = {
+			add_political_power = 45
+			every_country = {
+				limit = {
+					exists = yes
+					NOT = { has_war_with = GER }
+					OR = {
+						tag = POL
+						tag = SWE
+						tag = DEN
+						tag = CZE
+						tag = HUN
+						tag = POR
+						tag = GRE
+					}
+				}
+				add_opinion_modifier = {
+					target = GER
+					modifier = medium_increase
+				}
+			}
+		}
+	}
+
+	# a4 新一轮欧盟大会
+	focus = {
+		id = GER_ms98_a4
+		icon = GFX_ms98_focus_fra_euro_integration_drive
+		x = 20
+		y = 1
+		cost = 5
+		prerequisite = { focus = GER_ms98_a1 }
+		prerequisite = { focus = GER_ms98_a2 }
+		prerequisite = { focus = GER_ms98_a3 }
+		ai_will_do = { factor = 65 }
+		available = { }
+		bypass = { }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		completion_reward = {
+			add_ideas = ms98_ger_eu_consensus_idea
+			add_political_power = 65
+		}
+	}
+
+	# a5 明确政治方向
+	focus = {
+		id = GER_ms98_a5
+		icon = GFX_ms98_focus_eng_european_third_way
+		x = 19
+		y = 2
+		cost = 5
+		prerequisite = { focus = GER_ms98_a4 }
+		ai_will_do = { factor = 60 }
+		available = { }
+		bypass = { }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
+
+		completion_reward = {
+			add_political_power = 60
+			add_stability = 0.03
+			add_popularity = {
+				ideology = democratic
+				popularity = 0.03
+			}
+		}
+	}
+
+	# a6 确保安全条例
+	focus = {
+		id = GER_ms98_a6
+		icon = GFX_ms98_focus_fra_common_security_charter
+		x = 21
+		y = 2
+		cost = 5
+		prerequisite = { focus = GER_ms98_a4 }
+		ai_will_do = { factor = 60 }
+		available = { }
+		bypass = { }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_WAR_SUPPORT FOCUS_FILTER_ARMY_XP }
+
+		completion_reward = {
+			add_war_support = 0.04
+			add_command_power = 30
+			army_experience = 20
+		}
+	}
+
+	# a7 欧盟民主意志
+	focus = {
+		id = GER_ms98_a7
+		icon = GFX_ms98_focus_eng_cool_britannia_crossroads
+		x = 19
+		y = 3
+		cost = 5
+		prerequisite = { focus = GER_ms98_a5 }
+		ai_will_do = { factor = 60 }
+		available = { }
+		bypass = { }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
+
+		completion_reward = {
+			add_stability = 0.04
+			add_political_power = 50
+			add_popularity = {
+				ideology = democratic
+				popularity = 0.03
+			}
+		}
+	}
+
+	# a8 警惕不稳定因素
+	focus = {
+		id = GER_ms98_a8
+		icon = GFX_ms98_focus_ger_eu_rapid_corps_leadership
+		x = 21
+		y = 3
+		cost = 5
+		prerequisite = { focus = GER_ms98_a6 }
+		ai_will_do = { factor = 60 }
+		available = { }
+		bypass = { }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_WAR_SUPPORT FOCUS_FILTER_RESEARCH }
+
+		completion_reward = {
+			add_war_support = 0.04
+			air_experience = 20
+			add_tech_bonus = {
+				name = GER_ms98_a8
+				bonus = 0.5
+				uses = 1
+				category = electronics
+			}
+		}
+	}
+
+	# a9 面向未来的欧罗巴
+	focus = {
+		id = GER_ms98_a9
+		icon = GFX_ms98_focus_fra_multipolar_tricolor
+		x = 20
+		y = 4
+		cost = 5
+		prerequisite = { focus = GER_ms98_a7 }
+		prerequisite = { focus = GER_ms98_a8 }
+		ai_will_do = { factor = 75 }
+		available = { }
+		bypass = { }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_INDUSTRY FOCUS_FILTER_RESEARCH }
+
+		completion_reward = {
+			if = {
+				limit = { has_idea = ms98_ger_eu_consensus_idea }
+				swap_ideas = {
+					remove_idea = ms98_ger_eu_consensus_idea
+					add_idea = ms98_ger_future_europa_idea
+				}
+			}
+			else = {
+				add_ideas = ms98_ger_future_europa_idea
+			}
 			add_political_power = 80
 			add_stability = 0.04
 		}
 	}
 
-	# --- Route A: European Federation (Stage 2 Turn -> Hidden Stage 3) ---
+	# ==========================================================================
+	# STAGE 2 - POST-FULL-SPECTRUM-WAR CRISIS BRANCH (b1 - b17)
+	# Unlocked dynamically by event ms98_ger_phase2.1 after Full-Spectrum War ends
+	# ==========================================================================
+
+	# b1 意料之中的危机
 	focus = {
-		id = GER_ms98_b1_euro_federation_charter
-		icon = GFX_ms98_focus_ger_eurozone_anchor_pact
-		x = 26
-		y = 2
-		prerequisite = { focus = GER_ms98_b1_berlin_reform_verdict }
-		mutually_exclusive = { focus = GER_ms98_b1_prussian_revival focus = GER_ms98_b1_red_berlin_front }
-		cost = 6
-		ai_will_do = {
-			factor = 50
-			modifier = { factor = 3 is_historical_focus_on = yes }
-			modifier = { factor = 5 ms98_nato_ai_keep_regime = yes }
+		id = GER_ms98_b1
+		icon = GFX_ms98_focus_usa_iw_truce
+		x = 6
+		y = 9
+		cost = 3
+		prerequisite = { focus = GER_ms98_f22 }
+		allow_branch = {
+			OR = {
+				has_global_flag = ms98_debug_show_all_focuses
+				has_country_flag = ms98_ger_phase2_unlocked
+			}
 		}
+		ai_will_do = { factor = 120 }
+		available = { }
+		bypass = { }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
 		search_filters = { FOCUS_FILTER_POLITICAL }
+
 		completion_reward = {
-			add_popularity = { ideology = democratic popularity = 0.14 }
-			add_political_power = 60
+			add_political_power = -40
+			add_stability = -0.04
+			custom_effect_tooltip = GER_ms98_b1_crisis_begin_tt
 		}
 	}
 
+	# b2 崩溃的财政警告
 	focus = {
-		id = GER_ms98_b1_alpine_benelux_accord
-		icon = GFX_ms98_focus_ger_eu_rapid_corps_leadership
-		x = 25
-		y = 3
-		prerequisite = { focus = GER_ms98_b1_euro_federation_charter }
-		cost = 7
-		ai_will_do = { factor = 50 }
-		search_filters = { FOCUS_FILTER_POLITICAL }
+		id = GER_ms98_b2
+		icon = GFX_ms98_focus_fra_iw_fiscal
+		x = 3
+		y = 10
+		cost = 4
+		prerequisite = { focus = GER_ms98_b1 }
+		ai_will_do = { factor = 100 }
+		available = { }
+		bypass = { }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+
 		completion_reward = {
-			set_politics = { ruling_party = democratic elections_allowed = yes }
-			add_ideas = ms98_euro_b1_reform_push_idea
+			add_ideas = ms98_ger_fiscal_collapse_idea
+			add_stability = -0.03
+		}
+	}
+
+	# b3 动员德国银行
+	focus = {
+		id = GER_ms98_b3
+		icon = GFX_ms98_focus_ger_iw_bundesbank
+		x = 1
+		y = 11
+		cost = 4
+		prerequisite = { focus = GER_ms98_b2 }
+		ai_will_do = { factor = 90 }
+		available = { }
+		bypass = { }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_POLITICAL }
+
+		completion_reward = {
+			add_political_power = -35
+			add_stability = 0.02
+			add_timed_idea = {
+				idea = ms98_ger_bundesbank_liquidity_idea
+				days = 180
+			}
+		}
+	}
+
+	# b4 要求银行调控
+	focus = {
+		id = GER_ms98_b4
+		icon = GFX_ms98_focus_usa_iw_bailout
+		x = 1
+		y = 12
+		cost = 4
+		prerequisite = { focus = GER_ms98_b3 }
+		ai_will_do = { factor = 90 }
+		available = { }
+		bypass = { }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+
+		completion_reward = {
+			add_political_power = -30
+			add_stability = -0.02
+			add_timed_idea = {
+				idea = ms98_ger_credit_tightening_idea
+				days = 180
+			}
+		}
+	}
+
+	# b5 出台经济调控法
+	focus = {
+		id = GER_ms98_b5
+		icon = GFX_ms98_focus_eng_iw_city
+		x = 3
+		y = 11
+		cost = 4
+		prerequisite = { focus = GER_ms98_b2 }
+		ai_will_do = { factor = 90 }
+		available = { }
+		bypass = { }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_INDUSTRY }
+
+		completion_reward = {
+			add_political_power = -45
+			add_stability = -0.02
+			add_popularity = {
+				ideology = democratic
+				popularity = -0.03
+			}
+		}
+	}
+
+	# b6 部长出席预算会议
+	focus = {
+		id = GER_ms98_b6
+		icon = GFX_ms98_focus_fra_dirigiste_industrial_shield
+		x = 3
+		y = 12
+		cost = 4
+		prerequisite = { focus = GER_ms98_b5 }
+		ai_will_do = { factor = 90 }
+		available = { }
+		bypass = { }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		completion_reward = {
+			add_political_power = 40
+			add_stability = -0.03
+		}
+	}
+
+	# b7 削减福利体系支出
+	focus = {
+		id = GER_ms98_b7
+		icon = GFX_ms98_focus_eng_iw_nhs
+		x = 5
+		y = 11
+		cost = 4
+		prerequisite = { focus = GER_ms98_b2 }
+		ai_will_do = { factor = 90 }
+		available = { }
+		bypass = { }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_STABILITY }
+
+		completion_reward = {
+			add_stability = -0.06
+			add_popularity = {
+				ideology = democratic
+				popularity = -0.04
+			}
+			add_popularity = {
+				ideology = communism
+				popularity = 0.03
+			}
+		}
+	}
+
+	# b8 面向公众的解释
+	focus = {
+		id = GER_ms98_b8
+		icon = GFX_ms98_focus_fra_iw_social
+		x = 5
+		y = 12
+		cost = 4
+		prerequisite = { focus = GER_ms98_b7 }
+		ai_will_do = { factor = 90 }
+		available = { }
+		bypass = { }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
+
+		completion_reward = {
+			if = {
+				limit = { has_idea = ms98_ger_fiscal_collapse_idea }
+				swap_ideas = {
+					remove_idea = ms98_ger_fiscal_collapse_idea
+					add_idea = ms98_ger_austerity_strain_idea
+				}
+			}
+			add_political_power = -25
+			add_stability = -0.02
+		}
+	}
+
+	# b9 糟糕的军队
+	focus = {
+		id = GER_ms98_b9
+		icon = GFX_ms98_focus_ger_iw_leopard
+		x = 8
+		y = 10
+		cost = 4
+		prerequisite = { focus = GER_ms98_b1 }
+		ai_will_do = { factor = 100 }
+		available = { }
+		bypass = { }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_ARMY_XP FOCUS_FILTER_WAR_SUPPORT }
+
+		completion_reward = {
+			if = {
+				limit = { has_idea = ms98_ger_bundeswehr_reforming_idea }
+				swap_ideas = {
+					remove_idea = ms98_ger_bundeswehr_reforming_idea
+					add_idea = ms98_ger_army_disarray_idea
+				}
+			}
+			else = {
+				add_ideas = ms98_ger_army_disarray_idea
+			}
+			add_war_support = -0.05
+		}
+	}
+
+	# b10 装备不足
+	focus = {
+		id = GER_ms98_b10
+		icon = GFX_ms98_focus_fra_iw_rearm
+		x = 7
+		y = 11
+		cost = 4
+		prerequisite = { focus = GER_ms98_b9 }
+		ai_will_do = { factor = 90 }
+		available = { }
+		bypass = { }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+
+		completion_reward = {
+			add_war_support = -0.03
+			army_experience = 15
+		}
+	}
+
+	# b11 散兵残将
+	focus = {
+		id = GER_ms98_b11
+		icon = GFX_ms98_focus_usa_iw_gi_bill
+		x = 7
+		y = 12
+		cost = 4
+		prerequisite = { focus = GER_ms98_b10 }
+		ai_will_do = { factor = 90 }
+		available = { }
+		bypass = { }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_MANPOWER FOCUS_FILTER_WAR_SUPPORT }
+
+		completion_reward = {
+			add_manpower = -15000
+			add_war_support = -0.04
+			add_command_power = -20
+		}
+	}
+
+	# b12 不满与怒火
+	focus = {
+		id = GER_ms98_b12
+		icon = GFX_ms98_focus_sov_fsbj_gamble
+		x = 9
+		y = 11
+		cost = 4
+		prerequisite = { focus = GER_ms98_b9 }
+		ai_will_do = { factor = 90 }
+		available = { }
+		bypass = { }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_WAR_SUPPORT FOCUS_FILTER_STABILITY }
+
+		completion_reward = {
+			add_stability = -0.04
+			add_popularity = {
+				ideology = fascism
+				popularity = 0.04
+			}
+			add_popularity = {
+				ideology = neutrality
+				popularity = 0.03
+			}
+		}
+	}
+
+	# b13 国防军危机
+	focus = {
+		id = GER_ms98_b13
+		icon = GFX_ms98_focus_ger_baltic_nordic_naval_guard
+		x = 9
+		y = 12
+		cost = 4
+		prerequisite = { focus = GER_ms98_b12 }
+		ai_will_do = { factor = 90 }
+		available = { }
+		bypass = { }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_WAR_SUPPORT FOCUS_FILTER_POLITICAL }
+
+		completion_reward = {
+			if = {
+				limit = { has_idea = ms98_ger_army_disarray_idea }
+				swap_ideas = {
+					remove_idea = ms98_ger_army_disarray_idea
+					add_idea = ms98_ger_bundeswehr_crisis_idea
+				}
+			}
+			else = {
+				add_ideas = ms98_ger_bundeswehr_crisis_idea
+			}
+			add_political_power = -40
+		}
+	}
+
+	# b14 向群众的解释
+	focus = {
+		id = GER_ms98_b14
+		icon = GFX_ms98_focus_fra_cohabitation_crossroads
+		x = 11
+		y = 10
+		cost = 4
+		prerequisite = { focus = GER_ms98_b1 }
+		ai_will_do = { factor = 100 }
+		available = { }
+		bypass = { }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		completion_reward = {
+			add_political_power = -35
+			add_stability = -0.03
+			add_popularity = {
+				ideology = democratic
+				popularity = -0.03
+			}
+		}
+	}
+
+	# b15 无力的呻吟
+	focus = {
+		id = GER_ms98_b15
+		icon = GFX_ms98_focus_sov_iw_ruble
+		x = 11
+		y = 11
+		cost = 4
+		prerequisite = { focus = GER_ms98_b14 }
+		ai_will_do = { factor = 95 }
+		available = { }
+		bypass = { }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
+
+		completion_reward = {
+			add_stability = -0.05
+			add_popularity = {
+				ideology = democratic
+				popularity = -0.05
+			}
+			add_popularity = {
+				ideology = communism
+				popularity = 0.03
+			}
+			add_popularity = {
+				ideology = fascism
+				popularity = 0.03
+			}
+		}
+	}
+
+	# b16 民主信任的毁灭
+	focus = {
+		id = GER_ms98_b16
+		icon = GFX_ms98_focus_sov_red_pol_constitution
+		x = 11
+		y = 12
+		cost = 4
+		prerequisite = { focus = GER_ms98_b15 }
+		ai_will_do = { factor = 95 }
+		available = { }
+		bypass = { }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
+
+		completion_reward = {
+			if = {
+				limit = { has_idea = ms98_ger_stable_republic_idea }
+				swap_ideas = {
+					remove_idea = ms98_ger_stable_republic_idea
+					add_idea = ms98_ger_destroyed_trust_idea
+				}
+			}
+			else = {
+				add_ideas = ms98_ger_destroyed_trust_idea
+			}
+			add_stability = -0.06
+			add_popularity = {
+				ideology = democratic
+				popularity = -0.08
+			}
+		}
+	}
+
+	# b17 德意志的黄昏
+	focus = {
+		id = GER_ms98_b17
+		icon = GFX_ms98_focus_usa_fsbj_analog_fallback
+		x = 6
+		y = 13
+		cost = 5
+		prerequisite = { focus = GER_ms98_b4 }
+		prerequisite = { focus = GER_ms98_b6 }
+		prerequisite = { focus = GER_ms98_b8 }
+		prerequisite = { focus = GER_ms98_b11 }
+		prerequisite = { focus = GER_ms98_b13 }
+		prerequisite = { focus = GER_ms98_b16 }
+		ai_will_do = { factor = 120 }
+		available = { }
+		bypass = { }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
+
+		completion_reward = {
+			set_country_flag = ms98_ger_twilight_reached
+			if = {
+				limit = { has_idea = ms98_ger_postwar_shock_idea }
+				remove_ideas = ms98_ger_postwar_shock_idea
+			}
+			if = {
+				limit = { has_idea = ms98_ger_austerity_strain_idea }
+				remove_ideas = ms98_ger_austerity_strain_idea
+			}
+			if = {
+				limit = { has_idea = ms98_ger_fiscal_collapse_idea }
+				remove_ideas = ms98_ger_fiscal_collapse_idea
+			}
+			if = {
+				limit = { has_idea = ms98_ger_bundeswehr_crisis_idea }
+				remove_ideas = ms98_ger_bundeswehr_crisis_idea
+			}
+			if = {
+				limit = { has_idea = ms98_ger_destroyed_trust_idea }
+				remove_ideas = ms98_ger_destroyed_trust_idea
+			}
+			add_ideas = ms98_ger_twilight_idea
+			mark_focus_tree_layout_dirty = yes
+			country_event = { id = ms98_ger_phase2.2 days = 2 }
+		}
+	}
+
+	# ==========================================================================
+	# STAGE 2 - RIGHT TREE: EUROPEAN UNION TRUST CRISIS (C1 - C21)
+	# Unlocked below A9 together with Stage 2 postwar crisis
+	# ==========================================================================
+
+	# c1 欧罗巴信任危机
+	focus = {
+		id = GER_ms98_c1
+		icon = GFX_ms98_focus_fra_cohabitation_crossroads
+		x = 20
+		y = 5
+		cost = 4
+		prerequisite = { focus = GER_ms98_a9 }
+		allow_branch = {
+			OR = {
+				has_global_flag = ms98_debug_show_all_focuses
+				has_country_flag = ms98_ger_phase2_unlocked
+			}
+		}
+		ai_will_do = { factor = 85 }
+		available = { }
+		bypass = { }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		completion_reward = {
+			if = {
+				limit = { has_idea = ms98_ger_future_europa_idea }
+				swap_ideas = {
+					remove_idea = ms98_ger_future_europa_idea
+					add_idea = ms98_ger_eu_trust_crisis_idea
+				}
+			}
+			else = {
+				add_ideas = ms98_ger_eu_trust_crisis_idea
+			}
+			add_political_power = -40
+			add_stability = -0.04
+		}
+	}
+
+	# c2 近乎告急的欧盟财政
+	focus = {
+		id = GER_ms98_c2
+		icon = GFX_ms98_focus_fra_iw_fiscal
+		x = 16
+		y = 6
+		cost = 4
+		prerequisite = { focus = GER_ms98_c1 }
+		ai_will_do = { factor = 75 }
+		available = { }
+		bypass = { }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+
+		completion_reward = {
+			add_political_power = -30
+			add_stability = -0.02
+		}
+	}
+
+	# c3 紧急预算的启动
+	focus = {
+		id = GER_ms98_c3
+		icon = GFX_ms98_focus_ger_iw_bundesbank
+		x = 18
+		y = 6
+		cost = 4
+		prerequisite = { focus = GER_ms98_c1 }
+		ai_will_do = { factor = 75 }
+		available = { }
+		bypass = { }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_POLITICAL }
+
+		completion_reward = {
+			add_political_power = 45
+			add_timed_idea = {
+				idea = ms98_ger_eu_emergency_bailout_idea
+				days = 180
+			}
+		}
+	}
+
+	# c4 不惜代价补救
+	focus = {
+		id = GER_ms98_c4
+		icon = GFX_ms98_focus_ger_eurozone_anchor_pact
+		x = 17
+		y = 7
+		cost = 5
+		prerequisite = { focus = GER_ms98_c2 }
+		prerequisite = { focus = GER_ms98_c3 }
+		ai_will_do = { factor = 80 }
+		available = { }
+		bypass = { }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_STABILITY }
+
+		completion_reward = {
+			add_political_power = -50
+			add_stability = 0.04
+			55 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = industrial_complex
+					level = 1
+					instant_build = yes
+				}
+			}
+		}
+	}
+
+	# c5 与法国协商
+	focus = {
+		id = GER_ms98_c5
+		icon = GFX_ms98_focus_fra_elysee_european_vision
+		x = 16
+		y = 8
+		cost = 5
+		prerequisite = { focus = GER_ms98_c4 }
+		ai_will_do = { factor = 75 }
+		available = { }
+		bypass = { }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		completion_reward = {
+			add_political_power = 45
+			if = {
+				limit = { country_exists = FRA }
+				FRA = {
+					add_opinion_modifier = { target = GER modifier = large_increase }
+				}
+			}
+		}
+	}
+
+	# c6 确保比荷卢稳定
+	focus = {
+		id = GER_ms98_c6
+		icon = GFX_ms98_focus_ger_trans_european_autobahn
+		x = 18
+		y = 8
+		cost = 5
+		prerequisite = { focus = GER_ms98_c4 }
+		ai_will_do = { factor = 75 }
+		available = { }
+		bypass = { }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_INDUSTRY }
+
+		completion_reward = {
+			add_political_power = 40
 			every_country = {
-				limit = { OR = { tag = AUS tag = HOL tag = BEL tag = LUX } NOT = { has_war_with = GER } }
+				limit = {
+					exists = yes
+					OR = { tag = BEL tag = HOL tag = LUX }
+				}
 				add_opinion_modifier = { target = GER modifier = large_increase }
 			}
-			if = {
-				limit = { has_global_flag = ms98_multiplayer_mode_enabled is_in_faction = no }
-				create_faction = "European_Defense_Community"
-			}
-			if = {
-				limit = { is_faction_leader = yes }
-				every_country = {
-					limit = { OR = { tag = AUS tag = HOL tag = BEL tag = LUX } is_in_faction = no is_subject = no NOT = { has_war_with = GER } }
-					GER = { add_to_faction = PREV }
-				}
-			}
-			set_country_flag = ms98_ger_route_a
-			mark_focus_tree_layout_dirty = yes
-			custom_effect_tooltip = ms98_unlock_stage3_focus_tt
-			country_event = { id = ms98_euro_regime.101 days = 1 }
 		}
 	}
 
+	# c7 协助伊比利亚
 	focus = {
-		id = GER_ms98_b1_united_euro_defense
-		icon = GFX_ms98_focus_ger_leopard2_a5_panzerkorps
-		allow_branch = {
-			has_country_flag = ms98_ger_route_a
-		}
-		x = 26
-		y = 4
-		prerequisite = { focus = GER_ms98_b1_alpine_benelux_accord }
-		available = { date > 2000.1.1 }
-		cost = 6
-		ai_will_do = { factor = 50 }
-		search_filters = { FOCUS_FILTER_ANNEXATION }
-		completion_reward = {
-			if = {
-				limit = { country_exists = CZE NOT = { is_in_faction_with = GER } NOT = { has_war_with = CZE } }
-				create_wargoal = { type = puppet_wargoal_focus target = CZE }
-			}
-			army_experience = 25
-			add_command_power = 30
-		}
-	}
-
-	focus = {
-		id = GER_ms98_b1_euro_industrial_integration
-		icon = GFX_ms98_focus_ger_trans_european_autobahn
-		x = 24
-		y = 5
-		prerequisite = { focus = GER_ms98_b1_united_euro_defense }
-		cost = 6
-		ai_will_do = { factor = 55 }
-		search_filters = { FOCUS_FILTER_INDUSTRY }
-		completion_reward = {
-			50 = { add_extra_state_shared_building_slots = 2 add_building_construction = { type = industrial_complex level = 2 instant_build = yes } }
-			51 = { add_extra_state_shared_building_slots = 2 add_building_construction = { type = infrastructure level = 2 instant_build = yes } }
-		}
-	}
-
-	focus = {
-		id = GER_ms98_b1_euro_joint_command
-		icon = GFX_ms98_focus_ger_luftwaffe_eurofighter_wing
-		x = 27
-		y = 5
-		prerequisite = { focus = GER_ms98_b1_united_euro_defense }
-		cost = 6
-		ai_will_do = { factor = 55 }
-		search_filters = { FOCUS_FILTER_RESEARCH }
-		completion_reward = {
-			add_tech_bonus = { name = GER_ms98_b1_euro_joint_tech bonus = 1.0 uses = 2 category = armor }
-			air_experience = 25
-		}
-	}
-
-	focus = {
-		id = GER_ms98_b1_european_federation
-		icon = GFX_ms98_focus_ger_iw_engine
-		x = 25
-		y = 6
-		prerequisite = { focus = GER_ms98_b1_euro_industrial_integration }
-		prerequisite = { focus = GER_ms98_b1_euro_joint_command }
-		cost = 7
-		ai_will_do = { factor = 60 }
+		id = GER_ms98_c7
+		icon = GFX_ms98_focus_fra_euro_convergence_engine
+		x = 16
+		y = 9
+		cost = 5
+		prerequisite = { focus = GER_ms98_c5 }
+		ai_will_do = { factor = 75 }
+		available = { }
+		bypass = { }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
 		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_INDUSTRY }
-		completion_reward = {
-			add_ideas = ms98_ger_euro_federation_idea
-			42 = { add_extra_state_shared_building_slots = 3 add_building_construction = { type = industrial_complex level = 2 instant_build = yes } }
-		}
-	}
 
-	# --- Route B: Mitteleuropa Hegemony (Stage 2 Turn -> Hidden Stage 3) ---
-	focus = {
-		id = GER_ms98_b1_prussian_revival
-		icon = GFX_ms98_focus_ger_berlin_chancellery_order
-		x = 31
-		y = 2
-		prerequisite = { focus = GER_ms98_b1_berlin_reform_verdict }
-		mutually_exclusive = { focus = GER_ms98_b1_euro_federation_charter focus = GER_ms98_b1_red_berlin_front }
-		cost = 6
-		available = {
-			NOT = { ms98_nato_ai_keep_regime = yes }
-		}
-		ai_will_do = {
-			factor = 40
-			modifier = { factor = 0.2 is_historical_focus_on = yes }
-			modifier = { factor = 0 ms98_nato_ai_keep_regime = yes }
-		}
-		search_filters = { FOCUS_FILTER_POLITICAL }
 		completion_reward = {
-			add_popularity = { ideology = neutrality popularity = 0.18 }
-			add_popularity = { ideology = fascism popularity = 0.12 }
-			add_war_support = 0.08
-		}
-	}
-
-	focus = {
-		id = GER_ms98_b1_rheinmetall_surge
-		icon = GFX_ms98_focus_ger_leopard2_a5_panzerkorps
-		x = 32
-		y = 3
-		prerequisite = { focus = GER_ms98_b1_prussian_revival }
-		cost = 7
-		available = {
-			NOT = { ms98_nato_ai_keep_regime = yes }
-		}
-		ai_will_do = {
-			factor = 50
-			modifier = { factor = 0 ms98_nato_ai_keep_regime = yes }
-		}
-		search_filters = { FOCUS_FILTER_INDUSTRY }
-		completion_reward = {
-			add_popularity = { ideology = neutrality popularity = 0.15 }
-			set_politics = { ruling_party = neutrality elections_allowed = no }
-			54 = { add_extra_state_shared_building_slots = 3 add_building_construction = { type = arms_factory level = 3 instant_build = yes } }
-			army_experience = 30
-			set_country_flag = ms98_ger_route_b
-			mark_focus_tree_layout_dirty = yes
-			custom_effect_tooltip = ms98_unlock_stage3_focus_tt
-			country_event = { id = ms98_euro_regime.102 days = 1 }
-		}
-	}
-
-	focus = {
-		id = GER_ms98_b1_reclaim_central_sphere
-		icon = GFX_ms98_focus_ger_bundeswehr_out_of_area
-		allow_branch = {
-			has_country_flag = ms98_ger_route_b
-		}
-		x = 30
-		y = 4
-		prerequisite = { focus = GER_ms98_b1_rheinmetall_surge }
-		available = { date > 2000.1.1 }
-		cost = 6
-		ai_will_do = { factor = 50 }
-		search_filters = { FOCUS_FILTER_ANNEXATION }
-		completion_reward = {
-			if = { limit = { country_exists = AUS NOT = { has_war_with = AUS } } create_wargoal = { type = annex_everything target = AUS } }
-			if = { limit = { country_exists = CZE NOT = { has_war_with = CZE } } create_wargoal = { type = annex_everything target = CZE } }
-			if = { limit = { country_exists = DEN NOT = { has_war_with = DEN } } create_wargoal = { type = annex_everything target = DEN } }
-			if = {
+			add_stability = 0.03
+			every_country = {
 				limit = {
-					country_exists = AUS
-					NOT = { is_in_faction_with = AUS }
-					NOT = { has_war_with = AUS }
-					NOT = { has_country_flag = ms98_ger_aus_ultimatum_sent }
+					exists = yes
+					OR = { tag = SPR tag = POR }
 				}
-				set_country_flag = ms98_ger_aus_ultimatum_sent
-				AUS = { country_event = { id = ms98_euro_diplo.1 days = 3 } }
+				add_opinion_modifier = { target = GER modifier = medium_increase }
 			}
 		}
 	}
 
+	# c8 与英国的磋商
 	focus = {
-		id = GER_ms98_b1_eastern_corridor_reckoning
-		icon = GFX_ms98_focus_ger_crisis_reaction_forces_krk
-		allow_branch = {
-			has_country_flag = ms98_ger_route_b
-		}
-		x = 33
-		y = 4
-		prerequisite = { focus = GER_ms98_b1_rheinmetall_surge }
-		available = { date > 2000.1.1 }
-		cost = 7
-		ai_will_do = { factor = 50 }
-		search_filters = { FOCUS_FILTER_ANNEXATION }
-		completion_reward = {
-			if = { limit = { country_exists = POL NOT = { has_war_with = POL } NOT = { is_in_faction_with = POL } } create_wargoal = { type = annex_everything target = POL } }
-			if = { limit = { country_exists = HOL NOT = { has_war_with = HOL } } create_wargoal = { type = annex_everything target = HOL } }
-		}
-	}
-
-	focus = {
-		id = GER_ms98_b1_danube_steel_directive
-		icon = GFX_ms98_focus_ger_krauss_maffei_defence_hub
-		x = 31
-		y = 5
-		prerequisite = { focus = GER_ms98_b1_reclaim_central_sphere }
-		prerequisite = { focus = GER_ms98_b1_eastern_corridor_reckoning }
-		cost = 6
-		ai_will_do = { factor = 55 }
-		search_filters = { FOCUS_FILTER_INDUSTRY }
-		completion_reward = {
-			53 = { add_extra_state_shared_building_slots = 3 add_building_construction = { type = arms_factory level = 2 instant_build = yes } }
-			add_manpower = 100000
-		}
-	}
-
-	focus = {
-		id = GER_ms98_b1_mitteleuropa_reich
-		icon = GFX_ms98_focus_ger_millennium_mitteleuropa
-		x = 32
-		y = 6
-		prerequisite = { focus = GER_ms98_b1_danube_steel_directive }
-		cost = 7
-		ai_will_do = { factor = 60 }
-		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_WAR_SUPPORT }
-		completion_reward = {
-			add_ideas = ms98_ger_mitteleuropa_reich_idea
-			set_country_flag = ms98_ger_can_form_mitteleuropa
-		}
-	}
-
-	# --- Route C: Red Berlin Industrial Front (Stage 2 Turn -> Hidden Stage 3) ---
-	focus = {
-		id = GER_ms98_b1_red_berlin_front
-		icon = GFX_ms98_focus_sov_reclaim_oligarch_assets
-		x = 36
-		y = 2
-		prerequisite = { focus = GER_ms98_b1_berlin_reform_verdict }
-		mutually_exclusive = { focus = GER_ms98_b1_euro_federation_charter focus = GER_ms98_b1_prussian_revival }
-		cost = 6
-		available = {
-			NOT = { ms98_nato_ai_keep_regime = yes }
-		}
-		ai_will_do = {
-			factor = 35
-			modifier = { factor = 0.1 is_historical_focus_on = yes }
-			modifier = { factor = 0 ms98_nato_ai_keep_regime = yes }
-		}
+		id = GER_ms98_c8
+		icon = GFX_ms98_focus_eng_st_malo_defense_accord
+		x = 18
+		y = 9
+		cost = 5
+		prerequisite = { focus = GER_ms98_c6 }
+		ai_will_do = { factor = 75 }
+		available = { }
+		bypass = { }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
 		search_filters = { FOCUS_FILTER_POLITICAL }
+
 		completion_reward = {
-			add_popularity = { ideology = communism popularity = 0.22 }
+			add_political_power = 45
+			if = {
+				limit = { country_exists = ENG }
+				ENG = {
+					add_opinion_modifier = { target = GER modifier = medium_increase }
+				}
+			}
+		}
+	}
+
+	# c9 失败与恐惧
+	focus = {
+		id = GER_ms98_c9
+		icon = GFX_ms98_focus_usa_iw_truce
+		x = 20
+		y = 6
+		cost = 4
+		prerequisite = { focus = GER_ms98_c1 }
+		ai_will_do = { factor = 75 }
+		available = { }
+		bypass = { }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
+
+		completion_reward = {
+			add_stability = -0.04
+			add_war_support = -0.04
+		}
+	}
+
+	# c10 联盟存亡危机
+	focus = {
+		id = GER_ms98_c10
+		icon = GFX_ms98_focus_fra_common_security_charter
+		x = 20
+		y = 7
+		cost = 5
+		prerequisite = { focus = GER_ms98_c9 }
+		ai_will_do = { factor = 75 }
+		available = { }
+		bypass = { }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		completion_reward = {
+			add_political_power = -40
+			add_command_power = 25
+		}
+	}
+
+	# c11 对无法解释之战的解释
+	focus = {
+		id = GER_ms98_c11
+		icon = GFX_ms98_focus_eng_european_third_way
+		x = 20
+		y = 8
+		cost = 5
+		prerequisite = { focus = GER_ms98_c10 }
+		ai_will_do = { factor = 75 }
+		available = { }
+		bypass = { }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
+
+		completion_reward = {
+			add_political_power = 50
+			add_stability = 0.03
+		}
+	}
+
+	# c12 崩碎天平
+	focus = {
+		id = GER_ms98_c12
+		icon = GFX_ms98_focus_ger_normality_foreign_policy
+		x = 20
+		y = 9
+		cost = 5
+		prerequisite = { focus = GER_ms98_c11 }
+		ai_will_do = { factor = 75 }
+		available = { }
+		bypass = { }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_WAR_SUPPORT }
+
+		completion_reward = {
+			add_war_support = 0.05
+			army_experience = 20
+		}
+	}
+
+	# c13 承诺的崩塌
+	focus = {
+		id = GER_ms98_c13
+		icon = GFX_ms98_focus_eng_atlantic_special_pact
+		x = 22
+		y = 6
+		cost = 4
+		prerequisite = { focus = GER_ms98_c1 }
+		ai_will_do = { factor = 75 }
+		available = { }
+		bypass = { }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		completion_reward = {
+			add_war_support = -0.03
+			add_political_power = -25
+		}
+	}
+
+	# c14 化为乌有的安全
+	focus = {
+		id = GER_ms98_c14
+		icon = GFX_ms98_focus_ger_crisis_reaction_forces_krk
+		x = 24
+		y = 6
+		cost = 4
+		prerequisite = { focus = GER_ms98_c1 }
+		ai_will_do = { factor = 75 }
+		available = { }
+		bypass = { }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_WAR_SUPPORT }
+
+		completion_reward = {
+			add_command_power = 20
+			army_experience = 15
+		}
+	}
+
+	# c15 尽力补救
+	focus = {
+		id = GER_ms98_c15
+		icon = GFX_ms98_focus_ger_eu_rapid_corps_leadership
+		x = 23
+		y = 7
+		cost = 5
+		prerequisite = { focus = GER_ms98_c13 }
+		prerequisite = { focus = GER_ms98_c14 }
+		ai_will_do = { factor = 80 }
+		available = { }
+		bypass = { }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_WAR_SUPPORT FOCUS_FILTER_ARMY_XP }
+
+		completion_reward = {
+			add_ideas = ms98_ger_eastern_shield_assurance_idea
+			add_political_power = -30
+		}
+	}
+
+	# c16 稳住波兰
+	focus = {
+		id = GER_ms98_c16
+		icon = GFX_ms98_focus_ger_millennium_mitteleuropa
+		x = 22
+		y = 8
+		cost = 5
+		prerequisite = { focus = GER_ms98_c15 }
+		ai_will_do = { factor = 75 }
+		available = { }
+		bypass = { }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		completion_reward = {
+			add_political_power = 35
+			if = {
+				limit = { country_exists = POL }
+				POL = { add_opinion_modifier = { target = GER modifier = large_increase } }
+			}
+		}
+	}
+
+	# c17 安抚匈牙利
+	focus = {
+		id = GER_ms98_c17
+		icon = GFX_ms98_focus_ger_berlin_chancellery_order
+		x = 24
+		y = 8
+		cost = 5
+		prerequisite = { focus = GER_ms98_c15 }
+		ai_will_do = { factor = 75 }
+		available = { }
+		bypass = { }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		completion_reward = {
+			add_political_power = 35
+			if = {
+				limit = { country_exists = HUN }
+				HUN = { add_opinion_modifier = { target = GER modifier = large_increase } }
+			}
+		}
+	}
+
+	# c18 削减波罗的海恐慌
+	focus = {
+		id = GER_ms98_c18
+		icon = GFX_ms98_focus_ger_baltic_nordic_naval_guard
+		x = 22
+		y = 9
+		cost = 5
+		prerequisite = { focus = GER_ms98_c16 }
+		ai_will_do = { factor = 75 }
+		available = { }
+		bypass = { }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_WAR_SUPPORT }
+
+		completion_reward = {
+			navy_experience = 15
+			every_country = {
+				limit = {
+					exists = yes
+					OR = { tag = EST tag = LAT tag = LIT }
+				}
+				add_opinion_modifier = { target = GER modifier = large_increase }
+			}
+		}
+	}
+
+	# c19 保障罗马尼亚
+	focus = {
+		id = GER_ms98_c19
+		icon = GFX_ms98_focus_ger_bundeswehr_out_of_area
+		x = 24
+		y = 9
+		cost = 5
+		prerequisite = { focus = GER_ms98_c17 }
+		ai_will_do = { factor = 75 }
+		available = { }
+		bypass = { }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_WAR_SUPPORT }
+
+		completion_reward = {
+			add_war_support = 0.03
+			if = {
+				limit = { country_exists = ROM }
+				ROM = { add_opinion_modifier = { target = GER modifier = large_increase } }
+			}
+		}
+	}
+
+	# c20 无路可退唯有向前 (Unlocks 欧罗巴之梦！ / 团结联盟线)
+	focus = {
+		id = GER_ms98_c20
+		icon = GFX_ms98_focus_fra_euro_integration_drive
+		x = 19
+		y = 10
+		cost = 5
+		prerequisite = { focus = GER_ms98_c7 }
+		prerequisite = { focus = GER_ms98_c8 }
+		prerequisite = { focus = GER_ms98_c12 }
+		prerequisite = { focus = GER_ms98_c18 }
+		prerequisite = { focus = GER_ms98_c19 }
+		mutually_exclusive = { focus = GER_ms98_c21 }
+		ai_will_do = { factor = 90 }
+		available = { }
+		bypass = { }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
+
+		completion_reward = {
+			set_country_flag = ms98_ger_eu_dream_path
+			if = {
+				limit = { has_idea = ms98_ger_eu_trust_crisis_idea }
+				swap_ideas = {
+					remove_idea = ms98_ger_eu_trust_crisis_idea
+					add_idea = ms98_ger_eu_forward_resolve_idea
+				}
+			}
+			else = {
+				add_ideas = ms98_ger_eu_forward_resolve_idea
+			}
+			add_political_power = 75
+			add_stability = 0.05
+			mark_focus_tree_layout_dirty = yes
+			custom_effect_tooltip = GER_ms98_c20_unlock_d8_eu_tt
+		}
+	}
+
+	# c21 大道已崩，就此终歇 (Unlocks 德意志之梦！ / 新生意志线)
+	focus = {
+		id = GER_ms98_c21
+		icon = GFX_ms98_focus_ger_berlin_republic_dawn
+		x = 21
+		y = 10
+		cost = 5
+		prerequisite = { focus = GER_ms98_c7 }
+		prerequisite = { focus = GER_ms98_c8 }
+		prerequisite = { focus = GER_ms98_c12 }
+		prerequisite = { focus = GER_ms98_c18 }
+		prerequisite = { focus = GER_ms98_c19 }
+		mutually_exclusive = { focus = GER_ms98_c20 }
+		ai_will_do = { factor = 35 }
+		available = { }
+		bypass = { }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_WAR_SUPPORT }
+
+		completion_reward = {
+			set_country_flag = ms98_ger_german_dream_path
+			if = {
+				limit = { has_idea = ms98_ger_eu_trust_crisis_idea }
+				swap_ideas = {
+					remove_idea = ms98_ger_eu_trust_crisis_idea
+					add_idea = ms98_ger_eu_collapse_path_idea
+				}
+			}
+			else = {
+				add_ideas = ms98_ger_eu_collapse_path_idea
+			}
+			add_political_power = 75
+			add_war_support = 0.06
+			mark_focus_tree_layout_dirty = yes
+			custom_effect_tooltip = GER_ms98_c21_unlock_d8_ger_tt
+		}
+	}
+
+	# ==========================================================================
+	# STAGE 2 - DEMOCRATIC REVIVAL TRANSITION (d1 - d8, below blue divider line)
+	# ==========================================================================
+
+	# d1 黎明仍未结束
+	focus = {
+		id = GER_ms98_d1
+		icon = GFX_ms98_focus_ger_berlin_republic_dawn
+		x = 6
+		y = 14
+		cost = 5
+		prerequisite = { focus = GER_ms98_b17 }
+		allow_branch = {
+			OR = {
+				has_global_flag = ms98_debug_show_all_focuses
+				has_country_flag = ms98_ger_twilight_reached
+			}
+		}
+		ai_will_do = { factor = 95 }
+		available = { }
+		bypass = { }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
+
+		completion_reward = {
+			add_ideas = ms98_ger_dawn_endures_idea
+			add_political_power = 50
+			add_stability = 0.04
+		}
+	}
+
+	# d2 欧罗巴仍在咆哮
+	focus = {
+		id = GER_ms98_d2
+		icon = GFX_ms98_focus_fra_multipolar_tricolor
+		x = 4
+		y = 15
+		cost = 5
+		prerequisite = { focus = GER_ms98_d1 }
+		ai_will_do = { factor = 85 }
+		available = { }
+		bypass = { }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_WAR_SUPPORT }
+
+		completion_reward = {
+			add_war_support = 0.05
+			add_political_power = 40
+		}
+	}
+
+	# d3 希望仍在存续
+	focus = {
+		id = GER_ms98_d3
+		icon = GFX_ms98_focus_eng_iw_healed
+		x = 6
+		y = 15
+		cost = 5
+		prerequisite = { focus = GER_ms98_d1 }
+		ai_will_do = { factor = 85 }
+		available = { }
+		bypass = { }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_STABILITY }
+
+		completion_reward = {
+			add_stability = 0.06
+			add_popularity = { ideology = democratic popularity = 0.05 }
+		}
+	}
+
+	# d4 德意志仍未倒下
+	focus = {
+		id = GER_ms98_d4
+		icon = GFX_ms98_focus_ger_iw_ruhr
+		x = 8
+		y = 15
+		cost = 5
+		prerequisite = { focus = GER_ms98_d1 }
+		ai_will_do = { factor = 85 }
+		available = { }
+		bypass = { }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+
+		completion_reward = {
+			add_stability = 0.03
+			51 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = industrial_complex
+					level = 1
+					instant_build = yes
+				}
+			}
+		}
+	}
+
+	# d5 与欧盟的宿命
+	focus = {
+		id = GER_ms98_d5
+		icon = GFX_ms98_focus_fra_euro_integration_drive
+		x = 4
+		y = 16
+		cost = 5
+		prerequisite = { focus = GER_ms98_d2 }
+		ai_will_do = { factor = 85 }
+		available = { }
+		bypass = { }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		completion_reward = {
+			add_political_power = 60
+			add_stability = 0.03
+		}
+	}
+
+	# d6 于德国的希望
+	focus = {
+		id = GER_ms98_d6
+		icon = GFX_ms98_focus_ger_mittelstand_innovation_surge
+		x = 6
+		y = 16
+		cost = 5
+		prerequisite = { focus = GER_ms98_d3 }
+		ai_will_do = { factor = 85 }
+		available = { }
+		bypass = { }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_RESEARCH }
+
+		completion_reward = {
+			add_stability = 0.04
+			add_tech_bonus = {
+				name = GER_ms98_d6
+				bonus = 0.5
+				uses = 1
+				category = industry
+			}
+		}
+	}
+
+	# d7 站起来的必要
+	focus = {
+		id = GER_ms98_d7
+		icon = GFX_ms98_focus_ger_iw_bundeswehr
+		x = 8
+		y = 16
+		cost = 5
+		prerequisite = { focus = GER_ms98_d4 }
+		ai_will_do = { factor = 85 }
+		available = { }
+		bypass = { }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_WAR_SUPPORT FOCUS_FILTER_ARMY_XP }
+
+		completion_reward = {
+			add_war_support = 0.06
+			army_experience = 25
+		}
+	}
+
+	# d8 欧罗巴之梦！ / 德意志之梦！ (Dynamic title & desc driven by C20 vs C21)
+	focus = {
+		id = GER_ms98_d8
+		icon = GFX_ms98_focus_ger_eurozone_anchor_pact
+		x = 6
+		y = 17
+		cost = 5
+		dynamic = yes
+		prerequisite = { focus = GER_ms98_d5 }
+		prerequisite = { focus = GER_ms98_d6 }
+		prerequisite = { focus = GER_ms98_d7 }
+		ai_will_do = { factor = 100 }
+		available = {
+			OR = {
+				has_completed_focus = GER_ms98_c20
+				has_completed_focus = GER_ms98_c21
+			}
+		}
+		bypass = { }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
+
+		completion_reward = {
+			if = {
+				limit = { has_idea = ms98_ger_twilight_idea }
+				remove_ideas = ms98_ger_twilight_idea
+			}
+			if = {
+				limit = { has_idea = ms98_ger_dawn_endures_idea }
+				remove_ideas = ms98_ger_dawn_endures_idea
+			}
+			if = {
+				limit = { has_completed_focus = GER_ms98_c20 }
+				set_country_flag = ms98_ger_eu_branch_unlocked
+				add_ideas = ms98_ger_europa_dream_idea
+				mark_focus_tree_layout_dirty = yes
+				custom_effect_tooltip = GER_ms98_d8_eu_unlocked_tt
+			}
+			else_if = {
+				limit = { has_completed_focus = GER_ms98_c21 }
+				set_country_flag = ms98_ger_german_dream_unlocked
+				add_ideas = ms98_ger_german_dream_idea
+				mark_focus_tree_layout_dirty = yes
+				custom_effect_tooltip = GER_ms98_d8_ger_unlocked_tt
+			}
+			add_political_power = 100
+			add_stability = 0.08
+		}
+	}
+
+	# ==========================================================================
+	# STAGE 2 - EU UNITY FINALE BRANCH (e1 - e29: 团结联盟!)
+	# Unlocked when d8 is completed via C20 (欧罗巴之梦！)
+	# ==========================================================================
+
+	# e1 与盟友们同在
+	focus = {
+		id = GER_ms98_e1
+		icon = GFX_ms98_focus_fra_elysee_european_vision
+		x = 2
+		y = 18
+		cost = 5
+		prerequisite = { focus = GER_ms98_d8 }
+		allow_branch = {
+			OR = {
+				has_global_flag = ms98_debug_show_all_focuses
+				has_country_flag = ms98_ger_eu_branch_unlocked
+			}
+		}
+		ai_will_do = { factor = 40 }
+		available = { }
+		bypass = { }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		completion_reward = {
+			add_political_power = 50
+			every_country = {
+				limit = {
+					exists = yes
+					OR = { tag = FRA tag = ITA tag = BEL tag = HOL tag = LUX }
+				}
+				add_opinion_modifier = { target = GER modifier = medium_increase }
+			}
+		}
+	}
+
+	# e2 布鲁塞尔大会
+	focus = {
+		id = GER_ms98_e2
+		icon = GFX_ms98_focus_fra_euro_integration_drive
+		x = 7
+		y = 18
+		cost = 5
+		prerequisite = { focus = GER_ms98_d8 }
+		allow_branch = {
+			OR = {
+				has_global_flag = ms98_debug_show_all_focuses
+				has_country_flag = ms98_ger_eu_branch_unlocked
+			}
+		}
+		ai_will_do = { factor = 40 }
+		available = { }
+		bypass = { }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		completion_reward = {
+			add_political_power = 65
+			add_stability = 0.03
+		}
+	}
+
+	# e3 扫清障碍
+	focus = {
+		id = GER_ms98_e3
+		icon = GFX_ms98_focus_ger_berlin_chancellery_order
+		x = 13
+		y = 18
+		cost = 5
+		prerequisite = { focus = GER_ms98_d8 }
+		allow_branch = {
+			OR = {
+				has_global_flag = ms98_debug_show_all_focuses
+				has_country_flag = ms98_ger_eu_branch_unlocked
+			}
+		}
+		ai_will_do = { factor = 40 }
+		available = { }
+		bypass = { }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
+
+		completion_reward = {
+			add_political_power = 50
+			add_popularity = { ideology = democratic popularity = 0.04 }
+		}
+	}
+
+	# e4 再会法国
+	focus = {
+		id = GER_ms98_e4
+		icon = GFX_ms98_focus_fra_multipolar_tricolor
+		x = 0
+		y = 19
+		cost = 5
+		prerequisite = { focus = GER_ms98_e1 }
+		ai_will_do = { factor = 35 }
+		available = { }
+		bypass = { }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		completion_reward = {
+			add_political_power = 40
+			if = {
+				limit = { country_exists = FRA }
+				FRA = { add_opinion_modifier = { target = GER modifier = large_increase } }
+			}
+		}
+	}
+
+	# e5 比荷卢大会
+	focus = {
+		id = GER_ms98_e5
+		icon = GFX_ms98_focus_ger_trans_european_autobahn
+		x = 2
+		y = 19
+		cost = 5
+		prerequisite = { focus = GER_ms98_e1 }
+		ai_will_do = { factor = 35 }
+		available = { }
+		bypass = { }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_INDUSTRY }
+
+		completion_reward = {
+			add_political_power = 40
+			every_country = {
+				limit = {
+					exists = yes
+					OR = { tag = BEL tag = HOL tag = LUX }
+				}
+				add_opinion_modifier = { target = GER modifier = large_increase }
+			}
+		}
+	}
+
+	# e6 意大利商论
+	focus = {
+		id = GER_ms98_e6
+		icon = GFX_ms98_focus_fra_euro_convergence_engine
+		x = 4
+		y = 19
+		cost = 5
+		prerequisite = { focus = GER_ms98_e1 }
+		ai_will_do = { factor = 35 }
+		available = { }
+		bypass = { }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		completion_reward = {
+			add_political_power = 40
+			if = {
+				limit = { country_exists = ITA }
+				ITA = { add_opinion_modifier = { target = GER modifier = large_increase } }
+			}
+		}
+	}
+
+	# e7 不止一个欧洲梦
+	focus = {
+		id = GER_ms98_e7
+		icon = GFX_ms98_focus_fra_iw_restored
+		x = 0
+		y = 20
+		cost = 5
+		prerequisite = { focus = GER_ms98_e4 }
+		ai_will_do = { factor = 35 }
+		available = { }
+		bypass = { }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_INDUSTRY }
+
+		completion_reward = {
+			add_stability = 0.03
+			50 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = industrial_complex
+					level = 1
+					instant_build = yes
+				}
+			}
+		}
+	}
+
+	# e8 不可分割的部分
+	focus = {
+		id = GER_ms98_e8
+		icon = GFX_ms98_focus_ger_eurozone_anchor_pact
+		x = 2
+		y = 20
+		cost = 5
+		prerequisite = { focus = GER_ms98_e5 }
+		ai_will_do = { factor = 35 }
+		available = { }
+		bypass = { }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+
+		completion_reward = {
+			add_stability = 0.03
+			42 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = industrial_complex
+					level = 1
+					instant_build = yes
+				}
+			}
+		}
+	}
+
+	# e9 重要的一份子
+	focus = {
+		id = GER_ms98_e9
+		icon = GFX_ms98_focus_eng_maritime_trade_hub
+		x = 4
+		y = 20
+		cost = 5
+		prerequisite = { focus = GER_ms98_e6 }
+		ai_will_do = { factor = 35 }
+		available = { }
+		bypass = { }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_INDUSTRY }
+
+		completion_reward = {
+			add_political_power = 45
+			navy_experience = 20
+		}
+	}
+
+	# e10 欧洲同盟大会
+	focus = {
+		id = GER_ms98_e10
+		icon = GFX_ms98_focus_ger_millennium_mitteleuropa
+		x = 2
+		y = 21
+		cost = 5
+		prerequisite = { focus = GER_ms98_e7 }
+		prerequisite = { focus = GER_ms98_e8 }
+		prerequisite = { focus = GER_ms98_e9 }
+		ai_will_do = { factor = 40 }
+		available = { }
+		bypass = { }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
+
+		completion_reward = {
+			add_political_power = 75
+			add_stability = 0.05
+		}
+	}
+
+	# e11 提出意见
+	focus = {
+		id = GER_ms98_e11
+		icon = GFX_ms98_focus_ger_bundestag_1998_turn
+		x = 6
+		y = 19
+		cost = 5
+		prerequisite = { focus = GER_ms98_e2 }
+		ai_will_do = { factor = 35 }
+		available = { }
+		bypass = { }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		completion_reward = {
+			add_political_power = 50
+		}
+	}
+
+	# e12 声称可能性
+	focus = {
+		id = GER_ms98_e12
+		icon = GFX_ms98_focus_eng_european_third_way
+		x = 8
+		y = 19
+		cost = 5
+		prerequisite = { focus = GER_ms98_e2 }
+		ai_will_do = { factor = 35 }
+		available = { }
+		bypass = { }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_RESEARCH }
+
+		completion_reward = {
+			add_political_power = 40
+			add_tech_bonus = {
+				name = GER_ms98_e12
+				bonus = 0.5
+				uses = 1
+				category = electronics
+			}
+		}
+	}
+
+	# e13 汇报会议结果
+	focus = {
+		id = GER_ms98_e13
+		icon = GFX_ms98_focus_fra_dirigiste_industrial_shield
+		x = 7
+		y = 20
+		cost = 5
+		prerequisite = { focus = GER_ms98_e11 }
+		prerequisite = { focus = GER_ms98_e12 }
+		ai_will_do = { factor = 35 }
+		available = { }
+		bypass = { }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
+
+		completion_reward = {
+			add_ideas = ms98_ger_brussels_charter_idea
+			add_stability = 0.03
+		}
+	}
+
+	# e14 为下一次做准备
+	focus = {
+		id = GER_ms98_e14
+		icon = GFX_ms98_focus_ger_ruhr_baden_high_tech
+		x = 7
+		y = 21
+		cost = 5
+		prerequisite = { focus = GER_ms98_e13 }
+		ai_will_do = { factor = 35 }
+		available = { }
+		bypass = { }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_INDUSTRY }
+
+		completion_reward = {
+			add_political_power = 60
+			52 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = arms_factory
+					level = 1
+					instant_build = yes
+				}
+			}
+		}
+	}
+
+	# e15 极端主义分子
+	focus = {
+		id = GER_ms98_e15
+		icon = GFX_ms98_focus_ger_crisis_reaction_forces_krk
+		x = 10
+		y = 19
+		cost = 5
+		prerequisite = { focus = GER_ms98_e3 }
+		ai_will_do = { factor = 35 }
+		available = { }
+		bypass = { }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		completion_reward = {
+			add_popularity = { ideology = fascism popularity = -0.04 }
+			add_popularity = { ideology = communism popularity = -0.04 }
+		}
+	}
+
+	# e16 反欧盟分子
+	focus = {
+		id = GER_ms98_e16
+		icon = GFX_ms98_focus_eng_devolution_and_whitehall
+		x = 12
+		y = 19
+		cost = 5
+		prerequisite = { focus = GER_ms98_e3 }
+		ai_will_do = { factor = 35 }
+		available = { }
+		bypass = { }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		completion_reward = {
+			add_popularity = { ideology = neutrality popularity = -0.04 }
+			add_political_power = 35
+		}
+	}
+
+	# e17 谈判与铁拳
+	focus = {
+		id = GER_ms98_e17
+		icon = GFX_ms98_focus_ger_eu_rapid_corps_leadership
+		x = 10
+		y = 20
+		cost = 5
+		prerequisite = { focus = GER_ms98_e15 }
+		ai_will_do = { factor = 35 }
+		available = { }
+		bypass = { }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
+
+		completion_reward = {
+			add_stability = 0.04
+			add_political_power = -25
+			add_popularity = { ideology = fascism popularity = -0.05 }
+		}
+	}
+
+	# e18 你应当噤声
+	focus = {
+		id = GER_ms98_e18
+		icon = GFX_ms98_focus_fra_elysee_defense_mandate
+		x = 12
+		y = 20
+		cost = 5
+		prerequisite = { focus = GER_ms98_e16 }
+		ai_will_do = { factor = 35 }
+		available = { }
+		bypass = { }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		completion_reward = {
+			add_political_power = 50
+			add_stability = -0.02
+			add_popularity = { ideology = democratic popularity = 0.05 }
+		}
+	}
+
+	# e19 终将反弹的问题
+	focus = {
+		id = GER_ms98_e19
+		icon = GFX_ms98_focus_fra_cohabitation_crossroads
+		x = 11
+		y = 21
+		cost = 5
+		prerequisite = { focus = GER_ms98_e17 }
+		prerequisite = { focus = GER_ms98_e18 }
+		ai_will_do = { factor = 35 }
+		available = { }
+		bypass = { }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_STABILITY }
+
+		completion_reward = {
+			add_stability = -0.03
+			add_political_power = 65
+		}
+	}
+
+	# e20 统合政府亲欧派 (Direct branch down from e3 as shown in diagram)
+	focus = {
+		id = GER_ms98_e20
+		icon = GFX_ms98_focus_ger_schroder_red_green_agenda
+		x = 13
+		y = 21
+		cost = 5
+		prerequisite = { focus = GER_ms98_e3 }
+		ai_will_do = { factor = 40 }
+		available = { }
+		bypass = { }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
+
+		completion_reward = {
+			add_ideas = ms98_ger_pro_eu_coalition_idea
+			add_political_power = 55
+		}
+	}
+
+	# e21 向环保者开炮
+	focus = {
+		id = GER_ms98_e21
+		icon = GFX_ms98_focus_ger_iw_engine
+		x = 14
+		y = 19
+		cost = 5
+		prerequisite = { focus = GER_ms98_e3 }
+		ai_will_do = { factor = 35 }
+		available = { }
+		bypass = { }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+
+		completion_reward = {
+			add_stability = -0.03
+			64 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = industrial_complex
+					level = 1
+					instant_build = yes
+				}
+			}
+		}
+	}
+
+	# e22 为欧盟辩解
+	focus = {
+		id = GER_ms98_e22
+		icon = GFX_ms98_focus_eng_cool_britannia_crossroads
+		x = 16
+		y = 19
+		cost = 5
+		prerequisite = { focus = GER_ms98_e3 }
+		ai_will_do = { factor = 35 }
+		available = { }
+		bypass = { }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		completion_reward = {
+			add_political_power = 45
+			add_stability = 0.02
+		}
+	}
+
+	# e23 环保从未凌驾一切
+	focus = {
+		id = GER_ms98_e23
+		icon = GFX_ms98_focus_ger_krauss_maffei_defence_hub
+		x = 14
+		y = 20
+		cost = 5
+		prerequisite = { focus = GER_ms98_e21 }
+		ai_will_do = { factor = 35 }
+		available = { }
+		bypass = { }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+
+		completion_reward = {
+			add_ideas = ms98_ger_pragmatic_industry_idea
+		}
+	}
+
+	# e24 与民众解释
+	focus = {
+		id = GER_ms98_e24
+		icon = GFX_ms98_focus_fra_iw_social
+		x = 16
+		y = 20
+		cost = 5
+		prerequisite = { focus = GER_ms98_e22 }
+		ai_will_do = { factor = 35 }
+		available = { }
+		bypass = { }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_STABILITY }
+
+		completion_reward = {
+			add_stability = 0.05
+			add_popularity = { ideology = democratic popularity = 0.04 }
+		}
+	}
+
+	# e25 让欧盟前进
+	focus = {
+		id = GER_ms98_e25
+		icon = GFX_ms98_focus_ger_build_up_east_reform
+		x = 15
+		y = 21
+		cost = 5
+		prerequisite = { focus = GER_ms98_e23 }
+		prerequisite = { focus = GER_ms98_e24 }
+		ai_will_do = { factor = 35 }
+		available = { }
+		bypass = { }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_STABILITY }
+
+		completion_reward = {
+			add_political_power = 60
+			add_stability = 0.04
+		}
+	}
+
+	# e26 新生的欧盟大会
+	focus = {
+		id = GER_ms98_e26
+		icon = GFX_ms98_focus_fra_euro_integration_drive
+		x = 4
+		y = 22
+		cost = 5
+		prerequisite = { focus = GER_ms98_e10 }
+		prerequisite = { focus = GER_ms98_e14 }
+		ai_will_do = { factor = 45 }
+		available = { }
+		bypass = { }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
+
+		completion_reward = {
+			add_political_power = 80
+			add_stability = 0.05
+		}
+	}
+
+	# e27 欧洲与欧盟同在
+	focus = {
+		id = GER_ms98_e27
+		icon = GFX_ms98_focus_ger_eurozone_anchor_pact
+		x = 13
+		y = 22
+		cost = 5
+		prerequisite = { focus = GER_ms98_e19 }
+		prerequisite = { focus = GER_ms98_e20 }
+		prerequisite = { focus = GER_ms98_e25 }
+		ai_will_do = { factor = 45 }
+		available = { }
+		bypass = { }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_WAR_SUPPORT }
+
+		completion_reward = {
+			add_political_power = 80
 			add_war_support = 0.06
 		}
 	}
 
+	# e28 最终的裁定 (Fires choice event ms98_ger_eu.1 to set verdict flag)
 	focus = {
-		id = GER_ms98_b1_ruhr_people_combines
-		icon = GFX_ms98_focus_ger_ruhr_baden_high_tech
-		x = 37
-		y = 3
-		prerequisite = { focus = GER_ms98_b1_red_berlin_front }
-		cost = 7
-		available = {
-			NOT = { ms98_nato_ai_keep_regime = yes }
-		}
-		ai_will_do = {
-			factor = 50
-			modifier = { factor = 0 ms98_nato_ai_keep_regime = yes }
-		}
-		search_filters = { FOCUS_FILTER_INDUSTRY }
-		completion_reward = {
-			add_popularity = { ideology = communism popularity = 0.18 }
-			set_politics = { ruling_party = communism elections_allowed = no }
-			51 = { add_extra_state_shared_building_slots = 3 add_building_construction = { type = arms_factory level = 3 instant_build = yes } }
-			add_manpower = 120000
-			set_country_flag = ms98_ger_route_c
-			mark_focus_tree_layout_dirty = yes
-			custom_effect_tooltip = ms98_unlock_stage3_focus_tt
-			country_event = { id = ms98_euro_regime.103 days = 1 }
-		}
-	}
-
-	focus = {
-		id = GER_ms98_b1_red_rhine_liberation
-		icon = GFX_ms98_focus_sov_vpk_arsenal_restart
-		allow_branch = {
-			has_country_flag = ms98_ger_route_c
-		}
-		x = 36
-		y = 4
-		prerequisite = { focus = GER_ms98_b1_ruhr_people_combines }
-		available = { date > 2000.1.1 }
-		cost = 6
+		id = GER_ms98_e28
+		icon = GFX_ms98_focus_ger_bundestag_1998_turn
+		x = 8
+		y = 23
+		cost = 5
+		prerequisite = { focus = GER_ms98_e26 }
+		prerequisite = { focus = GER_ms98_e27 }
 		ai_will_do = { factor = 50 }
-		search_filters = { FOCUS_FILTER_ANNEXATION }
-		completion_reward = {
-			if = { limit = { country_exists = BEL NOT = { has_war_with = BEL } } create_wargoal = { type = puppet_wargoal_focus target = BEL } }
-			if = { limit = { country_exists = HOL NOT = { has_war_with = HOL } } create_wargoal = { type = puppet_wargoal_focus target = HOL } }
-			if = { limit = { country_exists = LUX NOT = { has_war_with = LUX } } create_wargoal = { type = annex_everything target = LUX } }
-		}
-	}
-
-	focus = {
-		id = GER_ms98_b1_red_workers_militia
-		icon = GFX_ms98_focus_sov_russian_army_rebuild
-		x = 35
-		y = 5
-		prerequisite = { focus = GER_ms98_b1_red_rhine_liberation }
-		cost = 6
-		ai_will_do = { factor = 55 }
-		search_filters = { FOCUS_FILTER_MANPOWER }
-		completion_reward = {
-			add_manpower = 140000
-			add_equipment_to_stockpile = { type = infantry_equipment amount = 8000 producer = GER }
-		}
-	}
-
-	focus = {
-		id = GER_ms98_b1_socialist_steel_plan
-		icon = GFX_ms98_focus_sov_northern_resource_fortress
-		x = 38
-		y = 5
-		prerequisite = { focus = GER_ms98_b1_red_rhine_liberation }
-		cost = 6
-		ai_will_do = { factor = 55 }
-		search_filters = { FOCUS_FILTER_INDUSTRY }
-		completion_reward = {
-			52 = { add_extra_state_shared_building_slots = 3 add_building_construction = { type = arms_factory level = 2 instant_build = yes } }
-		}
-	}
-
-	focus = {
-		id = GER_ms98_b1_red_europe_banner
-		icon = GFX_ms98_focus_sov_union_state_revival
-		x = 37
-		y = 6
-		prerequisite = { focus = GER_ms98_b1_red_workers_militia }
-		prerequisite = { focus = GER_ms98_b1_socialist_steel_plan }
-		cost = 7
-		ai_will_do = { factor = 60 }
+		available = { }
+		bypass = { }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
 		search_filters = { FOCUS_FILTER_POLITICAL }
+
 		completion_reward = {
-			add_ideas = ms98_ger_red_rhine_idea
-			set_country_flag = ms98_ger_can_form_mitteleuropa
+			country_event = { id = ms98_ger_eu.1 }
+			custom_effect_tooltip = GER_ms98_e28_verdict_tt
 		}
 	}
 
-	# === MS98_EURO_FOCUS_EXP_START ===
+	# e29 团结联盟! (Executes chosen E28 EU unification verdict)
 	focus = {
-		id = GER_ms98_exp_mittelstand_tax_reform
-		icon = GFX_ms98_focus_ger_iw_ruhr
-		x = 3
-		y = 5
-		cost = 5
-		prerequisite = { focus = GER_ms98_b1_clear_unification_debt }
-		ai_will_do = { factor = 12 }
-		completion_reward = {
-			add_political_power = 85
-			add_stability = 0.04
-			57 = { add_extra_state_shared_building_slots = 2 add_building_construction = { type = industrial_complex level = 2 instant_build = yes } if = { limit = { free_building_slots = { building = ms98_economic_zone size > 0 include_locked = yes } } add_building_construction = { type = ms98_economic_zone level = 1 instant_build = yes } } }
-			add_to_variable = { ms98_treasury = 50 }
-			ms98_econ_recalculate = yes
-		}
-	}
-	focus = {
-		id = GER_ms98_exp_sap_digital_enterprise
-		icon = GFX_ms98_focus_ger_iw_engine
-		x = 1
-		y = 6
-		cost = 5
-		prerequisite = { focus = GER_ms98_exp_mittelstand_tax_reform }
-		mutually_exclusive = { focus = GER_ms98_exp_infineon_silicon_fab }
-		ai_will_do = { factor = 12 }
-		completion_reward = {
-			add_stability = 0.05
-			50 = { add_extra_state_shared_building_slots = 1 add_building_construction = { type = ms98_data_center level = 1 instant_build = yes } add_building_construction = { type = industrial_complex level = 1 instant_build = yes } }
-			add_tech_bonus = { name = GER_ms98_exp_sap_digital_enterprise bonus = 0.75 uses = 2 category = electronics }
-			ms98_step_up_tradereg_law = yes
-		}
-	}
-	focus = {
-		id = GER_ms98_exp_infineon_silicon_fab
-		icon = GFX_ms98_focus_ger_ruhr_baden_high_tech
-		x = 5
-		y = 6
-		cost = 6
-		prerequisite = { focus = GER_ms98_exp_mittelstand_tax_reform }
-		mutually_exclusive = { focus = GER_ms98_exp_sap_digital_enterprise }
-		ai_will_do = { factor = 12 }
-		completion_reward = {
-			add_tech_bonus = { name = GER_ms98_exp_infineon_silicon_fab bonus = 0.75 uses = 2 category = industry }
-			52 = { add_extra_state_shared_building_slots = 3 add_building_construction = { type = industrial_complex level = 2 instant_build = yes } }
-		}
-	}
-	focus = {
-		id = GER_ms98_exp_eeg_grid_transition
-		icon = GFX_ms98_focus_ger_schroder_red_green_agenda
-		x = 0
-		y = 7
-		cost = 5
-		prerequisite = { focus = GER_ms98_exp_sap_digital_enterprise focus = GER_ms98_exp_infineon_silicon_fab }
-		ai_will_do = { factor = 12 }
-		completion_reward = {
-			add_tech_bonus = { name = GER_ms98_exp_eeg_grid_transition bonus = 1.0 uses = 2 category = electronics }
-			56 = { add_extra_state_shared_building_slots = 1 add_building_construction = { type = ms98_data_center level = 1 instant_build = yes } add_building_construction = { type = arms_factory level = 1 instant_build = yes } }
-		}
-	}
-	focus = {
-		id = GER_ms98_exp_ice_freight_corridor
-		icon = GFX_ms98_focus_ger_trans_european_autobahn
-		x = 4
-		y = 7
-		cost = 5
-		prerequisite = { focus = GER_ms98_exp_sap_digital_enterprise focus = GER_ms98_exp_infineon_silicon_fab }
-		ai_will_do = { factor = 12 }
-		completion_reward = {
-			add_tech_bonus = { name = GER_ms98_exp_ice_freight_corridor bonus = 1.0 uses = 2 category = industry }
-			55 = { add_extra_state_shared_building_slots = 2 add_building_construction = { type = ms98_wafer_fab level = 1 instant_build = yes } add_building_construction = { type = industrial_complex level = 1 instant_build = yes } }
-			58 = { if = { limit = { free_building_slots = { building = ms98_free_trade_port size > 0 include_locked = yes } } add_building_construction = { type = ms98_free_trade_port level = 1 instant_build = yes } } }
-			ms98_econ_recalculate = yes
-		}
-	}
-	focus = {
-		id = GER_ms98_exp_dual_use_export_compact
-		icon = GFX_ms98_focus_ger_iw_engine
-		x = 1
-		y = 8
-		cost = 5
-		prerequisite = { focus = GER_ms98_exp_eeg_grid_transition }
-		ai_will_do = { factor = 12 }
-		completion_reward = {
-			53 = { add_extra_state_shared_building_slots = 2 add_building_construction = { type = industrial_complex level = 2 instant_build = yes } if = { limit = { free_building_slots = { building = infrastructure size > 0 } } add_building_construction = { type = infrastructure level = 2 instant_build = yes } } }
-			add_fuel = 30000
-		}
-	}
-	focus = {
-		id = GER_ms98_exp_max_planck_fraunhofer
-		icon = GFX_ms98_focus_ger_mittelstand_innovation_surge
-		x = 5
-		y = 8
-		cost = 8
-		prerequisite = { focus = GER_ms98_exp_eeg_grid_transition focus = GER_ms98_exp_ice_freight_corridor }
-		ai_will_do = { factor = 12 }
-		completion_reward = {
-			add_research_slot = 1
-			add_tech_bonus = { name = GER_ms98_exp_max_planck_fraunhofer bonus = 0.75 uses = 2 category = electronics }
-			ms98_step_up_rd_law = yes
-			ms98_step_up_edu_law = yes
-		}
-	}
-	focus = {
-		id = GER_ms98_exp_frankfurt_euro_clearing
-		icon = GFX_ms98_focus_ger_iw_bundesbank
-		x = 3
-		y = 9
-		cost = 5
-		prerequisite = { focus = GER_ms98_exp_dual_use_export_compact focus = GER_ms98_exp_max_planck_fraunhofer }
-		ai_will_do = { factor = 12 }
-		completion_reward = {
-			55 = { add_extra_state_shared_building_slots = 3 add_building_construction = { type = arms_factory level = 2 instant_build = yes } if = { limit = { free_building_slots = { building = ms98_state_bank size > 0 include_locked = yes } } add_building_construction = { type = ms98_state_bank level = 1 instant_build = yes } } if = { limit = { free_building_slots = { building = ms98_tax_bureau size > 0 include_locked = yes } } add_building_construction = { type = ms98_tax_bureau level = 1 instant_build = yes } } }
-			add_political_power = 90
-			subtract_from_variable = { ms98_debt = 60 }
-			clamp_variable = { var = ms98_debt min = 0 }
-			add_to_variable = { ms98_treasury = 60 }
-			ms98_econ_recalculate = yes
-		}
-	}
-	focus = {
-		id = GER_ms98_exp_rhine_industrial_capstone
-		icon = GFX_ms98_focus_ger_eurozone_anchor_pact
-		x = 2
-		y = 10
-		cost = 6
-		prerequisite = { focus = GER_ms98_exp_frankfurt_euro_clearing }
-		ai_will_do = { factor = 12 }
-		completion_reward = {
-			add_ideas = ms98_ger_exp_econ_powerhouse_idea
-			add_stability = 0.06
-			add_political_power = 100
-			53 = { if = { limit = { free_building_slots = { building = ms98_economic_zone size > 1 include_locked = yes } } add_building_construction = { type = ms98_economic_zone level = 2 instant_build = yes } } else_if = { limit = { free_building_slots = { building = ms98_economic_zone size > 0 include_locked = yes } } add_building_construction = { type = ms98_economic_zone level = 1 instant_build = yes } } }
-			ms98_step_up_corruption_law = yes
-			ms98_step_up_socsec_law = yes
-		}
-	}
-	focus = {
-		id = GER_ms98_exp_einsatzfuehrungskommando
-		icon = GFX_ms98_focus_ger_iw_bundeswehr
-		x = 19
-		y = 5
-		cost = 6
-		prerequisite = { focus = GER_ms98_b1_end_peace_dividend }
-		ai_will_do = { factor = 12 }
-		completion_reward = {
-			army_experience = 40
-			navy_experience = 30
-			air_experience = 30
-			add_command_power = 50
-			add_doctrine_cost_reduction = { name = GER_ms98_exp_einsatzfuehrungskommando cost_reduction = 0.5 uses = 1 category = land_doctrine }
-		}
-	}
-	focus = {
-		id = GER_ms98_exp_puma_ifv_modernization
-		icon = GFX_ms98_focus_ger_leopard2_a5_panzerkorps
-		x = 17
-		y = 6
-		cost = 5
-		prerequisite = { focus = GER_ms98_exp_einsatzfuehrungskommando }
-		mutually_exclusive = { focus = GER_ms98_exp_eurofighter_tranche_line }
-		ai_will_do = { factor = 12 }
-		completion_reward = {
-			army_experience = 35
-			add_tech_bonus = { name = GER_ms98_exp_puma_ifv_modernization bonus = 1.0 uses = 2 category = armor }
-			52 = { add_extra_state_shared_building_slots = 2 add_building_construction = { type = arms_factory level = 2 instant_build = yes } }
-			add_ideas = ms98_ger_doc_panzer_idea
-		}
-	}
-	focus = {
-		id = GER_ms98_exp_eurofighter_tranche_line
-		icon = GFX_ms98_focus_ger_luftwaffe_eurofighter_wing
-		x = 20
-		y = 6
-		cost = 5
-		prerequisite = { focus = GER_ms98_exp_einsatzfuehrungskommando }
-		mutually_exclusive = { focus = GER_ms98_exp_puma_ifv_modernization }
-		ai_will_do = { factor = 12 }
-		completion_reward = {
-			air_experience = 35
-			add_tech_bonus = { name = GER_ms98_exp_eurofighter_tranche_line bonus = 1.0 uses = 2 category = light_air }
-			52 = { if = { limit = { free_building_slots = { building = air_base size > 0 } } add_building_construction = { type = air_base level = 3 instant_build = yes } } add_extra_state_shared_building_slots = 1 add_building_construction = { type = arms_factory level = 1 instant_build = yes } }
-			add_ideas = ms98_ger_doc_luft_idea
-		}
-	}
-	focus = {
-		id = GER_ms98_exp_f124_sachsen_frigates
-		icon = GFX_ms98_focus_ger_baltic_nordic_naval_guard
-		x = 22
-		y = 6
-		cost = 5
-		prerequisite = { focus = GER_ms98_exp_einsatzfuehrungskommando }
-		ai_will_do = { factor = 12 }
-		completion_reward = {
-			navy_experience = 35
-			56 = { add_extra_state_shared_building_slots = 3 add_building_construction = { type = dockyard level = 3 instant_build = yes } }
-		}
-	}
-	focus = {
-		id = GER_ms98_exp_pzh2000_artillery_battalions
-		icon = GFX_ms98_focus_ger_krauss_maffei_defence_hub
-		x = 17
-		y = 7
-		cost = 5
-		prerequisite = { focus = GER_ms98_exp_puma_ifv_modernization }
-		ai_will_do = { factor = 12 }
-		completion_reward = {
-			add_tech_bonus = { name = GER_ms98_exp_pzh2000_artillery_battalions bonus = 1.0 uses = 2 category = artillery }
-			add_equipment_to_stockpile = { type = artillery_equipment amount = 450 producer = GER }
-			add_equipment_to_stockpile = { type = motorized_equipment amount = 400 producer = GER }
-		}
-	}
-	focus = {
-		id = GER_ms98_exp_taurus_sead_tornado
-		icon = GFX_ms98_focus_ger_bundeswehr_out_of_area
-		x = 20
-		y = 7
-		cost = 5
-		prerequisite = { focus = GER_ms98_exp_eurofighter_tranche_line }
-		ai_will_do = { factor = 12 }
-		completion_reward = {
-			add_tech_bonus = { name = GER_ms98_exp_taurus_sead_tornado bonus = 1.0 uses = 2 category = medium_air }
-			add_command_power = 40
-			add_equipment_to_stockpile = { type = anti_air_equipment amount = 300 producer = GER }
-		}
-	}
-	focus = {
-		id = GER_ms98_exp_type212a_aip_submarines
-		icon = GFX_ms98_focus_ger_iw_leopard
-		x = 22
-		y = 7
-		cost = 5
-		prerequisite = { focus = GER_ms98_exp_f124_sachsen_frigates }
-		ai_will_do = { factor = 12 }
-		completion_reward = {
-			navy_experience = 35
-			add_tech_bonus = { name = GER_ms98_exp_type212a_aip_submarines bonus = 1.0 uses = 2 category = ss_tech }
-			58 = { add_extra_state_shared_building_slots = 1 add_building_construction = { type = dockyard level = 1 instant_build = yes } }
-		}
-	}
-	focus = {
-		id = GER_ms98_exp_ksk_rapid_intervention
-		icon = GFX_ms98_focus_ger_crisis_reaction_forces_krk
-		x = 17
-		y = 8
-		cost = 5
-		prerequisite = { focus = GER_ms98_exp_pzh2000_artillery_battalions }
-		ai_will_do = { factor = 12 }
-		completion_reward = {
-			army_experience = 30
-			add_command_power = 50
-			add_doctrine_cost_reduction = { name = GER_ms98_exp_ksk_rapid_intervention cost_reduction = 0.5 uses = 2 category = land_doctrine }
-			add_equipment_to_stockpile = { type = support_equipment amount = 500 producer = GER }
-			if = { limit = { NOT = { has_template = "联邦特种快反旅" } } division_template = { name = "联邦特种快反旅" regiments = { motorized = { x = 0 y = 0 } motorized = { x = 0 y = 1 } motorized = { x = 0 y = 2 } motorized = { x = 1 y = 0 } motorized = { x = 1 y = 1 } motorized = { x = 1 y = 2 } artillery_brigade = { x = 2 y = 0 } artillery_brigade = { x = 2 y = 1 } } support = { engineer = { x = 0 y = 0 } recon = { x = 0 y = 1 } signal_company = { x = 0 y = 2 } } } }
-			capital_scope = { create_unit = { division = "name = \"KSK 联合突击旅\" division_template = \"联邦特种快反旅\" start_experience_factor = 0.65 start_equipment_factor = 1.0" owner = GER } create_unit = { division = "name = \"第26空降机动旅\" division_template = \"联邦特种快反旅\" start_experience_factor = 0.65 start_equipment_factor = 1.0" owner = GER } }
-		}
-	}
-	focus = {
-		id = GER_ms98_exp_a400m_awacs_airlift
-		icon = GFX_ms98_focus_ger_eu_rapid_corps_leadership
-		x = 19
-		y = 8
-		cost = 5
-		prerequisite = { focus = GER_ms98_exp_taurus_sead_tornado }
-		ai_will_do = { factor = 12 }
-		completion_reward = {
-			air_experience = 40
-			add_doctrine_cost_reduction = { name = GER_ms98_exp_a400m_awacs_airlift cost_reduction = 0.5 uses = 2 category = air_doctrine }
-			56 = { if = { limit = { free_building_slots = { building = radar_station size > 0 } } add_building_construction = { type = radar_station level = 2 instant_build = yes } } }
-		}
-	}
-	focus = {
-		id = GER_ms98_exp_berlin_support_amphib
-		icon = GFX_ms98_focus_ger_normality_foreign_policy
-		x = 22
-		y = 8
-		cost = 5
-		prerequisite = { focus = GER_ms98_exp_type212a_aip_submarines }
-		ai_will_do = { factor = 12 }
-		completion_reward = {
-			navy_experience = 30
-			add_doctrine_cost_reduction = { name = GER_ms98_exp_berlin_support_amphib cost_reduction = 0.5 uses = 2 category = naval_doctrine }
-			add_equipment_to_stockpile = { type = convoy amount = 120 producer = GER }
-		}
-	}
-	focus = {
-		id = GER_ms98_exp_theater_c4isr_capstone
-		icon = GFX_ms98_focus_ger_berlin_chancellery_order
-		x = 18
-		y = 9
-		cost = 6
-		prerequisite = { focus = GER_ms98_exp_ksk_rapid_intervention focus = GER_ms98_exp_a400m_awacs_airlift }
-		ai_will_do = { factor = 12 }
-		completion_reward = {
-			add_ideas = ms98_ger_exp_joint_c4isr_idea
-			55 = { add_extra_state_shared_building_slots = 1 add_building_construction = { type = ms98_c4isr_node level = 1 instant_build = yes } }
-			add_command_power = 50
-			every_army_leader = { add_planning = 1 add_logistics = 1 }
-			add_to_variable = { ms98_ger_ops_index = 15 }
-			clamp_variable = { var = ms98_ger_ops_index min = 0 max = 100 }
-		}
-	}
-	focus = {
-		id = GER_ms98_exp_nordic_atlantic_projection
+		id = GER_ms98_e29
 		icon = GFX_ms98_focus_ger_millennium_mitteleuropa
-		x = 21
-		y = 9
-		cost = 6
-		prerequisite = { focus = GER_ms98_exp_a400m_awacs_airlift focus = GER_ms98_exp_berlin_support_amphib }
-		ai_will_do = { factor = 12 }
+		x = 8
+		y = 24
+		cost = 5
+		prerequisite = { focus = GER_ms98_e28 }
+		ai_will_do = { factor = 60 }
+		available = {
+			OR = {
+				has_country_flag = ms98_ger_eu_verdict_autonomy
+				has_country_flag = ms98_ger_eu_verdict_total_unity
+			}
+		}
+		bypass = { }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_ANNEXATION }
+
 		completion_reward = {
-			navy_experience = 45
-			58 = { add_extra_state_shared_building_slots = 3 add_building_construction = { type = dockyard level = 3 instant_build = yes } }
-			add_tech_bonus = { name = GER_ms98_exp_nordic_atlantic_projection bonus = 1.0 uses = 2 category = ca_tech }
+			if = {
+				limit = { has_country_flag = ms98_ger_eu_verdict_autonomy }
+				custom_effect_tooltip = GER_ms98_e29_autonomy_exec_tt
+				set_cosmetic_tag = EUR_UNIFIED
+				if = {
+					limit = { is_faction_leader = yes }
+					dismantle_faction = yes
+				}
+				else_if = {
+					limit = { is_in_faction = yes }
+					leave_faction = yes
+				}
+				create_faction = ms98_eu_pact_faction
+				if = {
+					limit = { has_idea = ms98_ger_europa_dream_idea }
+					swap_ideas = {
+						remove_idea = ms98_ger_europa_dream_idea
+						add_idea = ms98_ger_united_union_idea
+					}
+				}
+				else = {
+					add_ideas = ms98_ger_united_union_idea
+				}
+				every_country = {
+					limit = {
+						exists = yes
+						NOT = { has_war_with = GER }
+						OR = { tag = BEL tag = HOL tag = LUX }
+					}
+					country_event = { id = ms98_ger_eu.2 days = 1 }
+				}
+				every_country = {
+					limit = {
+						exists = yes
+						NOT = { has_war_with = GER }
+						OR = { tag = FRA tag = ITA }
+					}
+					country_event = { id = ms98_ger_eu.3 days = 2 }
+				}
+				country_event = { id = ms98_ger_eu.7 days = 3 }
+			}
+			else_if = {
+				limit = { has_country_flag = ms98_ger_eu_verdict_total_unity }
+				custom_effect_tooltip = GER_ms98_e29_total_unity_exec_tt
+				set_variable = { ms98_eu_yes_count = 0 }
+				clr_country_flag = ms98_eu_yes_FRA
+				clr_country_flag = ms98_eu_yes_ITA
+				clr_country_flag = ms98_eu_yes_BEL
+				clr_country_flag = ms98_eu_yes_HOL
+				clr_country_flag = ms98_eu_yes_LUX
+				every_country = {
+					limit = {
+						exists = yes
+						NOT = { has_war_with = GER }
+						OR = { tag = FRA tag = ITA tag = BEL tag = HOL tag = LUX }
+					}
+					country_event = { id = ms98_ger_eu.4 days = 1 }
+				}
+				country_event = { id = ms98_ger_eu.5 days = 5 }
+			}
+			else = {
+				custom_effect_tooltip = GER_ms98_e29_pending_verdict_tt
+			}
 		}
 	}
-	# === MS98_EURO_FOCUS_EXP_END ===
 }

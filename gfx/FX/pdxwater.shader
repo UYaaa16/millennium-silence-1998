@@ -286,7 +286,9 @@ PixelShader =
 			float3 normal;
 			SampleWater( Input.uv, vTime_HalfPixelOffset.x, B, M, normal, LeanTexture1, LeanTexture2 );
 		
-			float vSpecMap = tex2D( SpecularMap, Input.uv ).a;
+			// MS98: the alpha of this picture holds the distance to the coast (1 = coast, 0 = 32 map pixels out), the waves use what is left
+			float ms98Coast = tex2D( SpecularMap, Input.uv ).a;
+			float vSpecMap = 0.14f * ( 1.0f - ms98Coast );
 			normal.y += ( 1.0f - vSpecMap );
 			normal.xz *= vSpecMap;
 			normal = normalize( normal );
@@ -357,12 +359,10 @@ PixelShader =
 			// darkness offset -- summary: 
 			// when we fixed an old bug in the gradient border code, it made most mapmodes brighter. Players don't like that.
 			// Therefore we offset the water a bit to make it more like what they're used to.
-			// MS98 Abyssal Obsidian-Crimson Tactical Ocean Base
+			// MS98 map look: graphite sea
 			float ms98WaterLuma = dot( refractiveColor, LUMINANCE_VECTOR );
 			refractiveColor = lerp( refractiveColor, float3( ms98WaterLuma, ms98WaterLuma, ms98WaterLuma ), 0.72f );
-			float3 Darkness = float3( 0.018f, 0.009f, 0.013f );
-			refractiveColor = lerp( refractiveColor, Darkness, 0.66f );
-			
+			refractiveColor = lerp( refractiveColor, float3( 0.012f, 0.012f, 0.018f ), 0.66f );
 			secondary_color_mask( refractiveColor, normal, 
 				Input.uv - vRefractionDistortion * 0.001, 
 				ProvinceSecondaryColorMap, 
@@ -397,13 +397,28 @@ PixelShader =
 
 			float3 vOut = ComposeLight(lightingProperties, diffuseLight, specularLight);
 
-			// MS98 Post-Lighting Abyssal Obsidian-Crimson Sea & Subtle Scarlet Littoral Contour
-			float ms98SeaOutLuma = dot( vOut, LUMINANCE_VECTOR );
-			vOut = lerp( vOut, float3( ms98SeaOutLuma, ms98SeaOutLuma, ms98SeaOutLuma ), 0.68f );
-			vOut *= float3( 0.58f, 0.34f, 0.38f );
-			vOut = lerp( vOut, float3( 0.032f, 0.011f, 0.015f ), 0.42f );
-			vOut += float3( 0.085f, 0.014f, 0.018f ) * saturate( waterShore ) * 0.58f;
-		
+			// MS98 map look: calm graphite where nothing is drawn on the sea, more of the original colour where a map mode paints it
+			float ms98Free = saturate( vBloomAlpha );
+			float ms98SeaLuma = dot( vOut, LUMINANCE_VECTOR );
+			vOut = lerp( vOut, float3( ms98SeaLuma, ms98SeaLuma, ms98SeaLuma ), 0.60f * ms98Free );
+			vOut = lerp( vOut * float3( 0.50f, 0.46f, 0.52f ), float3( 0.0038f, 0.0030f, 0.0040f ), lerp( 0.42f, 0.82f, ms98Free ) );
+
+			// shallow shelf and three depth lines off the coast
+			float ms98Dist = ( 1.0f - ms98Coast ) * 32.0f;
+			float ms98Pix = max( fwidth( Input.pos.x ) + fwidth( Input.pos.z ), 0.02f ) * 0.75f;
+			vOut += float3( 0.0125f, 0.0085f, 0.0135f ) * pow( saturate( ms98Coast ), 4.00f );
+			float3 ms98Rings = saturate( 1.0f - abs( float3( ms98Dist, ms98Dist, ms98Dist ) - float3( 7.4f, 14.3f, 21.1f ) ) / ms98Pix );
+			vOut += float3( 0.0200f, 0.0110f, 0.0130f ) * dot( ms98Rings, float3( 0.5500f, 0.3200f, 0.1700f ) );
+
+			// degree grid: a line every ten degrees, a cross where two lines meet, short ticks in between
+			float2 ms98Cell = abs( frac( Input.pos.xz / 156.4444f + 0.5f ) - 0.5f ) * 156.4444f;
+			float2 ms98Line = saturate( 1.0f - ms98Cell / ms98Pix );
+			float2 ms98Tick = abs( frac( Input.pos.xz / 31.2889f + 0.5f ) - 0.5f ) * 31.2889f;
+			float2 ms98Near = saturate( 1.0f - ms98Cell / ( ms98Pix * float2( 6.0f, 6.0f ) ) );
+			float ms98Cross = max( ms98Line.x * ms98Near.y, ms98Line.y * ms98Near.x );
+			float2 ms98Short = step( ms98Cell, ms98Pix * float2( 3.0f, 3.0f ) ) * saturate( 1.0f - ms98Tick.yx / ms98Pix );
+			float ms98Grid = max( ms98Line.x, ms98Line.y ) * 0.320f + ms98Cross * 1.300f + max( ms98Short.x, ms98Short.y ) * 0.320f;
+			vOut += float3( 0.0750f, 0.0130f, 0.0150f ) * ms98Grid * ( 1.0f - 0.8f * ms98Coast );
 		#ifndef LOW_END_GFX
 			vOut = ApplyFOW( vOut, ShadowMap, Input.vScreenCoord );
 			vOut = ApplyDistanceFog( vOut, Input.pos );
@@ -416,6 +431,14 @@ PixelShader =
 				GradientBorderChannel1,GradientBorderChannel2,GradientBorderChannel3,
 				vGBCamDistOverride_GBOutlineCutoff.zw * GB_OUTLINE_CUTOFF_SEA,vGBCamDistOverride_GBOutlineCutoff.xy, 0.0f);
 				
+			// MS98 map look: fine scanlines, darker corners and a little grain, on the map only (units and interface stay clean)
+			float2 ms98Edge = ( Input.vScreenCoord.xy / Input.vScreenCoord.w ) * 2.0f - 1.0f;
+			vOut *= 1.0f - 0.460f * saturate( dot( ms98Edge * ms98Edge, float2( 0.6f, 0.6f ) ) - 0.15f );
+		#ifdef PDX_DIRECTX_11
+			float2 ms98Dot = floor( Input.position.xy );
+			vOut *= 1.0f - 0.100f * step( 0.6f, frac( ms98Dot.y / 3.0f ) );
+			vOut *= 1.0f + 0.070f * ( frac( sin( dot( ms98Dot, float2( 12.9898f, 78.233f ) ) ) * 43758.5453f ) - 0.5f );
+		#endif
 		#ifdef LOW_END_GFX
 			DebugReturn(vOut, lightingProperties, 0.0f);
 		#else

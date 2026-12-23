@@ -1,6 +1,12 @@
-ms98_debug_latest_category = {
+# ==============================================================================
+# Millennium Silence 1998 - Simplified Debug Control Center Categories
+# Only `ms98_debug_master_category` is shown by default in Debug mode;
+# the 9 legacy specialty categories are neatly folded into 4 toggleable drawers.
+# ==============================================================================
+
+ms98_debug_master_category = {
 	icon = GFX_decision_category_generic_crisis
-	priority = 225
+	priority = 230
 
 	visible = {
 		is_ai = no
@@ -11,51 +17,14 @@ ms98_debug_latest_category = {
 	}
 }
 
-ms98_debug_pw2_war3_category = {
-	icon = GFX_decision_category_military_operation
-	priority = 224
-
-	visible = {
-		is_ai = no
-		OR = {
-			is_debug = yes
-			has_global_flag = ms98_debug_panel_enabled
-		}
-	}
-}
-
-ms98_debug_map_category = {
-	icon = GFX_decision_category_border_conflicts
-	priority = 220
-
-	visible = {
-		is_ai = no
-		OR = {
-			is_debug = yes
-			has_global_flag = ms98_debug_panel_enabled
-		}
-	}
-}
-
-ms98_debug_sandbox_category = {
-	icon = GFX_decision_category_generic_economy
-	priority = 210
-
-	visible = {
-		is_ai = no
-		OR = {
-			is_debug = yes
-			has_global_flag = ms98_debug_panel_enabled
-		}
-	}
-}
-
+# --- Drawer 1: Story, War 1/2/3 & Routes ---
 ms98_debug_category = {
 	icon = GFX_decision_category_generic_crisis
 	priority = 205
 
 	visible = {
 		is_ai = no
+		has_global_flag = ms98_dbg_drawer_story_open
 		OR = {
 			is_debug = yes
 			has_global_flag = ms98_debug_panel_enabled
@@ -69,6 +38,7 @@ ms98_debug_act3_category = {
 
 	visible = {
 		is_ai = no
+		has_global_flag = ms98_dbg_drawer_story_open
 		OR = {
 			is_debug = yes
 			has_global_flag = ms98_debug_panel_enabled
@@ -82,6 +52,50 @@ ms98_debug_routes_category = {
 
 	visible = {
 		is_ai = no
+		has_global_flag = ms98_dbg_drawer_story_open
+		OR = {
+			is_debug = yes
+			has_global_flag = ms98_debug_panel_enabled
+		}
+	}
+}
+
+ms98_debug_pw2_war3_category = {
+	icon = GFX_decision_category_military_operation
+	priority = 197
+
+	visible = {
+		is_ai = no
+		has_global_flag = ms98_dbg_drawer_story_open
+		OR = {
+			is_debug = yes
+			has_global_flag = ms98_debug_panel_enabled
+		}
+	}
+}
+
+# --- Drawer 2: Sandbox, Western Dev, Cold War & Systems ---
+ms98_debug_sandbox_category = {
+	icon = GFX_decision_category_generic_economy
+	priority = 196
+
+	visible = {
+		is_ai = no
+		has_global_flag = ms98_dbg_drawer_systems_open
+		OR = {
+			is_debug = yes
+			has_global_flag = ms98_debug_panel_enabled
+		}
+	}
+}
+
+ms98_debug_latest_category = {
+	icon = GFX_decision_category_generic_crisis
+	priority = 195
+
+	visible = {
+		is_ai = no
+		has_global_flag = ms98_dbg_drawer_systems_open
 		OR = {
 			is_debug = yes
 			has_global_flag = ms98_debug_panel_enabled
@@ -91,10 +105,11 @@ ms98_debug_routes_category = {
 
 ms98_debug_new_systems_category = {
 	icon = GFX_decision_category_military_operation
-	priority = 196
+	priority = 194
 
 	visible = {
 		is_ai = no
+		has_global_flag = ms98_dbg_drawer_systems_open
 		OR = {
 			is_debug = yes
 			has_global_flag = ms98_debug_panel_enabled
@@ -102,12 +117,29 @@ ms98_debug_new_systems_category = {
 	}
 }
 
+# --- Drawer 3: Regional (Taiwan A2AD / Varyag / Myanmar / India) ---
 ms98_debug_regional_category = {
 	icon = GFX_decision_category_border_conflicts
-	priority = 194
+	priority = 193
 
 	visible = {
 		is_ai = no
+		has_global_flag = ms98_dbg_drawer_regional_open
+		OR = {
+			is_debug = yes
+			has_global_flag = ms98_debug_panel_enabled
+		}
+	}
+}
+
+# --- Drawer 4: Map, Borders & State Names ---
+ms98_debug_map_category = {
+	icon = GFX_decision_category_border_conflicts
+	priority = 192
+
+	visible = {
+		is_ai = no
+		has_global_flag = ms98_dbg_drawer_map_open
 		OR = {
 			is_debug = yes
 			has_global_flag = ms98_debug_panel_enabled

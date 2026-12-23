@@ -19,6 +19,42 @@ on_actions = {
 		}
 	}
 
+	on_daily_VIN = {
+		effect = {
+			# 全频带战争前夜（北约第六波东扩或全频带第二幕开启）动态展开越南战时二阶段国策树
+			if = {
+				limit = {
+					OR = {
+						has_global_flag = ms98_nato_wave6_fired
+						has_global_flag = ms98_fsbj_act2_started
+					}
+					NOT = { has_country_flag = ms98_vin_war_branch_unlocked }
+					NOT = { has_global_flag = ms98_war1_ended }
+				}
+				set_country_flag = ms98_vin_war_branch_unlocked
+				mark_focus_tree_layout_dirty = yes
+			}
+
+			# V14「最后一搏」进行期间：若占领云南(325)或广西(599)任意一省，立即切换为「胜利就在眼前」并移除不情愿参战者
+			if = {
+				limit = {
+					has_idea = ms98_vin_attack_attack_idea
+					OR = {
+						controls_state = 325
+						controls_state = 599
+					}
+				}
+				set_country_flag = ms98_vin_last_gamble_won
+				remove_ideas = ms98_vin_attack_attack_idea
+				if = {
+					limit = { has_idea = ms98_vin_reluctant_belligerent_idea }
+					remove_ideas = ms98_vin_reluctant_belligerent_idea
+				}
+				add_ideas = ms98_vin_victory_in_sight_idea
+			}
+		}
+	}
+
 	on_monthly_VIN = {
 		effect = {
 			# 若官僚腐败尚未消除，不定期由随机事件小幅加重（带120天冷却）

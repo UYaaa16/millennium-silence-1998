@@ -235,7 +235,10 @@ focus_tree = {
 		id = UKR_ms98_euro_atlantic_charter
 		icon = GFX_ms98_focus_usa_democratic_internationalism
 		allow_branch = {
-			has_country_flag = ms98_ukr_stage2_unlocked
+			OR = {
+				has_global_flag = ms98_debug_show_all_focuses
+				has_country_flag = ms98_ukr_stage2_unlocked
+			}
 		}
 		prerequisite = { focus = UKR_ms98_dnieper_geopolitical_choice }
 		mutually_exclusive = { focus = UKR_ms98_eastern_slavic_union_line focus = UKR_ms98_sovereign_kyivan_power }
@@ -279,7 +282,10 @@ focus_tree = {
 		id = UKR_ms98_western_standards_army_drill
 		icon = GFX_ms98_focus_usa_rma_joint_vision_2010
 		allow_branch = {
-			has_country_flag = ms98_ukr_route_a
+			OR = {
+				has_global_flag = ms98_debug_show_all_focuses
+				has_country_flag = ms98_ukr_route_a
+			}
 		}
 		prerequisite = { focus = UKR_ms98_lviv_polish_logistics_gate }
 		x = 6
@@ -359,7 +365,10 @@ focus_tree = {
 		id = UKR_ms98_eastern_slavic_union_line
 		icon = GFX_ms98_focus_sov_union_state_revival
 		allow_branch = {
-			has_country_flag = ms98_ukr_stage2_unlocked
+			OR = {
+				has_global_flag = ms98_debug_show_all_focuses
+				has_country_flag = ms98_ukr_stage2_unlocked
+			}
 		}
 		prerequisite = { focus = UKR_ms98_dnieper_geopolitical_choice }
 		mutually_exclusive = { focus = UKR_ms98_euro_atlantic_charter focus = UKR_ms98_sovereign_kyivan_power }
@@ -420,7 +429,10 @@ focus_tree = {
 		id = UKR_ms98_minsk_kyiv_rail_treaty
 		icon = GFX_ms98_focus_sov_kremlin_handover
 		allow_branch = {
-			has_country_flag = ms98_ukr_route_b
+			OR = {
+				has_global_flag = ms98_debug_show_all_focuses
+				has_country_flag = ms98_ukr_route_b
+			}
 		}
 		prerequisite = { focus = UKR_ms98_donbas_heavy_metallurgy_pact }
 		x = 9
@@ -484,7 +496,10 @@ focus_tree = {
 		id = UKR_ms98_sovereign_kyivan_power
 		icon = GFX_ms98_focus_sov_siloviki_ascendancy
 		allow_branch = {
-			has_country_flag = ms98_ukr_stage2_unlocked
+			OR = {
+				has_global_flag = ms98_debug_show_all_focuses
+				has_country_flag = ms98_ukr_stage2_unlocked
+			}
 		}
 		prerequisite = { focus = UKR_ms98_dnieper_geopolitical_choice }
 		mutually_exclusive = { focus = UKR_ms98_euro_atlantic_charter focus = UKR_ms98_eastern_slavic_union_line }
@@ -551,7 +566,10 @@ focus_tree = {
 		id = UKR_ms98_reclaim_pripyat_marshes
 		icon = GFX_ms98_focus_sov_vdv_and_t90_corps
 		allow_branch = {
-			has_country_flag = ms98_ukr_route_c
+			OR = {
+				has_global_flag = ms98_debug_show_all_focuses
+				has_country_flag = ms98_ukr_route_c
+			}
 		}
 		prerequisite = { focus = UKR_ms98_dniester_black_sea_push }
 		available = { date > 2000.1.1 }
@@ -650,9 +668,14 @@ focus_tree = {
 		icon = GFX_ms98_focus_sov_pristina_dash_doctrine
 		allow_branch = {
 			OR = {
-				has_country_flag = ms98_ukr_route_a
-				has_country_flag = ms98_ukr_route_b
-				has_country_flag = ms98_ukr_route_c
+				has_global_flag = ms98_debug_show_all_focuses
+				AND = {
+					OR = {
+					has_country_flag = ms98_ukr_route_a
+					has_country_flag = ms98_ukr_route_b
+					has_country_flag = ms98_ukr_route_c
+					}
+				}
 			}
 		}
 		prerequisite = { focus = UKR_ms98_carpathian_atlantic_shield focus = UKR_ms98_dnieper_socialist_arsenal focus = UKR_ms98_kyivan_fortress_state }
@@ -1035,8 +1058,8 @@ focus_tree = {
 			add_ideas = ms98_ukr_exp_army_doctrine_idea
 			add_doctrine_cost_reduction = { name = UKR_ms98_exp_airmobile_rapid_corps cost_reduction = 0.5 uses = 2 category = land_doctrine }
 			army_experience = 35
-			if = { limit = { NOT = { has_template = "第聂伯空中机动旅" } } division_template = { name = "第聂伯空中机动旅" regiments = { motorized = { x = 0 y = 0 } motorized = { x = 0 y = 1 } motorized = { x = 0 y = 2 } motorized = { x = 1 y = 0 } motorized = { x = 1 y = 1 } motorized = { x = 1 y = 2 } artillery_brigade = { x = 2 y = 0 } artillery_brigade = { x = 2 y = 1 } } support = { engineer = { x = 0 y = 0 } recon = { x = 0 y = 1 } signal_company = { x = 0 y = 2 } } } }
-			capital_scope = { create_unit = { division = "name = \"日托米尔空突第一旅\" division_template = \"第聂伯空中机动旅\" start_experience_factor = 0.65 start_equipment_factor = 1.0" owner = UKR } create_unit = { division = "name = \"利沃夫快速反应旅\" division_template = \"第聂伯空中机动旅\" start_experience_factor = 0.65 start_equipment_factor = 1.0" owner = UKR } }
+			if = { limit = { NOT = { has_template = "Dnipro Airmobile Brigade" } } division_template = { name = "Dnipro Airmobile Brigade" regiments = { motorized = { x = 0 y = 0 } motorized = { x = 0 y = 1 } motorized = { x = 0 y = 2 } motorized = { x = 1 y = 0 } motorized = { x = 1 y = 1 } motorized = { x = 1 y = 2 } artillery_brigade = { x = 2 y = 0 } artillery_brigade = { x = 2 y = 1 } } support = { engineer = { x = 0 y = 0 } recon = { x = 0 y = 1 } signal_company = { x = 0 y = 2 } } } }
+			capital_scope = { create_unit = { division = "name = \"1st Zhytomyr Air Assault Brigade\" division_template = \"Dnipro Airmobile Brigade\" start_experience_factor = 0.65 start_equipment_factor = 1.0" owner = UKR } create_unit = { division = "name = \"Lviv Rapid Reaction Brigade\" division_template = \"Dnipro Airmobile Brigade\" start_experience_factor = 0.65 start_equipment_factor = 1.0" owner = UKR } }
 		}
 	}
 	focus = {
@@ -1106,9 +1129,14 @@ focus_tree = {
 		cost = 5
 		allow_branch = {
 			OR = {
-				has_global_flag = ms98_fsbj_war_started
-				has_war = yes
-				date > 2001.1.1
+				has_global_flag = ms98_debug_show_all_focuses
+				AND = {
+					OR = {
+					has_global_flag = ms98_fsbj_war_started
+					has_war = yes
+					date > 2001.1.1
+					}
+				}
 			}
 		}
 		ai_will_do = { factor = 12 }

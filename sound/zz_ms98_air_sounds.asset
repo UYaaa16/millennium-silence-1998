@@ -1,0 +1,100 @@
+# Millennium Silence 1998 - missiles, flares and bombs. All recordings are synthesised (tools: .dev/mdl/py/msl_snd.py)
+
+sound = { name = "ms98_missile_launch_01" file = "animations/ms98_missile_launch_01.wav" }
+sound = { name = "ms98_missile_launch_02" file = "animations/ms98_missile_launch_02.wav" }
+sound = { name = "ms98_missile_launch_03" file = "animations/ms98_missile_launch_03.wav" }
+sound = { name = "ms98_flares_01" file = "animations/ms98_flares_01.wav" }
+sound = { name = "ms98_flares_02" file = "animations/ms98_flares_02.wav" }
+sound = { name = "ms98_air_burst_01" file = "animations/ms98_air_burst_01.wav" }
+sound = { name = "ms98_air_burst_02" file = "animations/ms98_air_burst_02.wav" }
+sound = { name = "ms98_air_burst_03" file = "animations/ms98_air_burst_03.wav" }
+sound = { name = "ms98_bomb_hit_01" file = "animations/ms98_bomb_hit_01.wav" }
+sound = { name = "ms98_bomb_hit_02" file = "animations/ms98_bomb_hit_02.wav" }
+sound = { name = "ms98_bomb_hit_03" file = "animations/ms98_bomb_hit_03.wav" }
+sound = { name = "ms98_big_hit_01" file = "animations/ms98_big_hit_01.wav" }
+sound = { name = "ms98_big_hit_02" file = "animations/ms98_big_hit_02.wav" }
+
+soundeffect = {
+	name = ms98_missile_launch
+	falloff = "falloff_airplane_medium"
+	sounds = {
+		sound = ms98_missile_launch_01
+		sound = ms98_missile_launch_02
+		sound = ms98_missile_launch_03
+	}
+	max_audible = 4
+	max_audible_behaviour = fail
+	is3d = yes
+	volume = 0.46
+	volume_random_offset = { -0.08 0.08 }
+	playbackrate_random_offset = { -0.06 0.08 }
+}
+soundeffect = {
+	name = ms98_flares
+	falloff = "falloff_100"
+	sounds = {
+		sound = ms98_flares_01
+		sound = ms98_flares_02
+	}
+	max_audible = 2
+	max_audible_behaviour = fail
+	is3d = yes
+	volume = 0.34
+	volume_random_offset = { -0.08 0.08 }
+	playbackrate_random_offset = { -0.08 0.08 }
+}
+soundeffect = {
+	name = ms98_air_burst
+	falloff = "falloff_200"
+	sounds = {
+		sound = ms98_air_burst_01
+		sound = ms98_air_burst_02
+		sound = ms98_air_burst_03
+	}
+	max_audible = 4
+	max_audible_behaviour = fail
+	is3d = yes
+	volume = 0.62
+	volume_random_offset = { -0.08 0.08 }
+	playbackrate_random_offset = { -0.10 0.08 }
+}
+soundeffect = {
+	name = ms98_bomb_hit
+	falloff = "falloff_200"
+	sounds = {
+		sound = ms98_bomb_hit_01
+		sound = ms98_bomb_hit_02
+		sound = ms98_bomb_hit_03
+	}
+	max_audible = 4
+	max_audible_behaviour = fail
+	is3d = yes
+	volume = 0.66
+	volume_random_offset = { -0.08 0.08 }
+	playbackrate_random_offset = { -0.10 0.08 }
+}
+soundeffect = {
+	name = ms98_big_hit
+	falloff = "falloff_200"
+	sounds = {
+		sound = ms98_big_hit_01
+		sound = ms98_big_hit_02
+	}
+	max_audible = 3
+	max_audible_behaviour = fail
+	is3d = yes
+	volume = 0.80
+	volume_random_offset = { -0.08 0.08 }
+	playbackrate_random_offset = { -0.08 0.06 }
+}
+
+category = {
+	name = "Battle"
+	soundeffects = {
+		ms98_missile_launch
+		ms98_flares
+		ms98_air_burst
+		ms98_bomb_hit
+		ms98_big_hit
+	}
+}

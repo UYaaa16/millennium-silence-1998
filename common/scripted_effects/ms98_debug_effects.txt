@@ -988,3 +988,29 @@ ms98_dbg_reset_pw2_war3_state = {
 		mark_focus_tree_layout_dirty = yes
 	}
 }
+
+# 清除「一战已开始 / 已结束」记录，让 2001 年主线可以重新触发（总控开战按钮、重置按钮共用）
+ms98_dbg_clear_first_war_record = {
+	PRC = {
+		clr_country_flag = ms98_prc_first_war_started
+		clr_country_flag = ms98_prc_first_war_finished
+		clr_country_flag = ms98_prc_first_war_vs_usa
+		set_variable = { var = ms98_prc_pw_war_days value = 0 }
+	}
+}
+
+# 立即打响 2001 年全频带战争：解锁第二幕、弹出战备事件并由美国率北约宣战；已经在打就不再重复投放登陆部队
+ms98_dbg_start_war1_now = {
+	ms98_dbg_clear_first_war_record = yes
+	set_global_flag = ms98_fsbj_act2_started
+	set_global_flag = ms98_fsbj_ev1_fired
+	set_global_flag = ms98_fsbj_ev3_fired
+	PRC = {
+		set_country_flag = ms98_fsbj_crisis_unlocked
+		country_event = { id = ms98_fsbj.1 }
+	}
+	if = {
+		limit = { NOT = { PRC = { has_war_with = USA } } }
+		ms98_fsbj_declare_nato_war = yes
+	}
+}

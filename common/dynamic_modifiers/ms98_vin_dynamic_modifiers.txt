@@ -15,7 +15,7 @@ ms98_vin_afc_dm = {
 	min_export = ms98_vin_afc_export
 }
 
-# 1b. 亚洲金融风暴的余波 (完成 V21《越美双边贸易协定》事件链后转化)
+# 1b. 亚洲金融风暴的余波 (完成 V21《越美双边贸易协定》事件链后转化，二阶段战时可继续动态修正)
 ms98_vin_afc_aftermath_dm = {
 	icon = "GFX_idea_ms98_vin_afc_aftermath_dm"
 	enable = { always = yes }
@@ -24,6 +24,11 @@ ms98_vin_afc_aftermath_dm = {
 	industrial_capacity_factory = ms98_vin_afca_ic
 	production_speed_buildings_factor = ms98_vin_afca_spd
 	stability_factor = ms98_vin_afca_stab
+	political_power_factor = ms98_vin_afca_pp
+	production_factory_max_efficiency_factor = ms98_vin_afca_eff_cap
+	production_factory_efficiency_gain_factor = ms98_vin_afca_eff_gain
+	production_speed_arms_factory_factor = ms98_vin_afca_arms_spd
+	industrial_capacity_dockyard = ms98_vin_afca_dock
 }
 
 # 2. 官僚腐败 (动态精神：不定期随机加重，由国策与 75 天反腐决议最终消除)
@@ -36,14 +41,18 @@ ms98_vin_corruption_dm = {
 	production_speed_buildings_factor = ms98_vin_corr_spd
 }
 
-# 3. 冗杂而过时的人民军 (动态精神：开战前消不干净)
+# 3. 冗杂而过时的人民军 (动态精神：开战前消不干净，二阶段 V5/V11 继续动态修正)
 ms98_vin_obsolete_army_dm = {
 	icon = "GFX_idea_ms98_vin_army_business_idea"
 	enable = { always = yes }
 
 	army_org_factor = ms98_vin_army_org
+	army_org = ms98_vin_army_org_flat
 	army_attack_factor = ms98_vin_army_atk
 	army_defence_factor = ms98_vin_army_def
+	army_core_attack_factor = ms98_vin_army_core_atk
+	army_core_defence_factor = ms98_vin_army_core_def
+	army_speed_factor = ms98_vin_army_speed
 	planning_speed = ms98_vin_army_plan
 	experience_gain_army_factor = ms98_vin_army_xp
 	air_mission_efficiency = ms98_vin_army_air
@@ -79,4 +88,22 @@ ms98_vin_econ_defense_corps_dm = {
 	local_building_slots_factor = 0.10
 	local_supplies = 0.15
 	local_resources = 0.10
+}
+
+# 7. 二阶段 V4 无心恋战的军队 (动态精神：初始 -5% 攻击，每轮战鼓隆隆再 -5%)
+ms98_vin_unwilling_army_dm = {
+	icon = "GFX_idea_ms98_vin_central_highlands_unrest_1"
+	enable = { always = yes }
+
+	army_attack_factor = ms98_vin_unwilling_atk
+}
+
+# 8. 二阶段 V16 秘密停战地块 Buff：未经计划的攻势 (仅针对 VIN，14天)
+ms98_vin_unplanned_offensive_dm = {
+	icon = GFX_unplanned_offensive
+	enable = { always = yes }
+
+	army_attack_factor = -0.90
+	army_defence_factor = 0.20
+	army_speed_factor = -0.50
 }

@@ -237,7 +237,10 @@ focus_tree = {
 		id = SWE_ms98_nordic_social_defense_union
 		icon = GFX_ms98_focus_ger_eu_rapid_corps_leadership
 		allow_branch = {
-			has_country_flag = ms98_swe_stage2_unlocked
+			OR = {
+				has_global_flag = ms98_debug_show_all_focuses
+				has_country_flag = ms98_swe_stage2_unlocked
+			}
 		}
 		prerequisite = { focus = SWE_ms98_nordic_balance_verdict }
 		mutually_exclusive = { focus = SWE_ms98_carolean_crown_restoration focus = SWE_ms98_arctic_peoples_commonwealth }
@@ -286,7 +289,10 @@ focus_tree = {
 		id = SWE_ms98_baltic_air_policing_pact
 		icon = GFX_ms98_focus_ger_luftwaffe_eurofighter_wing
 		allow_branch = {
-			has_country_flag = ms98_swe_route_a
+			OR = {
+				has_global_flag = ms98_debug_show_all_focuses
+				has_country_flag = ms98_swe_route_a
+			}
 		}
 		prerequisite = { focus = SWE_ms98_helsinki_oslo_security_net }
 		x = 5
@@ -349,7 +355,10 @@ focus_tree = {
 		id = SWE_ms98_carolean_crown_restoration
 		icon = GFX_ms98_focus_eng_millennium_crown_watch
 		allow_branch = {
-			has_country_flag = ms98_swe_stage2_unlocked
+			OR = {
+				has_global_flag = ms98_debug_show_all_focuses
+				has_country_flag = ms98_swe_stage2_unlocked
+			}
 		}
 		prerequisite = { focus = SWE_ms98_nordic_balance_verdict }
 		mutually_exclusive = { focus = SWE_ms98_nordic_social_defense_union focus = SWE_ms98_arctic_peoples_commonwealth }
@@ -419,7 +428,10 @@ focus_tree = {
 		id = SWE_ms98_eastern_half_finland_march
 		icon = GFX_ms98_focus_ger_leopard2_a5_panzerkorps
 		allow_branch = {
-			has_country_flag = ms98_swe_route_b
+			OR = {
+				has_global_flag = ms98_debug_show_all_focuses
+				has_country_flag = ms98_swe_route_b
+			}
 		}
 		prerequisite = { focus = SWE_ms98_claim_twin_kingdom_norway }
 		available = { date > 2000.1.1 }
@@ -529,7 +541,10 @@ focus_tree = {
 		id = SWE_ms98_arctic_peoples_commonwealth
 		icon = GFX_ms98_focus_sov_duma_crisis
 		allow_branch = {
-			has_country_flag = ms98_swe_stage2_unlocked
+			OR = {
+				has_global_flag = ms98_debug_show_all_focuses
+				has_country_flag = ms98_swe_stage2_unlocked
+			}
 		}
 		prerequisite = { focus = SWE_ms98_nordic_balance_verdict }
 		mutually_exclusive = { focus = SWE_ms98_nordic_social_defense_union focus = SWE_ms98_carolean_crown_restoration }
@@ -587,7 +602,10 @@ focus_tree = {
 		id = SWE_ms98_north_cap_red_fleet
 		icon = GFX_ms98_focus_sov_pacific_northern_fleets
 		allow_branch = {
-			has_country_flag = ms98_swe_route_c
+			OR = {
+				has_global_flag = ms98_debug_show_all_focuses
+				has_country_flag = ms98_swe_route_c
+			}
 		}
 		prerequisite = { focus = SWE_ms98_nationalize_goteborg_steel }
 		available = { date > 2000.1.1 }
@@ -689,9 +707,14 @@ focus_tree = {
 		icon = GFX_ms98_focus_ger_berlin_republic_dawn
 		allow_branch = {
 			OR = {
-				has_country_flag = ms98_swe_route_a
-				has_country_flag = ms98_swe_route_b
-				has_country_flag = ms98_swe_route_c
+				has_global_flag = ms98_debug_show_all_focuses
+				AND = {
+					OR = {
+					has_country_flag = ms98_swe_route_a
+					has_country_flag = ms98_swe_route_b
+					has_country_flag = ms98_swe_route_c
+					}
+				}
 			}
 		}
 		prerequisite = { focus = SWE_ms98_northern_welfare_citadel focus = SWE_ms98_dominium_maris_baltici focus = SWE_ms98_nordic_arctic_commune }
@@ -1061,8 +1084,8 @@ focus_tree = {
 			add_ideas = ms98_swe_exp_army_doctrine_idea
 			add_doctrine_cost_reduction = { name = SWE_ms98_exp_arctic_boden_brigade cost_reduction = 0.5 uses = 2 category = land_doctrine }
 			army_experience = 35
-			if = { limit = { NOT = { has_template = "北极圈雪地快反旅" } } division_template = { name = "北极圈雪地快反旅" regiments = { motorized = { x = 0 y = 0 } motorized = { x = 0 y = 1 } motorized = { x = 0 y = 2 } motorized = { x = 1 y = 0 } motorized = { x = 1 y = 1 } motorized = { x = 1 y = 2 } artillery_brigade = { x = 2 y = 0 } artillery_brigade = { x = 2 y = 1 } } support = { engineer = { x = 0 y = 0 } recon = { x = 0 y = 1 } signal_company = { x = 0 y = 2 } } } }
-			capital_scope = { create_unit = { division = "name = \"博登北极圈第一旅\" division_template = \"北极圈雪地快反旅\" start_experience_factor = 0.65 start_equipment_factor = 1.0" owner = SWE } create_unit = { division = "name = \"诺尔兰山地快反旅\" division_template = \"北极圈雪地快反旅\" start_experience_factor = 0.65 start_equipment_factor = 1.0" owner = SWE } }
+			if = { limit = { NOT = { has_template = "Arctic Snow Rapid Reaction Brigade" } } division_template = { name = "Arctic Snow Rapid Reaction Brigade" regiments = { motorized = { x = 0 y = 0 } motorized = { x = 0 y = 1 } motorized = { x = 0 y = 2 } motorized = { x = 1 y = 0 } motorized = { x = 1 y = 1 } motorized = { x = 1 y = 2 } artillery_brigade = { x = 2 y = 0 } artillery_brigade = { x = 2 y = 1 } } support = { engineer = { x = 0 y = 0 } recon = { x = 0 y = 1 } signal_company = { x = 0 y = 2 } } } }
+			capital_scope = { create_unit = { division = "name = \"1st Boden Arctic Brigade\" division_template = \"Arctic Snow Rapid Reaction Brigade\" start_experience_factor = 0.65 start_equipment_factor = 1.0" owner = SWE } create_unit = { division = "name = \"Norrland Mountain Rapid Reaction Brigade\" division_template = \"Arctic Snow Rapid Reaction Brigade\" start_experience_factor = 0.65 start_equipment_factor = 1.0" owner = SWE } }
 		}
 	}
 	focus = {
@@ -1119,9 +1142,14 @@ focus_tree = {
 		cost = 5
 		allow_branch = {
 			OR = {
-				has_global_flag = ms98_fsbj_war_started
-				has_war = yes
-				date > 2001.1.1
+				has_global_flag = ms98_debug_show_all_focuses
+				AND = {
+					OR = {
+					has_global_flag = ms98_fsbj_war_started
+					has_war = yes
+					date > 2001.1.1
+					}
+				}
 			}
 		}
 		ai_will_do = { factor = 12 }

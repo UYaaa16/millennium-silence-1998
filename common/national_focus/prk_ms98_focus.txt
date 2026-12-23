@@ -10,17 +10,273 @@ focus_tree = {
 	}
 
 	default = no
-	continuous_focus_position = { x = 0 y = 0 }
+	continuous_focus_position = { x = 0 y = 2600 }
+
+	# ==========================================================
+	# ROOT: 主体八十七年 (7天, x=12, y=0)
+	# ==========================================================
+	focus = {
+		id = PRK_ms98_juche_87
+		icon = GFX_ms98_focus_prk_songun_1998_decree
+		x = 12
+		y = 0
+		cost = 1
+		ai_will_do = {
+			factor = 100
+		}
+		available = { }
+		bypass = { }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
+		completion_reward = {
+			add_political_power = 75
+			add_stability = 0.04
+			add_war_support = 0.04
+		}
+	}
+
+	# ==========================================================
+	# 【科研线】K (x=1..3, y=1..6 | 273天)
+	# ==========================================================
+	focus = {
+		id = PRK_ms98_k01_second_academy
+		icon = GFX_ms98_focus_physics_863
+		x = -10
+		y = 1
+		relative_position_id = PRK_ms98_juche_87
+		prerequisite = { focus = PRK_ms98_juche_87 }
+		cost = 5
+		ai_will_do = { factor = 55 }
+		available = { }
+		bypass = { }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		completion_reward = {
+			add_research_slot = 1
+			add_tech_bonus = {
+				name = PRK_ms98_k01_elec_bonus
+				bonus = 0.75
+				uses = 1
+				category = electronics
+			}
+		}
+	}
 
 	focus = {
-		id = PRK_ms98_songun_1998_decree
-		icon = GFX_ms98_focus_prk_songun_1998_decree
-		x = 11
-		y = 0
+		id = PRK_ms98_k02_warsaw_missile_legacy
+		icon = GFX_ms98_focus_prk_iw_munitions
+		x = -10
+		y = 2
+		relative_position_id = PRK_ms98_juche_87
+		prerequisite = { focus = PRK_ms98_k01_second_academy }
 		cost = 5
-		ai_will_do = {
-			factor = 50
+		ai_will_do = { factor = 55 }
+		available = { }
+		bypass = { }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_RESEARCH FOCUS_FILTER_ARMY_XP }
+		completion_reward = {
+			army_experience = 20
+			add_tech_bonus = {
+				name = PRK_ms98_k02_rocket_bonus
+				bonus = 0.75
+				uses = 2
+				category = rocketry
+			}
+			add_tech_bonus = {
+				name = PRK_ms98_k02_arty_bonus
+				bonus = 0.50
+				uses = 1
+				category = artillery
+			}
 		}
+	}
+
+	focus = {
+		id = PRK_ms98_k03_ew_payload_test
+		icon = GFX_ms98_focus_em_pulse
+		x = -11
+		y = 3
+		relative_position_id = PRK_ms98_juche_87
+		prerequisite = { focus = PRK_ms98_k02_warsaw_missile_legacy }
+		cost = 8
+		ai_will_do = { factor = 55 }
+		available = { }
+		bypass = { }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		completion_reward = {
+			add_tech_bonus = {
+				name = PRK_ms98_k03_ew_bonus
+				bonus = 1.00
+				uses = 2
+				category = electronics
+			}
+			add_tech_bonus = {
+				name = PRK_ms98_k03_radar_bonus
+				bonus = 0.75
+				uses = 1
+				category = radar_tech
+			}
+		}
+	}
+
+	focus = {
+		id = PRK_ms98_k04_missile_eccm
+		icon = GFX_ms98_focus_ew_corps
+		x = -9
+		y = 3
+		relative_position_id = PRK_ms98_juche_87
+		prerequisite = { focus = PRK_ms98_k02_warsaw_missile_legacy }
+		cost = 5
+		ai_will_do = { factor = 55 }
+		available = { }
+		bypass = { }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_RESEARCH FOCUS_FILTER_ARMY_XP }
+		completion_reward = {
+			army_experience = 25
+			add_tech_bonus = {
+				name = PRK_ms98_k04_signal_bonus
+				bonus = 0.75
+				uses = 2
+				category = signal_company_tech
+			}
+			add_tech_bonus = {
+				name = PRK_ms98_k04_rocket_bonus
+				bonus = 0.75
+				uses = 1
+				category = rocketry
+			}
+		}
+	}
+
+	focus = {
+		id = PRK_ms98_k05_ew_missile_first_test
+		icon = GFX_ms98_focus_prk_kwangmyongsong_rocket_force
+		x = -10
+		y = 4
+		relative_position_id = PRK_ms98_juche_87
+		prerequisite = { focus = PRK_ms98_k03_ew_payload_test }
+		prerequisite = { focus = PRK_ms98_k04_missile_eccm }
+		cost = 3
+		ai_will_do = { factor = 70 }
+		available = { }
+		bypass = { }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_RESEARCH FOCUS_FILTER_WAR_SUPPORT }
+		completion_reward = {
+			set_country_flag = ms98_prk_ew_missile_tested
+			add_war_support = 0.06
+			army_experience = 25
+			add_equipment_to_stockpile = { type = rocket_artillery_equipment amount = 350 producer = PRK }
+			1028 = {
+				add_building_construction = { type = radar_station level = 1 instant_build = yes }
+			}
+		}
+	}
+
+	focus = {
+		id = PRK_ms98_k06_taepodong_delivery_test
+		icon = GFX_ms98_focus_antiship
+		x = -10
+		y = 5
+		relative_position_id = PRK_ms98_juche_87
+		prerequisite = { focus = PRK_ms98_k05_ew_missile_first_test }
+		cost = 8
+		ai_will_do = { factor = 55 }
+		available = { }
+		bypass = { }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_RESEARCH FOCUS_FILTER_WAR_SUPPORT }
+		completion_reward = {
+			add_war_support = 0.05
+			add_tech_bonus = {
+				name = PRK_ms98_k06_taepodong_bonus
+				bonus = 1.00
+				uses = 2
+				category = rocketry
+			}
+			1028 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+			}
+		}
+	}
+
+	focus = {
+		id = PRK_ms98_k07_asymmetric_ew_concept
+		icon = GFX_ms98_focus_full_spectrum
+		x = -10
+		y = 6
+		relative_position_id = PRK_ms98_juche_87
+		prerequisite = { focus = PRK_ms98_k06_taepodong_delivery_test }
+		cost = 5
+		ai_will_do = { factor = 60 }
+		available = { }
+		bypass = { }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_ARMY_XP FOCUS_FILTER_RESEARCH }
+		completion_reward = {
+			add_ideas = ms98_prk_ew_missile_doctrine_idea
+			add_doctrine_cost_reduction = {
+				name = PRK_ms98_k07_doc
+				cost_reduction = 0.50
+				uses = 2
+				category = land_doctrine
+			}
+		}
+	}
+
+	# ==========================================================
+	# 【内政线】N (x=11..13, y=1..6 | 301天)
+	# ==========================================================
+	focus = {
+		id = PRK_ms98_n01_juche_constitution
+		icon = GFX_ms98_focus_prk_revision_constitution_98
+		x = -1
+		y = 1
+		relative_position_id = PRK_ms98_juche_87
+		prerequisite = { focus = PRK_ms98_juche_87 }
+		cost = 5
+		ai_will_do = { factor = 60 }
+		available = { }
+		bypass = { }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
+		completion_reward = {
+			add_political_power = 90
+			add_stability = 0.05
+		}
+	}
+
+	focus = {
+		id = PRK_ms98_n02_ndc_hub_system
+		icon = GFX_ms98_focus_prk_military_first_primacy
+		x = 1
+		y = 1
+		relative_position_id = PRK_ms98_juche_87
+		prerequisite = { focus = PRK_ms98_juche_87 }
+		cost = 5
+		ai_will_do = { factor = 60 }
 		available = { }
 		bypass = { }
 		cancel_if_invalid = yes
@@ -28,50 +284,44 @@ focus_tree = {
 		available_if_capitulated = no
 		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_WAR_SUPPORT }
 		completion_reward = {
-			add_political_power = 90
+			add_command_power = 35
 			add_war_support = 0.05
+			army_experience = 20
 		}
 	}
 
 	focus = {
-		id = PRK_ms98_revision_constitution_98
-		icon = GFX_ms98_focus_prk_revision_constitution_98
-		x = -8
-		y = 1
-		relative_position_id = PRK_ms98_songun_1998_decree
-		prerequisite = { focus = PRK_ms98_songun_1998_decree }
-		cost = 6
-		ai_will_do = {
-			factor = 50
-		}
+		id = PRK_ms98_n03_monolithic_leadership
+		icon = GFX_ms98_focus_prk_iw_juche
+		x = 0
+		y = 2
+		relative_position_id = PRK_ms98_juche_87
+		prerequisite = { focus = PRK_ms98_n01_juche_constitution }
+		prerequisite = { focus = PRK_ms98_n02_ndc_hub_system }
+		cost = 5
+		ai_will_do = { factor = 60 }
 		available = { }
 		bypass = { }
 		cancel_if_invalid = yes
 		continue_if_invalid = no
 		available_if_capitulated = no
-		search_filters = { FOCUS_FILTER_POLITICAL }
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
 		completion_reward = {
-			add_political_power = 75
-			add_stability = 0.04
+			add_political_power = 100
+			add_stability = 0.06
+			add_popularity = { ideology = communism popularity = 0.05 }
 		}
 	}
 
 	focus = {
-		id = PRK_ms98_military_first_primacy
-		icon = GFX_ms98_focus_prk_military_first_primacy
-		x = -10
-		y = 2
-		relative_position_id = PRK_ms98_songun_1998_decree
-		prerequisite = { focus = PRK_ms98_revision_constitution_98 }
-		mutually_exclusive = { focus = PRK_ms98_taepodong_diplomacy_card }
-		cost = 6
-		ai_will_do = {
-			factor = 50
-			modifier = {
-				factor = 3
-				is_historical_focus_on = yes
-			}
-		}
+		id = PRK_ms98_n04_songun_doctrine
+		icon = GFX_ms98_focus_prk_kpa_asymmetric_shield
+		x = -1
+		y = 3
+		relative_position_id = PRK_ms98_juche_87
+		prerequisite = { focus = PRK_ms98_n03_monolithic_leadership }
+		cost = 5
+		ai_will_do = { factor = 60 }
 		available = { }
 		bypass = { }
 		cancel_if_invalid = yes
@@ -79,121 +329,80 @@ focus_tree = {
 		available_if_capitulated = no
 		search_filters = { FOCUS_FILTER_WAR_SUPPORT FOCUS_FILTER_MANPOWER }
 		completion_reward = {
-			add_ideas = PRK_ms98_songun_iron_will_idea
-			add_war_support = 0.06
+			if = {
+				limit = { has_idea = ms98_prk_songun_politics_1998 }
+				swap_ideas = {
+					remove_idea = ms98_prk_songun_politics_1998
+					add_idea = ms98_prk_songun_codified_idea
+				}
+			}
+			else = {
+				add_ideas = ms98_prk_songun_codified_idea
+			}
+			add_war_support = 0.05
 		}
 	}
 
 	focus = {
-		id = PRK_ms98_kanggye_underground_state
-		icon = GFX_ms98_focus_prk_kanggye_underground_state
-		x = -10
+		id = PRK_ms98_n05_wpk_general_line
+		icon = GFX_ms98_focus_state_council
+		x = 1
 		y = 3
-		relative_position_id = PRK_ms98_songun_1998_decree
-		prerequisite = { focus = PRK_ms98_military_first_primacy }
-		cost = 6
-		ai_will_do = {
-			factor = 50
-		}
+		relative_position_id = PRK_ms98_juche_87
+		prerequisite = { focus = PRK_ms98_n03_monolithic_leadership }
+		cost = 5
+		ai_will_do = { factor = 55 }
 		available = { }
 		bypass = { }
 		cancel_if_invalid = yes
 		continue_if_invalid = no
 		available_if_capitulated = no
-		search_filters = { FOCUS_FILTER_ARMY_XP FOCUS_FILTER_INDUSTRY }
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
 		completion_reward = {
-			army_experience = 25
-			1028 = { add_building_construction = { type = anti_air_building level = 2 instant_build = yes } }
-		}
-	}
-
-	focus = {
-		id = PRK_ms98_taepodong_diplomacy_card
-		icon = GFX_ms98_focus_prk_taepodong_diplomacy_card
-		x = -6
-		y = 2
-		relative_position_id = PRK_ms98_songun_1998_decree
-		prerequisite = { focus = PRK_ms98_revision_constitution_98 }
-		mutually_exclusive = { focus = PRK_ms98_military_first_primacy }
-		cost = 6
-		ai_will_do = {
-			factor = 50
-			modifier = {
-				factor = 0.25
-				is_historical_focus_on = yes
+			add_political_power = 80
+			add_stability = 0.06
+			527 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
 			}
 		}
-		available = { }
-		bypass = { }
-		cancel_if_invalid = yes
-		continue_if_invalid = no
-		available_if_capitulated = no
-		search_filters = { FOCUS_FILTER_POLITICAL }
-		completion_reward = {
-			add_ideas = PRK_ms98_asymmetric_leverage_idea
-			add_political_power = 60
-		}
 	}
 
 	focus = {
-		id = PRK_ms98_raeson_special_zone
-		icon = GFX_ms98_focus_prk_raeson_special_zone
-		x = -6
-		y = 3
-		relative_position_id = PRK_ms98_songun_1998_decree
-		prerequisite = { focus = PRK_ms98_taepodong_diplomacy_card }
-		cost = 6
-		ai_will_do = {
-			factor = 50
-		}
-		available = { }
-		bypass = { }
-		cancel_if_invalid = yes
-		continue_if_invalid = no
-		available_if_capitulated = no
-		search_filters = { FOCUS_FILTER_INDUSTRY }
-		completion_reward = {
-			527 = { add_extra_state_shared_building_slots = 1 add_building_construction = { type = industrial_complex level = 1 instant_build = yes } }
-			add_stability = 0.05
-		}
-	}
-
-	focus = {
-		id = PRK_ms98_strong_prosperous_nation_banner
+		id = PRK_ms98_n06_kangsong_taeguk_manifesto
 		icon = GFX_ms98_focus_prk_strong_prosperous_nation_banner
-		x = -8
+		x = 0
 		y = 4
-		relative_position_id = PRK_ms98_songun_1998_decree
-		prerequisite = { focus = PRK_ms98_kanggye_underground_state focus = PRK_ms98_raeson_special_zone }
-		cost = 6
-		ai_will_do = {
-			factor = 50
-		}
+		relative_position_id = PRK_ms98_juche_87
+		prerequisite = { focus = PRK_ms98_n04_songun_doctrine }
+		prerequisite = { focus = PRK_ms98_n05_wpk_general_line }
+		cost = 8
+		ai_will_do = { factor = 65 }
 		available = { }
 		bypass = { }
 		cancel_if_invalid = yes
 		continue_if_invalid = no
 		available_if_capitulated = no
-		search_filters = { FOCUS_FILTER_POLITICAL }
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_WAR_SUPPORT }
 		completion_reward = {
 			if = {
-				limit = { has_idea = PRK_ms98_songun_iron_will_idea }
+				limit = { has_idea = ms98_prk_songun_codified_idea }
 				swap_ideas = {
-					remove_idea = PRK_ms98_songun_iron_will_idea
+					remove_idea = ms98_prk_songun_codified_idea
 					add_idea = PRK_ms98_juche_fortress_idea
 				}
 			}
 			else_if = {
-				limit = { has_idea = PRK_ms98_asymmetric_leverage_idea }
+				limit = { has_idea = ms98_prk_songun_politics_1998 }
 				swap_ideas = {
-					remove_idea = PRK_ms98_asymmetric_leverage_idea
+					remove_idea = ms98_prk_songun_politics_1998
 					add_idea = PRK_ms98_juche_fortress_idea
 				}
 			}
 			else = {
 				add_ideas = PRK_ms98_juche_fortress_idea
 			}
-			add_political_power = 75
+			add_political_power = 90
 			if = {
 				limit = { NOT = { has_country_leader_with_trait = ms98_lt_focus_fortress_commander } }
 				add_country_leader_trait = ms98_lt_focus_fortress_commander
@@ -202,16 +411,98 @@ focus_tree = {
 	}
 
 	focus = {
-		id = PRK_ms98_end_arduous_march
-		icon = GFX_ms98_focus_prk_end_arduous_march
+		id = PRK_ms98_n07_revolutionary_loyalty_edu
+		icon = GFX_ms98_focus_prk_iw_veterans
 		x = 0
-		y = 1
-		relative_position_id = PRK_ms98_songun_1998_decree
-		prerequisite = { focus = PRK_ms98_songun_1998_decree }
+		y = 5
+		relative_position_id = PRK_ms98_juche_87
+		prerequisite = { focus = PRK_ms98_n06_kangsong_taeguk_manifesto }
 		cost = 5
-		ai_will_do = {
-			factor = 50
+		ai_will_do = { factor = 55 }
+		available = { }
+		bypass = { }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_STABILITY FOCUS_FILTER_MANPOWER }
+		completion_reward = {
+			add_stability = 0.06
+			add_war_support = 0.06
+			add_manpower = 60000
 		}
+	}
+
+	focus = {
+		id = PRK_ms98_n08_state_security_system
+		icon = GFX_ms98_focus_prk_storm_corps_special_warfare
+		x = 0
+		y = 6
+		relative_position_id = PRK_ms98_juche_87
+		prerequisite = { focus = PRK_ms98_n07_revolutionary_loyalty_edu }
+		cost = 5
+		ai_will_do = { factor = 55 }
+		available = { }
+		bypass = { }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
+		completion_reward = {
+			add_ideas = ms98_prk_mss_security_apparatus_idea
+			if = {
+				limit = {
+					has_dlc = "La Resistance"
+					has_intelligence_agency = no
+				}
+				create_intelligence_agency = {
+					name = "国家安全保卫部"
+				}
+			}
+		}
+	}
+
+	# ==========================================================
+	# 【建设线】J (x=20..24, y=1..5 | 322天)
+	# ==========================================================
+	focus = {
+		id = PRK_ms98_j01_arduous_march_mob
+		icon = GFX_ms98_focus_prk_end_arduous_march
+		x = 8
+		y = 1
+		relative_position_id = PRK_ms98_juche_87
+		prerequisite = { focus = PRK_ms98_juche_87 }
+		cost = 8
+		ai_will_do = { factor = 70 }
+		available = { }
+		bypass = { }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_STABILITY }
+		completion_reward = {
+			if = {
+				limit = { has_idea = ms98_prk_arduous_march_1998 }
+				swap_ideas = {
+					remove_idea = ms98_prk_arduous_march_1998
+					add_idea = ms98_prk_arduous_march_mob_idea
+				}
+			}
+			else = {
+				add_ideas = ms98_prk_arduous_march_mob_idea
+			}
+			add_manpower = 40000
+		}
+	}
+
+	focus = {
+		id = PRK_ms98_j02_coal_power_shock
+		icon = GFX_ms98_focus_prk_iw_power
+		x = 10
+		y = 1
+		relative_position_id = PRK_ms98_juche_87
+		prerequisite = { focus = PRK_ms98_juche_87 }
+		cost = 5
+		ai_will_do = { factor = 65 }
 		available = { }
 		bypass = { }
 		cancel_if_invalid = yes
@@ -219,21 +510,172 @@ focus_tree = {
 		available_if_capitulated = no
 		search_filters = { FOCUS_FILTER_INDUSTRY }
 		completion_reward = {
-			if = { limit = { has_idea = ms98_prk_arduous_march_1998 } swap_ideas = { remove_idea = ms98_prk_arduous_march_1998 add_idea = PRK_ms98_recovery_harvest_idea } } else = { add_ideas = PRK_ms98_recovery_harvest_idea }
+			527 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+			}
+			1028 = {
+				add_resource = { type = steel amount = 8 }
+			}
 		}
 	}
 
 	focus = {
-		id = PRK_ms98_potato_revolution_and_dams
-		icon = GFX_ms98_focus_prk_potato_revolution_and_dams
-		x = -2
-		y = 2
-		relative_position_id = PRK_ms98_songun_1998_decree
-		prerequisite = { focus = PRK_ms98_end_arduous_march }
-		cost = 6
-		ai_will_do = {
-			factor = 50
+		id = PRK_ms98_j03_militarized_railways
+		icon = GFX_ms98_focus_prk_coal_power_rail_lifeline
+		x = 12
+		y = 1
+		relative_position_id = PRK_ms98_juche_87
+		prerequisite = { focus = PRK_ms98_juche_87 }
+		cost = 5
+		ai_will_do = { factor = 60 }
+		available = { }
+		bypass = { }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			527 = {
+				add_building_construction = { type = infrastructure level = 2 instant_build = yes }
+			}
+			1028 = {
+				add_building_construction = { type = infrastructure level = 2 instant_build = yes }
+			}
+			add_equipment_to_stockpile = { type = train_equipment amount = 12 producer = PRK }
 		}
+	}
+
+	focus = {
+		id = PRK_ms98_j04_local_industrial_autarky
+		icon = GFX_ms98_focus_prk_machinery_complex_restart
+		x = 10
+		y = 2
+		relative_position_id = PRK_ms98_juche_87
+		prerequisite = { focus = PRK_ms98_j01_arduous_march_mob }
+		prerequisite = { focus = PRK_ms98_j02_coal_power_shock }
+		prerequisite = { focus = PRK_ms98_j03_militarized_railways }
+		cost = 5
+		ai_will_do = { factor = 65 }
+		available = { }
+		bypass = { }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			if = {
+				limit = { has_idea = ms98_prk_arduous_march_mob_idea }
+				swap_ideas = {
+					remove_idea = ms98_prk_arduous_march_mob_idea
+					add_idea = ms98_prk_local_autarky_recovery_idea
+				}
+			}
+			else_if = {
+				limit = { has_idea = ms98_prk_arduous_march_1998 }
+				swap_ideas = {
+					remove_idea = ms98_prk_arduous_march_1998
+					add_idea = ms98_prk_local_autarky_recovery_idea
+				}
+			}
+			else = {
+				add_ideas = ms98_prk_local_autarky_recovery_idea
+			}
+			1028 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+			}
+			add_tech_bonus = {
+				name = PRK_ms98_j04_ind_bonus
+				bonus = 0.75
+				uses = 2
+				category = industry
+			}
+		}
+	}
+
+	focus = {
+		id = PRK_ms98_j05_tacit_local_markets
+		icon = GFX_ms98_focus_prk_raeson_special_zone
+		x = 12
+		y = 3
+		relative_position_id = PRK_ms98_juche_87
+		prerequisite = { focus = PRK_ms98_j04_local_industrial_autarky }
+		cost = 3
+		ai_will_do = { factor = 50 }
+		available = { }
+		bypass = { }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			add_ideas = ms98_prk_jangmadang_markets_idea
+			527 = {
+				add_extra_state_shared_building_slots = 2
+			}
+		}
+	}
+
+	focus = {
+		id = PRK_ms98_j06_forward_army_deployment
+		icon = GFX_ms98_focus_prk_dmz_long_range_artillery
+		x = 8
+		y = 4
+		relative_position_id = PRK_ms98_juche_87
+		prerequisite = { focus = PRK_ms98_j04_local_industrial_autarky }
+		cost = 5
+		ai_will_do = { factor = 60 }
+		available = { }
+		bypass = { }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_ARMY_XP FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			army_experience = 30
+			add_equipment_to_stockpile = { type = artillery_equipment amount = 450 producer = PRK }
+			add_equipment_to_stockpile = { type = infantry_equipment amount = 6000 producer = PRK }
+			527 = {
+				add_building_construction = { type = anti_air_building level = 2 instant_build = yes }
+			}
+		}
+	}
+
+	focus = {
+		id = PRK_ms98_j07_underground_mil_facilities
+		icon = GFX_ms98_focus_prk_kanggye_underground_state
+		x = 10
+		y = 4
+		relative_position_id = PRK_ms98_juche_87
+		prerequisite = { focus = PRK_ms98_j04_local_industrial_autarky }
+		cost = 5
+		ai_will_do = { factor = 60 }
+		available = { }
+		bypass = { }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			1028 = {
+				add_extra_state_shared_building_slots = 3
+				add_building_construction = { type = arms_factory level = 2 instant_build = yes }
+				add_building_construction = { type = anti_air_building level = 2 instant_build = yes }
+			}
+		}
+	}
+
+	focus = {
+		id = PRK_ms98_j08_civil_mil_labor_mob
+		icon = GFX_ms98_focus_prk_self_reliant_war_economy
+		x = 9
+		y = 5
+		relative_position_id = PRK_ms98_juche_87
+		prerequisite = { focus = PRK_ms98_j06_forward_army_deployment }
+		prerequisite = { focus = PRK_ms98_j07_underground_mil_facilities }
+		cost = 5
+		ai_will_do = { factor = 65 }
 		available = { }
 		bypass = { }
 		cancel_if_invalid = yes
@@ -241,79 +683,17 @@ focus_tree = {
 		available_if_capitulated = no
 		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_MANPOWER }
 		completion_reward = {
-			527 = { add_extra_state_shared_building_slots = 2 add_building_construction = { type = infrastructure level = 2 instant_build = yes } }
-			add_manpower = 40000
-		}
-	}
-
-	focus = {
-		id = PRK_ms98_machinery_complex_restart
-		icon = GFX_ms98_focus_prk_machinery_complex_restart
-		x = 2
-		y = 2
-		relative_position_id = PRK_ms98_songun_1998_decree
-		prerequisite = { focus = PRK_ms98_end_arduous_march }
-		cost = 6
-		ai_will_do = {
-			factor = 50
-		}
-		available = { }
-		bypass = { }
-		cancel_if_invalid = yes
-		continue_if_invalid = no
-		available_if_capitulated = no
-		search_filters = { FOCUS_FILTER_INDUSTRY }
-		completion_reward = {
-			1028 = { add_extra_state_shared_building_slots = 2 add_building_construction = { type = arms_factory level = 1 instant_build = yes } }
-		}
-	}
-
-	focus = {
-		id = PRK_ms98_coal_power_rail_lifeline
-		icon = GFX_ms98_focus_prk_coal_power_rail_lifeline
-		x = 0
-		y = 3
-		relative_position_id = PRK_ms98_songun_1998_decree
-		prerequisite = { focus = PRK_ms98_potato_revolution_and_dams }
-		prerequisite = { focus = PRK_ms98_machinery_complex_restart }
-		cost = 6
-		ai_will_do = {
-			factor = 50
-		}
-		available = { }
-		bypass = { }
-		cancel_if_invalid = yes
-		continue_if_invalid = no
-		available_if_capitulated = no
-		search_filters = { FOCUS_FILTER_INDUSTRY }
-		completion_reward = {
-			527 = { add_extra_state_shared_building_slots = 1 add_building_construction = { type = industrial_complex level = 1 instant_build = yes } }
-			1028 = { add_building_construction = { type = infrastructure level = 2 instant_build = yes } }
-		}
-	}
-
-	focus = {
-		id = PRK_ms98_self_reliant_war_economy
-		icon = GFX_ms98_focus_prk_self_reliant_war_economy
-		x = 0
-		y = 4
-		relative_position_id = PRK_ms98_songun_1998_decree
-		prerequisite = { focus = PRK_ms98_coal_power_rail_lifeline }
-		cost = 6
-		ai_will_do = {
-			factor = 50
-		}
-		available = { }
-		bypass = { }
-		cancel_if_invalid = yes
-		continue_if_invalid = no
-		available_if_capitulated = no
-		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_RESEARCH }
-		completion_reward = {
 			if = {
-				limit = { has_idea = PRK_ms98_recovery_harvest_idea }
+				limit = { has_idea = ms98_prk_local_autarky_recovery_idea }
 				swap_ideas = {
-					remove_idea = PRK_ms98_recovery_harvest_idea
+					remove_idea = ms98_prk_local_autarky_recovery_idea
+					add_idea = PRK_ms98_heavy_industry_surge_idea
+				}
+			}
+			else_if = {
+				limit = { has_idea = ms98_prk_arduous_march_mob_idea }
+				swap_ideas = {
+					remove_idea = ms98_prk_arduous_march_mob_idea
 					add_idea = PRK_ms98_heavy_industry_surge_idea
 				}
 			}
@@ -327,174 +707,343 @@ focus_tree = {
 			else = {
 				add_ideas = PRK_ms98_heavy_industry_surge_idea
 			}
-			add_tech_bonus = { name = PRK_ms98_ind_bonus bonus = 0.75 uses = 2 category = industry }
+			add_manpower = 80000
+			527 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+			}
 		}
 	}
 
 	focus = {
-		id = PRK_ms98_kpa_asymmetric_shield
-		icon = GFX_ms98_focus_prk_kpa_asymmetric_shield
-		x = 8
-		y = 1
-		relative_position_id = PRK_ms98_songun_1998_decree
-		prerequisite = { focus = PRK_ms98_songun_1998_decree }
-		cost = 6
-		ai_will_do = {
-			factor = 50
-		}
-		available = { }
-		bypass = { }
-		cancel_if_invalid = yes
-		continue_if_invalid = no
-		available_if_capitulated = no
-		search_filters = { FOCUS_FILTER_ARMY_XP }
-		completion_reward = {
-			add_ideas = PRK_ms98_missile_deterrence_idea
-			add_doctrine_cost_reduction = { name = PRK_ms98_land_doc cost_reduction = 0.5 uses = 2 category = land_doctrine }
-		}
-	}
-
-	focus = {
-		id = PRK_ms98_kwangmyongsong_rocket_force
-		icon = GFX_ms98_focus_prk_kwangmyongsong_rocket_force
-		x = 6
-		y = 2
-		relative_position_id = PRK_ms98_songun_1998_decree
-		prerequisite = { focus = PRK_ms98_kpa_asymmetric_shield }
-		cost = 6
-		ai_will_do = {
-			factor = 50
-		}
-		available = { }
-		bypass = { }
-		cancel_if_invalid = yes
-		continue_if_invalid = no
-		available_if_capitulated = no
-		search_filters = { FOCUS_FILTER_RESEARCH FOCUS_FILTER_ARMY_XP }
-		completion_reward = {
-			army_experience = 25
-			add_tech_bonus = { name = PRK_ms98_rocket_bonus bonus = 0.75 uses = 2 category = rocketry }
-		}
-	}
-
-	focus = {
-		id = PRK_ms98_dmz_long_range_artillery
-		icon = GFX_ms98_focus_prk_dmz_long_range_artillery
-		x = 10
-		y = 2
-		relative_position_id = PRK_ms98_songun_1998_decree
-		prerequisite = { focus = PRK_ms98_kpa_asymmetric_shield }
-		cost = 6
-		ai_will_do = {
-			factor = 50
-		}
-		available = { }
-		bypass = { }
-		cancel_if_invalid = yes
-		continue_if_invalid = no
-		available_if_capitulated = no
-		search_filters = { FOCUS_FILTER_ARMY_XP FOCUS_FILTER_RESEARCH }
-		completion_reward = {
-			army_experience = 25
-			add_tech_bonus = { name = PRK_ms98_art_bonus bonus = 0.75 uses = 2 category = artillery }
-			527 = { add_building_construction = { type = anti_air_building level = 1 instant_build = yes } }
-		}
-	}
-
-	focus = {
-		id = PRK_ms98_midget_sub_coastal_ambush
-		icon = GFX_ms98_focus_prk_midget_sub_coastal_ambush
-		x = 8
-		y = 3
-		relative_position_id = PRK_ms98_songun_1998_decree
-		prerequisite = { focus = PRK_ms98_kwangmyongsong_rocket_force }
-		prerequisite = { focus = PRK_ms98_dmz_long_range_artillery }
-		cost = 6
-		ai_will_do = {
-			factor = 50
-		}
-		available = { }
-		bypass = { }
-		cancel_if_invalid = yes
-		continue_if_invalid = no
-		available_if_capitulated = no
-		search_filters = { FOCUS_FILTER_NAVY_XP FOCUS_FILTER_INDUSTRY }
-		completion_reward = {
-			navy_experience = 30
-			1028 = { add_extra_state_shared_building_slots = 2 add_building_construction = { type = dockyard level = 1 instant_build = yes } }
-			add_tech_bonus = { name = PRK_ms98_ss_bonus bonus = 0.75 uses = 1 category = ss_tech }
-		}
-	}
-
-	focus = {
-		id = PRK_ms98_storm_corps_special_warfare
-		icon = GFX_ms98_focus_prk_storm_corps_special_warfare
-		x = 8
-		y = 4
-		relative_position_id = PRK_ms98_songun_1998_decree
-		prerequisite = { focus = PRK_ms98_midget_sub_coastal_ambush }
-		cost = 6
-		ai_will_do = {
-			factor = 50
-		}
-		available = { }
-		bypass = { }
-		cancel_if_invalid = yes
-		continue_if_invalid = no
-		available_if_capitulated = no
-		search_filters = { FOCUS_FILTER_ARMY_XP FOCUS_FILTER_RESEARCH }
-		completion_reward = {
-			add_tech_bonus = { name = PRK_ms98_inf_bonus bonus = 0.75 uses = 2 category = infantry_weapons }
-			add_tech_bonus = { name = PRK_ms98_elec_bonus bonus = 0.75 uses = 1 category = electronics }
-		}
-	}
-
-	focus = {
-		id = PRK_ms98_yalu_defense_pact
-		icon = GFX_ms98_focus_prk_yalu_defense_pact
-		x = 0
+		id = PRK_ms98_j09_strategic_reserves
+		icon = GFX_ms98_focus_prk_iw_ration
+		x = 12
 		y = 5
-		relative_position_id = PRK_ms98_songun_1998_decree
-		prerequisite = { focus = PRK_ms98_strong_prosperous_nation_banner focus = PRK_ms98_self_reliant_war_economy focus = PRK_ms98_storm_corps_special_warfare }
-		cost = 6
-		ai_will_do = {
-			factor = 50
-		}
+		relative_position_id = PRK_ms98_juche_87
+		prerequisite = { focus = PRK_ms98_j06_forward_army_deployment focus = PRK_ms98_j07_underground_mil_facilities }
+		cost = 5
+		ai_will_do = { factor = 55 }
 		available = { }
 		bypass = { }
 		cancel_if_invalid = yes
 		continue_if_invalid = no
 		available_if_capitulated = no
-		search_filters = { FOCUS_FILTER_RESEARCH FOCUS_FILTER_POLITICAL }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
 		completion_reward = {
-			add_research_slot = 1
-			add_political_power = 90
-			add_war_support = 0.10
-			mark_focus_tree_layout_dirty = yes
+			add_ideas = ms98_prk_strategic_reserves_idea
+			add_fuel = 30000
+			527 = {
+				add_building_construction = { type = fuel_silo level = 2 instant_build = yes }
+			}
 		}
 	}
 
 	# ==========================================================
-	# ACT II: 2001 全面战争爆发后战时二阶段国策树 (y=7..10)
+	# 【外交线】W & 危机引爆线 Z01-Z02 (x=11..13, y=8..14 | 280天)
+	# ==========================================================
+	focus = {
+		id = PRK_ms98_w01_independent_unification
+		icon = GFX_ms98_focus_kor_millennium_peninsula_dawn
+		x = 12
+		y = 8
+		cost = 5
+		ai_will_do = {
+			factor = 35
+			modifier = {
+				factor = 2.5
+				date > 1999.3.1
+			}
+		}
+		available = {
+			has_completed_focus = PRK_ms98_juche_87
+		}
+		bypass = { }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			add_political_power = 80
+			add_stability = 0.04
+			if = {
+				limit = { country_exists = KOR }
+				add_opinion_modifier = { target = KOR modifier = medium_increase }
+			}
+		}
+	}
+
+	focus = {
+		id = PRK_ms98_w02_family_reunions
+		icon = GFX_ms98_focus_kor_sunshine_engagement
+		x = -1
+		y = 1
+		relative_position_id = PRK_ms98_w01_independent_unification
+		prerequisite = { focus = PRK_ms98_w01_independent_unification }
+		cost = 5
+		ai_will_do = { factor = 45 }
+		available = {
+			NOT = { has_war_with = KOR }
+		}
+		bypass = {
+			has_war_with = KOR
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_STABILITY FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			add_stability = 0.05
+			add_political_power = 50
+			if = {
+				limit = { country_exists = KOR }
+				KOR = { add_opinion_modifier = { target = PRK modifier = medium_increase } }
+			}
+		}
+	}
+
+	focus = {
+		id = PRK_ms98_w03_mount_kumgang_coop
+		icon = GFX_ms98_focus_prk_potato_revolution_and_dams
+		x = 1
+		y = 1
+		relative_position_id = PRK_ms98_w01_independent_unification
+		prerequisite = { focus = PRK_ms98_w01_independent_unification }
+		cost = 5
+		ai_will_do = { factor = 55 }
+		available = {
+			NOT = { has_war_with = KOR }
+		}
+		bypass = {
+			has_war_with = KOR
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			if = {
+				limit = { has_idea = ms98_prk_international_sanctions_1998 }
+				swap_ideas = {
+					remove_idea = ms98_prk_international_sanctions_1998
+					add_idea = ms98_prk_sanctions_eased_idea
+				}
+			}
+			527 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+			}
+		}
+	}
+
+	focus = {
+		id = PRK_ms98_w04_ministerial_talks
+		icon = GFX_ms98_focus_kor_inter_korean_crisis_hotline
+		x = 0
+		y = 2
+		relative_position_id = PRK_ms98_w01_independent_unification
+		prerequisite = { focus = PRK_ms98_w02_family_reunions }
+		prerequisite = { focus = PRK_ms98_w03_mount_kumgang_coop }
+		cost = 5
+		ai_will_do = { factor = 50 }
+		available = {
+			NOT = { has_war_with = KOR }
+		}
+		bypass = {
+			has_war_with = KOR
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			add_political_power = 90
+			add_stability = 0.04
+			if = {
+				limit = { country_exists = KOR }
+				KOR = { add_political_power = 30 }
+			}
+			custom_effect_tooltip = PRK_ms98_w04_joint_declaration_tt
+			hidden_effect = {
+				news_event = { id = ms98_prk_crisis.10 days = 1 }
+			}
+		}
+	}
+
+	focus = {
+		id = PRK_ms98_w05_us_contact_assessment
+		icon = GFX_ms98_focus_wto_pivot
+		x = -1
+		y = 3
+		relative_position_id = PRK_ms98_w01_independent_unification
+		prerequisite = { focus = PRK_ms98_w04_ministerial_talks }
+		cost = 5
+		ai_will_do = { factor = 50 }
+		available = {
+			NOT = { has_war_with = USA }
+		}
+		bypass = {
+			has_war_with = USA
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			add_political_power = 75
+			if = {
+				limit = { country_exists = USA }
+				USA = { add_opinion_modifier = { target = PRK modifier = small_increase } }
+			}
+		}
+	}
+
+	focus = {
+		id = PRK_ms98_w06_coercive_diplomacy
+		icon = GFX_ms98_focus_prk_taepodong_diplomacy_card
+		x = 1
+		y = 3
+		relative_position_id = PRK_ms98_w01_independent_unification
+		prerequisite = { focus = PRK_ms98_w04_ministerial_talks }
+		cost = 8
+		ai_will_do = { factor = 55 }
+		available = { }
+		bypass = { }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_WAR_SUPPORT }
+		completion_reward = {
+			add_ideas = ms98_prk_coercive_diplomacy_idea
+			add_command_power = 30
+		}
+	}
+
+	focus = {
+		id = PRK_ms98_w07_envoy_planning_meeting
+		icon = GFX_ms98_focus_prk_yalu_defense_pact
+		x = 0
+		y = 4
+		relative_position_id = PRK_ms98_w01_independent_unification
+		prerequisite = { focus = PRK_ms98_w05_us_contact_assessment }
+		prerequisite = { focus = PRK_ms98_w06_coercive_diplomacy }
+		cost = 5
+		ai_will_do = {
+			factor = 40
+			modifier = {
+				factor = 3.0
+				date > 2000.4.1
+			}
+		}
+		available = {
+			NOT = { has_war_with = USA }
+			NOT = { has_war_with = KOR }
+		}
+		bypass = { }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			add_political_power = 60
+			add_stability = 0.03
+			set_country_flag = ms98_prk_envoy_prepared
+		}
+	}
+
+	focus = {
+		id = PRK_ms98_z01_new_beginning
+		icon = GFX_ms98_focus_dawn_2000
+		x = 0
+		y = 5
+		relative_position_id = PRK_ms98_w01_independent_unification
+		prerequisite = { focus = PRK_ms98_w07_envoy_planning_meeting }
+		cost = 1
+		ai_will_do = {
+			factor = 15
+			modifier = {
+				factor = 0
+				date < 2000.6.1
+			}
+			modifier = {
+				factor = 10
+				date > 2000.9.1
+			}
+		}
+		available = {
+			has_completed_focus = PRK_ms98_k05_ew_missile_first_test
+			NOT = { has_war_with = USA }
+			NOT = { has_war_with = KOR }
+		}
+		bypass = {
+			has_country_flag = ms98_prk_jo_assassinated
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			custom_effect_tooltip = PRK_ms98_z01_new_beginning_tt
+			hidden_effect = {
+				news_event = { id = ms98_prk_crisis.1 days = 1 }
+			}
+		}
+	}
+
+	focus = {
+		id = PRK_ms98_z02_crush_us_conspiracy
+		icon = GFX_ms98_focus_belgrade_rage
+		x = 0
+		y = 6
+		relative_position_id = PRK_ms98_w01_independent_unification
+		prerequisite = { focus = PRK_ms98_z01_new_beginning }
+		cost = 1
+		ai_will_do = {
+			factor = 200
+		}
+		available = {
+			has_country_flag = ms98_prk_jo_assassinated
+		}
+		bypass = {
+			has_war_with = KOR
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_WAR_SUPPORT FOCUS_FILTER_ANNEXATION }
+		completion_reward = {
+			add_war_support = 0.15
+			add_command_power = 50
+			custom_effect_tooltip = PRK_ms98_z02_crush_us_conspiracy_tt
+			hidden_effect = {
+				news_event = { id = ms98_prk_crisis.3 days = 1 }
+			}
+		}
+	}
+
+	# ==========================================================
+	# ACT II: 全面战争 / 第二次朝鲜战争爆发后战时二阶段国策树 (y=16..19)
 	# ==========================================================
 	focus = {
 		id = PRK_ms98_p2_yalu_blood_alliance
 		icon = GFX_ms98_focus_prk_yalu_defense_pact
 		allow_branch = {
 			OR = {
+				has_global_flag = ms98_debug_show_all_focuses
+				has_global_flag = ms98_second_korean_war_started
 				has_global_flag = ms98_fsbj_act2_started
 				AND = {
 					has_global_flag = ms98_multiplayer_mode_enabled
-					has_completed_focus = PRK_ms98_yalu_defense_pact
+					has_completed_focus = PRK_ms98_z02_crush_us_conspiracy
 				}
 			}
 		}
-		x = 11
-		y = 7
+		x = 12
+		y = 16
 		cost = 4
 		ai_will_do = { factor = 85 }
 		available = { always = yes }
-		bypass = {  }
+		bypass = { }
 		cancel_if_invalid = yes
 		continue_if_invalid = no
 		available_if_capitulated = no
@@ -509,12 +1058,13 @@ focus_tree = {
 		id = PRK_ms98_p2_dmz_artillery_storm
 		icon = GFX_ms98_focus_prk_dmz_long_range_artillery
 		prerequisite = { focus = PRK_ms98_p2_yalu_blood_alliance }
-		x = 9
-		y = 8
+		x = -2
+		y = 1
+		relative_position_id = PRK_ms98_p2_yalu_blood_alliance
 		cost = 5
 		ai_will_do = { factor = 85 }
 		available = { always = yes }
-		bypass = {  }
+		bypass = { }
 		cancel_if_invalid = yes
 		continue_if_invalid = no
 		available_if_capitulated = no
@@ -538,12 +1088,13 @@ focus_tree = {
 		id = PRK_ms98_p2_kanggye_munitions_surge
 		icon = GFX_ms98_focus_prk_kanggye_underground_state
 		prerequisite = { focus = PRK_ms98_p2_yalu_blood_alliance }
-		x = 13
-		y = 8
+		x = 2
+		y = 1
+		relative_position_id = PRK_ms98_p2_yalu_blood_alliance
 		cost = 5
 		ai_will_do = { factor = 85 }
 		available = { always = yes }
-		bypass = {  }
+		bypass = { }
 		cancel_if_invalid = yes
 		continue_if_invalid = no
 		available_if_capitulated = no
@@ -560,12 +1111,13 @@ focus_tree = {
 		id = PRK_ms98_p2_storm_corps_infiltration
 		icon = GFX_ms98_focus_prk_storm_corps_special_warfare
 		prerequisite = { focus = PRK_ms98_p2_dmz_artillery_storm }
-		x = 7
-		y = 9
+		x = -4
+		y = 2
+		relative_position_id = PRK_ms98_p2_yalu_blood_alliance
 		cost = 5
 		ai_will_do = { factor = 85 }
 		available = { always = yes }
-		bypass = {  }
+		bypass = { }
 		cancel_if_invalid = yes
 		continue_if_invalid = no
 		available_if_capitulated = no
@@ -581,12 +1133,13 @@ focus_tree = {
 		icon = GFX_ms98_focus_prk_kwangmyongsong_rocket_force
 		prerequisite = { focus = PRK_ms98_p2_dmz_artillery_storm }
 		prerequisite = { focus = PRK_ms98_p2_kanggye_munitions_surge }
-		x = 11
-		y = 9
+		x = 0
+		y = 2
+		relative_position_id = PRK_ms98_p2_yalu_blood_alliance
 		cost = 5
 		ai_will_do = { factor = 85 }
 		available = { always = yes }
-		bypass = {  }
+		bypass = { }
 		cancel_if_invalid = yes
 		continue_if_invalid = no
 		available_if_capitulated = no
@@ -600,12 +1153,13 @@ focus_tree = {
 		id = PRK_ms98_p2_midget_sub_ambush
 		icon = GFX_ms98_focus_prk_midget_sub_coastal_ambush
 		prerequisite = { focus = PRK_ms98_p2_kanggye_munitions_surge }
-		x = 15
-		y = 9
+		x = 4
+		y = 2
+		relative_position_id = PRK_ms98_p2_yalu_blood_alliance
 		cost = 5
 		ai_will_do = { factor = 85 }
 		available = { always = yes }
-		bypass = {  }
+		bypass = { }
 		cancel_if_invalid = yes
 		continue_if_invalid = no
 		available_if_capitulated = no
@@ -621,12 +1175,13 @@ focus_tree = {
 		icon = GFX_ms98_focus_prk_coal_power_rail_lifeline
 		prerequisite = { focus = PRK_ms98_p2_storm_corps_infiltration }
 		prerequisite = { focus = PRK_ms98_p2_rocket_force_salvo }
-		x = 8
-		y = 10
+		x = -3
+		y = 3
+		relative_position_id = PRK_ms98_p2_yalu_blood_alliance
 		cost = 6
 		ai_will_do = { factor = 85 }
 		available = { always = yes }
-		bypass = {  }
+		bypass = { }
 		cancel_if_invalid = yes
 		continue_if_invalid = no
 		available_if_capitulated = no
@@ -642,12 +1197,13 @@ focus_tree = {
 		icon = GFX_ms98_focus_prk_kpa_asymmetric_shield
 		prerequisite = { focus = PRK_ms98_p2_rocket_force_salvo }
 		prerequisite = { focus = PRK_ms98_p2_midget_sub_ambush }
-		x = 14
-		y = 10
+		x = 3
+		y = 3
+		relative_position_id = PRK_ms98_p2_yalu_blood_alliance
 		cost = 6
 		ai_will_do = { factor = 85 }
 		available = { always = yes }
-		bypass = {  }
+		bypass = { }
 		cancel_if_invalid = yes
 		continue_if_invalid = no
 		available_if_capitulated = no
@@ -669,13 +1225,14 @@ focus_tree = {
 	}
 
 	# ==========================================================
-	# INTERWAR RECOVERY & REARMAMENT BRANCH (x=8..14, y=12..15)
+	# INTERWAR RECOVERY & REARMAMENT BRANCH (y=21..27)
 	# ==========================================================
 	focus = {
 		id = PRK_ms98_interwar_grain_energy_ration
 		icon = GFX_ms98_focus_prk_iw_ration
 		allow_branch = {
 			OR = {
+				has_global_flag = ms98_debug_show_all_focuses
 				has_global_flag = ms98_war1_ended
 				AND = {
 					has_global_flag = ms98_multiplayer_mode_enabled
@@ -686,12 +1243,12 @@ focus_tree = {
 				}
 			}
 		}
-		x = 11
-		y = 12
+		x = 12
+		y = 21
 		cost = 5
 		ai_will_do = { factor = 95 }
 		available = { always = yes }
-		bypass = {  }
+		bypass = { }
 		cancel_if_invalid = yes
 		continue_if_invalid = no
 		available_if_capitulated = no
@@ -706,12 +1263,13 @@ focus_tree = {
 		id = PRK_ms98_interwar_pyongyang_power_fix
 		icon = GFX_ms98_focus_prk_iw_power
 		prerequisite = { focus = PRK_ms98_interwar_grain_energy_ration }
-		x = 8
-		y = 13
+		x = -3
+		y = 1
+		relative_position_id = PRK_ms98_interwar_grain_energy_ration
 		cost = 6
 		ai_will_do = { factor = 95 }
 		available = { always = yes }
-		bypass = {  }
+		bypass = { }
 		cancel_if_invalid = yes
 		continue_if_invalid = no
 		available_if_capitulated = no
@@ -730,12 +1288,13 @@ focus_tree = {
 		id = PRK_ms98_interwar_munitions_stockpile
 		icon = GFX_ms98_focus_prk_iw_munitions
 		prerequisite = { focus = PRK_ms98_interwar_grain_energy_ration }
-		x = 14
-		y = 13
+		x = 3
+		y = 1
+		relative_position_id = PRK_ms98_interwar_grain_energy_ration
 		cost = 6
 		ai_will_do = { factor = 95 }
 		available = { always = yes }
-		bypass = {  }
+		bypass = { }
 		cancel_if_invalid = yes
 		continue_if_invalid = no
 		available_if_capitulated = no
@@ -754,12 +1313,13 @@ focus_tree = {
 		icon = GFX_ms98_focus_prk_iw_veterans
 		prerequisite = { focus = PRK_ms98_interwar_pyongyang_power_fix }
 		prerequisite = { focus = PRK_ms98_interwar_munitions_stockpile }
-		x = 11
-		y = 14
+		x = 0
+		y = 2
+		relative_position_id = PRK_ms98_interwar_grain_energy_ration
 		cost = 6
 		ai_will_do = { factor = 95 }
 		available = { always = yes }
-		bypass = {  }
+		bypass = { }
 		cancel_if_invalid = yes
 		continue_if_invalid = no
 		available_if_capitulated = no
@@ -774,12 +1334,13 @@ focus_tree = {
 		id = PRK_ms98_interwar_juche_fortress_healed
 		icon = GFX_ms98_focus_prk_iw_juche
 		prerequisite = { focus = PRK_ms98_interwar_kpa_veteran_cadres }
-		x = 11
-		y = 15
+		x = 0
+		y = 3
+		relative_position_id = PRK_ms98_interwar_grain_energy_ration
 		cost = 6
 		ai_will_do = { factor = 100 }
 		available = { always = yes }
-		bypass = {  }
+		bypass = { }
 		cancel_if_invalid = yes
 		continue_if_invalid = no
 		available_if_capitulated = no
@@ -793,15 +1354,13 @@ focus_tree = {
 		}
 	}
 
-	# ==========================================================
-	# POST-WAR SONGUN MODERNIZATION & REGIONAL EXPANSION (y=16..18)
-	# ==========================================================
 	focus = {
 		id = PRK_ms98_postwar_songun_modernization
 		icon = GFX_ms98_focus_prk_military_first_primacy
 		prerequisite = { focus = PRK_ms98_interwar_juche_fortress_healed }
-		x = 11
-		y = 16
+		x = 0
+		y = 4
+		relative_position_id = PRK_ms98_interwar_grain_energy_ration
 		cost = 5
 		ai_will_do = { factor = 90 }
 		available = { always = yes }
@@ -824,8 +1383,9 @@ focus_tree = {
 		id = PRK_ms98_postwar_peninsula_unification_march
 		icon = GFX_ms98_focus_prk_storm_corps_special_warfare
 		prerequisite = { focus = PRK_ms98_postwar_songun_modernization }
-		x = 8
-		y = 17
+		x = -3
+		y = 5
+		relative_position_id = PRK_ms98_interwar_grain_energy_ration
 		cost = 6
 		ai_will_do = { factor = 85 }
 		available = { always = yes }
@@ -855,8 +1415,9 @@ focus_tree = {
 		id = PRK_ms98_postwar_east_sea_missile_strike
 		icon = GFX_ms98_focus_prk_kwangmyongsong_rocket_force
 		prerequisite = { focus = PRK_ms98_postwar_songun_modernization }
-		x = 14
-		y = 17
+		x = 3
+		y = 5
+		relative_position_id = PRK_ms98_interwar_grain_energy_ration
 		cost = 6
 		ai_will_do = { factor = 80 }
 		available = { always = yes }
@@ -888,8 +1449,9 @@ focus_tree = {
 		id = PRK_ms98_postwar_tumen_far_east_bargain
 		icon = GFX_ms98_focus_prk_dmz_long_range_artillery
 		prerequisite = { focus = PRK_ms98_postwar_peninsula_unification_march }
-		x = 8
-		y = 18
+		x = -3
+		y = 6
+		relative_position_id = PRK_ms98_interwar_grain_energy_ration
 		cost = 6
 		ai_will_do = { factor = 60 }
 		available = { always = yes }
@@ -918,8 +1480,9 @@ focus_tree = {
 		id = PRK_ms98_postwar_iron_korean_century
 		icon = GFX_ms98_focus_prk_strong_prosperous_nation_banner
 		prerequisite = { focus = PRK_ms98_postwar_peninsula_unification_march focus = PRK_ms98_postwar_east_sea_missile_strike }
-		x = 11
-		y = 18
+		x = 0
+		y = 6
+		relative_position_id = PRK_ms98_interwar_grain_energy_ration
 		cost = 6
 		ai_will_do = { factor = 90 }
 		available = { always = yes }

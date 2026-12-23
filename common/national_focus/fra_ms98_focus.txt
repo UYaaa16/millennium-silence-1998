@@ -510,7 +510,10 @@ focus_tree = {
 		id = FRA_ms98_p2_elysee_war_room
 		icon = GFX_ms98_focus_fra_elysee_defense_mandate
 		allow_branch = {
-			has_global_flag = ms98_fsbj_act2_started
+			OR = {
+				has_global_flag = ms98_debug_show_all_focuses
+				has_global_flag = ms98_fsbj_act2_started
+			}
 		}
 		x = 11
 		y = 7
@@ -689,8 +692,13 @@ focus_tree = {
 		icon = GFX_ms98_focus_fra_iw_social
 		allow_branch = {
 			OR = {
-				has_global_flag = ms98_war1_ended
-				date > 2002.1.1
+				has_global_flag = ms98_debug_show_all_focuses
+				AND = {
+					OR = {
+					has_global_flag = ms98_war1_ended
+					date > 2002.1.1
+					}
+				}
 			}
 		}
 		x = 11
@@ -973,8 +981,13 @@ focus_tree = {
 		icon = GFX_ms98_focus_fra_gaullist_autonomy
 		allow_branch = {
 			OR = {
-				has_global_flag = ms98_war1_ended
-				date > 2002.1.1
+				has_global_flag = ms98_debug_show_all_focuses
+				AND = {
+					OR = {
+					has_global_flag = ms98_war1_ended
+					date > 2002.1.1
+					}
+				}
 			}
 		}
 		x = 21
@@ -1240,7 +1253,10 @@ focus_tree = {
 		id = FRA_ms98_b1_elysee_reform_verdict
 		icon = GFX_ms98_focus_fra_euro_convergence_engine
 		allow_branch = {
-			has_country_flag = ms98_fra_stage2_unlocked
+			OR = {
+				has_global_flag = ms98_debug_show_all_focuses
+				has_country_flag = ms98_fra_stage2_unlocked
+			}
 		}
 		x = 31
 		y = 1
@@ -1308,7 +1324,10 @@ focus_tree = {
 		id = FRA_ms98_b1_maghreb_stabilization
 		icon = GFX_ms98_focus_fra_francophone_security_net
 		allow_branch = {
-			has_country_flag = ms98_fra_route_a
+			OR = {
+				has_global_flag = ms98_debug_show_all_focuses
+				has_country_flag = ms98_fra_route_a
+			}
 		}
 		x = 26
 		y = 4
@@ -1423,7 +1442,10 @@ focus_tree = {
 		id = FRA_ms98_b1_wallonia_romandy_claim
 		icon = GFX_ms98_focus_fra_rafale_omnirole_wing
 		allow_branch = {
-			has_country_flag = ms98_fra_route_b
+			OR = {
+				has_global_flag = ms98_debug_show_all_focuses
+				has_country_flag = ms98_fra_route_b
+			}
 		}
 		x = 30
 		y = 4
@@ -1453,7 +1475,10 @@ focus_tree = {
 		id = FRA_ms98_b1_latin_hegemony_war
 		icon = GFX_ms98_focus_fra_professionnalisation_armees
 		allow_branch = {
-			has_country_flag = ms98_fra_route_b
+			OR = {
+				has_global_flag = ms98_debug_show_all_focuses
+				has_country_flag = ms98_fra_route_b
+			}
 		}
 		x = 33
 		y = 4
@@ -1554,7 +1579,10 @@ focus_tree = {
 		id = FRA_ms98_b1_latin_workers_liberation
 		icon = GFX_ms98_focus_sov_russian_army_rebuild
 		allow_branch = {
-			has_country_flag = ms98_fra_route_c
+			OR = {
+				has_global_flag = ms98_debug_show_all_focuses
+				has_country_flag = ms98_fra_route_c
+			}
 		}
 		x = 36
 		y = 4
@@ -1868,8 +1896,8 @@ focus_tree = {
 			add_command_power = 50
 			add_doctrine_cost_reduction = { name = FRA_ms98_exp_cos_legion_special_ops cost_reduction = 0.5 uses = 2 category = land_doctrine }
 			add_equipment_to_stockpile = { type = support_equipment amount = 500 producer = FRA }
-			if = { limit = { NOT = { has_template = "法兰西海外远征旅" } } division_template = { name = "法兰西海外远征旅" regiments = { motorized = { x = 0 y = 0 } motorized = { x = 0 y = 1 } motorized = { x = 0 y = 2 } motorized = { x = 1 y = 0 } motorized = { x = 1 y = 1 } motorized = { x = 1 y = 2 } artillery_brigade = { x = 2 y = 0 } artillery_brigade = { x = 2 y = 1 } } support = { engineer = { x = 0 y = 0 } recon = { x = 0 y = 1 } signal_company = { x = 0 y = 2 } } } }
-			capital_scope = { create_unit = { division = "name = \"外籍军团伞兵突击旅\" division_template = \"法兰西海外远征旅\" start_experience_factor = 0.65 start_equipment_factor = 1.0" owner = FRA } create_unit = { division = "name = \"第9海军陆战快反旅\" division_template = \"法兰西海外远征旅\" start_experience_factor = 0.65 start_equipment_factor = 1.0" owner = FRA } }
+			if = { limit = { NOT = { has_template = "French Overseas Expeditionary Brigade" } } division_template = { name = "French Overseas Expeditionary Brigade" regiments = { motorized = { x = 0 y = 0 } motorized = { x = 0 y = 1 } motorized = { x = 0 y = 2 } motorized = { x = 1 y = 0 } motorized = { x = 1 y = 1 } motorized = { x = 1 y = 2 } artillery_brigade = { x = 2 y = 0 } artillery_brigade = { x = 2 y = 1 } } support = { engineer = { x = 0 y = 0 } recon = { x = 0 y = 1 } signal_company = { x = 0 y = 2 } } } }
+			capital_scope = { create_unit = { division = "name = \"Foreign Legion Parachute Assault Brigade\" division_template = \"French Overseas Expeditionary Brigade\" start_experience_factor = 0.65 start_equipment_factor = 1.0" owner = FRA } create_unit = { division = "name = \"9th Marine Rapid Reaction Brigade\" division_template = \"French Overseas Expeditionary Brigade\" start_experience_factor = 0.65 start_equipment_factor = 1.0" owner = FRA } }
 		}
 	}
 	focus = {

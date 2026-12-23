@@ -447,10 +447,15 @@ focus_tree = {
 		icon = GFX_ms98_focus_chi_emergency_defense_council
 		allow_branch = {
 			OR = {
-				has_global_flag = ms98_fsbj_act2_started
+				has_global_flag = ms98_debug_show_all_focuses
 				AND = {
+					OR = {
+					has_global_flag = ms98_fsbj_act2_started
+					AND = {
 					has_global_flag = ms98_multiplayer_mode_enabled
 					has_completed_focus = CHI_ms98_millennium_island_bastion
+					}
+					}
 				}
 			}
 		}
@@ -644,12 +649,17 @@ focus_tree = {
 		icon = GFX_ms98_focus_chi_iw_fund
 		allow_branch = {
 			OR = {
-				has_global_flag = ms98_war1_ended
+				has_global_flag = ms98_debug_show_all_focuses
 				AND = {
+					OR = {
+					has_global_flag = ms98_war1_ended
+					AND = {
 					has_global_flag = ms98_multiplayer_mode_enabled
 					OR = {
-						has_completed_focus = CHI_ms98_p2_reserve_island_levy
-						has_completed_focus = CHI_ms98_p2_allied_convoy_lifeline
+					has_completed_focus = CHI_ms98_p2_reserve_island_levy
+					has_completed_focus = CHI_ms98_p2_allied_convoy_lifeline
+					}
+					}
 					}
 				}
 			}

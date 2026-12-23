@@ -793,7 +793,7 @@ ms98_debug_sandbox_category = {
 			add_equipment_to_stockpile = { type = mechanized_equipment amount = 1000 }
 			if = {
 				limit = { has_dlc = "No Step Back" }
-				add_equipment_to_stockpile = { type = medium_tank_chassis_1 variant_name = "ZTZ-88B主战坦克" amount = 600 producer = PRC }
+				add_equipment_to_stockpile = { type = medium_tank_chassis_1 variant_name = "ZTZ-88B MBT" amount = 600 producer = PRC }
 			}
 			else = {
 				add_equipment_to_stockpile = { type = medium_tank_equipment_1 amount = 600 producer = PRC }
@@ -1401,7 +1401,8 @@ ms98_debug_category = {
 
 	ms98_dbg_reset_fsbj_state = {
 		icon = GFX_decision_generic_industry
-
+		cost = 0
+		days_re_enable = 0
 		visible = {
 			is_ai = no
 			OR = {
@@ -1409,15 +1410,11 @@ ms98_debug_category = {
 				has_global_flag = ms98_debug_panel_enabled
 			}
 		}
-
 		available = {
 			always = yes
 		}
-
-		cost = 0
-		days_re_enable = 0
-
 		complete_effect = {
+			ms98_dbg_clear_first_war_record = yes
 			clr_global_flag = ms98_fsbj_act2_started
 			clr_global_flag = ms98_fsbj_war_started
 			clr_global_flag = ms98_fsbj_war_ops_scheduled
@@ -1473,8 +1470,9 @@ ms98_debug_category = {
 				mark_focus_tree_layout_dirty = yes
 			}
 		}
-
-		ai_will_do = { factor = 0 }
+		ai_will_do = {
+			factor = 0
+		}
 	}
 
 	ms98_dbg_unlock_act2_focuses = {
@@ -2853,7 +2851,7 @@ ms98_debug_regional_category = {
 					limit = { NOT = { has_country_flag = ms98_nmy_6inf2art_template_ready } }
 					set_country_flag = ms98_nmy_6inf2art_template_ready
 					division_template = {
-						name = "缅共人民革命步兵师"
+						name = "CPB People's Revolutionary Infantry Division"
 						regiments = {
 							infantry = { x = 0 y = 0 }
 							infantry = { x = 0 y = 1 }
@@ -2872,7 +2870,7 @@ ms98_debug_regional_category = {
 				hidden_effect = {
 					999 = {
 						create_unit = {
-							division = "division_template = \"缅共人民革命步兵师\" start_experience_factor = 0.35 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+							division = "division_template = \"CPB People's Revolutionary Infantry Division\" start_experience_factor = 0.35 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
 							owner = NMY
 							prioritize_location = 7603
 							allow_spawning_on_enemy_provs = yes
@@ -2881,7 +2879,7 @@ ms98_debug_regional_category = {
 					}
 					993 = {
 						create_unit = {
-							division = "division_template = \"缅共人民革命步兵师\" start_experience_factor = 0.35 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+							division = "division_template = \"CPB People's Revolutionary Infantry Division\" start_experience_factor = 0.35 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
 							owner = NMY
 							prioritize_location = 7909
 							allow_spawning_on_enemy_provs = yes
@@ -2890,7 +2888,7 @@ ms98_debug_regional_category = {
 					}
 					1036 = {
 						create_unit = {
-							division = "division_template = \"缅共人民革命步兵师\" start_experience_factor = 0.35 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+							division = "division_template = \"CPB People's Revolutionary Infantry Division\" start_experience_factor = 0.35 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
 							owner = NMY
 							prioritize_location = 4425
 							allow_spawning_on_enemy_provs = yes
