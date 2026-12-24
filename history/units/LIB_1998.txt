@@ -1,0 +1,27 @@
+### 1998.01.01 LIB 陆军常备部队与武器储备（按1998年利比里亚武装部队(AFL)现役约9k地面兵力实装） ###
+
+division_template = {
+	name = "利比里亚步兵旅"
+	division_names_group = MS98_GEN_INF_01
+	regiments = {
+		infantry = { x = 0 y = 0 }
+		infantry = { x = 0 y = 1 }
+		infantry = { x = 0 y = 2 }
+		infantry = { x = 0 y = 3 }
+	}
+	support = {
+		recon = { x = 0 y = 0 }
+	}
+}
+
+units = {
+	division = { name = "第1步兵旅（蒙罗维亚）" location = 7959 division_template = "利比里亚步兵旅" start_experience_factor = 0.32 }
+	division = { name = "第2省属步兵旅" location = 8006 division_template = "利比里亚步兵旅" start_experience_factor = 0.30 }
+}
+
+instant_effect = {
+	add_equipment_to_stockpile = { type = infantry_equipment_0 amount = 270 producer = LIB }
+	add_equipment_to_stockpile = { type = support_equipment_1 amount = 40 producer = LIB }
+	### 1998 开局军工生产线（1座军工厂） ###
+	add_equipment_production = { equipment = { type = infantry_equipment_0 creator = "LIB" } requested_factories = 1 progress = 0.50 efficiency = 60 }
+}

@@ -1,0 +1,32 @@
+### 1998.01.01 URG 陆军常备部队与武器储备（按1998年乌拉圭陆军现役约18k地面兵力实装） ###
+
+division_template = {
+	name = "乌拉圭步兵师"
+	division_names_group = MS98_GEN_INF_01
+	regiments = {
+		infantry = { x = 0 y = 0 }
+		infantry = { x = 0 y = 1 }
+		infantry = { x = 0 y = 2 }
+		motorized = { x = 1 y = 0 }
+	}
+	support = {
+		engineer = { x = 0 y = 0 }
+		recon = { x = 0 y = 1 }
+	}
+}
+
+units = {
+	division = { name = "第1陆军师（蒙得维的亚）" location = 10362 division_template = "乌拉圭步兵师" start_experience_factor = 0.40 }
+	division = { name = "第2陆军师（派桑杜）" location = 10502 division_template = "乌拉圭步兵师" start_experience_factor = 0.38 }
+	division = { name = "第3陆军师（萨尔托）" location = 12468 division_template = "乌拉圭步兵师" start_experience_factor = 0.38 }
+	division = { name = "第4陆军师（梅洛/塞罗拉尔戈）" location = 1641 division_template = "乌拉圭步兵师" start_experience_factor = 0.38 }
+}
+
+instant_effect = {
+	add_equipment_to_stockpile = { type = infantry_equipment_0 amount = 540 producer = URG }
+	add_equipment_to_stockpile = { type = support_equipment_1 amount = 50 producer = URG }
+	add_equipment_to_stockpile = { type = motorized_equipment_1 amount = 50 producer = URG }
+	### 1998 开局军工生产线（2座军工厂） ###
+	add_equipment_production = { equipment = { type = infantry_equipment_0 creator = "URG" } requested_factories = 1 progress = 0.50 efficiency = 60 }
+	add_equipment_production = { equipment = { type = support_equipment_1 creator = "URG" } requested_factories = 1 progress = 0.50 efficiency = 60 }
+}

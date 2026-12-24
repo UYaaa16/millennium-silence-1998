@@ -1,0 +1,45 @@
+# ==============================================================================
+# Millennium Silence 1998 - AI countries keep the peace until the story lets them go
+# ==============================================================================
+
+# Scope: country. The modifier switches itself off for players and after the story (see its enable block).
+ms98_ai_peace_attach = {
+	if = {
+		limit = { NOT = { has_dynamic_modifier = { modifier = ms98_ai_peace_dm } } }
+		add_dynamic_modifier = { modifier = ms98_ai_peace_dm }
+	}
+}
+
+# Second half of the Korean crisis: the submarine, the strike on Pyongyang, the general offensive.
+ms98_prk_crisis_submarine = {
+	if = {
+		limit = { country_exists = PRK }
+		PRK = {
+			clr_country_flag = ms98_prk_crisis_on_hold
+			country_event = { id = ms98_prk_crisis.5 days = 3 }
+		}
+	}
+	if = {
+		limit = { country_exists = USA }
+		USA = { country_event = { id = ms98_prk_crisis.51 days = 3 } }
+	}
+	if = {
+		limit = { country_exists = KOR }
+		KOR = { country_event = { id = ms98_prk_crisis.51 days = 3 } }
+	}
+}
+
+# After the missile test (ms98_prk_crisis.4): go on at once, or wait for the great war.
+ms98_prk_crisis_after_test = {
+	if = {
+		limit = {
+			country_exists = PRK
+			PRK = { ms98_prk_may_attack = yes }
+		}
+		ms98_prk_crisis_submarine = yes
+	}
+	else_if = {
+		limit = { country_exists = PRK }
+		PRK = { set_country_flag = ms98_prk_crisis_on_hold }
+	}
+}

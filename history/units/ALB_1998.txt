@@ -1,0 +1,48 @@
+### 1998.01.01 ALB 陆军常备部队与武器储备（按1998年阿尔巴尼亚陆军重建期现役约20k地面兵力实装） ###
+
+division_template = {
+	name = "阿尔巴尼亚步兵旅"
+	division_names_group = MS98_GEN_INF_01
+	regiments = {
+		infantry = { x = 0 y = 0 }
+		infantry = { x = 0 y = 1 }
+		infantry = { x = 0 y = 2 }
+		infantry = { x = 0 y = 3 }
+	}
+	regimental_support = {
+		artillery_brigade = { x = 0 y = 0 }
+	}
+	support = {
+		engineer = { x = 0 y = 0 }
+		recon = { x = 0 y = 1 }
+	}
+}
+
+division_template = {
+	name = "阿尔巴尼亚快速反应旅"
+	division_names_group = MS98_GEN_MOT_01
+	regiments = {
+		motorized = { x = 0 y = 0 }
+		motorized = { x = 0 y = 1 }
+		motorized = { x = 0 y = 2 }
+	}
+	support = {
+		recon = { x = 0 y = 0 }
+	}
+}
+
+units = {
+	division = { name = "第1步兵师旅（地拉那）" location = 9914 division_template = "阿尔巴尼亚步兵旅" start_experience_factor = 0.30 }
+	division = { name = "第2北部步兵旅（斯库台）" location = 9780 division_template = "阿尔巴尼亚步兵旅" start_experience_factor = 0.30 }
+	division = { name = "第3南部步兵旅（吉罗卡斯特）" location = 914 division_template = "阿尔巴尼亚步兵旅" start_experience_factor = 0.30 }
+	division = { name = "快速反应旅（都拉斯）" location = 13255 division_template = "阿尔巴尼亚快速反应旅" start_experience_factor = 0.34 }
+}
+
+instant_effect = {
+	add_equipment_to_stockpile = { type = infantry_equipment_0 amount = 510 producer = ALB }
+	add_equipment_to_stockpile = { type = support_equipment_1 amount = 40 producer = ALB }
+	add_equipment_to_stockpile = { type = artillery_equipment_1 amount = 20 producer = ALB }
+	add_equipment_to_stockpile = { type = motorized_equipment_1 amount = 40 producer = ALB }
+	### 1998 开局军工生产线（1座军工厂） ###
+	add_equipment_production = { equipment = { type = infantry_equipment_0 creator = "ALB" } requested_factories = 1 progress = 0.50 efficiency = 60 }
+}

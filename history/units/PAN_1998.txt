@@ -1,0 +1,19 @@
+### 1998.01.01 PAN 陆军常备部队与武器储备（1998年巴拿马无正规军，按巴拿马公共部队编制实装1个营级单位） ###
+
+division_template = {
+	name = "公共武装力量营"
+	division_names_group = MS98_GEN_INF_01
+	regiments = {
+		infantry = { x = 0 y = 0 }
+	}
+}
+
+units = {
+	division = { name = "巴拿马公共部队（国家警察）" location = 7630 division_template = "公共武装力量营" start_experience_factor = 0.35 }
+}
+
+instant_effect = {
+	add_equipment_to_stockpile = { type = infantry_equipment_0 amount = 150 producer = PAN }
+	### 1998 开局军工生产线（1座军工厂） ###
+	add_equipment_production = { equipment = { type = infantry_equipment_0 creator = "PAN" } requested_factories = 1 progress = 0.50 efficiency = 60 }
+}

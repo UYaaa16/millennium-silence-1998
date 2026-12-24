@@ -1,0 +1,64 @@
+### 1998.01.01 SUD 陆军常备部队与武器储备（按1998年苏丹武装部队现役约78k地面兵力实装） ###
+
+division_template = {
+	name = "苏丹装甲师"
+	division_names_group = MS98_GEN_ARM_01
+	regiments = {
+		medium_armor = { x = 0 y = 0 }
+		medium_armor = { x = 0 y = 1 }
+		motorized = { x = 1 y = 0 }
+		motorized = { x = 1 y = 1 }
+		motorized = { x = 1 y = 2 }
+		motorized = { x = 1 y = 3 }
+	}
+	regimental_support = {
+		artillery_brigade = { x = 1 y = 0 }
+	}
+	support = {
+		engineer = { x = 0 y = 0 }
+		recon = { x = 0 y = 1 }
+	}
+}
+
+division_template = {
+	name = "苏丹步兵师"
+	division_names_group = MS98_GEN_INF_01
+	regiments = {
+		infantry = { x = 0 y = 0 }
+		infantry = { x = 0 y = 1 }
+		infantry = { x = 0 y = 2 }
+		infantry = { x = 1 y = 0 }
+		infantry = { x = 1 y = 1 }
+		infantry = { x = 1 y = 2 }
+		infantry = { x = 2 y = 0 }
+		infantry = { x = 2 y = 1 }
+		infantry = { x = 2 y = 2 }
+	}
+	regimental_support = {
+		artillery_brigade = { x = 0 y = 0 }
+	}
+	support = {
+		engineer = { x = 0 y = 0 }
+		recon = { x = 0 y = 1 }
+	}
+}
+
+units = {
+	division = { name = "第7装甲师（喀土穆）" location = 12806 division_template = "苏丹装甲师" start_experience_factor = 0.40 }
+	division = { name = "第1步兵师（青尼罗河）" location = 1914 division_template = "苏丹步兵师" start_experience_factor = 0.36 }
+	division = { name = "第2步兵师（卡萨拉/苏丹港）" location = 12725 division_template = "苏丹步兵师" start_experience_factor = 0.36 }
+	division = { name = "第5步兵师（科尔多凡）" location = 2016 division_template = "苏丹步兵师" start_experience_factor = 0.36 }
+	division = { name = "第6步兵师（北达尔富尔）" location = 7987 division_template = "苏丹步兵师" start_experience_factor = 0.36 }
+	division = { name = "第14步兵师（加扎勒河）" location = 1953 division_template = "苏丹步兵师" start_experience_factor = 0.38 }
+	division = { name = "第16步兵师（南达尔富尔）" location = 1960 division_template = "苏丹步兵师" start_experience_factor = 0.36 }
+	division = { name = "赤道司令部师（朱巴）" location = 2096 division_template = "苏丹步兵师" start_experience_factor = 0.38 }
+}
+
+instant_effect = {
+	add_equipment_to_stockpile = { type = infantry_equipment_0 amount = 2130 producer = SUD }
+	add_equipment_to_stockpile = { type = support_equipment_1 amount = 100 producer = SUD }
+	add_equipment_to_stockpile = { type = artillery_equipment_1 amount = 50 producer = SUD }
+	add_equipment_to_stockpile = { type = motorized_equipment_1 amount = 50 producer = SUD }
+	if = { limit = { has_dlc = "No Step Back" } add_equipment_to_stockpile = { type = medium_tank_chassis_1 variant_name = "ZTZ-88B主战坦克" amount = 90 producer = PRC } }
+	else = { add_equipment_to_stockpile = { type = medium_tank_equipment_1 amount = 90 producer = PRC } }
+}

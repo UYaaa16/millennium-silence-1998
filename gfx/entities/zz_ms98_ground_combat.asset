@@ -1,0 +1,57 @@
+# Millennium Silence 1998 - ground battle: rocket launcher of the infantry, light of the guns  (made by .dev/mdl/py/gnd_out.py)
+
+entity = {
+	name = "ms98_launcher_entity"
+	pdxmesh = "ms98_launcher_mesh"
+	scale = 1.0
+	get_state_from_parent = yes
+	default_state = "idle"
+	state = { name = "idle" }
+	state = { name = "move" }
+	state = { name = "retreat" }
+	state = { name = "training" }
+	state = { name = "death" }
+	state = { name = "attack" }
+	state = { name = "defend" }
+	state = { name = "support_attack" }
+	state = { name = "fire_rocket" animation = "attack"
+		event = { time = 2.10 node = "muzzle" particle = "ms98_rpg_particle" keep_particle = yes light = "ms98_gun_light" sound = { soundeffect = ms98_rpg_fire } }
+		event = { time = 2.10 node = "muzzle" particle = "ms98_rpg_l_particle" keep_particle = yes }
+	}
+}
+
+light = {
+	name = "ms98_gun_light"
+	
+	color = { 
+		r = { 1.0 }
+		g = { 0.52 }
+		b = { 0.22 }
+	}
+	
+	intensity = 3, fade
+	radius = 9
+	falloff = 2
+	
+	position = { x = 0 y = 0 z = 0 }
+
+	animation = {
+		name = "fade"
+		start = 0
+		duration = 2.0
+		repeat = no
+		op = "MUL" # "MUL"/"ADD"/"ABS"
+		minValue = 0
+		maxValue = 1
+		curve = { 
+			0	0
+			0.05 1
+			0.1	0
+			0.15	1
+			0.2	0
+			0.25	1
+			0.3	0
+			1	0
+		}
+	}	
+}

@@ -15,7 +15,7 @@ ms98_kas_ensure_maoist_templates = {
 				basic_medium_tank_chassis = 1
 			}
 			create_equipment_variant = {
-				name = "People's Assault Light-Medium Tank"
+				name = "人民突击轻中战车"
 				type = medium_tank_chassis_1
 				allow_without_tech = yes
 				parent_version = 0
@@ -41,7 +41,7 @@ ms98_kas_ensure_maoist_templates = {
 		limit = { NOT = { has_country_flag = ms98_kas_maoist_templates_ready } }
 		set_country_flag = ms98_kas_maoist_templates_ready
 		division_template = {
-			name = "People's Liberation Guerrilla Column"
+			name = "人民解放游击纵队"
 			regiments = {
 				infantry = { x = 0 y = 0 }
 				infantry = { x = 0 y = 1 }
@@ -52,8 +52,10 @@ ms98_kas_ensure_maoist_templates = {
 				infantry = { x = 2 y = 0 }
 				infantry = { x = 2 y = 1 }
 				infantry = { x = 2 y = 2 }
-				artillery_brigade = { x = 3 y = 0 }
-				artillery_brigade = { x = 3 y = 1 }
+			}
+			regimental_support = {
+				artillery_brigade = { x = 0 y = 0 }
+				artillery_brigade = { x = 1 y = 0 }
 			}
 			support = {
 				engineer = { x = 0 y = 0 }
@@ -62,7 +64,7 @@ ms98_kas_ensure_maoist_templates = {
 			}
 		}
 		division_template = {
-			name = "Egalitarian Republic Assault Division"
+			name = "平等共和国突击师"
 			regiments = {
 				motorized = { x = 0 y = 0 }
 				motorized = { x = 0 y = 1 }
@@ -70,9 +72,11 @@ ms98_kas_ensure_maoist_templates = {
 				motorized = { x = 1 y = 0 }
 				motorized = { x = 1 y = 1 }
 				motorized = { x = 1 y = 2 }
-				artillery_brigade = { x = 2 y = 0 }
-				artillery_brigade = { x = 2 y = 1 }
-				medium_armor = { x = 3 y = 0 }
+				medium_armor = { x = 2 y = 0 }
+			}
+			regimental_support = {
+				artillery_brigade = { x = 0 y = 0 }
+				artillery_brigade = { x = 1 y = 0 }
 			}
 			support = {
 				engineer = { x = 0 y = 0 }
@@ -290,7 +294,7 @@ ms98_india_proxy_launch_civil_war = {
 				limit = { num_divisions < 32 }
 				capital_scope = {
 					create_unit = {
-						division = "division_template = \"Egalitarian Republic Assault Division\" start_experience_factor = 0.55 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+						division = "division_template = \"平等共和国突击师\" start_experience_factor = 0.55 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
 						owner = KAS
 						allow_spawning_on_enemy_provs = no
 						count = 8
@@ -307,7 +311,7 @@ ms98_india_proxy_launch_civil_war = {
 				add_to_temp_variable = { var = ms98_kas_spawn_cap value = 1 }
 				random_owned_controlled_state = {
 					create_unit = {
-						division = "division_template = \"People's Liberation Guerrilla Column\" start_experience_factor = 0.50 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+						division = "division_template = \"人民解放游击纵队\" start_experience_factor = 0.50 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
 						owner = KAS
 						allow_spawning_on_enemy_provs = no
 						count = 1
@@ -318,7 +322,7 @@ ms98_india_proxy_launch_civil_war = {
 				limit = { check_variable = { var = global.ms98_ind_proxy_prc_prep value = 1 compare = greater_than_or_equals } }
 				capital_scope = {
 					create_unit = {
-						division = "division_template = \"People's Liberation Guerrilla Column\" start_experience_factor = 0.55 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+						division = "division_template = \"人民解放游击纵队\" start_experience_factor = 0.55 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
 						owner = KAS
 						allow_spawning_on_enemy_provs = no
 						count = 2
@@ -329,7 +333,7 @@ ms98_india_proxy_launch_civil_war = {
 				limit = { check_variable = { var = global.ms98_ind_proxy_prc_prep value = 2 compare = greater_than_or_equals } }
 				capital_scope = {
 					create_unit = {
-						division = "division_template = \"Egalitarian Republic Assault Division\" start_experience_factor = 0.60 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+						division = "division_template = \"平等共和国突击师\" start_experience_factor = 0.60 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
 						owner = KAS
 						allow_spawning_on_enemy_provs = no
 						count = 2
@@ -340,7 +344,7 @@ ms98_india_proxy_launch_civil_war = {
 				limit = { check_variable = { var = global.ms98_ind_proxy_prc_prep value = 3 compare = greater_than_or_equals } }
 				capital_scope = {
 					create_unit = {
-						division = "division_template = \"People's Liberation Guerrilla Column\" start_experience_factor = 0.55 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+						division = "division_template = \"人民解放游击纵队\" start_experience_factor = 0.55 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
 						owner = KAS
 						allow_spawning_on_enemy_provs = no
 						count = 2
@@ -369,7 +373,7 @@ ms98_india_proxy_launch_civil_war = {
 				limit = { num_divisions < 75 }
 				capital_scope = {
 					create_unit = {
-						division = "division_template = \"Indian Northern Armored Division\" start_experience_factor = 0.45 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+						division = "division_template = \"印军北方装甲师\" start_experience_factor = 0.45 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
 						owner = RAJ
 						allow_spawning_on_enemy_provs = no
 						count = 10
@@ -386,7 +390,7 @@ ms98_india_proxy_launch_civil_war = {
 				add_to_temp_variable = { var = ms98_raj_spawn_cap value = 1 }
 				random_owned_controlled_state = {
 					create_unit = {
-						division = "division_template = \"Indian Mountain Border Infantry Division\" start_experience_factor = 0.40 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+						division = "division_template = \"印军山地边防步兵师\" start_experience_factor = 0.40 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
 						owner = RAJ
 						allow_spawning_on_enemy_provs = no
 						count = 1
@@ -397,7 +401,7 @@ ms98_india_proxy_launch_civil_war = {
 				limit = { check_variable = { var = global.ms98_ind_proxy_usa_prep value = 1 compare = greater_than_or_equals } }
 				capital_scope = {
 					create_unit = {
-						division = "division_template = \"Indian Mountain Border Infantry Division\" start_experience_factor = 0.45 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+						division = "division_template = \"印军山地边防步兵师\" start_experience_factor = 0.45 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
 						owner = RAJ
 						allow_spawning_on_enemy_provs = no
 						count = 2
@@ -408,7 +412,7 @@ ms98_india_proxy_launch_civil_war = {
 				limit = { check_variable = { var = global.ms98_ind_proxy_usa_prep value = 2 compare = greater_than_or_equals } }
 				capital_scope = {
 					create_unit = {
-						division = "division_template = \"Indian Northern Armored Division\" start_experience_factor = 0.50 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+						division = "division_template = \"印军北方装甲师\" start_experience_factor = 0.50 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
 						owner = RAJ
 						allow_spawning_on_enemy_provs = no
 						count = 2
@@ -419,7 +423,7 @@ ms98_india_proxy_launch_civil_war = {
 				limit = { check_variable = { var = global.ms98_ind_proxy_usa_prep value = 3 compare = greater_than_or_equals } }
 				capital_scope = {
 					create_unit = {
-						division = "division_template = \"Indian Mountain Border Infantry Division\" start_experience_factor = 0.45 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+						division = "division_template = \"印军山地边防步兵师\" start_experience_factor = 0.45 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
 						owner = RAJ
 						allow_spawning_on_enemy_provs = no
 						count = 2

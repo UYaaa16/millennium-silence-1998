@@ -1,0 +1,90 @@
+### 1998.01.01 COL 陆军常备部队与武器储备（按1998年哥伦比亚陆军现役约118k地面兵力实装） ###
+
+division_template = {
+	name = "哥伦比亚机械化骑兵师"
+	division_names_group = MS98_GEN_ARM_01
+	regiments = {
+		light_armor = { x = 0 y = 0 }
+		light_armor = { x = 0 y = 1 }
+		motorized = { x = 1 y = 0 }
+		motorized = { x = 1 y = 1 }
+		motorized = { x = 1 y = 2 }
+		motorized = { x = 1 y = 3 }
+	}
+	regimental_support = {
+		artillery_brigade = { x = 0 y = 0 }
+		artillery = { x = 1 y = 0 }
+	}
+	support = {
+		engineer = { x = 0 y = 0 }
+		mot_recon = { x = 0 y = 1 }
+	}
+}
+
+division_template = {
+	name = "哥伦比亚步兵师"
+	division_names_group = MS98_GEN_INF_01
+	regiments = {
+		infantry = { x = 0 y = 0 }
+		infantry = { x = 0 y = 1 }
+		infantry = { x = 0 y = 2 }
+		infantry = { x = 1 y = 0 }
+		infantry = { x = 1 y = 1 }
+		infantry = { x = 1 y = 2 }
+		infantry = { x = 2 y = 0 }
+		infantry = { x = 2 y = 1 }
+		infantry = { x = 2 y = 2 }
+	}
+	regimental_support = {
+		artillery_brigade = { x = 0 y = 0 }
+		artillery = { x = 1 y = 0 }
+	}
+	support = {
+		engineer = { x = 0 y = 0 }
+		recon = { x = 0 y = 1 }
+	}
+}
+
+division_template = {
+	name = "哥伦比亚反游击机动师"
+	division_names_group = MS98_GEN_MNT_01
+	regiments = {
+		mountaineers = { x = 0 y = 0 }
+		mountaineers = { x = 0 y = 1 }
+		mountaineers = { x = 0 y = 2 }
+		mountaineers = { x = 0 y = 3 }
+		infantry = { x = 1 y = 0 }
+		infantry = { x = 1 y = 1 }
+		infantry = { x = 1 y = 2 }
+	}
+	support = {
+		engineer = { x = 0 y = 0 }
+		recon = { x = 0 y = 1 }
+	}
+}
+
+units = {
+	division = { name = "第5陆军师（波哥大）" location = 10747 division_template = "哥伦比亚步兵师" start_experience_factor = 0.46 }
+	division = { name = "第1陆军师（卡塔赫纳/圣玛尔塔）" location = 12790 division_template = "哥伦比亚步兵师" start_experience_factor = 0.45 }
+	division = { name = "第2陆军师（麦德林/布卡拉曼加）" location = 2023 division_template = "哥伦比亚步兵师" start_experience_factor = 0.45 }
+	division = { name = "第3陆军师（卡利/昆迪纳马卡）" location = 2079 division_template = "哥伦比亚步兵师" start_experience_factor = 0.45 }
+	division = { name = "第4陆军师（比亚维森西奥/梅塔）" location = 1887 division_template = "哥伦比亚步兵师" start_experience_factor = 0.46 }
+	division = { name = "第10装甲骑兵旅（拉瓜希拉）" location = 4969 division_template = "哥伦比亚机械化骑兵师" start_experience_factor = 0.46 }
+	division = { name = "快速部署部队FUDRA（波哥大）" location = 10747 division_template = "哥伦比亚反游击机动师" start_experience_factor = 0.52 }
+	division = { name = "第1机动旅（梅塔）" location = 2007 division_template = "哥伦比亚反游击机动师" start_experience_factor = 0.50 }
+	division = { name = "第2机动旅（安蒂奥基亚）" location = 1937 division_template = "哥伦比亚反游击机动师" start_experience_factor = 0.50 }
+	division = { name = "第3机动旅（梅塔/亚诺斯）" location = 5026 division_template = "哥伦比亚反游击机动师" start_experience_factor = 0.48 }
+	division = { name = "第4机动旅（昆迪纳马卡）" location = 7936 division_template = "哥伦比亚步兵师" start_experience_factor = 0.45 }
+	division = { name = "第5丛林旅（梅塔/亚马孙）" location = 10792 division_template = "哥伦比亚反游击机动师" start_experience_factor = 0.48 }
+}
+
+instant_effect = {
+	add_equipment_to_stockpile = { type = infantry_equipment_0 amount = 3210 producer = COL }
+	add_equipment_to_stockpile = { type = support_equipment_1 amount = 150 producer = COL }
+	add_equipment_to_stockpile = { type = artillery_equipment_1 amount = 60 producer = COL }
+	add_equipment_to_stockpile = { type = motorized_equipment_1 amount = 50 producer = COL }
+	if = { limit = { has_dlc = "No Step Back" } add_equipment_to_stockpile = { type = light_tank_chassis_0 variant_name = "M8/LAV 装甲侦察车" amount = 90 producer = USA } }
+	else = { add_equipment_to_stockpile = { type = light_tank_equipment_1 amount = 90 producer = USA } }
+	### 1998 开局军工生产线（1座军工厂） ###
+	add_equipment_production = { equipment = { type = infantry_equipment_0 creator = "COL" } requested_factories = 1 progress = 0.50 efficiency = 60 }
+}

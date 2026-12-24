@@ -1,7 +1,7 @@
 ### 1998.01.01 CAN 陆军常备部队与武器储备（按1998年现役约35k地面兵力实装） ###
 
 division_template = {
-	name = "NATO Heavy Mechanized Division"
+	name = "北约重装机械化师"
 	division_names_group = MS98_GEN_MEC_01
 	regiments = {
 		mechanized = { x = 0 y = 0 }
@@ -12,12 +12,14 @@ division_template = {
 		mechanized = { x = 1 y = 2 }
 		medium_armor = { x = 2 y = 0 }
 		medium_armor = { x = 2 y = 1 }
-		medium_armor = { x = 2 y = 2 }
-		medium_armor = { x = 2 y = 3 }
+		medium_armor = { x = 3 y = 0 }
+		medium_armor = { x = 3 y = 1 }
+	}
+	regimental_support = {
+		artillery_brigade = { x = 0 y = 0 }
+		artillery_brigade = { x = 1 y = 0 }
+		artillery_brigade = { x = 2 y = 0 }
 		artillery_brigade = { x = 3 y = 0 }
-		artillery_brigade = { x = 3 y = 1 }
-		artillery_brigade = { x = 3 y = 2 }
-		artillery_brigade = { x = 3 y = 3 }
 	}
 	support = {
 		engineer = { x = 0 y = 0 }
@@ -28,7 +30,7 @@ division_template = {
 }
 
 division_template = {
-	name = "NATO Armored Division"
+	name = "北约装甲师"
 	division_names_group = MS98_GEN_ARM_01
 	regiments = {
 		medium_armor = { x = 0 y = 0 }
@@ -42,8 +44,10 @@ division_template = {
 		mechanized = { x = 2 y = 2 }
 		mechanized = { x = 2 y = 3 }
 		mechanized = { x = 2 y = 4 }
-		artillery_brigade = { x = 3 y = 0 }
-		artillery_brigade = { x = 3 y = 1 }
+	}
+	regimental_support = {
+		artillery_brigade = { x = 0 y = 0 }
+		artillery_brigade = { x = 2 y = 0 }
 	}
 	support = {
 		engineer = { x = 0 y = 0 }
@@ -53,7 +57,7 @@ division_template = {
 }
 
 division_template = {
-	name = "NATO Motorized Infantry Brigade"
+	name = "北约摩托化步兵旅"
 	division_names_group = MS98_GEN_MOT_01
 	regiments = {
 		motorized = { x = 0 y = 0 }
@@ -61,7 +65,9 @@ division_template = {
 		motorized = { x = 0 y = 2 }
 		motorized = { x = 1 y = 0 }
 		motorized = { x = 1 y = 1 }
-		artillery_brigade = { x = 2 y = 0 }
+	}
+	regimental_support = {
+		artillery_brigade = { x = 0 y = 0 }
 	}
 	support = {
 		engineer = { x = 0 y = 0 }
@@ -70,26 +76,26 @@ division_template = {
 }
 
 units = {
-	division = { name = "1 Canadian Mechanized Brigade Group (Edmonton)" location = 3778 division_template = "NATO Heavy Mechanized Division" start_experience_factor = 0.50 }
-	division = { name = "2 Canadian Armored Mechanized Brigade Group (Petawawa)" location = 4345 division_template = "NATO Armored Division" start_experience_factor = 0.50 }
-	division = { name = "5 Canadian Light Mechanized Brigade (Quebec)" location = 4739 division_template = "NATO Motorized Infantry Brigade" start_experience_factor = 0.50 }
-	division = { name = "32 Canadian Reserve Mobile Brigade (Toronto)" location = 3010 division_template = "NATO Motorized Infantry Brigade" start_experience_factor = 0.50 }
+	division = { name = "第1加拿大机械化旅群（埃德蒙顿）" location = 3778 division_template = "北约重装机械化师" start_experience_factor = 0.50 }
+	division = { name = "第2加拿大装甲机械化旅群（佩塔瓦瓦）" location = 4345 division_template = "北约装甲师" start_experience_factor = 0.50 }
+	division = { name = "第5加拿大轻装机械化旅（魁北克）" location = 4739 division_template = "北约摩托化步兵旅" start_experience_factor = 0.50 }
+	division = { name = "第32加拿大预备役机动旅（多伦多）" location = 3010 division_template = "北约摩托化步兵旅" start_experience_factor = 0.50 }
 }
 
 instant_effect = {
-	add_equipment_to_stockpile = { type = infantry_equipment_2 amount = 4400 producer = CAN }
+	add_equipment_to_stockpile = { type = infantry_equipment_0 amount = 4400 producer = CAN }
 	add_equipment_to_stockpile = { type = support_equipment_1 amount = 480 producer = CAN }
 	add_equipment_to_stockpile = { type = artillery_equipment_1 amount = 340 producer = CAN }
 	add_equipment_to_stockpile = { type = motorized_equipment_1 amount = 600 producer = CAN }
 	add_equipment_to_stockpile = { type = mechanized_equipment_1 amount = 380 producer = CAN }
-	if = { limit = { has_dlc = "No Step Back" } add_equipment_to_stockpile = { type = medium_tank_chassis_1 variant_name = "Leopard C1 MBT" amount = 180 producer = CAN } }
+	if = { limit = { has_dlc = "No Step Back" } add_equipment_to_stockpile = { type = medium_tank_chassis_1 variant_name = "豹 C1 主战坦克" amount = 180 producer = CAN } }
 	else = { add_equipment_to_stockpile = { type = medium_tank_equipment_1 amount = 180 producer = CAN } }
 	### 1998 开局军工生产线（满载分配：3座军工厂） ###
 	add_equipment_production = { equipment = { type = infantry_equipment_0 creator = "CAN" } requested_factories = 1 progress = 0.55 efficiency = 65 }
 	add_equipment_production = { equipment = { type = support_equipment_1 creator = "CAN" } requested_factories = 1 progress = 0.50 efficiency = 60 }
 	if = {
 		limit = { has_dlc = "By Blood Alone" }
-		add_equipment_production = { equipment = { type = small_plane_airframe_1 creator = "CAN" version_name = "CF-18A Hornet Fighter" } requested_factories = 1 progress = 0.45 efficiency = 55 }
+		add_equipment_production = { equipment = { type = small_plane_airframe_1 creator = "CAN" version_name = "CF-18A 大黄蜂战斗机" } requested_factories = 1 progress = 0.45 efficiency = 55 }
 	}
 	else = {
 		add_equipment_production = { equipment = { type = fighter_equipment_1 creator = "CAN" } requested_factories = 1 progress = 0.45 efficiency = 55 }

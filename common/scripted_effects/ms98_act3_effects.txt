@@ -57,12 +57,12 @@ ms98_act3_cleanup_war1_spirits = {
 			ms98_war1_merge_war_buffs = yes
 			ms98_pw_unlock_templates = yes
 			if = {
-				limit = { has_template = "Southwest Mountain Garrison Division" }
-				set_division_template_lock = { division_template = "Southwest Mountain Garrison Division" is_locked = no }
+				limit = { has_template = "西南山地守备师" }
+				set_division_template_lock = { division_template = "西南山地守备师" is_locked = no }
 			}
 			if = {
-				limit = { has_template = "Southwest Elite Mountain Counterattack Division" }
-				set_division_template_lock = { division_template = "Southwest Elite Mountain Counterattack Division" is_locked = no }
+				limit = { has_template = "西南精锐山地反攻师" }
+				set_division_template_lock = { division_template = "西南精锐山地反攻师" is_locked = no }
 			}
 			if = {
 				limit = { has_idea = ms98_prc_chongqing_bastion_idea }
@@ -1465,7 +1465,7 @@ ms98_act3_spawn_warlord_garrison = {
 		limit = { NOT = { has_country_flag = ms98_d4_template_ready } }
 		set_country_flag = ms98_d4_template_ready
 		division_template = {
-			name = "Regional Garrison Combined Brigade"
+			name = "地方守备混成旅"
 			regiments = {
 				infantry = { x = 0 y = 0 }
 				infantry = { x = 0 y = 1 }
@@ -1474,15 +1474,17 @@ ms98_act3_spawn_warlord_garrison = {
 				infantry = { x = 1 y = 1 }
 				motorized = { x = 2 y = 0 }
 			}
+			regimental_support = {
+				artillery = { x = 0 y = 0 }
+			}
 			support = {
 				engineer = { x = 0 y = 0 }
-				artillery = { x = 0 y = 1 }
 			}
 		}
 	}
 	random_owned_controlled_state = {
 		create_unit = {
-			division = "division_template = \"Regional Garrison Combined Brigade\" start_experience_factor = 0.35 start_equipment_factor = 0.90 start_manpower_factor = 1.0"
+			division = "division_template = \"地方守备混成旅\" start_experience_factor = 0.35 start_equipment_factor = 0.90 start_manpower_factor = 1.0"
 			owner = PREV
 			allow_spawning_on_enemy_provs = yes
 			count = 6
@@ -1628,7 +1630,7 @@ ms98_act3_shatter_china_d4 = {
 				limit = { NOT = { has_country_flag = ms98_d4_template_ready } }
 				set_country_flag = ms98_d4_template_ready
 				division_template = {
-					name = "Southwest Reorganized Red Army Division"
+					name = "西南重整红军师"
 					regiments = {
 						infantry = { x = 0 y = 0 }
 						infantry = { x = 0 y = 1 }
@@ -1636,7 +1638,9 @@ ms98_act3_shatter_china_d4 = {
 						infantry = { x = 1 y = 0 }
 						infantry = { x = 1 y = 1 }
 						medium_armor = { x = 2 y = 0 }
-						artillery_brigade = { x = 3 y = 0 }
+					}
+					regimental_support = {
+						artillery_brigade = { x = 0 y = 0 }
 					}
 					support = {
 						engineer = { x = 0 y = 0 }
@@ -1648,7 +1652,7 @@ ms98_act3_shatter_china_d4 = {
 			hidden_effect = {
 				605 = {
 					create_unit = {
-						division = "division_template = \"Southwest Reorganized Red Army Division\" start_experience_factor = 0.55 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+						division = "division_template = \"西南重整红军师\" start_experience_factor = 0.55 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
 						owner = PRC
 						prioritize_location = 4925
 						allow_spawning_on_enemy_provs = yes
@@ -2186,7 +2190,7 @@ ms98_d1_spawn_black_shield_legions = {
 			limit = { NOT = { has_country_flag = ms98_d1_legion_template_ready } }
 			set_country_flag = ms98_d1_legion_template_ready
 			division_template = {
-				name = "Xuanjia Shadow Heavy Division"
+				name = "玄甲暗影重装师"
 				regiments = {
 					medium_armor = { x = 0 y = 0 }
 					medium_armor = { x = 0 y = 1 }
@@ -2196,8 +2200,10 @@ ms98_d1_spawn_black_shield_legions = {
 					mechanized = { x = 1 y = 1 }
 					mechanized = { x = 1 y = 2 }
 					mechanized = { x = 1 y = 3 }
-					mot_artillery_brigade = { x = 2 y = 0 }
-					mot_artillery_brigade = { x = 2 y = 1 }
+				}
+				regimental_support = {
+					mot_artillery_brigade = { x = 0 y = 0 }
+					mot_artillery_brigade = { x = 1 y = 0 }
 				}
 				support = {
 					engineer = { x = 0 y = 0 }
@@ -2210,7 +2216,7 @@ ms98_d1_spawn_black_shield_legions = {
 			limit = { 744 = { is_controlled_by = PRC } }
 			744 = {
 				create_unit = {
-					division = "division_template = \"Xuanjia Shadow Heavy Division\" start_experience_factor = 0.70 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+					division = "division_template = \"玄甲暗影重装师\" start_experience_factor = 0.70 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
 					owner = PRC
 					allow_spawning_on_enemy_provs = yes
 					count = 6
@@ -2220,7 +2226,7 @@ ms98_d1_spawn_black_shield_legions = {
 		else = {
 			capital_scope = {
 				create_unit = {
-					division = "division_template = \"Xuanjia Shadow Heavy Division\" start_experience_factor = 0.70 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+					division = "division_template = \"玄甲暗影重装师\" start_experience_factor = 0.70 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
 					owner = PRC
 					allow_spawning_on_enemy_provs = yes
 					count = 6
@@ -2275,7 +2281,7 @@ ms98_d2_spawn_red_spark_uprising = {
 			limit = { NOT = { has_country_flag = ms98_d2_spark_template_ready } }
 			set_country_flag = ms98_d2_spark_template_ready
 			division_template = {
-				name = "Spark People's Armed Assault Brigade"
+				name = "星火人民武装突击旅"
 				regiments = {
 					infantry = { x = 0 y = 0 }
 					infantry = { x = 0 y = 1 }
@@ -2283,8 +2289,10 @@ ms98_d2_spawn_red_spark_uprising = {
 					infantry = { x = 1 y = 0 }
 					infantry = { x = 1 y = 1 }
 					infantry = { x = 1 y = 2 }
-					artillery_brigade = { x = 2 y = 0 }
-					artillery_brigade = { x = 2 y = 1 }
+				}
+				regimental_support = {
+					artillery_brigade = { x = 0 y = 0 }
+					artillery_brigade = { x = 1 y = 0 }
 				}
 				support = {
 					engineer = { x = 0 y = 0 }
@@ -2296,7 +2304,7 @@ ms98_d2_spawn_red_spark_uprising = {
 			limit = { 613 = { is_owned_by = PRC } }
 			613 = {
 				create_unit = {
-					division = "division_template = \"Spark People's Armed Assault Brigade\" start_experience_factor = 0.60 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+					division = "division_template = \"星火人民武装突击旅\" start_experience_factor = 0.60 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
 					owner = PRC
 					allow_spawning_on_enemy_provs = yes
 					count = 2
@@ -2307,7 +2315,7 @@ ms98_d2_spawn_red_spark_uprising = {
 			limit = { 592 = { is_owned_by = PRC } }
 			592 = {
 				create_unit = {
-					division = "division_template = \"Spark People's Armed Assault Brigade\" start_experience_factor = 0.60 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+					division = "division_template = \"星火人民武装突击旅\" start_experience_factor = 0.60 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
 					owner = PRC
 					allow_spawning_on_enemy_provs = yes
 					count = 2
@@ -2318,7 +2326,7 @@ ms98_d2_spawn_red_spark_uprising = {
 			limit = { 595 = { is_owned_by = PRC } }
 			595 = {
 				create_unit = {
-					division = "division_template = \"Spark People's Armed Assault Brigade\" start_experience_factor = 0.60 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+					division = "division_template = \"星火人民武装突击旅\" start_experience_factor = 0.60 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
 					owner = PRC
 					allow_spawning_on_enemy_provs = yes
 					count = 2
@@ -2329,7 +2337,7 @@ ms98_d2_spawn_red_spark_uprising = {
 			limit = { 608 = { is_owned_by = PRC } }
 			608 = {
 				create_unit = {
-					division = "division_template = \"Spark People's Armed Assault Brigade\" start_experience_factor = 0.60 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+					division = "division_template = \"星火人民武装突击旅\" start_experience_factor = 0.60 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
 					owner = PRC
 					allow_spawning_on_enemy_provs = yes
 					count = 2

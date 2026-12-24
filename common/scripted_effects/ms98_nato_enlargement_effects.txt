@@ -514,7 +514,6 @@ ms98_fsbj_declare_nato_war = {
 						tag = JAP
 						tag = KOR
 						tag = CHI
-						tag = VIN
 						tag = RAJ
 						tag = PHI
 						tag = PAK
@@ -526,6 +525,21 @@ ms98_fsbj_declare_nato_war = {
 					NOT = { has_war_with = USA }
 				}
 				USA = { add_to_faction = PREV }
+			}
+			# 越南不强制并入北约，确保解锁战时国策树由其自主通过「山雨欲来」抉择参战或中立
+			if = {
+				limit = {
+					country_exists = VIN
+					VIN = {
+						is_subject = no
+						NOT = { has_war_with = USA }
+						NOT = { has_country_flag = ms98_vin_war_branch_unlocked }
+					}
+				}
+				VIN = {
+					set_country_flag = ms98_vin_war_branch_unlocked
+					mark_focus_tree_layout_dirty = yes
+				}
 			}
 		}
 	}

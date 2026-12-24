@@ -1,0 +1,86 @@
+### 1998.01.01 CHL 陆军常备部队与武器储备（按1998年智利陆军现役约51k地面兵力实装（第一至第六师）） ###
+
+division_template = {
+	name = "智利装甲师"
+	division_names_group = MS98_GEN_ARM_01
+	regiments = {
+		medium_armor = { x = 0 y = 0 }
+		medium_armor = { x = 0 y = 1 }
+		mechanized = { x = 1 y = 0 }
+		mechanized = { x = 1 y = 1 }
+		mechanized = { x = 1 y = 2 }
+	}
+	regimental_support = {
+		artillery_brigade = { x = 0 y = 0 }
+		artillery_brigade = { x = 1 y = 0 }
+	}
+	support = {
+		engineer = { x = 0 y = 0 }
+		mot_recon = { x = 0 y = 1 }
+		anti_air = { x = 0 y = 2 }
+	}
+}
+
+division_template = {
+	name = "智利步兵师"
+	division_names_group = MS98_GEN_INF_01
+	regiments = {
+		infantry = { x = 0 y = 0 }
+		infantry = { x = 0 y = 1 }
+		infantry = { x = 0 y = 2 }
+		infantry = { x = 1 y = 0 }
+		infantry = { x = 1 y = 1 }
+		infantry = { x = 1 y = 2 }
+	}
+	regimental_support = {
+		artillery_brigade = { x = 0 y = 0 }
+		artillery = { x = 1 y = 0 }
+	}
+	support = {
+		engineer = { x = 0 y = 0 }
+		recon = { x = 0 y = 1 }
+	}
+}
+
+division_template = {
+	name = "智利山地师"
+	division_names_group = MS98_GEN_MNT_01
+	regiments = {
+		mountaineers = { x = 0 y = 0 }
+		mountaineers = { x = 0 y = 1 }
+		mountaineers = { x = 0 y = 2 }
+		mountaineers = { x = 1 y = 0 }
+		mountaineers = { x = 1 y = 1 }
+	}
+	regimental_support = {
+		artillery_brigade = { x = 0 y = 0 }
+	}
+	support = {
+		engineer = { x = 0 y = 0 }
+		recon = { x = 0 y = 1 }
+	}
+}
+
+units = {
+	division = { name = "第1陆军师（安托法加斯塔）" location = 12994 division_template = "智利装甲师" start_experience_factor = 0.48 }
+	division = { name = "第6陆军师（阿里卡/伊基克）" location = 5131 division_template = "智利装甲师" start_experience_factor = 0.48 }
+	division = { name = "第2陆军师（圣地亚哥）" location = 650 division_template = "智利步兵师" start_experience_factor = 0.46 }
+	division = { name = "第7摩托化旅（瓦尔帕莱索）" location = 8222 division_template = "智利步兵师" start_experience_factor = 0.46 }
+	division = { name = "第3陆军师（特木科/瓦尔迪维亚）" location = 5121 division_template = "智利山地师" start_experience_factor = 0.46 }
+	division = { name = "第4陆军师（科伊艾克）" location = 2161 division_template = "智利山地师" start_experience_factor = 0.46 }
+	division = { name = "第5陆军师（蓬塔阿雷纳斯）" location = 5215 division_template = "智利步兵师" start_experience_factor = 0.48 }
+}
+
+instant_effect = {
+	add_equipment_to_stockpile = { type = infantry_equipment_0 amount = 1250 producer = CHL }
+	add_equipment_to_stockpile = { type = support_equipment_1 amount = 90 producer = CHL }
+	add_equipment_to_stockpile = { type = artillery_equipment_1 amount = 60 producer = CHL }
+	add_equipment_to_stockpile = { type = motorized_equipment_1 amount = 40 producer = CHL }
+	add_equipment_to_stockpile = { type = anti_air_equipment_1 amount = 20 producer = CHL }
+	add_equipment_to_stockpile = { type = mechanized_equipment_1 amount = 290 producer = CHL }
+	if = { limit = { has_dlc = "No Step Back" } add_equipment_to_stockpile = { type = medium_tank_chassis_1 variant_name = "豹 1A5 主战坦克" amount = 170 producer = ITA } }
+	else = { add_equipment_to_stockpile = { type = medium_tank_equipment_1 amount = 170 producer = ITA } }
+	### 1998 开局军工生产线（2座军工厂） ###
+	add_equipment_production = { equipment = { type = infantry_equipment_0 creator = "CHL" } requested_factories = 1 progress = 0.50 efficiency = 60 }
+	add_equipment_production = { equipment = { type = support_equipment_1 creator = "CHL" } requested_factories = 1 progress = 0.50 efficiency = 60 }
+}

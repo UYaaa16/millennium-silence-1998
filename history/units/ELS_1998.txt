@@ -1,0 +1,33 @@
+### 1998.01.01 ELS 陆军常备部队与武器储备（按1998年萨尔瓦多陆军现役约16k地面兵力实装） ###
+
+division_template = {
+	name = "萨尔瓦多步兵旅"
+	division_names_group = MS98_GEN_INF_01
+	regiments = {
+		infantry = { x = 0 y = 0 }
+		infantry = { x = 0 y = 1 }
+		infantry = { x = 0 y = 2 }
+		infantry = { x = 0 y = 3 }
+	}
+	regimental_support = {
+		artillery_brigade = { x = 0 y = 0 }
+	}
+	support = {
+		engineer = { x = 0 y = 0 }
+		recon = { x = 0 y = 1 }
+	}
+}
+
+units = {
+	division = { name = "第1步兵旅（圣萨尔瓦多）" location = 12823 division_template = "萨尔瓦多步兵旅" start_experience_factor = 0.40 }
+	division = { name = "第2步兵旅（圣安娜）" location = 13093 division_template = "萨尔瓦多步兵旅" start_experience_factor = 0.38 }
+	division = { name = "第3步兵旅（圣米格尔）" location = 12823 division_template = "萨尔瓦多步兵旅" start_experience_factor = 0.38 }
+}
+
+instant_effect = {
+	add_equipment_to_stockpile = { type = infantry_equipment_0 amount = 410 producer = ELS }
+	add_equipment_to_stockpile = { type = support_equipment_1 amount = 40 producer = ELS }
+	add_equipment_to_stockpile = { type = artillery_equipment_1 amount = 20 producer = ELS }
+	### 1998 开局军工生产线（1座军工厂） ###
+	add_equipment_production = { equipment = { type = infantry_equipment_0 creator = "ELS" } requested_factories = 1 progress = 0.50 efficiency = 60 }
+}

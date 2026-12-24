@@ -1337,8 +1337,8 @@ focus_tree = {
 		ai_will_do = { factor = 50 }
 		search_filters = { FOCUS_FILTER_ANNEXATION }
 		completion_reward = {
-			if = { limit = { country_exists = TUN NOT = { has_war_with = TUN } } create_wargoal = { type = puppet_wargoal_focus target = TUN } }
-			if = { limit = { country_exists = LBA NOT = { has_war_with = LBA } } create_wargoal = { type = puppet_wargoal_focus target = LBA } }
+			if = { limit = { ms98_may_open_war = yes country_exists = TUN NOT = { has_war_with = TUN } } create_wargoal = { type = puppet_wargoal_focus target = TUN } }
+			if = { limit = { ms98_may_open_war = yes country_exists = LBA NOT = { has_war_with = LBA } } create_wargoal = { type = puppet_wargoal_focus target = LBA } }
 		}
 	}
 
@@ -1455,9 +1455,9 @@ focus_tree = {
 		ai_will_do = { factor = 50 }
 		search_filters = { FOCUS_FILTER_ANNEXATION }
 		completion_reward = {
-			if = { limit = { country_exists = BEL NOT = { has_war_with = BEL } } create_wargoal = { type = annex_everything target = BEL } }
-			if = { limit = { country_exists = LUX NOT = { has_war_with = LUX } } create_wargoal = { type = annex_everything target = LUX } }
-			if = { limit = { country_exists = SWI NOT = { has_war_with = SWI } } create_wargoal = { type = annex_everything target = SWI } }
+			if = { limit = { ms98_may_open_war = yes country_exists = BEL NOT = { has_war_with = BEL } } create_wargoal = { type = annex_everything target = BEL } }
+			if = { limit = { ms98_may_open_war = yes country_exists = LUX NOT = { has_war_with = LUX } } create_wargoal = { type = annex_everything target = LUX } }
+			if = { limit = { ms98_may_open_war = yes country_exists = SWI NOT = { has_war_with = SWI } } create_wargoal = { type = annex_everything target = SWI } }
 			if = {
 				limit = {
 					country_exists = BEL
@@ -1488,8 +1488,8 @@ focus_tree = {
 		ai_will_do = { factor = 50 }
 		search_filters = { FOCUS_FILTER_ANNEXATION }
 		completion_reward = {
-			if = { limit = { country_exists = ITA NOT = { has_war_with = ITA } NOT = { is_in_faction_with = ITA } } create_wargoal = { type = puppet_wargoal_focus target = ITA } }
-			if = { limit = { country_exists = SPR NOT = { has_war_with = SPR } NOT = { is_in_faction_with = SPR } } create_wargoal = { type = puppet_wargoal_focus target = SPR } }
+			if = { limit = { ms98_may_open_war = yes country_exists = ITA NOT = { has_war_with = ITA } NOT = { is_in_faction_with = ITA } } create_wargoal = { type = puppet_wargoal_focus target = ITA } }
+			if = { limit = { ms98_may_open_war = yes country_exists = SPR NOT = { has_war_with = SPR } NOT = { is_in_faction_with = SPR } } create_wargoal = { type = puppet_wargoal_focus target = SPR } }
 		}
 	}
 
@@ -1592,9 +1592,9 @@ focus_tree = {
 		ai_will_do = { factor = 50 }
 		search_filters = { FOCUS_FILTER_ANNEXATION }
 		completion_reward = {
-			if = { limit = { country_exists = BEL NOT = { has_war_with = BEL } } create_wargoal = { type = puppet_wargoal_focus target = BEL } }
-			if = { limit = { country_exists = SPR NOT = { has_war_with = SPR } } create_wargoal = { type = puppet_wargoal_focus target = SPR } }
-			if = { limit = { country_exists = ITA NOT = { has_war_with = ITA } } create_wargoal = { type = puppet_wargoal_focus target = ITA } }
+			if = { limit = { ms98_may_open_war = yes country_exists = BEL NOT = { has_war_with = BEL } } create_wargoal = { type = puppet_wargoal_focus target = BEL } }
+			if = { limit = { ms98_may_open_war = yes country_exists = SPR NOT = { has_war_with = SPR } } create_wargoal = { type = puppet_wargoal_focus target = SPR } }
+			if = { limit = { ms98_may_open_war = yes country_exists = ITA NOT = { has_war_with = ITA } } create_wargoal = { type = puppet_wargoal_focus target = ITA } }
 		}
 	}
 
@@ -1896,8 +1896,8 @@ focus_tree = {
 			add_command_power = 50
 			add_doctrine_cost_reduction = { name = FRA_ms98_exp_cos_legion_special_ops cost_reduction = 0.5 uses = 2 category = land_doctrine }
 			add_equipment_to_stockpile = { type = support_equipment amount = 500 producer = FRA }
-			if = { limit = { NOT = { has_template = "French Overseas Expeditionary Brigade" } } division_template = { name = "French Overseas Expeditionary Brigade" regiments = { motorized = { x = 0 y = 0 } motorized = { x = 0 y = 1 } motorized = { x = 0 y = 2 } motorized = { x = 1 y = 0 } motorized = { x = 1 y = 1 } motorized = { x = 1 y = 2 } artillery_brigade = { x = 2 y = 0 } artillery_brigade = { x = 2 y = 1 } } support = { engineer = { x = 0 y = 0 } recon = { x = 0 y = 1 } signal_company = { x = 0 y = 2 } } } }
-			capital_scope = { create_unit = { division = "name = \"Foreign Legion Parachute Assault Brigade\" division_template = \"French Overseas Expeditionary Brigade\" start_experience_factor = 0.65 start_equipment_factor = 1.0" owner = FRA } create_unit = { division = "name = \"9th Marine Rapid Reaction Brigade\" division_template = \"French Overseas Expeditionary Brigade\" start_experience_factor = 0.65 start_equipment_factor = 1.0" owner = FRA } }
+			if = { limit = { NOT = { has_template = "法兰西海外远征旅" } } division_template = { name = "法兰西海外远征旅" regiments = { motorized = { x = 0 y = 0 } motorized = { x = 0 y = 1 } motorized = { x = 0 y = 2 } motorized = { x = 1 y = 0 } motorized = { x = 1 y = 1 } motorized = { x = 1 y = 2 } } regimental_support = { artillery_brigade = { x = 0 y = 0 } artillery_brigade = { x = 1 y = 0 } } support = { engineer = { x = 0 y = 0 } recon = { x = 0 y = 1 } signal_company = { x = 0 y = 2 } } } }
+			capital_scope = { create_unit = { division = "name = \"外籍军团伞兵突击旅\" division_template = \"法兰西海外远征旅\" start_experience_factor = 0.65 start_equipment_factor = 1.0" owner = FRA } create_unit = { division = "name = \"第9海军陆战快反旅\" division_template = \"法兰西海外远征旅\" start_experience_factor = 0.65 start_equipment_factor = 1.0" owner = FRA } }
 		}
 	}
 	focus = {

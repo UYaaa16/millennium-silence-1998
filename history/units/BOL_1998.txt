@@ -1,0 +1,48 @@
+### 1998.01.01 BOL 陆军常备部队与武器储备（按1998年玻利维亚陆军现役约25k地面兵力实装） ###
+
+division_template = {
+	name = "玻利维亚步兵师"
+	division_names_group = MS98_GEN_INF_01
+	regiments = {
+		infantry = { x = 0 y = 0 }
+		infantry = { x = 0 y = 1 }
+		infantry = { x = 0 y = 2 }
+		infantry = { x = 0 y = 3 }
+	}
+	regimental_support = {
+		artillery_brigade = { x = 0 y = 0 }
+	}
+	support = {
+		engineer = { x = 0 y = 0 }
+		recon = { x = 0 y = 1 }
+	}
+}
+
+division_template = {
+	name = "玻利维亚安第斯游骑兵旅"
+	division_names_group = MS98_GEN_MNT_01
+	regiments = {
+		mountaineers = { x = 0 y = 0 }
+		mountaineers = { x = 0 y = 1 }
+		mountaineers = { x = 0 y = 2 }
+	}
+	support = {
+		recon = { x = 0 y = 0 }
+	}
+}
+
+units = {
+	division = { name = "第1陆军师（比亚查/拉巴斯）" location = 5230 division_template = "玻利维亚步兵师" start_experience_factor = 0.38 }
+	division = { name = "第2陆军师（苏克雷/奥鲁罗）" location = 12930 division_template = "玻利维亚步兵师" start_experience_factor = 0.36 }
+	division = { name = "第8陆军师（圣克鲁斯）" location = 2160 division_template = "玻利维亚步兵师" start_experience_factor = 0.36 }
+	division = { name = "第3陆军师（查科/圣克鲁斯）" location = 5188 division_template = "玻利维亚步兵师" start_experience_factor = 0.36 }
+	division = { name = "安第斯游骑兵团（阿尔蒂普拉诺高原）" location = 5229 division_template = "玻利维亚安第斯游骑兵旅" start_experience_factor = 0.42 }
+}
+
+instant_effect = {
+	add_equipment_to_stockpile = { type = infantry_equipment_0 amount = 680 producer = BOL }
+	add_equipment_to_stockpile = { type = support_equipment_1 amount = 60 producer = BOL }
+	add_equipment_to_stockpile = { type = artillery_equipment_1 amount = 30 producer = BOL }
+	### 1998 开局军工生产线（1座军工厂） ###
+	add_equipment_production = { equipment = { type = infantry_equipment_0 creator = "BOL" } requested_factories = 1 progress = 0.50 efficiency = 60 }
+}

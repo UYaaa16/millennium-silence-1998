@@ -1,0 +1,50 @@
+### 1998.01.01 KEN 陆军常备部队与武器储备（按1998年肯尼亚陆军现役约21k地面兵力实装） ###
+
+division_template = {
+	name = "肯尼亚装甲旅"
+	division_names_group = MS98_GEN_ARM_01
+	regiments = {
+		light_armor = { x = 0 y = 0 }
+		light_armor = { x = 0 y = 1 }
+		motorized = { x = 1 y = 0 }
+		motorized = { x = 1 y = 1 }
+	}
+	support = {
+		engineer = { x = 0 y = 0 }
+		recon = { x = 0 y = 1 }
+	}
+}
+
+division_template = {
+	name = "肯尼亚步兵旅"
+	division_names_group = MS98_GEN_INF_01
+	regiments = {
+		infantry = { x = 0 y = 0 }
+		infantry = { x = 0 y = 1 }
+		infantry = { x = 0 y = 2 }
+	}
+	regimental_support = {
+		artillery_brigade = { x = 0 y = 0 }
+	}
+	support = {
+		engineer = { x = 0 y = 0 }
+		recon = { x = 0 y = 1 }
+	}
+}
+
+units = {
+	division = { name = "装甲旅（内罗毕/伊西奥洛）" location = 2066 division_template = "肯尼亚装甲旅" start_experience_factor = 0.42 }
+	division = { name = "第2步兵旅（内罗毕）" location = 1939 division_template = "肯尼亚步兵旅" start_experience_factor = 0.42 }
+	division = { name = "第4步兵旅（裂谷省）" location = 5160 division_template = "肯尼亚步兵旅" start_experience_factor = 0.40 }
+	division = { name = "第6步兵旅（加里萨）" location = 8133 division_template = "肯尼亚步兵旅" start_experience_factor = 0.42 }
+	division = { name = "海岸警备旅（蒙巴萨）" location = 5210 division_template = "肯尼亚步兵旅" start_experience_factor = 0.40 }
+}
+
+instant_effect = {
+	add_equipment_to_stockpile = { type = infantry_equipment_0 amount = 500 producer = KEN }
+	add_equipment_to_stockpile = { type = support_equipment_1 amount = 60 producer = KEN }
+	add_equipment_to_stockpile = { type = artillery_equipment_1 amount = 30 producer = KEN }
+	add_equipment_to_stockpile = { type = motorized_equipment_1 amount = 40 producer = KEN }
+	if = { limit = { has_dlc = "No Step Back" } add_equipment_to_stockpile = { type = light_tank_chassis_0 variant_name = "FV107 弯刀侦察车" amount = 90 producer = ENG } }
+	else = { add_equipment_to_stockpile = { type = light_tank_equipment_1 amount = 90 producer = ENG } }
+}

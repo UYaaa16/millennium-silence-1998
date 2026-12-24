@@ -750,10 +750,10 @@ focus_tree = {
 		completion_reward = {
 			ms98_vin_weaken_obsolete_army = yes
 			custom_effect_tooltip = ms98_vin_v23_unlock_templates_tt
-			set_division_template_lock = { division_template = "Vietnamese Infantry Division" is_locked = no }
-			set_division_template_lock = { division_template = "Vietnamese Mechanized Infantry Division" is_locked = no }
-			set_division_template_lock = { division_template = "Vietnamese Mountain Infantry Division" is_locked = no }
-			set_division_template_lock = { division_template = "Vietnamese Marine Brigade" is_locked = no }
+			set_division_template_lock = { division_template = "越军步兵师" is_locked = no }
+			set_division_template_lock = { division_template = "越军机械化步兵师" is_locked = no }
+			set_division_template_lock = { division_template = "越军山地步兵师" is_locked = no }
+			set_division_template_lock = { division_template = "越军海军陆战旅" is_locked = no }
 		}
 	}
 
@@ -776,7 +776,7 @@ focus_tree = {
 			if = {
 				limit = { has_dlc = "By Blood Alone" }
 				create_equipment_variant = {
-					name = "MiG-21-93 Modernized"
+					name = "MiG-21-93 现代化改装型"
 					type = small_plane_airframe_0
 					modules = {
 						fixed_main_weapon_slot = aircraft_cannon_1_2x
@@ -792,7 +792,7 @@ focus_tree = {
 					}
 				}
 				create_equipment_variant = {
-					name = "Su-22M4 Life-Extended"
+					name = "Su-22M4 延寿改装型"
 					type = small_plane_cas_airframe_0
 					modules = {
 						fixed_main_weapon_slot = bomb_locks
@@ -809,25 +809,25 @@ focus_tree = {
 				}
 				add_equipment_to_stockpile = {
 					type = small_plane_airframe_0
-					variant_name = "MiG-21bis Fighter"
+					variant_name = "MiG-21bis 战斗机"
 					amount = -40
 					producer = VIN
 				}
 				add_equipment_to_stockpile = {
 					type = small_plane_airframe_0
-					variant_name = "MiG-21-93 Modernized"
+					variant_name = "MiG-21-93 现代化改装型"
 					amount = 40
 					producer = VIN
 				}
 				add_equipment_to_stockpile = {
 					type = small_plane_cas_airframe_0
-					variant_name = "Su-22M4 Fitter Attack Aircraft"
+					variant_name = "Su-22M4 装配匠攻击机"
 					amount = -20
 					producer = VIN
 				}
 				add_equipment_to_stockpile = {
 					type = small_plane_cas_airframe_0
-					variant_name = "Su-22M4 Life-Extended"
+					variant_name = "Su-22M4 延寿改装型"
 					amount = 20
 					producer = VIN
 				}
@@ -917,7 +917,7 @@ focus_tree = {
 			custom_effect_tooltip = ms98_vin_v28_spawn_divs_tt
 			hidden_effect = {
 				division_template = {
-					name = "PAVN Mobile Main Division"
+					name = "越军机动主力师"
 					division_names_group = MS98_GEN_MOT_01
 					regiments = {
 						motorized = { x = 0 y = 0 }
@@ -928,7 +928,9 @@ focus_tree = {
 						motorized = { x = 1 y = 2 }
 						medium_armor = { x = 2 y = 0 }
 						medium_armor = { x = 2 y = 1 }
-						artillery_brigade = { x = 3 y = 0 }
+					}
+					regimental_support = {
+						artillery_brigade = { x = 0 y = 0 }
 					}
 					support = {
 						engineer = { x = 0 y = 0 }
@@ -941,7 +943,7 @@ focus_tree = {
 					limit = { owns_state = 671 }
 					671 = {
 						create_unit = {
-							division = "name = \"1st Northern Border Mobile Main Division\" division_template = \"PAVN Mobile Main Division\" start_experience_factor = 0.55"
+							division = "name = \"北部边境第1机动主力师\" division_template = \"越军机动主力师\" start_experience_factor = 0.55"
 							owner = VIN
 						}
 					}
@@ -950,7 +952,7 @@ focus_tree = {
 					limit = { owns_state = 286 }
 					286 = {
 						create_unit = {
-							division = "name = \"2nd Central Highlands Mobile Main Division\" division_template = \"PAVN Mobile Main Division\" start_experience_factor = 0.55"
+							division = "name = \"西原中部第2机动主力师\" division_template = \"越军机动主力师\" start_experience_factor = 0.55"
 							owner = VIN
 						}
 					}
@@ -959,7 +961,7 @@ focus_tree = {
 					limit = { owns_state = 749 }
 					749 = {
 						create_unit = {
-							division = "name = \"3rd Mekong Delta Mobile Main Division\" division_template = \"PAVN Mobile Main Division\" start_experience_factor = 0.55"
+							division = "name = \"湄公河三角洲第3机动主力师\" division_template = \"越军机动主力师\" start_experience_factor = 0.55"
 							owner = VIN
 						}
 					}
@@ -1046,7 +1048,7 @@ focus_tree = {
 	# Placed cleanly at x = 22..31, y = 0..7 to the right of Stage 1 (x = 0..19)
 	# ==========================================================================
 
-	# W-V1 山雨欲来 (7天)
+	# W-V1 山雨欲来 (7天；须在美中/北约全频带战争正式爆发后方可点选，避免提前单独宣战)
 	focus = {
 		id = VIN_ms98_w_v1
 		icon = GFX_ms98_focus_prc_fsbj_red_alert
@@ -1060,7 +1062,19 @@ focus_tree = {
 			}
 		}
 		ai_will_do = { factor = 200 }
-		available = { }
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = VIN_ms98_w_v1_war_started_tt
+				NOT = { has_global_flag = ms98_multiplayer_mode_enabled }
+				NOT = { has_global_flag = ms98_war1_ended }
+				country_exists = PRC
+				country_exists = USA
+				OR = {
+					has_global_flag = ms98_fsbj_war_started
+					USA = { has_war_with = PRC }
+				}
+			}
+		}
 		bypass = { }
 		cancel_if_invalid = yes
 		continue_if_invalid = no
@@ -1096,6 +1110,12 @@ focus_tree = {
 				limit = {
 					country_exists = PRC
 					NOT = { has_war_with = PRC }
+					NOT = { has_global_flag = ms98_multiplayer_mode_enabled }
+					NOT = { has_global_flag = ms98_war1_ended }
+					OR = {
+						has_global_flag = ms98_fsbj_war_started
+						USA = { has_war_with = PRC }
+					}
 				}
 				declare_war_on = {
 					target = PRC

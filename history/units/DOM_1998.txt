@@ -1,0 +1,32 @@
+### 1998.01.01 DOM 陆军常备部队与武器储备（按1998年多米尼加陆军现役约15k地面兵力实装） ###
+
+division_template = {
+	name = "多米尼加步兵旅"
+	division_names_group = MS98_GEN_INF_01
+	regiments = {
+		infantry = { x = 0 y = 0 }
+		infantry = { x = 0 y = 1 }
+		infantry = { x = 0 y = 2 }
+		infantry = { x = 0 y = 3 }
+	}
+	regimental_support = {
+		artillery_brigade = { x = 0 y = 0 }
+	}
+	support = {
+		recon = { x = 0 y = 0 }
+	}
+}
+
+units = {
+	division = { name = "第1步兵旅（圣多明各）" location = 7660 division_template = "多米尼加步兵旅" start_experience_factor = 0.36 }
+	division = { name = "第2步兵旅（圣地亚哥-德洛斯卡瓦耶罗斯）" location = 4598 division_template = "多米尼加步兵旅" start_experience_factor = 0.36 }
+	division = { name = "第3边防步兵旅" location = 7632 division_template = "多米尼加步兵旅" start_experience_factor = 0.36 }
+}
+
+instant_effect = {
+	add_equipment_to_stockpile = { type = infantry_equipment_0 amount = 400 producer = DOM }
+	add_equipment_to_stockpile = { type = support_equipment_1 amount = 40 producer = DOM }
+	add_equipment_to_stockpile = { type = artillery_equipment_1 amount = 20 producer = DOM }
+	### 1998 开局军工生产线（1座军工厂） ###
+	add_equipment_production = { equipment = { type = infantry_equipment_0 creator = "DOM" } requested_factories = 1 progress = 0.50 efficiency = 60 }
+}

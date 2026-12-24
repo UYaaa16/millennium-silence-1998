@@ -1,0 +1,45 @@
+# ==============================================================================
+# Millennium Silence 1998 - who may open a war of its own
+# Scripted wars (declare_war_on in story events, civil wars, Kosovo, Myanmar, the war of 2001) never ask these triggers.
+# ==============================================================================
+
+# Scope: country. Players always may; the AI only once the story has let go of it.
+ms98_may_open_war = {
+	OR = {
+		is_ai = no
+		has_global_flag = ms98_war2_ended
+		has_global_flag = ms98_story_ended_sandbox
+		AND = {
+			ms98_rule_nonhistorical = yes
+			has_global_flag = ms98_war1_ended
+		}
+		AND = {
+			tag = PRC
+			has_global_flag = ms98_war1_ended
+		}
+		# 「中美对决」: nobody scripts the great war there, the two rivals need their war goals
+		AND = {
+			has_global_flag = ms98_multiplayer_mode_enabled
+			date > 2000.12.31
+			OR = {
+				tag = PRC
+				tag = USA
+			}
+		}
+	}
+}
+
+# Scope: PRK. An AI North Korea starts shooting only together with the war between China and NATO.
+ms98_prk_may_attack = {
+	OR = {
+		is_ai = no
+		has_war_with = USA
+		has_global_flag = ms98_war2_ended
+		has_global_flag = ms98_story_ended_sandbox
+		AND = {
+			country_exists = PRC
+			country_exists = USA
+			PRC = { has_war_with = USA }
+		}
+	}
+}

@@ -1,0 +1,64 @@
+### 1998.01.01 ERI 陆军常备部队与武器储备（按1998年初厄立特里亚国防军现役约46k地面兵力实装） ###
+
+division_template = {
+	name = "厄立特里亚机械化师"
+	division_names_group = MS98_GEN_MEC_01
+	regiments = {
+		mechanized = { x = 0 y = 0 }
+		mechanized = { x = 0 y = 1 }
+		mechanized = { x = 0 y = 2 }
+		medium_armor = { x = 1 y = 0 }
+		medium_armor = { x = 1 y = 1 }
+		infantry = { x = 2 y = 0 }
+		infantry = { x = 2 y = 1 }
+		infantry = { x = 2 y = 2 }
+	}
+	regimental_support = {
+		artillery_brigade = { x = 0 y = 0 }
+	}
+	support = {
+		engineer = { x = 0 y = 0 }
+		recon = { x = 0 y = 1 }
+		anti_air = { x = 0 y = 2 }
+	}
+}
+
+division_template = {
+	name = "厄立特里亚步兵师"
+	division_names_group = MS98_GEN_INF_01
+	regiments = {
+		infantry = { x = 0 y = 0 }
+		infantry = { x = 0 y = 1 }
+		infantry = { x = 0 y = 2 }
+		infantry = { x = 0 y = 3 }
+		infantry = { x = 1 y = 0 }
+		infantry = { x = 1 y = 1 }
+		infantry = { x = 1 y = 2 }
+		infantry = { x = 1 y = 3 }
+	}
+	regimental_support = {
+		artillery_brigade = { x = 0 y = 0 }
+	}
+	support = {
+		engineer = { x = 0 y = 0 }
+		recon = { x = 0 y = 1 }
+	}
+}
+
+units = {
+	division = { name = "第1作战区机械化师（阿斯马拉）" location = 13250 division_template = "厄立特里亚机械化师" start_experience_factor = 0.46 }
+	division = { name = "第2作战区步兵师（比沙）" location = 12723 division_template = "厄立特里亚步兵师" start_experience_factor = 0.44 }
+	division = { name = "第3作战区步兵师（南部战线）" location = 5017 division_template = "厄立特里亚步兵师" start_experience_factor = 0.44 }
+	division = { name = "第4作战区海岸师（马萨瓦）" location = 12766 division_template = "厄立特里亚步兵师" start_experience_factor = 0.42 }
+	division = { name = "第525突击师（阿斯马拉）" location = 13250 division_template = "厄立特里亚步兵师" start_experience_factor = 0.48 }
+}
+
+instant_effect = {
+	add_equipment_to_stockpile = { type = infantry_equipment_0 amount = 1220 producer = ERI }
+	add_equipment_to_stockpile = { type = support_equipment_1 amount = 60 producer = ERI }
+	add_equipment_to_stockpile = { type = artillery_equipment_1 amount = 30 producer = ERI }
+	add_equipment_to_stockpile = { type = anti_air_equipment_1 amount = 20 producer = ERI }
+	add_equipment_to_stockpile = { type = mechanized_equipment_1 amount = 150 producer = ERI }
+	if = { limit = { has_dlc = "No Step Back" } add_equipment_to_stockpile = { type = medium_tank_chassis_1 variant_name = "T-72B 主战坦克" amount = 90 producer = SOV } }
+	else = { add_equipment_to_stockpile = { type = medium_tank_equipment_1 amount = 90 producer = SOV } }
+}

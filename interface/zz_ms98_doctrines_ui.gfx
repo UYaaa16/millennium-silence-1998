@@ -1,9 +1,31 @@
 spriteTypes = {
-	# ==========================================================
-	# MS98 MODERN C4ISR DOCTRINE MASTERY UI OVERRIDES (zz_ loads last)
-	# ==========================================================
+	# ==========================================================================
+	# MS98 RED C4ISR GOLD STANDARD DOCTRINE UI + DYNAMIC ANIMATIONS (zz_ loads last)
+	# ==========================================================================
 
-	# Animated vertical mastery progress conduit strips (24 frames of 32x72)
+	# --- 4 Red C4ISR Top Folder Tabs (replaces vanilla WW2 helmet/biplane tabs) ---
+	spriteType = {
+		name = "GFX_landdoctrine_tab_large"
+		texturefile = "gfx/interface/doctrines/ms98_ui/tab_land.png"
+		noOfFrames = 2
+	}
+	spriteType = {
+		name = "GFX_navaldoctrine_tab_large"
+		texturefile = "gfx/interface/doctrines/ms98_ui/tab_navy.png"
+		noOfFrames = 2
+	}
+	spriteType = {
+		name = "GFX_airdoctrine_tab_large"
+		texturefile = "gfx/interface/doctrines/ms98_ui/tab_air.png"
+		noOfFrames = 2
+	}
+	spriteType = {
+		name = "GFX_specialforcesdoctrine_tab_large"
+		texturefile = "gfx/interface/doctrines/ms98_ui/tab_sf.png"
+		noOfFrames = 2
+	}
+
+	# --- 5 Animated 24-FPS Vertical Mastery Energy Conduits (768x72 = 24 x 32x72) ---
 	frameAnimatedSpriteType = {
 		name = "GFX_mastery_progress_bar_animated_land"
 		texturefile = "gfx/interface/doctrines/ms98_ui/mastery_progress_bar_strip_land.png"
@@ -55,6 +77,86 @@ spriteTypes = {
 		pause_on_loop = 0.0
 	}
 
+	# --- 7 New Dynamic C4ISR Animations (all sheets <= 4096px wide for DX9/DX11/OpenGL) ---
+	frameAnimatedSpriteType = {
+		name = "GFX_ms98_doc_radar_ring_anim"
+		texturefile = "gfx/interface/doctrines/ms98_ui/anim_grand_radar_ring.png"
+		noOfFrames = 32
+		loadType = "INGAME"
+		transparencecheck = yes
+		animation_rate_fps = 18
+		looping = yes
+		pause_on_loop = 0.0
+		alwaystransparent = yes
+	}
+	frameAnimatedSpriteType = {
+		name = "GFX_ms98_doc_header_fx_anim"
+		texturefile = "gfx/interface/doctrines/ms98_ui/anim_grand_header_fx.png"
+		noOfFrames = 16
+		loadType = "INGAME"
+		transparencecheck = yes
+		animation_rate_fps = 10
+		looping = yes
+		pause_on_loop = 0.0
+		alwaystransparent = yes
+	}
+	frameAnimatedSpriteType = {
+		name = "GFX_ms98_doc_track_scan_anim"
+		texturefile = "gfx/interface/doctrines/ms98_ui/anim_track_radar_scan.png"
+		noOfFrames = 22
+		loadType = "INGAME"
+		transparencecheck = yes
+		animation_rate_fps = 10
+		looping = yes
+		pause_on_loop = 0.0
+		alwaystransparent = yes
+	}
+	frameAnimatedSpriteType = {
+		name = "GFX_ms98_doc_milestone_reticle_anim"
+		texturefile = "gfx/interface/doctrines/ms98_ui/anim_milestone_reticle.png"
+		noOfFrames = 24
+		loadType = "INGAME"
+		transparencecheck = yes
+		animation_rate_fps = 14
+		looping = yes
+		pause_on_loop = 0.0
+		alwaystransparent = yes
+	}
+	frameAnimatedSpriteType = {
+		name = "GFX_ms98_doc_subdoc_scan_anim"
+		texturefile = "gfx/interface/doctrines/ms98_ui/anim_subdoc_scan.png"
+		noOfFrames = 16
+		loadType = "INGAME"
+		transparencecheck = yes
+		animation_rate_fps = 10
+		looping = yes
+		pause_on_loop = 0.0
+		alwaystransparent = yes
+	}
+	frameAnimatedSpriteType = {
+		name = "GFX_ms98_doc_active_glow_anim"
+		texturefile = "gfx/interface/doctrines/ms98_ui/anim_active_glow.png"
+		noOfFrames = 24
+		loadType = "INGAME"
+		transparencecheck = yes
+		animation_rate_fps = 16
+		looping = yes
+		pause_on_loop = 0.0
+		alwaystransparent = yes
+	}
+	frameAnimatedSpriteType = {
+		name = "GFX_ms98_doc_popup_scan_anim"
+		texturefile = "gfx/interface/doctrines/ms98_ui/anim_popup_header_scan.png"
+		noOfFrames = 14
+		loadType = "INGAME"
+		transparencecheck = yes
+		animation_rate_fps = 10
+		looping = yes
+		pause_on_loop = 0.0
+		alwaystransparent = yes
+	}
+
+	# --- Progress Bar Fill & Static Channels ---
 	progressbartype = {
 		name = "GFX_mastery_progress_fill"
 		textureFile1 = "gfx/interface/doctrines/ms98_ui/mastery_progress_bar_dark_fill.png"
@@ -63,7 +165,6 @@ spriteTypes = {
 		effectFile = "gfx/FX/progress.lua"
 		horizontal = no
 	}
-
 	spriteType = {
 		name = "GFX_mastery_progress_bar_bg"
 		texturefile = "gfx/interface/doctrines/ms98_ui/mastery_progress_bar_bg.png"
@@ -73,6 +174,12 @@ spriteTypes = {
 		texturefile = "gfx/interface/doctrines/ms98_ui/mastery_progress_bar_bg_filled.png"
 	}
 
+	# --- Modern C4ISR Mastery Rank Badges (replaces WW2 wooden chess pieces) ---
+	spriteType = {
+		name = "GFX_mastery_reward_icons"
+		texturefile = "gfx/interface/doctrines/ms98_ui/doctrines_chess_pieces.png"
+		noOfFrames = 10
+	}
 	spriteType = {
 		name = "GFX_mastery_reward_level"
 		texturefile = "gfx/interface/doctrines/ms98_ui/mastery_grade_number.png"
@@ -92,6 +199,8 @@ spriteTypes = {
 		name = "GFX_mastery_amount_frame_big"
 		texturefile = "gfx/interface/doctrines/ms98_ui/doctrine_mastery_background_big.png"
 	}
+
+	# --- Crimson Silk & Brass Frames ---
 	spriteType = {
 		name = "GFX_grand_doctrine_frame"
 		texturefile = "gfx/interface/doctrines/ms98_ui/grand_doctrine_frame.png"
@@ -102,8 +211,13 @@ spriteTypes = {
 		texturefile = "gfx/interface/doctrines/ms98_ui/subdoctrine_button_and_text_frame.png"
 		noOfFrames = 4
 	}
+	spriteType = {
+		name = "GFX_track_frame"
+		texturefile = "gfx/interface/doctrines/ms98_ui/track_frame.png"
+		noOfFrames = 2
+	}
 
-	# Branch decor crests (2 frames: standby / milestone active)
+	# --- 4 Branch Decor Crests ---
 	spriteType = {
 		name = "GFX_doctrine_decor_land"
 		texturefile = "gfx/interface/doctrines/ms98_ui/doctrine_decor_land.png"
@@ -125,13 +239,82 @@ spriteTypes = {
 		noOfFrames = 2
 	}
 
+	# --- 13 Modern Real-Photo C4ISR Milestone Medallions (replaces WW2 milestones) ---
 	spriteType = {
-		name = "GFX_track_frame"
-		texturefile = "gfx/interface/doctrines/ms98_ui/track_frame.png"
+		name = "GFX_doctrine_milestone_armored_land"
+		texturefile = "gfx/interface/doctrines/ms98_ui/doctrine_milestone_armored_land.png"
+		noOfFrames = 2
+	}
+	spriteType = {
+		name = "GFX_doctrine_milestone_artillery_land"
+		texturefile = "gfx/interface/doctrines/ms98_ui/doctrine_milestone_artillery_land.png"
+		noOfFrames = 2
+	}
+	spriteType = {
+		name = "GFX_doctrine_milestone_infantry_land"
+		texturefile = "gfx/interface/doctrines/ms98_ui/doctrine_milestone_infantry_land.png"
+		noOfFrames = 2
+	}
+	spriteType = {
+		name = "GFX_doctrine_milestone_operations_land"
+		texturefile = "gfx/interface/doctrines/ms98_ui/doctrine_milestone_operations_land.png"
+		noOfFrames = 2
+	}
+	spriteType = {
+		name = "GFX_doctrine_milestone_ships_naval"
+		texturefile = "gfx/interface/doctrines/ms98_ui/doctrine_milestone_ships_naval.png"
+		noOfFrames = 2
+	}
+	spriteType = {
+		name = "GFX_doctrine_milestone_carriers_naval"
+		texturefile = "gfx/interface/doctrines/ms98_ui/doctrine_milestone_carriers_naval.png"
+		noOfFrames = 2
+	}
+	spriteType = {
+		name = "GFX_doctrine_milestone_screens_naval"
+		texturefile = "gfx/interface/doctrines/ms98_ui/doctrine_milestone_screens_naval.png"
+		noOfFrames = 2
+	}
+	spriteType = {
+		name = "GFX_doctrine_milestone_submarine_naval"
+		texturefile = "gfx/interface/doctrines/ms98_ui/doctrine_milestone_submarine_naval.png"
+		noOfFrames = 2
+	}
+	spriteType = {
+		name = "GFX_doctrine_milestone_fighter_air"
+		texturefile = "gfx/interface/doctrines/ms98_ui/doctrine_milestone_fighter_air.png"
+		noOfFrames = 2
+	}
+	spriteType = {
+		name = "GFX_doctrine_milestone_striker_air"
+		texturefile = "gfx/interface/doctrines/ms98_ui/doctrine_milestone_striker_air.png"
+		noOfFrames = 2
+	}
+	spriteType = {
+		name = "GFX_doctrine_milestone_medium_air"
+		texturefile = "gfx/interface/doctrines/ms98_ui/doctrine_milestone_medium_air.png"
+		noOfFrames = 2
+	}
+	spriteType = {
+		name = "GFX_doctrine_milestone_heavy_air"
+		texturefile = "gfx/interface/doctrines/ms98_ui/doctrine_milestone_heavy_air.png"
+		noOfFrames = 2
+	}
+	spriteType = {
+		name = "GFX_doctrine_milestone_special_forces"
+		texturefile = "gfx/interface/doctrines/ms98_ui/doctrine_milestone_special_forces.png"
 		noOfFrames = 2
 	}
 
-	# Cyber-slate popup tiled panels (replaces WW2 parchment GFX_tiled_paper_bg)
+	# --- Red C4ISR Flat-Lift Seamless Popup Tiled Panels ---
+	corneredTileSpriteType = {
+		name = "GFX_ms98_doctrine_popup_window_bg"
+		size = { x = 96 y = 96 }
+		textureFile = "gfx/interface/doctrines/ms98_ui/popup_window_bg.png"
+		borderSize = { x = 14 y = 14 }
+		tilingCenter = yes
+		effectFile = "gfx/FX/buttonstate_nodowneffect.lua"
+	}
 	corneredTileSpriteType = {
 		name = "GFX_ms98_doctrine_popup_desc_bg"
 		size = { x = 64 y = 64 }
@@ -148,8 +331,24 @@ spriteTypes = {
 		tilingCenter = yes
 		effectFile = "gfx/FX/buttonstate_nodowneffect.lua"
 	}
+	corneredTileSpriteType = {
+		name = "GFX_ms98_doctrine_item_bg"
+		size = { x = 48 y = 48 }
+		textureFile = "gfx/interface/doctrines/ms98_ui/popup_item_bg.png"
+		borderSize = { x = 8 y = 8 }
+		tilingCenter = yes
+		effectFile = "gfx/FX/buttonstate_nodowneffect.lua"
+	}
+	corneredTileSpriteType = {
+		name = "GFX_ms98_doctrine_item_selected_bg"
+		size = { x = 48 y = 48 }
+		textureFile = "gfx/interface/doctrines/ms98_ui/popup_item_selected_bg.png"
+		borderSize = { x = 8 y = 8 }
+		tilingCenter = yes
+		effectFile = "gfx/FX/buttonstate_nodowneffect.lua"
+	}
 
-	# 14 Modern Tactical Track Blueprint Backgrounds
+	# --- 14 Real-Photo Red C4ISR Track Tactical Underlays (all 360x660) ---
 	spriteType = {
 		name = "GFX_grand_battleplan_bg"
 		texturefile = "gfx/interface/doctrines/ms98_ui/bg_land_infantry.png"
@@ -170,7 +369,6 @@ spriteTypes = {
 		texturefile = "gfx/interface/doctrines/ms98_ui/bg_land_operations.png"
 		alwaystransparent = yes
 	}
-
 	spriteType = {
 		name = "GFX_fleet_in_being_bg"
 		texturefile = "gfx/interface/doctrines/ms98_ui/bg_sea_capital.png"
@@ -191,7 +389,6 @@ spriteTypes = {
 		texturefile = "gfx/interface/doctrines/ms98_ui/bg_sea_submarine.png"
 		alwaystransparent = yes
 	}
-
 	spriteType = {
 		name = "GFX_air_superiority_bg"
 		texturefile = "gfx/interface/doctrines/ms98_ui/bg_air_fighter.png"
@@ -212,7 +409,6 @@ spriteTypes = {
 		texturefile = "gfx/interface/doctrines/ms98_ui/bg_air_heavy.png"
 		alwaystransparent = yes
 	}
-
 	spriteType = {
 		name = "GFX_paratroopers_bg"
 		texturefile = "gfx/interface/doctrines/ms98_ui/bg_sf_paratroopers.png"

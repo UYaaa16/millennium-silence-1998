@@ -24,7 +24,6 @@ ms98_reg_unlock_standard_land_techs = {
 	set_technology = {
 		popup = no
 		infantry_weapons = 1
-		infantry_weapons1 = 1
 		tech_support = 1
 		tech_engineers = 1
 		tech_recon = 1
@@ -42,7 +41,6 @@ ms98_reg_unlock_mobile_land_techs = {
 	set_technology = {
 		popup = no
 		infantry_weapons = 1
-		infantry_weapons1 = 1
 		tech_support = 1
 		tech_engineers = 1
 		tech_recon = 1
@@ -73,7 +71,7 @@ ms98_reg_ensure_templates_KOR = {
 				engine_tech_1 = 1
 			}
 			create_equipment_variant = {
-				name = "K1 Type 88 MBT"
+				name = "K1 88式 主战坦克"
 				type = medium_tank_chassis_1
 				allow_without_tech = yes
 				parent_version = 0
@@ -106,7 +104,7 @@ ms98_reg_ensure_templates_KOR = {
 		limit = { NOT = { has_country_flag = ms98_reg_templates_ready } }
 		set_country_flag = ms98_reg_templates_ready
 		division_template = {
-			name = "ROK Main Infantry Division"
+			name = "韩军主力步兵师"
 			regiments = {
 				infantry = { x = 0 y = 0 }
 				infantry = { x = 0 y = 1 }
@@ -117,9 +115,11 @@ ms98_reg_ensure_templates_KOR = {
 				infantry = { x = 2 y = 0 }
 				infantry = { x = 2 y = 1 }
 				infantry = { x = 2 y = 2 }
-				artillery_brigade = { x = 3 y = 0 }
-				artillery_brigade = { x = 3 y = 1 }
-				medium_armor = { x = 4 y = 0 }
+				medium_armor = { x = 3 y = 0 }
+			}
+			regimental_support = {
+				artillery_brigade = { x = 0 y = 0 }
+				artillery_brigade = { x = 1 y = 0 }
 			}
 			support = {
 				engineer = { x = 0 y = 0 }
@@ -128,7 +128,7 @@ ms98_reg_ensure_templates_KOR = {
 			}
 		}
 		division_template = {
-			name = "ROK Mechanized Armored Division"
+			name = "韩军机械化装甲师"
 			regiments = {
 				medium_armor = { x = 0 y = 0 }
 				medium_armor = { x = 0 y = 1 }
@@ -138,8 +138,10 @@ ms98_reg_ensure_templates_KOR = {
 				mechanized = { x = 1 y = 1 }
 				mechanized = { x = 1 y = 2 }
 				mechanized = { x = 1 y = 3 }
-				modern_sp_artillery_brigade = { x = 2 y = 0 }
-				modern_sp_artillery_brigade = { x = 2 y = 1 }
+			}
+			regimental_support = {
+				modern_sp_artillery_brigade = { x = 0 y = 0 }
+				modern_sp_artillery_brigade = { x = 1 y = 0 }
 			}
 			support = {
 				engineer = { x = 0 y = 0 }
@@ -161,13 +163,13 @@ ms98_reg_spawn_tier_1_KOR = {
 		if = {
 			limit = { is_owned_and_controlled_by = KOR }
 			create_unit = {
-				division = "division_template = \"ROK Main Infantry Division\" start_experience_factor = 0.35 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+				division = "division_template = \"韩军主力步兵师\" start_experience_factor = 0.35 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
 				owner = KOR
 				prioritize_location = 15285
 				count = 3
 			}
 			create_unit = {
-				division = "division_template = \"ROK Mechanized Armored Division\" start_experience_factor = 0.35 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+				division = "division_template = \"韩军机械化装甲师\" start_experience_factor = 0.35 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
 				owner = KOR
 				prioritize_location = 15285
 				count = 2
@@ -178,7 +180,7 @@ ms98_reg_spawn_tier_1_KOR = {
 		if = {
 			limit = { is_owned_and_controlled_by = KOR }
 			create_unit = {
-				division = "division_template = \"ROK Main Infantry Division\" start_experience_factor = 0.35 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+				division = "division_template = \"韩军主力步兵师\" start_experience_factor = 0.35 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
 				owner = KOR
 				prioritize_location = 1148
 				count = 2
@@ -189,13 +191,13 @@ ms98_reg_spawn_tier_1_KOR = {
 		if = {
 			limit = { is_owned_and_controlled_by = KOR }
 			create_unit = {
-				division = "division_template = \"ROK Main Infantry Division\" start_experience_factor = 0.35 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+				division = "division_template = \"韩军主力步兵师\" start_experience_factor = 0.35 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
 				owner = KOR
 				prioritize_location = 4056
 				count = 1
 			}
 			create_unit = {
-				division = "division_template = \"ROK Mechanized Armored Division\" start_experience_factor = 0.35 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+				division = "division_template = \"韩军机械化装甲师\" start_experience_factor = 0.35 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
 				owner = KOR
 				prioritize_location = 4056
 				count = 1
@@ -206,7 +208,7 @@ ms98_reg_spawn_tier_1_KOR = {
 		if = {
 			limit = { is_owned_and_controlled_by = KOR }
 			create_unit = {
-				division = "division_template = \"ROK Main Infantry Division\" start_experience_factor = 0.35 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+				division = "division_template = \"韩军主力步兵师\" start_experience_factor = 0.35 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
 				owner = KOR
 				prioritize_location = 10115
 				count = 1
@@ -225,13 +227,13 @@ ms98_reg_spawn_tier_2_KOR = {
 		if = {
 			limit = { is_owned_and_controlled_by = KOR }
 			create_unit = {
-				division = "division_template = \"ROK Main Infantry Division\" start_experience_factor = 0.45 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+				division = "division_template = \"韩军主力步兵师\" start_experience_factor = 0.45 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
 				owner = KOR
 				prioritize_location = 15285
 				count = 2
 			}
 			create_unit = {
-				division = "division_template = \"ROK Mechanized Armored Division\" start_experience_factor = 0.45 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+				division = "division_template = \"韩军机械化装甲师\" start_experience_factor = 0.45 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
 				owner = KOR
 				prioritize_location = 15285
 				count = 2
@@ -242,7 +244,7 @@ ms98_reg_spawn_tier_2_KOR = {
 		if = {
 			limit = { is_owned_and_controlled_by = KOR }
 			create_unit = {
-				division = "division_template = \"ROK Main Infantry Division\" start_experience_factor = 0.45 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+				division = "division_template = \"韩军主力步兵师\" start_experience_factor = 0.45 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
 				owner = KOR
 				prioritize_location = 1148
 				count = 1
@@ -253,13 +255,13 @@ ms98_reg_spawn_tier_2_KOR = {
 		if = {
 			limit = { is_owned_and_controlled_by = KOR }
 			create_unit = {
-				division = "division_template = \"ROK Main Infantry Division\" start_experience_factor = 0.45 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+				division = "division_template = \"韩军主力步兵师\" start_experience_factor = 0.45 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
 				owner = KOR
 				prioritize_location = 4056
 				count = 1
 			}
 			create_unit = {
-				division = "division_template = \"ROK Mechanized Armored Division\" start_experience_factor = 0.45 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+				division = "division_template = \"韩军机械化装甲师\" start_experience_factor = 0.45 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
 				owner = KOR
 				prioritize_location = 4056
 				count = 1
@@ -270,7 +272,7 @@ ms98_reg_spawn_tier_2_KOR = {
 		if = {
 			limit = { is_owned_and_controlled_by = KOR }
 			create_unit = {
-				division = "division_template = \"ROK Main Infantry Division\" start_experience_factor = 0.45 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+				division = "division_template = \"韩军主力步兵师\" start_experience_factor = 0.45 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
 				owner = KOR
 				prioritize_location = 10115
 				count = 1
@@ -289,13 +291,13 @@ ms98_reg_spawn_tier_3_KOR = {
 		if = {
 			limit = { is_owned_and_controlled_by = KOR }
 			create_unit = {
-				division = "division_template = \"ROK Main Infantry Division\" start_experience_factor = 0.55 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+				division = "division_template = \"韩军主力步兵师\" start_experience_factor = 0.55 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
 				owner = KOR
 				prioritize_location = 15285
 				count = 3
 			}
 			create_unit = {
-				division = "division_template = \"ROK Mechanized Armored Division\" start_experience_factor = 0.55 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+				division = "division_template = \"韩军机械化装甲师\" start_experience_factor = 0.55 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
 				owner = KOR
 				prioritize_location = 15285
 				count = 2
@@ -306,7 +308,7 @@ ms98_reg_spawn_tier_3_KOR = {
 		if = {
 			limit = { is_owned_and_controlled_by = KOR }
 			create_unit = {
-				division = "division_template = \"ROK Main Infantry Division\" start_experience_factor = 0.55 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+				division = "division_template = \"韩军主力步兵师\" start_experience_factor = 0.55 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
 				owner = KOR
 				prioritize_location = 1148
 				count = 1
@@ -317,13 +319,13 @@ ms98_reg_spawn_tier_3_KOR = {
 		if = {
 			limit = { is_owned_and_controlled_by = KOR }
 			create_unit = {
-				division = "division_template = \"ROK Main Infantry Division\" start_experience_factor = 0.55 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+				division = "division_template = \"韩军主力步兵师\" start_experience_factor = 0.55 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
 				owner = KOR
 				prioritize_location = 4056
 				count = 1
 			}
 			create_unit = {
-				division = "division_template = \"ROK Mechanized Armored Division\" start_experience_factor = 0.55 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+				division = "division_template = \"韩军机械化装甲师\" start_experience_factor = 0.55 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
 				owner = KOR
 				prioritize_location = 4056
 				count = 1
@@ -334,13 +336,13 @@ ms98_reg_spawn_tier_3_KOR = {
 		if = {
 			limit = { is_owned_and_controlled_by = KOR }
 			create_unit = {
-				division = "division_template = \"ROK Main Infantry Division\" start_experience_factor = 0.55 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+				division = "division_template = \"韩军主力步兵师\" start_experience_factor = 0.55 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
 				owner = KOR
 				prioritize_location = 10115
 				count = 1
 			}
 			create_unit = {
-				division = "division_template = \"ROK Mechanized Armored Division\" start_experience_factor = 0.55 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+				division = "division_template = \"韩军机械化装甲师\" start_experience_factor = 0.55 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
 				owner = KOR
 				prioritize_location = 10115
 				count = 1
@@ -359,13 +361,13 @@ ms98_reg_spawn_tier_4_KOR = {
 		if = {
 			limit = { is_owned_and_controlled_by = KOR }
 			create_unit = {
-				division = "division_template = \"ROK Main Infantry Division\" start_experience_factor = 0.65 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+				division = "division_template = \"韩军主力步兵师\" start_experience_factor = 0.65 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
 				owner = KOR
 				prioritize_location = 15285
 				count = 3
 			}
 			create_unit = {
-				division = "division_template = \"ROK Mechanized Armored Division\" start_experience_factor = 0.65 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+				division = "division_template = \"韩军机械化装甲师\" start_experience_factor = 0.65 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
 				owner = KOR
 				prioritize_location = 15285
 				count = 3
@@ -376,13 +378,13 @@ ms98_reg_spawn_tier_4_KOR = {
 		if = {
 			limit = { is_owned_and_controlled_by = KOR }
 			create_unit = {
-				division = "division_template = \"ROK Main Infantry Division\" start_experience_factor = 0.65 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+				division = "division_template = \"韩军主力步兵师\" start_experience_factor = 0.65 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
 				owner = KOR
 				prioritize_location = 1148
 				count = 1
 			}
 			create_unit = {
-				division = "division_template = \"ROK Mechanized Armored Division\" start_experience_factor = 0.65 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+				division = "division_template = \"韩军机械化装甲师\" start_experience_factor = 0.65 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
 				owner = KOR
 				prioritize_location = 1148
 				count = 1
@@ -393,13 +395,13 @@ ms98_reg_spawn_tier_4_KOR = {
 		if = {
 			limit = { is_owned_and_controlled_by = KOR }
 			create_unit = {
-				division = "division_template = \"ROK Main Infantry Division\" start_experience_factor = 0.65 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+				division = "division_template = \"韩军主力步兵师\" start_experience_factor = 0.65 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
 				owner = KOR
 				prioritize_location = 4056
 				count = 1
 			}
 			create_unit = {
-				division = "division_template = \"ROK Mechanized Armored Division\" start_experience_factor = 0.65 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+				division = "division_template = \"韩军机械化装甲师\" start_experience_factor = 0.65 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
 				owner = KOR
 				prioritize_location = 4056
 				count = 1
@@ -410,13 +412,13 @@ ms98_reg_spawn_tier_4_KOR = {
 		if = {
 			limit = { is_owned_and_controlled_by = KOR }
 			create_unit = {
-				division = "division_template = \"ROK Main Infantry Division\" start_experience_factor = 0.65 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+				division = "division_template = \"韩军主力步兵师\" start_experience_factor = 0.65 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
 				owner = KOR
 				prioritize_location = 10115
 				count = 1
 			}
 			create_unit = {
-				division = "division_template = \"ROK Mechanized Armored Division\" start_experience_factor = 0.65 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+				division = "division_template = \"韩军机械化装甲师\" start_experience_factor = 0.65 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
 				owner = KOR
 				prioritize_location = 10115
 				count = 1
@@ -448,11 +450,11 @@ ms98_reg_sync_KOR = {
 							has_war = no
 						}
 						delete_unit_template_and_units = {
-							division_template = "ROK Main Infantry Division"
+							division_template = "韩军主力步兵师"
 							disband = no
 						}
 						delete_unit_template_and_units = {
-							division_template = "ROK Mechanized Armored Division"
+							division_template = "韩军机械化装甲师"
 							disband = no
 						}
 						clr_country_flag = ms98_reg_templates_ready
@@ -512,7 +514,7 @@ ms98_reg_ensure_templates_MON = {
 				engine_tech_1 = 1
 			}
 			create_equipment_variant = {
-				name = "T-55AM MBT"
+				name = "T-55AM 主战坦克"
 				type = medium_tank_chassis_0
 				allow_without_tech = yes
 				parent_version = 0
@@ -543,7 +545,7 @@ ms98_reg_ensure_templates_MON = {
 		limit = { NOT = { has_country_flag = ms98_reg_templates_ready } }
 		set_country_flag = ms98_reg_templates_ready
 		division_template = {
-			name = "Mongolian Steppe Infantry Division"
+			name = "蒙军草原步兵师"
 			regiments = {
 				infantry = { x = 0 y = 0 }
 				infantry = { x = 0 y = 1 }
@@ -551,8 +553,10 @@ ms98_reg_ensure_templates_MON = {
 				infantry = { x = 1 y = 0 }
 				infantry = { x = 1 y = 1 }
 				infantry = { x = 1 y = 2 }
-				artillery_brigade = { x = 2 y = 0 }
-				medium_armor = { x = 3 y = 0 }
+				medium_armor = { x = 2 y = 0 }
+			}
+			regimental_support = {
+				artillery_brigade = { x = 0 y = 0 }
 			}
 			support = {
 				engineer = { x = 0 y = 0 }
@@ -560,7 +564,7 @@ ms98_reg_ensure_templates_MON = {
 			}
 		}
 		division_template = {
-			name = "Mongolian Motorized Mobile Brigade"
+			name = "蒙军摩托化机动作战旅"
 			regiments = {
 				motorized = { x = 0 y = 0 }
 				motorized = { x = 0 y = 1 }
@@ -568,7 +572,9 @@ ms98_reg_ensure_templates_MON = {
 				motorized = { x = 1 y = 0 }
 				motorized = { x = 1 y = 1 }
 				motorized = { x = 1 y = 2 }
-				artillery_brigade = { x = 2 y = 0 }
+			}
+			regimental_support = {
+				artillery_brigade = { x = 0 y = 0 }
 			}
 			support = {
 				engineer = { x = 0 y = 0 }
@@ -589,13 +595,13 @@ ms98_reg_spawn_tier_1_MON = {
 		if = {
 			limit = { is_owned_and_controlled_by = MON }
 			create_unit = {
-				division = "division_template = \"Mongolian Steppe Infantry Division\" start_experience_factor = 0.35 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+				division = "division_template = \"蒙军草原步兵师\" start_experience_factor = 0.35 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
 				owner = MON
 				prioritize_location = 4801
 				count = 2
 			}
 			create_unit = {
-				division = "division_template = \"Mongolian Motorized Mobile Brigade\" start_experience_factor = 0.35 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+				division = "division_template = \"蒙军摩托化机动作战旅\" start_experience_factor = 0.35 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
 				owner = MON
 				prioritize_location = 4801
 				count = 2
@@ -606,7 +612,7 @@ ms98_reg_spawn_tier_1_MON = {
 		if = {
 			limit = { is_owned_and_controlled_by = MON }
 			create_unit = {
-				division = "division_template = \"Mongolian Steppe Infantry Division\" start_experience_factor = 0.35 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+				division = "division_template = \"蒙军草原步兵师\" start_experience_factor = 0.35 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
 				owner = MON
 				count = 1
 			}
@@ -616,7 +622,7 @@ ms98_reg_spawn_tier_1_MON = {
 		if = {
 			limit = { is_owned_and_controlled_by = MON }
 			create_unit = {
-				division = "division_template = \"Mongolian Steppe Infantry Division\" start_experience_factor = 0.35 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+				division = "division_template = \"蒙军草原步兵师\" start_experience_factor = 0.35 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
 				owner = MON
 				count = 1
 			}
@@ -634,13 +640,13 @@ ms98_reg_spawn_tier_2_MON = {
 		if = {
 			limit = { is_owned_and_controlled_by = MON }
 			create_unit = {
-				division = "division_template = \"Mongolian Steppe Infantry Division\" start_experience_factor = 0.45 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+				division = "division_template = \"蒙军草原步兵师\" start_experience_factor = 0.45 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
 				owner = MON
 				prioritize_location = 4801
 				count = 1
 			}
 			create_unit = {
-				division = "division_template = \"Mongolian Motorized Mobile Brigade\" start_experience_factor = 0.45 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+				division = "division_template = \"蒙军摩托化机动作战旅\" start_experience_factor = 0.45 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
 				owner = MON
 				prioritize_location = 4801
 				count = 1
@@ -651,12 +657,12 @@ ms98_reg_spawn_tier_2_MON = {
 		if = {
 			limit = { is_owned_and_controlled_by = MON }
 			create_unit = {
-				division = "division_template = \"Mongolian Steppe Infantry Division\" start_experience_factor = 0.45 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+				division = "division_template = \"蒙军草原步兵师\" start_experience_factor = 0.45 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
 				owner = MON
 				count = 1
 			}
 			create_unit = {
-				division = "division_template = \"Mongolian Motorized Mobile Brigade\" start_experience_factor = 0.45 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+				division = "division_template = \"蒙军摩托化机动作战旅\" start_experience_factor = 0.45 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
 				owner = MON
 				count = 1
 			}
@@ -666,7 +672,7 @@ ms98_reg_spawn_tier_2_MON = {
 		if = {
 			limit = { is_owned_and_controlled_by = MON }
 			create_unit = {
-				division = "division_template = \"Mongolian Steppe Infantry Division\" start_experience_factor = 0.45 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+				division = "division_template = \"蒙军草原步兵师\" start_experience_factor = 0.45 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
 				owner = MON
 				count = 1
 			}
@@ -676,7 +682,7 @@ ms98_reg_spawn_tier_2_MON = {
 		if = {
 			limit = { is_owned_and_controlled_by = MON }
 			create_unit = {
-				division = "division_template = \"Mongolian Steppe Infantry Division\" start_experience_factor = 0.45 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+				division = "division_template = \"蒙军草原步兵师\" start_experience_factor = 0.45 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
 				owner = MON
 				count = 1
 			}
@@ -694,13 +700,13 @@ ms98_reg_spawn_tier_3_MON = {
 		if = {
 			limit = { is_owned_and_controlled_by = MON }
 			create_unit = {
-				division = "division_template = \"Mongolian Steppe Infantry Division\" start_experience_factor = 0.55 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+				division = "division_template = \"蒙军草原步兵师\" start_experience_factor = 0.55 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
 				owner = MON
 				prioritize_location = 4801
 				count = 1
 			}
 			create_unit = {
-				division = "division_template = \"Mongolian Motorized Mobile Brigade\" start_experience_factor = 0.55 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+				division = "division_template = \"蒙军摩托化机动作战旅\" start_experience_factor = 0.55 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
 				owner = MON
 				prioritize_location = 4801
 				count = 2
@@ -711,12 +717,12 @@ ms98_reg_spawn_tier_3_MON = {
 		if = {
 			limit = { is_owned_and_controlled_by = MON }
 			create_unit = {
-				division = "division_template = \"Mongolian Steppe Infantry Division\" start_experience_factor = 0.55 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+				division = "division_template = \"蒙军草原步兵师\" start_experience_factor = 0.55 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
 				owner = MON
 				count = 1
 			}
 			create_unit = {
-				division = "division_template = \"Mongolian Motorized Mobile Brigade\" start_experience_factor = 0.55 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+				division = "division_template = \"蒙军摩托化机动作战旅\" start_experience_factor = 0.55 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
 				owner = MON
 				count = 1
 			}
@@ -726,7 +732,7 @@ ms98_reg_spawn_tier_3_MON = {
 		if = {
 			limit = { is_owned_and_controlled_by = MON }
 			create_unit = {
-				division = "division_template = \"Mongolian Steppe Infantry Division\" start_experience_factor = 0.55 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+				division = "division_template = \"蒙军草原步兵师\" start_experience_factor = 0.55 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
 				owner = MON
 				count = 1
 			}
@@ -744,13 +750,13 @@ ms98_reg_spawn_tier_4_MON = {
 		if = {
 			limit = { is_owned_and_controlled_by = MON }
 			create_unit = {
-				division = "division_template = \"Mongolian Steppe Infantry Division\" start_experience_factor = 0.65 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+				division = "division_template = \"蒙军草原步兵师\" start_experience_factor = 0.65 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
 				owner = MON
 				prioritize_location = 4801
 				count = 2
 			}
 			create_unit = {
-				division = "division_template = \"Mongolian Motorized Mobile Brigade\" start_experience_factor = 0.65 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+				division = "division_template = \"蒙军摩托化机动作战旅\" start_experience_factor = 0.65 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
 				owner = MON
 				prioritize_location = 4801
 				count = 2
@@ -761,12 +767,12 @@ ms98_reg_spawn_tier_4_MON = {
 		if = {
 			limit = { is_owned_and_controlled_by = MON }
 			create_unit = {
-				division = "division_template = \"Mongolian Steppe Infantry Division\" start_experience_factor = 0.65 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+				division = "division_template = \"蒙军草原步兵师\" start_experience_factor = 0.65 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
 				owner = MON
 				count = 1
 			}
 			create_unit = {
-				division = "division_template = \"Mongolian Motorized Mobile Brigade\" start_experience_factor = 0.65 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+				division = "division_template = \"蒙军摩托化机动作战旅\" start_experience_factor = 0.65 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
 				owner = MON
 				count = 1
 			}
@@ -776,12 +782,12 @@ ms98_reg_spawn_tier_4_MON = {
 		if = {
 			limit = { is_owned_and_controlled_by = MON }
 			create_unit = {
-				division = "division_template = \"Mongolian Steppe Infantry Division\" start_experience_factor = 0.65 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+				division = "division_template = \"蒙军草原步兵师\" start_experience_factor = 0.65 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
 				owner = MON
 				count = 1
 			}
 			create_unit = {
-				division = "division_template = \"Mongolian Motorized Mobile Brigade\" start_experience_factor = 0.65 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+				division = "division_template = \"蒙军摩托化机动作战旅\" start_experience_factor = 0.65 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
 				owner = MON
 				count = 1
 			}
@@ -812,11 +818,11 @@ ms98_reg_sync_MON = {
 							has_war = no
 						}
 						delete_unit_template_and_units = {
-							division_template = "Mongolian Steppe Infantry Division"
+							division_template = "蒙军草原步兵师"
 							disband = no
 						}
 						delete_unit_template_and_units = {
-							division_template = "Mongolian Motorized Mobile Brigade"
+							division_template = "蒙军摩托化机动作战旅"
 							disband = no
 						}
 						clr_country_flag = ms98_reg_templates_ready
@@ -877,7 +883,7 @@ ms98_reg_ensure_templates_JAP = {
 				engine_tech_1 = 1
 			}
 			create_equipment_variant = {
-				name = "Type 90 MBT"
+				name = "90式 主战坦克"
 				type = medium_tank_chassis_1
 				allow_without_tech = yes
 				parent_version = 0
@@ -910,7 +916,7 @@ ms98_reg_ensure_templates_JAP = {
 		limit = { NOT = { has_country_flag = ms98_reg_templates_ready } }
 		set_country_flag = ms98_reg_templates_ready
 		division_template = {
-			name = "JGSDF Homeland Defense Division"
+			name = "自卫队本土守备师"
 			regiments = {
 				infantry = { x = 0 y = 0 }
 				infantry = { x = 0 y = 1 }
@@ -921,9 +927,11 @@ ms98_reg_ensure_templates_JAP = {
 				infantry = { x = 2 y = 0 }
 				infantry = { x = 2 y = 1 }
 				infantry = { x = 2 y = 2 }
-				artillery_brigade = { x = 3 y = 0 }
-				artillery_brigade = { x = 3 y = 1 }
-				medium_armor = { x = 4 y = 0 }
+				medium_armor = { x = 3 y = 0 }
+			}
+			regimental_support = {
+				artillery_brigade = { x = 0 y = 0 }
+				artillery_brigade = { x = 1 y = 0 }
 			}
 			support = {
 				engineer = { x = 0 y = 0 }
@@ -932,7 +940,7 @@ ms98_reg_ensure_templates_JAP = {
 			}
 		}
 		division_template = {
-			name = "JGSDF Heavy Armored Division"
+			name = "自卫队重装机甲师"
 			regiments = {
 				medium_armor = { x = 0 y = 0 }
 				medium_armor = { x = 0 y = 1 }
@@ -942,8 +950,10 @@ ms98_reg_ensure_templates_JAP = {
 				mechanized = { x = 1 y = 1 }
 				mechanized = { x = 1 y = 2 }
 				mechanized = { x = 1 y = 3 }
-				modern_sp_artillery_brigade = { x = 2 y = 0 }
-				modern_sp_artillery_brigade = { x = 2 y = 1 }
+			}
+			regimental_support = {
+				modern_sp_artillery_brigade = { x = 0 y = 0 }
+				modern_sp_artillery_brigade = { x = 1 y = 0 }
 			}
 			support = {
 				engineer = { x = 0 y = 0 }
@@ -965,13 +975,13 @@ ms98_reg_spawn_tier_1_JAP = {
 		if = {
 			limit = { is_owned_and_controlled_by = JAP }
 			create_unit = {
-				division = "division_template = \"JGSDF Homeland Defense Division\" start_experience_factor = 0.35 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+				division = "division_template = \"自卫队本土守备师\" start_experience_factor = 0.35 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
 				owner = JAP
 				prioritize_location = 13892
 				count = 2
 			}
 			create_unit = {
-				division = "division_template = \"JGSDF Heavy Armored Division\" start_experience_factor = 0.35 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+				division = "division_template = \"自卫队重装机甲师\" start_experience_factor = 0.35 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
 				owner = JAP
 				prioritize_location = 13892
 				count = 2
@@ -982,13 +992,13 @@ ms98_reg_spawn_tier_1_JAP = {
 		if = {
 			limit = { is_owned_and_controlled_by = JAP }
 			create_unit = {
-				division = "division_template = \"JGSDF Homeland Defense Division\" start_experience_factor = 0.35 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+				division = "division_template = \"自卫队本土守备师\" start_experience_factor = 0.35 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
 				owner = JAP
 				prioritize_location = 16792
 				count = 2
 			}
 			create_unit = {
-				division = "division_template = \"JGSDF Heavy Armored Division\" start_experience_factor = 0.35 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+				division = "division_template = \"自卫队重装机甲师\" start_experience_factor = 0.35 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
 				owner = JAP
 				prioritize_location = 16792
 				count = 1
@@ -999,13 +1009,13 @@ ms98_reg_spawn_tier_1_JAP = {
 		if = {
 			limit = { is_owned_and_controlled_by = JAP }
 			create_unit = {
-				division = "division_template = \"JGSDF Homeland Defense Division\" start_experience_factor = 0.35 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+				division = "division_template = \"自卫队本土守备师\" start_experience_factor = 0.35 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
 				owner = JAP
 				prioritize_location = 14563
 				count = 2
 			}
 			create_unit = {
-				division = "division_template = \"JGSDF Heavy Armored Division\" start_experience_factor = 0.35 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+				division = "division_template = \"自卫队重装机甲师\" start_experience_factor = 0.35 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
 				owner = JAP
 				prioritize_location = 14563
 				count = 1
@@ -1016,7 +1026,7 @@ ms98_reg_spawn_tier_1_JAP = {
 		if = {
 			limit = { is_owned_and_controlled_by = JAP }
 			create_unit = {
-				division = "division_template = \"JGSDF Homeland Defense Division\" start_experience_factor = 0.35 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+				division = "division_template = \"自卫队本土守备师\" start_experience_factor = 0.35 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
 				owner = JAP
 				count = 1
 			}
@@ -1026,7 +1036,7 @@ ms98_reg_spawn_tier_1_JAP = {
 		if = {
 			limit = { is_owned_and_controlled_by = JAP }
 			create_unit = {
-				division = "division_template = \"JGSDF Homeland Defense Division\" start_experience_factor = 0.35 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+				division = "division_template = \"自卫队本土守备师\" start_experience_factor = 0.35 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
 				owner = JAP
 				count = 1
 			}
@@ -1044,13 +1054,13 @@ ms98_reg_spawn_tier_2_JAP = {
 		if = {
 			limit = { is_owned_and_controlled_by = JAP }
 			create_unit = {
-				division = "division_template = \"JGSDF Homeland Defense Division\" start_experience_factor = 0.45 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+				division = "division_template = \"自卫队本土守备师\" start_experience_factor = 0.45 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
 				owner = JAP
 				prioritize_location = 13892
 				count = 2
 			}
 			create_unit = {
-				division = "division_template = \"JGSDF Heavy Armored Division\" start_experience_factor = 0.45 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+				division = "division_template = \"自卫队重装机甲师\" start_experience_factor = 0.45 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
 				owner = JAP
 				prioritize_location = 13892
 				count = 2
@@ -1061,13 +1071,13 @@ ms98_reg_spawn_tier_2_JAP = {
 		if = {
 			limit = { is_owned_and_controlled_by = JAP }
 			create_unit = {
-				division = "division_template = \"JGSDF Homeland Defense Division\" start_experience_factor = 0.45 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+				division = "division_template = \"自卫队本土守备师\" start_experience_factor = 0.45 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
 				owner = JAP
 				prioritize_location = 16792
 				count = 1
 			}
 			create_unit = {
-				division = "division_template = \"JGSDF Heavy Armored Division\" start_experience_factor = 0.45 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+				division = "division_template = \"自卫队重装机甲师\" start_experience_factor = 0.45 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
 				owner = JAP
 				prioritize_location = 16792
 				count = 1
@@ -1078,13 +1088,13 @@ ms98_reg_spawn_tier_2_JAP = {
 		if = {
 			limit = { is_owned_and_controlled_by = JAP }
 			create_unit = {
-				division = "division_template = \"JGSDF Homeland Defense Division\" start_experience_factor = 0.45 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+				division = "division_template = \"自卫队本土守备师\" start_experience_factor = 0.45 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
 				owner = JAP
 				prioritize_location = 14563
 				count = 1
 			}
 			create_unit = {
-				division = "division_template = \"JGSDF Heavy Armored Division\" start_experience_factor = 0.45 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+				division = "division_template = \"自卫队重装机甲师\" start_experience_factor = 0.45 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
 				owner = JAP
 				prioritize_location = 14563
 				count = 1
@@ -1095,7 +1105,7 @@ ms98_reg_spawn_tier_2_JAP = {
 		if = {
 			limit = { is_owned_and_controlled_by = JAP }
 			create_unit = {
-				division = "division_template = \"JGSDF Homeland Defense Division\" start_experience_factor = 0.45 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+				division = "division_template = \"自卫队本土守备师\" start_experience_factor = 0.45 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
 				owner = JAP
 				prioritize_location = 16827
 				count = 1
@@ -1106,7 +1116,7 @@ ms98_reg_spawn_tier_2_JAP = {
 		if = {
 			limit = { is_owned_and_controlled_by = JAP }
 			create_unit = {
-				division = "division_template = \"JGSDF Homeland Defense Division\" start_experience_factor = 0.45 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+				division = "division_template = \"自卫队本土守备师\" start_experience_factor = 0.45 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
 				owner = JAP
 				count = 1
 			}
@@ -1124,13 +1134,13 @@ ms98_reg_spawn_tier_3_JAP = {
 		if = {
 			limit = { is_owned_and_controlled_by = JAP }
 			create_unit = {
-				division = "division_template = \"JGSDF Homeland Defense Division\" start_experience_factor = 0.55 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+				division = "division_template = \"自卫队本土守备师\" start_experience_factor = 0.55 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
 				owner = JAP
 				prioritize_location = 13892
 				count = 2
 			}
 			create_unit = {
-				division = "division_template = \"JGSDF Heavy Armored Division\" start_experience_factor = 0.55 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+				division = "division_template = \"自卫队重装机甲师\" start_experience_factor = 0.55 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
 				owner = JAP
 				prioritize_location = 13892
 				count = 2
@@ -1141,13 +1151,13 @@ ms98_reg_spawn_tier_3_JAP = {
 		if = {
 			limit = { is_owned_and_controlled_by = JAP }
 			create_unit = {
-				division = "division_template = \"JGSDF Homeland Defense Division\" start_experience_factor = 0.55 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+				division = "division_template = \"自卫队本土守备师\" start_experience_factor = 0.55 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
 				owner = JAP
 				prioritize_location = 16792
 				count = 2
 			}
 			create_unit = {
-				division = "division_template = \"JGSDF Heavy Armored Division\" start_experience_factor = 0.55 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+				division = "division_template = \"自卫队重装机甲师\" start_experience_factor = 0.55 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
 				owner = JAP
 				prioritize_location = 16792
 				count = 1
@@ -1158,13 +1168,13 @@ ms98_reg_spawn_tier_3_JAP = {
 		if = {
 			limit = { is_owned_and_controlled_by = JAP }
 			create_unit = {
-				division = "division_template = \"JGSDF Homeland Defense Division\" start_experience_factor = 0.55 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+				division = "division_template = \"自卫队本土守备师\" start_experience_factor = 0.55 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
 				owner = JAP
 				prioritize_location = 14563
 				count = 1
 			}
 			create_unit = {
-				division = "division_template = \"JGSDF Heavy Armored Division\" start_experience_factor = 0.55 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+				division = "division_template = \"自卫队重装机甲师\" start_experience_factor = 0.55 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
 				owner = JAP
 				prioritize_location = 14563
 				count = 1
@@ -1175,12 +1185,12 @@ ms98_reg_spawn_tier_3_JAP = {
 		if = {
 			limit = { is_owned_and_controlled_by = JAP }
 			create_unit = {
-				division = "division_template = \"JGSDF Homeland Defense Division\" start_experience_factor = 0.55 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+				division = "division_template = \"自卫队本土守备师\" start_experience_factor = 0.55 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
 				owner = JAP
 				count = 1
 			}
 			create_unit = {
-				division = "division_template = \"JGSDF Heavy Armored Division\" start_experience_factor = 0.55 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+				division = "division_template = \"自卫队重装机甲师\" start_experience_factor = 0.55 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
 				owner = JAP
 				count = 1
 			}
@@ -1190,7 +1200,7 @@ ms98_reg_spawn_tier_3_JAP = {
 		if = {
 			limit = { is_owned_and_controlled_by = JAP }
 			create_unit = {
-				division = "division_template = \"JGSDF Homeland Defense Division\" start_experience_factor = 0.55 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+				division = "division_template = \"自卫队本土守备师\" start_experience_factor = 0.55 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
 				owner = JAP
 				count = 1
 			}
@@ -1208,13 +1218,13 @@ ms98_reg_spawn_tier_4_JAP = {
 		if = {
 			limit = { is_owned_and_controlled_by = JAP }
 			create_unit = {
-				division = "division_template = \"JGSDF Homeland Defense Division\" start_experience_factor = 0.65 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+				division = "division_template = \"自卫队本土守备师\" start_experience_factor = 0.65 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
 				owner = JAP
 				prioritize_location = 13892
 				count = 2
 			}
 			create_unit = {
-				division = "division_template = \"JGSDF Heavy Armored Division\" start_experience_factor = 0.65 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+				division = "division_template = \"自卫队重装机甲师\" start_experience_factor = 0.65 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
 				owner = JAP
 				prioritize_location = 13892
 				count = 3
@@ -1225,13 +1235,13 @@ ms98_reg_spawn_tier_4_JAP = {
 		if = {
 			limit = { is_owned_and_controlled_by = JAP }
 			create_unit = {
-				division = "division_template = \"JGSDF Homeland Defense Division\" start_experience_factor = 0.65 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+				division = "division_template = \"自卫队本土守备师\" start_experience_factor = 0.65 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
 				owner = JAP
 				prioritize_location = 16792
 				count = 2
 			}
 			create_unit = {
-				division = "division_template = \"JGSDF Heavy Armored Division\" start_experience_factor = 0.65 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+				division = "division_template = \"自卫队重装机甲师\" start_experience_factor = 0.65 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
 				owner = JAP
 				prioritize_location = 16792
 				count = 2
@@ -1242,13 +1252,13 @@ ms98_reg_spawn_tier_4_JAP = {
 		if = {
 			limit = { is_owned_and_controlled_by = JAP }
 			create_unit = {
-				division = "division_template = \"JGSDF Homeland Defense Division\" start_experience_factor = 0.65 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+				division = "division_template = \"自卫队本土守备师\" start_experience_factor = 0.65 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
 				owner = JAP
 				prioritize_location = 14563
 				count = 1
 			}
 			create_unit = {
-				division = "division_template = \"JGSDF Heavy Armored Division\" start_experience_factor = 0.65 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+				division = "division_template = \"自卫队重装机甲师\" start_experience_factor = 0.65 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
 				owner = JAP
 				prioritize_location = 14563
 				count = 1
@@ -1259,13 +1269,13 @@ ms98_reg_spawn_tier_4_JAP = {
 		if = {
 			limit = { is_owned_and_controlled_by = JAP }
 			create_unit = {
-				division = "division_template = \"JGSDF Homeland Defense Division\" start_experience_factor = 0.65 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+				division = "division_template = \"自卫队本土守备师\" start_experience_factor = 0.65 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
 				owner = JAP
 				prioritize_location = 16827
 				count = 1
 			}
 			create_unit = {
-				division = "division_template = \"JGSDF Heavy Armored Division\" start_experience_factor = 0.65 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+				division = "division_template = \"自卫队重装机甲师\" start_experience_factor = 0.65 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
 				owner = JAP
 				prioritize_location = 16827
 				count = 1
@@ -1276,7 +1286,7 @@ ms98_reg_spawn_tier_4_JAP = {
 		if = {
 			limit = { is_owned_and_controlled_by = JAP }
 			create_unit = {
-				division = "division_template = \"JGSDF Homeland Defense Division\" start_experience_factor = 0.65 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+				division = "division_template = \"自卫队本土守备师\" start_experience_factor = 0.65 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
 				owner = JAP
 				count = 1
 			}
@@ -1307,11 +1317,11 @@ ms98_reg_sync_JAP = {
 							has_war = no
 						}
 						delete_unit_template_and_units = {
-							division_template = "JGSDF Homeland Defense Division"
+							division_template = "自卫队本土守备师"
 							disband = no
 						}
 						delete_unit_template_and_units = {
-							division_template = "JGSDF Heavy Armored Division"
+							division_template = "自卫队重装机甲师"
 							disband = no
 						}
 						clr_country_flag = ms98_reg_templates_ready
@@ -1371,7 +1381,7 @@ ms98_reg_ensure_templates_VIN = {
 				engine_tech_1 = 1
 			}
 			create_equipment_variant = {
-				name = "T-55M MBT"
+				name = "T-55M 主战坦克"
 				type = medium_tank_chassis_1
 				allow_without_tech = yes
 				parent_version = 0
@@ -1404,7 +1414,7 @@ ms98_reg_ensure_templates_VIN = {
 		limit = { NOT = { has_country_flag = ms98_reg_templates_ready } }
 		set_country_flag = ms98_reg_templates_ready
 		division_template = {
-			name = "PAVN Jungle Border Infantry Division"
+			name = "越军丛林边防步兵师"
 			regiments = {
 				infantry = { x = 0 y = 0 }
 				infantry = { x = 0 y = 1 }
@@ -1415,9 +1425,11 @@ ms98_reg_ensure_templates_VIN = {
 				infantry = { x = 2 y = 0 }
 				infantry = { x = 2 y = 1 }
 				infantry = { x = 2 y = 2 }
-				artillery_brigade = { x = 3 y = 0 }
-				artillery_brigade = { x = 3 y = 1 }
-				medium_armor = { x = 4 y = 0 }
+				medium_armor = { x = 3 y = 0 }
+			}
+			regimental_support = {
+				artillery_brigade = { x = 0 y = 0 }
+				artillery_brigade = { x = 1 y = 0 }
 			}
 			support = {
 				engineer = { x = 0 y = 0 }
@@ -1426,7 +1438,7 @@ ms98_reg_ensure_templates_VIN = {
 			}
 		}
 		division_template = {
-			name = "PAVN Red River Mechanized Assault Division"
+			name = "越军红河机械化突击师"
 			regiments = {
 				medium_armor = { x = 0 y = 0 }
 				medium_armor = { x = 0 y = 1 }
@@ -1436,8 +1448,10 @@ ms98_reg_ensure_templates_VIN = {
 				motorized = { x = 2 y = 0 }
 				motorized = { x = 2 y = 1 }
 				motorized = { x = 2 y = 2 }
-				artillery_brigade = { x = 3 y = 0 }
-				artillery_brigade = { x = 3 y = 1 }
+			}
+			regimental_support = {
+				artillery_brigade = { x = 1 y = 0 }
+				artillery_brigade = { x = 2 y = 0 }
 			}
 			support = {
 				engineer = { x = 0 y = 0 }
@@ -1458,13 +1472,13 @@ ms98_reg_spawn_tier_1_VIN = {
 		if = {
 			limit = { is_owned_and_controlled_by = VIN }
 			create_unit = {
-				division = "division_template = \"PAVN Jungle Border Infantry Division\" start_experience_factor = 0.35 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+				division = "division_template = \"越军丛林边防步兵师\" start_experience_factor = 0.35 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
 				owner = VIN
 				prioritize_location = 4075
 				count = 5
 			}
 			create_unit = {
-				division = "division_template = \"PAVN Red River Mechanized Assault Division\" start_experience_factor = 0.35 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+				division = "division_template = \"越军红河机械化突击师\" start_experience_factor = 0.35 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
 				owner = VIN
 				prioritize_location = 4075
 				count = 2
@@ -1475,7 +1489,7 @@ ms98_reg_spawn_tier_1_VIN = {
 		if = {
 			limit = { is_owned_and_controlled_by = VIN }
 			create_unit = {
-				division = "division_template = \"PAVN Jungle Border Infantry Division\" start_experience_factor = 0.35 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+				division = "division_template = \"越军丛林边防步兵师\" start_experience_factor = 0.35 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
 				owner = VIN
 				count = 2
 			}
@@ -1485,13 +1499,13 @@ ms98_reg_spawn_tier_1_VIN = {
 		if = {
 			limit = { is_owned_and_controlled_by = VIN }
 			create_unit = {
-				division = "division_template = \"PAVN Jungle Border Infantry Division\" start_experience_factor = 0.35 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+				division = "division_template = \"越军丛林边防步兵师\" start_experience_factor = 0.35 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
 				owner = VIN
 				prioritize_location = 4401
 				count = 2
 			}
 			create_unit = {
-				division = "division_template = \"PAVN Red River Mechanized Assault Division\" start_experience_factor = 0.35 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+				division = "division_template = \"越军红河机械化突击师\" start_experience_factor = 0.35 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
 				owner = VIN
 				prioritize_location = 4401
 				count = 1
@@ -1510,13 +1524,13 @@ ms98_reg_spawn_tier_2_VIN = {
 		if = {
 			limit = { is_owned_and_controlled_by = VIN }
 			create_unit = {
-				division = "division_template = \"PAVN Jungle Border Infantry Division\" start_experience_factor = 0.45 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+				division = "division_template = \"越军丛林边防步兵师\" start_experience_factor = 0.45 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
 				owner = VIN
 				prioritize_location = 4075
 				count = 3
 			}
 			create_unit = {
-				division = "division_template = \"PAVN Red River Mechanized Assault Division\" start_experience_factor = 0.45 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+				division = "division_template = \"越军红河机械化突击师\" start_experience_factor = 0.45 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
 				owner = VIN
 				prioritize_location = 4075
 				count = 2
@@ -1527,7 +1541,7 @@ ms98_reg_spawn_tier_2_VIN = {
 		if = {
 			limit = { is_owned_and_controlled_by = VIN }
 			create_unit = {
-				division = "division_template = \"PAVN Jungle Border Infantry Division\" start_experience_factor = 0.45 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+				division = "division_template = \"越军丛林边防步兵师\" start_experience_factor = 0.45 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
 				owner = VIN
 				count = 1
 			}
@@ -1537,13 +1551,13 @@ ms98_reg_spawn_tier_2_VIN = {
 		if = {
 			limit = { is_owned_and_controlled_by = VIN }
 			create_unit = {
-				division = "division_template = \"PAVN Jungle Border Infantry Division\" start_experience_factor = 0.45 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+				division = "division_template = \"越军丛林边防步兵师\" start_experience_factor = 0.45 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
 				owner = VIN
 				prioritize_location = 4401
 				count = 1
 			}
 			create_unit = {
-				division = "division_template = \"PAVN Red River Mechanized Assault Division\" start_experience_factor = 0.45 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+				division = "division_template = \"越军红河机械化突击师\" start_experience_factor = 0.45 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
 				owner = VIN
 				prioritize_location = 4401
 				count = 1
@@ -1562,13 +1576,13 @@ ms98_reg_spawn_tier_3_VIN = {
 		if = {
 			limit = { is_owned_and_controlled_by = VIN }
 			create_unit = {
-				division = "division_template = \"PAVN Jungle Border Infantry Division\" start_experience_factor = 0.55 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+				division = "division_template = \"越军丛林边防步兵师\" start_experience_factor = 0.55 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
 				owner = VIN
 				prioritize_location = 4075
 				count = 4
 			}
 			create_unit = {
-				division = "division_template = \"PAVN Red River Mechanized Assault Division\" start_experience_factor = 0.55 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+				division = "division_template = \"越军红河机械化突击师\" start_experience_factor = 0.55 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
 				owner = VIN
 				prioritize_location = 4075
 				count = 3
@@ -1579,7 +1593,7 @@ ms98_reg_spawn_tier_3_VIN = {
 		if = {
 			limit = { is_owned_and_controlled_by = VIN }
 			create_unit = {
-				division = "division_template = \"PAVN Jungle Border Infantry Division\" start_experience_factor = 0.55 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+				division = "division_template = \"越军丛林边防步兵师\" start_experience_factor = 0.55 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
 				owner = VIN
 				count = 1
 			}
@@ -1589,13 +1603,13 @@ ms98_reg_spawn_tier_3_VIN = {
 		if = {
 			limit = { is_owned_and_controlled_by = VIN }
 			create_unit = {
-				division = "division_template = \"PAVN Jungle Border Infantry Division\" start_experience_factor = 0.55 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+				division = "division_template = \"越军丛林边防步兵师\" start_experience_factor = 0.55 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
 				owner = VIN
 				prioritize_location = 4401
 				count = 1
 			}
 			create_unit = {
-				division = "division_template = \"PAVN Red River Mechanized Assault Division\" start_experience_factor = 0.55 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+				division = "division_template = \"越军红河机械化突击师\" start_experience_factor = 0.55 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
 				owner = VIN
 				prioritize_location = 4401
 				count = 1
@@ -1614,13 +1628,13 @@ ms98_reg_spawn_tier_4_VIN = {
 		if = {
 			limit = { is_owned_and_controlled_by = VIN }
 			create_unit = {
-				division = "division_template = \"PAVN Jungle Border Infantry Division\" start_experience_factor = 0.65 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+				division = "division_template = \"越军丛林边防步兵师\" start_experience_factor = 0.65 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
 				owner = VIN
 				prioritize_location = 4075
 				count = 4
 			}
 			create_unit = {
-				division = "division_template = \"PAVN Red River Mechanized Assault Division\" start_experience_factor = 0.65 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+				division = "division_template = \"越军红河机械化突击师\" start_experience_factor = 0.65 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
 				owner = VIN
 				prioritize_location = 4075
 				count = 3
@@ -1631,12 +1645,12 @@ ms98_reg_spawn_tier_4_VIN = {
 		if = {
 			limit = { is_owned_and_controlled_by = VIN }
 			create_unit = {
-				division = "division_template = \"PAVN Jungle Border Infantry Division\" start_experience_factor = 0.65 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+				division = "division_template = \"越军丛林边防步兵师\" start_experience_factor = 0.65 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
 				owner = VIN
 				count = 1
 			}
 			create_unit = {
-				division = "division_template = \"PAVN Red River Mechanized Assault Division\" start_experience_factor = 0.65 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+				division = "division_template = \"越军红河机械化突击师\" start_experience_factor = 0.65 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
 				owner = VIN
 				count = 1
 			}
@@ -1646,7 +1660,7 @@ ms98_reg_spawn_tier_4_VIN = {
 		if = {
 			limit = { is_owned_and_controlled_by = VIN }
 			create_unit = {
-				division = "division_template = \"PAVN Jungle Border Infantry Division\" start_experience_factor = 0.65 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+				division = "division_template = \"越军丛林边防步兵师\" start_experience_factor = 0.65 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
 				owner = VIN
 				count = 1
 			}
@@ -1656,13 +1670,13 @@ ms98_reg_spawn_tier_4_VIN = {
 		if = {
 			limit = { is_owned_and_controlled_by = VIN }
 			create_unit = {
-				division = "division_template = \"PAVN Jungle Border Infantry Division\" start_experience_factor = 0.65 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+				division = "division_template = \"越军丛林边防步兵师\" start_experience_factor = 0.65 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
 				owner = VIN
 				prioritize_location = 4401
 				count = 1
 			}
 			create_unit = {
-				division = "division_template = \"PAVN Red River Mechanized Assault Division\" start_experience_factor = 0.65 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+				division = "division_template = \"越军红河机械化突击师\" start_experience_factor = 0.65 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
 				owner = VIN
 				prioritize_location = 4401
 				count = 1
@@ -1694,11 +1708,11 @@ ms98_reg_sync_VIN = {
 							has_war = no
 						}
 						delete_unit_template_and_units = {
-							division_template = "PAVN Jungle Border Infantry Division"
+							division_template = "越军丛林边防步兵师"
 							disband = no
 						}
 						delete_unit_template_and_units = {
-							division_template = "PAVN Red River Mechanized Assault Division"
+							division_template = "越军红河机械化突击师"
 							disband = no
 						}
 						clr_country_flag = ms98_reg_templates_ready
@@ -1758,7 +1772,7 @@ ms98_reg_ensure_templates_PAK = {
 				engine_tech_1 = 1
 			}
 			create_equipment_variant = {
-				name = "Type 85-IIAP Al-Khalid MBT"
+				name = "85-IIAP 哈立德主战坦克"
 				type = medium_tank_chassis_1
 				allow_without_tech = yes
 				parent_version = 0
@@ -1791,7 +1805,7 @@ ms98_reg_ensure_templates_PAK = {
 		limit = { NOT = { has_country_flag = ms98_reg_templates_ready } }
 		set_country_flag = ms98_reg_templates_ready
 		division_template = {
-			name = "Pakistani Mountain Border Infantry Division"
+			name = "巴军山地边防步兵师"
 			regiments = {
 				infantry = { x = 0 y = 0 }
 				infantry = { x = 0 y = 1 }
@@ -1802,9 +1816,11 @@ ms98_reg_ensure_templates_PAK = {
 				infantry = { x = 2 y = 0 }
 				infantry = { x = 2 y = 1 }
 				infantry = { x = 2 y = 2 }
-				artillery_brigade = { x = 3 y = 0 }
-				artillery_brigade = { x = 3 y = 1 }
-				medium_armor = { x = 4 y = 0 }
+				medium_armor = { x = 3 y = 0 }
+			}
+			regimental_support = {
+				artillery_brigade = { x = 0 y = 0 }
+				artillery_brigade = { x = 1 y = 0 }
 			}
 			support = {
 				engineer = { x = 0 y = 0 }
@@ -1813,7 +1829,7 @@ ms98_reg_ensure_templates_PAK = {
 			}
 		}
 		division_template = {
-			name = "Pakistani Heavy Armored Division"
+			name = "巴军重装装甲师"
 			regiments = {
 				medium_armor = { x = 0 y = 0 }
 				medium_armor = { x = 0 y = 1 }
@@ -1823,8 +1839,10 @@ ms98_reg_ensure_templates_PAK = {
 				mechanized = { x = 1 y = 1 }
 				mechanized = { x = 1 y = 2 }
 				mechanized = { x = 1 y = 3 }
-				artillery_brigade = { x = 2 y = 0 }
-				artillery_brigade = { x = 2 y = 1 }
+			}
+			regimental_support = {
+				artillery_brigade = { x = 0 y = 0 }
+				artillery_brigade = { x = 1 y = 0 }
 			}
 			support = {
 				engineer = { x = 0 y = 0 }
@@ -1846,13 +1864,13 @@ ms98_reg_spawn_tier_1_PAK = {
 		if = {
 			limit = { is_owned_and_controlled_by = PAK }
 			create_unit = {
-				division = "division_template = \"Pakistani Mountain Border Infantry Division\" start_experience_factor = 0.35 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+				division = "division_template = \"巴军山地边防步兵师\" start_experience_factor = 0.35 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
 				owner = PAK
 				prioritize_location = 10772
 				count = 3
 			}
 			create_unit = {
-				division = "division_template = \"Pakistani Heavy Armored Division\" start_experience_factor = 0.35 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+				division = "division_template = \"巴军重装装甲师\" start_experience_factor = 0.35 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
 				owner = PAK
 				prioritize_location = 10772
 				count = 2
@@ -1863,7 +1881,7 @@ ms98_reg_spawn_tier_1_PAK = {
 		if = {
 			limit = { is_owned_and_controlled_by = PAK }
 			create_unit = {
-				division = "division_template = \"Pakistani Mountain Border Infantry Division\" start_experience_factor = 0.35 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+				division = "division_template = \"巴军山地边防步兵师\" start_experience_factor = 0.35 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
 				owner = PAK
 				prioritize_location = 1910
 				count = 2
@@ -1874,7 +1892,7 @@ ms98_reg_spawn_tier_1_PAK = {
 		if = {
 			limit = { is_owned_and_controlled_by = PAK }
 			create_unit = {
-				division = "division_template = \"Pakistani Mountain Border Infantry Division\" start_experience_factor = 0.35 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+				division = "division_template = \"巴军山地边防步兵师\" start_experience_factor = 0.35 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
 				owner = PAK
 				prioritize_location = 12763
 				count = 1
@@ -1885,13 +1903,13 @@ ms98_reg_spawn_tier_1_PAK = {
 		if = {
 			limit = { is_owned_and_controlled_by = PAK }
 			create_unit = {
-				division = "division_template = \"Pakistani Mountain Border Infantry Division\" start_experience_factor = 0.35 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+				division = "division_template = \"巴军山地边防步兵师\" start_experience_factor = 0.35 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
 				owner = PAK
 				prioritize_location = 3456
 				count = 1
 			}
 			create_unit = {
-				division = "division_template = \"Pakistani Heavy Armored Division\" start_experience_factor = 0.35 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+				division = "division_template = \"巴军重装装甲师\" start_experience_factor = 0.35 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
 				owner = PAK
 				prioritize_location = 3456
 				count = 1
@@ -1910,13 +1928,13 @@ ms98_reg_spawn_tier_2_PAK = {
 		if = {
 			limit = { is_owned_and_controlled_by = PAK }
 			create_unit = {
-				division = "division_template = \"Pakistani Mountain Border Infantry Division\" start_experience_factor = 0.45 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+				division = "division_template = \"巴军山地边防步兵师\" start_experience_factor = 0.45 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
 				owner = PAK
 				prioritize_location = 10772
 				count = 2
 			}
 			create_unit = {
-				division = "division_template = \"Pakistani Heavy Armored Division\" start_experience_factor = 0.45 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+				division = "division_template = \"巴军重装装甲师\" start_experience_factor = 0.45 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
 				owner = PAK
 				prioritize_location = 10772
 				count = 2
@@ -1927,7 +1945,7 @@ ms98_reg_spawn_tier_2_PAK = {
 		if = {
 			limit = { is_owned_and_controlled_by = PAK }
 			create_unit = {
-				division = "division_template = \"Pakistani Mountain Border Infantry Division\" start_experience_factor = 0.45 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+				division = "division_template = \"巴军山地边防步兵师\" start_experience_factor = 0.45 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
 				owner = PAK
 				prioritize_location = 1910
 				count = 2
@@ -1938,13 +1956,13 @@ ms98_reg_spawn_tier_2_PAK = {
 		if = {
 			limit = { is_owned_and_controlled_by = PAK }
 			create_unit = {
-				division = "division_template = \"Pakistani Mountain Border Infantry Division\" start_experience_factor = 0.45 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+				division = "division_template = \"巴军山地边防步兵师\" start_experience_factor = 0.45 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
 				owner = PAK
 				prioritize_location = 3456
 				count = 1
 			}
 			create_unit = {
-				division = "division_template = \"Pakistani Heavy Armored Division\" start_experience_factor = 0.45 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+				division = "division_template = \"巴军重装装甲师\" start_experience_factor = 0.45 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
 				owner = PAK
 				prioritize_location = 3456
 				count = 1
@@ -1963,13 +1981,13 @@ ms98_reg_spawn_tier_3_PAK = {
 		if = {
 			limit = { is_owned_and_controlled_by = PAK }
 			create_unit = {
-				division = "division_template = \"Pakistani Mountain Border Infantry Division\" start_experience_factor = 0.55 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+				division = "division_template = \"巴军山地边防步兵师\" start_experience_factor = 0.55 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
 				owner = PAK
 				prioritize_location = 10772
 				count = 2
 			}
 			create_unit = {
-				division = "division_template = \"Pakistani Heavy Armored Division\" start_experience_factor = 0.55 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+				division = "division_template = \"巴军重装装甲师\" start_experience_factor = 0.55 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
 				owner = PAK
 				prioritize_location = 10772
 				count = 2
@@ -1980,13 +1998,13 @@ ms98_reg_spawn_tier_3_PAK = {
 		if = {
 			limit = { is_owned_and_controlled_by = PAK }
 			create_unit = {
-				division = "division_template = \"Pakistani Mountain Border Infantry Division\" start_experience_factor = 0.55 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+				division = "division_template = \"巴军山地边防步兵师\" start_experience_factor = 0.55 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
 				owner = PAK
 				prioritize_location = 1910
 				count = 2
 			}
 			create_unit = {
-				division = "division_template = \"Pakistani Heavy Armored Division\" start_experience_factor = 0.55 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+				division = "division_template = \"巴军重装装甲师\" start_experience_factor = 0.55 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
 				owner = PAK
 				prioritize_location = 1910
 				count = 1
@@ -1997,7 +2015,7 @@ ms98_reg_spawn_tier_3_PAK = {
 		if = {
 			limit = { is_owned_and_controlled_by = PAK }
 			create_unit = {
-				division = "division_template = \"Pakistani Mountain Border Infantry Division\" start_experience_factor = 0.55 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+				division = "division_template = \"巴军山地边防步兵师\" start_experience_factor = 0.55 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
 				owner = PAK
 				prioritize_location = 12763
 				count = 1
@@ -2008,12 +2026,12 @@ ms98_reg_spawn_tier_3_PAK = {
 		if = {
 			limit = { is_owned_and_controlled_by = PAK }
 			create_unit = {
-				division = "division_template = \"Pakistani Mountain Border Infantry Division\" start_experience_factor = 0.55 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+				division = "division_template = \"巴军山地边防步兵师\" start_experience_factor = 0.55 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
 				owner = PAK
 				count = 1
 			}
 			create_unit = {
-				division = "division_template = \"Pakistani Heavy Armored Division\" start_experience_factor = 0.55 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+				division = "division_template = \"巴军重装装甲师\" start_experience_factor = 0.55 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
 				owner = PAK
 				count = 1
 			}
@@ -2031,13 +2049,13 @@ ms98_reg_spawn_tier_4_PAK = {
 		if = {
 			limit = { is_owned_and_controlled_by = PAK }
 			create_unit = {
-				division = "division_template = \"Pakistani Mountain Border Infantry Division\" start_experience_factor = 0.65 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+				division = "division_template = \"巴军山地边防步兵师\" start_experience_factor = 0.65 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
 				owner = PAK
 				prioritize_location = 10772
 				count = 2
 			}
 			create_unit = {
-				division = "division_template = \"Pakistani Heavy Armored Division\" start_experience_factor = 0.65 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+				division = "division_template = \"巴军重装装甲师\" start_experience_factor = 0.65 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
 				owner = PAK
 				prioritize_location = 10772
 				count = 3
@@ -2048,13 +2066,13 @@ ms98_reg_spawn_tier_4_PAK = {
 		if = {
 			limit = { is_owned_and_controlled_by = PAK }
 			create_unit = {
-				division = "division_template = \"Pakistani Mountain Border Infantry Division\" start_experience_factor = 0.65 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+				division = "division_template = \"巴军山地边防步兵师\" start_experience_factor = 0.65 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
 				owner = PAK
 				prioritize_location = 1910
 				count = 2
 			}
 			create_unit = {
-				division = "division_template = \"Pakistani Heavy Armored Division\" start_experience_factor = 0.65 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+				division = "division_template = \"巴军重装装甲师\" start_experience_factor = 0.65 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
 				owner = PAK
 				prioritize_location = 1910
 				count = 1
@@ -2065,13 +2083,13 @@ ms98_reg_spawn_tier_4_PAK = {
 		if = {
 			limit = { is_owned_and_controlled_by = PAK }
 			create_unit = {
-				division = "division_template = \"Pakistani Mountain Border Infantry Division\" start_experience_factor = 0.65 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+				division = "division_template = \"巴军山地边防步兵师\" start_experience_factor = 0.65 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
 				owner = PAK
 				prioritize_location = 3456
 				count = 1
 			}
 			create_unit = {
-				division = "division_template = \"Pakistani Heavy Armored Division\" start_experience_factor = 0.65 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+				division = "division_template = \"巴军重装装甲师\" start_experience_factor = 0.65 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
 				owner = PAK
 				prioritize_location = 3456
 				count = 1
@@ -2082,13 +2100,13 @@ ms98_reg_spawn_tier_4_PAK = {
 		if = {
 			limit = { is_owned_and_controlled_by = PAK }
 			create_unit = {
-				division = "division_template = \"Pakistani Mountain Border Infantry Division\" start_experience_factor = 0.65 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+				division = "division_template = \"巴军山地边防步兵师\" start_experience_factor = 0.65 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
 				owner = PAK
 				prioritize_location = 12763
 				count = 1
 			}
 			create_unit = {
-				division = "division_template = \"Pakistani Heavy Armored Division\" start_experience_factor = 0.65 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+				division = "division_template = \"巴军重装装甲师\" start_experience_factor = 0.65 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
 				owner = PAK
 				prioritize_location = 12763
 				count = 1
@@ -2120,11 +2138,11 @@ ms98_reg_sync_PAK = {
 							has_war = no
 						}
 						delete_unit_template_and_units = {
-							division_template = "Pakistani Mountain Border Infantry Division"
+							division_template = "巴军山地边防步兵师"
 							disband = no
 						}
 						delete_unit_template_and_units = {
-							division_template = "Pakistani Heavy Armored Division"
+							division_template = "巴军重装装甲师"
 							disband = no
 						}
 						clr_country_flag = ms98_reg_templates_ready
@@ -2184,7 +2202,7 @@ ms98_reg_ensure_templates_RAJ = {
 				engine_tech_1 = 1
 			}
 			create_equipment_variant = {
-				name = "T-72M1 Ajeya MBT"
+				name = "T-72M1 阿杰亚主战坦克"
 				type = medium_tank_chassis_1
 				allow_without_tech = yes
 				parent_version = 0
@@ -2217,7 +2235,7 @@ ms98_reg_ensure_templates_RAJ = {
 		limit = { NOT = { has_country_flag = ms98_reg_templates_ready } }
 		set_country_flag = ms98_reg_templates_ready
 		division_template = {
-			name = "Indian Mountain Border Infantry Division"
+			name = "印军山地边防步兵师"
 			regiments = {
 				infantry = { x = 0 y = 0 }
 				infantry = { x = 0 y = 1 }
@@ -2228,9 +2246,11 @@ ms98_reg_ensure_templates_RAJ = {
 				infantry = { x = 2 y = 0 }
 				infantry = { x = 2 y = 1 }
 				infantry = { x = 2 y = 2 }
-				artillery_brigade = { x = 3 y = 0 }
-				artillery_brigade = { x = 3 y = 1 }
-				medium_armor = { x = 4 y = 0 }
+				medium_armor = { x = 3 y = 0 }
+			}
+			regimental_support = {
+				artillery_brigade = { x = 0 y = 0 }
+				artillery_brigade = { x = 1 y = 0 }
 			}
 			support = {
 				engineer = { x = 0 y = 0 }
@@ -2239,7 +2259,7 @@ ms98_reg_ensure_templates_RAJ = {
 			}
 		}
 		division_template = {
-			name = "Indian Northern Armored Division"
+			name = "印军北方装甲师"
 			regiments = {
 				medium_armor = { x = 0 y = 0 }
 				medium_armor = { x = 0 y = 1 }
@@ -2249,8 +2269,10 @@ ms98_reg_ensure_templates_RAJ = {
 				mechanized = { x = 1 y = 1 }
 				mechanized = { x = 1 y = 2 }
 				mechanized = { x = 1 y = 3 }
-				artillery_brigade = { x = 2 y = 0 }
-				artillery_brigade = { x = 2 y = 1 }
+			}
+			regimental_support = {
+				artillery_brigade = { x = 0 y = 0 }
+				artillery_brigade = { x = 1 y = 0 }
 			}
 			support = {
 				engineer = { x = 0 y = 0 }
@@ -2272,13 +2294,13 @@ ms98_reg_spawn_tier_1_RAJ = {
 		if = {
 			limit = { is_owned_and_controlled_by = RAJ }
 			create_unit = {
-				division = "division_template = \"Indian Mountain Border Infantry Division\" start_experience_factor = 0.35 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+				division = "division_template = \"印军山地边防步兵师\" start_experience_factor = 0.35 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
 				owner = RAJ
 				prioritize_location = 2086
 				count = 3
 			}
 			create_unit = {
-				division = "division_template = \"Indian Northern Armored Division\" start_experience_factor = 0.35 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+				division = "division_template = \"印军北方装甲师\" start_experience_factor = 0.35 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
 				owner = RAJ
 				prioritize_location = 2086
 				count = 2
@@ -2289,13 +2311,13 @@ ms98_reg_spawn_tier_1_RAJ = {
 		if = {
 			limit = { is_owned_and_controlled_by = RAJ }
 			create_unit = {
-				division = "division_template = \"Indian Mountain Border Infantry Division\" start_experience_factor = 0.35 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+				division = "division_template = \"印军山地边防步兵师\" start_experience_factor = 0.35 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
 				owner = RAJ
 				prioritize_location = 15390
 				count = 3
 			}
 			create_unit = {
-				division = "division_template = \"Indian Northern Armored Division\" start_experience_factor = 0.35 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+				division = "division_template = \"印军北方装甲师\" start_experience_factor = 0.35 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
 				owner = RAJ
 				prioritize_location = 15390
 				count = 1
@@ -2306,7 +2328,7 @@ ms98_reg_spawn_tier_1_RAJ = {
 		if = {
 			limit = { is_owned_and_controlled_by = RAJ }
 			create_unit = {
-				division = "division_template = \"Indian Mountain Border Infantry Division\" start_experience_factor = 0.35 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+				division = "division_template = \"印军山地边防步兵师\" start_experience_factor = 0.35 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
 				owner = RAJ
 				prioritize_location = 8005
 				count = 2
@@ -2317,7 +2339,7 @@ ms98_reg_spawn_tier_1_RAJ = {
 		if = {
 			limit = { is_owned_and_controlled_by = RAJ }
 			create_unit = {
-				division = "division_template = \"Indian Mountain Border Infantry Division\" start_experience_factor = 0.35 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+				division = "division_template = \"印军山地边防步兵师\" start_experience_factor = 0.35 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
 				owner = RAJ
 				prioritize_location = 12754
 				count = 2
@@ -2328,7 +2350,7 @@ ms98_reg_spawn_tier_1_RAJ = {
 		if = {
 			limit = { is_owned_and_controlled_by = RAJ }
 			create_unit = {
-				division = "division_template = \"Indian Mountain Border Infantry Division\" start_experience_factor = 0.35 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+				division = "division_template = \"印军山地边防步兵师\" start_experience_factor = 0.35 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
 				owner = RAJ
 				count = 1
 			}
@@ -2338,13 +2360,13 @@ ms98_reg_spawn_tier_1_RAJ = {
 		if = {
 			limit = { is_owned_and_controlled_by = RAJ }
 			create_unit = {
-				division = "division_template = \"Indian Mountain Border Infantry Division\" start_experience_factor = 0.35 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+				division = "division_template = \"印军山地边防步兵师\" start_experience_factor = 0.35 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
 				owner = RAJ
 				prioritize_location = 4245
 				count = 1
 			}
 			create_unit = {
-				division = "division_template = \"Indian Northern Armored Division\" start_experience_factor = 0.35 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+				division = "division_template = \"印军北方装甲师\" start_experience_factor = 0.35 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
 				owner = RAJ
 				prioritize_location = 4245
 				count = 1
@@ -2355,13 +2377,13 @@ ms98_reg_spawn_tier_1_RAJ = {
 		if = {
 			limit = { is_owned_and_controlled_by = RAJ }
 			create_unit = {
-				division = "division_template = \"Indian Mountain Border Infantry Division\" start_experience_factor = 0.35 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+				division = "division_template = \"印军山地边防步兵师\" start_experience_factor = 0.35 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
 				owner = RAJ
 				prioritize_location = 14075
 				count = 1
 			}
 			create_unit = {
-				division = "division_template = \"Indian Northern Armored Division\" start_experience_factor = 0.35 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+				division = "division_template = \"印军北方装甲师\" start_experience_factor = 0.35 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
 				owner = RAJ
 				prioritize_location = 14075
 				count = 1
@@ -2380,13 +2402,13 @@ ms98_reg_spawn_tier_2_RAJ = {
 		if = {
 			limit = { is_owned_and_controlled_by = RAJ }
 			create_unit = {
-				division = "division_template = \"Indian Mountain Border Infantry Division\" start_experience_factor = 0.45 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+				division = "division_template = \"印军山地边防步兵师\" start_experience_factor = 0.45 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
 				owner = RAJ
 				prioritize_location = 2086
 				count = 2
 			}
 			create_unit = {
-				division = "division_template = \"Indian Northern Armored Division\" start_experience_factor = 0.45 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+				division = "division_template = \"印军北方装甲师\" start_experience_factor = 0.45 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
 				owner = RAJ
 				prioritize_location = 2086
 				count = 2
@@ -2397,13 +2419,13 @@ ms98_reg_spawn_tier_2_RAJ = {
 		if = {
 			limit = { is_owned_and_controlled_by = RAJ }
 			create_unit = {
-				division = "division_template = \"Indian Mountain Border Infantry Division\" start_experience_factor = 0.45 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+				division = "division_template = \"印军山地边防步兵师\" start_experience_factor = 0.45 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
 				owner = RAJ
 				prioritize_location = 15390
 				count = 2
 			}
 			create_unit = {
-				division = "division_template = \"Indian Northern Armored Division\" start_experience_factor = 0.45 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+				division = "division_template = \"印军北方装甲师\" start_experience_factor = 0.45 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
 				owner = RAJ
 				prioritize_location = 15390
 				count = 1
@@ -2414,7 +2436,7 @@ ms98_reg_spawn_tier_2_RAJ = {
 		if = {
 			limit = { is_owned_and_controlled_by = RAJ }
 			create_unit = {
-				division = "division_template = \"Indian Mountain Border Infantry Division\" start_experience_factor = 0.45 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+				division = "division_template = \"印军山地边防步兵师\" start_experience_factor = 0.45 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
 				owner = RAJ
 				prioritize_location = 8005
 				count = 1
@@ -2425,7 +2447,7 @@ ms98_reg_spawn_tier_2_RAJ = {
 		if = {
 			limit = { is_owned_and_controlled_by = RAJ }
 			create_unit = {
-				division = "division_template = \"Indian Mountain Border Infantry Division\" start_experience_factor = 0.45 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+				division = "division_template = \"印军山地边防步兵师\" start_experience_factor = 0.45 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
 				owner = RAJ
 				prioritize_location = 12754
 				count = 1
@@ -2436,13 +2458,13 @@ ms98_reg_spawn_tier_2_RAJ = {
 		if = {
 			limit = { is_owned_and_controlled_by = RAJ }
 			create_unit = {
-				division = "division_template = \"Indian Mountain Border Infantry Division\" start_experience_factor = 0.45 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+				division = "division_template = \"印军山地边防步兵师\" start_experience_factor = 0.45 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
 				owner = RAJ
 				prioritize_location = 1377
 				count = 1
 			}
 			create_unit = {
-				division = "division_template = \"Indian Northern Armored Division\" start_experience_factor = 0.45 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+				division = "division_template = \"印军北方装甲师\" start_experience_factor = 0.45 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
 				owner = RAJ
 				prioritize_location = 1377
 				count = 1
@@ -2453,7 +2475,7 @@ ms98_reg_spawn_tier_2_RAJ = {
 		if = {
 			limit = { is_owned_and_controlled_by = RAJ }
 			create_unit = {
-				division = "division_template = \"Indian Mountain Border Infantry Division\" start_experience_factor = 0.45 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+				division = "division_template = \"印军山地边防步兵师\" start_experience_factor = 0.45 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
 				owner = RAJ
 				prioritize_location = 4245
 				count = 1
@@ -2472,13 +2494,13 @@ ms98_reg_spawn_tier_3_RAJ = {
 		if = {
 			limit = { is_owned_and_controlled_by = RAJ }
 			create_unit = {
-				division = "division_template = \"Indian Mountain Border Infantry Division\" start_experience_factor = 0.55 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+				division = "division_template = \"印军山地边防步兵师\" start_experience_factor = 0.55 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
 				owner = RAJ
 				prioritize_location = 2086
 				count = 2
 			}
 			create_unit = {
-				division = "division_template = \"Indian Northern Armored Division\" start_experience_factor = 0.55 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+				division = "division_template = \"印军北方装甲师\" start_experience_factor = 0.55 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
 				owner = RAJ
 				prioritize_location = 2086
 				count = 2
@@ -2489,13 +2511,13 @@ ms98_reg_spawn_tier_3_RAJ = {
 		if = {
 			limit = { is_owned_and_controlled_by = RAJ }
 			create_unit = {
-				division = "division_template = \"Indian Mountain Border Infantry Division\" start_experience_factor = 0.55 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+				division = "division_template = \"印军山地边防步兵师\" start_experience_factor = 0.55 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
 				owner = RAJ
 				prioritize_location = 15390
 				count = 3
 			}
 			create_unit = {
-				division = "division_template = \"Indian Northern Armored Division\" start_experience_factor = 0.55 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+				division = "division_template = \"印军北方装甲师\" start_experience_factor = 0.55 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
 				owner = RAJ
 				prioritize_location = 15390
 				count = 1
@@ -2506,7 +2528,7 @@ ms98_reg_spawn_tier_3_RAJ = {
 		if = {
 			limit = { is_owned_and_controlled_by = RAJ }
 			create_unit = {
-				division = "division_template = \"Indian Mountain Border Infantry Division\" start_experience_factor = 0.55 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+				division = "division_template = \"印军山地边防步兵师\" start_experience_factor = 0.55 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
 				owner = RAJ
 				prioritize_location = 8005
 				count = 2
@@ -2517,13 +2539,13 @@ ms98_reg_spawn_tier_3_RAJ = {
 		if = {
 			limit = { is_owned_and_controlled_by = RAJ }
 			create_unit = {
-				division = "division_template = \"Indian Mountain Border Infantry Division\" start_experience_factor = 0.55 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+				division = "division_template = \"印军山地边防步兵师\" start_experience_factor = 0.55 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
 				owner = RAJ
 				prioritize_location = 12754
 				count = 1
 			}
 			create_unit = {
-				division = "division_template = \"Indian Northern Armored Division\" start_experience_factor = 0.55 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+				division = "division_template = \"印军北方装甲师\" start_experience_factor = 0.55 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
 				owner = RAJ
 				prioritize_location = 12754
 				count = 1
@@ -2534,13 +2556,13 @@ ms98_reg_spawn_tier_3_RAJ = {
 		if = {
 			limit = { is_owned_and_controlled_by = RAJ }
 			create_unit = {
-				division = "division_template = \"Indian Mountain Border Infantry Division\" start_experience_factor = 0.55 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+				division = "division_template = \"印军山地边防步兵师\" start_experience_factor = 0.55 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
 				owner = RAJ
 				prioritize_location = 14075
 				count = 1
 			}
 			create_unit = {
-				division = "division_template = \"Indian Northern Armored Division\" start_experience_factor = 0.55 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+				division = "division_template = \"印军北方装甲师\" start_experience_factor = 0.55 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
 				owner = RAJ
 				prioritize_location = 14075
 				count = 1
@@ -2551,13 +2573,13 @@ ms98_reg_spawn_tier_3_RAJ = {
 		if = {
 			limit = { is_owned_and_controlled_by = RAJ }
 			create_unit = {
-				division = "division_template = \"Indian Mountain Border Infantry Division\" start_experience_factor = 0.55 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+				division = "division_template = \"印军山地边防步兵师\" start_experience_factor = 0.55 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
 				owner = RAJ
 				prioritize_location = 1349
 				count = 1
 			}
 			create_unit = {
-				division = "division_template = \"Indian Northern Armored Division\" start_experience_factor = 0.55 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+				division = "division_template = \"印军北方装甲师\" start_experience_factor = 0.55 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
 				owner = RAJ
 				prioritize_location = 1349
 				count = 1
@@ -2576,13 +2598,13 @@ ms98_reg_spawn_tier_4_RAJ = {
 		if = {
 			limit = { is_owned_and_controlled_by = RAJ }
 			create_unit = {
-				division = "division_template = \"Indian Mountain Border Infantry Division\" start_experience_factor = 0.65 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+				division = "division_template = \"印军山地边防步兵师\" start_experience_factor = 0.65 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
 				owner = RAJ
 				prioritize_location = 2086
 				count = 3
 			}
 			create_unit = {
-				division = "division_template = \"Indian Northern Armored Division\" start_experience_factor = 0.65 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+				division = "division_template = \"印军北方装甲师\" start_experience_factor = 0.65 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
 				owner = RAJ
 				prioritize_location = 2086
 				count = 3
@@ -2593,13 +2615,13 @@ ms98_reg_spawn_tier_4_RAJ = {
 		if = {
 			limit = { is_owned_and_controlled_by = RAJ }
 			create_unit = {
-				division = "division_template = \"Indian Mountain Border Infantry Division\" start_experience_factor = 0.65 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+				division = "division_template = \"印军山地边防步兵师\" start_experience_factor = 0.65 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
 				owner = RAJ
 				prioritize_location = 15390
 				count = 3
 			}
 			create_unit = {
-				division = "division_template = \"Indian Northern Armored Division\" start_experience_factor = 0.65 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+				division = "division_template = \"印军北方装甲师\" start_experience_factor = 0.65 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
 				owner = RAJ
 				prioritize_location = 15390
 				count = 1
@@ -2610,13 +2632,13 @@ ms98_reg_spawn_tier_4_RAJ = {
 		if = {
 			limit = { is_owned_and_controlled_by = RAJ }
 			create_unit = {
-				division = "division_template = \"Indian Mountain Border Infantry Division\" start_experience_factor = 0.65 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+				division = "division_template = \"印军山地边防步兵师\" start_experience_factor = 0.65 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
 				owner = RAJ
 				prioritize_location = 8005
 				count = 2
 			}
 			create_unit = {
-				division = "division_template = \"Indian Northern Armored Division\" start_experience_factor = 0.65 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+				division = "division_template = \"印军北方装甲师\" start_experience_factor = 0.65 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
 				owner = RAJ
 				prioritize_location = 8005
 				count = 1
@@ -2627,13 +2649,13 @@ ms98_reg_spawn_tier_4_RAJ = {
 		if = {
 			limit = { is_owned_and_controlled_by = RAJ }
 			create_unit = {
-				division = "division_template = \"Indian Mountain Border Infantry Division\" start_experience_factor = 0.65 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+				division = "division_template = \"印军山地边防步兵师\" start_experience_factor = 0.65 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
 				owner = RAJ
 				prioritize_location = 12754
 				count = 1
 			}
 			create_unit = {
-				division = "division_template = \"Indian Northern Armored Division\" start_experience_factor = 0.65 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+				division = "division_template = \"印军北方装甲师\" start_experience_factor = 0.65 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
 				owner = RAJ
 				prioritize_location = 12754
 				count = 1
@@ -2644,7 +2666,7 @@ ms98_reg_spawn_tier_4_RAJ = {
 		if = {
 			limit = { is_owned_and_controlled_by = RAJ }
 			create_unit = {
-				division = "division_template = \"Indian Mountain Border Infantry Division\" start_experience_factor = 0.65 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+				division = "division_template = \"印军山地边防步兵师\" start_experience_factor = 0.65 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
 				owner = RAJ
 				count = 1
 			}
@@ -2654,13 +2676,13 @@ ms98_reg_spawn_tier_4_RAJ = {
 		if = {
 			limit = { is_owned_and_controlled_by = RAJ }
 			create_unit = {
-				division = "division_template = \"Indian Mountain Border Infantry Division\" start_experience_factor = 0.65 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+				division = "division_template = \"印军山地边防步兵师\" start_experience_factor = 0.65 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
 				owner = RAJ
 				prioritize_location = 4245
 				count = 1
 			}
 			create_unit = {
-				division = "division_template = \"Indian Northern Armored Division\" start_experience_factor = 0.65 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+				division = "division_template = \"印军北方装甲师\" start_experience_factor = 0.65 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
 				owner = RAJ
 				prioritize_location = 4245
 				count = 1
@@ -2692,11 +2714,11 @@ ms98_reg_sync_RAJ = {
 							has_war = no
 						}
 						delete_unit_template_and_units = {
-							division_template = "Indian Mountain Border Infantry Division"
+							division_template = "印军山地边防步兵师"
 							disband = no
 						}
 						delete_unit_template_and_units = {
-							division_template = "Indian Northern Armored Division"
+							division_template = "印军北方装甲师"
 							disband = no
 						}
 						clr_country_flag = ms98_reg_templates_ready
@@ -2742,11 +2764,11 @@ ms98_reg_sync_RAJ = {
 # 7. NORTH KOREA (PRK) DEFENSIVE COUNTER-BALANCE
 # ==============================================================================
 ms98_reg_ensure_templates_PRK = {
-	ms98_reg_unlock_standard_land_techs = yes
+	ms98_reg_unlock_mobile_land_techs = yes
 	set_technology = {
 		popup = no
-		improved_infantry_weapons = 1
 		support_weapons = 1
+		tech_signal_company = 1
 		tech_mountaineers = 1
 		interwar_antiair = 1
 		antiair1 = 1
@@ -2759,7 +2781,7 @@ ms98_reg_ensure_templates_PRK = {
 		limit = { NOT = { has_country_flag = ms98_prk_reg_templates_ready } }
 		set_country_flag = ms98_prk_reg_templates_ready
 		division_template = {
-			name = "KPA Infantry Division"
+			name = "人民军步兵师"
 			regiments = {
 				infantry = { x = 0 y = 0 }
 				infantry = { x = 0 y = 1 }
@@ -2770,38 +2792,42 @@ ms98_reg_ensure_templates_PRK = {
 				infantry = { x = 2 y = 0 }
 				infantry = { x = 2 y = 1 }
 				infantry = { x = 2 y = 2 }
-				artillery_brigade = { x = 3 y = 0 }
-				artillery_brigade = { x = 3 y = 1 }
-				anti_tank_brigade = { x = 4 y = 0 }
+				anti_tank_brigade = { x = 3 y = 0 }
+			}
+			regimental_support = {
+				artillery_brigade = { x = 0 y = 0 }
+				artillery_brigade = { x = 1 y = 0 }
+				artillery = { x = 2 y = 0 }
 			}
 			support = {
 				engineer = { x = 0 y = 0 }
-				artillery = { x = 0 y = 1 }
-				anti_air = { x = 0 y = 2 }
-				anti_tank = { x = 0 y = 3 }
-				recon = { x = 0 y = 4 }
+				anti_air = { x = 0 y = 1 }
+				anti_tank = { x = 0 y = 2 }
+				recon = { x = 0 y = 3 }
 			}
 		}
 		division_template = {
-			name = "KPA Mountain Fortress Brigade"
+			name = "人民军山地要塞旅"
 			regiments = {
 				mountaineers = { x = 0 y = 0 }
 				mountaineers = { x = 0 y = 1 }
 				mountaineers = { x = 0 y = 2 }
 				mountaineers = { x = 1 y = 0 }
 				mountaineers = { x = 1 y = 1 }
-				mountaineers = { x = 1 y = 2 }
 				mountaineers = { x = 2 y = 0 }
-				mountaineers = { x = 2 y = 1 }
-				artillery_brigade = { x = 3 y = 0 }
-				artillery_brigade = { x = 3 y = 1 }
-				rocket_artillery_brigade = { x = 3 y = 2 }
+				mountaineers = { x = 3 y = 0 }
+				mountaineers = { x = 3 y = 1 }
+			}
+			regimental_support = {
+				artillery_brigade = { x = 0 y = 0 }
+				artillery_brigade = { x = 1 y = 0 }
+				rocket_artillery_brigade = { x = 2 y = 0 }
+				artillery = { x = 3 y = 0 }
 			}
 			support = {
 				engineer = { x = 0 y = 0 }
-				artillery = { x = 0 y = 1 }
-				anti_air = { x = 0 y = 2 }
-				logistics_company = { x = 0 y = 3 }
+				anti_air = { x = 0 y = 1 }
+				logistics_company = { x = 0 y = 2 }
 			}
 		}
 	}
@@ -2828,7 +2854,7 @@ ms98_reg_sync_PRK = {
 				limit = { NOT = { has_country_flag = ms98_prk_1998_oob_v2 } }
 				set_country_flag = ms98_prk_1998_oob_v2
 				add_manpower = 300000
-				add_equipment_to_stockpile = { type = infantry_equipment_2 amount = 20000 producer = PRK }
+				add_equipment_to_stockpile = { type = infantry_equipment amount = 20000 producer = PRK }
 				add_equipment_to_stockpile = { type = artillery_equipment_2 amount = 2000 producer = PRK }
 				add_equipment_to_stockpile = { type = rocket_artillery_equipment_1 amount = 800 producer = PRK }
 				add_equipment_to_stockpile = { type = anti_air_equipment_2 amount = 800 producer = PRK }
@@ -2838,12 +2864,12 @@ ms98_reg_sync_PRK = {
 					limit = { 527 = { is_controlled_by = PRK } }
 					527 = {
 						create_unit = {
-							division = "division_template = \"KPA Infantry Division\" start_experience_factor = 0.45 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+							division = "division_template = \"人民军步兵师\" start_experience_factor = 0.45 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
 							owner = PRK
 							count = 8
 						}
 						create_unit = {
-							division = "division_template = \"KPA Mountain Fortress Brigade\" start_experience_factor = 0.45 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+							division = "division_template = \"人民军山地要塞旅\" start_experience_factor = 0.45 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
 							owner = PRK
 							count = 4
 						}
@@ -2853,12 +2879,12 @@ ms98_reg_sync_PRK = {
 					limit = { 1028 = { is_controlled_by = PRK } }
 					1028 = {
 						create_unit = {
-							division = "division_template = \"KPA Infantry Division\" start_experience_factor = 0.45 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+							division = "division_template = \"人民军步兵师\" start_experience_factor = 0.45 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
 							owner = PRK
 							count = 3
 						}
 						create_unit = {
-							division = "division_template = \"KPA Mountain Fortress Brigade\" start_experience_factor = 0.45 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+							division = "division_template = \"人民军山地要塞旅\" start_experience_factor = 0.45 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
 							owner = PRK
 							count = 3
 						}
@@ -2872,13 +2898,13 @@ ms98_reg_sync_PRK = {
 					check_variable = { ms98_prk_diff_tier < 2 }
 				}
 				add_manpower = 120000
-				add_equipment_to_stockpile = { type = infantry_equipment_2 amount = 12000 producer = PRK }
+				add_equipment_to_stockpile = { type = infantry_equipment amount = 12000 producer = PRK }
 				add_equipment_to_stockpile = { type = artillery_equipment_2 amount = 1200 producer = PRK }
 				if = {
 					limit = { 527 = { is_controlled_by = PRK } }
 					527 = {
 						create_unit = {
-							division = "division_template = \"KPA Infantry Division\" start_experience_factor = 0.50 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+							division = "division_template = \"人民军步兵师\" start_experience_factor = 0.50 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
 							owner = PRK
 							count = 5
 						}
@@ -2888,7 +2914,7 @@ ms98_reg_sync_PRK = {
 					limit = { 1028 = { is_controlled_by = PRK } }
 					1028 = {
 						create_unit = {
-							division = "division_template = \"KPA Mountain Fortress Brigade\" start_experience_factor = 0.50 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+							division = "division_template = \"人民军山地要塞旅\" start_experience_factor = 0.50 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
 							owner = PRK
 							count = 3
 						}
@@ -2903,13 +2929,13 @@ ms98_reg_sync_PRK = {
 					check_variable = { ms98_prk_diff_tier < 3 }
 				}
 				add_manpower = 100000
-				add_equipment_to_stockpile = { type = infantry_equipment_2 amount = 10000 producer = PRK }
+				add_equipment_to_stockpile = { type = infantry_equipment amount = 10000 producer = PRK }
 				add_equipment_to_stockpile = { type = artillery_equipment_2 amount = 1000 producer = PRK }
 				if = {
 					limit = { 527 = { is_controlled_by = PRK } }
 					527 = {
 						create_unit = {
-							division = "division_template = \"KPA Infantry Division\" start_experience_factor = 0.50 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+							division = "division_template = \"人民军步兵师\" start_experience_factor = 0.50 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
 							owner = PRK
 							count = 4
 						}
@@ -2919,7 +2945,7 @@ ms98_reg_sync_PRK = {
 					limit = { 1028 = { is_controlled_by = PRK } }
 					1028 = {
 						create_unit = {
-							division = "division_template = \"KPA Mountain Fortress Brigade\" start_experience_factor = 0.50 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+							division = "division_template = \"人民军山地要塞旅\" start_experience_factor = 0.50 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
 							owner = PRK
 							count = 2
 						}
@@ -2934,13 +2960,13 @@ ms98_reg_sync_PRK = {
 					check_variable = { ms98_prk_diff_tier < 4 }
 				}
 				add_manpower = 150000
-				add_equipment_to_stockpile = { type = infantry_equipment_2 amount = 15000 producer = PRK }
+				add_equipment_to_stockpile = { type = infantry_equipment amount = 15000 producer = PRK }
 				add_equipment_to_stockpile = { type = artillery_equipment_2 amount = 1500 producer = PRK }
 				if = {
 					limit = { 527 = { is_controlled_by = PRK } }
 					527 = {
 						create_unit = {
-							division = "division_template = \"KPA Infantry Division\" start_experience_factor = 0.55 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+							division = "division_template = \"人民军步兵师\" start_experience_factor = 0.55 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
 							owner = PRK
 							count = 5
 						}
@@ -2950,7 +2976,7 @@ ms98_reg_sync_PRK = {
 					limit = { 1028 = { is_controlled_by = PRK } }
 					1028 = {
 						create_unit = {
-							division = "division_template = \"KPA Mountain Fortress Brigade\" start_experience_factor = 0.55 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+							division = "division_template = \"人民军山地要塞旅\" start_experience_factor = 0.55 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
 							owner = PRK
 							count = 3
 						}

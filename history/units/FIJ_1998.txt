@@ -1,0 +1,31 @@
+### 1998.01.01 FIJ 陆军常备部队与武器储备（按1998年斐济武装部队(RFMF)现役约3.5k兵力实装） ###
+
+division_template = {
+	name = "斐济步兵营"
+	division_names_group = MS98_GEN_INF_01
+	regiments = {
+		infantry = { x = 0 y = 0 }
+		infantry = { x = 0 y = 1 }
+	}
+}
+
+division_template = {
+	name = "斐济维和营"
+	division_names_group = MS98_GEN_INF_01
+	regiments = {
+		infantry = { x = 0 y = 0 }
+	}
+	support = {
+		recon = { x = 0 y = 0 }
+	}
+}
+
+units = {
+	division = { name = "斐济步兵团第3营（苏瓦）" location = 4286 division_template = "斐济步兵营" start_experience_factor = 0.42 }
+	division = { name = "第1、第2维和营群（苏瓦）" location = 4286 division_template = "斐济维和营" start_experience_factor = 0.44 }
+}
+
+instant_effect = {
+	add_equipment_to_stockpile = { type = infantry_equipment_0 amount = 150 producer = FIJ }
+	add_equipment_to_stockpile = { type = support_equipment_1 amount = 40 producer = FIJ }
+}

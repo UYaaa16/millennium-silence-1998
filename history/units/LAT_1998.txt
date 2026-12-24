@@ -1,0 +1,39 @@
+### 1998.01.01 LAT 陆军常备部队与武器储备（按1998年拉脱维亚国防军现役约5.5k地面兵力实装） ###
+
+division_template = {
+	name = "拉脱维亚轻步兵营群"
+	division_names_group = MS98_GEN_INF_01
+	regiments = {
+		infantry = { x = 0 y = 0 }
+		infantry = { x = 0 y = 1 }
+	}
+	support = {
+		recon = { x = 0 y = 0 }
+	}
+}
+
+division_template = {
+	name = "拉脱维亚边防营"
+	division_names_group = MS98_GEN_INF_01
+	regiments = {
+		infantry = { x = 0 y = 0 }
+	}
+	support = {
+		recon = { x = 0 y = 0 }
+	}
+}
+
+units = {
+	division = { name = "机动步枪旅（阿达日/里加）" location = 9340 division_template = "拉脱维亚轻步兵营群" start_experience_factor = 0.40 }
+	division = { name = "拉特加莱边防营（陶格夫匹尔斯）" location = 310 division_template = "拉脱维亚边防营" start_experience_factor = 0.38 }
+	division = { name = "库尔泽梅海岸警卫营（利耶帕亚）" location = 9262 division_template = "拉脱维亚边防营" start_experience_factor = 0.38 }
+}
+
+instant_effect = {
+	add_equipment_to_stockpile = { type = infantry_equipment_0 amount = 160 producer = LAT }
+	add_equipment_to_stockpile = { type = support_equipment_1 amount = 40 producer = LAT }
+	### 1998 开局军工生产线（3座军工厂） ###
+	add_equipment_production = { equipment = { type = infantry_equipment_0 creator = "LAT" } requested_factories = 1 progress = 0.50 efficiency = 60 }
+	add_equipment_production = { equipment = { type = support_equipment_1 creator = "LAT" } requested_factories = 1 progress = 0.50 efficiency = 60 }
+	add_equipment_production = { equipment = { type = artillery_equipment_1 creator = "LAT" } requested_factories = 1 progress = 0.50 efficiency = 60 }
+}

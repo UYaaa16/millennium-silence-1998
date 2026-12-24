@@ -1,0 +1,36 @@
+ms98_prc_ztz96_plan_category = {
+	PRC_ms98_extend_ztz96_mass_production = {
+		icon = GFX_decision_generic_tank
+
+		allowed = {
+			original_tag = PRC
+		}
+
+		visible = {
+			has_country_flag = ms98_dom_ztz96_plan_unlocked
+			check_variable = { var = ms98_dom_ztz96_extend_count value = 3 compare = less_than }
+		}
+
+		available = {
+			NOT = { has_idea = ms98_dom_ztz96_mass_production_idea }
+			check_variable = { var = ms98_dom_ztz96_extend_count value = 3 compare = less_than }
+		}
+
+		cost = 150
+		days_re_enable = 50
+
+		complete_effect = {
+			add_timed_idea = { idea = ms98_dom_ztz96_mass_production_idea days = 50 }
+			add_to_variable = { ms98_dom_ztz96_extend_count = 1 }
+			custom_effect_tooltip = PRC_ms98_extend_ztz96_count_tt
+		}
+
+		ai_will_do = {
+			base = 15
+			modifier = {
+				factor = 2
+				has_political_power > 250
+			}
+		}
+	}
+}

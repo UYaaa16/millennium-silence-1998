@@ -1,0 +1,16 @@
+# AI countries at peace do not open wars of their own, also not with a war goal from an older save.
+# Countries that already fight are left out: the value adds to "conquer", which steers the fronts of the war of 2001.
+ms98_ai_keeps_the_peace = {
+	allowed = { always = yes }
+	enable = {
+		has_war = no
+		NOT = { ms98_may_open_war = yes }
+		NOT = { has_country_flag = ms98_sov_red_struggle_active }	# red Russia: its story hands out the war goals
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = avoid_starting_wars
+		value = -1000
+	}
+}

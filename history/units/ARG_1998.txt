@@ -1,0 +1,99 @@
+### 1998.01.01 ARG 陆军常备部队与武器储备（按1998年阿根廷陆军现役约42k地面兵力实装） ###
+
+division_template = {
+	name = "阿根廷装甲旅"
+	division_names_group = MS98_GEN_ARM_01
+	regiments = {
+		medium_armor = { x = 0 y = 0 }
+		medium_armor = { x = 0 y = 1 }
+		mechanized = { x = 1 y = 0 }
+		mechanized = { x = 1 y = 1 }
+	}
+	regimental_support = {
+		artillery_brigade = { x = 0 y = 0 }
+	}
+	support = {
+		engineer = { x = 0 y = 0 }
+		mot_recon = { x = 0 y = 1 }
+		anti_air = { x = 0 y = 2 }
+	}
+}
+
+division_template = {
+	name = "阿根廷机械化旅"
+	division_names_group = MS98_GEN_MEC_01
+	regiments = {
+		mechanized = { x = 0 y = 0 }
+		mechanized = { x = 0 y = 1 }
+		mechanized = { x = 1 y = 0 }
+	}
+	regimental_support = {
+		artillery_brigade = { x = 0 y = 0 }
+		artillery = { x = 1 y = 0 }
+	}
+	support = {
+		engineer = { x = 0 y = 0 }
+		recon = { x = 0 y = 1 }
+	}
+}
+
+division_template = {
+	name = "阿根廷山地旅"
+	division_names_group = MS98_GEN_MNT_01
+	regiments = {
+		mountaineers = { x = 0 y = 0 }
+		mountaineers = { x = 0 y = 1 }
+		mountaineers = { x = 0 y = 2 }
+		mountaineers = { x = 0 y = 3 }
+	}
+	regimental_support = {
+		artillery_brigade = { x = 0 y = 0 }
+	}
+	support = {
+		engineer = { x = 0 y = 0 }
+		recon = { x = 0 y = 1 }
+	}
+}
+
+division_template = {
+	name = "阿根廷空降旅"
+	division_names_group = MS98_GEN_PAR_01
+	regiments = {
+		paratrooper = { x = 0 y = 0 }
+		paratrooper = { x = 0 y = 1 }
+		paratrooper = { x = 0 y = 2 }
+	}
+	regimental_support = {
+		artillery = { x = 0 y = 0 }
+	}
+	support = {
+		engineer = { x = 0 y = 0 }
+		recon = { x = 0 y = 1 }
+	}
+}
+
+units = {
+	division = { name = "第1装甲旅（坦迪尔/布宜诺斯艾利斯）" location = 12364 division_template = "阿根廷装甲旅" start_experience_factor = 0.44 }
+	division = { name = "第2装甲旅（巴拉那）" location = 1449 division_template = "阿根廷装甲旅" start_experience_factor = 0.44 }
+	division = { name = "第4空降旅（科尔多瓦）" location = 12942 division_template = "阿根廷空降旅" start_experience_factor = 0.48 }
+	division = { name = "第5机械化旅（图库曼/萨尔塔）" location = 8216 division_template = "阿根廷机械化旅" start_experience_factor = 0.42 }
+	division = { name = "第6山地旅（内乌肯）" location = 12306 division_template = "阿根廷山地旅" start_experience_factor = 0.44 }
+	division = { name = "第8山地旅（门多萨）" location = 10964 division_template = "阿根廷山地旅" start_experience_factor = 0.44 }
+	division = { name = "第9机械化旅（丘布特/科莫多罗）" location = 10953 division_template = "阿根廷机械化旅" start_experience_factor = 0.42 }
+	division = { name = "第11机械化旅（里奥加耶戈斯）" location = 5173 division_template = "阿根廷机械化旅" start_experience_factor = 0.42 }
+}
+
+instant_effect = {
+	add_equipment_to_stockpile = { type = infantry_equipment_0 amount = 970 producer = ARG }
+	add_equipment_to_stockpile = { type = support_equipment_1 amount = 100 producer = ARG }
+	add_equipment_to_stockpile = { type = artillery_equipment_1 amount = 50 producer = ARG }
+	add_equipment_to_stockpile = { type = motorized_equipment_1 amount = 40 producer = ARG }
+	add_equipment_to_stockpile = { type = anti_air_equipment_1 amount = 20 producer = ARG }
+	add_equipment_to_stockpile = { type = mechanized_equipment_1 amount = 610 producer = ARG }
+	if = { limit = { has_dlc = "No Step Back" } add_equipment_to_stockpile = { type = medium_tank_chassis_1 variant_name = "豹 1A5 主战坦克" amount = 170 producer = ITA } }
+	else = { add_equipment_to_stockpile = { type = medium_tank_equipment_1 amount = 170 producer = ITA } }
+	### 1998 开局军工生产线（3座军工厂） ###
+	add_equipment_production = { equipment = { type = infantry_equipment_0 creator = "ARG" } requested_factories = 1 progress = 0.50 efficiency = 60 }
+	add_equipment_production = { equipment = { type = support_equipment_1 creator = "ARG" } requested_factories = 1 progress = 0.50 efficiency = 60 }
+	add_equipment_production = { equipment = { type = artillery_equipment_1 creator = "ARG" } requested_factories = 1 progress = 0.50 efficiency = 60 }
+}

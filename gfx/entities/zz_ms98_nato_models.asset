@@ -6,31 +6,123 @@ entity = {
 	pdxmesh = "ms98_nato_m2a3_mesh"
 	default_state = "idle"
 	state = { name = "idle" animation = "idle" animation_blend_time = 0.3 }
-	state = { name = "move" animation = "move" animation_blend_time = 0.3
+	state = { name = "move" animation = "ms98_x1" animation_blend_time = 0.3
 		event = { time = 0 node="right_exhaust" particle = "tank_exhaust_particle" keep_particle = no trigger_once = yes }
 		event = { time = 0 node="left_exhaust" particle = "tank_exhaust_particle" keep_particle = no trigger_once = yes }
 		event = { time = 0 node="left_tracks" particle = "tank_moving_tracks_particle" keep_particle = no trigger_once = yes }
 		event = { time = 0 node="right_tracks" particle = "tank_moving_tracks_particle" keep_particle = no trigger_once = yes }
 		event = { trigger_once = yes sound = { soundeffect = "tank_engine_medium_move" } }
 	}
-	state = { name = "retreat" animation = "move" animation_blend_time = 0.3
+	state = { name = "retreat" animation = "ms98_x1" animation_blend_time = 0.3
 		event = { time = 0 node="right_exhaust" particle = "tank_exhaust_particle" keep_particle = no trigger_once = yes }
 		event = { time = 0 node="left_exhaust" particle = "tank_exhaust_particle" keep_particle = no trigger_once = yes }
 		event = { time = 0 node="left_tracks" particle = "tank_moving_tracks_particle" keep_particle = no trigger_once = yes }
 		event = { time = 0 node="right_tracks" particle = "tank_moving_tracks_particle" keep_particle = no trigger_once = yes }
 		event = { trigger_once = yes sound = { soundeffect = "tank_engine_medium_move" } }
 	}
-	state = { name = "attack" animation = "attack" animation_blend_time = 0.3
-		event = { time = 0 node="barrel" particle = "light_tank_attack_barrel_particle" keep_particle = yes sound = { soundeffect = medium_armour_fire } }
-		event = { time = 0 node="barrel" particle = "light_tank_attack_barrel_smoke_particle" keep_particle = yes }
+	state = { name = "attack" animation = "ms98_i1" animation_blend_time = 0.3 looping = no next_state = "attack" chance = 4
+		event = { time = 1.00 node = "barrel" particle = "ms98_auto_r_particle" keep_particle = yes light = "mg_muzzle_flash" sound = { soundeffect = ms98_autocannon } }
+		event = { time = 1.00 node = "barrel" particle = "ms98_auto_r_l_particle" keep_particle = yes }
+		event = { time = 1.20 node = "barrel" particle = "ms98_auto_r_particle" keep_particle = yes light = "mg_muzzle_flash" }
+		event = { time = 1.20 node = "barrel" particle = "ms98_auto_r_l_particle" keep_particle = yes }
+		event = { time = 1.40 node = "barrel" particle = "ms98_auto_r_particle" keep_particle = yes light = "mg_muzzle_flash" }
+		event = { time = 1.40 node = "barrel" particle = "ms98_auto_r_l_particle" keep_particle = yes }
+		event = { time = 1.60 node = "barrel" particle = "ms98_auto_r_particle" keep_particle = yes light = "mg_muzzle_flash" }
+		event = { time = 1.60 node = "barrel" particle = "ms98_auto_r_l_particle" keep_particle = yes }
+		event = { time = 2.10 node = "root" particle = "ms98_walk_a_particle" keep_particle = yes }
+		event = { time = 2.70 node = "barrel" particle = "ms98_auto_r_particle" keep_particle = yes light = "mg_muzzle_flash" sound = { soundeffect = ms98_autocannon } }
+		event = { time = 2.70 node = "barrel" particle = "ms98_auto_r_l_particle" keep_particle = yes }
+		event = { time = 2.90 node = "barrel" particle = "ms98_auto_r_particle" keep_particle = yes light = "mg_muzzle_flash" }
+		event = { time = 2.90 node = "barrel" particle = "ms98_auto_r_l_particle" keep_particle = yes }
+		event = { time = 3.10 node = "barrel" particle = "ms98_auto_r_particle" keep_particle = yes light = "mg_muzzle_flash" }
+		event = { time = 3.10 node = "barrel" particle = "ms98_auto_r_l_particle" keep_particle = yes }
+		event = { time = 3.30 node = "barrel" particle = "ms98_auto_r_particle" keep_particle = yes light = "mg_muzzle_flash" }
+		event = { time = 3.30 node = "barrel" particle = "ms98_auto_r_l_particle" keep_particle = yes }
+		event = { time = 3.50 node = "barrel" particle = "ms98_auto_r_particle" keep_particle = yes light = "mg_muzzle_flash" }
+		event = { time = 3.50 node = "barrel" particle = "ms98_auto_r_l_particle" keep_particle = yes }
 	}
-	state = { name = "defend" animation = "attack" animation_blend_time = 0.3
-		event = { time = 0 node="barrel" particle = "light_tank_attack_barrel_particle" keep_particle = yes sound = { soundeffect = medium_armour_fire } }
-		event = { time = 0 node="barrel" particle = "light_tank_attack_barrel_smoke_particle" keep_particle = yes }
+	state = { name = "attack" animation = "ms98_i2" animation_blend_time = 0.3 looping = no next_state = "attack" chance = 3
+		event = { time = 0.15 node = "left_exhaust" particle = "ms98_rev_particle" keep_particle = yes }
+		event = { time = 0.15 node = "right_exhaust" particle = "ms98_rev_particle" keep_particle = yes }
+		event = { time = 0.30 node = "left_tracks" particle = "ms98_track_particle" keep_particle = yes }
+		event = { time = 0.30 node = "right_tracks" particle = "ms98_track_particle" keep_particle = yes }
+		event = { time = 2.20 node = "barrel" particle = "ms98_auto_r_particle" keep_particle = yes light = "mg_muzzle_flash" sound = { soundeffect = ms98_autocannon } }
+		event = { time = 2.20 node = "barrel" particle = "ms98_auto_r_l_particle" keep_particle = yes }
+		event = { time = 2.40 node = "barrel" particle = "ms98_auto_r_particle" keep_particle = yes light = "mg_muzzle_flash" }
+		event = { time = 2.40 node = "barrel" particle = "ms98_auto_r_l_particle" keep_particle = yes }
+		event = { time = 2.60 node = "barrel" particle = "ms98_auto_r_particle" keep_particle = yes light = "mg_muzzle_flash" }
+		event = { time = 2.60 node = "barrel" particle = "ms98_auto_r_l_particle" keep_particle = yes }
+		event = { time = 2.80 node = "barrel" particle = "ms98_auto_r_particle" keep_particle = yes light = "mg_muzzle_flash" }
+		event = { time = 2.80 node = "barrel" particle = "ms98_auto_r_l_particle" keep_particle = yes }
+		event = { time = 3.60 node = "barrel" particle = "ms98_auto_r_particle" keep_particle = yes light = "mg_muzzle_flash" sound = { soundeffect = ms98_autocannon } }
+		event = { time = 3.60 node = "barrel" particle = "ms98_auto_r_l_particle" keep_particle = yes }
+		event = { time = 3.80 node = "barrel" particle = "ms98_auto_r_particle" keep_particle = yes light = "mg_muzzle_flash" }
+		event = { time = 3.80 node = "barrel" particle = "ms98_auto_r_l_particle" keep_particle = yes }
+		event = { time = 4.00 node = "barrel" particle = "ms98_auto_r_particle" keep_particle = yes light = "mg_muzzle_flash" }
+		event = { time = 4.00 node = "barrel" particle = "ms98_auto_r_l_particle" keep_particle = yes }
+		event = { time = 4.20 node = "barrel" particle = "ms98_auto_r_particle" keep_particle = yes light = "mg_muzzle_flash" }
+		event = { time = 4.20 node = "barrel" particle = "ms98_auto_r_l_particle" keep_particle = yes }
+		event = { time = 5.00 node = "root" particle = "ms98_near_a_particle" keep_particle = yes sound = { soundeffect = ms98_near_hit } }
 	}
-	state = { name = "support_attack" animation = "attack" animation_blend_time = 0.3
-		event = { time = 0 node="barrel" particle = "light_tank_attack_barrel_particle" keep_particle = yes sound = { soundeffect = medium_armour_fire } }
-		event = { time = 0 node="barrel" particle = "light_tank_attack_barrel_smoke_particle" keep_particle = yes }
+	state = { name = "attack" animation = "ms98_i3" animation_blend_time = 0.3 looping = no next_state = "attack" chance = 1
+		event = { time = 1.80 node = "barrel" particle = "ms98_atgm_particle" keep_particle = yes sound = { soundeffect = ms98_missile_launch } }
+		event = { time = 1.80 node = "barrel" particle = "ms98_atgm_l_particle" keep_particle = yes }
+		event = { time = 4.00 node = "barrel" particle = "ms98_coax_r_particle" keep_particle = yes sound = { soundeffect = ms98_coax } }
+	}
+	state = { name = "defend" animation = "ms98_i4" animation_blend_time = 0.3 looping = no next_state = "defend" chance = 4
+		event = { time = 0.60 node = "root" particle = "ms98_ping_a_particle" keep_particle = yes sound = { soundeffect = ms98_ping } }
+		event = { time = 1.20 node = "barrel" particle = "ms98_auto_r_particle" keep_particle = yes light = "mg_muzzle_flash" sound = { soundeffect = ms98_autocannon } }
+		event = { time = 1.20 node = "barrel" particle = "ms98_auto_r_l_particle" keep_particle = yes }
+		event = { time = 1.40 node = "barrel" particle = "ms98_auto_r_particle" keep_particle = yes light = "mg_muzzle_flash" }
+		event = { time = 1.40 node = "barrel" particle = "ms98_auto_r_l_particle" keep_particle = yes }
+		event = { time = 1.60 node = "barrel" particle = "ms98_auto_r_particle" keep_particle = yes light = "mg_muzzle_flash" }
+		event = { time = 1.60 node = "barrel" particle = "ms98_auto_r_l_particle" keep_particle = yes }
+		event = { time = 1.80 node = "barrel" particle = "ms98_auto_r_particle" keep_particle = yes light = "mg_muzzle_flash" }
+		event = { time = 1.80 node = "barrel" particle = "ms98_auto_r_l_particle" keep_particle = yes }
+		event = { time = 2.00 node = "barrel" particle = "ms98_auto_r_particle" keep_particle = yes light = "mg_muzzle_flash" }
+		event = { time = 2.00 node = "barrel" particle = "ms98_auto_r_l_particle" keep_particle = yes }
+		event = { time = 3.60 node = "barrel" particle = "ms98_auto_r_particle" keep_particle = yes light = "mg_muzzle_flash" sound = { soundeffect = ms98_autocannon } }
+		event = { time = 3.60 node = "barrel" particle = "ms98_auto_r_l_particle" keep_particle = yes }
+		event = { time = 3.80 node = "barrel" particle = "ms98_auto_r_particle" keep_particle = yes light = "mg_muzzle_flash" }
+		event = { time = 3.80 node = "barrel" particle = "ms98_auto_r_l_particle" keep_particle = yes }
+		event = { time = 4.00 node = "barrel" particle = "ms98_auto_r_particle" keep_particle = yes light = "mg_muzzle_flash" }
+		event = { time = 4.00 node = "barrel" particle = "ms98_auto_r_l_particle" keep_particle = yes }
+		event = { time = 4.20 node = "barrel" particle = "ms98_auto_r_particle" keep_particle = yes light = "mg_muzzle_flash" }
+		event = { time = 4.20 node = "barrel" particle = "ms98_auto_r_l_particle" keep_particle = yes }
+		event = { time = 4.60 node = "root" particle = "ms98_near_b_particle" keep_particle = yes sound = { soundeffect = ms98_near_hit } }
+	}
+	state = { name = "defend" animation = "ms98_i5" animation_blend_time = 0.3 looping = no next_state = "defend" chance = 1
+		event = { time = 0.50 node = "root" particle = "ms98_screen_particle" keep_particle = yes sound = { soundeffect = ms98_smoke_pop } }
+		event = { time = 1.20 node = "left_tracks" particle = "ms98_track_particle" keep_particle = yes }
+		event = { time = 1.20 node = "right_tracks" particle = "ms98_track_particle" keep_particle = yes }
+		event = { time = 1.90 node = "root" particle = "ms98_near_c_particle" keep_particle = yes sound = { soundeffect = ms98_near_hit } }
+		event = { time = 5.80 node = "barrel" particle = "ms98_auto_r_particle" keep_particle = yes light = "mg_muzzle_flash" sound = { soundeffect = ms98_autocannon } }
+		event = { time = 5.80 node = "barrel" particle = "ms98_auto_r_l_particle" keep_particle = yes }
+		event = { time = 6.00 node = "barrel" particle = "ms98_auto_r_particle" keep_particle = yes light = "mg_muzzle_flash" }
+		event = { time = 6.00 node = "barrel" particle = "ms98_auto_r_l_particle" keep_particle = yes }
+		event = { time = 6.20 node = "barrel" particle = "ms98_auto_r_particle" keep_particle = yes light = "mg_muzzle_flash" }
+		event = { time = 6.20 node = "barrel" particle = "ms98_auto_r_l_particle" keep_particle = yes }
+		event = { time = 6.40 node = "barrel" particle = "ms98_auto_r_particle" keep_particle = yes light = "mg_muzzle_flash" }
+		event = { time = 6.40 node = "barrel" particle = "ms98_auto_r_l_particle" keep_particle = yes }
+		event = { time = 6.60 node = "barrel" particle = "ms98_auto_r_particle" keep_particle = yes light = "mg_muzzle_flash" }
+		event = { time = 6.60 node = "barrel" particle = "ms98_auto_r_l_particle" keep_particle = yes }
+	}
+	state = { name = "support_attack" animation = "ms98_i6" animation_blend_time = 0.3 looping = no next_state = "support_attack" chance = 1
+		event = { time = 1.20 node = "barrel" particle = "ms98_auto_r_particle" keep_particle = yes light = "mg_muzzle_flash" sound = { soundeffect = ms98_autocannon } }
+		event = { time = 1.20 node = "barrel" particle = "ms98_auto_r_l_particle" keep_particle = yes }
+		event = { time = 1.40 node = "barrel" particle = "ms98_auto_r_particle" keep_particle = yes light = "mg_muzzle_flash" }
+		event = { time = 1.40 node = "barrel" particle = "ms98_auto_r_l_particle" keep_particle = yes }
+		event = { time = 1.60 node = "barrel" particle = "ms98_auto_r_particle" keep_particle = yes light = "mg_muzzle_flash" }
+		event = { time = 1.60 node = "barrel" particle = "ms98_auto_r_l_particle" keep_particle = yes }
+		event = { time = 1.80 node = "barrel" particle = "ms98_auto_r_particle" keep_particle = yes light = "mg_muzzle_flash" }
+		event = { time = 1.80 node = "barrel" particle = "ms98_auto_r_l_particle" keep_particle = yes }
+		event = { time = 2.00 node = "barrel" particle = "ms98_auto_r_particle" keep_particle = yes light = "mg_muzzle_flash" }
+		event = { time = 2.00 node = "barrel" particle = "ms98_auto_r_l_particle" keep_particle = yes }
+	}
+	state = { name = "death" animation = "ms98_if" animation_blend_time = 0.1 looping = no chance = 1
+		event = { time = 0.12 node = "root" particle = "ms98_era_b_particle" keep_particle = yes light = "ms98_gun_light" sound = { soundeffect = ms98_near_hit } }
+		event = { time = 0.55 node = "root" particle = "ms98_bustle_particle" keep_particle = yes sound = { soundeffect = ms98_brew_up } }
+		event = { time = 1.30 node = "root" particle = "ms98_wreck_particle" keep_particle = yes }
 	}
 	state = { name = "training" animation = "idle" animation_blend_time = 0.3
 		event = { time = 0 node="left_exhaust" particle = "tank_exhaust_particle" keep_particle = no trigger_once = yes }
@@ -43,31 +135,49 @@ entity = {
 	pdxmesh = "ms98_nato_m109a6_mesh"
 	default_state = "idle"
 	state = { name = "idle" animation = "idle" animation_blend_time = 0.3 }
-	state = { name = "move" animation = "move" animation_blend_time = 0.3
+	state = { name = "move" animation = "ms98_x1" animation_blend_time = 0.3
 		event = { time = 0 node="right_exhaust" particle = "tank_exhaust_particle" keep_particle = no trigger_once = yes }
 		event = { time = 0 node="left_exhaust" particle = "tank_exhaust_particle" keep_particle = no trigger_once = yes }
 		event = { time = 0 node="left_tracks" particle = "tank_moving_tracks_particle" keep_particle = no trigger_once = yes }
 		event = { time = 0 node="right_tracks" particle = "tank_moving_tracks_particle" keep_particle = no trigger_once = yes }
 		event = { trigger_once = yes sound = { soundeffect = "tank_engine_medium_move" } }
 	}
-	state = { name = "retreat" animation = "move" animation_blend_time = 0.3
+	state = { name = "retreat" animation = "ms98_x1" animation_blend_time = 0.3
 		event = { time = 0 node="right_exhaust" particle = "tank_exhaust_particle" keep_particle = no trigger_once = yes }
 		event = { time = 0 node="left_exhaust" particle = "tank_exhaust_particle" keep_particle = no trigger_once = yes }
 		event = { time = 0 node="left_tracks" particle = "tank_moving_tracks_particle" keep_particle = no trigger_once = yes }
 		event = { time = 0 node="right_tracks" particle = "tank_moving_tracks_particle" keep_particle = no trigger_once = yes }
 		event = { trigger_once = yes sound = { soundeffect = "tank_engine_medium_move" } }
 	}
-	state = { name = "attack" animation = "attack" animation_blend_time = 0.3
-		event = { time = 0 node="barrel" particle = "light_tank_attack_barrel_particle" keep_particle = yes sound = { soundeffect = medium_armour_fire } }
-		event = { time = 0 node="barrel" particle = "light_tank_attack_barrel_smoke_particle" keep_particle = yes }
+	state = { name = "attack" animation = "ms98_s1" animation_blend_time = 0.3 looping = no next_state = "attack" chance = 1
+		event = { time = 2.30 node = "barrel" particle = "ms98_gun_155_particle" keep_particle = yes light = "ms98_gun_light" sound = { soundeffect = ms98_howitzer_fire } }
+		event = { time = 2.30 node = "barrel" particle = "ms98_gun_155_l_particle" keep_particle = yes }
+		event = { time = 2.32 node = "root" particle = "ms98_gun_dust_big_particle" keep_particle = yes }
 	}
-	state = { name = "defend" animation = "attack" animation_blend_time = 0.3
-		event = { time = 0 node="barrel" particle = "light_tank_attack_barrel_particle" keep_particle = yes sound = { soundeffect = medium_armour_fire } }
-		event = { time = 0 node="barrel" particle = "light_tank_attack_barrel_smoke_particle" keep_particle = yes }
+	state = { name = "attack" animation = "ms98_s2" animation_blend_time = 0.3 looping = no next_state = "attack" chance = 1
+		event = { time = 2.00 node = "barrel" particle = "ms98_gun_155_particle" keep_particle = yes light = "ms98_gun_light" sound = { soundeffect = ms98_howitzer_fire } }
+		event = { time = 2.00 node = "barrel" particle = "ms98_gun_155_l_particle" keep_particle = yes }
+		event = { time = 2.02 node = "root" particle = "ms98_gun_dust_big_particle" keep_particle = yes }
+		event = { time = 5.40 node = "barrel" particle = "ms98_gun_155_particle" keep_particle = yes light = "ms98_gun_light" sound = { soundeffect = ms98_howitzer_fire } }
+		event = { time = 5.40 node = "barrel" particle = "ms98_gun_155_l_particle" keep_particle = yes }
+		event = { time = 5.42 node = "root" particle = "ms98_gun_dust_big_particle" keep_particle = yes }
 	}
-	state = { name = "support_attack" animation = "attack" animation_blend_time = 0.3
-		event = { time = 0 node="barrel" particle = "light_tank_attack_barrel_particle" keep_particle = yes sound = { soundeffect = medium_armour_fire } }
-		event = { time = 0 node="barrel" particle = "light_tank_attack_barrel_smoke_particle" keep_particle = yes }
+	state = { name = "defend" animation = "ms98_s3" animation_blend_time = 0.3 looping = no next_state = "defend" chance = 1
+		event = { time = 0.60 node = "root" particle = "ms98_near_c_particle" keep_particle = yes sound = { soundeffect = ms98_near_hit } }
+		event = { time = 1.80 node = "barrel" particle = "ms98_gun_155_particle" keep_particle = yes light = "ms98_gun_light" sound = { soundeffect = ms98_howitzer_fire } }
+		event = { time = 1.80 node = "barrel" particle = "ms98_gun_155_l_particle" keep_particle = yes }
+		event = { time = 1.82 node = "root" particle = "ms98_gun_dust_big_particle" keep_particle = yes }
+		event = { time = 4.40 node = "root" particle = "ms98_near_a_particle" keep_particle = yes sound = { soundeffect = ms98_near_hit } }
+	}
+	state = { name = "support_attack" animation = "ms98_s4" animation_blend_time = 0.3 looping = no next_state = "support_attack" chance = 1
+		event = { time = 2.70 node = "barrel" particle = "ms98_gun_155_particle" keep_particle = yes light = "ms98_gun_light" sound = { soundeffect = ms98_howitzer_fire } }
+		event = { time = 2.70 node = "barrel" particle = "ms98_gun_155_l_particle" keep_particle = yes }
+		event = { time = 2.72 node = "root" particle = "ms98_gun_dust_big_particle" keep_particle = yes }
+	}
+	state = { name = "death" animation = "ms98_sf" animation_blend_time = 0.1 looping = no chance = 1
+		event = { time = 0.12 node = "root" particle = "ms98_era_b_particle" keep_particle = yes light = "ms98_gun_light" sound = { soundeffect = ms98_near_hit } }
+		event = { time = 0.55 node = "root" particle = "ms98_bustle_particle" keep_particle = yes sound = { soundeffect = ms98_brew_up } }
+		event = { time = 1.30 node = "root" particle = "ms98_wreck_particle" keep_particle = yes }
 	}
 	state = { name = "training" animation = "idle" animation_blend_time = 0.3
 		event = { time = 0 node="left_exhaust" particle = "tank_exhaust_particle" keep_particle = no trigger_once = yes }
@@ -80,31 +190,119 @@ entity = {
 	pdxmesh = "ms98_nato_leo2a6_mesh"
 	default_state = "idle"
 	state = { name = "idle" animation = "idle" animation_blend_time = 0.3 }
-	state = { name = "move" animation = "move" animation_blend_time = 0.3
+	state = { name = "move" animation = "ms98_x1" animation_blend_time = 0.3
 		event = { time = 0 node="right_exhaust" particle = "tank_exhaust_particle" keep_particle = no trigger_once = yes }
 		event = { time = 0 node="left_exhaust" particle = "tank_exhaust_particle" keep_particle = no trigger_once = yes }
 		event = { time = 0 node="left_tracks" particle = "tank_moving_tracks_particle" keep_particle = no trigger_once = yes }
 		event = { time = 0 node="right_tracks" particle = "tank_moving_tracks_particle" keep_particle = no trigger_once = yes }
 		event = { trigger_once = yes sound = { soundeffect = "tank_engine_medium_move" } }
 	}
-	state = { name = "retreat" animation = "move" animation_blend_time = 0.3
+	state = { name = "retreat" animation = "ms98_x1" animation_blend_time = 0.3
 		event = { time = 0 node="right_exhaust" particle = "tank_exhaust_particle" keep_particle = no trigger_once = yes }
 		event = { time = 0 node="left_exhaust" particle = "tank_exhaust_particle" keep_particle = no trigger_once = yes }
 		event = { time = 0 node="left_tracks" particle = "tank_moving_tracks_particle" keep_particle = no trigger_once = yes }
 		event = { time = 0 node="right_tracks" particle = "tank_moving_tracks_particle" keep_particle = no trigger_once = yes }
 		event = { trigger_once = yes sound = { soundeffect = "tank_engine_medium_move" } }
 	}
-	state = { name = "attack" animation = "attack" animation_blend_time = 0.3
-		event = { time = 0 node="barrel" particle = "light_tank_attack_barrel_particle" keep_particle = yes sound = { soundeffect = medium_armour_fire } }
-		event = { time = 0 node="barrel" particle = "light_tank_attack_barrel_smoke_particle" keep_particle = yes }
+	state = { name = "attack" animation = "ms98_m1" animation_blend_time = 0.3 looping = no next_state = "attack" chance = 4
+		event = { time = 0.25 node = "left_exhaust" particle = "ms98_rev_particle" keep_particle = yes }
+		event = { time = 0.25 node = "right_exhaust" particle = "ms98_rev_particle" keep_particle = yes }
+		event = { time = 1.45 node = "barrel" particle = "ms98_gun_120_particle" keep_particle = yes light = "ms98_gun_light" sound = { soundeffect = ms98_tank_fire } }
+		event = { time = 1.45 node = "barrel" particle = "ms98_gun_120_l_particle" keep_particle = yes }
+		event = { time = 1.47 node = "root" particle = "ms98_gun_dust_particle" keep_particle = yes }
+		event = { time = 2.75 node = "root" particle = "ms98_era_a_particle" keep_particle = yes light = "ms98_gun_light" sound = { soundeffect = ms98_near_hit } }
+		event = { time = 4.40 node = "barrel" particle = "ms98_gun_120_particle" keep_particle = yes light = "ms98_gun_light" sound = { soundeffect = ms98_tank_fire } }
+		event = { time = 4.40 node = "barrel" particle = "ms98_gun_120_l_particle" keep_particle = yes }
+		event = { time = 4.42 node = "root" particle = "ms98_gun_dust_particle" keep_particle = yes }
+		event = { time = 5.50 node = "root" particle = "ms98_near_b_particle" keep_particle = yes sound = { soundeffect = ms98_near_hit } }
 	}
-	state = { name = "defend" animation = "attack" animation_blend_time = 0.3
-		event = { time = 0 node="barrel" particle = "light_tank_attack_barrel_particle" keep_particle = yes sound = { soundeffect = medium_armour_fire } }
-		event = { time = 0 node="barrel" particle = "light_tank_attack_barrel_smoke_particle" keep_particle = yes }
+	state = { name = "attack" animation = "ms98_m2" animation_blend_time = 0.3 looping = no next_state = "attack" chance = 3
+		event = { time = 0.30 node = "left_exhaust" particle = "ms98_rev_particle" keep_particle = yes }
+		event = { time = 0.30 node = "right_exhaust" particle = "ms98_rev_particle" keep_particle = yes }
+		event = { time = 0.45 node = "left_tracks" particle = "ms98_track_particle" keep_particle = yes }
+		event = { time = 0.45 node = "right_tracks" particle = "ms98_track_particle" keep_particle = yes }
+		event = { time = 2.55 node = "barrel" particle = "ms98_gun_120_particle" keep_particle = yes light = "ms98_gun_light" sound = { soundeffect = ms98_tank_fire } }
+		event = { time = 2.55 node = "barrel" particle = "ms98_gun_120_l_particle" keep_particle = yes }
+		event = { time = 2.57 node = "root" particle = "ms98_gun_dust_particle" keep_particle = yes }
+		event = { time = 3.30 node = "left_exhaust" particle = "ms98_rev_particle" keep_particle = yes }
+		event = { time = 3.30 node = "right_exhaust" particle = "ms98_rev_particle" keep_particle = yes }
+		event = { time = 3.50 node = "left_tracks" particle = "ms98_track_particle" keep_particle = yes }
+		event = { time = 3.50 node = "right_tracks" particle = "ms98_track_particle" keep_particle = yes }
+		event = { time = 4.20 node = "root" particle = "ms98_ping_b_particle" keep_particle = yes sound = { soundeffect = ms98_ping } }
+		event = { time = 6.00 node = "barrel" particle = "ms98_gun_120_particle" keep_particle = yes light = "ms98_gun_light" sound = { soundeffect = ms98_tank_fire } }
+		event = { time = 6.00 node = "barrel" particle = "ms98_gun_120_l_particle" keep_particle = yes }
+		event = { time = 6.02 node = "root" particle = "ms98_gun_dust_particle" keep_particle = yes }
+		event = { time = 6.90 node = "barrel" particle = "ms98_coax_r_particle" keep_particle = yes sound = { soundeffect = ms98_coax } }
 	}
-	state = { name = "support_attack" animation = "attack" animation_blend_time = 0.3
-		event = { time = 0 node="barrel" particle = "light_tank_attack_barrel_particle" keep_particle = yes sound = { soundeffect = medium_armour_fire } }
-		event = { time = 0 node="barrel" particle = "light_tank_attack_barrel_smoke_particle" keep_particle = yes }
+	state = { name = "attack" animation = "ms98_m3" animation_blend_time = 0.3 looping = no next_state = "attack" chance = 3
+		event = { time = 0.20 node = "left_exhaust" particle = "ms98_rev_particle" keep_particle = yes }
+		event = { time = 0.20 node = "right_exhaust" particle = "ms98_rev_particle" keep_particle = yes }
+		event = { time = 0.35 node = "left_tracks" particle = "ms98_track_particle" keep_particle = yes }
+		event = { time = 0.35 node = "right_tracks" particle = "ms98_track_particle" keep_particle = yes }
+		event = { time = 1.00 node = "barrel" particle = "ms98_coax_r_particle" keep_particle = yes sound = { soundeffect = ms98_coax } }
+		event = { time = 2.45 node = "barrel" particle = "ms98_gun_120_particle" keep_particle = yes light = "ms98_gun_light" sound = { soundeffect = ms98_tank_fire } }
+		event = { time = 2.45 node = "barrel" particle = "ms98_gun_120_l_particle" keep_particle = yes }
+		event = { time = 2.47 node = "root" particle = "ms98_gd_m3_1_particle" keep_particle = yes }
+		event = { time = 2.60 node = "left_tracks" particle = "ms98_track_particle" keep_particle = yes }
+		event = { time = 2.60 node = "right_tracks" particle = "ms98_track_particle" keep_particle = yes }
+		event = { time = 3.50 node = "root" particle = "ms98_near_a_particle" keep_particle = yes sound = { soundeffect = ms98_near_hit } }
+		event = { time = 5.20 node = "barrel" particle = "ms98_gun_120_particle" keep_particle = yes light = "ms98_gun_light" sound = { soundeffect = ms98_tank_fire } }
+		event = { time = 5.20 node = "barrel" particle = "ms98_gun_120_l_particle" keep_particle = yes }
+		event = { time = 5.22 node = "root" particle = "ms98_gd_m3_2_particle" keep_particle = yes }
+		event = { time = 6.30 node = "left_exhaust" particle = "ms98_rev_particle" keep_particle = yes }
+		event = { time = 6.30 node = "right_exhaust" particle = "ms98_rev_particle" keep_particle = yes }
+		event = { time = 6.50 node = "left_tracks" particle = "ms98_track_particle" keep_particle = yes }
+		event = { time = 6.50 node = "right_tracks" particle = "ms98_track_particle" keep_particle = yes }
+		event = { time = 7.60 node = "root" particle = "ms98_near_c_particle" keep_particle = yes sound = { soundeffect = ms98_near_hit } }
+	}
+	state = { name = "attack" animation = "ms98_m4" animation_blend_time = 0.3 looping = no next_state = "attack" chance = 2
+		event = { time = 0.80 node = "barrel" particle = "ms98_coax_r_particle" keep_particle = yes sound = { soundeffect = ms98_coax } }
+		event = { time = 1.90 node = "barrel" particle = "ms98_coax_r_particle" keep_particle = yes sound = { soundeffect = ms98_coax } }
+		event = { time = 2.20 node = "root" particle = "ms98_walk_a_particle" keep_particle = yes }
+		event = { time = 2.90 node = "barrel" particle = "ms98_coax_r_particle" keep_particle = yes sound = { soundeffect = ms98_coax } }
+	}
+	state = { name = "defend" animation = "ms98_m5" animation_blend_time = 0.3 looping = no next_state = "defend" chance = 4
+		event = { time = 0.60 node = "root" particle = "ms98_era_b_particle" keep_particle = yes light = "ms98_gun_light" sound = { soundeffect = ms98_near_hit } }
+		event = { time = 1.00 node = "left_exhaust" particle = "ms98_rev_particle" keep_particle = yes }
+		event = { time = 1.00 node = "right_exhaust" particle = "ms98_rev_particle" keep_particle = yes }
+		event = { time = 1.90 node = "barrel" particle = "ms98_gun_120_particle" keep_particle = yes light = "ms98_gun_light" sound = { soundeffect = ms98_tank_fire } }
+		event = { time = 1.90 node = "barrel" particle = "ms98_gun_120_l_particle" keep_particle = yes }
+		event = { time = 1.92 node = "root" particle = "ms98_gun_dust_particle" keep_particle = yes }
+		event = { time = 3.70 node = "root" particle = "ms98_near_c_particle" keep_particle = yes sound = { soundeffect = ms98_near_hit } }
+		event = { time = 5.00 node = "barrel" particle = "ms98_gun_120_particle" keep_particle = yes light = "ms98_gun_light" sound = { soundeffect = ms98_tank_fire } }
+		event = { time = 5.00 node = "barrel" particle = "ms98_gun_120_l_particle" keep_particle = yes }
+		event = { time = 5.02 node = "root" particle = "ms98_gun_dust_particle" keep_particle = yes }
+		event = { time = 6.00 node = "barrel" particle = "ms98_coax_r_particle" keep_particle = yes sound = { soundeffect = ms98_coax } }
+	}
+	state = { name = "defend" animation = "ms98_m6" animation_blend_time = 0.3 looping = no next_state = "defend" chance = 3
+		event = { time = 0.45 node = "root" particle = "ms98_ping_a_particle" keep_particle = yes sound = { soundeffect = ms98_ping } }
+		event = { time = 0.70 node = "root" particle = "ms98_screen_particle" keep_particle = yes sound = { soundeffect = ms98_smoke_pop } }
+		event = { time = 0.90 node = "left_exhaust" particle = "ms98_rev_particle" keep_particle = yes }
+		event = { time = 0.90 node = "right_exhaust" particle = "ms98_rev_particle" keep_particle = yes }
+		event = { time = 1.20 node = "left_tracks" particle = "ms98_track_particle" keep_particle = yes }
+		event = { time = 1.20 node = "right_tracks" particle = "ms98_track_particle" keep_particle = yes }
+		event = { time = 2.10 node = "root" particle = "ms98_near_a_particle" keep_particle = yes sound = { soundeffect = ms98_near_hit } }
+		event = { time = 6.20 node = "barrel" particle = "ms98_gun_120_particle" keep_particle = yes light = "ms98_gun_light" sound = { soundeffect = ms98_tank_fire } }
+		event = { time = 6.20 node = "barrel" particle = "ms98_gun_120_l_particle" keep_particle = yes }
+		event = { time = 6.22 node = "root" particle = "ms98_gd_m6_1_particle" keep_particle = yes }
+		event = { time = 8.10 node = "left_tracks" particle = "ms98_track_particle" keep_particle = yes }
+		event = { time = 8.10 node = "right_tracks" particle = "ms98_track_particle" keep_particle = yes }
+	}
+	state = { name = "support_attack" animation = "ms98_m7" animation_blend_time = 0.3 looping = no next_state = "support_attack" chance = 3
+		event = { time = 0.30 node = "left_exhaust" particle = "ms98_rev_particle" keep_particle = yes }
+		event = { time = 0.30 node = "right_exhaust" particle = "ms98_rev_particle" keep_particle = yes }
+		event = { time = 2.00 node = "barrel" particle = "ms98_gun_120_particle" keep_particle = yes light = "ms98_gun_light" sound = { soundeffect = ms98_tank_fire } }
+		event = { time = 2.00 node = "barrel" particle = "ms98_gun_120_l_particle" keep_particle = yes }
+		event = { time = 2.02 node = "root" particle = "ms98_gun_dust_particle" keep_particle = yes }
+	}
+	state = { name = "support_attack" animation = "ms98_m8" animation_blend_time = 0.3 looping = no next_state = "support_attack" chance = 1
+		event = { time = 0.90 node = "barrel" particle = "ms98_coax_r_particle" keep_particle = yes sound = { soundeffect = ms98_coax } }
+		event = { time = 2.00 node = "barrel" particle = "ms98_coax_r_particle" keep_particle = yes sound = { soundeffect = ms98_coax } }
+	}
+	state = { name = "death" animation = "ms98_mf" animation_blend_time = 0.1 looping = no chance = 1
+		event = { time = 0.12 node = "root" particle = "ms98_era_b_particle" keep_particle = yes light = "ms98_gun_light" sound = { soundeffect = ms98_near_hit } }
+		event = { time = 0.55 node = "root" particle = "ms98_bustle_particle" keep_particle = yes sound = { soundeffect = ms98_brew_up } }
+		event = { time = 1.30 node = "root" particle = "ms98_wreck_particle" keep_particle = yes }
 	}
 	state = { name = "training" animation = "idle" animation_blend_time = 0.3
 		event = { time = 0 node="left_exhaust" particle = "tank_exhaust_particle" keep_particle = no trigger_once = yes }
@@ -117,31 +315,49 @@ entity = {
 	pdxmesh = "ms98_nato_pzh2000_mesh"
 	default_state = "idle"
 	state = { name = "idle" animation = "idle" animation_blend_time = 0.3 }
-	state = { name = "move" animation = "move" animation_blend_time = 0.3
+	state = { name = "move" animation = "ms98_x1" animation_blend_time = 0.3
 		event = { time = 0 node="right_exhaust" particle = "tank_exhaust_particle" keep_particle = no trigger_once = yes }
 		event = { time = 0 node="left_exhaust" particle = "tank_exhaust_particle" keep_particle = no trigger_once = yes }
 		event = { time = 0 node="left_tracks" particle = "tank_moving_tracks_particle" keep_particle = no trigger_once = yes }
 		event = { time = 0 node="right_tracks" particle = "tank_moving_tracks_particle" keep_particle = no trigger_once = yes }
 		event = { trigger_once = yes sound = { soundeffect = "tank_engine_medium_move" } }
 	}
-	state = { name = "retreat" animation = "move" animation_blend_time = 0.3
+	state = { name = "retreat" animation = "ms98_x1" animation_blend_time = 0.3
 		event = { time = 0 node="right_exhaust" particle = "tank_exhaust_particle" keep_particle = no trigger_once = yes }
 		event = { time = 0 node="left_exhaust" particle = "tank_exhaust_particle" keep_particle = no trigger_once = yes }
 		event = { time = 0 node="left_tracks" particle = "tank_moving_tracks_particle" keep_particle = no trigger_once = yes }
 		event = { time = 0 node="right_tracks" particle = "tank_moving_tracks_particle" keep_particle = no trigger_once = yes }
 		event = { trigger_once = yes sound = { soundeffect = "tank_engine_medium_move" } }
 	}
-	state = { name = "attack" animation = "attack" animation_blend_time = 0.3
-		event = { time = 0 node="barrel" particle = "light_tank_attack_barrel_particle" keep_particle = yes sound = { soundeffect = medium_armour_fire } }
-		event = { time = 0 node="barrel" particle = "light_tank_attack_barrel_smoke_particle" keep_particle = yes }
+	state = { name = "attack" animation = "ms98_s1" animation_blend_time = 0.3 looping = no next_state = "attack" chance = 1
+		event = { time = 2.30 node = "barrel" particle = "ms98_gun_155_particle" keep_particle = yes light = "ms98_gun_light" sound = { soundeffect = ms98_howitzer_fire } }
+		event = { time = 2.30 node = "barrel" particle = "ms98_gun_155_l_particle" keep_particle = yes }
+		event = { time = 2.32 node = "root" particle = "ms98_gun_dust_big_particle" keep_particle = yes }
 	}
-	state = { name = "defend" animation = "attack" animation_blend_time = 0.3
-		event = { time = 0 node="barrel" particle = "light_tank_attack_barrel_particle" keep_particle = yes sound = { soundeffect = medium_armour_fire } }
-		event = { time = 0 node="barrel" particle = "light_tank_attack_barrel_smoke_particle" keep_particle = yes }
+	state = { name = "attack" animation = "ms98_s2" animation_blend_time = 0.3 looping = no next_state = "attack" chance = 1
+		event = { time = 2.00 node = "barrel" particle = "ms98_gun_155_particle" keep_particle = yes light = "ms98_gun_light" sound = { soundeffect = ms98_howitzer_fire } }
+		event = { time = 2.00 node = "barrel" particle = "ms98_gun_155_l_particle" keep_particle = yes }
+		event = { time = 2.02 node = "root" particle = "ms98_gun_dust_big_particle" keep_particle = yes }
+		event = { time = 5.40 node = "barrel" particle = "ms98_gun_155_particle" keep_particle = yes light = "ms98_gun_light" sound = { soundeffect = ms98_howitzer_fire } }
+		event = { time = 5.40 node = "barrel" particle = "ms98_gun_155_l_particle" keep_particle = yes }
+		event = { time = 5.42 node = "root" particle = "ms98_gun_dust_big_particle" keep_particle = yes }
 	}
-	state = { name = "support_attack" animation = "attack" animation_blend_time = 0.3
-		event = { time = 0 node="barrel" particle = "light_tank_attack_barrel_particle" keep_particle = yes sound = { soundeffect = medium_armour_fire } }
-		event = { time = 0 node="barrel" particle = "light_tank_attack_barrel_smoke_particle" keep_particle = yes }
+	state = { name = "defend" animation = "ms98_s3" animation_blend_time = 0.3 looping = no next_state = "defend" chance = 1
+		event = { time = 0.60 node = "root" particle = "ms98_near_c_particle" keep_particle = yes sound = { soundeffect = ms98_near_hit } }
+		event = { time = 1.80 node = "barrel" particle = "ms98_gun_155_particle" keep_particle = yes light = "ms98_gun_light" sound = { soundeffect = ms98_howitzer_fire } }
+		event = { time = 1.80 node = "barrel" particle = "ms98_gun_155_l_particle" keep_particle = yes }
+		event = { time = 1.82 node = "root" particle = "ms98_gun_dust_big_particle" keep_particle = yes }
+		event = { time = 4.40 node = "root" particle = "ms98_near_a_particle" keep_particle = yes sound = { soundeffect = ms98_near_hit } }
+	}
+	state = { name = "support_attack" animation = "ms98_s4" animation_blend_time = 0.3 looping = no next_state = "support_attack" chance = 1
+		event = { time = 2.70 node = "barrel" particle = "ms98_gun_155_particle" keep_particle = yes light = "ms98_gun_light" sound = { soundeffect = ms98_howitzer_fire } }
+		event = { time = 2.70 node = "barrel" particle = "ms98_gun_155_l_particle" keep_particle = yes }
+		event = { time = 2.72 node = "root" particle = "ms98_gun_dust_big_particle" keep_particle = yes }
+	}
+	state = { name = "death" animation = "ms98_sf" animation_blend_time = 0.1 looping = no chance = 1
+		event = { time = 0.12 node = "root" particle = "ms98_era_b_particle" keep_particle = yes light = "ms98_gun_light" sound = { soundeffect = ms98_near_hit } }
+		event = { time = 0.55 node = "root" particle = "ms98_bustle_particle" keep_particle = yes sound = { soundeffect = ms98_brew_up } }
+		event = { time = 1.30 node = "root" particle = "ms98_wreck_particle" keep_particle = yes }
 	}
 	state = { name = "training" animation = "idle" animation_blend_time = 0.3
 		event = { time = 0 node="left_exhaust" particle = "tank_exhaust_particle" keep_particle = no trigger_once = yes }
@@ -154,31 +370,119 @@ entity = {
 	pdxmesh = "ms98_nato_challenger2_mesh"
 	default_state = "idle"
 	state = { name = "idle" animation = "idle" animation_blend_time = 0.3 }
-	state = { name = "move" animation = "move" animation_blend_time = 0.3
+	state = { name = "move" animation = "ms98_x1" animation_blend_time = 0.3
 		event = { time = 0 node="right_exhaust" particle = "tank_exhaust_particle" keep_particle = no trigger_once = yes }
 		event = { time = 0 node="left_exhaust" particle = "tank_exhaust_particle" keep_particle = no trigger_once = yes }
 		event = { time = 0 node="left_tracks" particle = "tank_moving_tracks_particle" keep_particle = no trigger_once = yes }
 		event = { time = 0 node="right_tracks" particle = "tank_moving_tracks_particle" keep_particle = no trigger_once = yes }
 		event = { trigger_once = yes sound = { soundeffect = "tank_engine_medium_move" } }
 	}
-	state = { name = "retreat" animation = "move" animation_blend_time = 0.3
+	state = { name = "retreat" animation = "ms98_x1" animation_blend_time = 0.3
 		event = { time = 0 node="right_exhaust" particle = "tank_exhaust_particle" keep_particle = no trigger_once = yes }
 		event = { time = 0 node="left_exhaust" particle = "tank_exhaust_particle" keep_particle = no trigger_once = yes }
 		event = { time = 0 node="left_tracks" particle = "tank_moving_tracks_particle" keep_particle = no trigger_once = yes }
 		event = { time = 0 node="right_tracks" particle = "tank_moving_tracks_particle" keep_particle = no trigger_once = yes }
 		event = { trigger_once = yes sound = { soundeffect = "tank_engine_medium_move" } }
 	}
-	state = { name = "attack" animation = "attack" animation_blend_time = 0.3
-		event = { time = 0 node="barrel" particle = "light_tank_attack_barrel_particle" keep_particle = yes sound = { soundeffect = medium_armour_fire } }
-		event = { time = 0 node="barrel" particle = "light_tank_attack_barrel_smoke_particle" keep_particle = yes }
+	state = { name = "attack" animation = "ms98_m1" animation_blend_time = 0.3 looping = no next_state = "attack" chance = 4
+		event = { time = 0.25 node = "left_exhaust" particle = "ms98_rev_particle" keep_particle = yes }
+		event = { time = 0.25 node = "right_exhaust" particle = "ms98_rev_particle" keep_particle = yes }
+		event = { time = 1.45 node = "barrel" particle = "ms98_gun_120_particle" keep_particle = yes light = "ms98_gun_light" sound = { soundeffect = ms98_tank_fire } }
+		event = { time = 1.45 node = "barrel" particle = "ms98_gun_120_l_particle" keep_particle = yes }
+		event = { time = 1.47 node = "root" particle = "ms98_gun_dust_particle" keep_particle = yes }
+		event = { time = 2.75 node = "root" particle = "ms98_era_a_particle" keep_particle = yes light = "ms98_gun_light" sound = { soundeffect = ms98_near_hit } }
+		event = { time = 4.40 node = "barrel" particle = "ms98_gun_120_particle" keep_particle = yes light = "ms98_gun_light" sound = { soundeffect = ms98_tank_fire } }
+		event = { time = 4.40 node = "barrel" particle = "ms98_gun_120_l_particle" keep_particle = yes }
+		event = { time = 4.42 node = "root" particle = "ms98_gun_dust_particle" keep_particle = yes }
+		event = { time = 5.50 node = "root" particle = "ms98_near_b_particle" keep_particle = yes sound = { soundeffect = ms98_near_hit } }
 	}
-	state = { name = "defend" animation = "attack" animation_blend_time = 0.3
-		event = { time = 0 node="barrel" particle = "light_tank_attack_barrel_particle" keep_particle = yes sound = { soundeffect = medium_armour_fire } }
-		event = { time = 0 node="barrel" particle = "light_tank_attack_barrel_smoke_particle" keep_particle = yes }
+	state = { name = "attack" animation = "ms98_m2" animation_blend_time = 0.3 looping = no next_state = "attack" chance = 3
+		event = { time = 0.30 node = "left_exhaust" particle = "ms98_rev_particle" keep_particle = yes }
+		event = { time = 0.30 node = "right_exhaust" particle = "ms98_rev_particle" keep_particle = yes }
+		event = { time = 0.45 node = "left_tracks" particle = "ms98_track_particle" keep_particle = yes }
+		event = { time = 0.45 node = "right_tracks" particle = "ms98_track_particle" keep_particle = yes }
+		event = { time = 2.55 node = "barrel" particle = "ms98_gun_120_particle" keep_particle = yes light = "ms98_gun_light" sound = { soundeffect = ms98_tank_fire } }
+		event = { time = 2.55 node = "barrel" particle = "ms98_gun_120_l_particle" keep_particle = yes }
+		event = { time = 2.57 node = "root" particle = "ms98_gun_dust_particle" keep_particle = yes }
+		event = { time = 3.30 node = "left_exhaust" particle = "ms98_rev_particle" keep_particle = yes }
+		event = { time = 3.30 node = "right_exhaust" particle = "ms98_rev_particle" keep_particle = yes }
+		event = { time = 3.50 node = "left_tracks" particle = "ms98_track_particle" keep_particle = yes }
+		event = { time = 3.50 node = "right_tracks" particle = "ms98_track_particle" keep_particle = yes }
+		event = { time = 4.20 node = "root" particle = "ms98_ping_b_particle" keep_particle = yes sound = { soundeffect = ms98_ping } }
+		event = { time = 6.00 node = "barrel" particle = "ms98_gun_120_particle" keep_particle = yes light = "ms98_gun_light" sound = { soundeffect = ms98_tank_fire } }
+		event = { time = 6.00 node = "barrel" particle = "ms98_gun_120_l_particle" keep_particle = yes }
+		event = { time = 6.02 node = "root" particle = "ms98_gun_dust_particle" keep_particle = yes }
+		event = { time = 6.90 node = "barrel" particle = "ms98_coax_r_particle" keep_particle = yes sound = { soundeffect = ms98_coax } }
 	}
-	state = { name = "support_attack" animation = "attack" animation_blend_time = 0.3
-		event = { time = 0 node="barrel" particle = "light_tank_attack_barrel_particle" keep_particle = yes sound = { soundeffect = medium_armour_fire } }
-		event = { time = 0 node="barrel" particle = "light_tank_attack_barrel_smoke_particle" keep_particle = yes }
+	state = { name = "attack" animation = "ms98_m3" animation_blend_time = 0.3 looping = no next_state = "attack" chance = 3
+		event = { time = 0.20 node = "left_exhaust" particle = "ms98_rev_particle" keep_particle = yes }
+		event = { time = 0.20 node = "right_exhaust" particle = "ms98_rev_particle" keep_particle = yes }
+		event = { time = 0.35 node = "left_tracks" particle = "ms98_track_particle" keep_particle = yes }
+		event = { time = 0.35 node = "right_tracks" particle = "ms98_track_particle" keep_particle = yes }
+		event = { time = 1.00 node = "barrel" particle = "ms98_coax_r_particle" keep_particle = yes sound = { soundeffect = ms98_coax } }
+		event = { time = 2.45 node = "barrel" particle = "ms98_gun_120_particle" keep_particle = yes light = "ms98_gun_light" sound = { soundeffect = ms98_tank_fire } }
+		event = { time = 2.45 node = "barrel" particle = "ms98_gun_120_l_particle" keep_particle = yes }
+		event = { time = 2.47 node = "root" particle = "ms98_gd_m3_1_particle" keep_particle = yes }
+		event = { time = 2.60 node = "left_tracks" particle = "ms98_track_particle" keep_particle = yes }
+		event = { time = 2.60 node = "right_tracks" particle = "ms98_track_particle" keep_particle = yes }
+		event = { time = 3.50 node = "root" particle = "ms98_near_a_particle" keep_particle = yes sound = { soundeffect = ms98_near_hit } }
+		event = { time = 5.20 node = "barrel" particle = "ms98_gun_120_particle" keep_particle = yes light = "ms98_gun_light" sound = { soundeffect = ms98_tank_fire } }
+		event = { time = 5.20 node = "barrel" particle = "ms98_gun_120_l_particle" keep_particle = yes }
+		event = { time = 5.22 node = "root" particle = "ms98_gd_m3_2_particle" keep_particle = yes }
+		event = { time = 6.30 node = "left_exhaust" particle = "ms98_rev_particle" keep_particle = yes }
+		event = { time = 6.30 node = "right_exhaust" particle = "ms98_rev_particle" keep_particle = yes }
+		event = { time = 6.50 node = "left_tracks" particle = "ms98_track_particle" keep_particle = yes }
+		event = { time = 6.50 node = "right_tracks" particle = "ms98_track_particle" keep_particle = yes }
+		event = { time = 7.60 node = "root" particle = "ms98_near_c_particle" keep_particle = yes sound = { soundeffect = ms98_near_hit } }
+	}
+	state = { name = "attack" animation = "ms98_m4" animation_blend_time = 0.3 looping = no next_state = "attack" chance = 2
+		event = { time = 0.80 node = "barrel" particle = "ms98_coax_r_particle" keep_particle = yes sound = { soundeffect = ms98_coax } }
+		event = { time = 1.90 node = "barrel" particle = "ms98_coax_r_particle" keep_particle = yes sound = { soundeffect = ms98_coax } }
+		event = { time = 2.20 node = "root" particle = "ms98_walk_a_particle" keep_particle = yes }
+		event = { time = 2.90 node = "barrel" particle = "ms98_coax_r_particle" keep_particle = yes sound = { soundeffect = ms98_coax } }
+	}
+	state = { name = "defend" animation = "ms98_m5" animation_blend_time = 0.3 looping = no next_state = "defend" chance = 4
+		event = { time = 0.60 node = "root" particle = "ms98_era_b_particle" keep_particle = yes light = "ms98_gun_light" sound = { soundeffect = ms98_near_hit } }
+		event = { time = 1.00 node = "left_exhaust" particle = "ms98_rev_particle" keep_particle = yes }
+		event = { time = 1.00 node = "right_exhaust" particle = "ms98_rev_particle" keep_particle = yes }
+		event = { time = 1.90 node = "barrel" particle = "ms98_gun_120_particle" keep_particle = yes light = "ms98_gun_light" sound = { soundeffect = ms98_tank_fire } }
+		event = { time = 1.90 node = "barrel" particle = "ms98_gun_120_l_particle" keep_particle = yes }
+		event = { time = 1.92 node = "root" particle = "ms98_gun_dust_particle" keep_particle = yes }
+		event = { time = 3.70 node = "root" particle = "ms98_near_c_particle" keep_particle = yes sound = { soundeffect = ms98_near_hit } }
+		event = { time = 5.00 node = "barrel" particle = "ms98_gun_120_particle" keep_particle = yes light = "ms98_gun_light" sound = { soundeffect = ms98_tank_fire } }
+		event = { time = 5.00 node = "barrel" particle = "ms98_gun_120_l_particle" keep_particle = yes }
+		event = { time = 5.02 node = "root" particle = "ms98_gun_dust_particle" keep_particle = yes }
+		event = { time = 6.00 node = "barrel" particle = "ms98_coax_r_particle" keep_particle = yes sound = { soundeffect = ms98_coax } }
+	}
+	state = { name = "defend" animation = "ms98_m6" animation_blend_time = 0.3 looping = no next_state = "defend" chance = 3
+		event = { time = 0.45 node = "root" particle = "ms98_ping_a_particle" keep_particle = yes sound = { soundeffect = ms98_ping } }
+		event = { time = 0.70 node = "root" particle = "ms98_screen_particle" keep_particle = yes sound = { soundeffect = ms98_smoke_pop } }
+		event = { time = 0.90 node = "left_exhaust" particle = "ms98_rev_particle" keep_particle = yes }
+		event = { time = 0.90 node = "right_exhaust" particle = "ms98_rev_particle" keep_particle = yes }
+		event = { time = 1.20 node = "left_tracks" particle = "ms98_track_particle" keep_particle = yes }
+		event = { time = 1.20 node = "right_tracks" particle = "ms98_track_particle" keep_particle = yes }
+		event = { time = 2.10 node = "root" particle = "ms98_near_a_particle" keep_particle = yes sound = { soundeffect = ms98_near_hit } }
+		event = { time = 6.20 node = "barrel" particle = "ms98_gun_120_particle" keep_particle = yes light = "ms98_gun_light" sound = { soundeffect = ms98_tank_fire } }
+		event = { time = 6.20 node = "barrel" particle = "ms98_gun_120_l_particle" keep_particle = yes }
+		event = { time = 6.22 node = "root" particle = "ms98_gd_m6_1_particle" keep_particle = yes }
+		event = { time = 8.10 node = "left_tracks" particle = "ms98_track_particle" keep_particle = yes }
+		event = { time = 8.10 node = "right_tracks" particle = "ms98_track_particle" keep_particle = yes }
+	}
+	state = { name = "support_attack" animation = "ms98_m7" animation_blend_time = 0.3 looping = no next_state = "support_attack" chance = 3
+		event = { time = 0.30 node = "left_exhaust" particle = "ms98_rev_particle" keep_particle = yes }
+		event = { time = 0.30 node = "right_exhaust" particle = "ms98_rev_particle" keep_particle = yes }
+		event = { time = 2.00 node = "barrel" particle = "ms98_gun_120_particle" keep_particle = yes light = "ms98_gun_light" sound = { soundeffect = ms98_tank_fire } }
+		event = { time = 2.00 node = "barrel" particle = "ms98_gun_120_l_particle" keep_particle = yes }
+		event = { time = 2.02 node = "root" particle = "ms98_gun_dust_particle" keep_particle = yes }
+	}
+	state = { name = "support_attack" animation = "ms98_m8" animation_blend_time = 0.3 looping = no next_state = "support_attack" chance = 1
+		event = { time = 0.90 node = "barrel" particle = "ms98_coax_r_particle" keep_particle = yes sound = { soundeffect = ms98_coax } }
+		event = { time = 2.00 node = "barrel" particle = "ms98_coax_r_particle" keep_particle = yes sound = { soundeffect = ms98_coax } }
+	}
+	state = { name = "death" animation = "ms98_mf" animation_blend_time = 0.1 looping = no chance = 1
+		event = { time = 0.12 node = "root" particle = "ms98_era_b_particle" keep_particle = yes light = "ms98_gun_light" sound = { soundeffect = ms98_near_hit } }
+		event = { time = 0.55 node = "root" particle = "ms98_bustle_particle" keep_particle = yes sound = { soundeffect = ms98_brew_up } }
+		event = { time = 1.30 node = "root" particle = "ms98_wreck_particle" keep_particle = yes }
 	}
 	state = { name = "training" animation = "idle" animation_blend_time = 0.3
 		event = { time = 0 node="left_exhaust" particle = "tank_exhaust_particle" keep_particle = no trigger_once = yes }
@@ -191,31 +495,119 @@ entity = {
 	pdxmesh = "ms98_nato_leclerc_mesh"
 	default_state = "idle"
 	state = { name = "idle" animation = "idle" animation_blend_time = 0.3 }
-	state = { name = "move" animation = "move" animation_blend_time = 0.3
+	state = { name = "move" animation = "ms98_x1" animation_blend_time = 0.3
 		event = { time = 0 node="right_exhaust" particle = "tank_exhaust_particle" keep_particle = no trigger_once = yes }
 		event = { time = 0 node="left_exhaust" particle = "tank_exhaust_particle" keep_particle = no trigger_once = yes }
 		event = { time = 0 node="left_tracks" particle = "tank_moving_tracks_particle" keep_particle = no trigger_once = yes }
 		event = { time = 0 node="right_tracks" particle = "tank_moving_tracks_particle" keep_particle = no trigger_once = yes }
 		event = { trigger_once = yes sound = { soundeffect = "tank_engine_medium_move" } }
 	}
-	state = { name = "retreat" animation = "move" animation_blend_time = 0.3
+	state = { name = "retreat" animation = "ms98_x1" animation_blend_time = 0.3
 		event = { time = 0 node="right_exhaust" particle = "tank_exhaust_particle" keep_particle = no trigger_once = yes }
 		event = { time = 0 node="left_exhaust" particle = "tank_exhaust_particle" keep_particle = no trigger_once = yes }
 		event = { time = 0 node="left_tracks" particle = "tank_moving_tracks_particle" keep_particle = no trigger_once = yes }
 		event = { time = 0 node="right_tracks" particle = "tank_moving_tracks_particle" keep_particle = no trigger_once = yes }
 		event = { trigger_once = yes sound = { soundeffect = "tank_engine_medium_move" } }
 	}
-	state = { name = "attack" animation = "attack" animation_blend_time = 0.3
-		event = { time = 0 node="barrel" particle = "light_tank_attack_barrel_particle" keep_particle = yes sound = { soundeffect = medium_armour_fire } }
-		event = { time = 0 node="barrel" particle = "light_tank_attack_barrel_smoke_particle" keep_particle = yes }
+	state = { name = "attack" animation = "ms98_m1" animation_blend_time = 0.3 looping = no next_state = "attack" chance = 4
+		event = { time = 0.25 node = "left_exhaust" particle = "ms98_rev_particle" keep_particle = yes }
+		event = { time = 0.25 node = "right_exhaust" particle = "ms98_rev_particle" keep_particle = yes }
+		event = { time = 1.45 node = "barrel" particle = "ms98_gun_120_particle" keep_particle = yes light = "ms98_gun_light" sound = { soundeffect = ms98_tank_fire } }
+		event = { time = 1.45 node = "barrel" particle = "ms98_gun_120_l_particle" keep_particle = yes }
+		event = { time = 1.47 node = "root" particle = "ms98_gun_dust_particle" keep_particle = yes }
+		event = { time = 2.75 node = "root" particle = "ms98_era_a_particle" keep_particle = yes light = "ms98_gun_light" sound = { soundeffect = ms98_near_hit } }
+		event = { time = 4.40 node = "barrel" particle = "ms98_gun_120_particle" keep_particle = yes light = "ms98_gun_light" sound = { soundeffect = ms98_tank_fire } }
+		event = { time = 4.40 node = "barrel" particle = "ms98_gun_120_l_particle" keep_particle = yes }
+		event = { time = 4.42 node = "root" particle = "ms98_gun_dust_particle" keep_particle = yes }
+		event = { time = 5.50 node = "root" particle = "ms98_near_b_particle" keep_particle = yes sound = { soundeffect = ms98_near_hit } }
 	}
-	state = { name = "defend" animation = "attack" animation_blend_time = 0.3
-		event = { time = 0 node="barrel" particle = "light_tank_attack_barrel_particle" keep_particle = yes sound = { soundeffect = medium_armour_fire } }
-		event = { time = 0 node="barrel" particle = "light_tank_attack_barrel_smoke_particle" keep_particle = yes }
+	state = { name = "attack" animation = "ms98_m2" animation_blend_time = 0.3 looping = no next_state = "attack" chance = 3
+		event = { time = 0.30 node = "left_exhaust" particle = "ms98_rev_particle" keep_particle = yes }
+		event = { time = 0.30 node = "right_exhaust" particle = "ms98_rev_particle" keep_particle = yes }
+		event = { time = 0.45 node = "left_tracks" particle = "ms98_track_particle" keep_particle = yes }
+		event = { time = 0.45 node = "right_tracks" particle = "ms98_track_particle" keep_particle = yes }
+		event = { time = 2.55 node = "barrel" particle = "ms98_gun_120_particle" keep_particle = yes light = "ms98_gun_light" sound = { soundeffect = ms98_tank_fire } }
+		event = { time = 2.55 node = "barrel" particle = "ms98_gun_120_l_particle" keep_particle = yes }
+		event = { time = 2.57 node = "root" particle = "ms98_gun_dust_particle" keep_particle = yes }
+		event = { time = 3.30 node = "left_exhaust" particle = "ms98_rev_particle" keep_particle = yes }
+		event = { time = 3.30 node = "right_exhaust" particle = "ms98_rev_particle" keep_particle = yes }
+		event = { time = 3.50 node = "left_tracks" particle = "ms98_track_particle" keep_particle = yes }
+		event = { time = 3.50 node = "right_tracks" particle = "ms98_track_particle" keep_particle = yes }
+		event = { time = 4.20 node = "root" particle = "ms98_ping_b_particle" keep_particle = yes sound = { soundeffect = ms98_ping } }
+		event = { time = 6.00 node = "barrel" particle = "ms98_gun_120_particle" keep_particle = yes light = "ms98_gun_light" sound = { soundeffect = ms98_tank_fire } }
+		event = { time = 6.00 node = "barrel" particle = "ms98_gun_120_l_particle" keep_particle = yes }
+		event = { time = 6.02 node = "root" particle = "ms98_gun_dust_particle" keep_particle = yes }
+		event = { time = 6.90 node = "barrel" particle = "ms98_coax_r_particle" keep_particle = yes sound = { soundeffect = ms98_coax } }
 	}
-	state = { name = "support_attack" animation = "attack" animation_blend_time = 0.3
-		event = { time = 0 node="barrel" particle = "light_tank_attack_barrel_particle" keep_particle = yes sound = { soundeffect = medium_armour_fire } }
-		event = { time = 0 node="barrel" particle = "light_tank_attack_barrel_smoke_particle" keep_particle = yes }
+	state = { name = "attack" animation = "ms98_m3" animation_blend_time = 0.3 looping = no next_state = "attack" chance = 3
+		event = { time = 0.20 node = "left_exhaust" particle = "ms98_rev_particle" keep_particle = yes }
+		event = { time = 0.20 node = "right_exhaust" particle = "ms98_rev_particle" keep_particle = yes }
+		event = { time = 0.35 node = "left_tracks" particle = "ms98_track_particle" keep_particle = yes }
+		event = { time = 0.35 node = "right_tracks" particle = "ms98_track_particle" keep_particle = yes }
+		event = { time = 1.00 node = "barrel" particle = "ms98_coax_r_particle" keep_particle = yes sound = { soundeffect = ms98_coax } }
+		event = { time = 2.45 node = "barrel" particle = "ms98_gun_120_particle" keep_particle = yes light = "ms98_gun_light" sound = { soundeffect = ms98_tank_fire } }
+		event = { time = 2.45 node = "barrel" particle = "ms98_gun_120_l_particle" keep_particle = yes }
+		event = { time = 2.47 node = "root" particle = "ms98_gd_m3_1_particle" keep_particle = yes }
+		event = { time = 2.60 node = "left_tracks" particle = "ms98_track_particle" keep_particle = yes }
+		event = { time = 2.60 node = "right_tracks" particle = "ms98_track_particle" keep_particle = yes }
+		event = { time = 3.50 node = "root" particle = "ms98_near_a_particle" keep_particle = yes sound = { soundeffect = ms98_near_hit } }
+		event = { time = 5.20 node = "barrel" particle = "ms98_gun_120_particle" keep_particle = yes light = "ms98_gun_light" sound = { soundeffect = ms98_tank_fire } }
+		event = { time = 5.20 node = "barrel" particle = "ms98_gun_120_l_particle" keep_particle = yes }
+		event = { time = 5.22 node = "root" particle = "ms98_gd_m3_2_particle" keep_particle = yes }
+		event = { time = 6.30 node = "left_exhaust" particle = "ms98_rev_particle" keep_particle = yes }
+		event = { time = 6.30 node = "right_exhaust" particle = "ms98_rev_particle" keep_particle = yes }
+		event = { time = 6.50 node = "left_tracks" particle = "ms98_track_particle" keep_particle = yes }
+		event = { time = 6.50 node = "right_tracks" particle = "ms98_track_particle" keep_particle = yes }
+		event = { time = 7.60 node = "root" particle = "ms98_near_c_particle" keep_particle = yes sound = { soundeffect = ms98_near_hit } }
+	}
+	state = { name = "attack" animation = "ms98_m4" animation_blend_time = 0.3 looping = no next_state = "attack" chance = 2
+		event = { time = 0.80 node = "barrel" particle = "ms98_coax_r_particle" keep_particle = yes sound = { soundeffect = ms98_coax } }
+		event = { time = 1.90 node = "barrel" particle = "ms98_coax_r_particle" keep_particle = yes sound = { soundeffect = ms98_coax } }
+		event = { time = 2.20 node = "root" particle = "ms98_walk_a_particle" keep_particle = yes }
+		event = { time = 2.90 node = "barrel" particle = "ms98_coax_r_particle" keep_particle = yes sound = { soundeffect = ms98_coax } }
+	}
+	state = { name = "defend" animation = "ms98_m5" animation_blend_time = 0.3 looping = no next_state = "defend" chance = 4
+		event = { time = 0.60 node = "root" particle = "ms98_era_b_particle" keep_particle = yes light = "ms98_gun_light" sound = { soundeffect = ms98_near_hit } }
+		event = { time = 1.00 node = "left_exhaust" particle = "ms98_rev_particle" keep_particle = yes }
+		event = { time = 1.00 node = "right_exhaust" particle = "ms98_rev_particle" keep_particle = yes }
+		event = { time = 1.90 node = "barrel" particle = "ms98_gun_120_particle" keep_particle = yes light = "ms98_gun_light" sound = { soundeffect = ms98_tank_fire } }
+		event = { time = 1.90 node = "barrel" particle = "ms98_gun_120_l_particle" keep_particle = yes }
+		event = { time = 1.92 node = "root" particle = "ms98_gun_dust_particle" keep_particle = yes }
+		event = { time = 3.70 node = "root" particle = "ms98_near_c_particle" keep_particle = yes sound = { soundeffect = ms98_near_hit } }
+		event = { time = 5.00 node = "barrel" particle = "ms98_gun_120_particle" keep_particle = yes light = "ms98_gun_light" sound = { soundeffect = ms98_tank_fire } }
+		event = { time = 5.00 node = "barrel" particle = "ms98_gun_120_l_particle" keep_particle = yes }
+		event = { time = 5.02 node = "root" particle = "ms98_gun_dust_particle" keep_particle = yes }
+		event = { time = 6.00 node = "barrel" particle = "ms98_coax_r_particle" keep_particle = yes sound = { soundeffect = ms98_coax } }
+	}
+	state = { name = "defend" animation = "ms98_m6" animation_blend_time = 0.3 looping = no next_state = "defend" chance = 3
+		event = { time = 0.45 node = "root" particle = "ms98_ping_a_particle" keep_particle = yes sound = { soundeffect = ms98_ping } }
+		event = { time = 0.70 node = "root" particle = "ms98_screen_particle" keep_particle = yes sound = { soundeffect = ms98_smoke_pop } }
+		event = { time = 0.90 node = "left_exhaust" particle = "ms98_rev_particle" keep_particle = yes }
+		event = { time = 0.90 node = "right_exhaust" particle = "ms98_rev_particle" keep_particle = yes }
+		event = { time = 1.20 node = "left_tracks" particle = "ms98_track_particle" keep_particle = yes }
+		event = { time = 1.20 node = "right_tracks" particle = "ms98_track_particle" keep_particle = yes }
+		event = { time = 2.10 node = "root" particle = "ms98_near_a_particle" keep_particle = yes sound = { soundeffect = ms98_near_hit } }
+		event = { time = 6.20 node = "barrel" particle = "ms98_gun_120_particle" keep_particle = yes light = "ms98_gun_light" sound = { soundeffect = ms98_tank_fire } }
+		event = { time = 6.20 node = "barrel" particle = "ms98_gun_120_l_particle" keep_particle = yes }
+		event = { time = 6.22 node = "root" particle = "ms98_gd_m6_1_particle" keep_particle = yes }
+		event = { time = 8.10 node = "left_tracks" particle = "ms98_track_particle" keep_particle = yes }
+		event = { time = 8.10 node = "right_tracks" particle = "ms98_track_particle" keep_particle = yes }
+	}
+	state = { name = "support_attack" animation = "ms98_m7" animation_blend_time = 0.3 looping = no next_state = "support_attack" chance = 3
+		event = { time = 0.30 node = "left_exhaust" particle = "ms98_rev_particle" keep_particle = yes }
+		event = { time = 0.30 node = "right_exhaust" particle = "ms98_rev_particle" keep_particle = yes }
+		event = { time = 2.00 node = "barrel" particle = "ms98_gun_120_particle" keep_particle = yes light = "ms98_gun_light" sound = { soundeffect = ms98_tank_fire } }
+		event = { time = 2.00 node = "barrel" particle = "ms98_gun_120_l_particle" keep_particle = yes }
+		event = { time = 2.02 node = "root" particle = "ms98_gun_dust_particle" keep_particle = yes }
+	}
+	state = { name = "support_attack" animation = "ms98_m8" animation_blend_time = 0.3 looping = no next_state = "support_attack" chance = 1
+		event = { time = 0.90 node = "barrel" particle = "ms98_coax_r_particle" keep_particle = yes sound = { soundeffect = ms98_coax } }
+		event = { time = 2.00 node = "barrel" particle = "ms98_coax_r_particle" keep_particle = yes sound = { soundeffect = ms98_coax } }
+	}
+	state = { name = "death" animation = "ms98_mf" animation_blend_time = 0.1 looping = no chance = 1
+		event = { time = 0.12 node = "root" particle = "ms98_era_b_particle" keep_particle = yes light = "ms98_gun_light" sound = { soundeffect = ms98_near_hit } }
+		event = { time = 0.55 node = "root" particle = "ms98_bustle_particle" keep_particle = yes sound = { soundeffect = ms98_brew_up } }
+		event = { time = 1.30 node = "root" particle = "ms98_wreck_particle" keep_particle = yes }
 	}
 	state = { name = "training" animation = "idle" animation_blend_time = 0.3
 		event = { time = 0 node="left_exhaust" particle = "tank_exhaust_particle" keep_particle = no trigger_once = yes }
@@ -228,31 +620,119 @@ entity = {
 	pdxmesh = "ms98_nato_ariete_mesh"
 	default_state = "idle"
 	state = { name = "idle" animation = "idle" animation_blend_time = 0.3 }
-	state = { name = "move" animation = "move" animation_blend_time = 0.3
+	state = { name = "move" animation = "ms98_x1" animation_blend_time = 0.3
 		event = { time = 0 node="right_exhaust" particle = "tank_exhaust_particle" keep_particle = no trigger_once = yes }
 		event = { time = 0 node="left_exhaust" particle = "tank_exhaust_particle" keep_particle = no trigger_once = yes }
 		event = { time = 0 node="left_tracks" particle = "tank_moving_tracks_particle" keep_particle = no trigger_once = yes }
 		event = { time = 0 node="right_tracks" particle = "tank_moving_tracks_particle" keep_particle = no trigger_once = yes }
 		event = { trigger_once = yes sound = { soundeffect = "tank_engine_medium_move" } }
 	}
-	state = { name = "retreat" animation = "move" animation_blend_time = 0.3
+	state = { name = "retreat" animation = "ms98_x1" animation_blend_time = 0.3
 		event = { time = 0 node="right_exhaust" particle = "tank_exhaust_particle" keep_particle = no trigger_once = yes }
 		event = { time = 0 node="left_exhaust" particle = "tank_exhaust_particle" keep_particle = no trigger_once = yes }
 		event = { time = 0 node="left_tracks" particle = "tank_moving_tracks_particle" keep_particle = no trigger_once = yes }
 		event = { time = 0 node="right_tracks" particle = "tank_moving_tracks_particle" keep_particle = no trigger_once = yes }
 		event = { trigger_once = yes sound = { soundeffect = "tank_engine_medium_move" } }
 	}
-	state = { name = "attack" animation = "attack" animation_blend_time = 0.3
-		event = { time = 0 node="barrel" particle = "light_tank_attack_barrel_particle" keep_particle = yes sound = { soundeffect = medium_armour_fire } }
-		event = { time = 0 node="barrel" particle = "light_tank_attack_barrel_smoke_particle" keep_particle = yes }
+	state = { name = "attack" animation = "ms98_m1" animation_blend_time = 0.3 looping = no next_state = "attack" chance = 4
+		event = { time = 0.25 node = "left_exhaust" particle = "ms98_rev_particle" keep_particle = yes }
+		event = { time = 0.25 node = "right_exhaust" particle = "ms98_rev_particle" keep_particle = yes }
+		event = { time = 1.45 node = "barrel" particle = "ms98_gun_120_particle" keep_particle = yes light = "ms98_gun_light" sound = { soundeffect = ms98_tank_fire } }
+		event = { time = 1.45 node = "barrel" particle = "ms98_gun_120_l_particle" keep_particle = yes }
+		event = { time = 1.47 node = "root" particle = "ms98_gun_dust_particle" keep_particle = yes }
+		event = { time = 2.75 node = "root" particle = "ms98_era_a_particle" keep_particle = yes light = "ms98_gun_light" sound = { soundeffect = ms98_near_hit } }
+		event = { time = 4.40 node = "barrel" particle = "ms98_gun_120_particle" keep_particle = yes light = "ms98_gun_light" sound = { soundeffect = ms98_tank_fire } }
+		event = { time = 4.40 node = "barrel" particle = "ms98_gun_120_l_particle" keep_particle = yes }
+		event = { time = 4.42 node = "root" particle = "ms98_gun_dust_particle" keep_particle = yes }
+		event = { time = 5.50 node = "root" particle = "ms98_near_b_particle" keep_particle = yes sound = { soundeffect = ms98_near_hit } }
 	}
-	state = { name = "defend" animation = "attack" animation_blend_time = 0.3
-		event = { time = 0 node="barrel" particle = "light_tank_attack_barrel_particle" keep_particle = yes sound = { soundeffect = medium_armour_fire } }
-		event = { time = 0 node="barrel" particle = "light_tank_attack_barrel_smoke_particle" keep_particle = yes }
+	state = { name = "attack" animation = "ms98_m2" animation_blend_time = 0.3 looping = no next_state = "attack" chance = 3
+		event = { time = 0.30 node = "left_exhaust" particle = "ms98_rev_particle" keep_particle = yes }
+		event = { time = 0.30 node = "right_exhaust" particle = "ms98_rev_particle" keep_particle = yes }
+		event = { time = 0.45 node = "left_tracks" particle = "ms98_track_particle" keep_particle = yes }
+		event = { time = 0.45 node = "right_tracks" particle = "ms98_track_particle" keep_particle = yes }
+		event = { time = 2.55 node = "barrel" particle = "ms98_gun_120_particle" keep_particle = yes light = "ms98_gun_light" sound = { soundeffect = ms98_tank_fire } }
+		event = { time = 2.55 node = "barrel" particle = "ms98_gun_120_l_particle" keep_particle = yes }
+		event = { time = 2.57 node = "root" particle = "ms98_gun_dust_particle" keep_particle = yes }
+		event = { time = 3.30 node = "left_exhaust" particle = "ms98_rev_particle" keep_particle = yes }
+		event = { time = 3.30 node = "right_exhaust" particle = "ms98_rev_particle" keep_particle = yes }
+		event = { time = 3.50 node = "left_tracks" particle = "ms98_track_particle" keep_particle = yes }
+		event = { time = 3.50 node = "right_tracks" particle = "ms98_track_particle" keep_particle = yes }
+		event = { time = 4.20 node = "root" particle = "ms98_ping_b_particle" keep_particle = yes sound = { soundeffect = ms98_ping } }
+		event = { time = 6.00 node = "barrel" particle = "ms98_gun_120_particle" keep_particle = yes light = "ms98_gun_light" sound = { soundeffect = ms98_tank_fire } }
+		event = { time = 6.00 node = "barrel" particle = "ms98_gun_120_l_particle" keep_particle = yes }
+		event = { time = 6.02 node = "root" particle = "ms98_gun_dust_particle" keep_particle = yes }
+		event = { time = 6.90 node = "barrel" particle = "ms98_coax_r_particle" keep_particle = yes sound = { soundeffect = ms98_coax } }
 	}
-	state = { name = "support_attack" animation = "attack" animation_blend_time = 0.3
-		event = { time = 0 node="barrel" particle = "light_tank_attack_barrel_particle" keep_particle = yes sound = { soundeffect = medium_armour_fire } }
-		event = { time = 0 node="barrel" particle = "light_tank_attack_barrel_smoke_particle" keep_particle = yes }
+	state = { name = "attack" animation = "ms98_m3" animation_blend_time = 0.3 looping = no next_state = "attack" chance = 3
+		event = { time = 0.20 node = "left_exhaust" particle = "ms98_rev_particle" keep_particle = yes }
+		event = { time = 0.20 node = "right_exhaust" particle = "ms98_rev_particle" keep_particle = yes }
+		event = { time = 0.35 node = "left_tracks" particle = "ms98_track_particle" keep_particle = yes }
+		event = { time = 0.35 node = "right_tracks" particle = "ms98_track_particle" keep_particle = yes }
+		event = { time = 1.00 node = "barrel" particle = "ms98_coax_r_particle" keep_particle = yes sound = { soundeffect = ms98_coax } }
+		event = { time = 2.45 node = "barrel" particle = "ms98_gun_120_particle" keep_particle = yes light = "ms98_gun_light" sound = { soundeffect = ms98_tank_fire } }
+		event = { time = 2.45 node = "barrel" particle = "ms98_gun_120_l_particle" keep_particle = yes }
+		event = { time = 2.47 node = "root" particle = "ms98_gd_m3_1_particle" keep_particle = yes }
+		event = { time = 2.60 node = "left_tracks" particle = "ms98_track_particle" keep_particle = yes }
+		event = { time = 2.60 node = "right_tracks" particle = "ms98_track_particle" keep_particle = yes }
+		event = { time = 3.50 node = "root" particle = "ms98_near_a_particle" keep_particle = yes sound = { soundeffect = ms98_near_hit } }
+		event = { time = 5.20 node = "barrel" particle = "ms98_gun_120_particle" keep_particle = yes light = "ms98_gun_light" sound = { soundeffect = ms98_tank_fire } }
+		event = { time = 5.20 node = "barrel" particle = "ms98_gun_120_l_particle" keep_particle = yes }
+		event = { time = 5.22 node = "root" particle = "ms98_gd_m3_2_particle" keep_particle = yes }
+		event = { time = 6.30 node = "left_exhaust" particle = "ms98_rev_particle" keep_particle = yes }
+		event = { time = 6.30 node = "right_exhaust" particle = "ms98_rev_particle" keep_particle = yes }
+		event = { time = 6.50 node = "left_tracks" particle = "ms98_track_particle" keep_particle = yes }
+		event = { time = 6.50 node = "right_tracks" particle = "ms98_track_particle" keep_particle = yes }
+		event = { time = 7.60 node = "root" particle = "ms98_near_c_particle" keep_particle = yes sound = { soundeffect = ms98_near_hit } }
+	}
+	state = { name = "attack" animation = "ms98_m4" animation_blend_time = 0.3 looping = no next_state = "attack" chance = 2
+		event = { time = 0.80 node = "barrel" particle = "ms98_coax_r_particle" keep_particle = yes sound = { soundeffect = ms98_coax } }
+		event = { time = 1.90 node = "barrel" particle = "ms98_coax_r_particle" keep_particle = yes sound = { soundeffect = ms98_coax } }
+		event = { time = 2.20 node = "root" particle = "ms98_walk_a_particle" keep_particle = yes }
+		event = { time = 2.90 node = "barrel" particle = "ms98_coax_r_particle" keep_particle = yes sound = { soundeffect = ms98_coax } }
+	}
+	state = { name = "defend" animation = "ms98_m5" animation_blend_time = 0.3 looping = no next_state = "defend" chance = 4
+		event = { time = 0.60 node = "root" particle = "ms98_era_b_particle" keep_particle = yes light = "ms98_gun_light" sound = { soundeffect = ms98_near_hit } }
+		event = { time = 1.00 node = "left_exhaust" particle = "ms98_rev_particle" keep_particle = yes }
+		event = { time = 1.00 node = "right_exhaust" particle = "ms98_rev_particle" keep_particle = yes }
+		event = { time = 1.90 node = "barrel" particle = "ms98_gun_120_particle" keep_particle = yes light = "ms98_gun_light" sound = { soundeffect = ms98_tank_fire } }
+		event = { time = 1.90 node = "barrel" particle = "ms98_gun_120_l_particle" keep_particle = yes }
+		event = { time = 1.92 node = "root" particle = "ms98_gun_dust_particle" keep_particle = yes }
+		event = { time = 3.70 node = "root" particle = "ms98_near_c_particle" keep_particle = yes sound = { soundeffect = ms98_near_hit } }
+		event = { time = 5.00 node = "barrel" particle = "ms98_gun_120_particle" keep_particle = yes light = "ms98_gun_light" sound = { soundeffect = ms98_tank_fire } }
+		event = { time = 5.00 node = "barrel" particle = "ms98_gun_120_l_particle" keep_particle = yes }
+		event = { time = 5.02 node = "root" particle = "ms98_gun_dust_particle" keep_particle = yes }
+		event = { time = 6.00 node = "barrel" particle = "ms98_coax_r_particle" keep_particle = yes sound = { soundeffect = ms98_coax } }
+	}
+	state = { name = "defend" animation = "ms98_m6" animation_blend_time = 0.3 looping = no next_state = "defend" chance = 3
+		event = { time = 0.45 node = "root" particle = "ms98_ping_a_particle" keep_particle = yes sound = { soundeffect = ms98_ping } }
+		event = { time = 0.70 node = "root" particle = "ms98_screen_particle" keep_particle = yes sound = { soundeffect = ms98_smoke_pop } }
+		event = { time = 0.90 node = "left_exhaust" particle = "ms98_rev_particle" keep_particle = yes }
+		event = { time = 0.90 node = "right_exhaust" particle = "ms98_rev_particle" keep_particle = yes }
+		event = { time = 1.20 node = "left_tracks" particle = "ms98_track_particle" keep_particle = yes }
+		event = { time = 1.20 node = "right_tracks" particle = "ms98_track_particle" keep_particle = yes }
+		event = { time = 2.10 node = "root" particle = "ms98_near_a_particle" keep_particle = yes sound = { soundeffect = ms98_near_hit } }
+		event = { time = 6.20 node = "barrel" particle = "ms98_gun_120_particle" keep_particle = yes light = "ms98_gun_light" sound = { soundeffect = ms98_tank_fire } }
+		event = { time = 6.20 node = "barrel" particle = "ms98_gun_120_l_particle" keep_particle = yes }
+		event = { time = 6.22 node = "root" particle = "ms98_gd_m6_1_particle" keep_particle = yes }
+		event = { time = 8.10 node = "left_tracks" particle = "ms98_track_particle" keep_particle = yes }
+		event = { time = 8.10 node = "right_tracks" particle = "ms98_track_particle" keep_particle = yes }
+	}
+	state = { name = "support_attack" animation = "ms98_m7" animation_blend_time = 0.3 looping = no next_state = "support_attack" chance = 3
+		event = { time = 0.30 node = "left_exhaust" particle = "ms98_rev_particle" keep_particle = yes }
+		event = { time = 0.30 node = "right_exhaust" particle = "ms98_rev_particle" keep_particle = yes }
+		event = { time = 2.00 node = "barrel" particle = "ms98_gun_120_particle" keep_particle = yes light = "ms98_gun_light" sound = { soundeffect = ms98_tank_fire } }
+		event = { time = 2.00 node = "barrel" particle = "ms98_gun_120_l_particle" keep_particle = yes }
+		event = { time = 2.02 node = "root" particle = "ms98_gun_dust_particle" keep_particle = yes }
+	}
+	state = { name = "support_attack" animation = "ms98_m8" animation_blend_time = 0.3 looping = no next_state = "support_attack" chance = 1
+		event = { time = 0.90 node = "barrel" particle = "ms98_coax_r_particle" keep_particle = yes sound = { soundeffect = ms98_coax } }
+		event = { time = 2.00 node = "barrel" particle = "ms98_coax_r_particle" keep_particle = yes sound = { soundeffect = ms98_coax } }
+	}
+	state = { name = "death" animation = "ms98_mf" animation_blend_time = 0.1 looping = no chance = 1
+		event = { time = 0.12 node = "root" particle = "ms98_era_b_particle" keep_particle = yes light = "ms98_gun_light" sound = { soundeffect = ms98_near_hit } }
+		event = { time = 0.55 node = "root" particle = "ms98_bustle_particle" keep_particle = yes sound = { soundeffect = ms98_brew_up } }
+		event = { time = 1.30 node = "root" particle = "ms98_wreck_particle" keep_particle = yes }
 	}
 	state = { name = "training" animation = "idle" animation_blend_time = 0.3
 		event = { time = 0 node="left_exhaust" particle = "tank_exhaust_particle" keep_particle = no trigger_once = yes }
@@ -265,31 +745,123 @@ entity = {
 	pdxmesh = "ms98_nato_puma_mesh"
 	default_state = "idle"
 	state = { name = "idle" animation = "idle" animation_blend_time = 0.3 }
-	state = { name = "move" animation = "move" animation_blend_time = 0.3
+	state = { name = "move" animation = "ms98_x1" animation_blend_time = 0.3
 		event = { time = 0 node="right_exhaust" particle = "tank_exhaust_particle" keep_particle = no trigger_once = yes }
 		event = { time = 0 node="left_exhaust" particle = "tank_exhaust_particle" keep_particle = no trigger_once = yes }
 		event = { time = 0 node="left_tracks" particle = "tank_moving_tracks_particle" keep_particle = no trigger_once = yes }
 		event = { time = 0 node="right_tracks" particle = "tank_moving_tracks_particle" keep_particle = no trigger_once = yes }
 		event = { trigger_once = yes sound = { soundeffect = "tank_engine_medium_move" } }
 	}
-	state = { name = "retreat" animation = "move" animation_blend_time = 0.3
+	state = { name = "retreat" animation = "ms98_x1" animation_blend_time = 0.3
 		event = { time = 0 node="right_exhaust" particle = "tank_exhaust_particle" keep_particle = no trigger_once = yes }
 		event = { time = 0 node="left_exhaust" particle = "tank_exhaust_particle" keep_particle = no trigger_once = yes }
 		event = { time = 0 node="left_tracks" particle = "tank_moving_tracks_particle" keep_particle = no trigger_once = yes }
 		event = { time = 0 node="right_tracks" particle = "tank_moving_tracks_particle" keep_particle = no trigger_once = yes }
 		event = { trigger_once = yes sound = { soundeffect = "tank_engine_medium_move" } }
 	}
-	state = { name = "attack" animation = "attack" animation_blend_time = 0.3
-		event = { time = 0 node="barrel" particle = "light_tank_attack_barrel_particle" keep_particle = yes sound = { soundeffect = medium_armour_fire } }
-		event = { time = 0 node="barrel" particle = "light_tank_attack_barrel_smoke_particle" keep_particle = yes }
+	state = { name = "attack" animation = "ms98_i1" animation_blend_time = 0.3 looping = no next_state = "attack" chance = 4
+		event = { time = 1.00 node = "barrel" particle = "ms98_auto_r_particle" keep_particle = yes light = "mg_muzzle_flash" sound = { soundeffect = ms98_autocannon } }
+		event = { time = 1.00 node = "barrel" particle = "ms98_auto_r_l_particle" keep_particle = yes }
+		event = { time = 1.20 node = "barrel" particle = "ms98_auto_r_particle" keep_particle = yes light = "mg_muzzle_flash" }
+		event = { time = 1.20 node = "barrel" particle = "ms98_auto_r_l_particle" keep_particle = yes }
+		event = { time = 1.40 node = "barrel" particle = "ms98_auto_r_particle" keep_particle = yes light = "mg_muzzle_flash" }
+		event = { time = 1.40 node = "barrel" particle = "ms98_auto_r_l_particle" keep_particle = yes }
+		event = { time = 1.60 node = "barrel" particle = "ms98_auto_r_particle" keep_particle = yes light = "mg_muzzle_flash" }
+		event = { time = 1.60 node = "barrel" particle = "ms98_auto_r_l_particle" keep_particle = yes }
+		event = { time = 2.10 node = "root" particle = "ms98_walk_a_particle" keep_particle = yes }
+		event = { time = 2.70 node = "barrel" particle = "ms98_auto_r_particle" keep_particle = yes light = "mg_muzzle_flash" sound = { soundeffect = ms98_autocannon } }
+		event = { time = 2.70 node = "barrel" particle = "ms98_auto_r_l_particle" keep_particle = yes }
+		event = { time = 2.90 node = "barrel" particle = "ms98_auto_r_particle" keep_particle = yes light = "mg_muzzle_flash" }
+		event = { time = 2.90 node = "barrel" particle = "ms98_auto_r_l_particle" keep_particle = yes }
+		event = { time = 3.10 node = "barrel" particle = "ms98_auto_r_particle" keep_particle = yes light = "mg_muzzle_flash" }
+		event = { time = 3.10 node = "barrel" particle = "ms98_auto_r_l_particle" keep_particle = yes }
+		event = { time = 3.30 node = "barrel" particle = "ms98_auto_r_particle" keep_particle = yes light = "mg_muzzle_flash" }
+		event = { time = 3.30 node = "barrel" particle = "ms98_auto_r_l_particle" keep_particle = yes }
+		event = { time = 3.50 node = "barrel" particle = "ms98_auto_r_particle" keep_particle = yes light = "mg_muzzle_flash" }
+		event = { time = 3.50 node = "barrel" particle = "ms98_auto_r_l_particle" keep_particle = yes }
 	}
-	state = { name = "defend" animation = "attack" animation_blend_time = 0.3
-		event = { time = 0 node="barrel" particle = "light_tank_attack_barrel_particle" keep_particle = yes sound = { soundeffect = medium_armour_fire } }
-		event = { time = 0 node="barrel" particle = "light_tank_attack_barrel_smoke_particle" keep_particle = yes }
+	state = { name = "attack" animation = "ms98_i2" animation_blend_time = 0.3 looping = no next_state = "attack" chance = 3
+		event = { time = 0.15 node = "left_exhaust" particle = "ms98_rev_particle" keep_particle = yes }
+		event = { time = 0.15 node = "right_exhaust" particle = "ms98_rev_particle" keep_particle = yes }
+		event = { time = 0.30 node = "left_tracks" particle = "ms98_track_particle" keep_particle = yes }
+		event = { time = 0.30 node = "right_tracks" particle = "ms98_track_particle" keep_particle = yes }
+		event = { time = 2.20 node = "barrel" particle = "ms98_auto_r_particle" keep_particle = yes light = "mg_muzzle_flash" sound = { soundeffect = ms98_autocannon } }
+		event = { time = 2.20 node = "barrel" particle = "ms98_auto_r_l_particle" keep_particle = yes }
+		event = { time = 2.40 node = "barrel" particle = "ms98_auto_r_particle" keep_particle = yes light = "mg_muzzle_flash" }
+		event = { time = 2.40 node = "barrel" particle = "ms98_auto_r_l_particle" keep_particle = yes }
+		event = { time = 2.60 node = "barrel" particle = "ms98_auto_r_particle" keep_particle = yes light = "mg_muzzle_flash" }
+		event = { time = 2.60 node = "barrel" particle = "ms98_auto_r_l_particle" keep_particle = yes }
+		event = { time = 2.80 node = "barrel" particle = "ms98_auto_r_particle" keep_particle = yes light = "mg_muzzle_flash" }
+		event = { time = 2.80 node = "barrel" particle = "ms98_auto_r_l_particle" keep_particle = yes }
+		event = { time = 3.60 node = "barrel" particle = "ms98_auto_r_particle" keep_particle = yes light = "mg_muzzle_flash" sound = { soundeffect = ms98_autocannon } }
+		event = { time = 3.60 node = "barrel" particle = "ms98_auto_r_l_particle" keep_particle = yes }
+		event = { time = 3.80 node = "barrel" particle = "ms98_auto_r_particle" keep_particle = yes light = "mg_muzzle_flash" }
+		event = { time = 3.80 node = "barrel" particle = "ms98_auto_r_l_particle" keep_particle = yes }
+		event = { time = 4.00 node = "barrel" particle = "ms98_auto_r_particle" keep_particle = yes light = "mg_muzzle_flash" }
+		event = { time = 4.00 node = "barrel" particle = "ms98_auto_r_l_particle" keep_particle = yes }
+		event = { time = 4.20 node = "barrel" particle = "ms98_auto_r_particle" keep_particle = yes light = "mg_muzzle_flash" }
+		event = { time = 4.20 node = "barrel" particle = "ms98_auto_r_l_particle" keep_particle = yes }
+		event = { time = 5.00 node = "root" particle = "ms98_near_a_particle" keep_particle = yes sound = { soundeffect = ms98_near_hit } }
 	}
-	state = { name = "support_attack" animation = "attack" animation_blend_time = 0.3
-		event = { time = 0 node="barrel" particle = "light_tank_attack_barrel_particle" keep_particle = yes sound = { soundeffect = medium_armour_fire } }
-		event = { time = 0 node="barrel" particle = "light_tank_attack_barrel_smoke_particle" keep_particle = yes }
+	state = { name = "attack" animation = "ms98_i3" animation_blend_time = 0.3 looping = no next_state = "attack" chance = 1
+		event = { time = 1.80 node = "barrel" particle = "ms98_atgm_particle" keep_particle = yes sound = { soundeffect = ms98_missile_launch } }
+		event = { time = 1.80 node = "barrel" particle = "ms98_atgm_l_particle" keep_particle = yes }
+		event = { time = 4.00 node = "barrel" particle = "ms98_coax_r_particle" keep_particle = yes sound = { soundeffect = ms98_coax } }
+	}
+	state = { name = "defend" animation = "ms98_i4" animation_blend_time = 0.3 looping = no next_state = "defend" chance = 4
+		event = { time = 0.60 node = "root" particle = "ms98_ping_a_particle" keep_particle = yes sound = { soundeffect = ms98_ping } }
+		event = { time = 1.20 node = "barrel" particle = "ms98_auto_r_particle" keep_particle = yes light = "mg_muzzle_flash" sound = { soundeffect = ms98_autocannon } }
+		event = { time = 1.20 node = "barrel" particle = "ms98_auto_r_l_particle" keep_particle = yes }
+		event = { time = 1.40 node = "barrel" particle = "ms98_auto_r_particle" keep_particle = yes light = "mg_muzzle_flash" }
+		event = { time = 1.40 node = "barrel" particle = "ms98_auto_r_l_particle" keep_particle = yes }
+		event = { time = 1.60 node = "barrel" particle = "ms98_auto_r_particle" keep_particle = yes light = "mg_muzzle_flash" }
+		event = { time = 1.60 node = "barrel" particle = "ms98_auto_r_l_particle" keep_particle = yes }
+		event = { time = 1.80 node = "barrel" particle = "ms98_auto_r_particle" keep_particle = yes light = "mg_muzzle_flash" }
+		event = { time = 1.80 node = "barrel" particle = "ms98_auto_r_l_particle" keep_particle = yes }
+		event = { time = 2.00 node = "barrel" particle = "ms98_auto_r_particle" keep_particle = yes light = "mg_muzzle_flash" }
+		event = { time = 2.00 node = "barrel" particle = "ms98_auto_r_l_particle" keep_particle = yes }
+		event = { time = 3.60 node = "barrel" particle = "ms98_auto_r_particle" keep_particle = yes light = "mg_muzzle_flash" sound = { soundeffect = ms98_autocannon } }
+		event = { time = 3.60 node = "barrel" particle = "ms98_auto_r_l_particle" keep_particle = yes }
+		event = { time = 3.80 node = "barrel" particle = "ms98_auto_r_particle" keep_particle = yes light = "mg_muzzle_flash" }
+		event = { time = 3.80 node = "barrel" particle = "ms98_auto_r_l_particle" keep_particle = yes }
+		event = { time = 4.00 node = "barrel" particle = "ms98_auto_r_particle" keep_particle = yes light = "mg_muzzle_flash" }
+		event = { time = 4.00 node = "barrel" particle = "ms98_auto_r_l_particle" keep_particle = yes }
+		event = { time = 4.20 node = "barrel" particle = "ms98_auto_r_particle" keep_particle = yes light = "mg_muzzle_flash" }
+		event = { time = 4.20 node = "barrel" particle = "ms98_auto_r_l_particle" keep_particle = yes }
+		event = { time = 4.60 node = "root" particle = "ms98_near_b_particle" keep_particle = yes sound = { soundeffect = ms98_near_hit } }
+	}
+	state = { name = "defend" animation = "ms98_i5" animation_blend_time = 0.3 looping = no next_state = "defend" chance = 1
+		event = { time = 0.50 node = "root" particle = "ms98_screen_particle" keep_particle = yes sound = { soundeffect = ms98_smoke_pop } }
+		event = { time = 1.20 node = "left_tracks" particle = "ms98_track_particle" keep_particle = yes }
+		event = { time = 1.20 node = "right_tracks" particle = "ms98_track_particle" keep_particle = yes }
+		event = { time = 1.90 node = "root" particle = "ms98_near_c_particle" keep_particle = yes sound = { soundeffect = ms98_near_hit } }
+		event = { time = 5.80 node = "barrel" particle = "ms98_auto_r_particle" keep_particle = yes light = "mg_muzzle_flash" sound = { soundeffect = ms98_autocannon } }
+		event = { time = 5.80 node = "barrel" particle = "ms98_auto_r_l_particle" keep_particle = yes }
+		event = { time = 6.00 node = "barrel" particle = "ms98_auto_r_particle" keep_particle = yes light = "mg_muzzle_flash" }
+		event = { time = 6.00 node = "barrel" particle = "ms98_auto_r_l_particle" keep_particle = yes }
+		event = { time = 6.20 node = "barrel" particle = "ms98_auto_r_particle" keep_particle = yes light = "mg_muzzle_flash" }
+		event = { time = 6.20 node = "barrel" particle = "ms98_auto_r_l_particle" keep_particle = yes }
+		event = { time = 6.40 node = "barrel" particle = "ms98_auto_r_particle" keep_particle = yes light = "mg_muzzle_flash" }
+		event = { time = 6.40 node = "barrel" particle = "ms98_auto_r_l_particle" keep_particle = yes }
+		event = { time = 6.60 node = "barrel" particle = "ms98_auto_r_particle" keep_particle = yes light = "mg_muzzle_flash" }
+		event = { time = 6.60 node = "barrel" particle = "ms98_auto_r_l_particle" keep_particle = yes }
+	}
+	state = { name = "support_attack" animation = "ms98_i6" animation_blend_time = 0.3 looping = no next_state = "support_attack" chance = 1
+		event = { time = 1.20 node = "barrel" particle = "ms98_auto_r_particle" keep_particle = yes light = "mg_muzzle_flash" sound = { soundeffect = ms98_autocannon } }
+		event = { time = 1.20 node = "barrel" particle = "ms98_auto_r_l_particle" keep_particle = yes }
+		event = { time = 1.40 node = "barrel" particle = "ms98_auto_r_particle" keep_particle = yes light = "mg_muzzle_flash" }
+		event = { time = 1.40 node = "barrel" particle = "ms98_auto_r_l_particle" keep_particle = yes }
+		event = { time = 1.60 node = "barrel" particle = "ms98_auto_r_particle" keep_particle = yes light = "mg_muzzle_flash" }
+		event = { time = 1.60 node = "barrel" particle = "ms98_auto_r_l_particle" keep_particle = yes }
+		event = { time = 1.80 node = "barrel" particle = "ms98_auto_r_particle" keep_particle = yes light = "mg_muzzle_flash" }
+		event = { time = 1.80 node = "barrel" particle = "ms98_auto_r_l_particle" keep_particle = yes }
+		event = { time = 2.00 node = "barrel" particle = "ms98_auto_r_particle" keep_particle = yes light = "mg_muzzle_flash" }
+		event = { time = 2.00 node = "barrel" particle = "ms98_auto_r_l_particle" keep_particle = yes }
+	}
+	state = { name = "death" animation = "ms98_if" animation_blend_time = 0.1 looping = no chance = 1
+		event = { time = 0.12 node = "root" particle = "ms98_era_b_particle" keep_particle = yes light = "ms98_gun_light" sound = { soundeffect = ms98_near_hit } }
+		event = { time = 0.55 node = "root" particle = "ms98_bustle_particle" keep_particle = yes sound = { soundeffect = ms98_brew_up } }
+		event = { time = 1.30 node = "root" particle = "ms98_wreck_particle" keep_particle = yes }
 	}
 	state = { name = "training" animation = "idle" animation_blend_time = 0.3
 		event = { time = 0 node="left_exhaust" particle = "tank_exhaust_particle" keep_particle = no trigger_once = yes }
@@ -302,31 +874,65 @@ entity = {
 	pdxmesh = "ms98_nato_m270_mesh"
 	default_state = "idle"
 	state = { name = "idle" animation = "idle" animation_blend_time = 0.3 }
-	state = { name = "move" animation = "move" animation_blend_time = 0.3
+	state = { name = "move" animation = "ms98_x1" animation_blend_time = 0.3
 		event = { time = 0 node="right_exhaust" particle = "tank_exhaust_particle" keep_particle = no trigger_once = yes }
 		event = { time = 0 node="left_exhaust" particle = "tank_exhaust_particle" keep_particle = no trigger_once = yes }
 		event = { time = 0 node="left_tracks" particle = "tank_moving_tracks_particle" keep_particle = no trigger_once = yes }
 		event = { time = 0 node="right_tracks" particle = "tank_moving_tracks_particle" keep_particle = no trigger_once = yes }
 		event = { trigger_once = yes sound = { soundeffect = "tank_engine_medium_move" } }
 	}
-	state = { name = "retreat" animation = "move" animation_blend_time = 0.3
+	state = { name = "retreat" animation = "ms98_x1" animation_blend_time = 0.3
 		event = { time = 0 node="right_exhaust" particle = "tank_exhaust_particle" keep_particle = no trigger_once = yes }
 		event = { time = 0 node="left_exhaust" particle = "tank_exhaust_particle" keep_particle = no trigger_once = yes }
 		event = { time = 0 node="left_tracks" particle = "tank_moving_tracks_particle" keep_particle = no trigger_once = yes }
 		event = { time = 0 node="right_tracks" particle = "tank_moving_tracks_particle" keep_particle = no trigger_once = yes }
 		event = { trigger_once = yes sound = { soundeffect = "tank_engine_medium_move" } }
 	}
-	state = { name = "attack" animation = "attack" animation_blend_time = 0.3
-		event = { time = 0 node="barrel" particle = "light_tank_attack_barrel_particle" keep_particle = yes sound = { soundeffect = medium_armour_fire } }
-		event = { time = 0 node="barrel" particle = "light_tank_attack_barrel_smoke_particle" keep_particle = yes }
+	state = { name = "attack" animation = "ms98_r1" animation_blend_time = 0.3 looping = no next_state = "attack" chance = 1
+		event = { time = 2.00 node = "barrel" particle = "ms98_mlrs_particle" keep_particle = yes light = "ms98_gun_light" sound = { soundeffect = ms98_rocket_go } }
+		event = { time = 2.00 node = "barrel" particle = "ms98_mlrs_l_particle" keep_particle = yes }
+		event = { time = 2.55 node = "barrel" particle = "ms98_mlrs_particle" keep_particle = yes light = "ms98_gun_light" }
+		event = { time = 2.55 node = "barrel" particle = "ms98_mlrs_l_particle" keep_particle = yes }
+		event = { time = 3.10 node = "barrel" particle = "ms98_mlrs_particle" keep_particle = yes light = "ms98_gun_light" sound = { soundeffect = ms98_rocket_go } }
+		event = { time = 3.10 node = "barrel" particle = "ms98_mlrs_l_particle" keep_particle = yes }
+		event = { time = 3.65 node = "barrel" particle = "ms98_mlrs_particle" keep_particle = yes light = "ms98_gun_light" }
+		event = { time = 3.65 node = "barrel" particle = "ms98_mlrs_l_particle" keep_particle = yes }
+		event = { time = 4.20 node = "barrel" particle = "ms98_mlrs_particle" keep_particle = yes light = "ms98_gun_light" sound = { soundeffect = ms98_rocket_go } }
+		event = { time = 4.20 node = "barrel" particle = "ms98_mlrs_l_particle" keep_particle = yes }
+		event = { time = 4.75 node = "barrel" particle = "ms98_mlrs_particle" keep_particle = yes light = "ms98_gun_light" }
+		event = { time = 4.75 node = "barrel" particle = "ms98_mlrs_l_particle" keep_particle = yes }
 	}
-	state = { name = "defend" animation = "attack" animation_blend_time = 0.3
-		event = { time = 0 node="barrel" particle = "light_tank_attack_barrel_particle" keep_particle = yes sound = { soundeffect = medium_armour_fire } }
-		event = { time = 0 node="barrel" particle = "light_tank_attack_barrel_smoke_particle" keep_particle = yes }
+	state = { name = "support_attack" animation = "ms98_r2" animation_blend_time = 0.3 looping = no next_state = "support_attack" chance = 1
+		event = { time = 2.20 node = "barrel" particle = "ms98_mlrs_particle" keep_particle = yes light = "ms98_gun_light" sound = { soundeffect = ms98_rocket_go } }
+		event = { time = 2.20 node = "barrel" particle = "ms98_mlrs_l_particle" keep_particle = yes }
+		event = { time = 2.75 node = "barrel" particle = "ms98_mlrs_particle" keep_particle = yes light = "ms98_gun_light" }
+		event = { time = 2.75 node = "barrel" particle = "ms98_mlrs_l_particle" keep_particle = yes }
+		event = { time = 3.30 node = "barrel" particle = "ms98_mlrs_particle" keep_particle = yes light = "ms98_gun_light" sound = { soundeffect = ms98_rocket_go } }
+		event = { time = 3.30 node = "barrel" particle = "ms98_mlrs_l_particle" keep_particle = yes }
+		event = { time = 3.85 node = "barrel" particle = "ms98_mlrs_particle" keep_particle = yes light = "ms98_gun_light" }
+		event = { time = 3.85 node = "barrel" particle = "ms98_mlrs_l_particle" keep_particle = yes }
+		event = { time = 4.40 node = "barrel" particle = "ms98_mlrs_particle" keep_particle = yes light = "ms98_gun_light" sound = { soundeffect = ms98_rocket_go } }
+		event = { time = 4.40 node = "barrel" particle = "ms98_mlrs_l_particle" keep_particle = yes }
+		event = { time = 4.95 node = "barrel" particle = "ms98_mlrs_particle" keep_particle = yes light = "ms98_gun_light" }
+		event = { time = 4.95 node = "barrel" particle = "ms98_mlrs_l_particle" keep_particle = yes }
+		event = { time = 5.50 node = "barrel" particle = "ms98_mlrs_particle" keep_particle = yes light = "ms98_gun_light" sound = { soundeffect = ms98_rocket_go } }
+		event = { time = 5.50 node = "barrel" particle = "ms98_mlrs_l_particle" keep_particle = yes }
+		event = { time = 6.05 node = "barrel" particle = "ms98_mlrs_particle" keep_particle = yes light = "ms98_gun_light" }
+		event = { time = 6.05 node = "barrel" particle = "ms98_mlrs_l_particle" keep_particle = yes }
 	}
-	state = { name = "support_attack" animation = "attack" animation_blend_time = 0.3
-		event = { time = 0 node="barrel" particle = "light_tank_attack_barrel_particle" keep_particle = yes sound = { soundeffect = medium_armour_fire } }
-		event = { time = 0 node="barrel" particle = "light_tank_attack_barrel_smoke_particle" keep_particle = yes }
+	state = { name = "defend" animation = "ms98_r3" animation_blend_time = 0.3 looping = no next_state = "defend" chance = 1
+		event = { time = 0.70 node = "root" particle = "ms98_near_b_particle" keep_particle = yes sound = { soundeffect = ms98_near_hit } }
+		event = { time = 1.80 node = "barrel" particle = "ms98_mlrs_particle" keep_particle = yes light = "ms98_gun_light" sound = { soundeffect = ms98_rocket_go } }
+		event = { time = 1.80 node = "barrel" particle = "ms98_mlrs_l_particle" keep_particle = yes }
+		event = { time = 2.35 node = "barrel" particle = "ms98_mlrs_particle" keep_particle = yes light = "ms98_gun_light" }
+		event = { time = 2.35 node = "barrel" particle = "ms98_mlrs_l_particle" keep_particle = yes }
+		event = { time = 2.90 node = "barrel" particle = "ms98_mlrs_particle" keep_particle = yes light = "ms98_gun_light" sound = { soundeffect = ms98_rocket_go } }
+		event = { time = 2.90 node = "barrel" particle = "ms98_mlrs_l_particle" keep_particle = yes }
+	}
+	state = { name = "death" animation = "ms98_rf" animation_blend_time = 0.1 looping = no chance = 1
+		event = { time = 0.12 node = "root" particle = "ms98_era_b_particle" keep_particle = yes light = "ms98_gun_light" sound = { soundeffect = ms98_near_hit } }
+		event = { time = 0.55 node = "root" particle = "ms98_bustle_particle" keep_particle = yes sound = { soundeffect = ms98_brew_up } }
+		event = { time = 1.30 node = "root" particle = "ms98_wreck_particle" keep_particle = yes }
 	}
 	state = { name = "training" animation = "idle" animation_blend_time = 0.3
 		event = { time = 0 node="left_exhaust" particle = "tank_exhaust_particle" keep_particle = no trigger_once = yes }
@@ -374,7 +980,7 @@ entity = {
 		event = { time = 0 node = "tip1" particle = "ms98_jet_vortex_0195_particle" keep_particle = no trigger_once = yes }
 		event = { time = 0 node = "tip2" particle = "ms98_jet_vortex_0195_particle" keep_particle = no trigger_once = yes }
 	}
-	state = { name = "idle" animation = "roll" animation_blend_time = 0.3 looping = no chance = 2
+	state = { name = "idle" animation = "roll" animation_blend_time = 0.3 looping = no chance = 1
 		event = { trigger_once = yes sound = { soundeffect = "ms98_afterburner" } }
 		event = { time = 0 node = "engine1" particle = "ms98_jet_ab_full_1008_particle" keep_particle = no trigger_once = yes }
 		event = { time = 0 node = "engine2" particle = "ms98_jet_ab_full_1008_particle" keep_particle = no trigger_once = yes }
@@ -387,6 +993,25 @@ entity = {
 	}
 	state = { name = "explode" animation = "idle"
 		event = { time = 0 particle = "ms98_crash_hit_particle" keep_particle = yes trigger_once = yes sound = { soundeffect = "ms98_bomb_hit" } }
+	}
+	state = { name = "dash" animation = "dash" animation_blend_time = 0.9
+		event = { trigger_once = yes sound = { soundeffect = "ms98_afterburner" } }
+		event = { time = 0 node = "engine1" particle = "ms98_jet_ab_full_1008_particle" keep_particle = no trigger_once = yes }
+		event = { time = 0 node = "engine2" particle = "ms98_jet_ab_full_1008_particle" keep_particle = no trigger_once = yes }
+		event = { time = 0 node = "engine1" particle = "ms98_jet_wake_0263_particle" keep_particle = no trigger_once = yes }
+		event = { time = 0 node = "engine2" particle = "ms98_jet_wake_0263_particle" keep_particle = no trigger_once = yes }
+		event = { time = 1 node = "cone" particle = "ms98_jet_boom_1110_particle" keep_particle = yes trigger_once = yes }
+		event = { time = 1 node = "cone" particle = "ms98_jet_mist_0217_particle" keep_particle = yes trigger_once = yes }
+		event = { time = 1.15 trigger_once = yes sound = { soundeffect = "ms98_sonic_boom" } }
+		event = { time = 1.28 trigger_once = yes sound = { soundeffect = "ms98_jet_pass" } }
+	}
+	state = { name = "turn" animation = "turn" animation_blend_time = 0.5
+		event = { trigger_once = yes sound = { soundeffect = "ms98_afterburner" } }
+		event = { time = 0 node = "engine1" particle = "ms98_jet_ab_full_1008_particle" keep_particle = no trigger_once = yes }
+		event = { time = 0 node = "engine2" particle = "ms98_jet_ab_full_1008_particle" keep_particle = no trigger_once = yes }
+		event = { time = 0 node = "tip1" particle = "ms98_jet_vortex_0195_particle" keep_particle = no trigger_once = yes }
+		event = { time = 0 node = "tip2" particle = "ms98_jet_vortex_0195_particle" keep_particle = no trigger_once = yes }
+		event = { time = 0 node = "cone" particle = "ms98_jet_pull_1110_particle" keep_particle = no trigger_once = yes }
 	}
 	scale = 0.195
 }
@@ -428,7 +1053,7 @@ entity = {
 		event = { time = 0 node = "tip1" particle = "ms98_jet_vortex_0183_particle" keep_particle = no trigger_once = yes }
 		event = { time = 0 node = "tip2" particle = "ms98_jet_vortex_0183_particle" keep_particle = no trigger_once = yes }
 	}
-	state = { name = "idle" animation = "roll" animation_blend_time = 0.3 looping = no chance = 2
+	state = { name = "idle" animation = "roll" animation_blend_time = 0.3 looping = no chance = 1
 		event = { trigger_once = yes sound = { soundeffect = "ms98_afterburner" } }
 		event = { time = 0 node = "engine1" particle = "ms98_jet_ab_full_0851_particle" keep_particle = no trigger_once = yes }
 		event = { time = 0 node = "engine2" particle = "ms98_jet_ab_full_0851_particle" keep_particle = no trigger_once = yes }
@@ -442,13 +1067,32 @@ entity = {
 	state = { name = "explode" animation = "idle"
 		event = { time = 0 particle = "ms98_crash_hit_particle" keep_particle = yes trigger_once = yes sound = { soundeffect = "ms98_bomb_hit" } }
 	}
+	state = { name = "dash" animation = "dash" animation_blend_time = 0.9
+		event = { trigger_once = yes sound = { soundeffect = "ms98_afterburner" } }
+		event = { time = 0 node = "engine1" particle = "ms98_jet_ab_full_0851_particle" keep_particle = no trigger_once = yes }
+		event = { time = 0 node = "engine2" particle = "ms98_jet_ab_full_0851_particle" keep_particle = no trigger_once = yes }
+		event = { time = 0 node = "engine1" particle = "ms98_jet_wake_0222_particle" keep_particle = no trigger_once = yes }
+		event = { time = 0 node = "engine2" particle = "ms98_jet_wake_0222_particle" keep_particle = no trigger_once = yes }
+		event = { time = 1 node = "cone" particle = "ms98_jet_boom_1045_particle" keep_particle = yes trigger_once = yes }
+		event = { time = 1 node = "cone" particle = "ms98_jet_mist_0204_particle" keep_particle = yes trigger_once = yes }
+		event = { time = 1.15 trigger_once = yes sound = { soundeffect = "ms98_sonic_boom" } }
+		event = { time = 1.28 trigger_once = yes sound = { soundeffect = "ms98_jet_pass" } }
+	}
+	state = { name = "turn" animation = "turn" animation_blend_time = 0.5
+		event = { trigger_once = yes sound = { soundeffect = "ms98_afterburner" } }
+		event = { time = 0 node = "engine1" particle = "ms98_jet_ab_full_0851_particle" keep_particle = no trigger_once = yes }
+		event = { time = 0 node = "engine2" particle = "ms98_jet_ab_full_0851_particle" keep_particle = no trigger_once = yes }
+		event = { time = 0 node = "tip1" particle = "ms98_jet_vortex_0183_particle" keep_particle = no trigger_once = yes }
+		event = { time = 0 node = "tip2" particle = "ms98_jet_vortex_0183_particle" keep_particle = no trigger_once = yes }
+		event = { time = 0 node = "cone" particle = "ms98_jet_pull_1045_particle" keep_particle = no trigger_once = yes }
+	}
 	scale = 0.195
 }
 entity = {
 	name = "ms98_nato_f14d_entity"
 	pdxmesh = "ms98_nato_f14d_mesh"
 	default_state = "idle"
-	state = { name = "fire" animation = "idle"
+	state = { name = "fire" animation = "turn" animation_blend_time = 0.5
 		event = { time = 0 node = "gun1" particle = "plane_mg_muzzle_particle" keep_particle = yes sound = { soundeffect = "airplane_ger_jet_fire" } }
 		event = { time = 0 node = "gun2" particle = "plane_mg_muzzle_particle" keep_particle = yes }
 		event = { time = 0 node = "engine1" particle = "ms98_jet_ab_full_1030_particle" keep_particle = no trigger_once = yes }
@@ -456,12 +1100,12 @@ entity = {
 		event = { time = 0 node = "tip1" particle = "ms98_jet_vortex_0190_particle" keep_particle = no trigger_once = yes }
 		event = { time = 0 node = "tip2" particle = "ms98_jet_vortex_0190_particle" keep_particle = no trigger_once = yes }
 	}
-	state = { name = "bomb" animation = "idle"
+	state = { name = "bomb" animation = "slow" animation_blend_time = 0.9
 		event = { time = 0 particle = "bomb_particle" keep_particle = yes sound = { soundeffect = "airplane_bomb" } }
 		event = { time = 0 node = "engine1" particle = "ms98_jet_ab_blue_1030_particle" keep_particle = no trigger_once = yes }
 		event = { time = 0 node = "engine2" particle = "ms98_jet_ab_blue_1030_particle" keep_particle = no trigger_once = yes }
 	}
-	state = { name = "firebomb" animation = "idle"
+	state = { name = "firebomb" animation = "cruise" animation_blend_time = 0.6
 		event = { time = 0 particle = "napalm_particle" keep_particle = yes sound = { soundeffect = "airplane_bomb" } }
 		event = { time = 0 node = "engine1" particle = "ms98_jet_ab_blue_1030_particle" keep_particle = no trigger_once = yes }
 		event = { time = 0 node = "engine2" particle = "ms98_jet_ab_blue_1030_particle" keep_particle = no trigger_once = yes }
@@ -482,19 +1126,38 @@ entity = {
 		event = { time = 0 node = "tip1" particle = "ms98_jet_vortex_0190_particle" keep_particle = no trigger_once = yes }
 		event = { time = 0 node = "tip2" particle = "ms98_jet_vortex_0190_particle" keep_particle = no trigger_once = yes }
 	}
-	state = { name = "idle" animation = "roll" animation_blend_time = 0.3 looping = no chance = 2
+	state = { name = "idle" animation = "roll" animation_blend_time = 0.3 looping = no chance = 1
 		event = { trigger_once = yes sound = { soundeffect = "ms98_afterburner" } }
 		event = { time = 0 node = "engine1" particle = "ms98_jet_ab_full_1030_particle" keep_particle = no trigger_once = yes }
 		event = { time = 0 node = "engine2" particle = "ms98_jet_ab_full_1030_particle" keep_particle = no trigger_once = yes }
 		event = { time = 0 node = "tip1" particle = "ms98_jet_vortex_0190_particle" keep_particle = no trigger_once = yes }
 		event = { time = 0 node = "tip2" particle = "ms98_jet_vortex_0190_particle" keep_particle = no trigger_once = yes }
 	}
-	state = { name = "crash" animation = "idle"
+	state = { name = "crash" animation = "idle" animation_blend_time = 0.3
 		event = { time = 0 node = "root" particle = "ms98_air_burst_particle" keep_particle = yes trigger_once = yes sound = { soundeffect = "ms98_air_burst" } }
 		event = { time = 0 node = "root" particle = "ms98_burn_particle" keep_particle = yes trigger_once = yes sound = { soundeffect = "airplane_crash" } }
 	}
-	state = { name = "explode" animation = "idle"
+	state = { name = "explode" animation = "idle" animation_blend_time = 0.3
 		event = { time = 0 particle = "ms98_crash_hit_particle" keep_particle = yes trigger_once = yes sound = { soundeffect = "ms98_bomb_hit" } }
+	}
+	state = { name = "dash" animation = "dash" animation_blend_time = 0.9
+		event = { trigger_once = yes sound = { soundeffect = "ms98_afterburner" } }
+		event = { time = 0 node = "engine1" particle = "ms98_jet_ab_full_1030_particle" keep_particle = no trigger_once = yes }
+		event = { time = 0 node = "engine2" particle = "ms98_jet_ab_full_1030_particle" keep_particle = no trigger_once = yes }
+		event = { time = 0 node = "engine1" particle = "ms98_jet_wake_0269_particle" keep_particle = no trigger_once = yes }
+		event = { time = 0 node = "engine2" particle = "ms98_jet_wake_0269_particle" keep_particle = no trigger_once = yes }
+		event = { time = 1 node = "cone" particle = "ms98_jet_boom_1084_particle" keep_particle = yes trigger_once = yes }
+		event = { time = 1 node = "cone" particle = "ms98_jet_mist_0211_particle" keep_particle = yes trigger_once = yes }
+		event = { time = 1.15 trigger_once = yes sound = { soundeffect = "ms98_sonic_boom" } }
+		event = { time = 1.28 trigger_once = yes sound = { soundeffect = "ms98_jet_pass" } }
+	}
+	state = { name = "turn" animation = "turn" animation_blend_time = 0.5
+		event = { trigger_once = yes sound = { soundeffect = "ms98_afterburner" } }
+		event = { time = 0 node = "engine1" particle = "ms98_jet_ab_full_1030_particle" keep_particle = no trigger_once = yes }
+		event = { time = 0 node = "engine2" particle = "ms98_jet_ab_full_1030_particle" keep_particle = no trigger_once = yes }
+		event = { time = 0 node = "tip1" particle = "ms98_jet_vortex_0190_particle" keep_particle = no trigger_once = yes }
+		event = { time = 0 node = "tip2" particle = "ms98_jet_vortex_0190_particle" keep_particle = no trigger_once = yes }
+		event = { time = 0 node = "cone" particle = "ms98_jet_pull_1084_particle" keep_particle = no trigger_once = yes }
 	}
 	scale = 0.195
 }
@@ -531,7 +1194,7 @@ entity = {
 		event = { time = 0 node = "tip1" particle = "ms98_jet_vortex_0156_particle" keep_particle = no trigger_once = yes }
 		event = { time = 0 node = "tip2" particle = "ms98_jet_vortex_0156_particle" keep_particle = no trigger_once = yes }
 	}
-	state = { name = "idle" animation = "roll" animation_blend_time = 0.3 looping = no chance = 2
+	state = { name = "idle" animation = "roll" animation_blend_time = 0.3 looping = no chance = 1
 		event = { trigger_once = yes sound = { soundeffect = "ms98_afterburner" } }
 		event = { time = 0 node = "engine1" particle = "ms98_jet_ab_full_1142_particle" keep_particle = no trigger_once = yes }
 		event = { time = 0 node = "tip1" particle = "ms98_jet_vortex_0156_particle" keep_particle = no trigger_once = yes }
@@ -543,6 +1206,22 @@ entity = {
 	}
 	state = { name = "explode" animation = "idle"
 		event = { time = 0 particle = "ms98_crash_hit_particle" keep_particle = yes trigger_once = yes sound = { soundeffect = "ms98_bomb_hit" } }
+	}
+	state = { name = "dash" animation = "dash" animation_blend_time = 0.9
+		event = { trigger_once = yes sound = { soundeffect = "ms98_afterburner" } }
+		event = { time = 0 node = "engine1" particle = "ms98_jet_ab_full_1142_particle" keep_particle = no trigger_once = yes }
+		event = { time = 0 node = "engine1" particle = "ms98_jet_wake_0298_particle" keep_particle = no trigger_once = yes }
+		event = { time = 1 node = "cone" particle = "ms98_jet_boom_0891_particle" keep_particle = yes trigger_once = yes }
+		event = { time = 1 node = "cone" particle = "ms98_jet_mist_0174_particle" keep_particle = yes trigger_once = yes }
+		event = { time = 1.15 trigger_once = yes sound = { soundeffect = "ms98_sonic_boom" } }
+		event = { time = 1.28 trigger_once = yes sound = { soundeffect = "ms98_jet_pass" } }
+	}
+	state = { name = "turn" animation = "turn" animation_blend_time = 0.5
+		event = { trigger_once = yes sound = { soundeffect = "ms98_afterburner" } }
+		event = { time = 0 node = "engine1" particle = "ms98_jet_ab_full_1142_particle" keep_particle = no trigger_once = yes }
+		event = { time = 0 node = "tip1" particle = "ms98_jet_vortex_0156_particle" keep_particle = no trigger_once = yes }
+		event = { time = 0 node = "tip2" particle = "ms98_jet_vortex_0156_particle" keep_particle = no trigger_once = yes }
+		event = { time = 0 node = "cone" particle = "ms98_jet_pull_0891_particle" keep_particle = no trigger_once = yes }
 	}
 	scale = 0.195
 }
@@ -578,27 +1257,37 @@ entity = {
 	state = { name = "explode" animation = "idle"
 		event = { time = 0 particle = "ms98_crash_hit_particle" keep_particle = yes trigger_once = yes sound = { soundeffect = "ms98_bomb_hit" } }
 	}
+	state = { name = "dash" animation = "idle" animation_blend_time = 0.4
+		event = { trigger_once = yes sound = { soundeffect = "ms98_turbofan" } }
+		event = { time = 0 node = "engine1" particle = "ms98_jet_dry_0918_particle" keep_particle = no trigger_once = yes }
+		event = { time = 0 node = "engine2" particle = "ms98_jet_dry_0918_particle" keep_particle = no trigger_once = yes }
+	}
+	state = { name = "turn" animation = "idle" animation_blend_time = 0.4
+		event = { trigger_once = yes sound = { soundeffect = "ms98_turbofan" } }
+		event = { time = 0 node = "engine1" particle = "ms98_jet_dry_0918_particle" keep_particle = no trigger_once = yes }
+		event = { time = 0 node = "engine2" particle = "ms98_jet_dry_0918_particle" keep_particle = no trigger_once = yes }
+	}
 	scale = 0.19
 }
 entity = {
 	name = "ms98_nato_b1b_entity"
 	pdxmesh = "ms98_nato_b1b_mesh"
 	default_state = "idle"
-	state = { name = "bomb" animation = "idle"
+	state = { name = "bomb" animation = "slow" animation_blend_time = 0.9
 		event = { time = 0 node = "bomb" particle = "bomb_particle" keep_particle = yes sound = { soundeffect = "airplane_bomb" } }
 		event = { time = 0 node = "engine1" particle = "ms98_jet_ab_blue_1322_particle" keep_particle = no trigger_once = yes }
 		event = { time = 0 node = "engine2" particle = "ms98_jet_ab_blue_1322_particle" keep_particle = no trigger_once = yes }
 		event = { time = 0 node = "engine3" particle = "ms98_jet_ab_blue_1322_particle" keep_particle = no trigger_once = yes }
 		event = { time = 0 node = "engine4" particle = "ms98_jet_ab_blue_1322_particle" keep_particle = no trigger_once = yes }
 	}
-	state = { name = "firebomb" animation = "idle"
+	state = { name = "firebomb" animation = "cruise" animation_blend_time = 0.6
 		event = { time = 0 node = "bomb" particle = "napalm_particle" keep_particle = yes sound = { soundeffect = "airplane_bomb" } }
 		event = { time = 0 node = "engine1" particle = "ms98_jet_ab_blue_1322_particle" keep_particle = no trigger_once = yes }
 		event = { time = 0 node = "engine2" particle = "ms98_jet_ab_blue_1322_particle" keep_particle = no trigger_once = yes }
 		event = { time = 0 node = "engine3" particle = "ms98_jet_ab_blue_1322_particle" keep_particle = no trigger_once = yes }
 		event = { time = 0 node = "engine4" particle = "ms98_jet_ab_blue_1322_particle" keep_particle = no trigger_once = yes }
 	}
-	state = { name = "supply" animation = "idle"
+	state = { name = "supply" animation = "slow" animation_blend_time = 0.9
 		event = { time = 0 node = "bomb" particle = "supply_drop_particle" keep_particle = yes }
 	}
 	state = { name = "idle" animation = "cruise" animation_blend_time = 0.4 looping = no chance = 12
@@ -621,7 +1310,7 @@ entity = {
 		event = { time = 0 node = "tip1" particle = "ms98_jet_vortex_0155_particle" keep_particle = no trigger_once = yes }
 		event = { time = 0 node = "tip2" particle = "ms98_jet_vortex_0155_particle" keep_particle = no trigger_once = yes }
 	}
-	state = { name = "idle" animation = "roll" animation_blend_time = 0.3 looping = no chance = 2
+	state = { name = "idle" animation = "roll" animation_blend_time = 0.3 looping = no chance = 1
 		event = { trigger_once = yes sound = { soundeffect = "ms98_afterburner" } }
 		event = { time = 0 node = "engine1" particle = "ms98_jet_ab_full_1322_particle" keep_particle = no trigger_once = yes }
 		event = { time = 0 node = "engine2" particle = "ms98_jet_ab_full_1322_particle" keep_particle = no trigger_once = yes }
@@ -630,12 +1319,35 @@ entity = {
 		event = { time = 0 node = "tip1" particle = "ms98_jet_vortex_0155_particle" keep_particle = no trigger_once = yes }
 		event = { time = 0 node = "tip2" particle = "ms98_jet_vortex_0155_particle" keep_particle = no trigger_once = yes }
 	}
-	state = { name = "crash" animation = "idle"
+	state = { name = "crash" animation = "idle" animation_blend_time = 0.3
 		event = { time = 0 node = "root" particle = "ms98_air_burst_particle" keep_particle = yes trigger_once = yes sound = { soundeffect = "ms98_air_burst" } }
 		event = { time = 0 node = "root" particle = "ms98_burn_particle" keep_particle = yes trigger_once = yes sound = { soundeffect = "airplane_crash" } }
 	}
-	state = { name = "explode" animation = "idle"
+	state = { name = "explode" animation = "idle" animation_blend_time = 0.3
 		event = { time = 0 particle = "ms98_crash_hit_particle" keep_particle = yes trigger_once = yes sound = { soundeffect = "ms98_bomb_hit" } }
+	}
+	state = { name = "dash" animation = "dash" animation_blend_time = 0.9
+		event = { trigger_once = yes sound = { soundeffect = "ms98_afterburner" } }
+		event = { time = 0 node = "engine1" particle = "ms98_jet_ab_full_1322_particle" keep_particle = no trigger_once = yes }
+		event = { time = 0 node = "engine2" particle = "ms98_jet_ab_full_1322_particle" keep_particle = no trigger_once = yes }
+		event = { time = 0 node = "engine3" particle = "ms98_jet_ab_full_1322_particle" keep_particle = no trigger_once = yes }
+		event = { time = 0 node = "engine4" particle = "ms98_jet_ab_full_1322_particle" keep_particle = no trigger_once = yes }
+		event = { time = 0 node = "engine1" particle = "ms98_jet_wake_0204_particle" keep_particle = no trigger_once = yes }
+		event = { time = 0 node = "engine2" particle = "ms98_jet_wake_0204_particle" keep_particle = no trigger_once = yes }
+		event = { time = 1 node = "cone" particle = "ms98_jet_boom_2543_particle" keep_particle = yes trigger_once = yes }
+		event = { time = 1 node = "cone" particle = "ms98_jet_mist_0292_particle" keep_particle = yes trigger_once = yes }
+		event = { time = 1.15 trigger_once = yes sound = { soundeffect = "ms98_sonic_boom" } }
+		event = { time = 1.28 trigger_once = yes sound = { soundeffect = "ms98_jet_pass" } }
+	}
+	state = { name = "turn" animation = "turn" animation_blend_time = 0.5
+		event = { trigger_once = yes sound = { soundeffect = "ms98_afterburner" } }
+		event = { time = 0 node = "engine1" particle = "ms98_jet_ab_full_1322_particle" keep_particle = no trigger_once = yes }
+		event = { time = 0 node = "engine2" particle = "ms98_jet_ab_full_1322_particle" keep_particle = no trigger_once = yes }
+		event = { time = 0 node = "engine3" particle = "ms98_jet_ab_full_1322_particle" keep_particle = no trigger_once = yes }
+		event = { time = 0 node = "engine4" particle = "ms98_jet_ab_full_1322_particle" keep_particle = no trigger_once = yes }
+		event = { time = 0 node = "tip1" particle = "ms98_jet_vortex_0155_particle" keep_particle = no trigger_once = yes }
+		event = { time = 0 node = "tip2" particle = "ms98_jet_vortex_0155_particle" keep_particle = no trigger_once = yes }
+		event = { time = 0 node = "cone" particle = "ms98_jet_pull_2543_particle" keep_particle = no trigger_once = yes }
 	}
 	scale = 0.115
 }
@@ -722,6 +1434,52 @@ entity = {
 	state = { name = "explode" animation = "idle"
 		event = { time = 0 particle = "ms98_crash_hit_particle" keep_particle = yes trigger_once = yes sound = { soundeffect = "ms98_bomb_hit" } }
 	}
+	state = { name = "dash" animation = "idle" animation_blend_time = 0.4
+		event = { trigger_once = yes sound = { soundeffect = "ms98_turbofan" } }
+		event = { time = 0 node = "engine1" particle = "ms98_jet_dry_0896_particle" keep_particle = no trigger_once = yes }
+		event = { time = 0 node = "engine2" particle = "ms98_jet_dry_0896_particle" keep_particle = no trigger_once = yes }
+		event = { time = 0 node = "engine3" particle = "ms98_jet_dry_0896_particle" keep_particle = no trigger_once = yes }
+		event = { time = 0 node = "engine4" particle = "ms98_jet_dry_0896_particle" keep_particle = no trigger_once = yes }
+		event = { time = 0 node = "engine5" particle = "ms98_jet_dry_0896_particle" keep_particle = no trigger_once = yes }
+		event = { time = 0 node = "engine6" particle = "ms98_jet_dry_0896_particle" keep_particle = no trigger_once = yes }
+		event = { time = 0 node = "engine7" particle = "ms98_jet_dry_0896_particle" keep_particle = no trigger_once = yes }
+		event = { time = 0 node = "engine8" particle = "ms98_jet_dry_0896_particle" keep_particle = no trigger_once = yes }
+		event = { time = 0 node = "engine1" particle = "ms98_jet_smoke_0103_particle" keep_particle = no trigger_once = yes }
+		event = { time = 0 node = "engine2" particle = "ms98_jet_smoke_0103_particle" keep_particle = no trigger_once = yes }
+		event = { time = 0 node = "engine3" particle = "ms98_jet_smoke_0103_particle" keep_particle = no trigger_once = yes }
+		event = { time = 0 node = "engine4" particle = "ms98_jet_smoke_0103_particle" keep_particle = no trigger_once = yes }
+		event = { time = 0 node = "engine5" particle = "ms98_jet_smoke_0103_particle" keep_particle = no trigger_once = yes }
+		event = { time = 0 node = "engine6" particle = "ms98_jet_smoke_0103_particle" keep_particle = no trigger_once = yes }
+		event = { time = 0 node = "engine7" particle = "ms98_jet_smoke_0103_particle" keep_particle = no trigger_once = yes }
+		event = { time = 0 node = "engine8" particle = "ms98_jet_smoke_0103_particle" keep_particle = no trigger_once = yes }
+		event = { time = 0 node = "engine1" particle = "ms98_jet_contrail_0101_particle" keep_particle = no trigger_once = yes }
+		event = { time = 0 node = "engine2" particle = "ms98_jet_contrail_0101_particle" keep_particle = no trigger_once = yes }
+		event = { time = 0 node = "engine3" particle = "ms98_jet_contrail_0101_particle" keep_particle = no trigger_once = yes }
+		event = { time = 0 node = "engine4" particle = "ms98_jet_contrail_0101_particle" keep_particle = no trigger_once = yes }
+	}
+	state = { name = "turn" animation = "idle" animation_blend_time = 0.4
+		event = { trigger_once = yes sound = { soundeffect = "ms98_turbofan" } }
+		event = { time = 0 node = "engine1" particle = "ms98_jet_dry_0896_particle" keep_particle = no trigger_once = yes }
+		event = { time = 0 node = "engine2" particle = "ms98_jet_dry_0896_particle" keep_particle = no trigger_once = yes }
+		event = { time = 0 node = "engine3" particle = "ms98_jet_dry_0896_particle" keep_particle = no trigger_once = yes }
+		event = { time = 0 node = "engine4" particle = "ms98_jet_dry_0896_particle" keep_particle = no trigger_once = yes }
+		event = { time = 0 node = "engine5" particle = "ms98_jet_dry_0896_particle" keep_particle = no trigger_once = yes }
+		event = { time = 0 node = "engine6" particle = "ms98_jet_dry_0896_particle" keep_particle = no trigger_once = yes }
+		event = { time = 0 node = "engine7" particle = "ms98_jet_dry_0896_particle" keep_particle = no trigger_once = yes }
+		event = { time = 0 node = "engine8" particle = "ms98_jet_dry_0896_particle" keep_particle = no trigger_once = yes }
+		event = { time = 0 node = "engine1" particle = "ms98_jet_smoke_0103_particle" keep_particle = no trigger_once = yes }
+		event = { time = 0 node = "engine2" particle = "ms98_jet_smoke_0103_particle" keep_particle = no trigger_once = yes }
+		event = { time = 0 node = "engine3" particle = "ms98_jet_smoke_0103_particle" keep_particle = no trigger_once = yes }
+		event = { time = 0 node = "engine4" particle = "ms98_jet_smoke_0103_particle" keep_particle = no trigger_once = yes }
+		event = { time = 0 node = "engine5" particle = "ms98_jet_smoke_0103_particle" keep_particle = no trigger_once = yes }
+		event = { time = 0 node = "engine6" particle = "ms98_jet_smoke_0103_particle" keep_particle = no trigger_once = yes }
+		event = { time = 0 node = "engine7" particle = "ms98_jet_smoke_0103_particle" keep_particle = no trigger_once = yes }
+		event = { time = 0 node = "engine8" particle = "ms98_jet_smoke_0103_particle" keep_particle = no trigger_once = yes }
+		event = { time = 0 node = "engine1" particle = "ms98_jet_contrail_0101_particle" keep_particle = no trigger_once = yes }
+		event = { time = 0 node = "engine2" particle = "ms98_jet_contrail_0101_particle" keep_particle = no trigger_once = yes }
+		event = { time = 0 node = "engine3" particle = "ms98_jet_contrail_0101_particle" keep_particle = no trigger_once = yes }
+		event = { time = 0 node = "engine4" particle = "ms98_jet_contrail_0101_particle" keep_particle = no trigger_once = yes }
+	}
 	scale = 0.115
 }
 entity = {
@@ -783,6 +1541,36 @@ entity = {
 	state = { name = "explode" animation = "idle"
 		event = { time = 0 particle = "ms98_crash_hit_particle" keep_particle = yes trigger_once = yes sound = { soundeffect = "ms98_bomb_hit" } }
 	}
+	state = { name = "dash" animation = "idle" animation_blend_time = 0.4
+		event = { trigger_once = yes sound = { soundeffect = "ms98_turbofan" } }
+		event = { time = 0 node = "engine1" particle = "ms98_jet_dry_0896_particle" keep_particle = no trigger_once = yes }
+		event = { time = 0 node = "engine2" particle = "ms98_jet_dry_0896_particle" keep_particle = no trigger_once = yes }
+		event = { time = 0 node = "engine3" particle = "ms98_jet_dry_0896_particle" keep_particle = no trigger_once = yes }
+		event = { time = 0 node = "engine4" particle = "ms98_jet_dry_0896_particle" keep_particle = no trigger_once = yes }
+		event = { time = 0 node = "engine1" particle = "ms98_jet_smoke_0103_particle" keep_particle = no trigger_once = yes }
+		event = { time = 0 node = "engine2" particle = "ms98_jet_smoke_0103_particle" keep_particle = no trigger_once = yes }
+		event = { time = 0 node = "engine3" particle = "ms98_jet_smoke_0103_particle" keep_particle = no trigger_once = yes }
+		event = { time = 0 node = "engine4" particle = "ms98_jet_smoke_0103_particle" keep_particle = no trigger_once = yes }
+		event = { time = 0 node = "engine1" particle = "ms98_jet_contrail_0101_particle" keep_particle = no trigger_once = yes }
+		event = { time = 0 node = "engine2" particle = "ms98_jet_contrail_0101_particle" keep_particle = no trigger_once = yes }
+		event = { time = 0 node = "engine3" particle = "ms98_jet_contrail_0101_particle" keep_particle = no trigger_once = yes }
+		event = { time = 0 node = "engine4" particle = "ms98_jet_contrail_0101_particle" keep_particle = no trigger_once = yes }
+	}
+	state = { name = "turn" animation = "idle" animation_blend_time = 0.4
+		event = { trigger_once = yes sound = { soundeffect = "ms98_turbofan" } }
+		event = { time = 0 node = "engine1" particle = "ms98_jet_dry_0896_particle" keep_particle = no trigger_once = yes }
+		event = { time = 0 node = "engine2" particle = "ms98_jet_dry_0896_particle" keep_particle = no trigger_once = yes }
+		event = { time = 0 node = "engine3" particle = "ms98_jet_dry_0896_particle" keep_particle = no trigger_once = yes }
+		event = { time = 0 node = "engine4" particle = "ms98_jet_dry_0896_particle" keep_particle = no trigger_once = yes }
+		event = { time = 0 node = "engine1" particle = "ms98_jet_smoke_0103_particle" keep_particle = no trigger_once = yes }
+		event = { time = 0 node = "engine2" particle = "ms98_jet_smoke_0103_particle" keep_particle = no trigger_once = yes }
+		event = { time = 0 node = "engine3" particle = "ms98_jet_smoke_0103_particle" keep_particle = no trigger_once = yes }
+		event = { time = 0 node = "engine4" particle = "ms98_jet_smoke_0103_particle" keep_particle = no trigger_once = yes }
+		event = { time = 0 node = "engine1" particle = "ms98_jet_contrail_0101_particle" keep_particle = no trigger_once = yes }
+		event = { time = 0 node = "engine2" particle = "ms98_jet_contrail_0101_particle" keep_particle = no trigger_once = yes }
+		event = { time = 0 node = "engine3" particle = "ms98_jet_contrail_0101_particle" keep_particle = no trigger_once = yes }
+		event = { time = 0 node = "engine4" particle = "ms98_jet_contrail_0101_particle" keep_particle = no trigger_once = yes }
+	}
 	scale = 0.115
 }
 entity = {
@@ -823,7 +1611,7 @@ entity = {
 		event = { time = 0 node = "tip1" particle = "ms98_jet_vortex_0160_particle" keep_particle = no trigger_once = yes }
 		event = { time = 0 node = "tip2" particle = "ms98_jet_vortex_0160_particle" keep_particle = no trigger_once = yes }
 	}
-	state = { name = "idle" animation = "roll" animation_blend_time = 0.3 looping = no chance = 2
+	state = { name = "idle" animation = "roll" animation_blend_time = 0.3 looping = no chance = 1
 		event = { trigger_once = yes sound = { soundeffect = "ms98_afterburner" } }
 		event = { time = 0 node = "engine1" particle = "ms98_jet_ab_full_0851_particle" keep_particle = no trigger_once = yes }
 		event = { time = 0 node = "engine2" particle = "ms98_jet_ab_full_0851_particle" keep_particle = no trigger_once = yes }
@@ -837,13 +1625,32 @@ entity = {
 	state = { name = "explode" animation = "idle"
 		event = { time = 0 particle = "ms98_crash_hit_particle" keep_particle = yes trigger_once = yes sound = { soundeffect = "ms98_bomb_hit" } }
 	}
+	state = { name = "dash" animation = "dash" animation_blend_time = 0.9
+		event = { trigger_once = yes sound = { soundeffect = "ms98_afterburner" } }
+		event = { time = 0 node = "engine1" particle = "ms98_jet_ab_full_0851_particle" keep_particle = no trigger_once = yes }
+		event = { time = 0 node = "engine2" particle = "ms98_jet_ab_full_0851_particle" keep_particle = no trigger_once = yes }
+		event = { time = 0 node = "engine1" particle = "ms98_jet_wake_0222_particle" keep_particle = no trigger_once = yes }
+		event = { time = 0 node = "engine2" particle = "ms98_jet_wake_0222_particle" keep_particle = no trigger_once = yes }
+		event = { time = 1 node = "cone" particle = "ms98_jet_boom_0911_particle" keep_particle = yes trigger_once = yes }
+		event = { time = 1 node = "cone" particle = "ms98_jet_mist_0178_particle" keep_particle = yes trigger_once = yes }
+		event = { time = 1.15 trigger_once = yes sound = { soundeffect = "ms98_sonic_boom" } }
+		event = { time = 1.28 trigger_once = yes sound = { soundeffect = "ms98_jet_pass" } }
+	}
+	state = { name = "turn" animation = "turn" animation_blend_time = 0.5
+		event = { trigger_once = yes sound = { soundeffect = "ms98_afterburner" } }
+		event = { time = 0 node = "engine1" particle = "ms98_jet_ab_full_0851_particle" keep_particle = no trigger_once = yes }
+		event = { time = 0 node = "engine2" particle = "ms98_jet_ab_full_0851_particle" keep_particle = no trigger_once = yes }
+		event = { time = 0 node = "tip1" particle = "ms98_jet_vortex_0160_particle" keep_particle = no trigger_once = yes }
+		event = { time = 0 node = "tip2" particle = "ms98_jet_vortex_0160_particle" keep_particle = no trigger_once = yes }
+		event = { time = 0 node = "cone" particle = "ms98_jet_pull_0911_particle" keep_particle = no trigger_once = yes }
+	}
 	scale = 0.195
 }
 entity = {
 	name = "ms98_nato_tornado_entity"
 	pdxmesh = "ms98_nato_tornado_mesh"
 	default_state = "idle"
-	state = { name = "fire" animation = "idle"
+	state = { name = "fire" animation = "turn" animation_blend_time = 0.5
 		event = { time = 0 node = "gun1" particle = "plane_mg_muzzle_particle" keep_particle = yes sound = { soundeffect = "airplane_ger_jet_fire" } }
 		event = { time = 0 node = "gun2" particle = "plane_mg_muzzle_particle" keep_particle = yes }
 		event = { time = 0 node = "engine1" particle = "ms98_jet_ab_full_0806_particle" keep_particle = no trigger_once = yes }
@@ -851,12 +1658,12 @@ entity = {
 		event = { time = 0 node = "tip1" particle = "ms98_jet_vortex_0167_particle" keep_particle = no trigger_once = yes }
 		event = { time = 0 node = "tip2" particle = "ms98_jet_vortex_0167_particle" keep_particle = no trigger_once = yes }
 	}
-	state = { name = "bomb" animation = "idle"
+	state = { name = "bomb" animation = "slow" animation_blend_time = 0.9
 		event = { time = 0 particle = "bomb_particle" keep_particle = yes sound = { soundeffect = "airplane_bomb" } }
 		event = { time = 0 node = "engine1" particle = "ms98_jet_ab_blue_0806_particle" keep_particle = no trigger_once = yes }
 		event = { time = 0 node = "engine2" particle = "ms98_jet_ab_blue_0806_particle" keep_particle = no trigger_once = yes }
 	}
-	state = { name = "firebomb" animation = "idle"
+	state = { name = "firebomb" animation = "cruise" animation_blend_time = 0.6
 		event = { time = 0 particle = "napalm_particle" keep_particle = yes sound = { soundeffect = "airplane_bomb" } }
 		event = { time = 0 node = "engine1" particle = "ms98_jet_ab_blue_0806_particle" keep_particle = no trigger_once = yes }
 		event = { time = 0 node = "engine2" particle = "ms98_jet_ab_blue_0806_particle" keep_particle = no trigger_once = yes }
@@ -877,19 +1684,38 @@ entity = {
 		event = { time = 0 node = "tip1" particle = "ms98_jet_vortex_0167_particle" keep_particle = no trigger_once = yes }
 		event = { time = 0 node = "tip2" particle = "ms98_jet_vortex_0167_particle" keep_particle = no trigger_once = yes }
 	}
-	state = { name = "idle" animation = "roll" animation_blend_time = 0.3 looping = no chance = 2
+	state = { name = "idle" animation = "roll" animation_blend_time = 0.3 looping = no chance = 1
 		event = { trigger_once = yes sound = { soundeffect = "ms98_afterburner" } }
 		event = { time = 0 node = "engine1" particle = "ms98_jet_ab_full_0806_particle" keep_particle = no trigger_once = yes }
 		event = { time = 0 node = "engine2" particle = "ms98_jet_ab_full_0806_particle" keep_particle = no trigger_once = yes }
 		event = { time = 0 node = "tip1" particle = "ms98_jet_vortex_0167_particle" keep_particle = no trigger_once = yes }
 		event = { time = 0 node = "tip2" particle = "ms98_jet_vortex_0167_particle" keep_particle = no trigger_once = yes }
 	}
-	state = { name = "crash" animation = "idle"
+	state = { name = "crash" animation = "idle" animation_blend_time = 0.3
 		event = { time = 0 node = "root" particle = "ms98_air_burst_particle" keep_particle = yes trigger_once = yes sound = { soundeffect = "ms98_air_burst" } }
 		event = { time = 0 node = "root" particle = "ms98_burn_particle" keep_particle = yes trigger_once = yes sound = { soundeffect = "airplane_crash" } }
 	}
-	state = { name = "explode" animation = "idle"
+	state = { name = "explode" animation = "idle" animation_blend_time = 0.3
 		event = { time = 0 particle = "ms98_crash_hit_particle" keep_particle = yes trigger_once = yes sound = { soundeffect = "ms98_bomb_hit" } }
+	}
+	state = { name = "dash" animation = "dash" animation_blend_time = 0.9
+		event = { trigger_once = yes sound = { soundeffect = "ms98_afterburner" } }
+		event = { time = 0 node = "engine1" particle = "ms98_jet_ab_full_0806_particle" keep_particle = no trigger_once = yes }
+		event = { time = 0 node = "engine2" particle = "ms98_jet_ab_full_0806_particle" keep_particle = no trigger_once = yes }
+		event = { time = 0 node = "engine1" particle = "ms98_jet_wake_0211_particle" keep_particle = no trigger_once = yes }
+		event = { time = 0 node = "engine2" particle = "ms98_jet_wake_0211_particle" keep_particle = no trigger_once = yes }
+		event = { time = 1 node = "cone" particle = "ms98_jet_boom_0951_particle" keep_particle = yes trigger_once = yes }
+		event = { time = 1 node = "cone" particle = "ms98_jet_mist_0186_particle" keep_particle = yes trigger_once = yes }
+		event = { time = 1.15 trigger_once = yes sound = { soundeffect = "ms98_sonic_boom" } }
+		event = { time = 1.28 trigger_once = yes sound = { soundeffect = "ms98_jet_pass" } }
+	}
+	state = { name = "turn" animation = "turn" animation_blend_time = 0.5
+		event = { trigger_once = yes sound = { soundeffect = "ms98_afterburner" } }
+		event = { time = 0 node = "engine1" particle = "ms98_jet_ab_full_0806_particle" keep_particle = no trigger_once = yes }
+		event = { time = 0 node = "engine2" particle = "ms98_jet_ab_full_0806_particle" keep_particle = no trigger_once = yes }
+		event = { time = 0 node = "tip1" particle = "ms98_jet_vortex_0167_particle" keep_particle = no trigger_once = yes }
+		event = { time = 0 node = "tip2" particle = "ms98_jet_vortex_0167_particle" keep_particle = no trigger_once = yes }
+		event = { time = 0 node = "cone" particle = "ms98_jet_pull_0951_particle" keep_particle = no trigger_once = yes }
 	}
 	scale = 0.195
 }
@@ -931,7 +1757,7 @@ entity = {
 		event = { time = 0 node = "tip1" particle = "ms98_jet_vortex_0152_particle" keep_particle = no trigger_once = yes }
 		event = { time = 0 node = "tip2" particle = "ms98_jet_vortex_0152_particle" keep_particle = no trigger_once = yes }
 	}
-	state = { name = "idle" animation = "roll" animation_blend_time = 0.3 looping = no chance = 2
+	state = { name = "idle" animation = "roll" animation_blend_time = 0.3 looping = no chance = 1
 		event = { trigger_once = yes sound = { soundeffect = "ms98_afterburner" } }
 		event = { time = 0 node = "engine1" particle = "ms98_jet_ab_full_0851_particle" keep_particle = no trigger_once = yes }
 		event = { time = 0 node = "engine2" particle = "ms98_jet_ab_full_0851_particle" keep_particle = no trigger_once = yes }
@@ -944,6 +1770,25 @@ entity = {
 	}
 	state = { name = "explode" animation = "idle"
 		event = { time = 0 particle = "ms98_crash_hit_particle" keep_particle = yes trigger_once = yes sound = { soundeffect = "ms98_bomb_hit" } }
+	}
+	state = { name = "dash" animation = "dash" animation_blend_time = 0.9
+		event = { trigger_once = yes sound = { soundeffect = "ms98_afterburner" } }
+		event = { time = 0 node = "engine1" particle = "ms98_jet_ab_full_0851_particle" keep_particle = no trigger_once = yes }
+		event = { time = 0 node = "engine2" particle = "ms98_jet_ab_full_0851_particle" keep_particle = no trigger_once = yes }
+		event = { time = 0 node = "engine1" particle = "ms98_jet_wake_0222_particle" keep_particle = no trigger_once = yes }
+		event = { time = 0 node = "engine2" particle = "ms98_jet_wake_0222_particle" keep_particle = no trigger_once = yes }
+		event = { time = 1 node = "cone" particle = "ms98_jet_boom_0869_particle" keep_particle = yes trigger_once = yes }
+		event = { time = 1 node = "cone" particle = "ms98_jet_mist_0169_particle" keep_particle = yes trigger_once = yes }
+		event = { time = 1.15 trigger_once = yes sound = { soundeffect = "ms98_sonic_boom" } }
+		event = { time = 1.28 trigger_once = yes sound = { soundeffect = "ms98_jet_pass" } }
+	}
+	state = { name = "turn" animation = "turn" animation_blend_time = 0.5
+		event = { trigger_once = yes sound = { soundeffect = "ms98_afterburner" } }
+		event = { time = 0 node = "engine1" particle = "ms98_jet_ab_full_0851_particle" keep_particle = no trigger_once = yes }
+		event = { time = 0 node = "engine2" particle = "ms98_jet_ab_full_0851_particle" keep_particle = no trigger_once = yes }
+		event = { time = 0 node = "tip1" particle = "ms98_jet_vortex_0152_particle" keep_particle = no trigger_once = yes }
+		event = { time = 0 node = "tip2" particle = "ms98_jet_vortex_0152_particle" keep_particle = no trigger_once = yes }
+		event = { time = 0 node = "cone" particle = "ms98_jet_pull_0869_particle" keep_particle = no trigger_once = yes }
 	}
 	scale = 0.195
 }
@@ -980,7 +1825,7 @@ entity = {
 		event = { time = 0 node = "tip1" particle = "ms98_jet_vortex_0151_particle" keep_particle = no trigger_once = yes }
 		event = { time = 0 node = "tip2" particle = "ms98_jet_vortex_0151_particle" keep_particle = no trigger_once = yes }
 	}
-	state = { name = "idle" animation = "roll" animation_blend_time = 0.3 looping = no chance = 2
+	state = { name = "idle" animation = "roll" animation_blend_time = 0.3 looping = no chance = 1
 		event = { trigger_once = yes sound = { soundeffect = "ms98_afterburner" } }
 		event = { time = 0 node = "engine1" particle = "ms98_jet_ab_full_0963_particle" keep_particle = no trigger_once = yes }
 		event = { time = 0 node = "tip1" particle = "ms98_jet_vortex_0151_particle" keep_particle = no trigger_once = yes }
@@ -992,6 +1837,22 @@ entity = {
 	}
 	state = { name = "explode" animation = "idle"
 		event = { time = 0 particle = "ms98_crash_hit_particle" keep_particle = yes trigger_once = yes sound = { soundeffect = "ms98_bomb_hit" } }
+	}
+	state = { name = "dash" animation = "dash" animation_blend_time = 0.9
+		event = { trigger_once = yes sound = { soundeffect = "ms98_afterburner" } }
+		event = { time = 0 node = "engine1" particle = "ms98_jet_ab_full_0963_particle" keep_particle = no trigger_once = yes }
+		event = { time = 0 node = "engine1" particle = "ms98_jet_wake_0252_particle" keep_particle = no trigger_once = yes }
+		event = { time = 1 node = "cone" particle = "ms98_jet_boom_0863_particle" keep_particle = yes trigger_once = yes }
+		event = { time = 1 node = "cone" particle = "ms98_jet_mist_0168_particle" keep_particle = yes trigger_once = yes }
+		event = { time = 1.15 trigger_once = yes sound = { soundeffect = "ms98_sonic_boom" } }
+		event = { time = 1.28 trigger_once = yes sound = { soundeffect = "ms98_jet_pass" } }
+	}
+	state = { name = "turn" animation = "turn" animation_blend_time = 0.5
+		event = { trigger_once = yes sound = { soundeffect = "ms98_afterburner" } }
+		event = { time = 0 node = "engine1" particle = "ms98_jet_ab_full_0963_particle" keep_particle = no trigger_once = yes }
+		event = { time = 0 node = "tip1" particle = "ms98_jet_vortex_0151_particle" keep_particle = no trigger_once = yes }
+		event = { time = 0 node = "tip2" particle = "ms98_jet_vortex_0151_particle" keep_particle = no trigger_once = yes }
+		event = { time = 0 node = "cone" particle = "ms98_jet_pull_0863_particle" keep_particle = no trigger_once = yes }
 	}
 	scale = 0.195
 }

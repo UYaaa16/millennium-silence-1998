@@ -1,0 +1,113 @@
+### 1998.01.01 SAF 陆军常备部队与武器储备（按1998年南非国防军(SANDF)陆军现役约54k地面兵力实装） ###
+
+division_template = {
+	name = "南非国防军装甲师"
+	division_names_group = MS98_GEN_ARM_01
+	regiments = {
+		medium_armor = { x = 0 y = 0 }
+		medium_armor = { x = 0 y = 1 }
+		light_armor = { x = 1 y = 0 }
+		light_armor = { x = 1 y = 1 }
+		mechanized = { x = 2 y = 0 }
+		mechanized = { x = 2 y = 1 }
+		mechanized = { x = 2 y = 2 }
+		mechanized = { x = 2 y = 3 }
+	}
+	regimental_support = {
+		artillery_brigade = { x = 0 y = 0 }
+		artillery_brigade = { x = 1 y = 0 }
+		artillery = { x = 2 y = 0 }
+	}
+	support = {
+		engineer = { x = 0 y = 0 }
+		mot_recon = { x = 0 y = 1 }
+		anti_air = { x = 0 y = 2 }
+	}
+}
+
+division_template = {
+	name = "南非国防军机械化旅"
+	division_names_group = MS98_GEN_MEC_01
+	regiments = {
+		mechanized = { x = 0 y = 0 }
+		mechanized = { x = 0 y = 1 }
+		mechanized = { x = 0 y = 2 }
+		mechanized = { x = 0 y = 3 }
+		light_armor = { x = 1 y = 0 }
+		light_armor = { x = 1 y = 1 }
+	}
+	regimental_support = {
+		artillery_brigade = { x = 0 y = 0 }
+		artillery = { x = 1 y = 0 }
+	}
+	support = {
+		engineer = { x = 0 y = 0 }
+		mot_recon = { x = 0 y = 1 }
+	}
+}
+
+division_template = {
+	name = "南非国防军摩托化步兵师"
+	division_names_group = MS98_GEN_MOT_01
+	regiments = {
+		motorized = { x = 0 y = 0 }
+		motorized = { x = 0 y = 1 }
+		motorized = { x = 0 y = 2 }
+		motorized = { x = 0 y = 3 }
+		motorized = { x = 1 y = 0 }
+		motorized = { x = 1 y = 1 }
+		motorized = { x = 1 y = 2 }
+	}
+	regimental_support = {
+		artillery_brigade = { x = 0 y = 0 }
+		artillery = { x = 1 y = 0 }
+	}
+	support = {
+		engineer = { x = 0 y = 0 }
+		recon = { x = 0 y = 1 }
+	}
+}
+
+division_template = {
+	name = "南非国防军伞兵旅"
+	division_names_group = MS98_GEN_PAR_01
+	regiments = {
+		paratrooper = { x = 0 y = 0 }
+		paratrooper = { x = 0 y = 1 }
+		paratrooper = { x = 0 y = 2 }
+		paratrooper = { x = 0 y = 3 }
+	}
+	regimental_support = {
+		artillery = { x = 0 y = 0 }
+	}
+	support = {
+		engineer = { x = 0 y = 0 }
+		recon = { x = 0 y = 1 }
+	}
+}
+
+units = {
+	division = { name = "南非第8装甲师（德班/纳塔尔）" location = 1468 division_template = "南非国防军装甲师" start_experience_factor = 0.48 }
+	division = { name = "南非第43机械化旅（比勒陀利亚）" location = 10400 division_template = "南非国防军机械化旅" start_experience_factor = 0.48 }
+	division = { name = "南非第46机械化旅（德兰士瓦）" location = 1688 division_template = "南非国防军机械化旅" start_experience_factor = 0.46 }
+	division = { name = "南非第7步兵师（德兰士瓦）" location = 2171 division_template = "南非国防军摩托化步兵师" start_experience_factor = 0.46 }
+	division = { name = "南非第9师（开普敦）" location = 12589 division_template = "南非国防军摩托化步兵师" start_experience_factor = 0.46 }
+	division = { name = "第44伞兵旅（比勒陀利亚）" location = 10400 division_template = "南非国防军伞兵旅" start_experience_factor = 0.52 }
+}
+
+instant_effect = {
+	add_equipment_to_stockpile = { type = infantry_equipment_0 amount = 1030 producer = SAF }
+	add_equipment_to_stockpile = { type = support_equipment_1 amount = 80 producer = SAF }
+	add_equipment_to_stockpile = { type = artillery_equipment_1 amount = 50 producer = SAF }
+	add_equipment_to_stockpile = { type = motorized_equipment_1 amount = 160 producer = SAF }
+	add_equipment_to_stockpile = { type = anti_air_equipment_1 amount = 20 producer = SAF }
+	add_equipment_to_stockpile = { type = mechanized_equipment_1 amount = 570 producer = SAF }
+	if = { limit = { has_dlc = "No Step Back" } add_equipment_to_stockpile = { type = medium_tank_chassis_1 variant_name = "豹 1A5 主战坦克" amount = 90 producer = ITA } }
+	else = { add_equipment_to_stockpile = { type = medium_tank_equipment_1 amount = 90 producer = ITA } }
+	if = { limit = { has_dlc = "No Step Back" } add_equipment_to_stockpile = { type = light_tank_chassis_0 variant_name = "FV107 弯刀侦察车" amount = 250 producer = ENG } }
+	else = { add_equipment_to_stockpile = { type = light_tank_equipment_1 amount = 250 producer = ENG } }
+	### 1998 开局军工生产线（3座军工厂） ###
+	add_equipment_production = { equipment = { type = infantry_equipment_0 creator = "SAF" } requested_factories = 1 progress = 0.50 efficiency = 60 }
+	add_equipment_production = { equipment = { type = support_equipment_1 creator = "SAF" } requested_factories = 1 progress = 0.50 efficiency = 60 }
+	add_equipment_production = { equipment = { type = artillery_equipment_1 creator = "SAF" } requested_factories = 1 progress = 0.50 efficiency = 60 }
+}

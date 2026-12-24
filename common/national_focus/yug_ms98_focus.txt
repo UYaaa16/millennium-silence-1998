@@ -273,7 +273,7 @@ focus_tree = {
 			add_state_claim = 104
 			add_state_claim = 804
 			if = {
-				limit = { BOS = { exists = yes NOT = { is_in_faction_with = YUG } } }
+				limit = { ms98_may_open_war = yes BOS = { exists = yes NOT = { is_in_faction_with = YUG } } }
 				create_wargoal = { type = annex_everything target = BOS }
 			}
 			if = {
@@ -314,11 +314,11 @@ focus_tree = {
 			add_state_claim = 163
 			add_state_claim = 106
 			if = {
-				limit = { CRO = { exists = yes NOT = { is_in_faction_with = YUG } } }
+				limit = { ms98_may_open_war = yes CRO = { exists = yes NOT = { is_in_faction_with = YUG } } }
 				create_wargoal = { type = annex_everything target = CRO }
 			}
 			if = {
-				limit = { MAC = { exists = yes NOT = { is_in_faction_with = YUG } } }
+				limit = { ms98_may_open_war = yes MAC = { exists = yes NOT = { is_in_faction_with = YUG } } }
 				create_wargoal = { type = annex_everything target = MAC }
 			}
 		}
@@ -368,7 +368,7 @@ focus_tree = {
 			add_ideas = ms98_yug_slavic_fortress_idea
 			add_state_claim = 44
 			if = {
-				limit = { ALB = { exists = yes NOT = { is_in_faction_with = YUG } } }
+				limit = { ms98_may_open_war = yes ALB = { exists = yes NOT = { is_in_faction_with = YUG } } }
 				create_wargoal = { type = annex_everything target = ALB }
 			}
 		}
@@ -552,15 +552,15 @@ focus_tree = {
 		ai_will_do = { factor = 6 }
 		completion_reward = {
 			if = {
-				limit = { BOS = { exists = yes NOT = { is_in_faction_with = YUG } } }
+				limit = { ms98_may_open_war = yes BOS = { exists = yes NOT = { is_in_faction_with = YUG } } }
 				create_wargoal = { type = annex_everything target = BOS }
 			}
 			if = {
-				limit = { CRO = { exists = yes NOT = { is_in_faction_with = YUG } } }
+				limit = { ms98_may_open_war = yes CRO = { exists = yes NOT = { is_in_faction_with = YUG } } }
 				create_wargoal = { type = annex_everything target = CRO }
 			}
 			if = {
-				limit = { SLV = { exists = yes NOT = { is_in_faction_with = YUG } } }
+				limit = { ms98_may_open_war = yes SLV = { exists = yes NOT = { is_in_faction_with = YUG } } }
 				create_wargoal = { type = annex_everything target = SLV }
 			}
 			if = {
@@ -1014,8 +1014,8 @@ focus_tree = {
 			add_ideas = ms98_yug_exp_army_doctrine_idea
 			add_doctrine_cost_reduction = { name = YUG_ms98_exp_nis_airborne_corps cost_reduction = 0.5 uses = 2 category = land_doctrine }
 			army_experience = 35
-			if = { limit = { NOT = { has_template = "Belgrade Special Mobile Brigade" } } division_template = { name = "Belgrade Special Mobile Brigade" regiments = { motorized = { x = 0 y = 0 } motorized = { x = 0 y = 1 } motorized = { x = 0 y = 2 } motorized = { x = 1 y = 0 } motorized = { x = 1 y = 1 } motorized = { x = 1 y = 2 } artillery_brigade = { x = 2 y = 0 } artillery_brigade = { x = 2 y = 1 } } support = { engineer = { x = 0 y = 0 } recon = { x = 0 y = 1 } signal_company = { x = 0 y = 2 } } } }
-			capital_scope = { create_unit = { division = "name = \"63rd Airborne Assault Brigade\" division_template = \"Belgrade Special Mobile Brigade\" start_experience_factor = 0.65 start_equipment_factor = 1.0" owner = YUG } create_unit = { division = "name = \"Nis Mountain Guerrilla Mobile Brigade\" division_template = \"Belgrade Special Mobile Brigade\" start_experience_factor = 0.65 start_equipment_factor = 1.0" owner = YUG } }
+			if = { limit = { NOT = { has_template = "贝尔格莱德特种机动旅" } } division_template = { name = "贝尔格莱德特种机动旅" regiments = { motorized = { x = 0 y = 0 } motorized = { x = 0 y = 1 } motorized = { x = 0 y = 2 } motorized = { x = 1 y = 0 } motorized = { x = 1 y = 1 } motorized = { x = 1 y = 2 } } regimental_support = { artillery_brigade = { x = 0 y = 0 } artillery_brigade = { x = 1 y = 0 } } support = { engineer = { x = 0 y = 0 } recon = { x = 0 y = 1 } signal_company = { x = 0 y = 2 } } } }
+			capital_scope = { create_unit = { division = "name = \"第63空降突击旅\" division_template = \"贝尔格莱德特种机动旅\" start_experience_factor = 0.65 start_equipment_factor = 1.0" owner = YUG } create_unit = { division = "name = \"尼什山地游击机动旅\" division_template = \"贝尔格莱德特种机动旅\" start_experience_factor = 0.65 start_equipment_factor = 1.0" owner = YUG } }
 		}
 	}
 	focus = {

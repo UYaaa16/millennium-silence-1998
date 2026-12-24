@@ -1,0 +1,41 @@
+### 1998.01.01 SLV 陆军常备部队与武器储备（按1998年斯洛文尼亚武装部队现役约9.5k地面兵力实装） ###
+
+division_template = {
+	name = "斯洛文尼亚摩托化旅"
+	division_names_group = MS98_GEN_MOT_01
+	regiments = {
+		motorized = { x = 0 y = 0 }
+		motorized = { x = 0 y = 1 }
+		infantry = { x = 1 y = 0 }
+	}
+	support = {
+		engineer = { x = 0 y = 0 }
+		recon = { x = 0 y = 1 }
+	}
+}
+
+division_template = {
+	name = "斯洛文尼亚轻步兵团"
+	division_names_group = MS98_GEN_INF_01
+	regiments = {
+		infantry = { x = 0 y = 0 }
+		infantry = { x = 0 y = 1 }
+	}
+	support = {
+		recon = { x = 0 y = 0 }
+	}
+}
+
+units = {
+	division = { name = "第1旅（卢布尔雅那）" location = 9627 division_template = "斯洛文尼亚摩托化旅" start_experience_factor = 0.44 }
+	division = { name = "第72旅（马里博尔）" location = 665 division_template = "斯洛文尼亚摩托化旅" start_experience_factor = 0.42 }
+	division = { name = "第10海防团（普里莫尔斯卡）" location = 599 division_template = "斯洛文尼亚轻步兵团" start_experience_factor = 0.42 }
+}
+
+instant_effect = {
+	add_equipment_to_stockpile = { type = infantry_equipment_0 amount = 290 producer = SLV }
+	add_equipment_to_stockpile = { type = support_equipment_1 amount = 40 producer = SLV }
+	add_equipment_to_stockpile = { type = motorized_equipment_1 amount = 50 producer = SLV }
+	### 1998 开局军工生产线（1座军工厂） ###
+	add_equipment_production = { equipment = { type = infantry_equipment_0 creator = "SLV" } requested_factories = 1 progress = 0.50 efficiency = 60 }
+}

@@ -1,0 +1,28 @@
+### 1998.01.01 NIC 陆军常备部队与武器储备（按1998年尼加拉瓜陆军现役约14k地面兵力实装） ###
+
+division_template = {
+	name = "尼加拉瓜步兵旅"
+	division_names_group = MS98_GEN_INF_01
+	regiments = {
+		infantry = { x = 0 y = 0 }
+		infantry = { x = 0 y = 1 }
+		infantry = { x = 0 y = 2 }
+		infantry = { x = 0 y = 3 }
+	}
+	support = {
+		recon = { x = 0 y = 0 }
+	}
+}
+
+units = {
+	division = { name = "第1地区军事司令部（马那瓜）" location = 12738 division_template = "尼加拉瓜步兵旅" start_experience_factor = 0.38 }
+	division = { name = "第2地区军事司令部（西部防区）" location = 1988 division_template = "尼加拉瓜步兵旅" start_experience_factor = 0.36 }
+	division = { name = "第5地区军事司令部（布卢菲尔兹）" location = 2075 division_template = "尼加拉瓜步兵旅" start_experience_factor = 0.36 }
+}
+
+instant_effect = {
+	add_equipment_to_stockpile = { type = infantry_equipment_0 amount = 400 producer = NIC }
+	add_equipment_to_stockpile = { type = support_equipment_1 amount = 40 producer = NIC }
+	### 1998 开局军工生产线（1座军工厂） ###
+	add_equipment_production = { equipment = { type = infantry_equipment_0 creator = "NIC" } requested_factories = 1 progress = 0.50 efficiency = 60 }
+}

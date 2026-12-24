@@ -1,0 +1,91 @@
+### 1998.01.01 AST 陆军常备部队与武器储备（按1998年澳大利亚陆军常备与战备核心约26k地面兵力实装（第1/3/7旅及第二师各旅）） ###
+
+division_template = {
+	name = "澳大利亚机械化旅"
+	division_names_group = MS98_GEN_MEC_01
+	regiments = {
+		mechanized = { x = 0 y = 0 }
+		mechanized = { x = 0 y = 1 }
+		medium_armor = { x = 1 y = 0 }
+	}
+	regimental_support = {
+		artillery_brigade = { x = 0 y = 0 }
+	}
+	support = {
+		engineer = { x = 0 y = 0 }
+		mot_recon = { x = 0 y = 1 }
+		anti_air = { x = 0 y = 2 }
+	}
+}
+
+division_template = {
+	name = "澳大利亚快速部署旅"
+	division_names_group = MS98_GEN_PAR_01
+	regiments = {
+		paratrooper = { x = 0 y = 0 }
+		paratrooper = { x = 0 y = 1 }
+		paratrooper = { x = 1 y = 0 }
+	}
+	regimental_support = {
+		artillery_brigade = { x = 0 y = 0 }
+		artillery = { x = 1 y = 0 }
+	}
+	support = {
+		engineer = { x = 0 y = 0 }
+		recon = { x = 0 y = 1 }
+	}
+}
+
+division_template = {
+	name = "澳大利亚摩托化旅"
+	division_names_group = MS98_GEN_MOT_01
+	regiments = {
+		motorized = { x = 0 y = 0 }
+		motorized = { x = 0 y = 1 }
+		motorized = { x = 0 y = 2 }
+	}
+	regimental_support = {
+		artillery_brigade = { x = 0 y = 0 }
+	}
+	support = {
+		engineer = { x = 0 y = 0 }
+		recon = { x = 0 y = 1 }
+	}
+}
+
+division_template = {
+	name = "澳大利亚轻步兵旅"
+	division_names_group = MS98_GEN_INF_01
+	regiments = {
+		infantry = { x = 0 y = 0 }
+		infantry = { x = 0 y = 1 }
+	}
+	support = {
+		engineer = { x = 0 y = 0 }
+		recon = { x = 0 y = 1 }
+	}
+}
+
+units = {
+	division = { name = "第1旅（机械化，罗伯逊军营/达尔文）" location = 7669 division_template = "澳大利亚机械化旅" start_experience_factor = 0.52 }
+	division = { name = "第3旅（快速部署部队，汤斯维尔）" location = 7566 division_template = "澳大利亚快速部署旅" start_experience_factor = 0.54 }
+	division = { name = "第7旅（特遣部队，布里斯班）" location = 7564 division_template = "澳大利亚摩托化旅" start_experience_factor = 0.48 }
+	division = { name = "第5/8旅（第2师，悉尼）" location = 12406 division_template = "澳大利亚摩托化旅" start_experience_factor = 0.44 }
+	division = { name = "第4旅（第2师，墨尔本）" location = 7798 division_template = "澳大利亚摩托化旅" start_experience_factor = 0.44 }
+	division = { name = "第9旅（阿德莱德）" location = 12910 division_template = "澳大利亚轻步兵旅" start_experience_factor = 0.42 }
+	division = { name = "第13旅及西部部队（珀斯）" location = 1652 division_template = "澳大利亚轻步兵旅" start_experience_factor = 0.46 }
+}
+
+instant_effect = {
+	add_equipment_to_stockpile = { type = infantry_equipment_0 amount = 680 producer = AST }
+	add_equipment_to_stockpile = { type = support_equipment_1 amount = 90 producer = AST }
+	add_equipment_to_stockpile = { type = artillery_equipment_1 amount = 30 producer = AST }
+	add_equipment_to_stockpile = { type = motorized_equipment_1 amount = 100 producer = AST }
+	add_equipment_to_stockpile = { type = anti_air_equipment_1 amount = 20 producer = AST }
+	add_equipment_to_stockpile = { type = mechanized_equipment_1 amount = 100 producer = AST }
+	if = { limit = { has_dlc = "No Step Back" } add_equipment_to_stockpile = { type = medium_tank_chassis_1 variant_name = "豹 1A5 主战坦克" amount = 50 producer = ITA } }
+	else = { add_equipment_to_stockpile = { type = medium_tank_equipment_1 amount = 50 producer = ITA } }
+	### 1998 开局军工生产线（2座军工厂） ###
+	add_equipment_production = { equipment = { type = infantry_equipment_0 creator = "AST" } requested_factories = 1 progress = 0.50 efficiency = 60 }
+	add_equipment_production = { equipment = { type = support_equipment_1 creator = "AST" } requested_factories = 1 progress = 0.50 efficiency = 60 }
+}

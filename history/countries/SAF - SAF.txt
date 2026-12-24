@@ -1,4 +1,5 @@
 capital = 275
+oob = "SAF_1998"
 
 
 set_research_slots = 3
@@ -37,6 +38,80 @@ set_popularities = {
 
 recruit_character = ms98_SAF_nelson_mandela
 
+# 1998 Historical Military Commanders (Task 6)
+recruit_character = ms98_gen_SAF_georg_meiring
+recruit_character = ms98_gen_SAF_siphiwe_nyanda
+# END 1998 Historical Military Commanders
+
+
 complete_special_project = {
 	project = sp:sp_air_radar
 }
+
+# 1998 Air Force OOB & Variants (Task 7)
+if = {
+	limit = { has_dlc = "By Blood Alone" }
+	set_air_oob = "SAF_1998_air_bba"
+	set_technology = {
+		iw_small_airframe = 1
+		engines_1 = 1
+		aa_lmg = 1
+		early_bombs = 1
+		survivability_studies = 1
+		ms98_air_p1_var_sweep = 1
+		aircraft_construction = 1
+		air_torpedoe_1 = 1
+		bba_early_transport_plane = 1
+	}
+	create_equipment_variant = {
+		name = "Cheetah C/D"
+		type = small_plane_airframe_0
+		allow_without_tech = yes
+		modules = {
+			fixed_main_weapon_slot = aircraft_cannon_1_2x
+			fixed_auxiliary_weapon_slot_1 = heavy_mg_2x
+			engine_type_slot = engine_1_1x
+			special_type_slot_1 = drop_tanks
+			special_type_slot_2 = radio_navigation_1
+			aerodynamics_type_slot = ms98_aero_variable_sweep
+		}
+	}
+	create_equipment_variant = {
+		name = "Impala Mk II"
+		type = small_plane_cas_airframe_0
+		allow_without_tech = yes
+		modules = {
+			fixed_main_weapon_slot = bomb_locks
+			fixed_auxiliary_weapon_slot_1 = rocket_rails
+			engine_type_slot = engine_1_1x
+			special_type_slot_1 = armor_plate_small
+			special_type_slot_2 = self_sealing_fuel_tanks_small
+			aerodynamics_type_slot = ms98_aero_variable_sweep
+		}
+	}
+	create_equipment_variant = {
+		name = "C-47TP Turbo Dakota"
+		type = small_plane_naval_bomber_airframe_0
+		allow_without_tech = yes
+		modules = {
+			fixed_main_weapon_slot = torpedo_mounting
+			fixed_auxiliary_weapon_slot_1 = bomb_locks
+			engine_type_slot = engine_1_1x
+			special_type_slot_1 = drop_tanks
+			special_type_slot_2 = radio_navigation_1
+			aerodynamics_type_slot = ms98_aero_variable_sweep
+		}
+	}
+}
+if = {
+	limit = { NOT = { has_dlc = "By Blood Alone" } }
+	set_air_oob = "SAF_1998_air_legacy"
+	set_technology = {
+		early_fighter = 1
+		CAS1 = 1
+		fighter1 = 1
+		naval_bomber1 = 1
+		early_transport_plane = 1
+	}
+}
+# END 1998 Air Force OOB & Variants

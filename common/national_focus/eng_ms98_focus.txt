@@ -979,7 +979,7 @@ focus_tree = {
 			}
 			add_political_power = 120
 			if = {
-				limit = {
+				limit = { ms98_may_open_war = yes
 					country_exists = ARG
 					NOT = { is_in_faction_with = ARG }
 					NOT = { is_subject_of = ARG }
@@ -988,7 +988,7 @@ focus_tree = {
 				create_wargoal = { type = annex_everything target = ARG }
 			}
 			if = {
-				limit = {
+				limit = { ms98_may_open_war = yes
 					country_exists = IRQ
 					NOT = { is_in_faction_with = IRQ }
 					NOT = { is_subject_of = IRQ }
@@ -1334,7 +1334,7 @@ focus_tree = {
 			add_state_claim = 134
 			add_state_claim = 135
 			if = {
-				limit = {
+				limit = { ms98_may_open_war = yes
 					country_exists = IRE
 					NOT = { is_in_faction_with = IRE }
 					NOT = { is_subject_of = IRE }
@@ -1372,11 +1372,11 @@ focus_tree = {
 			}
 			navy_experience = 35
 			if = {
-				limit = { IRE = { exists = yes NOT = { is_in_faction_with = ENG } } }
+				limit = { ms98_may_open_war = yes IRE = { exists = yes NOT = { is_in_faction_with = ENG } } }
 				create_wargoal = { type = annex_everything target = IRE }
 			}
 			if = {
-				limit = {
+				limit = { ms98_may_open_war = yes
 					country_exists = ICE
 					NOT = { is_in_faction_with = ICE }
 					NOT = { is_subject_of = ICE }
@@ -1385,7 +1385,7 @@ focus_tree = {
 				create_wargoal = { type = annex_everything target = ICE }
 			}
 			if = {
-				limit = {
+				limit = { ms98_may_open_war = yes
 					country_exists = NOR
 					NOT = { is_in_faction_with = NOR }
 					NOT = { is_subject_of = NOR }
@@ -1658,11 +1658,11 @@ focus_tree = {
 		completion_reward = {
 			navy_experience = 35
 			if = {
-				limit = { IRE = { exists = yes NOT = { is_in_faction_with = ENG } } }
+				limit = { ms98_may_open_war = yes IRE = { exists = yes NOT = { is_in_faction_with = ENG } } }
 				create_wargoal = { type = puppet_wargoal_focus target = IRE }
 			}
 			if = {
-				limit = {
+				limit = { ms98_may_open_war = yes
 					country_exists = SPR
 					NOT = { is_in_faction_with = SPR }
 					NOT = { is_subject_of = SPR }
@@ -1671,7 +1671,7 @@ focus_tree = {
 				create_wargoal = { type = puppet_wargoal_focus target = SPR }
 			}
 			if = {
-				limit = {
+				limit = { ms98_may_open_war = yes
 					country_exists = FRA
 					NOT = { is_in_faction_with = FRA }
 					NOT = { is_subject_of = FRA }
@@ -1680,7 +1680,7 @@ focus_tree = {
 				create_wargoal = { type = puppet_wargoal_focus target = FRA }
 			}
 			if = {
-				limit = {
+				limit = { ms98_may_open_war = yes
 					country_exists = BEL
 					NOT = { is_in_faction_with = BEL }
 					NOT = { is_subject_of = BEL }
@@ -1689,7 +1689,7 @@ focus_tree = {
 				create_wargoal = { type = puppet_wargoal_focus target = BEL }
 			}
 			if = {
-				limit = {
+				limit = { ms98_may_open_war = yes
 					country_exists = HOL
 					NOT = { is_in_faction_with = HOL }
 					NOT = { is_subject_of = HOL }
@@ -1870,8 +1870,8 @@ focus_tree = {
 			add_command_power = 50
 			add_doctrine_cost_reduction = { name = ENG_ms98_exp_sas_16_air_assault cost_reduction = 0.5 uses = 2 category = land_doctrine }
 			add_equipment_to_stockpile = { type = support_equipment amount = 500 producer = ENG }
-			if = { limit = { NOT = { has_template = "Royal Air Assault Brigade" } } division_template = { name = "Royal Air Assault Brigade" regiments = { motorized = { x = 0 y = 0 } motorized = { x = 0 y = 1 } motorized = { x = 0 y = 2 } motorized = { x = 1 y = 0 } motorized = { x = 1 y = 1 } motorized = { x = 1 y = 2 } artillery_brigade = { x = 2 y = 0 } artillery_brigade = { x = 2 y = 1 } } support = { engineer = { x = 0 y = 0 } recon = { x = 0 y = 1 } signal_company = { x = 0 y = 2 } } } }
-			capital_scope = { create_unit = { division = "name = \"16th Air Assault Brigade\" division_template = \"Royal Air Assault Brigade\" start_experience_factor = 0.65 start_equipment_factor = 1.0" owner = ENG } create_unit = { division = "name = \"3 Commando Brigade Vanguard Group\" division_template = \"Royal Air Assault Brigade\" start_experience_factor = 0.65 start_equipment_factor = 1.0" owner = ENG } }
+			if = { limit = { NOT = { has_template = "皇家空中突击旅" } } division_template = { name = "皇家空中突击旅" regiments = { motorized = { x = 0 y = 0 } motorized = { x = 0 y = 1 } motorized = { x = 0 y = 2 } motorized = { x = 1 y = 0 } motorized = { x = 1 y = 1 } motorized = { x = 1 y = 2 } } regimental_support = { artillery_brigade = { x = 0 y = 0 } artillery_brigade = { x = 1 y = 0 } } support = { engineer = { x = 0 y = 0 } recon = { x = 0 y = 1 } signal_company = { x = 0 y = 2 } } } }
+			capital_scope = { create_unit = { division = "name = \"第16空中突击旅\" division_template = \"皇家空中突击旅\" start_experience_factor = 0.65 start_equipment_factor = 1.0" owner = ENG } create_unit = { division = "name = \"第3突击旅先锋群\" division_template = \"皇家空中突击旅\" start_experience_factor = 0.65 start_equipment_factor = 1.0" owner = ENG } }
 		}
 	}
 	focus = {
@@ -2307,7 +2307,7 @@ focus_tree = {
 			add_equipment_to_stockpile = { type = infantry_equipment amount = 5000 producer = ENG }
 			add_equipment_to_stockpile = { type = artillery_equipment amount = 350 producer = ENG }
 			if = {
-				limit = {
+				limit = { ms98_may_open_war = yes
 					country_exists = ARG
 					NOT = { is_in_faction_with = ARG }
 					NOT = { is_subject_of = ARG }
@@ -2316,7 +2316,7 @@ focus_tree = {
 				create_wargoal = { type = annex_everything target = ARG }
 			}
 			if = {
-				limit = {
+				limit = { ms98_may_open_war = yes
 					country_exists = IRQ
 					NOT = { is_in_faction_with = IRQ }
 					NOT = { is_subject_of = IRQ }

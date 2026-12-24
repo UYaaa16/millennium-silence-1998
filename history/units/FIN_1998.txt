@@ -1,0 +1,76 @@
+### 1998.01.01 FIN 陆军常备部队与武器储备（按1998年芬兰国防军常备现役约26k地面兵力实装（含装甲旅与战备旅）） ###
+
+division_template = {
+	name = "芬兰装甲旅"
+	division_names_group = MS98_GEN_ARM_01
+	regiments = {
+		medium_armor = { x = 0 y = 0 }
+		medium_armor = { x = 0 y = 1 }
+		mechanized = { x = 1 y = 0 }
+		mechanized = { x = 1 y = 1 }
+	}
+	regimental_support = {
+		artillery_brigade = { x = 0 y = 0 }
+	}
+	support = {
+		engineer = { x = 0 y = 0 }
+		recon = { x = 0 y = 1 }
+		anti_air = { x = 0 y = 2 }
+	}
+}
+
+division_template = {
+	name = "芬兰战备猎兵旅"
+	division_names_group = MS98_GEN_MOT_01
+	regiments = {
+		motorized = { x = 0 y = 0 }
+		motorized = { x = 0 y = 1 }
+		motorized = { x = 1 y = 0 }
+	}
+	regimental_support = {
+		artillery_brigade = { x = 0 y = 0 }
+		artillery = { x = 1 y = 0 }
+	}
+	support = {
+		engineer = { x = 0 y = 0 }
+		recon = { x = 0 y = 1 }
+	}
+}
+
+division_template = {
+	name = "芬兰北极猎兵旅"
+	division_names_group = MS98_GEN_MNT_01
+	regiments = {
+		mountaineers = { x = 0 y = 0 }
+		mountaineers = { x = 0 y = 1 }
+		mountaineers = { x = 0 y = 2 }
+	}
+	support = {
+		engineer = { x = 0 y = 0 }
+		recon = { x = 0 y = 1 }
+	}
+}
+
+units = {
+	division = { name = "装甲旅（帕罗拉）" location = 9167 division_template = "芬兰装甲旅" start_experience_factor = 0.50 }
+	division = { name = "波里战备旅" location = 3117 division_template = "芬兰战备猎兵旅" start_experience_factor = 0.48 }
+	division = { name = "卡累利阿战备旅" location = 9183 division_template = "芬兰战备猎兵旅" start_experience_factor = 0.48 }
+	division = { name = "凯努战备旅" location = 158 division_template = "芬兰战备猎兵旅" start_experience_factor = 0.48 }
+	division = { name = "近卫猎兵团（赫尔辛基）" location = 11105 division_template = "芬兰战备猎兵旅" start_experience_factor = 0.48 }
+	division = { name = "猎兵旅（索丹屈莱/罗瓦涅米）" location = 6087 division_template = "芬兰北极猎兵旅" start_experience_factor = 0.50 }
+}
+
+instant_effect = {
+	add_equipment_to_stockpile = { type = infantry_equipment_0 amount = 640 producer = FIN }
+	add_equipment_to_stockpile = { type = support_equipment_1 amount = 80 producer = FIN }
+	add_equipment_to_stockpile = { type = artillery_equipment_1 amount = 40 producer = FIN }
+	add_equipment_to_stockpile = { type = motorized_equipment_1 amount = 130 producer = FIN }
+	add_equipment_to_stockpile = { type = anti_air_equipment_1 amount = 20 producer = FIN }
+	add_equipment_to_stockpile = { type = mechanized_equipment_1 amount = 100 producer = FIN }
+	if = { limit = { has_dlc = "No Step Back" } add_equipment_to_stockpile = { type = medium_tank_chassis_1 variant_name = "T-72B 主战坦克" amount = 90 producer = SOV } }
+	else = { add_equipment_to_stockpile = { type = medium_tank_equipment_1 amount = 90 producer = SOV } }
+	### 1998 开局军工生产线（3座军工厂） ###
+	add_equipment_production = { equipment = { type = infantry_equipment_0 creator = "FIN" } requested_factories = 1 progress = 0.50 efficiency = 60 }
+	add_equipment_production = { equipment = { type = support_equipment_1 creator = "FIN" } requested_factories = 1 progress = 0.50 efficiency = 60 }
+	add_equipment_production = { equipment = { type = artillery_equipment_1 creator = "FIN" } requested_factories = 1 progress = 0.50 efficiency = 60 }
+}

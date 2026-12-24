@@ -1,0 +1,94 @@
+### 1998.01.01 ETH 陆军常备部队与武器储备（按1998年初埃塞俄比亚国防军(ENDF)现役约118k地面兵力实装） ###
+
+division_template = {
+	name = "埃塞俄比亚机械化师"
+	division_names_group = MS98_GEN_MEC_01
+	regiments = {
+		mechanized = { x = 0 y = 0 }
+		mechanized = { x = 0 y = 1 }
+		mechanized = { x = 0 y = 2 }
+		mechanized = { x = 0 y = 3 }
+		medium_armor = { x = 1 y = 0 }
+		medium_armor = { x = 1 y = 1 }
+		motorized = { x = 2 y = 0 }
+		motorized = { x = 2 y = 1 }
+	}
+	regimental_support = {
+		artillery_brigade = { x = 0 y = 0 }
+	}
+	support = {
+		engineer = { x = 0 y = 0 }
+		recon = { x = 0 y = 1 }
+		anti_air = { x = 0 y = 2 }
+	}
+}
+
+division_template = {
+	name = "埃塞俄比亚步兵师"
+	division_names_group = MS98_GEN_INF_01
+	regiments = {
+		infantry = { x = 0 y = 0 }
+		infantry = { x = 0 y = 1 }
+		infantry = { x = 0 y = 2 }
+		infantry = { x = 0 y = 3 }
+		infantry = { x = 1 y = 0 }
+		infantry = { x = 1 y = 1 }
+		infantry = { x = 1 y = 2 }
+		infantry = { x = 1 y = 3 }
+		infantry = { x = 2 y = 0 }
+		infantry = { x = 2 y = 1 }
+	}
+	regimental_support = {
+		artillery_brigade = { x = 0 y = 0 }
+	}
+	support = {
+		engineer = { x = 0 y = 0 }
+		recon = { x = 0 y = 1 }
+	}
+}
+
+division_template = {
+	name = "埃塞俄比亚突击师"
+	division_names_group = MS98_GEN_MNT_01
+	regiments = {
+		mountaineers = { x = 0 y = 0 }
+		mountaineers = { x = 0 y = 1 }
+		mountaineers = { x = 0 y = 2 }
+		mountaineers = { x = 0 y = 3 }
+		mountaineers = { x = 1 y = 0 }
+		mountaineers = { x = 1 y = 1 }
+	}
+	support = {
+		engineer = { x = 0 y = 0 }
+		recon = { x = 0 y = 1 }
+	}
+}
+
+units = {
+	division = { name = "第108机械化师（亚的斯亚贝巴）" location = 5010 division_template = "埃塞俄比亚机械化师" start_experience_factor = 0.42 }
+	division = { name = "第11机械化师（北部司令部，默克莱）" location = 2072 division_template = "埃塞俄比亚机械化师" start_experience_factor = 0.44 }
+	division = { name = "第21步兵师（提格雷/阿杜瓦）" location = 13238 division_template = "埃塞俄比亚步兵师" start_experience_factor = 0.42 }
+	division = { name = "第23步兵师（提格雷/阿克苏姆）" location = 13237 division_template = "埃塞俄比亚步兵师" start_experience_factor = 0.42 }
+	division = { name = "第14步兵师（阿法尔/奥萨）" location = 13240 division_template = "埃塞俄比亚步兵师" start_experience_factor = 0.40 }
+	division = { name = "第12步兵师（东部司令部，哈勒尔）" location = 13249 division_template = "埃塞俄比亚步兵师" start_experience_factor = 0.40 }
+	division = { name = "第13步兵师（德雷达瓦）" location = 7980 division_template = "埃塞俄比亚步兵师" start_experience_factor = 0.40 }
+	division = { name = "第19步兵师（西部司令部，贡德尔）" location = 1984 division_template = "埃塞俄比亚步兵师" start_experience_factor = 0.40 }
+	division = { name = "第24步兵师（德西/沃洛）" location = 5097 division_template = "埃塞俄比亚步兵师" start_experience_factor = 0.40 }
+	division = { name = "第31步兵师（南方司令部，锡达莫）" location = 13246 division_template = "埃塞俄比亚步兵师" start_experience_factor = 0.38 }
+	division = { name = "阿加齐突击师（亚的斯亚贝巴）" location = 5010 division_template = "埃塞俄比亚突击师" start_experience_factor = 0.48 }
+}
+
+instant_effect = {
+	add_equipment_to_stockpile = { type = infantry_equipment_0 amount = 3180 producer = ETH }
+	add_equipment_to_stockpile = { type = support_equipment_1 amount = 140 producer = ETH }
+	add_equipment_to_stockpile = { type = artillery_equipment_1 amount = 60 producer = ETH }
+	add_equipment_to_stockpile = { type = motorized_equipment_1 amount = 50 producer = ETH }
+	add_equipment_to_stockpile = { type = anti_air_equipment_1 amount = 20 producer = ETH }
+	add_equipment_to_stockpile = { type = mechanized_equipment_1 amount = 380 producer = ETH }
+	if = { limit = { has_dlc = "No Step Back" } add_equipment_to_stockpile = { type = medium_tank_chassis_1 variant_name = "T-72B 主战坦克" amount = 170 producer = SOV } }
+	else = { add_equipment_to_stockpile = { type = medium_tank_equipment_1 amount = 170 producer = SOV } }
+	### 1998 开局军工生产线（3座军工厂） ###
+	add_equipment_production = { equipment = { type = infantry_equipment_0 creator = "ETH" } requested_factories = 1 progress = 0.50 efficiency = 60 }
+	add_equipment_production = { equipment = { type = support_equipment_1 creator = "ETH" } requested_factories = 1 progress = 0.50 efficiency = 60 }
+	add_equipment_production = { equipment = { type = artillery_equipment_1 creator = "ETH" } requested_factories = 1 progress = 0.50 efficiency = 60 }
+}

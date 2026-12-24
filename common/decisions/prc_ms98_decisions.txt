@@ -435,6 +435,21 @@ ms98_crisis_ops_category = {
 		days_remove = 14
 		fire_only_once = yes
 		ai_will_do = { factor = 95 }
+		complete_effect = {
+			set_country_flag = ms98_dd_ms98_ops_hk_speculator_counterattack	# 决议已执行标记（决议栏常驻判定用）
+			custom_effect_tooltip = ms98_hk_fiscal_cost_tt
+			hidden_effect = {
+				subtract_from_variable = { ms98_treasury = 30 }
+				if = {
+					limit = { check_variable = { var = ms98_treasury value = 0 compare = less_than } }
+					set_temp_variable = { t_deficit = ms98_treasury }
+					multiply_temp_variable = { t_deficit = -1 }
+					add_to_variable = { ms98_debt = t_deficit }
+					set_variable = { ms98_treasury = 0 }
+				}
+				ms98_econ_recalculate = yes
+			}
+		}
 		remove_effect = {
 			clr_country_flag = ms98_hk_attack_active
 			set_country_flag = ms98_hk_defended
@@ -452,10 +467,11 @@ ms98_crisis_ops_category = {
 				add_extra_state_shared_building_slots = 1
 				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
 			}
+			hidden_effect = {
+				add_to_variable = { ms98_treasury = 55 }
+				ms98_econ_recalculate = yes
+			}
 			custom_effect_tooltip = ms98_hk_victory_tt
-		}
-		complete_effect = {
-			set_country_flag = ms98_dd_ms98_ops_hk_speculator_counterattack	# 决议已执行标记（决议栏常驻判定用）
 		}
 	}
 
@@ -472,6 +488,18 @@ ms98_crisis_ops_category = {
 		complete_effect = {
 			set_country_flag = ms98_dd_ms98_ops_jakarta_evac_bridge	# 决议已执行标记（决议栏常驻判定用）
 			add_command_power = -20
+			custom_effect_tooltip = ms98_jakarta_evac_cost_tt
+			hidden_effect = {
+				subtract_from_variable = { ms98_treasury = 15 }
+				if = {
+					limit = { check_variable = { var = ms98_treasury value = 0 compare = less_than } }
+					set_temp_variable = { t_deficit = ms98_treasury }
+					multiply_temp_variable = { t_deficit = -1 }
+					add_to_variable = { ms98_debt = t_deficit }
+					set_variable = { ms98_treasury = 0 }
+				}
+				ms98_econ_recalculate = yes
+			}
 		}
 		remove_effect = {
 			clr_country_flag = ms98_jakarta_crisis_active
@@ -483,6 +511,21 @@ ms98_crisis_ops_category = {
 			add_manpower = 8000
 			add_stability = 0.03
 			add_war_support = 0.03
+			if = {
+				limit = { 592 = { is_controlled_by = PRC } }
+				592 = {
+					add_extra_state_shared_building_slots = 1
+					add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+				}
+			}
+			add_timed_idea = {
+				idea = ms98_overseas_capital_return_idea
+				days = 180
+			}
+			hidden_effect = {
+				add_to_variable = { ms98_treasury = 30 }
+				ms98_econ_recalculate = yes
+			}
 			custom_effect_tooltip = ms98_jakarta_evac_tt
 		}
 	}
@@ -497,6 +540,21 @@ ms98_crisis_ops_category = {
 		days_remove = 20
 		fire_only_once = yes
 		ai_will_do = { factor = 90 }
+		complete_effect = {
+			set_country_flag = ms98_dd_ms98_ops_y2k_national_patch	# 决议已执行标记（决议栏常驻判定用）
+			custom_effect_tooltip = ms98_y2k_fiscal_cost_tt
+			hidden_effect = {
+				subtract_from_variable = { ms98_treasury = 10 }
+				if = {
+					limit = { check_variable = { var = ms98_treasury value = 0 compare = less_than } }
+					set_temp_variable = { t_deficit = ms98_treasury }
+					multiply_temp_variable = { t_deficit = -1 }
+					add_to_variable = { ms98_debt = t_deficit }
+					set_variable = { ms98_treasury = 0 }
+				}
+				ms98_econ_recalculate = yes
+			}
+		}
 		remove_effect = {
 			set_country_flag = ms98_y2k_prepared
 			clr_country_flag = ms98_y2k_alert_active
@@ -505,9 +563,17 @@ ms98_crisis_ops_category = {
 				remove_ideas = ms98_y2k_bug_crisis_idea
 			}
 			ms98_prc_apply_y2k_immune = yes
-		}
-		complete_effect = {
-			set_country_flag = ms98_dd_ms98_ops_y2k_national_patch	# 决议已执行标记（决议栏常驻判定用）
+			add_tech_bonus = {
+				name = ms98_ops_y2k_national_patch
+				bonus = 0.50
+				uses = 1
+				category = electronics
+			}
+			hidden_effect = {
+				add_to_variable = { ms98_treasury = 15 }
+				ms98_econ_recalculate = yes
+			}
+			custom_effect_tooltip = ms98_y2k_fiscal_reward_tt
 		}
 	}
 

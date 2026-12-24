@@ -37,7 +37,7 @@ NDefines_Graphics.NGraphics.DRAW_FOW_FADE_LENGTH = 1.0
 NDefines_Graphics.NGraphics.MIN_TRAIN_WAGON_COUNT = 3
 NDefines_Graphics.NGraphics.MAX_TRAIN_WAGON_COUNT = 5
 NDefines_Graphics.NGraphics.RAILWAY_CAMERA_CUTOFF = 450.0          -- vanilla 300.0 (keep rails & 3D trains visible at tactical zoom)
-NDefines_Graphics.NGraphics.TUNNELBANA_TIMETABLE = { 4200, 6800 }  -- vanilla { 9200, 12000 } (more frequent visible train service)
+NDefines_Graphics.NGraphics.TUNNELBANA_TIMETABLE = { 9200, 12000 }  -- same as vanilla: shorter intervals make trains run nose to tail like one endless train
 
 -- Compact railway bridge & track clearance for subdivided provinces (prevents spline folding/twisting on short river crossings)
 NDefines_Graphics.NGraphics.RAILWAY_BRIDGE_WIDTH = 2.0            -- vanilla 4.0

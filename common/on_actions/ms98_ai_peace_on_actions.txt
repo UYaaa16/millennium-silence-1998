@@ -1,0 +1,24 @@
+on_actions = {
+	on_startup = {
+		effect = {
+			every_country = { ms98_ai_peace_attach = yes }
+		}
+	}
+
+	# countries that appear later (civil wars, released states) and older saves
+	on_weekly = {
+		effect = { ms98_ai_peace_attach = yes }
+	}
+
+	on_daily_PRK = {
+		effect = {
+			if = {
+				limit = {
+					has_country_flag = ms98_prk_crisis_on_hold
+					ms98_prk_may_attack = yes
+				}
+				ms98_prk_crisis_submarine = yes
+			}
+		}
+	}
+}

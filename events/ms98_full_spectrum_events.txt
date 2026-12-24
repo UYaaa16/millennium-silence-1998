@@ -69,15 +69,61 @@ country_event = {
 	title = ms98_fsbj.3.t
 	desc = ms98_fsbj.3.d
 	picture = GFX_report_event_ms98_fsbj_ultimatum
-
 	is_triggered_only = yes
-
 	option = {
 		name = ms98_fsbj.3.a
+		ai_chance = {
+			factor = 100
+		}
 		add_political_power = 50
 		add_war_support = 0.06
 		add_opinion_modifier = { target = USA modifier = large_decrease }
-		ms98_fsbj_declare_nato_war = yes
+		custom_effect_tooltip = ms98_cr_war_tt
+		ms98_cr_war_begins = yes
+	}
+	option = {
+		name = ms98_fsbj.3.b
+		trigger = {
+			has_country_flag = ms98_cr_started
+			ms98_cr_active = yes
+			check_variable = { ms98_cr_tension < 86 }
+		}
+		ai_chance = {
+			factor = 0
+		}
+		custom_effect_tooltip = ms98_cr_delay_tt
+		add_political_power = -20
+		custom_effect_tooltip = ms98_cr_tt_p5_p10_0
+		hidden_effect = {
+			set_temp_variable = { ms98_cr_dt = 5 }
+			set_temp_variable = { ms98_cr_dr = 10 }
+			set_temp_variable = { ms98_cr_dp = 0 }
+			ms98_cr_change = yes
+		}
+		ms98_cr_wait_14 = yes
+	}
+	option = {
+		name = ms98_fsbj.3.c
+		trigger = {
+			has_country_flag = ms98_cr_started
+			ms98_cr_active = yes
+			check_variable = { ms98_cr_proof > 1 }
+		}
+		ai_chance = {
+			factor = 0
+		}
+		custom_effect_tooltip = ms98_cr_half_tt
+		add_stability = -0.03
+		add_war_support = -0.04
+		set_country_flag = ms98_cr_half_yes
+		custom_effect_tooltip = ms98_cr_tt_m5_p5_0
+		hidden_effect = {
+			set_temp_variable = { ms98_cr_dt = -5 }
+			set_temp_variable = { ms98_cr_dr = 5 }
+			set_temp_variable = { ms98_cr_dp = 0 }
+			ms98_cr_change = yes
+		}
+		ms98_cr_wait_10 = yes
 	}
 }
 

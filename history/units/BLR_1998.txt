@@ -1,0 +1,83 @@
+### 1998.01.01 BLR 陆军常备部队与武器储备（按1998年白俄罗斯陆军与机动部队现役约53k地面兵力实装） ###
+
+division_template = {
+	name = "白俄罗斯近卫机械化旅"
+	division_names_group = MS98_GEN_MEC_01
+	regiments = {
+		mechanized = { x = 0 y = 0 }
+		mechanized = { x = 0 y = 1 }
+		mechanized = { x = 0 y = 2 }
+		mechanized = { x = 0 y = 3 }
+		medium_armor = { x = 1 y = 0 }
+		medium_armor = { x = 1 y = 1 }
+	}
+	regimental_support = {
+		artillery_brigade = { x = 0 y = 0 }
+		artillery = { x = 1 y = 0 }
+	}
+	support = {
+		engineer = { x = 0 y = 0 }
+		mot_recon = { x = 0 y = 1 }
+		anti_air = { x = 0 y = 2 }
+	}
+}
+
+division_template = {
+	name = "白俄罗斯机械化基干旅"
+	division_names_group = MS98_GEN_MOT_01
+	regiments = {
+		motorized = { x = 0 y = 0 }
+		motorized = { x = 0 y = 1 }
+		motorized = { x = 0 y = 2 }
+		medium_armor = { x = 1 y = 0 }
+	}
+	regimental_support = {
+		artillery_brigade = { x = 0 y = 0 }
+	}
+	support = {
+		engineer = { x = 0 y = 0 }
+		recon = { x = 0 y = 1 }
+		anti_air = { x = 0 y = 2 }
+	}
+}
+
+division_template = {
+	name = "白俄罗斯近卫机动旅"
+	division_names_group = MS98_GEN_PAR_01
+	regiments = {
+		paratrooper = { x = 0 y = 0 }
+		paratrooper = { x = 0 y = 1 }
+		paratrooper = { x = 0 y = 2 }
+		paratrooper = { x = 0 y = 3 }
+	}
+	regimental_support = {
+		artillery = { x = 0 y = 0 }
+	}
+	support = {
+		engineer = { x = 0 y = 0 }
+		recon = { x = 0 y = 1 }
+	}
+}
+
+units = {
+	division = { name = "第120近卫机械化旅（明斯克-乌鲁奇耶）" location = 11370 division_template = "白俄罗斯近卫机械化旅" start_experience_factor = 0.46 }
+	division = { name = "第6独立近卫机械化旅（格罗德诺）" location = 3393 division_template = "白俄罗斯近卫机械化旅" start_experience_factor = 0.46 }
+	division = { name = "第11独立近卫机械化旅（斯洛尼姆）" location = 9304 division_template = "白俄罗斯近卫机械化旅" start_experience_factor = 0.45 }
+	division = { name = "第19近卫动员基地（扎斯洛诺沃）" location = 11241 division_template = "白俄罗斯机械化基干旅" start_experience_factor = 0.40 }
+	division = { name = "第30独立机械化基地（博布鲁伊斯克）" location = 3350 division_template = "白俄罗斯机械化基干旅" start_experience_factor = 0.38 }
+	division = { name = "第50独立机械化基地（戈梅利）" location = 9288 division_template = "白俄罗斯机械化基干旅" start_experience_factor = 0.38 }
+	division = { name = "第38独立近卫机动旅（布列斯特）" location = 3392 division_template = "白俄罗斯近卫机动旅" start_experience_factor = 0.50 }
+	division = { name = "第103独立近卫机动旅（维捷布斯克）" location = 11241 division_template = "白俄罗斯近卫机动旅" start_experience_factor = 0.50 }
+	division = { name = "第5独立特种作战旅（马里纳戈尔卡）" location = 11370 division_template = "白俄罗斯近卫机动旅" start_experience_factor = 0.52 }
+}
+
+instant_effect = {
+	add_equipment_to_stockpile = { type = infantry_equipment_0 amount = 1240 producer = BLR }
+	add_equipment_to_stockpile = { type = support_equipment_1 amount = 110 producer = BLR }
+	add_equipment_to_stockpile = { type = artillery_equipment_1 amount = 50 producer = BLR }
+	add_equipment_to_stockpile = { type = motorized_equipment_1 amount = 110 producer = BLR }
+	add_equipment_to_stockpile = { type = anti_air_equipment_1 amount = 20 producer = BLR }
+	add_equipment_to_stockpile = { type = mechanized_equipment_1 amount = 570 producer = BLR }
+	if = { limit = { has_dlc = "No Step Back" } add_equipment_to_stockpile = { type = medium_tank_chassis_1 variant_name = "T-72B 主战坦克" amount = 370 producer = SOV } }
+	else = { add_equipment_to_stockpile = { type = medium_tank_equipment_1 amount = 370 producer = SOV } }
+}

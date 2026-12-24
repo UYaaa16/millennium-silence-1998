@@ -1,0 +1,54 @@
+### 1998.01.01 UGA 陆军常备部队与武器储备（按1998年乌干达人民国防军(UPDF)现役约45k地面兵力实装） ###
+
+division_template = {
+	name = "乌干达装甲旅"
+	division_names_group = MS98_GEN_ARM_01
+	regiments = {
+		light_armor = { x = 0 y = 0 }
+		light_armor = { x = 0 y = 1 }
+		motorized = { x = 1 y = 0 }
+		motorized = { x = 1 y = 1 }
+		motorized = { x = 1 y = 2 }
+	}
+	support = {
+		recon = { x = 0 y = 0 }
+	}
+}
+
+division_template = {
+	name = "乌干达步兵师"
+	division_names_group = MS98_GEN_INF_01
+	regiments = {
+		infantry = { x = 0 y = 0 }
+		infantry = { x = 0 y = 1 }
+		infantry = { x = 0 y = 2 }
+		infantry = { x = 0 y = 3 }
+		infantry = { x = 1 y = 0 }
+		infantry = { x = 1 y = 1 }
+		infantry = { x = 1 y = 2 }
+	}
+	regimental_support = {
+		artillery_brigade = { x = 0 y = 0 }
+	}
+	support = {
+		recon = { x = 0 y = 0 }
+	}
+}
+
+units = {
+	division = { name = "装甲旅（坎帕拉/马萨卡）" location = 12989 division_template = "乌干达装甲旅" start_experience_factor = 0.42 }
+	division = { name = "第1师（坎帕拉）" location = 12989 division_template = "乌干达步兵师" start_experience_factor = 0.40 }
+	division = { name = "第2师（乌干达西部）" location = 3854 division_template = "乌干达步兵师" start_experience_factor = 0.42 }
+	division = { name = "第3师（乌干达东部）" location = 7088 division_template = "乌干达步兵师" start_experience_factor = 0.40 }
+	division = { name = "第4师（乌干达北部/古卢）" location = 7133 division_template = "乌干达步兵师" start_experience_factor = 0.44 }
+	division = { name = "第5师（北部防区）" location = 8223 division_template = "乌干达步兵师" start_experience_factor = 0.40 }
+}
+
+instant_effect = {
+	add_equipment_to_stockpile = { type = infantry_equipment_0 amount = 1220 producer = UGA }
+	add_equipment_to_stockpile = { type = support_equipment_1 amount = 40 producer = UGA }
+	add_equipment_to_stockpile = { type = artillery_equipment_1 amount = 30 producer = UGA }
+	add_equipment_to_stockpile = { type = motorized_equipment_1 amount = 40 producer = UGA }
+	if = { limit = { has_dlc = "No Step Back" } add_equipment_to_stockpile = { type = light_tank_chassis_0 variant_name = "2S25 章鱼-SD 空降轻坦" amount = 90 producer = SOV } }
+	else = { add_equipment_to_stockpile = { type = light_tank_equipment_1 amount = 90 producer = SOV } }
+}

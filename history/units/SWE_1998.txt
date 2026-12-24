@@ -1,0 +1,76 @@
+### 1998.01.01 SWE 陆军常备部队与武器储备（按1998年瑞典陆军(FB96)现役常备约35k地面兵力实装） ###
+
+division_template = {
+	name = "瑞典机械化旅"
+	division_names_group = MS98_GEN_MEC_01
+	regiments = {
+		mechanized = { x = 0 y = 0 }
+		mechanized = { x = 0 y = 1 }
+		mechanized = { x = 0 y = 2 }
+		medium_armor = { x = 1 y = 0 }
+		medium_armor = { x = 1 y = 1 }
+	}
+	regimental_support = {
+		artillery_brigade = { x = 0 y = 0 }
+	}
+	support = {
+		engineer = { x = 0 y = 0 }
+		mot_recon = { x = 0 y = 1 }
+		anti_air = { x = 0 y = 2 }
+	}
+}
+
+division_template = {
+	name = "瑞典诺尔兰猎兵旅"
+	division_names_group = MS98_GEN_MNT_01
+	regiments = {
+		mountaineers = { x = 0 y = 0 }
+		mountaineers = { x = 0 y = 1 }
+		mountaineers = { x = 0 y = 2 }
+	}
+	regimental_support = {
+		artillery_brigade = { x = 0 y = 0 }
+	}
+	support = {
+		engineer = { x = 0 y = 0 }
+		recon = { x = 0 y = 1 }
+	}
+}
+
+division_template = {
+	name = "瑞典两栖团"
+	division_names_group = MS98_GEN_MAR_01
+	regiments = {
+		marine = { x = 0 y = 0 }
+		marine = { x = 0 y = 1 }
+		marine = { x = 0 y = 2 }
+	}
+	support = {
+		engineer = { x = 0 y = 0 }
+		recon = { x = 0 y = 1 }
+	}
+}
+
+units = {
+	division = { name = "南曼兰机械化旅（MekB 10）" location = 6050 division_template = "瑞典机械化旅" start_experience_factor = 0.50 }
+	division = { name = "斯卡拉堡机械化旅（PB 9）" location = 383 division_template = "瑞典机械化旅" start_experience_factor = 0.50 }
+	division = { name = "南斯科讷机械化旅（MekB 7）" location = 9279 division_template = "瑞典机械化旅" start_experience_factor = 0.48 }
+	division = { name = "北博滕机械化旅（MekB 19）" location = 9108 division_template = "瑞典机械化旅" start_experience_factor = 0.50 }
+	division = { name = "哥特兰机械化旅（MekB 18）" location = 408 division_template = "瑞典机械化旅" start_experience_factor = 0.48 }
+	division = { name = "耶姆特兰野战猎兵旅（NB 5）" location = 11148 division_template = "瑞典诺尔兰猎兵旅" start_experience_factor = 0.50 }
+	division = { name = "第1海岸两栖团（KA 1）" location = 6050 division_template = "瑞典两栖团" start_experience_factor = 0.52 }
+}
+
+instant_effect = {
+	add_equipment_to_stockpile = { type = infantry_equipment_0 amount = 820 producer = SWE }
+	add_equipment_to_stockpile = { type = support_equipment_1 amount = 90 producer = SWE }
+	add_equipment_to_stockpile = { type = artillery_equipment_1 amount = 40 producer = SWE }
+	add_equipment_to_stockpile = { type = motorized_equipment_1 amount = 40 producer = SWE }
+	add_equipment_to_stockpile = { type = anti_air_equipment_1 amount = 20 producer = SWE }
+	add_equipment_to_stockpile = { type = mechanized_equipment_1 amount = 710 producer = SWE }
+	if = { limit = { has_dlc = "No Step Back" } add_equipment_to_stockpile = { type = medium_tank_chassis_1 variant_name = "豹 2A4 主战坦克" amount = 410 producer = GER } }
+	else = { add_equipment_to_stockpile = { type = medium_tank_equipment_1 amount = 410 producer = GER } }
+	### 1998 开局军工生产线（2座军工厂） ###
+	add_equipment_production = { equipment = { type = infantry_equipment_0 creator = "SWE" } requested_factories = 1 progress = 0.50 efficiency = 60 }
+	add_equipment_production = { equipment = { type = support_equipment_1 creator = "SWE" } requested_factories = 1 progress = 0.50 efficiency = 60 }
+}

@@ -1,0 +1,109 @@
+particle={
+	name="ms98_jet_pull_file"
+	subsystem={
+		name="over"
+		max_amount=16
+		slave_particles=0
+		sort="depth"
+		emitter_type="point"
+		invert=no
+		trail=no
+		local_space=yes
+		billboard=yes
+		hide=no
+		texture={
+			file="gfx/particles/ms98_jet_puff.dds"
+			x=2
+			y=2
+			shader="ParticleAlphaBlend"
+		}
+		color={
+			x=238.000
+			y=243.000
+			z=250.000
+			alpha={ 58.000,pop 20.000 }
+		}
+		position={
+			x=0.000
+			y=0.000
+			z=0.000
+		}
+		start=0.000
+		duration=-1.000
+		emitter_yaw={ 0.000 0.000 }
+		emitter_pitch={ 0.000 0.000 }
+		velocity_pitch=0.000
+		velocity_yaw={ 180.000 8.000 }
+		velocity={ 26.000 8.000 }
+		life={ 0.170 0.050 }
+		emission=64.000
+		size={ 6.200,grow 1.600 }
+		rotation={ 0.000 180.000 }
+	}
+	subsystem={
+		name="core"
+		max_amount=10
+		slave_particles=0
+		sort="depth"
+		emitter_type="point"
+		invert=no
+		trail=no
+		local_space=yes
+		billboard=yes
+		hide=no
+		texture={
+			file="gfx/particles/ms98_jet_soft.dds"
+			x=1
+			y=1
+			shader="ParticleAlphaBlend"
+		}
+		color={
+			x=244.000
+			y=248.000
+			z=253.000
+			alpha={ 66.000,pop 22.000 }
+		}
+		position={
+			x=0.000
+			y=0.000
+			z=0.000
+		}
+		start=0.000
+		duration=-1.000
+		emitter_yaw={ 0.000 0.000 }
+		emitter_pitch={ 0.000 0.000 }
+		velocity_pitch=0.000
+		velocity_yaw={ 180.000 5.000 }
+		velocity={ 20.000 6.000 }
+		life={ 0.140 0.040 }
+		emission=52.000
+		size={ 4.600,grow 1.200 }
+		rotation=0.000
+	}
+	animation={
+		name="grow"
+		start=0.000
+		duration=1.000
+		repeat=no
+		minValue=0.000
+		maxValue=1.000
+		curve={
+			0.000 0.340 0.350 0.660 1.000 1.000 
+		}
+		op="MUL"
+		time="life"
+	}
+	animation={
+		name="pop"
+		start=0.000
+		duration=1.000
+		repeat=no
+		minValue=0.000
+		maxValue=1.000
+		curve={
+			0.000 0.000 0.250 1.000 1.000 0.000 
+		}
+		op="MUL"
+		time="life"
+	}
+}

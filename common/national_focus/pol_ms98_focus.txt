@@ -451,8 +451,8 @@ focus_tree = {
 		ai_will_do = { factor = 55 }
 		search_filters = { FOCUS_FILTER_ANNEXATION }
 		completion_reward = {
-			if = { limit = { country_exists = LIT NOT = { has_war_with = LIT } } create_wargoal = { type = annex_everything target = LIT } }
-			if = { limit = { country_exists = BLR NOT = { has_war_with = BLR } } create_wargoal = { type = annex_everything target = BLR } }
+			if = { limit = { ms98_may_open_war = yes country_exists = LIT NOT = { has_war_with = LIT } } create_wargoal = { type = annex_everything target = LIT } }
+			if = { limit = { ms98_may_open_war = yes country_exists = BLR NOT = { has_war_with = BLR } } create_wargoal = { type = annex_everything target = BLR } }
 			if = {
 				limit = {
 					country_exists = LIT
@@ -483,8 +483,8 @@ focus_tree = {
 		ai_will_do = { factor = 55 }
 		search_filters = { FOCUS_FILTER_ANNEXATION }
 		completion_reward = {
-			if = { limit = { country_exists = SLO NOT = { has_war_with = SLO } } create_wargoal = { type = annex_everything target = SLO } }
-			if = { limit = { country_exists = CZE NOT = { has_war_with = CZE } } create_wargoal = { type = annex_everything target = CZE } }
+			if = { limit = { ms98_may_open_war = yes country_exists = SLO NOT = { has_war_with = SLO } } create_wargoal = { type = annex_everything target = SLO } }
+			if = { limit = { ms98_may_open_war = yes country_exists = CZE NOT = { has_war_with = CZE } } create_wargoal = { type = annex_everything target = CZE } }
 		}
 	}
 
@@ -500,8 +500,8 @@ focus_tree = {
 		ai_will_do = { factor = 55 }
 		search_filters = { FOCUS_FILTER_ANNEXATION }
 		completion_reward = {
-			if = { limit = { country_exists = UKR NOT = { has_war_with = UKR } NOT = { is_in_faction_with = UKR } } create_wargoal = { type = puppet_wargoal_focus target = UKR } }
-			if = { limit = { country_exists = LAT NOT = { has_war_with = LAT } } create_wargoal = { type = annex_everything target = LAT } }
+			if = { limit = { ms98_may_open_war = yes country_exists = UKR NOT = { has_war_with = UKR } NOT = { is_in_faction_with = UKR } } create_wargoal = { type = puppet_wargoal_focus target = UKR } }
+			if = { limit = { ms98_may_open_war = yes country_exists = LAT NOT = { has_war_with = LAT } } create_wargoal = { type = annex_everything target = LAT } }
 		}
 	}
 
@@ -627,9 +627,9 @@ focus_tree = {
 		ai_will_do = { factor = 55 }
 		search_filters = { FOCUS_FILTER_ANNEXATION }
 		completion_reward = {
-			if = { limit = { country_exists = SLO NOT = { has_war_with = SLO } } create_wargoal = { type = puppet_wargoal_focus target = SLO } }
-			if = { limit = { country_exists = CZE NOT = { has_war_with = CZE } } create_wargoal = { type = puppet_wargoal_focus target = CZE } }
-			if = { limit = { country_exists = BLR NOT = { has_war_with = BLR } } create_wargoal = { type = puppet_wargoal_focus target = BLR } }
+			if = { limit = { ms98_may_open_war = yes country_exists = SLO NOT = { has_war_with = SLO } } create_wargoal = { type = puppet_wargoal_focus target = SLO } }
+			if = { limit = { ms98_may_open_war = yes country_exists = CZE NOT = { has_war_with = CZE } } create_wargoal = { type = puppet_wargoal_focus target = CZE } }
+			if = { limit = { ms98_may_open_war = yes country_exists = BLR NOT = { has_war_with = BLR } } create_wargoal = { type = puppet_wargoal_focus target = BLR } }
 		}
 	}
 
@@ -1020,8 +1020,8 @@ focus_tree = {
 			add_ideas = ms98_pol_exp_army_doctrine_idea
 			add_doctrine_cost_reduction = { name = POL_ms98_exp_mnd_cs_expedition cost_reduction = 0.5 uses = 2 category = land_doctrine }
 			army_experience = 35
-			if = { limit = { NOT = { has_template = "Vistula Armored Rapid Reaction Brigade" } } division_template = { name = "Vistula Armored Rapid Reaction Brigade" regiments = { motorized = { x = 0 y = 0 } motorized = { x = 0 y = 1 } motorized = { x = 0 y = 2 } motorized = { x = 1 y = 0 } motorized = { x = 1 y = 1 } motorized = { x = 1 y = 2 } artillery_brigade = { x = 2 y = 0 } artillery_brigade = { x = 2 y = 1 } } support = { engineer = { x = 0 y = 0 } recon = { x = 0 y = 1 } signal_company = { x = 0 y = 2 } } } }
-			capital_scope = { create_unit = { division = "name = \"Warsaw Elite Assault Brigade\" division_template = \"Vistula Armored Rapid Reaction Brigade\" start_experience_factor = 0.65 start_equipment_factor = 1.0" owner = POL } create_unit = { division = "name = \"Polish Thunder Mobile Brigade\" division_template = \"Vistula Armored Rapid Reaction Brigade\" start_experience_factor = 0.65 start_equipment_factor = 1.0" owner = POL } }
+			if = { limit = { NOT = { has_template = "维斯瓦装甲快反旅" } } division_template = { name = "维斯瓦装甲快反旅" regiments = { motorized = { x = 0 y = 0 } motorized = { x = 0 y = 1 } motorized = { x = 0 y = 2 } motorized = { x = 1 y = 0 } motorized = { x = 1 y = 1 } motorized = { x = 1 y = 2 } } regimental_support = { artillery_brigade = { x = 0 y = 0 } artillery_brigade = { x = 1 y = 0 } } support = { engineer = { x = 0 y = 0 } recon = { x = 0 y = 1 } signal_company = { x = 0 y = 2 } } } }
+			capital_scope = { create_unit = { division = "name = \"华沙精锐突击旅\" division_template = \"维斯瓦装甲快反旅\" start_experience_factor = 0.65 start_equipment_factor = 1.0" owner = POL } create_unit = { division = "name = \"波兰雷霆机动旅\" division_template = \"维斯瓦装甲快反旅\" start_experience_factor = 0.65 start_equipment_factor = 1.0" owner = POL } }
 		}
 	}
 	focus = {

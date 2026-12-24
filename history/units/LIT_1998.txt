@@ -1,0 +1,42 @@
+### 1998.01.01 LIT 陆军常备部队与武器储备（按1998年立陶宛陆军现役约10k地面兵力实装） ###
+
+division_template = {
+	name = "立陶宛摩托化步兵旅"
+	division_names_group = MS98_GEN_MOT_01
+	regiments = {
+		motorized = { x = 0 y = 0 }
+		motorized = { x = 0 y = 1 }
+		motorized = { x = 0 y = 2 }
+	}
+	support = {
+		engineer = { x = 0 y = 0 }
+		recon = { x = 0 y = 1 }
+	}
+}
+
+division_template = {
+	name = "立陶宛轻步兵团"
+	division_names_group = MS98_GEN_INF_01
+	regiments = {
+		infantry = { x = 0 y = 0 }
+		infantry = { x = 0 y = 1 }
+	}
+	support = {
+		recon = { x = 0 y = 0 }
+	}
+}
+
+units = {
+	division = { name = "铁狼摩托化步兵旅（维尔纽斯）" location = 3320 division_template = "立陶宛摩托化步兵旅" start_experience_factor = 0.42 }
+	division = { name = "考纳斯地方步兵团" location = 6296 division_template = "立陶宛轻步兵团" start_experience_factor = 0.38 }
+	division = { name = "萨莫吉提亚岸防团（克莱佩达）" location = 3288 division_template = "立陶宛轻步兵团" start_experience_factor = 0.38 }
+}
+
+instant_effect = {
+	add_equipment_to_stockpile = { type = infantry_equipment_0 amount = 250 producer = LIT }
+	add_equipment_to_stockpile = { type = support_equipment_1 amount = 40 producer = LIT }
+	add_equipment_to_stockpile = { type = motorized_equipment_1 amount = 40 producer = LIT }
+	### 1998 开局军工生产线（2座军工厂） ###
+	add_equipment_production = { equipment = { type = infantry_equipment_0 creator = "LIT" } requested_factories = 1 progress = 0.50 efficiency = 60 }
+	add_equipment_production = { equipment = { type = support_equipment_1 creator = "LIT" } requested_factories = 1 progress = 0.50 efficiency = 60 }
+}

@@ -432,7 +432,7 @@ PixelShader =
 				vGBCamDistOverride_GBOutlineCutoff.zw * GB_OUTLINE_CUTOFF_SEA,vGBCamDistOverride_GBOutlineCutoff.xy, 0.0f);
 				
 			// MS98 map look: fine scanlines, darker corners and a little grain, on the map only (units and interface stay clean)
-			float2 ms98Edge = ( Input.vScreenCoord.xy / Input.vScreenCoord.w ) * 2.0f - 1.0f;
+			float2 ms98Edge = abs( Input.vScreenCoord.xy / Input.vScreenCoord.w ) * 2.0f - 1.0f;
 			vOut *= 1.0f - 0.460f * saturate( dot( ms98Edge * ms98Edge, float2( 0.6f, 0.6f ) ) - 0.15f );
 		#ifdef PDX_DIRECTX_11
 			float2 ms98Dot = floor( Input.position.xy );

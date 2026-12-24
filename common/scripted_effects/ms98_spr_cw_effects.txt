@@ -23,7 +23,7 @@ ms98_spr_cw_setup_regional_templates = {
 		limit = { NOT = { has_country_flag = ms98_spr_cw_reg_tpl_ready } }
 		set_country_flag = ms98_spr_cw_reg_tpl_ready
 		division_template = {
-			name = "Autonomous National Garrison Brigade"
+			name = "自治国民警备旅"
 			regiments = {
 				infantry = { x = 0 y = 0 }
 				infantry = { x = 0 y = 1 }
@@ -31,8 +31,10 @@ ms98_spr_cw_setup_regional_templates = {
 				infantry = { x = 1 y = 0 }
 				infantry = { x = 1 y = 1 }
 				infantry = { x = 1 y = 2 }
-				artillery_brigade = { x = 2 y = 0 }
-				artillery_brigade = { x = 2 y = 1 }
+			}
+			regimental_support = {
+				artillery_brigade = { x = 0 y = 0 }
+				artillery_brigade = { x = 1 y = 0 }
 			}
 			support = {
 				engineer = { x = 0 y = 0 }
@@ -40,7 +42,7 @@ ms98_spr_cw_setup_regional_templates = {
 			}
 		}
 		division_template = {
-			name = "Autonomous Mobile Assault Brigade"
+			name = "自治机动突击旅"
 			regiments = {
 				motorized = { x = 0 y = 0 }
 				motorized = { x = 0 y = 1 }
@@ -48,7 +50,9 @@ ms98_spr_cw_setup_regional_templates = {
 				motorized = { x = 1 y = 0 }
 				motorized = { x = 1 y = 1 }
 				motorized = { x = 1 y = 2 }
-				artillery_brigade = { x = 2 y = 0 }
+			}
+			regimental_support = {
+				artillery_brigade = { x = 0 y = 0 }
 			}
 			support = {
 				recon = { x = 0 y = 0 }
@@ -118,18 +122,18 @@ ms98_spr_cw_ignite = {
 			load_focus_tree = ms98_spr_regional_focus
 		}
 		165 = {
-			create_unit = { division = "name = \"Barcelona National Guard Brigade\" division_template = \"Autonomous National Garrison Brigade\" start_experience_factor = 0.25 start_equipment_factor = 0.95" owner = CAT }
-			create_unit = { division = "name = \"Tarragona National Guard Brigade\" division_template = \"Autonomous National Garrison Brigade\" start_experience_factor = 0.22 start_equipment_factor = 0.92" owner = CAT }
-			create_unit = { division = "name = \"Girona National Guard Brigade\" division_template = \"Autonomous National Garrison Brigade\" start_experience_factor = 0.22 start_equipment_factor = 0.92" owner = CAT }
-			create_unit = { division = "name = \"Lleida National Guard Brigade\" division_template = \"Autonomous National Garrison Brigade\" start_experience_factor = 0.20 start_equipment_factor = 0.90" owner = CAT }
-			create_unit = { division = "name = \"1st Mossos Assault Brigade\" division_template = \"Autonomous Mobile Assault Brigade\" start_experience_factor = 0.30 start_equipment_factor = 0.95" owner = CAT }
-			create_unit = { division = "name = \"2nd Mossos Assault Brigade\" division_template = \"Autonomous Mobile Assault Brigade\" start_experience_factor = 0.28 start_equipment_factor = 0.92" owner = CAT }
-			create_unit = { division = "name = \"Catalonia Mountain Brigade\" division_template = \"Autonomous National Garrison Brigade\" start_experience_factor = 0.20 start_equipment_factor = 0.90" owner = CAT }
-			create_unit = { division = "name = \"Ebro Defense Brigade\" division_template = \"Autonomous National Garrison Brigade\" start_experience_factor = 0.20 start_equipment_factor = 0.90" owner = CAT }
+			create_unit = { division = "name = \"巴塞罗那国民警卫旅\" division_template = \"自治国民警备旅\" start_experience_factor = 0.25 start_equipment_factor = 0.95" owner = CAT }
+			create_unit = { division = "name = \"塔拉戈纳国民警卫旅\" division_template = \"自治国民警备旅\" start_experience_factor = 0.22 start_equipment_factor = 0.92" owner = CAT }
+			create_unit = { division = "name = \"赫罗纳国民警卫旅\" division_template = \"自治国民警备旅\" start_experience_factor = 0.22 start_equipment_factor = 0.92" owner = CAT }
+			create_unit = { division = "name = \"莱里达国民警卫旅\" division_template = \"自治国民警备旅\" start_experience_factor = 0.20 start_equipment_factor = 0.90" owner = CAT }
+			create_unit = { division = "name = \"莫索斯第一突击旅\" division_template = \"自治机动突击旅\" start_experience_factor = 0.30 start_equipment_factor = 0.95" owner = CAT }
+			create_unit = { division = "name = \"莫索斯第二突击旅\" division_template = \"自治机动突击旅\" start_experience_factor = 0.28 start_equipment_factor = 0.92" owner = CAT }
+			create_unit = { division = "name = \"加泰罗尼亚山岳旅\" division_template = \"自治国民警备旅\" start_experience_factor = 0.20 start_equipment_factor = 0.90" owner = CAT }
+			create_unit = { division = "name = \"埃布罗河防卫旅\" division_template = \"自治国民警备旅\" start_experience_factor = 0.20 start_equipment_factor = 0.90" owner = CAT }
 			if = {
 				limit = { NOT = { SPR = { has_country_flag = ms98_spr_cw_guardia_civil_north_done } } }
-				create_unit = { division = "name = \"Mediterranean Workers' Volunteer Brigade\" division_template = \"Autonomous National Garrison Brigade\" start_experience_factor = 0.18 start_equipment_factor = 0.88" owner = CAT }
-				create_unit = { division = "name = \"Sant Jordi Mobile Column\" division_template = \"Autonomous Mobile Assault Brigade\" start_experience_factor = 0.22 start_equipment_factor = 0.88" owner = CAT }
+				create_unit = { division = "name = \"地中海工人义勇旅\" division_template = \"自治国民警备旅\" start_experience_factor = 0.18 start_equipment_factor = 0.88" owner = CAT }
+				create_unit = { division = "name = \"圣约尔迪机动纵队\" division_template = \"自治机动突击旅\" start_experience_factor = 0.22 start_equipment_factor = 0.88" owner = CAT }
 			}
 		}
 
@@ -152,18 +156,18 @@ ms98_spr_cw_ignite = {
 		}
 		CAT = { add_to_faction = NAV }
 		792 = {
-			create_unit = { division = "name = \"Bilbao Mountain Brigade\" division_template = \"Autonomous National Garrison Brigade\" start_experience_factor = 0.30 start_equipment_factor = 0.95" owner = NAV }
-			create_unit = { division = "name = \"San Sebastian Defense Brigade\" division_template = \"Autonomous National Garrison Brigade\" start_experience_factor = 0.28 start_equipment_factor = 0.92" owner = NAV }
-			create_unit = { division = "name = \"Vitoria Assault Brigade\" division_template = \"Autonomous Mobile Assault Brigade\" start_experience_factor = 0.30 start_equipment_factor = 0.95" owner = NAV }
-			create_unit = { division = "name = \"Basque Liberty Column\" division_template = \"Autonomous National Garrison Brigade\" start_experience_factor = 0.25 start_equipment_factor = 0.90" owner = NAV }
+			create_unit = { division = "name = \"毕尔巴鄂山岳旅\" division_template = \"自治国民警备旅\" start_experience_factor = 0.30 start_equipment_factor = 0.95" owner = NAV }
+			create_unit = { division = "name = \"圣塞巴斯蒂安防卫旅\" division_template = \"自治国民警备旅\" start_experience_factor = 0.28 start_equipment_factor = 0.92" owner = NAV }
+			create_unit = { division = "name = \"维多利亚突击旅\" division_template = \"自治机动突击旅\" start_experience_factor = 0.30 start_equipment_factor = 0.95" owner = NAV }
+			create_unit = { division = "name = \"巴斯克自由纵队\" division_template = \"自治国民警备旅\" start_experience_factor = 0.25 start_equipment_factor = 0.90" owner = NAV }
 			if = {
 				limit = { NOT = { SPR = { has_country_flag = ms98_spr_cw_guardia_civil_north_done } } }
-				create_unit = { division = "name = \"Biscay Coastal Garrison Brigade\" division_template = \"Autonomous National Garrison Brigade\" start_experience_factor = 0.20 start_equipment_factor = 0.88" owner = NAV }
+				create_unit = { division = "name = \"比斯开海岸警备旅\" division_template = \"自治国民警备旅\" start_experience_factor = 0.20 start_equipment_factor = 0.88" owner = NAV }
 			}
 		}
 		172 = {
-			create_unit = { division = "name = \"Pamplona Mountain Brigade\" division_template = \"Autonomous National Garrison Brigade\" start_experience_factor = 0.26 start_equipment_factor = 0.92" owner = NAV }
-			create_unit = { division = "name = \"Pyrenees Rapid Reaction Brigade\" division_template = \"Autonomous Mobile Assault Brigade\" start_experience_factor = 0.26 start_equipment_factor = 0.90" owner = NAV }
+			create_unit = { division = "name = \"潘普洛纳山岳旅\" division_template = \"自治国民警备旅\" start_experience_factor = 0.26 start_equipment_factor = 0.92" owner = NAV }
+			create_unit = { division = "name = \"比利牛斯快反旅\" division_template = \"自治机动突击旅\" start_experience_factor = 0.26 start_equipment_factor = 0.90" owner = NAV }
 		}
 
 		# 3. Galicia (GLC) - Conditional 3rd front
@@ -189,11 +193,11 @@ ms98_spr_cw_ignite = {
 			}
 			CAT = { add_to_faction = GLC }
 			171 = {
-				create_unit = { division = "name = \"A Coruna Volunteer Brigade\" division_template = \"Autonomous National Garrison Brigade\" start_experience_factor = 0.22 start_equipment_factor = 0.90" owner = GLC }
-				create_unit = { division = "name = \"Port of Vigo Garrison Brigade\" division_template = \"Autonomous National Garrison Brigade\" start_experience_factor = 0.22 start_equipment_factor = 0.90" owner = GLC }
-				create_unit = { division = "name = \"Santiago Defense Brigade\" division_template = \"Autonomous National Garrison Brigade\" start_experience_factor = 0.20 start_equipment_factor = 0.90" owner = GLC }
-				create_unit = { division = "name = \"Atlantic Mobile Brigade\" division_template = \"Autonomous Mobile Assault Brigade\" start_experience_factor = 0.22 start_equipment_factor = 0.88" owner = GLC }
-				create_unit = { division = "name = \"Ferrol Coastal Defense Column\" division_template = \"Autonomous National Garrison Brigade\" start_experience_factor = 0.18 start_equipment_factor = 0.88" owner = GLC }
+				create_unit = { division = "name = \"拉科鲁尼亚义勇旅\" division_template = \"自治国民警备旅\" start_experience_factor = 0.22 start_equipment_factor = 0.90" owner = GLC }
+				create_unit = { division = "name = \"维戈港警备旅\" division_template = \"自治国民警备旅\" start_experience_factor = 0.22 start_equipment_factor = 0.90" owner = GLC }
+				create_unit = { division = "name = \"圣地亚哥防卫旅\" division_template = \"自治国民警备旅\" start_experience_factor = 0.20 start_equipment_factor = 0.90" owner = GLC }
+				create_unit = { division = "name = \"大西洋机动旅\" division_template = \"自治机动突击旅\" start_experience_factor = 0.22 start_equipment_factor = 0.88" owner = GLC }
+				create_unit = { division = "name = \"费罗尔岸防纵队\" division_template = \"自治国民警备旅\" start_experience_factor = 0.18 start_equipment_factor = 0.88" owner = GLC }
 			}
 		}
 
@@ -225,14 +229,14 @@ ms98_spr_cw_ignite = {
 			}
 			CAT = { add_to_faction = ADU }
 			169 = {
-				create_unit = { division = "name = \"Seville Autonomous Brigade\" division_template = \"Autonomous National Garrison Brigade\" start_experience_factor = 0.22 start_equipment_factor = 0.90" owner = ADU }
-				create_unit = { division = "name = \"Cadiz Coastal Brigade\" division_template = \"Autonomous National Garrison Brigade\" start_experience_factor = 0.20 start_equipment_factor = 0.90" owner = ADU }
-				create_unit = { division = "name = \"Guadalquivir Assault Brigade\" division_template = \"Autonomous Mobile Assault Brigade\" start_experience_factor = 0.22 start_equipment_factor = 0.90" owner = ADU }
+				create_unit = { division = "name = \"塞维利亚自治旅\" division_template = \"自治国民警备旅\" start_experience_factor = 0.22 start_equipment_factor = 0.90" owner = ADU }
+				create_unit = { division = "name = \"加的斯海岸旅\" division_template = \"自治国民警备旅\" start_experience_factor = 0.20 start_equipment_factor = 0.90" owner = ADU }
+				create_unit = { division = "name = \"瓜达尔基维尔突击旅\" division_template = \"自治机动突击旅\" start_experience_factor = 0.22 start_equipment_factor = 0.90" owner = ADU }
 			}
 			173 = {
-				create_unit = { division = "name = \"Granada Mountain Brigade\" division_template = \"Autonomous National Garrison Brigade\" start_experience_factor = 0.22 start_equipment_factor = 0.90" owner = ADU }
-				create_unit = { division = "name = \"Malaga Autonomous Brigade\" division_template = \"Autonomous National Garrison Brigade\" start_experience_factor = 0.20 start_equipment_factor = 0.88" owner = ADU }
-				create_unit = { division = "name = \"Sierra Nevada Rapid Reaction Brigade\" division_template = \"Autonomous Mobile Assault Brigade\" start_experience_factor = 0.22 start_equipment_factor = 0.88" owner = ADU }
+				create_unit = { division = "name = \"格拉纳达山岳旅\" division_template = \"自治国民警备旅\" start_experience_factor = 0.22 start_equipment_factor = 0.90" owner = ADU }
+				create_unit = { division = "name = \"马拉加自治旅\" division_template = \"自治国民警备旅\" start_experience_factor = 0.20 start_equipment_factor = 0.88" owner = ADU }
+				create_unit = { division = "name = \"内华达快反旅\" division_template = \"自治机动突击旅\" start_experience_factor = 0.22 start_equipment_factor = 0.88" owner = ADU }
 			}
 		}
 
@@ -243,7 +247,7 @@ ms98_spr_cw_ignite = {
 				limit = { NOT = { has_country_flag = ms98_spr_cw_loyalist_tpl_ready } }
 				set_country_flag = ms98_spr_cw_loyalist_tpl_ready
 				division_template = {
-					name = "National Guard Counter-Insurgency Brigade"
+					name = "国民警卫队平叛旅"
 					regiments = {
 						infantry = { x = 0 y = 0 }
 						infantry = { x = 0 y = 1 }
@@ -251,7 +255,9 @@ ms98_spr_cw_ignite = {
 						infantry = { x = 1 y = 0 }
 						infantry = { x = 1 y = 1 }
 						infantry = { x = 1 y = 2 }
-						artillery_brigade = { x = 2 y = 0 }
+					}
+					regimental_support = {
+						artillery_brigade = { x = 0 y = 0 }
 					}
 					support = {
 						engineer = { x = 0 y = 0 }
@@ -263,16 +269,16 @@ ms98_spr_cw_ignite = {
 			add_equipment_to_stockpile = { type = support_equipment amount = 300 producer = SPR }
 		}
 		41 = {
-			create_unit = { division = "name = \"1st Madrid Guards Counter-Insurgency Brigade\" division_template = \"National Guard Counter-Insurgency Brigade\" start_experience_factor = 0.28 start_equipment_factor = 0.95" owner = SPR }
-			create_unit = { division = "name = \"2nd Madrid Guards Counter-Insurgency Brigade\" division_template = \"National Guard Counter-Insurgency Brigade\" start_experience_factor = 0.25 start_equipment_factor = 0.95" owner = SPR }
+			create_unit = { division = "name = \"马德里近卫平叛第一旅\" division_template = \"国民警卫队平叛旅\" start_experience_factor = 0.28 start_equipment_factor = 0.95" owner = SPR }
+			create_unit = { division = "name = \"马德里近卫平叛第二旅\" division_template = \"国民警卫队平叛旅\" start_experience_factor = 0.25 start_equipment_factor = 0.95" owner = SPR }
 		}
 		166 = {
-			create_unit = { division = "name = \"Zaragoza Defense Brigade\" division_template = \"National Guard Counter-Insurgency Brigade\" start_experience_factor = 0.25 start_equipment_factor = 0.95" owner = SPR }
-			create_unit = { division = "name = \"Aragon Gendarmerie Brigade\" division_template = \"National Guard Counter-Insurgency Brigade\" start_experience_factor = 0.22 start_equipment_factor = 0.92" owner = SPR }
+			create_unit = { division = "name = \"萨拉戈萨防卫旅\" division_template = \"国民警卫队平叛旅\" start_experience_factor = 0.25 start_equipment_factor = 0.95" owner = SPR }
+			create_unit = { division = "name = \"阿拉贡宪兵旅\" division_template = \"国民警卫队平叛旅\" start_experience_factor = 0.22 start_equipment_factor = 0.92" owner = SPR }
 		}
 		176 = {
-			create_unit = { division = "name = \"Burgos Defense Brigade\" division_template = \"National Guard Counter-Insurgency Brigade\" start_experience_factor = 0.25 start_equipment_factor = 0.95" owner = SPR }
-			create_unit = { division = "name = \"Northern Castile Brigade\" division_template = \"National Guard Counter-Insurgency Brigade\" start_experience_factor = 0.22 start_equipment_factor = 0.92" owner = SPR }
+			create_unit = { division = "name = \"布尔戈斯防卫旅\" division_template = \"国民警卫队平叛旅\" start_experience_factor = 0.25 start_equipment_factor = 0.95" owner = SPR }
+			create_unit = { division = "name = \"卡斯蒂利亚北线旅\" division_template = \"国民警卫队平叛旅\" start_experience_factor = 0.22 start_equipment_factor = 0.92" owner = SPR }
 		}
 		if = {
 			limit = {
@@ -282,10 +288,10 @@ ms98_spr_cw_ignite = {
 				}
 			}
 			174 = {
-				create_unit = { division = "name = \"Leon Emergency Reserve Brigade\" division_template = \"National Guard Counter-Insurgency Brigade\" start_experience_factor = 0.24 start_equipment_factor = 0.95" owner = SPR }
+				create_unit = { division = "name = \"莱昂应急预备旅\" division_template = \"国民警卫队平叛旅\" start_experience_factor = 0.24 start_equipment_factor = 0.95" owner = SPR }
 			}
 			175 = {
-				create_unit = { division = "name = \"La Mancha Emergency Reserve Brigade\" division_template = \"National Guard Counter-Insurgency Brigade\" start_experience_factor = 0.24 start_equipment_factor = 0.95" owner = SPR }
+				create_unit = { division = "name = \"拉曼查应急预备旅\" division_template = \"国民警卫队平叛旅\" start_experience_factor = 0.24 start_equipment_factor = 0.95" owner = SPR }
 			}
 		}
 

@@ -404,7 +404,7 @@ focus_tree = {
 			add_state_claim = 143
 			add_state_claim = 144
 			if = {
-				limit = { NOR = { exists = yes NOT = { is_in_faction_with = SWE } } }
+				limit = { ms98_may_open_war = yes NOR = { exists = yes NOT = { is_in_faction_with = SWE } } }
 				create_wargoal = { type = annex_everything target = NOR }
 			}
 			if = {
@@ -448,7 +448,7 @@ focus_tree = {
 			add_state_claim = 13
 			add_state_claim = 12
 			if = {
-				limit = { FIN = { exists = yes NOT = { is_in_faction_with = SWE } } }
+				limit = { ms98_may_open_war = yes FIN = { exists = yes NOT = { is_in_faction_with = SWE } } }
 				create_wargoal = { type = annex_everything target = FIN }
 			}
 		}
@@ -498,7 +498,7 @@ focus_tree = {
 			add_ideas = ms98_swe_carolean_crown_idea
 			add_war_support = 0.12
 			if = {
-				limit = {
+				limit = { ms98_may_open_war = yes
 					country_exists = DEN
 					NOT = { is_in_faction_with = DEN }
 					NOT = { is_subject_of = DEN }
@@ -507,7 +507,7 @@ focus_tree = {
 				create_wargoal = { type = annex_everything target = DEN }
 			}
 			if = {
-				limit = {
+				limit = { ms98_may_open_war = yes
 					country_exists = EST
 					NOT = { is_in_faction_with = EST }
 					NOT = { is_subject_of = EST }
@@ -516,7 +516,7 @@ focus_tree = {
 				create_wargoal = { type = annex_everything target = EST }
 			}
 			if = {
-				limit = {
+				limit = { ms98_may_open_war = yes
 					country_exists = LAT
 					NOT = { is_in_faction_with = LAT }
 					NOT = { is_subject_of = LAT }
@@ -525,7 +525,7 @@ focus_tree = {
 				create_wargoal = { type = annex_everything target = LAT }
 			}
 			if = {
-				limit = {
+				limit = { ms98_may_open_war = yes
 					country_exists = LIT
 					NOT = { is_in_faction_with = LIT }
 					NOT = { is_subject_of = LIT }
@@ -616,7 +616,7 @@ focus_tree = {
 		completion_reward = {
 			add_state_claim = 110
 			if = {
-				limit = { NOR = { exists = yes NOT = { is_in_faction_with = SWE } } }
+				limit = { ms98_may_open_war = yes NOR = { exists = yes NOT = { is_in_faction_with = SWE } } }
 				create_wargoal = { type = annex_everything target = NOR }
 			}
 			if = {
@@ -673,7 +673,7 @@ focus_tree = {
 			add_ideas = ms98_swe_arctic_commune_idea
 			add_war_support = 0.10
 			if = {
-				limit = {
+				limit = { ms98_may_open_war = yes
 					country_exists = NOR
 					NOT = { is_in_faction_with = NOR }
 					NOT = { is_subject_of = NOR }
@@ -682,7 +682,7 @@ focus_tree = {
 				create_wargoal = { type = puppet_wargoal_focus target = NOR }
 			}
 			if = {
-				limit = {
+				limit = { ms98_may_open_war = yes
 					country_exists = FIN
 					NOT = { is_in_faction_with = FIN }
 					NOT = { is_subject_of = FIN }
@@ -691,7 +691,7 @@ focus_tree = {
 				create_wargoal = { type = puppet_wargoal_focus target = FIN }
 			}
 			if = {
-				limit = {
+				limit = { ms98_may_open_war = yes
 					country_exists = DEN
 					NOT = { is_in_faction_with = DEN }
 					NOT = { is_subject_of = DEN }
@@ -1084,8 +1084,8 @@ focus_tree = {
 			add_ideas = ms98_swe_exp_army_doctrine_idea
 			add_doctrine_cost_reduction = { name = SWE_ms98_exp_arctic_boden_brigade cost_reduction = 0.5 uses = 2 category = land_doctrine }
 			army_experience = 35
-			if = { limit = { NOT = { has_template = "Arctic Snow Rapid Reaction Brigade" } } division_template = { name = "Arctic Snow Rapid Reaction Brigade" regiments = { motorized = { x = 0 y = 0 } motorized = { x = 0 y = 1 } motorized = { x = 0 y = 2 } motorized = { x = 1 y = 0 } motorized = { x = 1 y = 1 } motorized = { x = 1 y = 2 } artillery_brigade = { x = 2 y = 0 } artillery_brigade = { x = 2 y = 1 } } support = { engineer = { x = 0 y = 0 } recon = { x = 0 y = 1 } signal_company = { x = 0 y = 2 } } } }
-			capital_scope = { create_unit = { division = "name = \"1st Boden Arctic Brigade\" division_template = \"Arctic Snow Rapid Reaction Brigade\" start_experience_factor = 0.65 start_equipment_factor = 1.0" owner = SWE } create_unit = { division = "name = \"Norrland Mountain Rapid Reaction Brigade\" division_template = \"Arctic Snow Rapid Reaction Brigade\" start_experience_factor = 0.65 start_equipment_factor = 1.0" owner = SWE } }
+			if = { limit = { NOT = { has_template = "北极圈雪地快反旅" } } division_template = { name = "北极圈雪地快反旅" regiments = { motorized = { x = 0 y = 0 } motorized = { x = 0 y = 1 } motorized = { x = 0 y = 2 } motorized = { x = 1 y = 0 } motorized = { x = 1 y = 1 } motorized = { x = 1 y = 2 } } regimental_support = { artillery_brigade = { x = 0 y = 0 } artillery_brigade = { x = 1 y = 0 } } support = { engineer = { x = 0 y = 0 } recon = { x = 0 y = 1 } signal_company = { x = 0 y = 2 } } } }
+			capital_scope = { create_unit = { division = "name = \"博登北极圈第一旅\" division_template = \"北极圈雪地快反旅\" start_experience_factor = 0.65 start_equipment_factor = 1.0" owner = SWE } create_unit = { division = "name = \"诺尔兰山地快反旅\" division_template = \"北极圈雪地快反旅\" start_experience_factor = 0.65 start_equipment_factor = 1.0" owner = SWE } }
 		}
 	}
 	focus = {
@@ -1229,7 +1229,7 @@ focus_tree = {
 			add_war_support = 0.10
 			add_political_power = 100
 			if = {
-				limit = {
+				limit = { ms98_may_open_war = yes
 					country_exists = POL
 					NOT = { is_in_faction_with = POL }
 					NOT = { is_subject_of = POL }

@@ -1,0 +1,56 @@
+### 1998.01.01 TUN 陆军常备部队与武器储备（按1998年突尼斯陆军现役约27k地面兵力实装） ###
+
+division_template = {
+	name = "突尼斯机械化旅"
+	division_names_group = MS98_GEN_MEC_01
+	regiments = {
+		mechanized = { x = 0 y = 0 }
+		mechanized = { x = 0 y = 1 }
+		mechanized = { x = 0 y = 2 }
+		medium_armor = { x = 1 y = 0 }
+	}
+	regimental_support = {
+		artillery_brigade = { x = 0 y = 0 }
+	}
+	support = {
+		engineer = { x = 0 y = 0 }
+		recon = { x = 0 y = 1 }
+		anti_air = { x = 0 y = 2 }
+	}
+}
+
+division_template = {
+	name = "突尼斯撒哈拉摩托化旅"
+	division_names_group = MS98_GEN_MOT_01
+	regiments = {
+		motorized = { x = 0 y = 0 }
+		motorized = { x = 0 y = 1 }
+		motorized = { x = 0 y = 2 }
+		motorized = { x = 0 y = 3 }
+	}
+	regimental_support = {
+		artillery_brigade = { x = 0 y = 0 }
+	}
+	support = {
+		engineer = { x = 0 y = 0 }
+		recon = { x = 0 y = 1 }
+	}
+}
+
+units = {
+	division = { name = "第1机械化旅（突尼斯）" location = 11969 division_template = "突尼斯机械化旅" start_experience_factor = 0.42 }
+	division = { name = "第2机械化旅（比塞大）" location = 9994 division_template = "突尼斯机械化旅" start_experience_factor = 0.42 }
+	division = { name = "第3机械化旅（加贝斯）" location = 7005 division_template = "突尼斯机械化旅" start_experience_factor = 0.42 }
+	division = { name = "撒哈拉地方旅（斯法克斯）" location = 11921 division_template = "突尼斯撒哈拉摩托化旅" start_experience_factor = 0.40 }
+}
+
+instant_effect = {
+	add_equipment_to_stockpile = { type = infantry_equipment_0 amount = 450 producer = TUN }
+	add_equipment_to_stockpile = { type = support_equipment_1 amount = 50 producer = TUN }
+	add_equipment_to_stockpile = { type = artillery_equipment_1 amount = 30 producer = TUN }
+	add_equipment_to_stockpile = { type = motorized_equipment_1 amount = 50 producer = TUN }
+	add_equipment_to_stockpile = { type = anti_air_equipment_1 amount = 20 producer = TUN }
+	add_equipment_to_stockpile = { type = mechanized_equipment_1 amount = 430 producer = TUN }
+	if = { limit = { has_dlc = "No Step Back" } add_equipment_to_stockpile = { type = medium_tank_chassis_0 variant_name = "M60A3 巴顿" amount = 130 producer = USA } }
+	else = { add_equipment_to_stockpile = { type = medium_tank_equipment_1 amount = 130 producer = USA } }
+}

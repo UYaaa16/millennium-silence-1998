@@ -1,0 +1,28 @@
+### 1998.01.01 IRE 陆军常备部队与武器储备（按1998年爱尔兰国防军现役约10.5k地面兵力实装） ###
+
+division_template = {
+	name = "爱尔兰步兵旅"
+	division_names_group = MS98_GEN_INF_01
+	regiments = {
+		infantry = { x = 0 y = 0 }
+		infantry = { x = 0 y = 1 }
+		infantry = { x = 0 y = 2 }
+	}
+	support = {
+		engineer = { x = 0 y = 0 }
+		recon = { x = 0 y = 1 }
+	}
+}
+
+units = {
+	division = { name = "第2东部旅（都柏林）" location = 11293 division_template = "爱尔兰步兵旅" start_experience_factor = 0.44 }
+	division = { name = "第1南部旅（科克）" location = 7394 division_template = "爱尔兰步兵旅" start_experience_factor = 0.42 }
+	division = { name = "第4西部旅（戈尔韦）" location = 9303 division_template = "爱尔兰步兵旅" start_experience_factor = 0.42 }
+}
+
+instant_effect = {
+	add_equipment_to_stockpile = { type = infantry_equipment_0 amount = 320 producer = IRE }
+	add_equipment_to_stockpile = { type = support_equipment_1 amount = 40 producer = IRE }
+	### 1998 开局军工生产线（1座军工厂） ###
+	add_equipment_production = { equipment = { type = infantry_equipment_0 creator = "IRE" } requested_factories = 1 progress = 0.50 efficiency = 60 }
+}

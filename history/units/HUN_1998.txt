@@ -1,7 +1,7 @@
 ### 1998.01.01 HUN 陆军常备部队与武器储备（按1998年现役约24k地面兵力实装） ###
 
 division_template = {
-	name = "NATO Heavy Mechanized Division"
+	name = "北约重装机械化师"
 	division_names_group = MS98_GEN_MEC_01
 	regiments = {
 		mechanized = { x = 0 y = 0 }
@@ -12,12 +12,14 @@ division_template = {
 		mechanized = { x = 1 y = 2 }
 		medium_armor = { x = 2 y = 0 }
 		medium_armor = { x = 2 y = 1 }
-		medium_armor = { x = 2 y = 2 }
-		medium_armor = { x = 2 y = 3 }
+		medium_armor = { x = 3 y = 0 }
+		medium_armor = { x = 3 y = 1 }
+	}
+	regimental_support = {
+		artillery_brigade = { x = 0 y = 0 }
+		artillery_brigade = { x = 1 y = 0 }
+		artillery_brigade = { x = 2 y = 0 }
 		artillery_brigade = { x = 3 y = 0 }
-		artillery_brigade = { x = 3 y = 1 }
-		artillery_brigade = { x = 3 y = 2 }
-		artillery_brigade = { x = 3 y = 3 }
 	}
 	support = {
 		engineer = { x = 0 y = 0 }
@@ -28,7 +30,7 @@ division_template = {
 }
 
 division_template = {
-	name = "NATO Armored Division"
+	name = "北约装甲师"
 	division_names_group = MS98_GEN_ARM_01
 	regiments = {
 		medium_armor = { x = 0 y = 0 }
@@ -42,8 +44,10 @@ division_template = {
 		mechanized = { x = 2 y = 2 }
 		mechanized = { x = 2 y = 3 }
 		mechanized = { x = 2 y = 4 }
-		artillery_brigade = { x = 3 y = 0 }
-		artillery_brigade = { x = 3 y = 1 }
+	}
+	regimental_support = {
+		artillery_brigade = { x = 0 y = 0 }
+		artillery_brigade = { x = 2 y = 0 }
 	}
 	support = {
 		engineer = { x = 0 y = 0 }
@@ -53,7 +57,7 @@ division_template = {
 }
 
 division_template = {
-	name = "NATO Motorized Infantry Brigade"
+	name = "北约摩托化步兵旅"
 	division_names_group = MS98_GEN_MOT_01
 	regiments = {
 		motorized = { x = 0 y = 0 }
@@ -61,7 +65,9 @@ division_template = {
 		motorized = { x = 0 y = 2 }
 		motorized = { x = 1 y = 0 }
 		motorized = { x = 1 y = 1 }
-		artillery_brigade = { x = 2 y = 0 }
+	}
+	regimental_support = {
+		artillery_brigade = { x = 0 y = 0 }
 	}
 	support = {
 		engineer = { x = 0 y = 0 }
@@ -70,18 +76,18 @@ division_template = {
 }
 
 units = {
-	division = { name = "25th Heavy Mechanized Infantry Brigade (Tata)" location = 9660 division_template = "NATO Armored Division" start_experience_factor = 0.42 }
-	division = { name = "5th 'Bocskai' Motorized Infantry Brigade (Debrecen)" location = 11610 division_template = "NATO Motorized Infantry Brigade" start_experience_factor = 0.42 }
-	division = { name = "37th Danube Capital Defense Mobile Brigade (Budapest)" location = 11659 division_template = "NATO Motorized Infantry Brigade" start_experience_factor = 0.42 }
+	division = { name = "第25重型装甲机械化步兵旅（塔塔）" location = 9660 division_template = "北约装甲师" start_experience_factor = 0.42 }
+	division = { name = "第5“博茨凯”摩托化步兵旅（德布勒森）" location = 11610 division_template = "北约摩托化步兵旅" start_experience_factor = 0.42 }
+	division = { name = "第37多瑙河首都防卫机动旅（布达佩斯）" location = 11659 division_template = "北约摩托化步兵旅" start_experience_factor = 0.42 }
 }
 
 instant_effect = {
-	add_equipment_to_stockpile = { type = infantry_equipment_2 amount = 3300 producer = HUN }
+	add_equipment_to_stockpile = { type = infantry_equipment_0 amount = 3300 producer = HUN }
 	add_equipment_to_stockpile = { type = support_equipment_1 amount = 360 producer = HUN }
 	add_equipment_to_stockpile = { type = artillery_equipment_1 amount = 255 producer = HUN }
 	add_equipment_to_stockpile = { type = motorized_equipment_1 amount = 450 producer = HUN }
 	add_equipment_to_stockpile = { type = mechanized_equipment_1 amount = 285 producer = HUN }
-	if = { limit = { has_dlc = "No Step Back" } add_equipment_to_stockpile = { type = medium_tank_chassis_1 variant_name = "T-72M1 MBT" amount = 135 producer = HUN } }
+	if = { limit = { has_dlc = "No Step Back" } add_equipment_to_stockpile = { type = medium_tank_chassis_1 variant_name = "T-72M1 主战坦克" amount = 135 producer = HUN } }
 	else = { add_equipment_to_stockpile = { type = medium_tank_equipment_1 amount = 135 producer = HUN } }
 	### 1998 开局军工生产线（满载分配：6座军工厂） ###
 	add_equipment_production = { equipment = { type = infantry_equipment_0 creator = "HUN" } requested_factories = 2 progress = 0.60 efficiency = 70 }
@@ -90,7 +96,7 @@ instant_effect = {
 	add_equipment_production = { equipment = { type = mechanized_equipment_1 creator = "HUN" } requested_factories = 1 progress = 0.50 efficiency = 58 }
 	if = {
 		limit = { has_dlc = "No Step Back" }
-		add_equipment_production = { equipment = { type = medium_tank_chassis_1 creator = "HUN" version_name = "T-72M1 MBT" } requested_factories = 1 progress = 0.50 efficiency = 58 }
+		add_equipment_production = { equipment = { type = medium_tank_chassis_1 creator = "HUN" version_name = "T-72M1 主战坦克" } requested_factories = 1 progress = 0.50 efficiency = 58 }
 	}
 	else = {
 		add_equipment_production = { equipment = { type = medium_tank_equipment_1 creator = "HUN" } requested_factories = 1 progress = 0.50 efficiency = 58 }

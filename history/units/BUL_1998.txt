@@ -1,0 +1,101 @@
+### 1998.01.01 BUL 陆军常备部队与武器储备（按1998年保加利亚陆军现役约52k地面兵力实装） ###
+
+division_template = {
+	name = "保加利亚装甲旅"
+	division_names_group = MS98_GEN_ARM_01
+	regiments = {
+		medium_armor = { x = 0 y = 0 }
+		medium_armor = { x = 0 y = 1 }
+		medium_armor = { x = 0 y = 2 }
+		mechanized = { x = 1 y = 0 }
+		mechanized = { x = 1 y = 1 }
+	}
+	regimental_support = {
+		artillery_brigade = { x = 0 y = 0 }
+	}
+	support = {
+		engineer = { x = 0 y = 0 }
+		recon = { x = 0 y = 1 }
+		anti_air = { x = 0 y = 2 }
+	}
+}
+
+division_template = {
+	name = "保加利亚机械化旅"
+	division_names_group = MS98_GEN_MEC_01
+	regiments = {
+		mechanized = { x = 0 y = 0 }
+		mechanized = { x = 0 y = 1 }
+		mechanized = { x = 0 y = 2 }
+		mechanized = { x = 0 y = 3 }
+		medium_armor = { x = 1 y = 0 }
+	}
+	regimental_support = {
+		artillery_brigade = { x = 0 y = 0 }
+	}
+	support = {
+		engineer = { x = 0 y = 0 }
+		recon = { x = 0 y = 1 }
+		anti_air = { x = 0 y = 2 }
+	}
+}
+
+division_template = {
+	name = "保加利亚摩托化步兵旅"
+	division_names_group = MS98_GEN_MOT_01
+	regiments = {
+		motorized = { x = 0 y = 0 }
+		motorized = { x = 0 y = 1 }
+		motorized = { x = 1 y = 0 }
+		motorized = { x = 1 y = 1 }
+	}
+	regimental_support = {
+		artillery_brigade = { x = 0 y = 0 }
+		artillery = { x = 1 y = 0 }
+	}
+	support = {
+		engineer = { x = 0 y = 0 }
+		recon = { x = 0 y = 1 }
+	}
+}
+
+division_template = {
+	name = "保加利亚特种部队旅"
+	division_names_group = MS98_GEN_PAR_01
+	regiments = {
+		paratrooper = { x = 0 y = 0 }
+		paratrooper = { x = 0 y = 1 }
+		paratrooper = { x = 0 y = 2 }
+	}
+	support = {
+		engineer = { x = 0 y = 0 }
+		recon = { x = 0 y = 1 }
+	}
+}
+
+units = {
+	division = { name = "第9装甲旅（戈尔纳巴尼亚/索非亚）" location = 949 division_template = "保加利亚装甲旅" start_experience_factor = 0.42 }
+	division = { name = "第13装甲旅（斯利文）" location = 6967 division_template = "保加利亚装甲旅" start_experience_factor = 0.42 }
+	division = { name = "第61斯特里亚马机械化旅（卡尔洛沃）" location = 6814 division_template = "保加利亚机械化旅" start_experience_factor = 0.42 }
+	division = { name = "第2通贾机械化旅（旧扎戈拉）" location = 6814 division_template = "保加利亚机械化旅" start_experience_factor = 0.40 }
+	division = { name = "第5希普卡机械化旅（普列文）" location = 3796 division_template = "保加利亚机械化旅" start_experience_factor = 0.40 }
+	division = { name = "第1索非亚摩托化步兵旅" location = 949 division_template = "保加利亚摩托化步兵旅" start_experience_factor = 0.38 }
+	division = { name = "第17摩托化步兵旅（哈斯科沃）" location = 9862 division_template = "保加利亚摩托化步兵旅" start_experience_factor = 0.38 }
+	division = { name = "瓦尔纳岸防摩托化旅" location = 9783 division_template = "保加利亚摩托化步兵旅" start_experience_factor = 0.38 }
+	division = { name = "第68特种作战旅（普罗夫迪夫）" location = 6923 division_template = "保加利亚特种部队旅" start_experience_factor = 0.48 }
+}
+
+instant_effect = {
+	add_equipment_to_stockpile = { type = infantry_equipment_0 amount = 1100 producer = BUL }
+	add_equipment_to_stockpile = { type = support_equipment_1 amount = 110 producer = BUL }
+	add_equipment_to_stockpile = { type = artillery_equipment_1 amount = 50 producer = BUL }
+	add_equipment_to_stockpile = { type = motorized_equipment_1 amount = 130 producer = BUL }
+	add_equipment_to_stockpile = { type = anti_air_equipment_1 amount = 20 producer = BUL }
+	add_equipment_to_stockpile = { type = mechanized_equipment_1 amount = 750 producer = BUL }
+	if = { limit = { has_dlc = "No Step Back" } add_equipment_to_stockpile = { type = medium_tank_chassis_1 variant_name = "T-72B 主战坦克" amount = 370 producer = SOV } }
+	else = { add_equipment_to_stockpile = { type = medium_tank_equipment_1 amount = 370 producer = SOV } }
+	### 1998 开局军工生产线（3座军工厂） ###
+	add_equipment_production = { equipment = { type = infantry_equipment_0 creator = "BUL" } requested_factories = 1 progress = 0.50 efficiency = 60 }
+	add_equipment_production = { equipment = { type = support_equipment_1 creator = "BUL" } requested_factories = 1 progress = 0.50 efficiency = 60 }
+	add_equipment_production = { equipment = { type = artillery_equipment_1 creator = "BUL" } requested_factories = 1 progress = 0.50 efficiency = 60 }
+}

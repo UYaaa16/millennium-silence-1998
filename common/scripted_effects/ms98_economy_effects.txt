@@ -1083,31 +1083,81 @@ ms98_econ_recalculate = {
 	set_variable = { ms98_monthly_income = ms98_tax_income }
 	add_to_variable = { ms98_monthly_income = ms98_trade_income }
 
-	# 4. Military Upkeep (linked to Military Budget + Governance Military Spending Law)
-	set_temp_variable = { t_bat = num_battalions }
-	multiply_temp_variable = { t_bat = 0.04 }
-	set_temp_variable = { t_mil_upkeep = num_of_military_factories }
-	multiply_temp_variable = { t_mil_upkeep = 0.35 }
-	set_temp_variable = { t_nav_upkeep = num_of_naval_factories }
-	multiply_temp_variable = { t_nav_upkeep = 0.40 }
+	# 4. Three-Module Military Spending (Production + 1/10 Maintenance + Military R&D)
+	ms98_probe_idle_mil_factories = yes
+	set_variable = { ms98_active_mil_count = ms98_intact_mil_count }
+	subtract_from_variable = { ms98_active_mil_count = ms98_idle_mil_count }
+	clamp_variable = { var = ms98_active_mil_count min = 0 }
 
-	set_variable = { ms98_mil_expense = t_bat }
-	add_to_variable = { ms98_mil_expense = t_mil_upkeep }
-	add_to_variable = { ms98_mil_expense = t_nav_upkeep }
+	ms98_count_mil_research_slots = yes
 
+	# Factor A: National Mobilization State (economy laws)
+	set_variable = { ms98_mil_mob_mult = 1.00 }
+	if = { limit = { has_idea = ms98_econ_consumption } set_variable = { ms98_mil_mob_mult = 0.75 } }
+	else_if = { limit = { has_idea = civilian_economy } set_variable = { ms98_mil_mob_mult = 1.00 } }
+	else_if = { limit = { has_idea = low_economic_mobilisation } set_variable = { ms98_mil_mob_mult = 1.10 } }
+	else_if = { limit = { has_idea = partial_economic_mobilisation } set_variable = { ms98_mil_mob_mult = 1.25 } }
+	else_if = { limit = { has_idea = war_economy } set_variable = { ms98_mil_mob_mult = 1.30 } }
+	else_if = { limit = { has_idea = tot_economic_mobilisation } set_variable = { ms98_mil_mob_mult = 0.30 } }
+	else_if = { limit = { has_idea = ms98_prk_songun_mobilisation } set_variable = { ms98_mil_mob_mult = 0.75 } }
+
+	# Factor B: Governance Military Spending Law (5 tiers)
+	set_variable = { ms98_mil_law_mult = 1.00 }
+	if = { limit = { has_idea = ms98_mil_minimal } set_variable = { ms98_mil_law_mult = 0.50 } }
+	else_if = { limit = { has_idea = ms98_mil_low } set_variable = { ms98_mil_law_mult = 0.75 } }
+	else_if = { limit = { has_idea = ms98_mil_standard } set_variable = { ms98_mil_law_mult = 1.00 } }
+	else_if = { limit = { has_idea = ms98_mil_high } set_variable = { ms98_mil_law_mult = 1.50 } }
+	else_if = { limit = { has_idea = ms98_mil_wartime } set_variable = { ms98_mil_law_mult = 2.00 } }
+
+	# Factor C: Trade Economy Panel Military Budget Posture (3 tiers)
+	set_variable = { ms98_mil_panel_mult = 1.00 }
 	if = {
 		limit = { check_variable = { var = ms98_mil_budget_level value = 1 compare = equals } }
-		multiply_variable = { ms98_mil_expense = 0.65 }
+		set_variable = { ms98_mil_panel_mult = 0.65 }
 	}
 	else_if = {
 		limit = { check_variable = { var = ms98_mil_budget_level value = 3 compare = equals } }
-		multiply_variable = { ms98_mil_expense = 1.45 }
+		set_variable = { ms98_mil_panel_mult = 1.45 }
 	}
 
-	if = { limit = { has_idea = ms98_mil_minimal } multiply_variable = { ms98_mil_expense = 0.70 } }
-	else_if = { limit = { has_idea = ms98_mil_low } multiply_variable = { ms98_mil_expense = 0.85 } }
-	else_if = { limit = { has_idea = ms98_mil_high } multiply_variable = { ms98_mil_expense = 1.30 } }
-	else_if = { limit = { has_idea = ms98_mil_wartime } multiply_variable = { ms98_mil_expense = 1.65 } }
+	# Combined Production & Maintenance Multiplier
+	set_variable = { ms98_mil_total_mult = ms98_mil_mob_mult }
+	multiply_variable = { ms98_mil_total_mult = ms98_mil_law_mult }
+	multiply_variable = { ms98_mil_total_mult = ms98_mil_panel_mult }
+
+	# Module 1: Active Military Factory Production Expense (100 active mil factories at 1.00x = 50B)
+	set_variable = { ms98_mil_prod_expense = ms98_active_mil_count }
+	multiply_variable = { ms98_mil_prod_expense = 0.50 }
+	multiply_variable = { ms98_mil_prod_expense = ms98_mil_total_mult }
+
+	# Module 2: Standing Force & Naval Maintenance Expense (1/10 of legacy upkeep)
+	set_temp_variable = { t_bat = num_battalions }
+	multiply_temp_variable = { t_bat = 0.004 }
+	set_temp_variable = { t_nav_upkeep = num_of_naval_factories }
+	multiply_temp_variable = { t_nav_upkeep = 0.04 }
+	set_variable = { ms98_mil_upkeep_expense = t_bat }
+	add_to_variable = { ms98_mil_upkeep_expense = t_nav_upkeep }
+	multiply_variable = { ms98_mil_upkeep_expense = ms98_mil_total_mult }
+
+	# Module 3: Military Research Expense (5B per active non-electronics/non-industry research slot)
+	set_variable = { ms98_rd_cost_mult = 1.00 }
+	if = { limit = { has_idea = ms98_rd_minimal } set_variable = { ms98_rd_cost_mult = 0.75 } }
+	else_if = { limit = { has_idea = ms98_rd_low } set_variable = { ms98_rd_cost_mult = 0.85 } }
+	else_if = { limit = { has_idea = ms98_rd_standard } set_variable = { ms98_rd_cost_mult = 1.00 } }
+	else_if = { limit = { has_idea = ms98_rd_high } set_variable = { ms98_rd_cost_mult = 1.15 } }
+	else_if = { limit = { has_idea = ms98_rd_national } set_variable = { ms98_rd_cost_mult = 1.25 } }
+
+	set_variable = { ms98_mil_research_expense = ms98_mil_research_slots }
+	multiply_variable = { ms98_mil_research_expense = 5.0 }
+	multiply_variable = { ms98_mil_research_expense = ms98_rd_cost_mult }
+	if = {
+		limit = { has_idea = tot_economic_mobilisation }
+		multiply_variable = { ms98_mil_research_expense = 0.30 }
+	}
+
+	set_variable = { ms98_mil_expense = ms98_mil_prod_expense }
+	add_to_variable = { ms98_mil_expense = ms98_mil_upkeep_expense }
+	add_to_variable = { ms98_mil_expense = ms98_mil_research_expense }
 
 	# 5. Civil Spending & Debt Interest
 	set_variable = { ms98_civ_expense = ms98_gdp }
@@ -1190,9 +1240,33 @@ ms98_econ_recalculate = {
 	add_to_variable = { ms98_monthly_expense = ms98_interest_expense }
 	add_to_variable = { ms98_monthly_expense = ms98_law_tax_extra_expense }
 
-	# 6. Net Monthly Balance & Debt-to-GDP Ratio (%)
-	set_variable = { ms98_net_balance = ms98_monthly_income }
-	subtract_from_variable = { ms98_net_balance = ms98_monthly_expense }
+	# 6. Bankruptcy Freeze, Net Monthly Balance & Debt-to-GDP Ratio (%)
+	if = {
+		limit = { has_country_flag = ms98_bankrupt_state }
+		if = {
+			limit = { NOT = { has_idea = ms98_national_bankruptcy_idea } }
+			add_ideas = ms98_national_bankruptcy_idea
+		}
+		set_variable = { ms98_tax_income = 0 }
+		set_variable = { ms98_immig_tax_bonus = 0 }
+		set_variable = { ms98_trade_income = 0 }
+		set_variable = { ms98_monthly_income = 0 }
+		set_variable = { ms98_mil_prod_expense = 0 }
+		set_variable = { ms98_mil_upkeep_expense = 0 }
+		set_variable = { ms98_mil_research_expense = 0 }
+		set_variable = { ms98_mil_expense = 0 }
+		set_variable = { ms98_civ_expense = 0 }
+		set_variable = { ms98_interest_expense = 0 }
+		set_variable = { ms98_edu_tax_expense = 0 }
+		set_variable = { ms98_immig_tax_expense = 0 }
+		set_variable = { ms98_law_tax_extra_expense = 0 }
+		set_variable = { ms98_monthly_expense = 0 }
+		set_variable = { ms98_net_balance = 0 }
+	}
+	else = {
+		set_variable = { ms98_net_balance = ms98_monthly_income }
+		subtract_from_variable = { ms98_net_balance = ms98_monthly_expense }
+	}
 
 	if = {
 		limit = { check_variable = { ms98_gdp > 0 } }
@@ -1209,6 +1283,7 @@ ms98_econ_recalculate = {
 	set_variable = { ms98_econ_cg_mod = 0 }
 	set_variable = { ms98_econ_build_mod = 0 }
 	set_variable = { ms98_econ_mil_cap_mod = 0 }
+	set_variable = { ms98_econ_eff_cap_mod = 0 }
 	set_variable = { ms98_econ_dock_cap_mod = 0 }
 	set_variable = { ms98_econ_stab_mod = 0 }
 	set_variable = { ms98_econ_org_mod = 0 }
@@ -1244,18 +1319,47 @@ ms98_econ_recalculate = {
 		add_to_variable = { ms98_econ_org_mod = 0.06 }
 	}
 
+	# Progressive Debt Penalties: starts above 100% Debt/GDP, +1 tier per 15% (-5% build, -10% factory output, -2.5% eff cap per tier)
+	set_variable = { ms98_debt_penalty_tiers = 0 }
 	if = {
-		limit = { check_variable = { var = ms98_debt_ratio value = 100 compare = greater_than } }
-		add_to_variable = { ms98_econ_cg_mod = 0.06 }
-		add_to_variable = { ms98_econ_build_mod = -0.08 }
-		add_to_variable = { ms98_econ_stab_mod = -0.05 }
+		limit = {
+			NOT = { has_country_flag = ms98_bankrupt_state }
+			check_variable = { var = ms98_debt_ratio value = 100 compare = greater_than }
+		}
+		if = { limit = { check_variable = { var = ms98_debt_ratio value = 295 compare = greater_than } } set_variable = { ms98_debt_penalty_tiers = 14 } }
+		else_if = { limit = { check_variable = { var = ms98_debt_ratio value = 280 compare = greater_than } } set_variable = { ms98_debt_penalty_tiers = 13 } }
+		else_if = { limit = { check_variable = { var = ms98_debt_ratio value = 265 compare = greater_than } } set_variable = { ms98_debt_penalty_tiers = 12 } }
+		else_if = { limit = { check_variable = { var = ms98_debt_ratio value = 250 compare = greater_than } } set_variable = { ms98_debt_penalty_tiers = 11 } }
+		else_if = { limit = { check_variable = { var = ms98_debt_ratio value = 235 compare = greater_than } } set_variable = { ms98_debt_penalty_tiers = 10 } }
+		else_if = { limit = { check_variable = { var = ms98_debt_ratio value = 220 compare = greater_than } } set_variable = { ms98_debt_penalty_tiers = 9 } }
+		else_if = { limit = { check_variable = { var = ms98_debt_ratio value = 205 compare = greater_than } } set_variable = { ms98_debt_penalty_tiers = 8 } }
+		else_if = { limit = { check_variable = { var = ms98_debt_ratio value = 190 compare = greater_than } } set_variable = { ms98_debt_penalty_tiers = 7 } }
+		else_if = { limit = { check_variable = { var = ms98_debt_ratio value = 175 compare = greater_than } } set_variable = { ms98_debt_penalty_tiers = 6 } }
+		else_if = { limit = { check_variable = { var = ms98_debt_ratio value = 160 compare = greater_than } } set_variable = { ms98_debt_penalty_tiers = 5 } }
+		else_if = { limit = { check_variable = { var = ms98_debt_ratio value = 145 compare = greater_than } } set_variable = { ms98_debt_penalty_tiers = 4 } }
+		else_if = { limit = { check_variable = { var = ms98_debt_ratio value = 130 compare = greater_than } } set_variable = { ms98_debt_penalty_tiers = 3 } }
+		else_if = { limit = { check_variable = { var = ms98_debt_ratio value = 115 compare = greater_than } } set_variable = { ms98_debt_penalty_tiers = 2 } }
+		else = { set_variable = { ms98_debt_penalty_tiers = 1 } }
 	}
-	if = {
-		limit = { check_variable = { var = ms98_debt_ratio value = 150 compare = greater_than } }
-		add_to_variable = { ms98_econ_cg_mod = 0.08 }
-		add_to_variable = { ms98_econ_build_mod = -0.10 }
-		add_to_variable = { ms98_econ_stab_mod = -0.08 }
-	}
+	set_temp_variable = { t_debt_build = ms98_debt_penalty_tiers }
+	multiply_temp_variable = { t_debt_build = -0.05 }
+	add_to_variable = { ms98_econ_build_mod = t_debt_build }
+
+	set_temp_variable = { t_debt_fac = ms98_debt_penalty_tiers }
+	multiply_temp_variable = { t_debt_fac = -0.10 }
+	add_to_variable = { ms98_econ_mil_cap_mod = t_debt_fac }
+
+	set_temp_variable = { t_debt_eff = ms98_debt_penalty_tiers }
+	multiply_temp_variable = { t_debt_eff = -0.025 }
+	add_to_variable = { ms98_econ_eff_cap_mod = t_debt_eff }
+
+	# Display variables for tooltip
+	set_variable = { ms98_debt_build_pen_pct = ms98_debt_penalty_tiers }
+	multiply_variable = { ms98_debt_build_pen_pct = 5 }
+	set_variable = { ms98_debt_fac_pen_pct = ms98_debt_penalty_tiers }
+	multiply_variable = { ms98_debt_fac_pen_pct = 10 }
+	set_variable = { ms98_debt_eff_pen_pct = ms98_debt_penalty_tiers }
+	multiply_variable = { ms98_debt_eff_pen_pct = 2.5 }
 	# panel button frames: 2 = currently selected policy (lit gold), 1 = idle
 	set_variable = { ms98_econ_tf1 = 1 }
 	set_variable = { ms98_econ_tf2 = 1 }
@@ -1273,6 +1377,24 @@ ms98_econ_recalculate = {
 	if = { limit = { check_variable = { var = ms98_mil_budget_level value = 3 compare = equals } } set_variable = { ms98_econ_mf3 = 2 } }
 }
 
+ms98_trigger_national_bankruptcy = {
+	set_country_flag = ms98_bankrupt_state
+	set_variable = { ms98_bankrupt_months_left = 24 }
+	# Immediately restructure public debt below 100% of GDP (85% Debt/GDP)
+	set_variable = { ms98_debt = ms98_gdp }
+	multiply_variable = { ms98_debt = 0.85 }
+	clamp_variable = { var = ms98_debt min = 0 }
+	if = {
+		limit = { NOT = { has_idea = ms98_national_bankruptcy_idea } }
+		add_ideas = ms98_national_bankruptcy_idea
+	}
+	ms98_econ_recalculate = yes
+	if = {
+		limit = { is_ai = no }
+		country_event = { id = ms98_econ_bankrupt.1 }
+	}
+}
+
 ms98_econ_init_country = {
 	ms98_governance_init_country = yes
 	if = {
@@ -1281,6 +1403,8 @@ ms98_econ_init_country = {
 		set_variable = { ms98_tax_level = 2 }
 		set_variable = { ms98_mil_budget_level = 2 }
 		set_variable = { ms98_debt = 0 }
+		set_variable = { ms98_bankrupt_months_left = 0 }
+		set_variable = { ms98_debt_penalty_tiers = 0 }
 		ms98_econ_recalculate = yes
 
 		set_variable = { ms98_treasury = ms98_gdp }
@@ -1335,16 +1459,46 @@ ms98_econ_monthly_tick = {
 		}
 		ms98_mwto_recalculate = yes
 	}
-	ms98_econ_recalculate = yes
-	add_to_variable = { ms98_treasury = ms98_net_balance }
+
 	if = {
-		limit = { check_variable = { var = ms98_treasury value = 0 compare = less_than } }
-		set_temp_variable = { t_deficit = ms98_treasury }
-		multiply_temp_variable = { t_deficit = -1 }
-		add_to_variable = { ms98_debt = t_deficit }
-		set_variable = { ms98_treasury = 0 }
+		limit = { has_country_flag = ms98_bankrupt_state }
+		# 24-month bankruptcy fiscal freeze countdown (income = 0, expense = 0)
+		subtract_from_variable = { ms98_bankrupt_months_left = 1 }
+		if = {
+			limit = { check_variable = { var = ms98_bankrupt_months_left value = 0 compare = less_than_or_equals } }
+			clr_country_flag = ms98_bankrupt_state
+			set_variable = { ms98_bankrupt_months_left = 0 }
+			remove_ideas = ms98_national_bankruptcy_idea
+			ms98_econ_recalculate = yes
+			if = {
+				limit = { is_ai = no }
+				country_event = { id = ms98_econ_bankrupt.2 }
+			}
+		}
+		else = {
+			ms98_econ_recalculate = yes
+		}
 	}
-	ms98_econ_recalculate = yes
+	else = {
+		ms98_econ_recalculate = yes
+		add_to_variable = { ms98_treasury = ms98_net_balance }
+		if = {
+			limit = { check_variable = { var = ms98_treasury value = 0 compare = less_than } }
+			set_temp_variable = { t_deficit = ms98_treasury }
+			multiply_temp_variable = { t_deficit = -1 }
+			add_to_variable = { ms98_debt = t_deficit }
+			set_variable = { ms98_treasury = 0 }
+		}
+		ms98_econ_recalculate = yes
+		if = {
+			limit = {
+				has_capitulated = no
+				check_variable = { var = ms98_debt value = 0 compare = greater_than }
+				check_variable = { var = ms98_debt_ratio value = 300 compare = greater_than }
+			}
+			ms98_trigger_national_bankruptcy = yes
+		}
+	}
 }
 
 ms98_state_decline_refresh = {

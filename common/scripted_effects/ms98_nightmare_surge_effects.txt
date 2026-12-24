@@ -21,10 +21,14 @@ ms98_ensure_nato_sp_artillery_variant = {
 		}
 		if = {
 			limit = { has_dlc = "No Step Back" }
+			set_technology = {
+				popup = no
+				main_battle_tank_chassis = 1
+			}
 			if = {
 				limit = { tag = USA }
 				create_equipment_variant = {
-					name = "M109A6 Paladin"
+					name = "M109A6 帕拉丁"
 					type = modern_tank_artillery_chassis_1
 					allow_without_tech = yes
 					parent_version = 0
@@ -42,7 +46,7 @@ ms98_ensure_nato_sp_artillery_variant = {
 			else_if = {
 				limit = { tag = ENG }
 				create_equipment_variant = {
-					name = "AS-90 Braveheart"
+					name = "AS-90 勇敢之心"
 					type = modern_tank_artillery_chassis_1
 					allow_without_tech = yes
 					parent_version = 0
@@ -60,7 +64,7 @@ ms98_ensure_nato_sp_artillery_variant = {
 			else_if = {
 				limit = { tag = GER }
 				create_equipment_variant = {
-					name = "PzH 2000 SPH"
+					name = "PzH 2000 自行榴弹炮"
 					type = modern_tank_artillery_chassis_1
 					allow_without_tech = yes
 					parent_version = 0
@@ -78,7 +82,7 @@ ms98_ensure_nato_sp_artillery_variant = {
 			else_if = {
 				limit = { tag = FRA }
 				create_equipment_variant = {
-					name = "AuF1 GCT SPH"
+					name = "AuF1 GCT 自行榴弹炮"
 					type = modern_tank_artillery_chassis_1
 					allow_without_tech = yes
 					parent_version = 0
@@ -96,7 +100,7 @@ ms98_ensure_nato_sp_artillery_variant = {
 			else_if = {
 				limit = { tag = KOR }
 				create_equipment_variant = {
-					name = "K9 Thunder"
+					name = "K9 雷霆"
 					type = modern_tank_artillery_chassis_1
 					allow_without_tech = yes
 					parent_version = 0
@@ -114,7 +118,7 @@ ms98_ensure_nato_sp_artillery_variant = {
 			else_if = {
 				limit = { tag = JAP }
 				create_equipment_variant = {
-					name = "Type 99 155mm SPH"
+					name = "99式自走155毫米榴弹炮"
 					type = modern_tank_artillery_chassis_1
 					allow_without_tech = yes
 					parent_version = 0
@@ -132,7 +136,7 @@ ms98_ensure_nato_sp_artillery_variant = {
 			else_if = {
 				limit = { tag = ITA }
 				create_equipment_variant = {
-					name = "M109L SPH"
+					name = "M109L 自行榴弹炮"
 					type = modern_tank_artillery_chassis_1
 					allow_without_tech = yes
 					parent_version = 0
@@ -149,7 +153,7 @@ ms98_ensure_nato_sp_artillery_variant = {
 			}
 			else = {
 				create_equipment_variant = {
-					name = "M109A5 SPH"
+					name = "M109A5 自行榴弹炮"
 					type = modern_tank_artillery_chassis_1
 					allow_without_tech = yes
 					parent_version = 0
@@ -178,7 +182,7 @@ ms98_ensure_nato_airborne_templates = {
 			paratroopers = 1
 		}
 		division_template = {
-			name = "NATO Airborne Vanguard Brigade"
+			name = "北约空降先遣旅"
 			regiments = {
 				paratrooper = { x = 0 y = 0 }
 				paratrooper = { x = 0 y = 1 }
@@ -190,7 +194,7 @@ ms98_ensure_nato_airborne_templates = {
 			}
 		}
 		division_template = {
-			name = "NATO Airborne Assault Division"
+			name = "北约空降突击师"
 			regiments = {
 				paratrooper = { x = 0 y = 0 }
 				paratrooper = { x = 0 y = 1 }
@@ -201,11 +205,13 @@ ms98_ensure_nato_airborne_templates = {
 				paratrooper = { x = 2 y = 0 }
 				paratrooper = { x = 2 y = 1 }
 			}
+			regimental_support = {
+				artillery = { x = 0 y = 0 }
+			}
 			support = {
 				engineer = { x = 0 y = 0 }
 				recon = { x = 0 y = 1 }
-				artillery = { x = 0 y = 2 }
-				logistics_company = { x = 0 y = 3 }
+				logistics_company = { x = 0 y = 2 }
 			}
 		}
 	}
@@ -221,7 +227,7 @@ ms98_ensure_kor_high_perf_armor = {
 		if = {
 			limit = { has_dlc = "No Step Back" }
 			create_equipment_variant = {
-				name = "K1A1 MBT"
+				name = "K1A1 主战坦克"
 				type = medium_tank_chassis_2
 				allow_without_tech = yes
 				parent_version = 0
@@ -243,7 +249,7 @@ ms98_ensure_kor_high_perf_armor = {
 			}
 		}
 		division_template = {
-			name = "ROK K1A1 Heavy Armored Division"
+			name = "韩军K1A1高性能装甲师"
 			regiments = {
 				medium_armor = { x = 0 y = 0 }
 				medium_armor = { x = 0 y = 1 }
@@ -253,8 +259,10 @@ ms98_ensure_kor_high_perf_armor = {
 				mechanized = { x = 2 y = 0 }
 				mechanized = { x = 2 y = 1 }
 				mechanized = { x = 2 y = 2 }
-				modern_sp_artillery_brigade = { x = 3 y = 0 }
-				modern_sp_artillery_brigade = { x = 3 y = 1 }
+			}
+			regimental_support = {
+				modern_sp_artillery_brigade = { x = 0 y = 0 }
+				modern_sp_artillery_brigade = { x = 2 y = 0 }
 			}
 			support = {
 				engineer = { x = 0 y = 0 }
@@ -288,7 +296,7 @@ ms98_nightmare_war_start_surge = {
 					type = medium_tank_chassis_2
 					amount = 8000
 					producer = USA
-					variant_name = "M1A2 SEP Abrams"
+					variant_name = "M1A2 SEP 艾布拉姆斯"
 				}
 			}
 			else = {
@@ -311,13 +319,13 @@ ms98_nightmare_war_start_surge = {
 					if = {
 						limit = { is_controlled_by = KOR }
 						create_unit = {
-							division = "division_template = \"ROK K1A1 Heavy Armored Division\" start_experience_factor = 0.75 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+							division = "division_template = \"韩军K1A1高性能装甲师\" start_experience_factor = 0.75 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
 							owner = KOR
 							prioritize_location = 15285
 							count = 9
 						}
 						create_unit = {
-							division = "division_template = \"ROK Main Infantry Division\" start_experience_factor = 0.60 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+							division = "division_template = \"韩军主力步兵师\" start_experience_factor = 0.60 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
 							owner = KOR
 							prioritize_location = 15285
 							count = 18
@@ -328,13 +336,13 @@ ms98_nightmare_war_start_surge = {
 					if = {
 						limit = { is_controlled_by = KOR }
 						create_unit = {
-							division = "division_template = \"ROK K1A1 Heavy Armored Division\" start_experience_factor = 0.75 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+							division = "division_template = \"韩军K1A1高性能装甲师\" start_experience_factor = 0.75 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
 							owner = KOR
 							prioritize_location = 10115
 							count = 6
 						}
 						create_unit = {
-							division = "division_template = \"ROK Main Infantry Division\" start_experience_factor = 0.60 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+							division = "division_template = \"韩军主力步兵师\" start_experience_factor = 0.60 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
 							owner = KOR
 							prioritize_location = 10115
 							count = 12
@@ -357,7 +365,7 @@ ms98_nightmare_war_start_surge = {
 					if = {
 						limit = { is_controlled_by = JAP }
 						create_unit = {
-							division = "division_template = \"JGSDF Homeland Defense Division\" start_experience_factor = 0.60 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+							division = "division_template = \"自卫队本土守备师\" start_experience_factor = 0.60 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
 							owner = JAP
 							prioritize_location = 13892
 							count = 12
@@ -368,7 +376,7 @@ ms98_nightmare_war_start_surge = {
 					if = {
 						limit = { is_controlled_by = JAP }
 						create_unit = {
-							division = "division_template = \"JGSDF Homeland Defense Division\" start_experience_factor = 0.60 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+							division = "division_template = \"自卫队本土守备师\" start_experience_factor = 0.60 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
 							owner = JAP
 							prioritize_location = 14563
 							count = 10
@@ -379,7 +387,7 @@ ms98_nightmare_war_start_surge = {
 					if = {
 						limit = { is_controlled_by = JAP }
 						create_unit = {
-							division = "division_template = \"JGSDF Homeland Defense Division\" start_experience_factor = 0.60 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+							division = "division_template = \"自卫队本土守备师\" start_experience_factor = 0.60 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
 							owner = JAP
 							prioritize_location = 16792
 							count = 8
@@ -406,7 +414,7 @@ ms98_nightmare_war_start_surge = {
 					if = {
 						limit = { is_controlled_by = PRK }
 						create_unit = {
-							division = "division_template = \"KPA Infantry Division\" start_experience_factor = 0.55 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+							division = "division_template = \"人民军步兵师\" start_experience_factor = 0.55 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
 							owner = PRK
 							count = 20
 						}
@@ -416,7 +424,7 @@ ms98_nightmare_war_start_surge = {
 					if = {
 						limit = { is_controlled_by = PRK }
 						create_unit = {
-							division = "division_template = \"KPA Infantry Division\" start_experience_factor = 0.55 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+							division = "division_template = \"人民军步兵师\" start_experience_factor = 0.55 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
 							owner = PRK
 							count = 10
 						}
@@ -478,7 +486,7 @@ ms98_nato_nightmare_airdrop_wave_1 = {
 				USA = { set_province_controller = 1029 }
 				598 = {
 					create_unit = {
-						division = "division_template = \"NATO Airborne Vanguard Brigade\" start_experience_factor = 0.50 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+						division = "division_template = \"北约空降先遣旅\" start_experience_factor = 0.50 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
 						owner = USA
 						prioritize_location = 1029
 						allow_spawning_on_enemy_provs = yes
@@ -492,7 +500,7 @@ ms98_nato_nightmare_airdrop_wave_1 = {
 				USA = { set_province_controller = 4091 }
 				598 = {
 					create_unit = {
-						division = "division_template = \"NATO Airborne Vanguard Brigade\" start_experience_factor = 0.50 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+						division = "division_template = \"北约空降先遣旅\" start_experience_factor = 0.50 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
 						owner = USA
 						prioritize_location = 4091
 						allow_spawning_on_enemy_provs = yes
@@ -506,7 +514,7 @@ ms98_nato_nightmare_airdrop_wave_1 = {
 				USA = { set_province_controller = 1055 }
 				596 = {
 					create_unit = {
-						division = "division_template = \"NATO Airborne Vanguard Brigade\" start_experience_factor = 0.50 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+						division = "division_template = \"北约空降先遣旅\" start_experience_factor = 0.50 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
 						owner = USA
 						prioritize_location = 1055
 						allow_spawning_on_enemy_provs = yes
@@ -520,7 +528,7 @@ ms98_nato_nightmare_airdrop_wave_1 = {
 				USA = { set_province_controller = 7071 }
 				595 = {
 					create_unit = {
-						division = "division_template = \"NATO Airborne Vanguard Brigade\" start_experience_factor = 0.50 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+						division = "division_template = \"北约空降先遣旅\" start_experience_factor = 0.50 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
 						owner = USA
 						prioritize_location = 7071
 						allow_spawning_on_enemy_provs = yes
@@ -534,7 +542,7 @@ ms98_nato_nightmare_airdrop_wave_1 = {
 				USA = { set_province_controller = 9938 }
 				592 = {
 					create_unit = {
-						division = "division_template = \"NATO Airborne Vanguard Brigade\" start_experience_factor = 0.50 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+						division = "division_template = \"北约空降先遣旅\" start_experience_factor = 0.50 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
 						owner = USA
 						prioritize_location = 9938
 						allow_spawning_on_enemy_provs = yes
@@ -548,7 +556,7 @@ ms98_nato_nightmare_airdrop_wave_1 = {
 				USA = { set_province_controller = 7108 }
 				592 = {
 					create_unit = {
-						division = "division_template = \"NATO Airborne Vanguard Brigade\" start_experience_factor = 0.50 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+						division = "division_template = \"北约空降先遣旅\" start_experience_factor = 0.50 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
 						owner = USA
 						prioritize_location = 7108
 						allow_spawning_on_enemy_provs = yes
@@ -562,7 +570,7 @@ ms98_nato_nightmare_airdrop_wave_1 = {
 				USA = { set_province_controller = 10004 }
 				599 = {
 					create_unit = {
-						division = "division_template = \"NATO Airborne Vanguard Brigade\" start_experience_factor = 0.50 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+						division = "division_template = \"北约空降先遣旅\" start_experience_factor = 0.50 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
 						owner = USA
 						prioritize_location = 10004
 						allow_spawning_on_enemy_provs = yes
@@ -576,7 +584,7 @@ ms98_nato_nightmare_airdrop_wave_1 = {
 				USA = { set_province_controller = 1070 }
 				591 = {
 					create_unit = {
-						division = "division_template = \"NATO Airborne Vanguard Brigade\" start_experience_factor = 0.50 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+						division = "division_template = \"北约空降先遣旅\" start_experience_factor = 0.50 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
 						owner = USA
 						prioritize_location = 1070
 						allow_spawning_on_enemy_provs = yes
@@ -605,7 +613,7 @@ ms98_nato_nightmare_airdrop_wave_2 = {
 			USA = { set_province_controller = 1184 }
 			592 = {
 				create_unit = {
-					division = "division_template = \"NATO Airborne Assault Division\" start_experience_factor = 0.70 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+					division = "division_template = \"北约空降突击师\" start_experience_factor = 0.70 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
 					owner = USA
 					prioritize_location = 1184
 					allow_spawning_on_enemy_provs = yes
@@ -619,7 +627,7 @@ ms98_nato_nightmare_airdrop_wave_2 = {
 			USA = { set_province_controller = 1099 }
 			600 = {
 				create_unit = {
-					division = "division_template = \"NATO Airborne Assault Division\" start_experience_factor = 0.70 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+					division = "division_template = \"北约空降突击师\" start_experience_factor = 0.70 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
 					owner = USA
 					prioritize_location = 1099
 					allow_spawning_on_enemy_provs = yes
@@ -633,7 +641,7 @@ ms98_nato_nightmare_airdrop_wave_2 = {
 			USA = { set_province_controller = 1114 }
 			600 = {
 				create_unit = {
-					division = "division_template = \"NATO Airborne Assault Division\" start_experience_factor = 0.70 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+					division = "division_template = \"北约空降突击师\" start_experience_factor = 0.70 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
 					owner = USA
 					prioritize_location = 1114
 					allow_spawning_on_enemy_provs = yes
@@ -647,7 +655,7 @@ ms98_nato_nightmare_airdrop_wave_2 = {
 			USA = { set_province_controller = 3992 }
 			600 = {
 				create_unit = {
-					division = "division_template = \"NATO Airborne Assault Division\" start_experience_factor = 0.70 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+					division = "division_template = \"北约空降突击师\" start_experience_factor = 0.70 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
 					owner = USA
 					prioritize_location = 3992
 					allow_spawning_on_enemy_provs = yes
@@ -675,7 +683,7 @@ ms98_nato_nightmare_airdrop_wave_3 = {
 			USA = { set_province_controller = 1034 }
 			596 = {
 				create_unit = {
-					division = "division_template = \"NATO Airborne Assault Division\" start_experience_factor = 0.70 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+					division = "division_template = \"北约空降突击师\" start_experience_factor = 0.70 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
 					owner = USA
 					prioritize_location = 1034
 					allow_spawning_on_enemy_provs = yes
@@ -689,7 +697,7 @@ ms98_nato_nightmare_airdrop_wave_3 = {
 			USA = { set_province_controller = 7191 }
 			596 = {
 				create_unit = {
-					division = "division_template = \"NATO Airborne Assault Division\" start_experience_factor = 0.70 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+					division = "division_template = \"北约空降突击师\" start_experience_factor = 0.70 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
 					owner = USA
 					prioritize_location = 7191
 					allow_spawning_on_enemy_provs = yes
@@ -703,7 +711,7 @@ ms98_nato_nightmare_airdrop_wave_3 = {
 			USA = { set_province_controller = 10076 }
 			598 = {
 				create_unit = {
-					division = "division_template = \"NATO Airborne Assault Division\" start_experience_factor = 0.70 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+					division = "division_template = \"北约空降突击师\" start_experience_factor = 0.70 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
 					owner = USA
 					prioritize_location = 10076
 					allow_spawning_on_enemy_provs = yes
@@ -733,14 +741,14 @@ ms98_nato_nightmare_airhead_linkup = {
 				limit = { NOT = { PRC = { controls_province = 7191 } } }
 				596 = {
 					create_unit = {
-						division = "division_template = \"NATO Expeditionary Heavy Armored Division\" start_experience_factor = 0.70 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+						division = "division_template = \"北约远征重装装甲师\" start_experience_factor = 0.70 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
 						owner = USA
 						prioritize_location = 7191
 						allow_spawning_on_enemy_provs = no
 						count = 3
 					}
 					create_unit = {
-						division = "division_template = \"NATO Expeditionary Mechanized Division\" start_experience_factor = 0.70 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+						division = "division_template = \"北约远征机械化师\" start_experience_factor = 0.70 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
 						owner = USA
 						prioritize_location = 7191
 						allow_spawning_on_enemy_provs = no
@@ -758,14 +766,14 @@ ms98_nato_nightmare_airhead_linkup = {
 				}
 				598 = {
 					create_unit = {
-						division = "division_template = \"NATO Expeditionary Heavy Armored Division\" start_experience_factor = 0.70 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+						division = "division_template = \"北约远征重装装甲师\" start_experience_factor = 0.70 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
 						owner = USA
 						prioritize_location = 10076
 						allow_spawning_on_enemy_provs = no
 						count = 3
 					}
 					create_unit = {
-						division = "division_template = \"NATO Expeditionary Mechanized Division\" start_experience_factor = 0.70 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+						division = "division_template = \"北约远征机械化师\" start_experience_factor = 0.70 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
 						owner = USA
 						prioritize_location = 4091
 						allow_spawning_on_enemy_provs = no
@@ -778,7 +786,7 @@ ms98_nato_nightmare_airhead_linkup = {
 				limit = { NOT = { PRC = { controls_province = 7071 } } }
 				595 = {
 					create_unit = {
-						division = "division_template = \"NATO Expeditionary Mechanized Division\" start_experience_factor = 0.70 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+						division = "division_template = \"北约远征机械化师\" start_experience_factor = 0.70 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
 						owner = USA
 						prioritize_location = 7071
 						allow_spawning_on_enemy_provs = no
@@ -796,14 +804,14 @@ ms98_nato_nightmare_airhead_linkup = {
 				}
 				592 = {
 					create_unit = {
-						division = "division_template = \"NATO Expeditionary Heavy Armored Division\" start_experience_factor = 0.70 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+						division = "division_template = \"北约远征重装装甲师\" start_experience_factor = 0.70 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
 						owner = USA
 						prioritize_location = 7108
 						allow_spawning_on_enemy_provs = no
 						count = 2
 					}
 					create_unit = {
-						division = "division_template = \"NATO Expeditionary Mechanized Division\" start_experience_factor = 0.70 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+						division = "division_template = \"北约远征机械化师\" start_experience_factor = 0.70 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
 						owner = USA
 						prioritize_location = 9938
 						allow_spawning_on_enemy_provs = no

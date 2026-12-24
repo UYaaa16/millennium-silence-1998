@@ -1,0 +1,79 @@
+### 1998.01.01 LBA 陆军常备部队与武器储备（按1998年利比亚陆军现役约42k地面兵力实装） ###
+
+division_template = {
+	name = "利比亚装甲旅"
+	division_names_group = MS98_GEN_ARM_01
+	regiments = {
+		medium_armor = { x = 0 y = 0 }
+		medium_armor = { x = 0 y = 1 }
+		medium_armor = { x = 0 y = 2 }
+		mechanized = { x = 1 y = 0 }
+		mechanized = { x = 1 y = 1 }
+	}
+	regimental_support = {
+		artillery_brigade = { x = 0 y = 0 }
+	}
+	support = {
+		engineer = { x = 0 y = 0 }
+		recon = { x = 0 y = 1 }
+		anti_air = { x = 0 y = 2 }
+	}
+}
+
+division_template = {
+	name = "利比亚机械化旅"
+	division_names_group = MS98_GEN_MEC_01
+	regiments = {
+		mechanized = { x = 0 y = 0 }
+		mechanized = { x = 0 y = 1 }
+		mechanized = { x = 0 y = 2 }
+		mechanized = { x = 0 y = 3 }
+		medium_armor = { x = 1 y = 0 }
+	}
+	regimental_support = {
+		artillery_brigade = { x = 0 y = 0 }
+	}
+	support = {
+		engineer = { x = 0 y = 0 }
+		recon = { x = 0 y = 1 }
+		anti_air = { x = 0 y = 2 }
+	}
+}
+
+division_template = {
+	name = "利比亚沙漠摩托化旅"
+	division_names_group = MS98_GEN_MOT_01
+	regiments = {
+		motorized = { x = 0 y = 0 }
+		motorized = { x = 0 y = 1 }
+		motorized = { x = 0 y = 2 }
+		motorized = { x = 0 y = 3 }
+	}
+	regimental_support = {
+		artillery_brigade = { x = 0 y = 0 }
+	}
+	support = {
+		engineer = { x = 0 y = 0 }
+		recon = { x = 0 y = 1 }
+	}
+}
+
+units = {
+	division = { name = "第32加强旅（的黎波里）" location = 1149 division_template = "利比亚装甲旅" start_experience_factor = 0.44 }
+	division = { name = "第9装甲旅（的黎波里）" location = 1149 division_template = "利比亚装甲旅" start_experience_factor = 0.40 }
+	division = { name = "法迪勒·布奥马尔机械化旅（班加西）" location = 11954 division_template = "利比亚机械化旅" start_experience_factor = 0.40 }
+	division = { name = "托布鲁克东部机械化旅" location = 1130 division_template = "利比亚机械化旅" start_experience_factor = 0.38 }
+	division = { name = "苏尔特中部机械化旅" location = 4200 division_template = "利比亚机械化旅" start_experience_factor = 0.40 }
+	division = { name = "塞卜哈南部沙漠旅" location = 1057 division_template = "利比亚沙漠摩托化旅" start_experience_factor = 0.38 }
+}
+
+instant_effect = {
+	add_equipment_to_stockpile = { type = infantry_equipment_0 amount = 690 producer = LBA }
+	add_equipment_to_stockpile = { type = support_equipment_1 amount = 80 producer = LBA }
+	add_equipment_to_stockpile = { type = artillery_equipment_1 amount = 40 producer = LBA }
+	add_equipment_to_stockpile = { type = motorized_equipment_1 amount = 50 producer = LBA }
+	add_equipment_to_stockpile = { type = anti_air_equipment_1 amount = 20 producer = LBA }
+	add_equipment_to_stockpile = { type = mechanized_equipment_1 amount = 750 producer = LBA }
+	if = { limit = { has_dlc = "No Step Back" } add_equipment_to_stockpile = { type = medium_tank_chassis_1 variant_name = "T-72B 主战坦克" amount = 370 producer = SOV } }
+	else = { add_equipment_to_stockpile = { type = medium_tank_equipment_1 amount = 370 producer = SOV } }
+}

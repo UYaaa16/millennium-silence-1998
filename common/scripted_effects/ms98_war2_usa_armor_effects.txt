@@ -14,7 +14,7 @@ ms98_ensure_usa_war2_armor = {
 		if = {
 			limit = { has_dlc = "No Step Back" }
 			create_equipment_variant = {
-				name = "M1A2 SEP v2 Abrams"
+				name = "M1A2 SEP v2 艾布拉姆斯"
 				type = medium_tank_chassis_3
 				allow_without_tech = yes
 				parent_version = 0
@@ -35,7 +35,7 @@ ms98_ensure_usa_war2_armor = {
 				}
 			}
 			create_equipment_variant = {
-				name = "M109A7 Paladin"
+				name = "M109A7 帕拉丁"
 				type = modern_tank_artillery_chassis_1
 				allow_without_tech = yes
 				parent_version = 0
@@ -51,7 +51,7 @@ ms98_ensure_usa_war2_armor = {
 			}
 		}
 		division_template = {
-			name = "NATO Tier-2 Heavy Armored Division"
+			name = "北约二代重装装甲师"
 			regiments = {
 				medium_armor = { x = 0 y = 0 }
 				medium_armor = { x = 0 y = 1 }
@@ -61,8 +61,10 @@ ms98_ensure_usa_war2_armor = {
 				mechanized = { x = 2 y = 0 }
 				mechanized = { x = 2 y = 1 }
 				mechanized = { x = 2 y = 2 }
-				modern_sp_artillery_brigade = { x = 3 y = 0 }
-				modern_sp_artillery_brigade = { x = 3 y = 1 }
+			}
+			regimental_support = {
+				modern_sp_artillery_brigade = { x = 0 y = 0 }
+				modern_sp_artillery_brigade = { x = 2 y = 0 }
 			}
 			support = {
 				engineer = { x = 0 y = 0 }
@@ -72,14 +74,19 @@ ms98_ensure_usa_war2_armor = {
 			}
 		}
 		division_template = {
-			name = "NATO Expeditionary SP Artillery Brigade"
+			name = "北约远征自行火炮旅"
+			# four gun battalions need four regiments in front of them, so two mechanized battalions were added
 			regiments = {
-				modern_sp_artillery_brigade = { x = 0 y = 0 }
-				modern_sp_artillery_brigade = { x = 0 y = 1 }
-				modern_sp_artillery_brigade = { x = 0 y = 2 }
-				modern_sp_artillery_brigade = { x = 0 y = 3 }
+				mechanized = { x = 0 y = 0 }
 				mechanized = { x = 1 y = 0 }
-				mechanized = { x = 1 y = 1 }
+				mechanized = { x = 2 y = 0 }
+				mechanized = { x = 3 y = 0 }
+			}
+			regimental_support = {
+				modern_sp_artillery_brigade = { x = 0 y = 0 }
+				modern_sp_artillery_brigade = { x = 1 y = 0 }
+				modern_sp_artillery_brigade = { x = 2 y = 0 }
+				modern_sp_artillery_brigade = { x = 3 y = 0 }
 			}
 			support = {
 				engineer = { x = 0 y = 0 }
@@ -123,8 +130,8 @@ ms98_war2_grant_usa_armor_depot = {
 	}
 	if = {
 		limit = { has_dlc = "No Step Back" }
-		add_equipment_to_stockpile = { type = medium_tank_chassis_3 amount = ms98_w2_tanks producer = USA variant_name = "M1A2 SEP v2 Abrams" }
-		add_equipment_to_stockpile = { type = modern_tank_artillery_chassis_1 amount = ms98_w2_spgs producer = USA variant_name = "M109A7 Paladin" }
+		add_equipment_to_stockpile = { type = medium_tank_chassis_3 amount = ms98_w2_tanks producer = USA variant_name = "M1A2 SEP v2 艾布拉姆斯" }
+		add_equipment_to_stockpile = { type = modern_tank_artillery_chassis_1 amount = ms98_w2_spgs producer = USA variant_name = "M109A7 帕拉丁" }
 	}
 	else = {
 		add_equipment_to_stockpile = { type = medium_tank_equipment_3 amount = ms98_w2_tanks producer = USA }
@@ -133,7 +140,7 @@ ms98_war2_grant_usa_armor_depot = {
 	add_equipment_to_stockpile = { type = infantry_equipment amount = ms98_w2_rifles producer = USA }
 	capital_scope = {
 		create_unit = {
-			division = "division_template = \"NATO Expeditionary SP Artillery Brigade\" start_experience_factor = 0.70 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+			division = "division_template = \"北约远征自行火炮旅\" start_experience_factor = 0.70 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
 			owner = USA
 			allow_spawning_on_enemy_provs = no
 			count = USA.ms98_w2_spg_brigades

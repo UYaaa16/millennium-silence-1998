@@ -1,0 +1,32 @@
+### 1998.01.01 PAR 陆军常备部队与武器储备（按1998年巴拉圭陆军现役约15k地面兵力实装） ###
+
+division_template = {
+	name = "巴拉圭步兵师"
+	division_names_group = MS98_GEN_INF_01
+	regiments = {
+		infantry = { x = 0 y = 0 }
+		infantry = { x = 0 y = 1 }
+		infantry = { x = 0 y = 2 }
+		infantry = { x = 0 y = 3 }
+	}
+	regimental_support = {
+		artillery_brigade = { x = 0 y = 0 }
+	}
+	support = {
+		recon = { x = 0 y = 0 }
+	}
+}
+
+units = {
+	division = { name = "第1军（亚松森）" location = 2152 division_template = "巴拉圭步兵师" start_experience_factor = 0.36 }
+	division = { name = "第2军（恩卡纳西翁）" location = 2194 division_template = "巴拉圭步兵师" start_experience_factor = 0.36 }
+	division = { name = "第3军（北查科）" location = 2195 division_template = "巴拉圭步兵师" start_experience_factor = 0.36 }
+}
+
+instant_effect = {
+	add_equipment_to_stockpile = { type = infantry_equipment_0 amount = 400 producer = PAR }
+	add_equipment_to_stockpile = { type = support_equipment_1 amount = 40 producer = PAR }
+	add_equipment_to_stockpile = { type = artillery_equipment_1 amount = 20 producer = PAR }
+	### 1998 开局军工生产线（1座军工厂） ###
+	add_equipment_production = { equipment = { type = infantry_equipment_0 creator = "PAR" } requested_factories = 1 progress = 0.50 efficiency = 60 }
+}

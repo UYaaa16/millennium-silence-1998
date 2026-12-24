@@ -28,6 +28,7 @@ scripted_gui = {
 		window_name = "ms98_trade_econ_panel_window"
 
 		properties = {
+			ms98_ec_ptr = { x = ms98_ec_gx }
 			ms98_econ_tax_low_btn = { frame = ms98_econ_tf1 }
 			ms98_econ_tax_mid_btn = { frame = ms98_econ_tf2 }
 			ms98_econ_tax_high_btn = { frame = ms98_econ_tf3 }
@@ -42,6 +43,16 @@ scripted_gui = {
 		}
 
 		effects = {
+			ms98_ec_toggle_btn_click = {
+				if = {
+					limit = { has_country_flag = ms98_ec_charts_hidden }
+					clr_country_flag = ms98_ec_charts_hidden
+				}
+				else = {
+					set_country_flag = ms98_ec_charts_hidden
+				}
+				ms98_ec_touch = yes
+			}
 			ms98_econ_close_btn_click = {
 				set_country_flag = ms98_econ_panel_hidden
 			}
@@ -49,36 +60,43 @@ scripted_gui = {
 			ms98_econ_tax_low_btn_click = {
 				set_variable = { ms98_tax_level = 1 }
 				ms98_econ_recalculate = yes
+				ms98_ec_touch = yes
 			}
 			ms98_econ_tax_mid_btn_click = {
 				set_variable = { ms98_tax_level = 2 }
 				ms98_econ_recalculate = yes
+				ms98_ec_touch = yes
 			}
 			ms98_econ_tax_high_btn_click = {
 				set_variable = { ms98_tax_level = 3 }
 				ms98_econ_recalculate = yes
+				ms98_ec_touch = yes
 			}
 			ms98_econ_tax_extreme_btn_click = {
 				set_variable = { ms98_tax_level = 4 }
 				ms98_econ_recalculate = yes
+				ms98_ec_touch = yes
 			}
 
 			ms98_econ_mil_low_btn_click = {
 				set_variable = { ms98_mil_budget_level = 1 }
 				ms98_econ_recalculate = yes
+				ms98_ec_touch = yes
 			}
 			ms98_econ_mil_mid_btn_click = {
 				set_variable = { ms98_mil_budget_level = 2 }
 				ms98_econ_recalculate = yes
+				ms98_ec_touch = yes
 			}
 			ms98_econ_mil_high_btn_click = {
 				set_variable = { ms98_mil_budget_level = 3 }
 				ms98_econ_recalculate = yes
+				ms98_ec_touch = yes
 			}
 
 			ms98_econ_invest_civ_btn_click = {
 				subtract_from_variable = { ms98_treasury = 40 }
-				set_country_flag = { flag = ms98_econ_invest_cd days = 30 value = 1 }
+				set_country_flag = { flag = ms98_econ_invest_cd days = 60 value = 1 }
 				random_owned_controlled_state = {
 					limit = { is_core_of = ROOT }
 					add_extra_state_shared_building_slots = 1
@@ -89,11 +107,12 @@ scripted_gui = {
 					}
 				}
 				ms98_econ_recalculate = yes
+				ms98_ec_touch = yes
 			}
 
 			ms98_econ_invest_mil_btn_click = {
 				subtract_from_variable = { ms98_treasury = 35 }
-				set_country_flag = { flag = ms98_econ_invest_cd days = 30 value = 1 }
+				set_country_flag = { flag = ms98_econ_invest_cd days = 60 value = 1 }
 				random_owned_controlled_state = {
 					limit = { is_core_of = ROOT }
 					add_extra_state_shared_building_slots = 1
@@ -104,6 +123,7 @@ scripted_gui = {
 					}
 				}
 				ms98_econ_recalculate = yes
+				ms98_ec_touch = yes
 			}
 
 			ms98_econ_issue_bond_btn_click = {
@@ -113,6 +133,7 @@ scripted_gui = {
 				set_country_flag = { flag = ms98_econ_bond_cd days = 60 value = 1 }
 				set_country_flag = { flag = ms98_econ_recent_bond days = 180 value = 1 }
 				ms98_econ_recalculate = yes
+				ms98_ec_touch = yes
 			}
 
 			ms98_econ_repay_debt_btn_click = {
@@ -128,6 +149,7 @@ scripted_gui = {
 					add_stability = 0.015
 				}
 				ms98_econ_recalculate = yes
+				ms98_ec_touch = yes
 			}
 
 			ms98_econ_repay_debt_large_btn_click = {
@@ -150,19 +172,20 @@ scripted_gui = {
 					set_country_flag = { flag = ms98_econ_repay_large_stab_cd days = 60 value = 1 }
 				}
 				ms98_econ_recalculate = yes
+				ms98_ec_touch = yes
 			}
 
 			ms98_econ_buy_pp_btn_click = {
 				subtract_from_variable = { ms98_treasury = 100 }
 				add_political_power = 50
 				ms98_econ_recalculate = yes
+				ms98_ec_touch = yes
 			}
 		}
 
 		triggers = {
-
-
 			ms98_econ_invest_civ_btn_click_enabled = {
+				NOT = { has_country_flag = ms98_bankrupt_state }
 				check_variable = { var = ms98_treasury value = 40 compare = greater_than_or_equals }
 				NOT = { has_country_flag = ms98_econ_invest_cd }
 				any_owned_state = {
@@ -172,6 +195,7 @@ scripted_gui = {
 			}
 
 			ms98_econ_invest_mil_btn_click_enabled = {
+				NOT = { has_country_flag = ms98_bankrupt_state }
 				check_variable = { var = ms98_treasury value = 35 compare = greater_than_or_equals }
 				NOT = { has_country_flag = ms98_econ_invest_cd }
 				any_owned_state = {
@@ -181,17 +205,20 @@ scripted_gui = {
 			}
 
 			ms98_econ_issue_bond_btn_click_enabled = {
+				NOT = { has_country_flag = ms98_bankrupt_state }
 				check_variable = { var = ms98_debt_ratio value = 150 compare = less_than }
 				NOT = { has_country_flag = ms98_econ_bond_cd }
 			}
 
 			ms98_econ_repay_debt_btn_click_enabled = {
+				NOT = { has_country_flag = ms98_bankrupt_state }
 				check_variable = { var = ms98_treasury value = 40 compare = greater_than_or_equals }
 				check_variable = { var = ms98_debt value = 40 compare = greater_than_or_equals }
 				NOT = { has_country_flag = ms98_econ_repay_cd }
 			}
 
 			ms98_econ_repay_debt_large_btn_click_enabled = {
+				NOT = { has_country_flag = ms98_bankrupt_state }
 				check_variable = { var = ms98_debt value = 0 compare = greater_than }
 				check_variable = { var = ms98_treasury value = 0 compare = greater_than }
 				OR = {
@@ -201,6 +228,7 @@ scripted_gui = {
 			}
 
 			ms98_econ_buy_pp_btn_click_enabled = {
+				NOT = { has_country_flag = ms98_bankrupt_state }
 				check_variable = { var = ms98_treasury value = 100 compare = greater_than_or_equals }
 			}
 		}

@@ -1,0 +1,2382 @@
+# ==============================================================================
+# Millennium Silence 1998 - Auto-Generated Active Military Factory & R&D Probes
+# ==============================================================================
+
+# Probes exact unassigned military factory count (num_of_available_military_factories
+# is a trigger only, not a readable variable) into ms98_idle_mil_count.
+# Fast path: 1 check when 0 idle; 9 checks for 1..255; step-5 fallback up to 600.
+ms98_probe_idle_mil_factories = {
+	if = {
+		limit = { num_of_available_military_factories < 1 }
+		set_variable = { ms98_idle_mil_count = 0 }
+	}
+	else_if = {
+		limit = { num_of_available_military_factories < 256 }
+		if = {
+			limit = { num_of_available_military_factories < 129 }
+			if = {
+				limit = { num_of_available_military_factories < 65 }
+				if = {
+					limit = { num_of_available_military_factories < 33 }
+					if = {
+						limit = { num_of_available_military_factories < 17 }
+						if = {
+							limit = { num_of_available_military_factories < 9 }
+							if = {
+								limit = { num_of_available_military_factories < 5 }
+								if = {
+									limit = { num_of_available_military_factories < 3 }
+									if = {
+										limit = { num_of_available_military_factories < 2 }
+										set_variable = { ms98_idle_mil_count = 1 }
+									}
+									else = {
+										set_variable = { ms98_idle_mil_count = 2 }
+									}
+								}
+								else = {
+									if = {
+										limit = { num_of_available_military_factories < 4 }
+										set_variable = { ms98_idle_mil_count = 3 }
+									}
+									else = {
+										set_variable = { ms98_idle_mil_count = 4 }
+									}
+								}
+							}
+							else = {
+								if = {
+									limit = { num_of_available_military_factories < 7 }
+									if = {
+										limit = { num_of_available_military_factories < 6 }
+										set_variable = { ms98_idle_mil_count = 5 }
+									}
+									else = {
+										set_variable = { ms98_idle_mil_count = 6 }
+									}
+								}
+								else = {
+									if = {
+										limit = { num_of_available_military_factories < 8 }
+										set_variable = { ms98_idle_mil_count = 7 }
+									}
+									else = {
+										set_variable = { ms98_idle_mil_count = 8 }
+									}
+								}
+							}
+						}
+						else = {
+							if = {
+								limit = { num_of_available_military_factories < 13 }
+								if = {
+									limit = { num_of_available_military_factories < 11 }
+									if = {
+										limit = { num_of_available_military_factories < 10 }
+										set_variable = { ms98_idle_mil_count = 9 }
+									}
+									else = {
+										set_variable = { ms98_idle_mil_count = 10 }
+									}
+								}
+								else = {
+									if = {
+										limit = { num_of_available_military_factories < 12 }
+										set_variable = { ms98_idle_mil_count = 11 }
+									}
+									else = {
+										set_variable = { ms98_idle_mil_count = 12 }
+									}
+								}
+							}
+							else = {
+								if = {
+									limit = { num_of_available_military_factories < 15 }
+									if = {
+										limit = { num_of_available_military_factories < 14 }
+										set_variable = { ms98_idle_mil_count = 13 }
+									}
+									else = {
+										set_variable = { ms98_idle_mil_count = 14 }
+									}
+								}
+								else = {
+									if = {
+										limit = { num_of_available_military_factories < 16 }
+										set_variable = { ms98_idle_mil_count = 15 }
+									}
+									else = {
+										set_variable = { ms98_idle_mil_count = 16 }
+									}
+								}
+							}
+						}
+					}
+					else = {
+						if = {
+							limit = { num_of_available_military_factories < 25 }
+							if = {
+								limit = { num_of_available_military_factories < 21 }
+								if = {
+									limit = { num_of_available_military_factories < 19 }
+									if = {
+										limit = { num_of_available_military_factories < 18 }
+										set_variable = { ms98_idle_mil_count = 17 }
+									}
+									else = {
+										set_variable = { ms98_idle_mil_count = 18 }
+									}
+								}
+								else = {
+									if = {
+										limit = { num_of_available_military_factories < 20 }
+										set_variable = { ms98_idle_mil_count = 19 }
+									}
+									else = {
+										set_variable = { ms98_idle_mil_count = 20 }
+									}
+								}
+							}
+							else = {
+								if = {
+									limit = { num_of_available_military_factories < 23 }
+									if = {
+										limit = { num_of_available_military_factories < 22 }
+										set_variable = { ms98_idle_mil_count = 21 }
+									}
+									else = {
+										set_variable = { ms98_idle_mil_count = 22 }
+									}
+								}
+								else = {
+									if = {
+										limit = { num_of_available_military_factories < 24 }
+										set_variable = { ms98_idle_mil_count = 23 }
+									}
+									else = {
+										set_variable = { ms98_idle_mil_count = 24 }
+									}
+								}
+							}
+						}
+						else = {
+							if = {
+								limit = { num_of_available_military_factories < 29 }
+								if = {
+									limit = { num_of_available_military_factories < 27 }
+									if = {
+										limit = { num_of_available_military_factories < 26 }
+										set_variable = { ms98_idle_mil_count = 25 }
+									}
+									else = {
+										set_variable = { ms98_idle_mil_count = 26 }
+									}
+								}
+								else = {
+									if = {
+										limit = { num_of_available_military_factories < 28 }
+										set_variable = { ms98_idle_mil_count = 27 }
+									}
+									else = {
+										set_variable = { ms98_idle_mil_count = 28 }
+									}
+								}
+							}
+							else = {
+								if = {
+									limit = { num_of_available_military_factories < 31 }
+									if = {
+										limit = { num_of_available_military_factories < 30 }
+										set_variable = { ms98_idle_mil_count = 29 }
+									}
+									else = {
+										set_variable = { ms98_idle_mil_count = 30 }
+									}
+								}
+								else = {
+									if = {
+										limit = { num_of_available_military_factories < 32 }
+										set_variable = { ms98_idle_mil_count = 31 }
+									}
+									else = {
+										set_variable = { ms98_idle_mil_count = 32 }
+									}
+								}
+							}
+						}
+					}
+				}
+				else = {
+					if = {
+						limit = { num_of_available_military_factories < 49 }
+						if = {
+							limit = { num_of_available_military_factories < 41 }
+							if = {
+								limit = { num_of_available_military_factories < 37 }
+								if = {
+									limit = { num_of_available_military_factories < 35 }
+									if = {
+										limit = { num_of_available_military_factories < 34 }
+										set_variable = { ms98_idle_mil_count = 33 }
+									}
+									else = {
+										set_variable = { ms98_idle_mil_count = 34 }
+									}
+								}
+								else = {
+									if = {
+										limit = { num_of_available_military_factories < 36 }
+										set_variable = { ms98_idle_mil_count = 35 }
+									}
+									else = {
+										set_variable = { ms98_idle_mil_count = 36 }
+									}
+								}
+							}
+							else = {
+								if = {
+									limit = { num_of_available_military_factories < 39 }
+									if = {
+										limit = { num_of_available_military_factories < 38 }
+										set_variable = { ms98_idle_mil_count = 37 }
+									}
+									else = {
+										set_variable = { ms98_idle_mil_count = 38 }
+									}
+								}
+								else = {
+									if = {
+										limit = { num_of_available_military_factories < 40 }
+										set_variable = { ms98_idle_mil_count = 39 }
+									}
+									else = {
+										set_variable = { ms98_idle_mil_count = 40 }
+									}
+								}
+							}
+						}
+						else = {
+							if = {
+								limit = { num_of_available_military_factories < 45 }
+								if = {
+									limit = { num_of_available_military_factories < 43 }
+									if = {
+										limit = { num_of_available_military_factories < 42 }
+										set_variable = { ms98_idle_mil_count = 41 }
+									}
+									else = {
+										set_variable = { ms98_idle_mil_count = 42 }
+									}
+								}
+								else = {
+									if = {
+										limit = { num_of_available_military_factories < 44 }
+										set_variable = { ms98_idle_mil_count = 43 }
+									}
+									else = {
+										set_variable = { ms98_idle_mil_count = 44 }
+									}
+								}
+							}
+							else = {
+								if = {
+									limit = { num_of_available_military_factories < 47 }
+									if = {
+										limit = { num_of_available_military_factories < 46 }
+										set_variable = { ms98_idle_mil_count = 45 }
+									}
+									else = {
+										set_variable = { ms98_idle_mil_count = 46 }
+									}
+								}
+								else = {
+									if = {
+										limit = { num_of_available_military_factories < 48 }
+										set_variable = { ms98_idle_mil_count = 47 }
+									}
+									else = {
+										set_variable = { ms98_idle_mil_count = 48 }
+									}
+								}
+							}
+						}
+					}
+					else = {
+						if = {
+							limit = { num_of_available_military_factories < 57 }
+							if = {
+								limit = { num_of_available_military_factories < 53 }
+								if = {
+									limit = { num_of_available_military_factories < 51 }
+									if = {
+										limit = { num_of_available_military_factories < 50 }
+										set_variable = { ms98_idle_mil_count = 49 }
+									}
+									else = {
+										set_variable = { ms98_idle_mil_count = 50 }
+									}
+								}
+								else = {
+									if = {
+										limit = { num_of_available_military_factories < 52 }
+										set_variable = { ms98_idle_mil_count = 51 }
+									}
+									else = {
+										set_variable = { ms98_idle_mil_count = 52 }
+									}
+								}
+							}
+							else = {
+								if = {
+									limit = { num_of_available_military_factories < 55 }
+									if = {
+										limit = { num_of_available_military_factories < 54 }
+										set_variable = { ms98_idle_mil_count = 53 }
+									}
+									else = {
+										set_variable = { ms98_idle_mil_count = 54 }
+									}
+								}
+								else = {
+									if = {
+										limit = { num_of_available_military_factories < 56 }
+										set_variable = { ms98_idle_mil_count = 55 }
+									}
+									else = {
+										set_variable = { ms98_idle_mil_count = 56 }
+									}
+								}
+							}
+						}
+						else = {
+							if = {
+								limit = { num_of_available_military_factories < 61 }
+								if = {
+									limit = { num_of_available_military_factories < 59 }
+									if = {
+										limit = { num_of_available_military_factories < 58 }
+										set_variable = { ms98_idle_mil_count = 57 }
+									}
+									else = {
+										set_variable = { ms98_idle_mil_count = 58 }
+									}
+								}
+								else = {
+									if = {
+										limit = { num_of_available_military_factories < 60 }
+										set_variable = { ms98_idle_mil_count = 59 }
+									}
+									else = {
+										set_variable = { ms98_idle_mil_count = 60 }
+									}
+								}
+							}
+							else = {
+								if = {
+									limit = { num_of_available_military_factories < 63 }
+									if = {
+										limit = { num_of_available_military_factories < 62 }
+										set_variable = { ms98_idle_mil_count = 61 }
+									}
+									else = {
+										set_variable = { ms98_idle_mil_count = 62 }
+									}
+								}
+								else = {
+									if = {
+										limit = { num_of_available_military_factories < 64 }
+										set_variable = { ms98_idle_mil_count = 63 }
+									}
+									else = {
+										set_variable = { ms98_idle_mil_count = 64 }
+									}
+								}
+							}
+						}
+					}
+				}
+			}
+			else = {
+				if = {
+					limit = { num_of_available_military_factories < 97 }
+					if = {
+						limit = { num_of_available_military_factories < 81 }
+						if = {
+							limit = { num_of_available_military_factories < 73 }
+							if = {
+								limit = { num_of_available_military_factories < 69 }
+								if = {
+									limit = { num_of_available_military_factories < 67 }
+									if = {
+										limit = { num_of_available_military_factories < 66 }
+										set_variable = { ms98_idle_mil_count = 65 }
+									}
+									else = {
+										set_variable = { ms98_idle_mil_count = 66 }
+									}
+								}
+								else = {
+									if = {
+										limit = { num_of_available_military_factories < 68 }
+										set_variable = { ms98_idle_mil_count = 67 }
+									}
+									else = {
+										set_variable = { ms98_idle_mil_count = 68 }
+									}
+								}
+							}
+							else = {
+								if = {
+									limit = { num_of_available_military_factories < 71 }
+									if = {
+										limit = { num_of_available_military_factories < 70 }
+										set_variable = { ms98_idle_mil_count = 69 }
+									}
+									else = {
+										set_variable = { ms98_idle_mil_count = 70 }
+									}
+								}
+								else = {
+									if = {
+										limit = { num_of_available_military_factories < 72 }
+										set_variable = { ms98_idle_mil_count = 71 }
+									}
+									else = {
+										set_variable = { ms98_idle_mil_count = 72 }
+									}
+								}
+							}
+						}
+						else = {
+							if = {
+								limit = { num_of_available_military_factories < 77 }
+								if = {
+									limit = { num_of_available_military_factories < 75 }
+									if = {
+										limit = { num_of_available_military_factories < 74 }
+										set_variable = { ms98_idle_mil_count = 73 }
+									}
+									else = {
+										set_variable = { ms98_idle_mil_count = 74 }
+									}
+								}
+								else = {
+									if = {
+										limit = { num_of_available_military_factories < 76 }
+										set_variable = { ms98_idle_mil_count = 75 }
+									}
+									else = {
+										set_variable = { ms98_idle_mil_count = 76 }
+									}
+								}
+							}
+							else = {
+								if = {
+									limit = { num_of_available_military_factories < 79 }
+									if = {
+										limit = { num_of_available_military_factories < 78 }
+										set_variable = { ms98_idle_mil_count = 77 }
+									}
+									else = {
+										set_variable = { ms98_idle_mil_count = 78 }
+									}
+								}
+								else = {
+									if = {
+										limit = { num_of_available_military_factories < 80 }
+										set_variable = { ms98_idle_mil_count = 79 }
+									}
+									else = {
+										set_variable = { ms98_idle_mil_count = 80 }
+									}
+								}
+							}
+						}
+					}
+					else = {
+						if = {
+							limit = { num_of_available_military_factories < 89 }
+							if = {
+								limit = { num_of_available_military_factories < 85 }
+								if = {
+									limit = { num_of_available_military_factories < 83 }
+									if = {
+										limit = { num_of_available_military_factories < 82 }
+										set_variable = { ms98_idle_mil_count = 81 }
+									}
+									else = {
+										set_variable = { ms98_idle_mil_count = 82 }
+									}
+								}
+								else = {
+									if = {
+										limit = { num_of_available_military_factories < 84 }
+										set_variable = { ms98_idle_mil_count = 83 }
+									}
+									else = {
+										set_variable = { ms98_idle_mil_count = 84 }
+									}
+								}
+							}
+							else = {
+								if = {
+									limit = { num_of_available_military_factories < 87 }
+									if = {
+										limit = { num_of_available_military_factories < 86 }
+										set_variable = { ms98_idle_mil_count = 85 }
+									}
+									else = {
+										set_variable = { ms98_idle_mil_count = 86 }
+									}
+								}
+								else = {
+									if = {
+										limit = { num_of_available_military_factories < 88 }
+										set_variable = { ms98_idle_mil_count = 87 }
+									}
+									else = {
+										set_variable = { ms98_idle_mil_count = 88 }
+									}
+								}
+							}
+						}
+						else = {
+							if = {
+								limit = { num_of_available_military_factories < 93 }
+								if = {
+									limit = { num_of_available_military_factories < 91 }
+									if = {
+										limit = { num_of_available_military_factories < 90 }
+										set_variable = { ms98_idle_mil_count = 89 }
+									}
+									else = {
+										set_variable = { ms98_idle_mil_count = 90 }
+									}
+								}
+								else = {
+									if = {
+										limit = { num_of_available_military_factories < 92 }
+										set_variable = { ms98_idle_mil_count = 91 }
+									}
+									else = {
+										set_variable = { ms98_idle_mil_count = 92 }
+									}
+								}
+							}
+							else = {
+								if = {
+									limit = { num_of_available_military_factories < 95 }
+									if = {
+										limit = { num_of_available_military_factories < 94 }
+										set_variable = { ms98_idle_mil_count = 93 }
+									}
+									else = {
+										set_variable = { ms98_idle_mil_count = 94 }
+									}
+								}
+								else = {
+									if = {
+										limit = { num_of_available_military_factories < 96 }
+										set_variable = { ms98_idle_mil_count = 95 }
+									}
+									else = {
+										set_variable = { ms98_idle_mil_count = 96 }
+									}
+								}
+							}
+						}
+					}
+				}
+				else = {
+					if = {
+						limit = { num_of_available_military_factories < 113 }
+						if = {
+							limit = { num_of_available_military_factories < 105 }
+							if = {
+								limit = { num_of_available_military_factories < 101 }
+								if = {
+									limit = { num_of_available_military_factories < 99 }
+									if = {
+										limit = { num_of_available_military_factories < 98 }
+										set_variable = { ms98_idle_mil_count = 97 }
+									}
+									else = {
+										set_variable = { ms98_idle_mil_count = 98 }
+									}
+								}
+								else = {
+									if = {
+										limit = { num_of_available_military_factories < 100 }
+										set_variable = { ms98_idle_mil_count = 99 }
+									}
+									else = {
+										set_variable = { ms98_idle_mil_count = 100 }
+									}
+								}
+							}
+							else = {
+								if = {
+									limit = { num_of_available_military_factories < 103 }
+									if = {
+										limit = { num_of_available_military_factories < 102 }
+										set_variable = { ms98_idle_mil_count = 101 }
+									}
+									else = {
+										set_variable = { ms98_idle_mil_count = 102 }
+									}
+								}
+								else = {
+									if = {
+										limit = { num_of_available_military_factories < 104 }
+										set_variable = { ms98_idle_mil_count = 103 }
+									}
+									else = {
+										set_variable = { ms98_idle_mil_count = 104 }
+									}
+								}
+							}
+						}
+						else = {
+							if = {
+								limit = { num_of_available_military_factories < 109 }
+								if = {
+									limit = { num_of_available_military_factories < 107 }
+									if = {
+										limit = { num_of_available_military_factories < 106 }
+										set_variable = { ms98_idle_mil_count = 105 }
+									}
+									else = {
+										set_variable = { ms98_idle_mil_count = 106 }
+									}
+								}
+								else = {
+									if = {
+										limit = { num_of_available_military_factories < 108 }
+										set_variable = { ms98_idle_mil_count = 107 }
+									}
+									else = {
+										set_variable = { ms98_idle_mil_count = 108 }
+									}
+								}
+							}
+							else = {
+								if = {
+									limit = { num_of_available_military_factories < 111 }
+									if = {
+										limit = { num_of_available_military_factories < 110 }
+										set_variable = { ms98_idle_mil_count = 109 }
+									}
+									else = {
+										set_variable = { ms98_idle_mil_count = 110 }
+									}
+								}
+								else = {
+									if = {
+										limit = { num_of_available_military_factories < 112 }
+										set_variable = { ms98_idle_mil_count = 111 }
+									}
+									else = {
+										set_variable = { ms98_idle_mil_count = 112 }
+									}
+								}
+							}
+						}
+					}
+					else = {
+						if = {
+							limit = { num_of_available_military_factories < 121 }
+							if = {
+								limit = { num_of_available_military_factories < 117 }
+								if = {
+									limit = { num_of_available_military_factories < 115 }
+									if = {
+										limit = { num_of_available_military_factories < 114 }
+										set_variable = { ms98_idle_mil_count = 113 }
+									}
+									else = {
+										set_variable = { ms98_idle_mil_count = 114 }
+									}
+								}
+								else = {
+									if = {
+										limit = { num_of_available_military_factories < 116 }
+										set_variable = { ms98_idle_mil_count = 115 }
+									}
+									else = {
+										set_variable = { ms98_idle_mil_count = 116 }
+									}
+								}
+							}
+							else = {
+								if = {
+									limit = { num_of_available_military_factories < 119 }
+									if = {
+										limit = { num_of_available_military_factories < 118 }
+										set_variable = { ms98_idle_mil_count = 117 }
+									}
+									else = {
+										set_variable = { ms98_idle_mil_count = 118 }
+									}
+								}
+								else = {
+									if = {
+										limit = { num_of_available_military_factories < 120 }
+										set_variable = { ms98_idle_mil_count = 119 }
+									}
+									else = {
+										set_variable = { ms98_idle_mil_count = 120 }
+									}
+								}
+							}
+						}
+						else = {
+							if = {
+								limit = { num_of_available_military_factories < 125 }
+								if = {
+									limit = { num_of_available_military_factories < 123 }
+									if = {
+										limit = { num_of_available_military_factories < 122 }
+										set_variable = { ms98_idle_mil_count = 121 }
+									}
+									else = {
+										set_variable = { ms98_idle_mil_count = 122 }
+									}
+								}
+								else = {
+									if = {
+										limit = { num_of_available_military_factories < 124 }
+										set_variable = { ms98_idle_mil_count = 123 }
+									}
+									else = {
+										set_variable = { ms98_idle_mil_count = 124 }
+									}
+								}
+							}
+							else = {
+								if = {
+									limit = { num_of_available_military_factories < 127 }
+									if = {
+										limit = { num_of_available_military_factories < 126 }
+										set_variable = { ms98_idle_mil_count = 125 }
+									}
+									else = {
+										set_variable = { ms98_idle_mil_count = 126 }
+									}
+								}
+								else = {
+									if = {
+										limit = { num_of_available_military_factories < 128 }
+										set_variable = { ms98_idle_mil_count = 127 }
+									}
+									else = {
+										set_variable = { ms98_idle_mil_count = 128 }
+									}
+								}
+							}
+						}
+					}
+				}
+			}
+		}
+		else = {
+			if = {
+				limit = { num_of_available_military_factories < 193 }
+				if = {
+					limit = { num_of_available_military_factories < 161 }
+					if = {
+						limit = { num_of_available_military_factories < 145 }
+						if = {
+							limit = { num_of_available_military_factories < 137 }
+							if = {
+								limit = { num_of_available_military_factories < 133 }
+								if = {
+									limit = { num_of_available_military_factories < 131 }
+									if = {
+										limit = { num_of_available_military_factories < 130 }
+										set_variable = { ms98_idle_mil_count = 129 }
+									}
+									else = {
+										set_variable = { ms98_idle_mil_count = 130 }
+									}
+								}
+								else = {
+									if = {
+										limit = { num_of_available_military_factories < 132 }
+										set_variable = { ms98_idle_mil_count = 131 }
+									}
+									else = {
+										set_variable = { ms98_idle_mil_count = 132 }
+									}
+								}
+							}
+							else = {
+								if = {
+									limit = { num_of_available_military_factories < 135 }
+									if = {
+										limit = { num_of_available_military_factories < 134 }
+										set_variable = { ms98_idle_mil_count = 133 }
+									}
+									else = {
+										set_variable = { ms98_idle_mil_count = 134 }
+									}
+								}
+								else = {
+									if = {
+										limit = { num_of_available_military_factories < 136 }
+										set_variable = { ms98_idle_mil_count = 135 }
+									}
+									else = {
+										set_variable = { ms98_idle_mil_count = 136 }
+									}
+								}
+							}
+						}
+						else = {
+							if = {
+								limit = { num_of_available_military_factories < 141 }
+								if = {
+									limit = { num_of_available_military_factories < 139 }
+									if = {
+										limit = { num_of_available_military_factories < 138 }
+										set_variable = { ms98_idle_mil_count = 137 }
+									}
+									else = {
+										set_variable = { ms98_idle_mil_count = 138 }
+									}
+								}
+								else = {
+									if = {
+										limit = { num_of_available_military_factories < 140 }
+										set_variable = { ms98_idle_mil_count = 139 }
+									}
+									else = {
+										set_variable = { ms98_idle_mil_count = 140 }
+									}
+								}
+							}
+							else = {
+								if = {
+									limit = { num_of_available_military_factories < 143 }
+									if = {
+										limit = { num_of_available_military_factories < 142 }
+										set_variable = { ms98_idle_mil_count = 141 }
+									}
+									else = {
+										set_variable = { ms98_idle_mil_count = 142 }
+									}
+								}
+								else = {
+									if = {
+										limit = { num_of_available_military_factories < 144 }
+										set_variable = { ms98_idle_mil_count = 143 }
+									}
+									else = {
+										set_variable = { ms98_idle_mil_count = 144 }
+									}
+								}
+							}
+						}
+					}
+					else = {
+						if = {
+							limit = { num_of_available_military_factories < 153 }
+							if = {
+								limit = { num_of_available_military_factories < 149 }
+								if = {
+									limit = { num_of_available_military_factories < 147 }
+									if = {
+										limit = { num_of_available_military_factories < 146 }
+										set_variable = { ms98_idle_mil_count = 145 }
+									}
+									else = {
+										set_variable = { ms98_idle_mil_count = 146 }
+									}
+								}
+								else = {
+									if = {
+										limit = { num_of_available_military_factories < 148 }
+										set_variable = { ms98_idle_mil_count = 147 }
+									}
+									else = {
+										set_variable = { ms98_idle_mil_count = 148 }
+									}
+								}
+							}
+							else = {
+								if = {
+									limit = { num_of_available_military_factories < 151 }
+									if = {
+										limit = { num_of_available_military_factories < 150 }
+										set_variable = { ms98_idle_mil_count = 149 }
+									}
+									else = {
+										set_variable = { ms98_idle_mil_count = 150 }
+									}
+								}
+								else = {
+									if = {
+										limit = { num_of_available_military_factories < 152 }
+										set_variable = { ms98_idle_mil_count = 151 }
+									}
+									else = {
+										set_variable = { ms98_idle_mil_count = 152 }
+									}
+								}
+							}
+						}
+						else = {
+							if = {
+								limit = { num_of_available_military_factories < 157 }
+								if = {
+									limit = { num_of_available_military_factories < 155 }
+									if = {
+										limit = { num_of_available_military_factories < 154 }
+										set_variable = { ms98_idle_mil_count = 153 }
+									}
+									else = {
+										set_variable = { ms98_idle_mil_count = 154 }
+									}
+								}
+								else = {
+									if = {
+										limit = { num_of_available_military_factories < 156 }
+										set_variable = { ms98_idle_mil_count = 155 }
+									}
+									else = {
+										set_variable = { ms98_idle_mil_count = 156 }
+									}
+								}
+							}
+							else = {
+								if = {
+									limit = { num_of_available_military_factories < 159 }
+									if = {
+										limit = { num_of_available_military_factories < 158 }
+										set_variable = { ms98_idle_mil_count = 157 }
+									}
+									else = {
+										set_variable = { ms98_idle_mil_count = 158 }
+									}
+								}
+								else = {
+									if = {
+										limit = { num_of_available_military_factories < 160 }
+										set_variable = { ms98_idle_mil_count = 159 }
+									}
+									else = {
+										set_variable = { ms98_idle_mil_count = 160 }
+									}
+								}
+							}
+						}
+					}
+				}
+				else = {
+					if = {
+						limit = { num_of_available_military_factories < 177 }
+						if = {
+							limit = { num_of_available_military_factories < 169 }
+							if = {
+								limit = { num_of_available_military_factories < 165 }
+								if = {
+									limit = { num_of_available_military_factories < 163 }
+									if = {
+										limit = { num_of_available_military_factories < 162 }
+										set_variable = { ms98_idle_mil_count = 161 }
+									}
+									else = {
+										set_variable = { ms98_idle_mil_count = 162 }
+									}
+								}
+								else = {
+									if = {
+										limit = { num_of_available_military_factories < 164 }
+										set_variable = { ms98_idle_mil_count = 163 }
+									}
+									else = {
+										set_variable = { ms98_idle_mil_count = 164 }
+									}
+								}
+							}
+							else = {
+								if = {
+									limit = { num_of_available_military_factories < 167 }
+									if = {
+										limit = { num_of_available_military_factories < 166 }
+										set_variable = { ms98_idle_mil_count = 165 }
+									}
+									else = {
+										set_variable = { ms98_idle_mil_count = 166 }
+									}
+								}
+								else = {
+									if = {
+										limit = { num_of_available_military_factories < 168 }
+										set_variable = { ms98_idle_mil_count = 167 }
+									}
+									else = {
+										set_variable = { ms98_idle_mil_count = 168 }
+									}
+								}
+							}
+						}
+						else = {
+							if = {
+								limit = { num_of_available_military_factories < 173 }
+								if = {
+									limit = { num_of_available_military_factories < 171 }
+									if = {
+										limit = { num_of_available_military_factories < 170 }
+										set_variable = { ms98_idle_mil_count = 169 }
+									}
+									else = {
+										set_variable = { ms98_idle_mil_count = 170 }
+									}
+								}
+								else = {
+									if = {
+										limit = { num_of_available_military_factories < 172 }
+										set_variable = { ms98_idle_mil_count = 171 }
+									}
+									else = {
+										set_variable = { ms98_idle_mil_count = 172 }
+									}
+								}
+							}
+							else = {
+								if = {
+									limit = { num_of_available_military_factories < 175 }
+									if = {
+										limit = { num_of_available_military_factories < 174 }
+										set_variable = { ms98_idle_mil_count = 173 }
+									}
+									else = {
+										set_variable = { ms98_idle_mil_count = 174 }
+									}
+								}
+								else = {
+									if = {
+										limit = { num_of_available_military_factories < 176 }
+										set_variable = { ms98_idle_mil_count = 175 }
+									}
+									else = {
+										set_variable = { ms98_idle_mil_count = 176 }
+									}
+								}
+							}
+						}
+					}
+					else = {
+						if = {
+							limit = { num_of_available_military_factories < 185 }
+							if = {
+								limit = { num_of_available_military_factories < 181 }
+								if = {
+									limit = { num_of_available_military_factories < 179 }
+									if = {
+										limit = { num_of_available_military_factories < 178 }
+										set_variable = { ms98_idle_mil_count = 177 }
+									}
+									else = {
+										set_variable = { ms98_idle_mil_count = 178 }
+									}
+								}
+								else = {
+									if = {
+										limit = { num_of_available_military_factories < 180 }
+										set_variable = { ms98_idle_mil_count = 179 }
+									}
+									else = {
+										set_variable = { ms98_idle_mil_count = 180 }
+									}
+								}
+							}
+							else = {
+								if = {
+									limit = { num_of_available_military_factories < 183 }
+									if = {
+										limit = { num_of_available_military_factories < 182 }
+										set_variable = { ms98_idle_mil_count = 181 }
+									}
+									else = {
+										set_variable = { ms98_idle_mil_count = 182 }
+									}
+								}
+								else = {
+									if = {
+										limit = { num_of_available_military_factories < 184 }
+										set_variable = { ms98_idle_mil_count = 183 }
+									}
+									else = {
+										set_variable = { ms98_idle_mil_count = 184 }
+									}
+								}
+							}
+						}
+						else = {
+							if = {
+								limit = { num_of_available_military_factories < 189 }
+								if = {
+									limit = { num_of_available_military_factories < 187 }
+									if = {
+										limit = { num_of_available_military_factories < 186 }
+										set_variable = { ms98_idle_mil_count = 185 }
+									}
+									else = {
+										set_variable = { ms98_idle_mil_count = 186 }
+									}
+								}
+								else = {
+									if = {
+										limit = { num_of_available_military_factories < 188 }
+										set_variable = { ms98_idle_mil_count = 187 }
+									}
+									else = {
+										set_variable = { ms98_idle_mil_count = 188 }
+									}
+								}
+							}
+							else = {
+								if = {
+									limit = { num_of_available_military_factories < 191 }
+									if = {
+										limit = { num_of_available_military_factories < 190 }
+										set_variable = { ms98_idle_mil_count = 189 }
+									}
+									else = {
+										set_variable = { ms98_idle_mil_count = 190 }
+									}
+								}
+								else = {
+									if = {
+										limit = { num_of_available_military_factories < 192 }
+										set_variable = { ms98_idle_mil_count = 191 }
+									}
+									else = {
+										set_variable = { ms98_idle_mil_count = 192 }
+									}
+								}
+							}
+						}
+					}
+				}
+			}
+			else = {
+				if = {
+					limit = { num_of_available_military_factories < 225 }
+					if = {
+						limit = { num_of_available_military_factories < 209 }
+						if = {
+							limit = { num_of_available_military_factories < 201 }
+							if = {
+								limit = { num_of_available_military_factories < 197 }
+								if = {
+									limit = { num_of_available_military_factories < 195 }
+									if = {
+										limit = { num_of_available_military_factories < 194 }
+										set_variable = { ms98_idle_mil_count = 193 }
+									}
+									else = {
+										set_variable = { ms98_idle_mil_count = 194 }
+									}
+								}
+								else = {
+									if = {
+										limit = { num_of_available_military_factories < 196 }
+										set_variable = { ms98_idle_mil_count = 195 }
+									}
+									else = {
+										set_variable = { ms98_idle_mil_count = 196 }
+									}
+								}
+							}
+							else = {
+								if = {
+									limit = { num_of_available_military_factories < 199 }
+									if = {
+										limit = { num_of_available_military_factories < 198 }
+										set_variable = { ms98_idle_mil_count = 197 }
+									}
+									else = {
+										set_variable = { ms98_idle_mil_count = 198 }
+									}
+								}
+								else = {
+									if = {
+										limit = { num_of_available_military_factories < 200 }
+										set_variable = { ms98_idle_mil_count = 199 }
+									}
+									else = {
+										set_variable = { ms98_idle_mil_count = 200 }
+									}
+								}
+							}
+						}
+						else = {
+							if = {
+								limit = { num_of_available_military_factories < 205 }
+								if = {
+									limit = { num_of_available_military_factories < 203 }
+									if = {
+										limit = { num_of_available_military_factories < 202 }
+										set_variable = { ms98_idle_mil_count = 201 }
+									}
+									else = {
+										set_variable = { ms98_idle_mil_count = 202 }
+									}
+								}
+								else = {
+									if = {
+										limit = { num_of_available_military_factories < 204 }
+										set_variable = { ms98_idle_mil_count = 203 }
+									}
+									else = {
+										set_variable = { ms98_idle_mil_count = 204 }
+									}
+								}
+							}
+							else = {
+								if = {
+									limit = { num_of_available_military_factories < 207 }
+									if = {
+										limit = { num_of_available_military_factories < 206 }
+										set_variable = { ms98_idle_mil_count = 205 }
+									}
+									else = {
+										set_variable = { ms98_idle_mil_count = 206 }
+									}
+								}
+								else = {
+									if = {
+										limit = { num_of_available_military_factories < 208 }
+										set_variable = { ms98_idle_mil_count = 207 }
+									}
+									else = {
+										set_variable = { ms98_idle_mil_count = 208 }
+									}
+								}
+							}
+						}
+					}
+					else = {
+						if = {
+							limit = { num_of_available_military_factories < 217 }
+							if = {
+								limit = { num_of_available_military_factories < 213 }
+								if = {
+									limit = { num_of_available_military_factories < 211 }
+									if = {
+										limit = { num_of_available_military_factories < 210 }
+										set_variable = { ms98_idle_mil_count = 209 }
+									}
+									else = {
+										set_variable = { ms98_idle_mil_count = 210 }
+									}
+								}
+								else = {
+									if = {
+										limit = { num_of_available_military_factories < 212 }
+										set_variable = { ms98_idle_mil_count = 211 }
+									}
+									else = {
+										set_variable = { ms98_idle_mil_count = 212 }
+									}
+								}
+							}
+							else = {
+								if = {
+									limit = { num_of_available_military_factories < 215 }
+									if = {
+										limit = { num_of_available_military_factories < 214 }
+										set_variable = { ms98_idle_mil_count = 213 }
+									}
+									else = {
+										set_variable = { ms98_idle_mil_count = 214 }
+									}
+								}
+								else = {
+									if = {
+										limit = { num_of_available_military_factories < 216 }
+										set_variable = { ms98_idle_mil_count = 215 }
+									}
+									else = {
+										set_variable = { ms98_idle_mil_count = 216 }
+									}
+								}
+							}
+						}
+						else = {
+							if = {
+								limit = { num_of_available_military_factories < 221 }
+								if = {
+									limit = { num_of_available_military_factories < 219 }
+									if = {
+										limit = { num_of_available_military_factories < 218 }
+										set_variable = { ms98_idle_mil_count = 217 }
+									}
+									else = {
+										set_variable = { ms98_idle_mil_count = 218 }
+									}
+								}
+								else = {
+									if = {
+										limit = { num_of_available_military_factories < 220 }
+										set_variable = { ms98_idle_mil_count = 219 }
+									}
+									else = {
+										set_variable = { ms98_idle_mil_count = 220 }
+									}
+								}
+							}
+							else = {
+								if = {
+									limit = { num_of_available_military_factories < 223 }
+									if = {
+										limit = { num_of_available_military_factories < 222 }
+										set_variable = { ms98_idle_mil_count = 221 }
+									}
+									else = {
+										set_variable = { ms98_idle_mil_count = 222 }
+									}
+								}
+								else = {
+									if = {
+										limit = { num_of_available_military_factories < 224 }
+										set_variable = { ms98_idle_mil_count = 223 }
+									}
+									else = {
+										set_variable = { ms98_idle_mil_count = 224 }
+									}
+								}
+							}
+						}
+					}
+				}
+				else = {
+					if = {
+						limit = { num_of_available_military_factories < 241 }
+						if = {
+							limit = { num_of_available_military_factories < 233 }
+							if = {
+								limit = { num_of_available_military_factories < 229 }
+								if = {
+									limit = { num_of_available_military_factories < 227 }
+									if = {
+										limit = { num_of_available_military_factories < 226 }
+										set_variable = { ms98_idle_mil_count = 225 }
+									}
+									else = {
+										set_variable = { ms98_idle_mil_count = 226 }
+									}
+								}
+								else = {
+									if = {
+										limit = { num_of_available_military_factories < 228 }
+										set_variable = { ms98_idle_mil_count = 227 }
+									}
+									else = {
+										set_variable = { ms98_idle_mil_count = 228 }
+									}
+								}
+							}
+							else = {
+								if = {
+									limit = { num_of_available_military_factories < 231 }
+									if = {
+										limit = { num_of_available_military_factories < 230 }
+										set_variable = { ms98_idle_mil_count = 229 }
+									}
+									else = {
+										set_variable = { ms98_idle_mil_count = 230 }
+									}
+								}
+								else = {
+									if = {
+										limit = { num_of_available_military_factories < 232 }
+										set_variable = { ms98_idle_mil_count = 231 }
+									}
+									else = {
+										set_variable = { ms98_idle_mil_count = 232 }
+									}
+								}
+							}
+						}
+						else = {
+							if = {
+								limit = { num_of_available_military_factories < 237 }
+								if = {
+									limit = { num_of_available_military_factories < 235 }
+									if = {
+										limit = { num_of_available_military_factories < 234 }
+										set_variable = { ms98_idle_mil_count = 233 }
+									}
+									else = {
+										set_variable = { ms98_idle_mil_count = 234 }
+									}
+								}
+								else = {
+									if = {
+										limit = { num_of_available_military_factories < 236 }
+										set_variable = { ms98_idle_mil_count = 235 }
+									}
+									else = {
+										set_variable = { ms98_idle_mil_count = 236 }
+									}
+								}
+							}
+							else = {
+								if = {
+									limit = { num_of_available_military_factories < 239 }
+									if = {
+										limit = { num_of_available_military_factories < 238 }
+										set_variable = { ms98_idle_mil_count = 237 }
+									}
+									else = {
+										set_variable = { ms98_idle_mil_count = 238 }
+									}
+								}
+								else = {
+									if = {
+										limit = { num_of_available_military_factories < 240 }
+										set_variable = { ms98_idle_mil_count = 239 }
+									}
+									else = {
+										set_variable = { ms98_idle_mil_count = 240 }
+									}
+								}
+							}
+						}
+					}
+					else = {
+						if = {
+							limit = { num_of_available_military_factories < 249 }
+							if = {
+								limit = { num_of_available_military_factories < 245 }
+								if = {
+									limit = { num_of_available_military_factories < 243 }
+									if = {
+										limit = { num_of_available_military_factories < 242 }
+										set_variable = { ms98_idle_mil_count = 241 }
+									}
+									else = {
+										set_variable = { ms98_idle_mil_count = 242 }
+									}
+								}
+								else = {
+									if = {
+										limit = { num_of_available_military_factories < 244 }
+										set_variable = { ms98_idle_mil_count = 243 }
+									}
+									else = {
+										set_variable = { ms98_idle_mil_count = 244 }
+									}
+								}
+							}
+							else = {
+								if = {
+									limit = { num_of_available_military_factories < 247 }
+									if = {
+										limit = { num_of_available_military_factories < 246 }
+										set_variable = { ms98_idle_mil_count = 245 }
+									}
+									else = {
+										set_variable = { ms98_idle_mil_count = 246 }
+									}
+								}
+								else = {
+									if = {
+										limit = { num_of_available_military_factories < 248 }
+										set_variable = { ms98_idle_mil_count = 247 }
+									}
+									else = {
+										set_variable = { ms98_idle_mil_count = 248 }
+									}
+								}
+							}
+						}
+						else = {
+							if = {
+								limit = { num_of_available_military_factories < 253 }
+								if = {
+									limit = { num_of_available_military_factories < 251 }
+									if = {
+										limit = { num_of_available_military_factories < 250 }
+										set_variable = { ms98_idle_mil_count = 249 }
+									}
+									else = {
+										set_variable = { ms98_idle_mil_count = 250 }
+									}
+								}
+								else = {
+									if = {
+										limit = { num_of_available_military_factories < 252 }
+										set_variable = { ms98_idle_mil_count = 251 }
+									}
+									else = {
+										set_variable = { ms98_idle_mil_count = 252 }
+									}
+								}
+							}
+							else = {
+								if = {
+									limit = { num_of_available_military_factories < 255 }
+									if = {
+										limit = { num_of_available_military_factories < 254 }
+										set_variable = { ms98_idle_mil_count = 253 }
+									}
+									else = {
+										set_variable = { ms98_idle_mil_count = 254 }
+									}
+								}
+								else = {
+									set_variable = { ms98_idle_mil_count = 255 }
+								}
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+	else_if = {
+		limit = { num_of_available_military_factories < 261 }
+		set_variable = { ms98_idle_mil_count = 258 }
+	}
+	else_if = {
+		limit = { num_of_available_military_factories < 266 }
+		set_variable = { ms98_idle_mil_count = 263 }
+	}
+	else_if = {
+		limit = { num_of_available_military_factories < 271 }
+		set_variable = { ms98_idle_mil_count = 268 }
+	}
+	else_if = {
+		limit = { num_of_available_military_factories < 276 }
+		set_variable = { ms98_idle_mil_count = 273 }
+	}
+	else_if = {
+		limit = { num_of_available_military_factories < 281 }
+		set_variable = { ms98_idle_mil_count = 278 }
+	}
+	else_if = {
+		limit = { num_of_available_military_factories < 286 }
+		set_variable = { ms98_idle_mil_count = 283 }
+	}
+	else_if = {
+		limit = { num_of_available_military_factories < 291 }
+		set_variable = { ms98_idle_mil_count = 288 }
+	}
+	else_if = {
+		limit = { num_of_available_military_factories < 296 }
+		set_variable = { ms98_idle_mil_count = 293 }
+	}
+	else_if = {
+		limit = { num_of_available_military_factories < 301 }
+		set_variable = { ms98_idle_mil_count = 298 }
+	}
+	else_if = {
+		limit = { num_of_available_military_factories < 306 }
+		set_variable = { ms98_idle_mil_count = 303 }
+	}
+	else_if = {
+		limit = { num_of_available_military_factories < 311 }
+		set_variable = { ms98_idle_mil_count = 308 }
+	}
+	else_if = {
+		limit = { num_of_available_military_factories < 316 }
+		set_variable = { ms98_idle_mil_count = 313 }
+	}
+	else_if = {
+		limit = { num_of_available_military_factories < 321 }
+		set_variable = { ms98_idle_mil_count = 318 }
+	}
+	else_if = {
+		limit = { num_of_available_military_factories < 326 }
+		set_variable = { ms98_idle_mil_count = 323 }
+	}
+	else_if = {
+		limit = { num_of_available_military_factories < 331 }
+		set_variable = { ms98_idle_mil_count = 328 }
+	}
+	else_if = {
+		limit = { num_of_available_military_factories < 336 }
+		set_variable = { ms98_idle_mil_count = 333 }
+	}
+	else_if = {
+		limit = { num_of_available_military_factories < 341 }
+		set_variable = { ms98_idle_mil_count = 338 }
+	}
+	else_if = {
+		limit = { num_of_available_military_factories < 346 }
+		set_variable = { ms98_idle_mil_count = 343 }
+	}
+	else_if = {
+		limit = { num_of_available_military_factories < 351 }
+		set_variable = { ms98_idle_mil_count = 348 }
+	}
+	else_if = {
+		limit = { num_of_available_military_factories < 356 }
+		set_variable = { ms98_idle_mil_count = 353 }
+	}
+	else_if = {
+		limit = { num_of_available_military_factories < 361 }
+		set_variable = { ms98_idle_mil_count = 358 }
+	}
+	else_if = {
+		limit = { num_of_available_military_factories < 366 }
+		set_variable = { ms98_idle_mil_count = 363 }
+	}
+	else_if = {
+		limit = { num_of_available_military_factories < 371 }
+		set_variable = { ms98_idle_mil_count = 368 }
+	}
+	else_if = {
+		limit = { num_of_available_military_factories < 376 }
+		set_variable = { ms98_idle_mil_count = 373 }
+	}
+	else_if = {
+		limit = { num_of_available_military_factories < 381 }
+		set_variable = { ms98_idle_mil_count = 378 }
+	}
+	else_if = {
+		limit = { num_of_available_military_factories < 386 }
+		set_variable = { ms98_idle_mil_count = 383 }
+	}
+	else_if = {
+		limit = { num_of_available_military_factories < 391 }
+		set_variable = { ms98_idle_mil_count = 388 }
+	}
+	else_if = {
+		limit = { num_of_available_military_factories < 396 }
+		set_variable = { ms98_idle_mil_count = 393 }
+	}
+	else_if = {
+		limit = { num_of_available_military_factories < 401 }
+		set_variable = { ms98_idle_mil_count = 398 }
+	}
+	else_if = {
+		limit = { num_of_available_military_factories < 406 }
+		set_variable = { ms98_idle_mil_count = 403 }
+	}
+	else_if = {
+		limit = { num_of_available_military_factories < 411 }
+		set_variable = { ms98_idle_mil_count = 408 }
+	}
+	else_if = {
+		limit = { num_of_available_military_factories < 416 }
+		set_variable = { ms98_idle_mil_count = 413 }
+	}
+	else_if = {
+		limit = { num_of_available_military_factories < 421 }
+		set_variable = { ms98_idle_mil_count = 418 }
+	}
+	else_if = {
+		limit = { num_of_available_military_factories < 426 }
+		set_variable = { ms98_idle_mil_count = 423 }
+	}
+	else_if = {
+		limit = { num_of_available_military_factories < 431 }
+		set_variable = { ms98_idle_mil_count = 428 }
+	}
+	else_if = {
+		limit = { num_of_available_military_factories < 436 }
+		set_variable = { ms98_idle_mil_count = 433 }
+	}
+	else_if = {
+		limit = { num_of_available_military_factories < 441 }
+		set_variable = { ms98_idle_mil_count = 438 }
+	}
+	else_if = {
+		limit = { num_of_available_military_factories < 446 }
+		set_variable = { ms98_idle_mil_count = 443 }
+	}
+	else_if = {
+		limit = { num_of_available_military_factories < 451 }
+		set_variable = { ms98_idle_mil_count = 448 }
+	}
+	else_if = {
+		limit = { num_of_available_military_factories < 456 }
+		set_variable = { ms98_idle_mil_count = 453 }
+	}
+	else_if = {
+		limit = { num_of_available_military_factories < 461 }
+		set_variable = { ms98_idle_mil_count = 458 }
+	}
+	else_if = {
+		limit = { num_of_available_military_factories < 466 }
+		set_variable = { ms98_idle_mil_count = 463 }
+	}
+	else_if = {
+		limit = { num_of_available_military_factories < 471 }
+		set_variable = { ms98_idle_mil_count = 468 }
+	}
+	else_if = {
+		limit = { num_of_available_military_factories < 476 }
+		set_variable = { ms98_idle_mil_count = 473 }
+	}
+	else_if = {
+		limit = { num_of_available_military_factories < 481 }
+		set_variable = { ms98_idle_mil_count = 478 }
+	}
+	else_if = {
+		limit = { num_of_available_military_factories < 486 }
+		set_variable = { ms98_idle_mil_count = 483 }
+	}
+	else_if = {
+		limit = { num_of_available_military_factories < 491 }
+		set_variable = { ms98_idle_mil_count = 488 }
+	}
+	else_if = {
+		limit = { num_of_available_military_factories < 496 }
+		set_variable = { ms98_idle_mil_count = 493 }
+	}
+	else_if = {
+		limit = { num_of_available_military_factories < 501 }
+		set_variable = { ms98_idle_mil_count = 498 }
+	}
+	else_if = {
+		limit = { num_of_available_military_factories < 506 }
+		set_variable = { ms98_idle_mil_count = 503 }
+	}
+	else_if = {
+		limit = { num_of_available_military_factories < 511 }
+		set_variable = { ms98_idle_mil_count = 508 }
+	}
+	else_if = {
+		limit = { num_of_available_military_factories < 516 }
+		set_variable = { ms98_idle_mil_count = 513 }
+	}
+	else_if = {
+		limit = { num_of_available_military_factories < 521 }
+		set_variable = { ms98_idle_mil_count = 518 }
+	}
+	else_if = {
+		limit = { num_of_available_military_factories < 526 }
+		set_variable = { ms98_idle_mil_count = 523 }
+	}
+	else_if = {
+		limit = { num_of_available_military_factories < 531 }
+		set_variable = { ms98_idle_mil_count = 528 }
+	}
+	else_if = {
+		limit = { num_of_available_military_factories < 536 }
+		set_variable = { ms98_idle_mil_count = 533 }
+	}
+	else_if = {
+		limit = { num_of_available_military_factories < 541 }
+		set_variable = { ms98_idle_mil_count = 538 }
+	}
+	else_if = {
+		limit = { num_of_available_military_factories < 546 }
+		set_variable = { ms98_idle_mil_count = 543 }
+	}
+	else_if = {
+		limit = { num_of_available_military_factories < 551 }
+		set_variable = { ms98_idle_mil_count = 548 }
+	}
+	else_if = {
+		limit = { num_of_available_military_factories < 556 }
+		set_variable = { ms98_idle_mil_count = 553 }
+	}
+	else_if = {
+		limit = { num_of_available_military_factories < 561 }
+		set_variable = { ms98_idle_mil_count = 558 }
+	}
+	else_if = {
+		limit = { num_of_available_military_factories < 566 }
+		set_variable = { ms98_idle_mil_count = 563 }
+	}
+	else_if = {
+		limit = { num_of_available_military_factories < 571 }
+		set_variable = { ms98_idle_mil_count = 568 }
+	}
+	else_if = {
+		limit = { num_of_available_military_factories < 576 }
+		set_variable = { ms98_idle_mil_count = 573 }
+	}
+	else_if = {
+		limit = { num_of_available_military_factories < 581 }
+		set_variable = { ms98_idle_mil_count = 578 }
+	}
+	else_if = {
+		limit = { num_of_available_military_factories < 586 }
+		set_variable = { ms98_idle_mil_count = 583 }
+	}
+	else_if = {
+		limit = { num_of_available_military_factories < 591 }
+		set_variable = { ms98_idle_mil_count = 588 }
+	}
+	else_if = {
+		limit = { num_of_available_military_factories < 596 }
+		set_variable = { ms98_idle_mil_count = 593 }
+	}
+	else_if = {
+		limit = { num_of_available_military_factories < 601 }
+		set_variable = { ms98_idle_mil_count = 598 }
+	}
+	else = {
+		set_variable = { ms98_idle_mil_count = 600 }
+	}
+}
+
+# Counts active military research slots (every researchable tech OUTSIDE
+# electronic_mechanical_engineering.txt and industry.txt) into ms98_mil_research_slots.
+ms98_count_mil_research_slots = {
+	set_variable = { ms98_mil_research_slots = 0 }
+	# Core always-active military folders: infantry, support, artillery, helicopters
+	if = { limit = { is_researching_technology = support_weapons } add_to_variable = { ms98_mil_research_slots = 1 } }
+	if = { limit = { is_researching_technology = support_weapons2 } add_to_variable = { ms98_mil_research_slots = 1 } }
+	if = { limit = { is_researching_technology = support_weapons3 } add_to_variable = { ms98_mil_research_slots = 1 } }
+	if = { limit = { is_researching_technology = support_weapons4 } add_to_variable = { ms98_mil_research_slots = 1 } }
+	if = { limit = { is_researching_technology = ms98_inf_w5_modern_supply } add_to_variable = { ms98_mil_research_slots = 1 } }
+	if = { limit = { is_researching_technology = ms98_inf_t1_modular_armor } add_to_variable = { ms98_mil_research_slots = 1 } }
+	if = { limit = { is_researching_technology = ms98_inf_t2_thermal } add_to_variable = { ms98_mil_research_slots = 1 } }
+	if = { limit = { is_researching_technology = night_vision } add_to_variable = { ms98_mil_research_slots = 1 } }
+	if = { limit = { is_researching_technology = infantry_at } add_to_variable = { ms98_mil_research_slots = 1 } }
+	if = { limit = { is_researching_technology = ms98_inf_t5_info_sniper } add_to_variable = { ms98_mil_research_slots = 1 } }
+	if = { limit = { is_researching_technology = ms98_inf_t6_tactical_chain } add_to_variable = { ms98_mil_research_slots = 1 } }
+	if = { limit = { is_researching_technology = ms98_inf_t7_mil_cloud } add_to_variable = { ms98_mil_research_slots = 1 } }
+	if = { limit = { is_researching_technology = ms98_inf_t8_manpad_cuas } add_to_variable = { ms98_mil_research_slots = 1 } }
+	if = { limit = { is_researching_technology = ms98_inf_t9_soldier_uav } add_to_variable = { ms98_mil_research_slots = 1 } }
+	if = { limit = { is_researching_technology = ms98_inf_t10_node_soldier } add_to_variable = { ms98_mil_research_slots = 1 } }
+	if = { limit = { is_researching_technology = infantry_weapons } add_to_variable = { ms98_mil_research_slots = 1 } }
+	if = { limit = { is_researching_technology = infantry_weapons1 } add_to_variable = { ms98_mil_research_slots = 1 } }
+	if = { limit = { is_researching_technology = improved_infantry_weapons } add_to_variable = { ms98_mil_research_slots = 1 } }
+	if = { limit = { is_researching_technology = advanced_infantry_weapons } add_to_variable = { ms98_mil_research_slots = 1 } }
+	if = { limit = { is_researching_technology = ms98_inf_qts11_digital } add_to_variable = { ms98_mil_research_slots = 1 } }
+	if = { limit = { is_researching_technology = ms98_inf_a7_info_soldier } add_to_variable = { ms98_mil_research_slots = 1 } }
+	if = { limit = { is_researching_technology = ms98_inf_a8_mass_it } add_to_variable = { ms98_mil_research_slots = 1 } }
+	if = { limit = { is_researching_technology = ms98_inf_a6_digital_gear } add_to_variable = { ms98_mil_research_slots = 1 } }
+	if = { limit = { is_researching_technology = ms98_inf_a9_digital_platform } add_to_variable = { ms98_mil_research_slots = 1 } }
+	if = { limit = { is_researching_technology = ms98_inf_exoskeleton_2010 } add_to_variable = { ms98_mil_research_slots = 1 } }
+	if = { limit = { is_researching_technology = ms98_inf_b1_body_armor } add_to_variable = { ms98_mil_research_slots = 1 } }
+	if = { limit = { is_researching_technology = ms98_inf_b2_custom_kit } add_to_variable = { ms98_mil_research_slots = 1 } }
+	if = { limit = { is_researching_technology = ms98_inf_b3_mil_training } add_to_variable = { ms98_mil_research_slots = 1 } }
+	if = { limit = { is_researching_technology = ms98_inf_b4_eff_training } add_to_variable = { ms98_mil_research_slots = 1 } }
+	if = { limit = { is_researching_technology = ms98_inf_b5_heavy_demo } add_to_variable = { ms98_mil_research_slots = 1 } }
+	if = { limit = { is_researching_technology = ms98_inf_b6_thermobaric_1 } add_to_variable = { ms98_mil_research_slots = 1 } }
+	if = { limit = { is_researching_technology = ms98_inf_b7_thermobaric_2 } add_to_variable = { ms98_mil_research_slots = 1 } }
+	if = { limit = { is_researching_technology = ms98_inf_b8_ew_corps } add_to_variable = { ms98_mil_research_slots = 1 } }
+	if = { limit = { is_researching_technology = ms98_inf_b9_jamming_unit } add_to_variable = { ms98_mil_research_slots = 1 } }
+	if = { limit = { is_researching_technology = motorised_infantry } add_to_variable = { ms98_mil_research_slots = 1 } }
+	if = { limit = { is_researching_technology = mechanised_infantry } add_to_variable = { ms98_mil_research_slots = 1 } }
+	if = { limit = { is_researching_technology = ms98_inf_c3_ifv_def } add_to_variable = { ms98_mil_research_slots = 1 } }
+	if = { limit = { is_researching_technology = mechanised_infantry2 } add_to_variable = { ms98_mil_research_slots = 1 } }
+	if = { limit = { is_researching_technology = ms98_inf_c5_ifv_fire } add_to_variable = { ms98_mil_research_slots = 1 } }
+	if = { limit = { is_researching_technology = ms98_inf_c6_ifv_speed } add_to_variable = { ms98_mil_research_slots = 1 } }
+	if = { limit = { is_researching_technology = mechanised_infantry3 } add_to_variable = { ms98_mil_research_slots = 1 } }
+	if = { limit = { is_researching_technology = amphibious_mechanized_infantry } add_to_variable = { ms98_mil_research_slots = 1 } }
+	if = { limit = { is_researching_technology = ms98_inf_d2_apc_roles } add_to_variable = { ms98_mil_research_slots = 1 } }
+	if = { limit = { is_researching_technology = amphibious_mechanized_infantry_2 } add_to_variable = { ms98_mil_research_slots = 1 } }
+	if = { limit = { is_researching_technology = ms98_inf_d4_apc_escort } add_to_variable = { ms98_mil_research_slots = 1 } }
+	if = { limit = { is_researching_technology = ms98_inf_d5_apc_space } add_to_variable = { ms98_mil_research_slots = 1 } }
+	if = { limit = { is_researching_technology = ms98_inf_d6_modern_apc } add_to_variable = { ms98_mil_research_slots = 1 } }
+	if = { limit = { is_researching_technology = ms98_inf_heavy_ifv_04a } add_to_variable = { ms98_mil_research_slots = 1 } }
+	if = { limit = { is_researching_technology = ms98_inf_c9_modular_ifv } add_to_variable = { ms98_mil_research_slots = 1 } }
+	if = { limit = { is_researching_technology = ms98_inf_synth_mech_2010 } add_to_variable = { ms98_mil_research_slots = 1 } }
+	if = { limit = { is_researching_technology = ms98_inf_d7_wag_1 } add_to_variable = { ms98_mil_research_slots = 1 } }
+	if = { limit = { is_researching_technology = ms98_inf_d8_wag_2 } add_to_variable = { ms98_mil_research_slots = 1 } }
+	if = { limit = { is_researching_technology = ms98_inf_d9_wag_struct } add_to_variable = { ms98_mil_research_slots = 1 } }
+	if = { limit = { is_researching_technology = ms98_inf_d10_wag_digital } add_to_variable = { ms98_mil_research_slots = 1 } }
+	if = { limit = { is_researching_technology = ms98_inf_d11_wag_3 } add_to_variable = { ms98_mil_research_slots = 1 } }
+	if = { limit = { is_researching_technology = tech_special_forces } add_to_variable = { ms98_mil_research_slots = 1 } }
+	if = { limit = { is_researching_technology = ms98_inf_e2_sf_training } add_to_variable = { ms98_mil_research_slots = 1 } }
+	if = { limit = { is_researching_technology = ms98_inf_e3_sf_terrain } add_to_variable = { ms98_mil_research_slots = 1 } }
+	if = { limit = { is_researching_technology = extreme_environment_training } add_to_variable = { ms98_mil_research_slots = 1 } }
+	if = { limit = { is_researching_technology = ms98_inf_e5_sf_assault } add_to_variable = { ms98_mil_research_slots = 1 } }
+	if = { limit = { is_researching_technology = ms98_inf_e6_sf_fulltech } add_to_variable = { ms98_mil_research_slots = 1 } }
+	if = { limit = { is_researching_technology = elite_forces } add_to_variable = { ms98_mil_research_slots = 1 } }
+	if = { limit = { is_researching_technology = marines } add_to_variable = { ms98_mil_research_slots = 1 } }
+	if = { limit = { is_researching_technology = ms98_inf_e9_amphib_train } add_to_variable = { ms98_mil_research_slots = 1 } }
+	if = { limit = { is_researching_technology = ms98_inf_e10_river_sea } add_to_variable = { ms98_mil_research_slots = 1 } }
+	if = { limit = { is_researching_technology = ms98_inf_e11_cross_sea_cmd } add_to_variable = { ms98_mil_research_slots = 1 } }
+	if = { limit = { is_researching_technology = marines2 } add_to_variable = { ms98_mil_research_slots = 1 } }
+	if = { limit = { is_researching_technology = paratroopers2 } add_to_variable = { ms98_mil_research_slots = 1 } }
+	if = { limit = { is_researching_technology = ms98_inf_e14_sf_newtech } add_to_variable = { ms98_mil_research_slots = 1 } }
+	if = { limit = { is_researching_technology = ms98_inf_e15_sf_network } add_to_variable = { ms98_mil_research_slots = 1 } }
+	if = { limit = { is_researching_technology = ms98_inf_e16_sf_cyber } add_to_variable = { ms98_mil_research_slots = 1 } }
+	if = { limit = { is_researching_technology = tech_support } add_to_variable = { ms98_mil_research_slots = 1 } }
+	if = { limit = { is_researching_technology = tech_engineers } add_to_variable = { ms98_mil_research_slots = 1 } }
+	if = { limit = { is_researching_technology = tech_engineers2 } add_to_variable = { ms98_mil_research_slots = 1 } }
+	if = { limit = { is_researching_technology = tech_engineers3 } add_to_variable = { ms98_mil_research_slots = 1 } }
+	if = { limit = { is_researching_technology = tech_engineers4 } add_to_variable = { ms98_mil_research_slots = 1 } }
+	if = { limit = { is_researching_technology = tech_recon } add_to_variable = { ms98_mil_research_slots = 1 } }
+	if = { limit = { is_researching_technology = tech_recon2 } add_to_variable = { ms98_mil_research_slots = 1 } }
+	if = { limit = { is_researching_technology = tech_recon3 } add_to_variable = { ms98_mil_research_slots = 1 } }
+	if = { limit = { is_researching_technology = tech_recon4 } add_to_variable = { ms98_mil_research_slots = 1 } }
+	if = { limit = { is_researching_technology = tech_military_police } add_to_variable = { ms98_mil_research_slots = 1 } }
+	if = { limit = { is_researching_technology = tech_military_police2 } add_to_variable = { ms98_mil_research_slots = 1 } }
+	if = { limit = { is_researching_technology = tech_military_police3 } add_to_variable = { ms98_mil_research_slots = 1 } }
+	if = { limit = { is_researching_technology = tech_military_police4 } add_to_variable = { ms98_mil_research_slots = 1 } }
+	if = { limit = { is_researching_technology = tech_maintenance_company } add_to_variable = { ms98_mil_research_slots = 1 } }
+	if = { limit = { is_researching_technology = tech_maintenance_company2 } add_to_variable = { ms98_mil_research_slots = 1 } }
+	if = { limit = { is_researching_technology = tech_maintenance_company3 } add_to_variable = { ms98_mil_research_slots = 1 } }
+	if = { limit = { is_researching_technology = tech_maintenance_company4 } add_to_variable = { ms98_mil_research_slots = 1 } }
+	if = { limit = { is_researching_technology = tech_field_hospital } add_to_variable = { ms98_mil_research_slots = 1 } }
+	if = { limit = { is_researching_technology = tech_field_hospital2 } add_to_variable = { ms98_mil_research_slots = 1 } }
+	if = { limit = { is_researching_technology = tech_field_hospital3 } add_to_variable = { ms98_mil_research_slots = 1 } }
+	if = { limit = { is_researching_technology = tech_field_hospital4 } add_to_variable = { ms98_mil_research_slots = 1 } }
+	if = { limit = { is_researching_technology = tech_logistics_company } add_to_variable = { ms98_mil_research_slots = 1 } }
+	if = { limit = { is_researching_technology = tech_logistics_company2 } add_to_variable = { ms98_mil_research_slots = 1 } }
+	if = { limit = { is_researching_technology = tech_logistics_company3 } add_to_variable = { ms98_mil_research_slots = 1 } }
+	if = { limit = { is_researching_technology = tech_logistics_company4 } add_to_variable = { ms98_mil_research_slots = 1 } }
+	if = { limit = { is_researching_technology = tech_signal_company } add_to_variable = { ms98_mil_research_slots = 1 } }
+	if = { limit = { is_researching_technology = tech_signal_company2 } add_to_variable = { ms98_mil_research_slots = 1 } }
+	if = { limit = { is_researching_technology = tech_signal_company3 } add_to_variable = { ms98_mil_research_slots = 1 } }
+	if = { limit = { is_researching_technology = tech_signal_company4 } add_to_variable = { ms98_mil_research_slots = 1 } }
+	if = { limit = { is_researching_technology = basic_train } add_to_variable = { ms98_mil_research_slots = 1 } }
+	if = { limit = { is_researching_technology = ms98_rail_upgrade_1 } add_to_variable = { ms98_mil_research_slots = 1 } }
+	if = { limit = { is_researching_technology = wartime_train } add_to_variable = { ms98_mil_research_slots = 1 } }
+	if = { limit = { is_researching_technology = ms98_rail_upgrade_2 } add_to_variable = { ms98_mil_research_slots = 1 } }
+	if = { limit = { is_researching_technology = ms98_rail_upgrade_3 } add_to_variable = { ms98_mil_research_slots = 1 } }
+	if = { limit = { is_researching_technology = armored_train } add_to_variable = { ms98_mil_research_slots = 1 } }
+	if = { limit = { is_researching_technology = ms98_rail_upgrade_4 } add_to_variable = { ms98_mil_research_slots = 1 } }
+	if = { limit = { is_researching_technology = ms98_maglev_train } add_to_variable = { ms98_mil_research_slots = 1 } }
+	if = { limit = { is_researching_technology = sp_armored_engineer_tech } add_to_variable = { ms98_mil_research_slots = 1 } }
+	if = { limit = { is_researching_technology = sp_armored_maintenance_tech } add_to_variable = { ms98_mil_research_slots = 1 } }
+	if = { limit = { is_researching_technology = sp_armored_signal_tech } add_to_variable = { ms98_mil_research_slots = 1 } }
+	if = { limit = { is_researching_technology = sp_helicopter_transport_pods_tech } add_to_variable = { ms98_mil_research_slots = 1 } }
+	if = { limit = { is_researching_technology = sp_helicopter_artillery_observers_tech } add_to_variable = { ms98_mil_research_slots = 1 } }
+	if = { limit = { is_researching_technology = sp_helicopter_med_evac_tech } add_to_variable = { ms98_mil_research_slots = 1 } }
+	if = { limit = { is_researching_technology = sp_armored_motorized_military_police_tech } add_to_variable = { ms98_mil_research_slots = 1 } }
+	if = { limit = { is_researching_technology = ms98_sup_unmanned_eng_2010 } add_to_variable = { ms98_mil_research_slots = 1 } }
+	if = { limit = { is_researching_technology = ms98_sup_sat_recon_2010 } add_to_variable = { ms98_mil_research_slots = 1 } }
+	if = { limit = { is_researching_technology = ms98_sup_auto_logi_2010 } add_to_variable = { ms98_mil_research_slots = 1 } }
+	if = { limit = { is_researching_technology = ms98_sup_mesh_sig_2010 } add_to_variable = { ms98_mil_research_slots = 1 } }
+	if = { limit = { is_researching_technology = ms98_sup_eng_6 } add_to_variable = { ms98_mil_research_slots = 1 } }
+	if = { limit = { is_researching_technology = ms98_sup_eng_7 } add_to_variable = { ms98_mil_research_slots = 1 } }
+	if = { limit = { is_researching_technology = ms98_sup_eng_8 } add_to_variable = { ms98_mil_research_slots = 1 } }
+	if = { limit = { is_researching_technology = ms98_sup_recon_6 } add_to_variable = { ms98_mil_research_slots = 1 } }
+	if = { limit = { is_researching_technology = ms98_sup_recon_7 } add_to_variable = { ms98_mil_research_slots = 1 } }
+	if = { limit = { is_researching_technology = ms98_sup_recon_8 } add_to_variable = { ms98_mil_research_slots = 1 } }
+	if = { limit = { is_researching_technology = ms98_sup_mp_5 } add_to_variable = { ms98_mil_research_slots = 1 } }
+	if = { limit = { is_researching_technology = ms98_sup_mp_6 } add_to_variable = { ms98_mil_research_slots = 1 } }
+	if = { limit = { is_researching_technology = ms98_sup_mp_7 } add_to_variable = { ms98_mil_research_slots = 1 } }
+	if = { limit = { is_researching_technology = ms98_sup_mp_8 } add_to_variable = { ms98_mil_research_slots = 1 } }
+	if = { limit = { is_researching_technology = ms98_sup_maint_5 } add_to_variable = { ms98_mil_research_slots = 1 } }
+	if = { limit = { is_researching_technology = ms98_sup_maint_6 } add_to_variable = { ms98_mil_research_slots = 1 } }
+	if = { limit = { is_researching_technology = ms98_sup_maint_7 } add_to_variable = { ms98_mil_research_slots = 1 } }
+	if = { limit = { is_researching_technology = ms98_sup_maint_8 } add_to_variable = { ms98_mil_research_slots = 1 } }
+	if = { limit = { is_researching_technology = ms98_sup_hosp_5 } add_to_variable = { ms98_mil_research_slots = 1 } }
+	if = { limit = { is_researching_technology = ms98_sup_hosp_6 } add_to_variable = { ms98_mil_research_slots = 1 } }
+	if = { limit = { is_researching_technology = ms98_sup_hosp_7 } add_to_variable = { ms98_mil_research_slots = 1 } }
+	if = { limit = { is_researching_technology = ms98_sup_hosp_8 } add_to_variable = { ms98_mil_research_slots = 1 } }
+	if = { limit = { is_researching_technology = ms98_sup_logi_6 } add_to_variable = { ms98_mil_research_slots = 1 } }
+	if = { limit = { is_researching_technology = ms98_sup_logi_7 } add_to_variable = { ms98_mil_research_slots = 1 } }
+	if = { limit = { is_researching_technology = ms98_sup_logi_8 } add_to_variable = { ms98_mil_research_slots = 1 } }
+	if = { limit = { is_researching_technology = ms98_sup_sig_6 } add_to_variable = { ms98_mil_research_slots = 1 } }
+	if = { limit = { is_researching_technology = ms98_sup_sig_7 } add_to_variable = { ms98_mil_research_slots = 1 } }
+	if = { limit = { is_researching_technology = ms98_sup_sig_8 } add_to_variable = { ms98_mil_research_slots = 1 } }
+	if = { limit = { is_researching_technology = ms98_sp_armored_eng_2 } add_to_variable = { ms98_mil_research_slots = 1 } }
+	if = { limit = { is_researching_technology = ms98_sp_armored_eng_3 } add_to_variable = { ms98_mil_research_slots = 1 } }
+	if = { limit = { is_researching_technology = ms98_sp_heli_recon_2 } add_to_variable = { ms98_mil_research_slots = 1 } }
+	if = { limit = { is_researching_technology = ms98_sp_heli_recon_3 } add_to_variable = { ms98_mil_research_slots = 1 } }
+	if = { limit = { is_researching_technology = ms98_sp_moto_mp_2 } add_to_variable = { ms98_mil_research_slots = 1 } }
+	if = { limit = { is_researching_technology = ms98_sp_moto_mp_3 } add_to_variable = { ms98_mil_research_slots = 1 } }
+	if = { limit = { is_researching_technology = ms98_sp_armored_maint_2 } add_to_variable = { ms98_mil_research_slots = 1 } }
+	if = { limit = { is_researching_technology = ms98_sp_armored_maint_3 } add_to_variable = { ms98_mil_research_slots = 1 } }
+	if = { limit = { is_researching_technology = ms98_sp_heli_hosp_2 } add_to_variable = { ms98_mil_research_slots = 1 } }
+	if = { limit = { is_researching_technology = ms98_sp_heli_hosp_3 } add_to_variable = { ms98_mil_research_slots = 1 } }
+	if = { limit = { is_researching_technology = ms98_sp_heli_logi_2 } add_to_variable = { ms98_mil_research_slots = 1 } }
+	if = { limit = { is_researching_technology = ms98_sp_heli_logi_3 } add_to_variable = { ms98_mil_research_slots = 1 } }
+	if = { limit = { is_researching_technology = ms98_sp_armored_sig_2 } add_to_variable = { ms98_mil_research_slots = 1 } }
+	if = { limit = { is_researching_technology = ms98_sp_armored_sig_3 } add_to_variable = { ms98_mil_research_slots = 1 } }
+	if = { limit = { is_researching_technology = gw_artillery } add_to_variable = { ms98_mil_research_slots = 1 } }
+	if = { limit = { is_researching_technology = interwar_artillery } add_to_variable = { ms98_mil_research_slots = 1 } }
+	if = { limit = { is_researching_technology = ms98_art_spg_gun_1 } add_to_variable = { ms98_mil_research_slots = 1 } }
+	if = { limit = { is_researching_technology = artillery1 } add_to_variable = { ms98_mil_research_slots = 1 } }
+	if = { limit = { is_researching_technology = artillery2 } add_to_variable = { ms98_mil_research_slots = 1 } }
+	if = { limit = { is_researching_technology = ms98_art_spg_gun_2 } add_to_variable = { ms98_mil_research_slots = 1 } }
+	if = { limit = { is_researching_technology = artillery4 } add_to_variable = { ms98_mil_research_slots = 1 } }
+	if = { limit = { is_researching_technology = artillery3 } add_to_variable = { ms98_mil_research_slots = 1 } }
+	if = { limit = { is_researching_technology = ms98_art_spg_gun_3 } add_to_variable = { ms98_mil_research_slots = 1 } }
+	if = { limit = { is_researching_technology = ms98_art_pcl181_digital } add_to_variable = { ms98_mil_research_slots = 1 } }
+	if = { limit = { is_researching_technology = artillery5 } add_to_variable = { ms98_mil_research_slots = 1 } }
+	if = { limit = { is_researching_technology = ms98_art_spg_gun_4 } add_to_variable = { ms98_mil_research_slots = 1 } }
+	if = { limit = { is_researching_technology = ms98_art_a9_eq5 } add_to_variable = { ms98_mil_research_slots = 1 } }
+	if = { limit = { is_researching_technology = ms98_art_ramjet_shell_2010 } add_to_variable = { ms98_mil_research_slots = 1 } }
+	if = { limit = { is_researching_technology = ms98_art_spg_gun_5 } add_to_variable = { ms98_mil_research_slots = 1 } }
+	if = { limit = { is_researching_technology = ms98_art_a11_eq6 } add_to_variable = { ms98_mil_research_slots = 1 } }
+	if = { limit = { is_researching_technology = ms98_art_b1_rocket_prep } add_to_variable = { ms98_mil_research_slots = 1 } }
+	if = { limit = { is_researching_technology = rocket_artillery } add_to_variable = { ms98_mil_research_slots = 1 } }
+	if = { limit = { is_researching_technology = rocket_artillery2 } add_to_variable = { ms98_mil_research_slots = 1 } }
+	if = { limit = { is_researching_technology = rocket_artillery3 } add_to_variable = { ms98_mil_research_slots = 1 } }
+	if = { limit = { is_researching_technology = ms98_art_b5_cluster } add_to_variable = { ms98_mil_research_slots = 1 } }
+	if = { limit = { is_researching_technology = rocket_artillery4 } add_to_variable = { ms98_mil_research_slots = 1 } }
+	if = { limit = { is_researching_technology = ms98_art_b7_fcs } add_to_variable = { ms98_mil_research_slots = 1 } }
+	if = { limit = { is_researching_technology = ms98_art_b8_guided } add_to_variable = { ms98_mil_research_slots = 1 } }
+	if = { limit = { is_researching_technology = ms98_art_hyper_mlrs_2010 } add_to_variable = { ms98_mil_research_slots = 1 } }
+	if = { limit = { is_researching_technology = ms98_art_phl191_guided } add_to_variable = { ms98_mil_research_slots = 1 } }
+	if = { limit = { is_researching_technology = interwar_antitank } add_to_variable = { ms98_mil_research_slots = 1 } }
+	if = { limit = { is_researching_technology = ms98_art_c1_rpg1 } add_to_variable = { ms98_mil_research_slots = 1 } }
+	if = { limit = { is_researching_technology = ms98_art_c2_rpg2 } add_to_variable = { ms98_mil_research_slots = 1 } }
+	if = { limit = { is_researching_technology = ms98_art_c3_rpg_tandem } add_to_variable = { ms98_mil_research_slots = 1 } }
+	if = { limit = { is_researching_technology = ms98_art_c4_rpg3 } add_to_variable = { ms98_mil_research_slots = 1 } }
+	if = { limit = { is_researching_technology = ms98_art_c5_rpg_optics } add_to_variable = { ms98_mil_research_slots = 1 } }
+	if = { limit = { is_researching_technology = ms98_art_c6_rpg_thermo } add_to_variable = { ms98_mil_research_slots = 1 } }
+	if = { limit = { is_researching_technology = ms98_art_c7_rpg4 } add_to_variable = { ms98_mil_research_slots = 1 } }
+	if = { limit = { is_researching_technology = ms98_art_c8_rpg_top } add_to_variable = { ms98_mil_research_slots = 1 } }
+	if = { limit = { is_researching_technology = ms98_art_c9_rpg5 } add_to_variable = { ms98_mil_research_slots = 1 } }
+	if = { limit = { is_researching_technology = antitank1 } add_to_variable = { ms98_mil_research_slots = 1 } }
+	if = { limit = { is_researching_technology = ms98_art_e3_wire } add_to_variable = { ms98_mil_research_slots = 1 } }
+	if = { limit = { is_researching_technology = antitank4 } add_to_variable = { ms98_mil_research_slots = 1 } }
+	if = { limit = { is_researching_technology = ms98_art_e5_tandem } add_to_variable = { ms98_mil_research_slots = 1 } }
+	if = { limit = { is_researching_technology = antitank2 } add_to_variable = { ms98_mil_research_slots = 1 } }
+	if = { limit = { is_researching_technology = antitank3 } add_to_variable = { ms98_mil_research_slots = 1 } }
+	if = { limit = { is_researching_technology = antitank5 } add_to_variable = { ms98_mil_research_slots = 1 } }
+	if = { limit = { is_researching_technology = ms98_art_e9_fiber } add_to_variable = { ms98_mil_research_slots = 1 } }
+	if = { limit = { is_researching_technology = ms98_art_e10_mmw } add_to_variable = { ms98_mil_research_slots = 1 } }
+	if = { limit = { is_researching_technology = ms98_art_swarm_atgm_2010 } add_to_variable = { ms98_mil_research_slots = 1 } }
+	if = { limit = { is_researching_technology = ms98_art_hj10_topattack } add_to_variable = { ms98_mil_research_slots = 1 } }
+	if = { limit = { is_researching_technology = ms98_art_g1_at_gun } add_to_variable = { ms98_mil_research_slots = 1 } }
+	if = { limit = { is_researching_technology = ms98_art_g2_at_gun } add_to_variable = { ms98_mil_research_slots = 1 } }
+	if = { limit = { is_researching_technology = ms98_art_g3_at_gun } add_to_variable = { ms98_mil_research_slots = 1 } }
+	if = { limit = { is_researching_technology = interwar_antiair } add_to_variable = { ms98_mil_research_slots = 1 } }
+	if = { limit = { is_researching_technology = ms98_art_h1_manpads1 } add_to_variable = { ms98_mil_research_slots = 1 } }
+	if = { limit = { is_researching_technology = ms98_art_h2_manpads2 } add_to_variable = { ms98_mil_research_slots = 1 } }
+	if = { limit = { is_researching_technology = ms98_art_h3_manpads3 } add_to_variable = { ms98_mil_research_slots = 1 } }
+	if = { limit = { is_researching_technology = ms98_art_h4_manpads_ir } add_to_variable = { ms98_mil_research_slots = 1 } }
+	if = { limit = { is_researching_technology = ms98_art_h5_manpads4 } add_to_variable = { ms98_mil_research_slots = 1 } }
+	if = { limit = { is_researching_technology = ms98_art_h6_manpads_eccm } add_to_variable = { ms98_mil_research_slots = 1 } }
+	if = { limit = { is_researching_technology = ms98_art_h7_manpads5 } add_to_variable = { ms98_mil_research_slots = 1 } }
+	if = { limit = { is_researching_technology = antiair1 } add_to_variable = { ms98_mil_research_slots = 1 } }
+	if = { limit = { is_researching_technology = antiair3 } add_to_variable = { ms98_mil_research_slots = 1 } }
+	if = { limit = { is_researching_technology = antiair2 } add_to_variable = { ms98_mil_research_slots = 1 } }
+	if = { limit = { is_researching_technology = antiair4 } add_to_variable = { ms98_mil_research_slots = 1 } }
+	if = { limit = { is_researching_technology = antiair5 } add_to_variable = { ms98_mil_research_slots = 1 } }
+	if = { limit = { is_researching_technology = ms98_art_i7_net_sam } add_to_variable = { ms98_mil_research_slots = 1 } }
+	if = { limit = { is_researching_technology = ms98_art_hq9b_air_def } add_to_variable = { ms98_mil_research_slots = 1 } }
+	if = { limit = { is_researching_technology = ms98_art_laser_shorad_2010 } add_to_variable = { ms98_mil_research_slots = 1 } }
+	if = { limit = { is_researching_technology = ms98_art_j1_spaa_mount } add_to_variable = { ms98_mil_research_slots = 1 } }
+	if = { limit = { is_researching_technology = ms98_art_j2_spaa_radar } add_to_variable = { ms98_mil_research_slots = 1 } }
+	if = { limit = { is_researching_technology = ms98_art_j3_spaa_gun2 } add_to_variable = { ms98_mil_research_slots = 1 } }
+	if = { limit = { is_researching_technology = ms98_art_j4_spaa_ahead } add_to_variable = { ms98_mil_research_slots = 1 } }
+	if = { limit = { is_researching_technology = ms98_art_j5_spaa_eots } add_to_variable = { ms98_mil_research_slots = 1 } }
+	if = { limit = { is_researching_technology = ms98_art_j6_spaa_gun3 } add_to_variable = { ms98_mil_research_slots = 1 } }
+	if = { limit = { is_researching_technology = ms98_art_j7_spaa_c4 } add_to_variable = { ms98_mil_research_slots = 1 } }
+	if = { limit = { is_researching_technology = ms98_art_j8_spaa_gun4 } add_to_variable = { ms98_mil_research_slots = 1 } }
+	if = { limit = { is_researching_technology = ms98_helicopter_1 } add_to_variable = { ms98_mil_research_slots = 1 } }
+	if = { limit = { is_researching_technology = ms98_helicopter_2 } add_to_variable = { ms98_mil_research_slots = 1 } }
+	if = { limit = { is_researching_technology = ms98_helicopter_3 } add_to_variable = { ms98_mil_research_slots = 1 } }
+	if = { limit = { is_researching_technology = ms98_helicopter_4 } add_to_variable = { ms98_mil_research_slots = 1 } }
+	if = { limit = { is_researching_technology = ms98_helicopter_5 } add_to_variable = { ms98_mil_research_slots = 1 } }
+	if = { limit = { is_researching_technology = ms98_attack_heli_1 } add_to_variable = { ms98_mil_research_slots = 1 } }
+	if = { limit = { is_researching_technology = ms98_attack_heli_2 } add_to_variable = { ms98_mil_research_slots = 1 } }
+	if = { limit = { is_researching_technology = ms98_attack_heli_3 } add_to_variable = { ms98_mil_research_slots = 1 } }
+	if = { limit = { is_researching_technology = ms98_attack_heli_4 } add_to_variable = { ms98_mil_research_slots = 1 } }
+	if = { limit = { is_researching_technology = ms98_attack_heli_doctrine_1 } add_to_variable = { ms98_mil_research_slots = 1 } }
+	if = { limit = { is_researching_technology = ms98_attack_heli_doctrine_2 } add_to_variable = { ms98_mil_research_slots = 1 } }
+	if = { limit = { is_researching_technology = ms98_attack_heli_doctrine_3 } add_to_variable = { ms98_mil_research_slots = 1 } }
+	# DLC Branch: No Step Back
+	if = {
+		limit = { has_dlc = "No Step Back" }
+		if = { limit = { is_researching_technology = gwtank_chassis } add_to_variable = { ms98_mil_research_slots = 1 } }
+		if = { limit = { is_researching_technology = ms98_arm_cold_war_prod } add_to_variable = { ms98_mil_research_slots = 1 } }
+		if = { limit = { is_researching_technology = basic_medium_tank_chassis } add_to_variable = { ms98_mil_research_slots = 1 } }
+		if = { limit = { is_researching_technology = ms98_arm_adv_mbt_prot } add_to_variable = { ms98_mil_research_slots = 1 } }
+		if = { limit = { is_researching_technology = improved_medium_tank_chassis } add_to_variable = { ms98_mil_research_slots = 1 } }
+		if = { limit = { is_researching_technology = ms98_arm_mod_excellent_fcs } add_to_variable = { ms98_mil_research_slots = 1 } }
+		if = { limit = { is_researching_technology = ms98_arm_mod_aps } add_to_variable = { ms98_mil_research_slots = 1 } }
+		if = { limit = { is_researching_technology = ms98_arm_mod_gen3_engine } add_to_variable = { ms98_mil_research_slots = 1 } }
+		if = { limit = { is_researching_technology = advanced_medium_tank_chassis } add_to_variable = { ms98_mil_research_slots = 1 } }
+		if = { limit = { is_researching_technology = ms98_arm_hybrid_powerpack } add_to_variable = { ms98_mil_research_slots = 1 } }
+		if = { limit = { is_researching_technology = ms98_arm_unmanned_net } add_to_variable = { ms98_mil_research_slots = 1 } }
+		if = { limit = { is_researching_technology = ms98_arm_aesa_radar } add_to_variable = { ms98_mil_research_slots = 1 } }
+		if = { limit = { is_researching_technology = main_battle_tank_chassis } add_to_variable = { ms98_mil_research_slots = 1 } }
+		if = { limit = { is_researching_technology = ms98_arm_mod_unmanned_turret } add_to_variable = { ms98_mil_research_slots = 1 } }
+		if = { limit = { is_researching_technology = ms98_arm_mod_adv_aps } add_to_variable = { ms98_mil_research_slots = 1 } }
+		if = { limit = { is_researching_technology = ms98_arm_unmanned_mbt_2010 } add_to_variable = { ms98_mil_research_slots = 1 } }
+		if = { limit = { is_researching_technology = ms98_arm_mod_ap_boost } add_to_variable = { ms98_mil_research_slots = 1 } }
+		if = { limit = { is_researching_technology = ms98_arm_mod_super_armor } add_to_variable = { ms98_mil_research_slots = 1 } }
+		if = { limit = { is_researching_technology = ms98_arm_gen4_super_proto } add_to_variable = { ms98_mil_research_slots = 1 } }
+		if = { limit = { is_researching_technology = ms98_arm_mod_130mm_gun } add_to_variable = { ms98_mil_research_slots = 1 } }
+		if = { limit = { is_researching_technology = ms98_arm_mod_loitering } add_to_variable = { ms98_mil_research_slots = 1 } }
+		if = { limit = { is_researching_technology = ms98_arm_gen4_super_mbt } add_to_variable = { ms98_mil_research_slots = 1 } }
+		if = { limit = { is_researching_technology = ms98_arm_fcs_optical } add_to_variable = { ms98_mil_research_slots = 1 } }
+		if = { limit = { is_researching_technology = ms98_arm_fcs_inject } add_to_variable = { ms98_mil_research_slots = 1 } }
+		if = { limit = { is_researching_technology = ms98_arm_fcs_laser } add_to_variable = { ms98_mil_research_slots = 1 } }
+		if = { limit = { is_researching_technology = ms98_arm_fcs_director } add_to_variable = { ms98_mil_research_slots = 1 } }
+		if = { limit = { is_researching_technology = ms98_arm_fcs_modern_main } add_to_variable = { ms98_mil_research_slots = 1 } }
+		if = { limit = { is_researching_technology = ms98_arm_lt_multirole } add_to_variable = { ms98_mil_research_slots = 1 } }
+		if = { limit = { is_researching_technology = ms98_arm_lt_applied } add_to_variable = { ms98_mil_research_slots = 1 } }
+		if = { limit = { is_researching_technology = basic_light_tank_chassis } add_to_variable = { ms98_mil_research_slots = 1 } }
+		if = { limit = { is_researching_technology = ms98_arm_lt_reliability } add_to_variable = { ms98_mil_research_slots = 1 } }
+		if = { limit = { is_researching_technology = ms98_arm_lt_special_armor } add_to_variable = { ms98_mil_research_slots = 1 } }
+		if = { limit = { is_researching_technology = ms98_arm_lt_fast_engine } add_to_variable = { ms98_mil_research_slots = 1 } }
+		if = { limit = { is_researching_technology = improved_light_tank_chassis } add_to_variable = { ms98_mil_research_slots = 1 } }
+		if = { limit = { is_researching_technology = ms98_arm_lt_terrain_boost } add_to_variable = { ms98_mil_research_slots = 1 } }
+		if = { limit = { is_researching_technology = advanced_light_tank_chassis } add_to_variable = { ms98_mil_research_slots = 1 } }
+		if = { limit = { is_researching_technology = ms98_arm_lt_boost_engine } add_to_variable = { ms98_mil_research_slots = 1 } }
+		if = { limit = { is_researching_technology = ms98_arm_lt_allterrain } add_to_variable = { ms98_mil_research_slots = 1 } }
+		if = { limit = { is_researching_technology = ms98_arm_lt_gen4_chassis } add_to_variable = { ms98_mil_research_slots = 1 } }
+		if = { limit = { is_researching_technology = ms98_arm_lt_unmanned_turret } add_to_variable = { ms98_mil_research_slots = 1 } }
+		if = { limit = { is_researching_technology = ms98_arm_mfg_1 } add_to_variable = { ms98_mil_research_slots = 1 } }
+		if = { limit = { is_researching_technology = ms98_arm_mfg_2 } add_to_variable = { ms98_mil_research_slots = 1 } }
+		if = { limit = { is_researching_technology = ms98_arm_mfg_3 } add_to_variable = { ms98_mil_research_slots = 1 } }
+		if = { limit = { is_researching_technology = ms98_arm_mfg_4 } add_to_variable = { ms98_mil_research_slots = 1 } }
+		if = { limit = { is_researching_technology = ms98_arm_mfg_5 } add_to_variable = { ms98_mil_research_slots = 1 } }
+		if = { limit = { is_researching_technology = ms98_arm_mfg_6 } add_to_variable = { ms98_mil_research_slots = 1 } }
+		if = { limit = { is_researching_technology = ms98_arm_mfg_7 } add_to_variable = { ms98_mil_research_slots = 1 } }
+		if = { limit = { is_researching_technology = ms98_arm_mfg_8 } add_to_variable = { ms98_mil_research_slots = 1 } }
+		if = { limit = { is_researching_technology = ms98_arm_mfg_9 } add_to_variable = { ms98_mil_research_slots = 1 } }
+		if = { limit = { is_researching_technology = armor_tech_1 } add_to_variable = { ms98_mil_research_slots = 1 } }
+		if = { limit = { is_researching_technology = armor_tech_2 } add_to_variable = { ms98_mil_research_slots = 1 } }
+		if = { limit = { is_researching_technology = armor_tech_3 } add_to_variable = { ms98_mil_research_slots = 1 } }
+		if = { limit = { is_researching_technology = armor_tech_4 } add_to_variable = { ms98_mil_research_slots = 1 } }
+		if = { limit = { is_researching_technology = ms98_arm_eff_usage } add_to_variable = { ms98_mil_research_slots = 1 } }
+		if = { limit = { is_researching_technology = ms98_arm_terrain_exp } add_to_variable = { ms98_mil_research_slots = 1 } }
+	}
+	else = {
+		if = { limit = { is_researching_technology = gwtank } add_to_variable = { ms98_mil_research_slots = 1 } }
+		if = { limit = { is_researching_technology = basic_light_tank } add_to_variable = { ms98_mil_research_slots = 1 } }
+		if = { limit = { is_researching_technology = improved_light_tank } add_to_variable = { ms98_mil_research_slots = 1 } }
+		if = { limit = { is_researching_technology = amphibious_tank } add_to_variable = { ms98_mil_research_slots = 1 } }
+		if = { limit = { is_researching_technology = amphibious_tank_2 } add_to_variable = { ms98_mil_research_slots = 1 } }
+		if = { limit = { is_researching_technology = advanced_light_tank } add_to_variable = { ms98_mil_research_slots = 1 } }
+		if = { limit = { is_researching_technology = basic_medium_tank } add_to_variable = { ms98_mil_research_slots = 1 } }
+		if = { limit = { is_researching_technology = improved_medium_tank } add_to_variable = { ms98_mil_research_slots = 1 } }
+		if = { limit = { is_researching_technology = advanced_medium_tank } add_to_variable = { ms98_mil_research_slots = 1 } }
+		if = { limit = { is_researching_technology = main_battle_tank } add_to_variable = { ms98_mil_research_slots = 1 } }
+		if = { limit = { is_researching_technology = basic_heavy_tank } add_to_variable = { ms98_mil_research_slots = 1 } }
+		if = { limit = { is_researching_technology = improved_heavy_tank } add_to_variable = { ms98_mil_research_slots = 1 } }
+		if = { limit = { is_researching_technology = advanced_heavy_tank } add_to_variable = { ms98_mil_research_slots = 1 } }
+		if = { limit = { is_researching_technology = super_heavy_tank } add_to_variable = { ms98_mil_research_slots = 1 } }
+	}
+	# DLC Branch: By Blood Alone
+	if = {
+		limit = { has_dlc = "By Blood Alone" }
+		if = { limit = { is_researching_technology = iw_small_airframe } add_to_variable = { ms98_mil_research_slots = 1 } }
+		if = { limit = { is_researching_technology = basic_small_airframe } add_to_variable = { ms98_mil_research_slots = 1 } }
+		if = { limit = { is_researching_technology = improved_small_airframe } add_to_variable = { ms98_mil_research_slots = 1 } }
+		if = { limit = { is_researching_technology = iw_medium_airframe } add_to_variable = { ms98_mil_research_slots = 1 } }
+		if = { limit = { is_researching_technology = basic_medium_airframe } add_to_variable = { ms98_mil_research_slots = 1 } }
+		if = { limit = { is_researching_technology = improved_medium_airframe } add_to_variable = { ms98_mil_research_slots = 1 } }
+		if = { limit = { is_researching_technology = iw_large_airframe } add_to_variable = { ms98_mil_research_slots = 1 } }
+		if = { limit = { is_researching_technology = basic_large_airframe } add_to_variable = { ms98_mil_research_slots = 1 } }
+		if = { limit = { is_researching_technology = improved_large_airframe } add_to_variable = { ms98_mil_research_slots = 1 } }
+		if = { limit = { is_researching_technology = photo_reconnaisance } add_to_variable = { ms98_mil_research_slots = 1 } }
+		if = { limit = { is_researching_technology = ms98_air_d2_awacs_enhanced } add_to_variable = { ms98_mil_research_slots = 1 } }
+		if = { limit = { is_researching_technology = ms98_air_d3_awacs_mature } add_to_variable = { ms98_mil_research_slots = 1 } }
+		if = { limit = { is_researching_technology = ms98_air_e1_stealth_coating } add_to_variable = { ms98_mil_research_slots = 1 } }
+		if = { limit = { is_researching_technology = ms98_air_aesa_avionics } add_to_variable = { ms98_mil_research_slots = 1 } }
+		if = { limit = { is_researching_technology = advanced_medium_airframe } add_to_variable = { ms98_mil_research_slots = 1 } }
+		if = { limit = { is_researching_technology = advanced_small_airframe } add_to_variable = { ms98_mil_research_slots = 1 } }
+		if = { limit = { is_researching_technology = modern_small_airframe } add_to_variable = { ms98_mil_research_slots = 1 } }
+		if = { limit = { is_researching_technology = ms98_air_gen5_plus_fighter } add_to_variable = { ms98_mil_research_slots = 1 } }
+		if = { limit = { is_researching_technology = advanced_large_airframe } add_to_variable = { ms98_mil_research_slots = 1 } }
+		if = { limit = { is_researching_technology = modern_large_airframe } add_to_variable = { ms98_mil_research_slots = 1 } }
+		if = { limit = { is_researching_technology = ms98_prc_h10_sunspot_tech } add_to_variable = { ms98_mil_research_slots = 1 } }
+		if = { limit = { is_researching_technology = ms98_air_gen5_plus_bomber } add_to_variable = { ms98_mil_research_slots = 1 } }
+		if = { limit = { is_researching_technology = ms98_air_g1_adv_stealth_ew } add_to_variable = { ms98_mil_research_slots = 1 } }
+		if = { limit = { is_researching_technology = ms98_air_g2_air_cmd_node } add_to_variable = { ms98_mil_research_slots = 1 } }
+		if = { limit = { is_researching_technology = ms98_air_gen6_fighter_2010 } add_to_variable = { ms98_mil_research_slots = 1 } }
+		if = { limit = { is_researching_technology = aa_lmg } add_to_variable = { ms98_mil_research_slots = 1 } }
+		if = { limit = { is_researching_technology = ms98_air_i1_autocannon_1 } add_to_variable = { ms98_mil_research_slots = 1 } }
+		if = { limit = { is_researching_technology = ms98_air_i2_autocannon_2 } add_to_variable = { ms98_mil_research_slots = 1 } }
+		if = { limit = { is_researching_technology = aa_cannon_3 } add_to_variable = { ms98_mil_research_slots = 1 } }
+		if = { limit = { is_researching_technology = ms98_air_prog_ammo_cas } add_to_variable = { ms98_mil_research_slots = 1 } }
+		if = { limit = { is_researching_technology = ms98_air_hel_weapon } add_to_variable = { ms98_mil_research_slots = 1 } }
+		if = { limit = { is_researching_technology = aa_hmg } add_to_variable = { ms98_mil_research_slots = 1 } }
+		if = { limit = { is_researching_technology = aa_cannon_1 } add_to_variable = { ms98_mil_research_slots = 1 } }
+		if = { limit = { is_researching_technology = aa_cannon_2 } add_to_variable = { ms98_mil_research_slots = 1 } }
+		if = { limit = { is_researching_technology = ms98_air_ultra_bvr } add_to_variable = { ms98_mil_research_slots = 1 } }
+		if = { limit = { is_researching_technology = ms98_air_pl16_aam } add_to_variable = { ms98_mil_research_slots = 1 } }
+		if = { limit = { is_researching_technology = early_bombs } add_to_variable = { ms98_mil_research_slots = 1 } }
+		if = { limit = { is_researching_technology = heavy_bombs } add_to_variable = { ms98_mil_research_slots = 1 } }
+		if = { limit = { is_researching_technology = armor_piercing_bombs } add_to_variable = { ms98_mil_research_slots = 1 } }
+		if = { limit = { is_researching_technology = ms98_air_sdb_glide } add_to_variable = { ms98_mil_research_slots = 1 } }
+		if = { limit = { is_researching_technology = ms98_air_mop_stormbreaker } add_to_variable = { ms98_mil_research_slots = 1 } }
+		if = { limit = { is_researching_technology = ms98_air_hypersonic_missile } add_to_variable = { ms98_mil_research_slots = 1 } }
+		if = { limit = { is_researching_technology = engines_1 } add_to_variable = { ms98_mil_research_slots = 1 } }
+		if = { limit = { is_researching_technology = ms98_air_l2_fluid_dynamics } add_to_variable = { ms98_mil_research_slots = 1 } }
+		if = { limit = { is_researching_technology = engines_2 } add_to_variable = { ms98_mil_research_slots = 1 } }
+		if = { limit = { is_researching_technology = ms98_air_l4_flight_principles } add_to_variable = { ms98_mil_research_slots = 1 } }
+		if = { limit = { is_researching_technology = engines_3 } add_to_variable = { ms98_mil_research_slots = 1 } }
+		if = { limit = { is_researching_technology = ms98_air_l6_thrust_vector } add_to_variable = { ms98_mil_research_slots = 1 } }
+		if = { limit = { is_researching_technology = engines_4 } add_to_variable = { ms98_mil_research_slots = 1 } }
+		if = { limit = { is_researching_technology = survivability_studies } add_to_variable = { ms98_mil_research_slots = 1 } }
+		if = { limit = { is_researching_technology = range_improvements } add_to_variable = { ms98_mil_research_slots = 1 } }
+		if = { limit = { is_researching_technology = ms98_air_ew_suite } add_to_variable = { ms98_mil_research_slots = 1 } }
+		if = { limit = { is_researching_technology = ms98_air_dircm_laser } add_to_variable = { ms98_mil_research_slots = 1 } }
+		if = { limit = { is_researching_technology = ms98_uav_recon_1 } add_to_variable = { ms98_mil_research_slots = 1 } }
+		if = { limit = { is_researching_technology = ms98_uav_male_2 } add_to_variable = { ms98_mil_research_slots = 1 } }
+		if = { limit = { is_researching_technology = ms98_uav_hale_3 } add_to_variable = { ms98_mil_research_slots = 1 } }
+		if = { limit = { is_researching_technology = ms98_uav_stealth_4 } add_to_variable = { ms98_mil_research_slots = 1 } }
+		if = { limit = { is_researching_technology = ms98_uav_loyal_wingman_5 } add_to_variable = { ms98_mil_research_slots = 1 } }
+		if = { limit = { is_researching_technology = ms98_uav_swarm_ctrl_2010 } add_to_variable = { ms98_mil_research_slots = 1 } }
+		if = { limit = { is_researching_technology = bba_early_transport_plane } add_to_variable = { ms98_mil_research_slots = 1 } }
+		if = { limit = { is_researching_technology = bba_improved_transport_plane } add_to_variable = { ms98_mil_research_slots = 1 } }
+		if = { limit = { is_researching_technology = ms98_air_o3_cargo_space } add_to_variable = { ms98_mil_research_slots = 1 } }
+		if = { limit = { is_researching_technology = ms98_air_o4_transport_thrust } add_to_variable = { ms98_mil_research_slots = 1 } }
+		if = { limit = { is_researching_technology = bba_strategic_airlifter } add_to_variable = { ms98_mil_research_slots = 1 } }
+		if = { limit = { is_researching_technology = ms98_air_o6_heavy_airlift_sys } add_to_variable = { ms98_mil_research_slots = 1 } }
+		if = { limit = { is_researching_technology = ms98_air_y20b_airlifter } add_to_variable = { ms98_mil_research_slots = 1 } }
+		if = { limit = { is_researching_technology = ms98_air_p1_var_sweep } add_to_variable = { ms98_mil_research_slots = 1 } }
+		if = { limit = { is_researching_technology = ms98_air_p2_delta_wing } add_to_variable = { ms98_mil_research_slots = 1 } }
+		if = { limit = { is_researching_technology = ms98_air_p3_canard } add_to_variable = { ms98_mil_research_slots = 1 } }
+		if = { limit = { is_researching_technology = ms98_air_p4_vtol } add_to_variable = { ms98_mil_research_slots = 1 } }
+		if = { limit = { is_researching_technology = ms98_air_p5_tailless_delta } add_to_variable = { ms98_mil_research_slots = 1 } }
+	}
+	else = {
+		if = { limit = { is_researching_technology = early_transport_plane } add_to_variable = { ms98_mil_research_slots = 1 } }
+		if = { limit = { is_researching_technology = improved_transport_plane } add_to_variable = { ms98_mil_research_slots = 1 } }
+		if = { limit = { is_researching_technology = strategic_airlifter } add_to_variable = { ms98_mil_research_slots = 1 } }
+		if = { limit = { is_researching_technology = early_fighter } add_to_variable = { ms98_mil_research_slots = 1 } }
+		if = { limit = { is_researching_technology = fighter1 } add_to_variable = { ms98_mil_research_slots = 1 } }
+		if = { limit = { is_researching_technology = fighter2 } add_to_variable = { ms98_mil_research_slots = 1 } }
+		if = { limit = { is_researching_technology = fighter3 } add_to_variable = { ms98_mil_research_slots = 1 } }
+		if = { limit = { is_researching_technology = jet_fighter1 } add_to_variable = { ms98_mil_research_slots = 1 } }
+		if = { limit = { is_researching_technology = jet_fighter2 } add_to_variable = { ms98_mil_research_slots = 1 } }
+		if = { limit = { is_researching_technology = CAS1 } add_to_variable = { ms98_mil_research_slots = 1 } }
+		if = { limit = { is_researching_technology = CAS2 } add_to_variable = { ms98_mil_research_slots = 1 } }
+		if = { limit = { is_researching_technology = CAS3 } add_to_variable = { ms98_mil_research_slots = 1 } }
+		if = { limit = { is_researching_technology = naval_bomber1 } add_to_variable = { ms98_mil_research_slots = 1 } }
+		if = { limit = { is_researching_technology = naval_bomber2 } add_to_variable = { ms98_mil_research_slots = 1 } }
+		if = { limit = { is_researching_technology = naval_bomber3 } add_to_variable = { ms98_mil_research_slots = 1 } }
+		if = { limit = { is_researching_technology = early_bomber } add_to_variable = { ms98_mil_research_slots = 1 } }
+		if = { limit = { is_researching_technology = heavy_fighter1 } add_to_variable = { ms98_mil_research_slots = 1 } }
+		if = { limit = { is_researching_technology = heavy_fighter2 } add_to_variable = { ms98_mil_research_slots = 1 } }
+		if = { limit = { is_researching_technology = heavy_fighter3 } add_to_variable = { ms98_mil_research_slots = 1 } }
+		if = { limit = { is_researching_technology = scout_plane1 } add_to_variable = { ms98_mil_research_slots = 1 } }
+		if = { limit = { is_researching_technology = scout_plane2 } add_to_variable = { ms98_mil_research_slots = 1 } }
+		if = { limit = { is_researching_technology = tactical_bomber1 } add_to_variable = { ms98_mil_research_slots = 1 } }
+		if = { limit = { is_researching_technology = tactical_bomber2 } add_to_variable = { ms98_mil_research_slots = 1 } }
+		if = { limit = { is_researching_technology = tactical_bomber3 } add_to_variable = { ms98_mil_research_slots = 1 } }
+		if = { limit = { is_researching_technology = jet_tactical_bomber1 } add_to_variable = { ms98_mil_research_slots = 1 } }
+		if = { limit = { is_researching_technology = jet_tactical_bomber2 } add_to_variable = { ms98_mil_research_slots = 1 } }
+		if = { limit = { is_researching_technology = strategic_bomber1 } add_to_variable = { ms98_mil_research_slots = 1 } }
+		if = { limit = { is_researching_technology = strategic_bomber2 } add_to_variable = { ms98_mil_research_slots = 1 } }
+		if = { limit = { is_researching_technology = strategic_bomber3 } add_to_variable = { ms98_mil_research_slots = 1 } }
+		if = { limit = { is_researching_technology = jet_strategic_bomber1 } add_to_variable = { ms98_mil_research_slots = 1 } }
+	}
+	# DLC Branch: Man the Guns
+	if = {
+		limit = { has_dlc = "Man the Guns" }
+		if = { limit = { is_researching_technology = early_ship_hull_light } add_to_variable = { ms98_mil_research_slots = 1 } }
+		if = { limit = { is_researching_technology = basic_ship_hull_light } add_to_variable = { ms98_mil_research_slots = 1 } }
+		if = { limit = { is_researching_technology = improved_ship_hull_light } add_to_variable = { ms98_mil_research_slots = 1 } }
+		if = { limit = { is_researching_technology = advanced_ship_hull_light } add_to_variable = { ms98_mil_research_slots = 1 } }
+		if = { limit = { is_researching_technology = smoke_generator } add_to_variable = { ms98_mil_research_slots = 1 } }
+		if = { limit = { is_researching_technology = basic_depth_charges } add_to_variable = { ms98_mil_research_slots = 1 } }
+		if = { limit = { is_researching_technology = improved_depth_charges } add_to_variable = { ms98_mil_research_slots = 1 } }
+		if = { limit = { is_researching_technology = advanced_depth_charges } add_to_variable = { ms98_mil_research_slots = 1 } }
+		if = { limit = { is_researching_technology = modern_depth_charges } add_to_variable = { ms98_mil_research_slots = 1 } }
+		if = { limit = { is_researching_technology = sonar } add_to_variable = { ms98_mil_research_slots = 1 } }
+		if = { limit = { is_researching_technology = improved_sonar } add_to_variable = { ms98_mil_research_slots = 1 } }
+		if = { limit = { is_researching_technology = advanced_sonar } add_to_variable = { ms98_mil_research_slots = 1 } }
+		if = { limit = { is_researching_technology = modern_sonar } add_to_variable = { ms98_mil_research_slots = 1 } }
+		if = { limit = { is_researching_technology = early_ship_hull_cruiser } add_to_variable = { ms98_mil_research_slots = 1 } }
+		if = { limit = { is_researching_technology = basic_ship_hull_cruiser } add_to_variable = { ms98_mil_research_slots = 1 } }
+		if = { limit = { is_researching_technology = improved_ship_hull_cruiser } add_to_variable = { ms98_mil_research_slots = 1 } }
+		if = { limit = { is_researching_technology = advanced_ship_hull_cruiser } add_to_variable = { ms98_mil_research_slots = 1 } }
+		if = { limit = { is_researching_technology = basic_cruiser_armor_scheme } add_to_variable = { ms98_mil_research_slots = 1 } }
+		if = { limit = { is_researching_technology = early_ship_hull_heavy } add_to_variable = { ms98_mil_research_slots = 1 } }
+		if = { limit = { is_researching_technology = basic_ship_hull_heavy } add_to_variable = { ms98_mil_research_slots = 1 } }
+		if = { limit = { is_researching_technology = improved_ship_hull_heavy } add_to_variable = { ms98_mil_research_slots = 1 } }
+		if = { limit = { is_researching_technology = advanced_ship_hull_heavy } add_to_variable = { ms98_mil_research_slots = 1 } }
+		if = { limit = { is_researching_technology = basic_heavy_armor_scheme } add_to_variable = { ms98_mil_research_slots = 1 } }
+		if = { limit = { is_researching_technology = improved_heavy_armor_scheme } add_to_variable = { ms98_mil_research_slots = 1 } }
+		if = { limit = { is_researching_technology = early_ship_hull_carrier } add_to_variable = { ms98_mil_research_slots = 1 } }
+		if = { limit = { is_researching_technology = basic_ship_hull_carrier } add_to_variable = { ms98_mil_research_slots = 1 } }
+		if = { limit = { is_researching_technology = improved_ship_hull_carrier } add_to_variable = { ms98_mil_research_slots = 1 } }
+		if = { limit = { is_researching_technology = advanced_ship_hull_carrier } add_to_variable = { ms98_mil_research_slots = 1 } }
+		if = { limit = { is_researching_technology = early_ship_hull_submarine } add_to_variable = { ms98_mil_research_slots = 1 } }
+		if = { limit = { is_researching_technology = basic_ship_hull_submarine } add_to_variable = { ms98_mil_research_slots = 1 } }
+		if = { limit = { is_researching_technology = improved_ship_hull_submarine } add_to_variable = { ms98_mil_research_slots = 1 } }
+		if = { limit = { is_researching_technology = advanced_ship_hull_submarine } add_to_variable = { ms98_mil_research_slots = 1 } }
+		if = { limit = { is_researching_technology = basic_submarine_snorkel } add_to_variable = { ms98_mil_research_slots = 1 } }
+		if = { limit = { is_researching_technology = improved_submarine_snorkel } add_to_variable = { ms98_mil_research_slots = 1 } }
+		if = { limit = { is_researching_technology = sp_aip_engine_improved_tech } add_to_variable = { ms98_mil_research_slots = 1 } }
+		if = { limit = { is_researching_technology = sp_aip_engine_advanced_tech } add_to_variable = { ms98_mil_research_slots = 1 } }
+		if = { limit = { is_researching_technology = sp_refined_pykrete } add_to_variable = { ms98_mil_research_slots = 1 } }
+		if = { limit = { is_researching_technology = sp_ice_composite_runawayas } add_to_variable = { ms98_mil_research_slots = 1 } }
+		if = { limit = { is_researching_technology = ms98_nav_052d_aegis } add_to_variable = { ms98_mil_research_slots = 1 } }
+		if = { limit = { is_researching_technology = ms98_nav_055_cruiser } add_to_variable = { ms98_mil_research_slots = 1 } }
+		if = { limit = { is_researching_technology = ms98_nav_emals_carrier } add_to_variable = { ms98_mil_research_slots = 1 } }
+		if = { limit = { is_researching_technology = ms98_nav_095_quiet_sub } add_to_variable = { ms98_mil_research_slots = 1 } }
+		if = { limit = { is_researching_technology = ms98_nav_arsenal_ship } add_to_variable = { ms98_mil_research_slots = 1 } }
+		if = { limit = { is_researching_technology = ms98_nav_055b_2010 } add_to_variable = { ms98_mil_research_slots = 1 } }
+		if = { limit = { is_researching_technology = ms98_nav_cvn_2010 } add_to_variable = { ms98_mil_research_slots = 1 } }
+		if = { limit = { is_researching_technology = ms98_nav_uuv_sub_2010 } add_to_variable = { ms98_mil_research_slots = 1 } }
+		if = { limit = { is_researching_technology = basic_battery } add_to_variable = { ms98_mil_research_slots = 1 } }
+		if = { limit = { is_researching_technology = basic_light_battery } add_to_variable = { ms98_mil_research_slots = 1 } }
+		if = { limit = { is_researching_technology = basic_light_shell } add_to_variable = { ms98_mil_research_slots = 1 } }
+		if = { limit = { is_researching_technology = improved_light_battery } add_to_variable = { ms98_mil_research_slots = 1 } }
+		if = { limit = { is_researching_technology = improved_light_shell } add_to_variable = { ms98_mil_research_slots = 1 } }
+		if = { limit = { is_researching_technology = advanced_light_battery } add_to_variable = { ms98_mil_research_slots = 1 } }
+		if = { limit = { is_researching_technology = basic_heavy_battery } add_to_variable = { ms98_mil_research_slots = 1 } }
+		if = { limit = { is_researching_technology = improved_heavy_battery } add_to_variable = { ms98_mil_research_slots = 1 } }
+		if = { limit = { is_researching_technology = advanced_heavy_battery } add_to_variable = { ms98_mil_research_slots = 1 } }
+		if = { limit = { is_researching_technology = basic_heavy_shell } add_to_variable = { ms98_mil_research_slots = 1 } }
+		if = { limit = { is_researching_technology = improved_heavy_shell } add_to_variable = { ms98_mil_research_slots = 1 } }
+		if = { limit = { is_researching_technology = basic_dp_light_battery } add_to_variable = { ms98_mil_research_slots = 1 } }
+		if = { limit = { is_researching_technology = improved_dp_light_battery } add_to_variable = { ms98_mil_research_slots = 1 } }
+		if = { limit = { is_researching_technology = advanced_dp_light_battery } add_to_variable = { ms98_mil_research_slots = 1 } }
+		if = { limit = { is_researching_technology = basic_torpedo } add_to_variable = { ms98_mil_research_slots = 1 } }
+		if = { limit = { is_researching_technology = magnetic_detonator } add_to_variable = { ms98_mil_research_slots = 1 } }
+		if = { limit = { is_researching_technology = homing_torpedo } add_to_variable = { ms98_mil_research_slots = 1 } }
+		if = { limit = { is_researching_technology = improved_ship_torpedo_launcher } add_to_variable = { ms98_mil_research_slots = 1 } }
+		if = { limit = { is_researching_technology = advanced_ship_torpedo_launcher } add_to_variable = { ms98_mil_research_slots = 1 } }
+		if = { limit = { is_researching_technology = modern_ship_torpedo_launcher } add_to_variable = { ms98_mil_research_slots = 1 } }
+		if = { limit = { is_researching_technology = damage_control_1 } add_to_variable = { ms98_mil_research_slots = 1 } }
+		if = { limit = { is_researching_technology = damage_control_2 } add_to_variable = { ms98_mil_research_slots = 1 } }
+		if = { limit = { is_researching_technology = damage_control_3 } add_to_variable = { ms98_mil_research_slots = 1 } }
+		if = { limit = { is_researching_technology = fire_control_methods_1 } add_to_variable = { ms98_mil_research_slots = 1 } }
+		if = { limit = { is_researching_technology = fire_control_methods_2 } add_to_variable = { ms98_mil_research_slots = 1 } }
+		if = { limit = { is_researching_technology = fire_control_methods_3 } add_to_variable = { ms98_mil_research_slots = 1 } }
+		if = { limit = { is_researching_technology = basic_naval_mines } add_to_variable = { ms98_mil_research_slots = 1 } }
+		if = { limit = { is_researching_technology = submarine_mine_laying } add_to_variable = { ms98_mil_research_slots = 1 } }
+		if = { limit = { is_researching_technology = improved_submarine_mine_laying } add_to_variable = { ms98_mil_research_slots = 1 } }
+		if = { limit = { is_researching_technology = improved_naval_mines } add_to_variable = { ms98_mil_research_slots = 1 } }
+		if = { limit = { is_researching_technology = degaussing } add_to_variable = { ms98_mil_research_slots = 1 } }
+		if = { limit = { is_researching_technology = advanced_naval_mines } add_to_variable = { ms98_mil_research_slots = 1 } }
+		if = { limit = { is_researching_technology = airdrop_mines } add_to_variable = { ms98_mil_research_slots = 1 } }
+		if = { limit = { is_researching_technology = airdrop_mines_bba } add_to_variable = { ms98_mil_research_slots = 1 } }
+		if = { limit = { is_researching_technology = airsweep_mines } add_to_variable = { ms98_mil_research_slots = 1 } }
+		if = { limit = { is_researching_technology = airsweep_mines_bba } add_to_variable = { ms98_mil_research_slots = 1 } }
+		if = { limit = { is_researching_technology = mtg_transport } add_to_variable = { ms98_mil_research_slots = 1 } }
+		if = { limit = { is_researching_technology = mtg_landing_craft } add_to_variable = { ms98_mil_research_slots = 1 } }
+		if = { limit = { is_researching_technology = mtg_tank_landing_craft } add_to_variable = { ms98_mil_research_slots = 1 } }
+		if = { limit = { is_researching_technology = sp_multi_product_supply_ships } add_to_variable = { ms98_mil_research_slots = 1 } }
+		if = { limit = { is_researching_technology = sp_standard_tenshioned_replenishment_alongside_method } add_to_variable = { ms98_mil_research_slots = 1 } }
+		if = { limit = { is_researching_technology = sp_improved_support_ship } add_to_variable = { ms98_mil_research_slots = 1 } }
+		if = { limit = { is_researching_technology = sp_improved_repair_ship } add_to_variable = { ms98_mil_research_slots = 1 } }
+		if = { limit = { is_researching_technology = ms98_nav_vls_universal } add_to_variable = { ms98_mil_research_slots = 1 } }
+		if = { limit = { is_researching_technology = ms98_nav_yj21_ship_hyper } add_to_variable = { ms98_mil_research_slots = 1 } }
+		if = { limit = { is_researching_technology = ms98_nav_railgun_ciws } add_to_variable = { ms98_mil_research_slots = 1 } }
+		if = { limit = { is_researching_technology = ms98_nav_supercav_torp } add_to_variable = { ms98_mil_research_slots = 1 } }
+		if = { limit = { is_researching_technology = ms98_nav_laser_ciws_2010 } add_to_variable = { ms98_mil_research_slots = 1 } }
+	}
+	else = {
+		if = { limit = { is_researching_technology = early_destroyer } add_to_variable = { ms98_mil_research_slots = 1 } }
+		if = { limit = { is_researching_technology = basic_destroyer } add_to_variable = { ms98_mil_research_slots = 1 } }
+		if = { limit = { is_researching_technology = improved_destroyer } add_to_variable = { ms98_mil_research_slots = 1 } }
+		if = { limit = { is_researching_technology = advanced_destroyer } add_to_variable = { ms98_mil_research_slots = 1 } }
+		if = { limit = { is_researching_technology = early_light_cruiser } add_to_variable = { ms98_mil_research_slots = 1 } }
+		if = { limit = { is_researching_technology = basic_light_cruiser } add_to_variable = { ms98_mil_research_slots = 1 } }
+		if = { limit = { is_researching_technology = improved_light_cruiser } add_to_variable = { ms98_mil_research_slots = 1 } }
+		if = { limit = { is_researching_technology = advanced_light_cruiser } add_to_variable = { ms98_mil_research_slots = 1 } }
+		if = { limit = { is_researching_technology = early_heavy_cruiser } add_to_variable = { ms98_mil_research_slots = 1 } }
+		if = { limit = { is_researching_technology = basic_heavy_cruiser } add_to_variable = { ms98_mil_research_slots = 1 } }
+		if = { limit = { is_researching_technology = improved_heavy_cruiser } add_to_variable = { ms98_mil_research_slots = 1 } }
+		if = { limit = { is_researching_technology = advanced_heavy_cruiser } add_to_variable = { ms98_mil_research_slots = 1 } }
+		if = { limit = { is_researching_technology = early_battlecruiser } add_to_variable = { ms98_mil_research_slots = 1 } }
+		if = { limit = { is_researching_technology = basic_battlecruiser } add_to_variable = { ms98_mil_research_slots = 1 } }
+		if = { limit = { is_researching_technology = early_battleship } add_to_variable = { ms98_mil_research_slots = 1 } }
+		if = { limit = { is_researching_technology = basic_battleship } add_to_variable = { ms98_mil_research_slots = 1 } }
+		if = { limit = { is_researching_technology = improved_battleship } add_to_variable = { ms98_mil_research_slots = 1 } }
+		if = { limit = { is_researching_technology = advanced_battleship } add_to_variable = { ms98_mil_research_slots = 1 } }
+		if = { limit = { is_researching_technology = heavy_battleship2 } add_to_variable = { ms98_mil_research_slots = 1 } }
+		if = { limit = { is_researching_technology = transport } add_to_variable = { ms98_mil_research_slots = 1 } }
+		if = { limit = { is_researching_technology = landing_craft } add_to_variable = { ms98_mil_research_slots = 1 } }
+		if = { limit = { is_researching_technology = tank_landing_craft } add_to_variable = { ms98_mil_research_slots = 1 } }
+		if = { limit = { is_researching_technology = early_carrier } add_to_variable = { ms98_mil_research_slots = 1 } }
+		if = { limit = { is_researching_technology = basic_carrier } add_to_variable = { ms98_mil_research_slots = 1 } }
+		if = { limit = { is_researching_technology = improved_carrier } add_to_variable = { ms98_mil_research_slots = 1 } }
+		if = { limit = { is_researching_technology = advanced_carrier } add_to_variable = { ms98_mil_research_slots = 1 } }
+		if = { limit = { is_researching_technology = early_submarine } add_to_variable = { ms98_mil_research_slots = 1 } }
+		if = { limit = { is_researching_technology = basic_submarine } add_to_variable = { ms98_mil_research_slots = 1 } }
+		if = { limit = { is_researching_technology = improved_submarine } add_to_variable = { ms98_mil_research_slots = 1 } }
+		if = { limit = { is_researching_technology = advanced_submarine } add_to_variable = { ms98_mil_research_slots = 1 } }
+	}
+}

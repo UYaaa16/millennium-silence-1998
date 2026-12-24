@@ -1,0 +1,26 @@
+### 1998.01.01 EST 陆军常备部队与武器储备（按1998年爱沙尼亚国防军现役约4.5k地面兵力实装） ###
+
+division_template = {
+	name = "爱沙尼亚步兵营"
+	division_names_group = MS98_GEN_INF_01
+	regiments = {
+		infantry = { x = 0 y = 0 }
+	}
+	support = {
+		recon = { x = 0 y = 0 }
+	}
+}
+
+units = {
+	division = { name = "独立近卫与卡莱夫营（塔林）" location = 3152 division_template = "爱沙尼亚步兵营" start_experience_factor = 0.42 }
+	division = { name = "库佩尔亚诺夫步兵营（塔尔图/沃鲁）" location = 9221 division_template = "爱沙尼亚步兵营" start_experience_factor = 0.42 }
+	division = { name = "维鲁步兵营（纳尔瓦/约赫维）" location = 4640 division_template = "爱沙尼亚步兵营" start_experience_factor = 0.40 }
+}
+
+instant_effect = {
+	add_equipment_to_stockpile = { type = infantry_equipment_0 amount = 150 producer = EST }
+	add_equipment_to_stockpile = { type = support_equipment_1 amount = 40 producer = EST }
+	### 1998 开局军工生产线（2座军工厂） ###
+	add_equipment_production = { equipment = { type = infantry_equipment_0 creator = "EST" } requested_factories = 1 progress = 0.50 efficiency = 60 }
+	add_equipment_production = { equipment = { type = support_equipment_1 creator = "EST" } requested_factories = 1 progress = 0.50 efficiency = 60 }
+}

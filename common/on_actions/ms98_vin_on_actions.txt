@@ -21,15 +21,22 @@ on_actions = {
 
 	on_daily_VIN = {
 		effect = {
-			# 全频带战争前夜（北约第六波东扩或全频带第二幕开启）动态展开越南战时二阶段国策树
+			# 全频带战争前夜（北约第六波东扩、第二幕开启或全频带战争爆发，且非「中美对决」模式）动态展开越南战时二阶段国策树
 			if = {
 				limit = {
+					NOT = { has_global_flag = ms98_multiplayer_mode_enabled }
+					NOT = { has_country_flag = ms98_vin_war_branch_unlocked }
+					NOT = { has_global_flag = ms98_war1_ended }
 					OR = {
 						has_global_flag = ms98_nato_wave6_fired
 						has_global_flag = ms98_fsbj_act2_started
+						has_global_flag = ms98_fsbj_war_started
+						AND = {
+							country_exists = USA
+							country_exists = PRC
+							USA = { has_war_with = PRC }
+						}
 					}
-					NOT = { has_country_flag = ms98_vin_war_branch_unlocked }
-					NOT = { has_global_flag = ms98_war1_ended }
 				}
 				set_country_flag = ms98_vin_war_branch_unlocked
 				mark_focus_tree_layout_dirty = yes

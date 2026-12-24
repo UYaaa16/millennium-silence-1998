@@ -1,0 +1,104 @@
+### 1998.01.01 PRU 陆军常备部队与武器储备（按1998年秘鲁陆军现役约84k地面兵力实装） ###
+
+division_template = {
+	name = "秘鲁装甲师"
+	division_names_group = MS98_GEN_ARM_01
+	regiments = {
+		medium_armor = { x = 0 y = 0 }
+		medium_armor = { x = 0 y = 1 }
+		medium_armor = { x = 0 y = 2 }
+		mechanized = { x = 1 y = 0 }
+		mechanized = { x = 1 y = 1 }
+		mechanized = { x = 1 y = 2 }
+	}
+	regimental_support = {
+		artillery_brigade = { x = 0 y = 0 }
+	}
+	support = {
+		engineer = { x = 0 y = 0 }
+		recon = { x = 0 y = 1 }
+		anti_air = { x = 0 y = 2 }
+	}
+}
+
+division_template = {
+	name = "秘鲁步兵师"
+	division_names_group = MS98_GEN_INF_01
+	regiments = {
+		infantry = { x = 0 y = 0 }
+		infantry = { x = 0 y = 1 }
+		infantry = { x = 0 y = 2 }
+		infantry = { x = 1 y = 0 }
+		infantry = { x = 1 y = 1 }
+		infantry = { x = 1 y = 2 }
+		infantry = { x = 2 y = 0 }
+		infantry = { x = 2 y = 1 }
+	}
+	regimental_support = {
+		artillery_brigade = { x = 0 y = 0 }
+		artillery = { x = 1 y = 0 }
+	}
+	support = {
+		engineer = { x = 0 y = 0 }
+		recon = { x = 0 y = 1 }
+	}
+}
+
+division_template = {
+	name = "秘鲁山地师"
+	division_names_group = MS98_GEN_MNT_01
+	regiments = {
+		mountaineers = { x = 0 y = 0 }
+		mountaineers = { x = 0 y = 1 }
+		mountaineers = { x = 0 y = 2 }
+		mountaineers = { x = 1 y = 0 }
+		mountaineers = { x = 1 y = 1 }
+		mountaineers = { x = 1 y = 2 }
+	}
+	regimental_support = {
+		artillery_brigade = { x = 0 y = 0 }
+	}
+	support = {
+		engineer = { x = 0 y = 0 }
+		recon = { x = 0 y = 1 }
+	}
+}
+
+division_template = {
+	name = "秘鲁空降旅"
+	division_names_group = MS98_GEN_PAR_01
+	regiments = {
+		paratrooper = { x = 0 y = 0 }
+		paratrooper = { x = 0 y = 1 }
+		paratrooper = { x = 0 y = 2 }
+	}
+	support = {
+		engineer = { x = 0 y = 0 }
+		recon = { x = 0 y = 1 }
+	}
+}
+
+units = {
+	division = { name = "第18装甲师（利马）" location = 12997 division_template = "秘鲁装甲师" start_experience_factor = 0.44 }
+	division = { name = "第9装甲师（皮乌拉/通贝斯）" location = 2156 division_template = "秘鲁装甲师" start_experience_factor = 0.46 }
+	division = { name = "第3装甲旅（塔克纳）" location = 13086 division_template = "秘鲁装甲师" start_experience_factor = 0.44 }
+	division = { name = "第1骑兵师（皮乌拉）" location = 2162 division_template = "秘鲁步兵师" start_experience_factor = 0.44 }
+	division = { name = "第2步兵师（利马）" location = 12997 division_template = "秘鲁步兵师" start_experience_factor = 0.42 }
+	division = { name = "第3步兵师（阿雷基帕）" location = 2210 division_template = "秘鲁步兵师" start_experience_factor = 0.42 }
+	division = { name = "第4山地师（普诺）" location = 13286 division_template = "秘鲁山地师" start_experience_factor = 0.44 }
+	division = { name = "第5丛林师（洛雷托/尤里马瓜斯）" location = 10970 division_template = "秘鲁步兵师" start_experience_factor = 0.44 }
+	division = { name = "第33步兵师（库斯科）" location = 5166 division_template = "秘鲁山地师" start_experience_factor = 0.42 }
+	division = { name = "第1空降旅（利马）" location = 12997 division_template = "秘鲁空降旅" start_experience_factor = 0.48 }
+}
+
+instant_effect = {
+	add_equipment_to_stockpile = { type = infantry_equipment_0 amount = 2010 producer = PRU }
+	add_equipment_to_stockpile = { type = support_equipment_1 amount = 120 producer = PRU }
+	add_equipment_to_stockpile = { type = artillery_equipment_1 amount = 60 producer = PRU }
+	add_equipment_to_stockpile = { type = anti_air_equipment_1 amount = 20 producer = PRU }
+	add_equipment_to_stockpile = { type = mechanized_equipment_1 amount = 430 producer = PRU }
+	if = { limit = { has_dlc = "No Step Back" } add_equipment_to_stockpile = { type = medium_tank_chassis_1 variant_name = "T-72B 主战坦克" amount = 370 producer = SOV } }
+	else = { add_equipment_to_stockpile = { type = medium_tank_equipment_1 amount = 370 producer = SOV } }
+	### 1998 开局军工生产线（1座军工厂） ###
+	add_equipment_production = { equipment = { type = infantry_equipment_0 creator = "PRU" } requested_factories = 1 progress = 0.50 efficiency = 60 }
+}

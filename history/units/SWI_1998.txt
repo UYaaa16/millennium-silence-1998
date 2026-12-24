@@ -1,0 +1,83 @@
+### 1998.01.01 SWI 陆军常备部队与武器储备（按1998年瑞士联邦军队(Armee 95)常备教导与快反约34k地面兵力实装） ###
+
+division_template = {
+	name = "瑞士装甲旅"
+	division_names_group = MS98_GEN_ARM_01
+	regiments = {
+		medium_armor = { x = 0 y = 0 }
+		medium_armor = { x = 0 y = 1 }
+		mechanized = { x = 1 y = 0 }
+		mechanized = { x = 1 y = 1 }
+		mechanized = { x = 1 y = 2 }
+	}
+	regimental_support = {
+		artillery_brigade = { x = 1 y = 0 }
+	}
+	support = {
+		engineer = { x = 0 y = 0 }
+		recon = { x = 0 y = 1 }
+		anti_air = { x = 0 y = 2 }
+	}
+}
+
+division_template = {
+	name = "瑞士野战旅"
+	division_names_group = MS98_GEN_MOT_01
+	regiments = {
+		motorized = { x = 0 y = 0 }
+		motorized = { x = 0 y = 1 }
+		motorized = { x = 1 y = 0 }
+		motorized = { x = 1 y = 1 }
+	}
+	regimental_support = {
+		artillery_brigade = { x = 0 y = 0 }
+		artillery = { x = 1 y = 0 }
+	}
+	support = {
+		engineer = { x = 0 y = 0 }
+		recon = { x = 0 y = 1 }
+	}
+}
+
+division_template = {
+	name = "瑞士山地旅"
+	division_names_group = MS98_GEN_MNT_01
+	regiments = {
+		mountaineers = { x = 0 y = 0 }
+		mountaineers = { x = 0 y = 1 }
+		mountaineers = { x = 1 y = 0 }
+		mountaineers = { x = 1 y = 1 }
+	}
+	regimental_support = {
+		artillery_brigade = { x = 0 y = 0 }
+		artillery = { x = 1 y = 0 }
+	}
+	support = {
+		engineer = { x = 0 y = 0 }
+		recon = { x = 0 y = 1 }
+	}
+}
+
+units = {
+	division = { name = "第1装甲旅（伯尔尼/图恩）" location = 9620 division_template = "瑞士装甲旅" start_experience_factor = 0.48 }
+	division = { name = "第11装甲旅（苏黎世）" location = 663 division_template = "瑞士装甲旅" start_experience_factor = 0.48 }
+	division = { name = "第1野战军旅（日内瓦）" location = 6666 division_template = "瑞士野战旅" start_experience_factor = 0.45 }
+	division = { name = "第4野战军旅（巴塞尔）" location = 9638 division_template = "瑞士野战旅" start_experience_factor = 0.45 }
+	division = { name = "第12山地旅（格劳宾登/库尔）" location = 658 division_template = "瑞士山地旅" start_experience_factor = 0.48 }
+	division = { name = "第9山地旅（圣哥达/提契诺）" location = 9600 division_template = "瑞士山地旅" start_experience_factor = 0.48 }
+}
+
+instant_effect = {
+	add_equipment_to_stockpile = { type = infantry_equipment_0 amount = 850 producer = SWI }
+	add_equipment_to_stockpile = { type = support_equipment_1 amount = 80 producer = SWI }
+	add_equipment_to_stockpile = { type = artillery_equipment_1 amount = 40 producer = SWI }
+	add_equipment_to_stockpile = { type = motorized_equipment_1 amount = 90 producer = SWI }
+	add_equipment_to_stockpile = { type = anti_air_equipment_1 amount = 20 producer = SWI }
+	add_equipment_to_stockpile = { type = mechanized_equipment_1 amount = 290 producer = SWI }
+	if = { limit = { has_dlc = "No Step Back" } add_equipment_to_stockpile = { type = medium_tank_chassis_1 variant_name = "豹 2A4 主战坦克" amount = 170 producer = GER } }
+	else = { add_equipment_to_stockpile = { type = medium_tank_equipment_1 amount = 170 producer = GER } }
+	### 1998 开局军工生产线（3座军工厂） ###
+	add_equipment_production = { equipment = { type = infantry_equipment_0 creator = "SWI" } requested_factories = 1 progress = 0.50 efficiency = 60 }
+	add_equipment_production = { equipment = { type = support_equipment_1 creator = "SWI" } requested_factories = 1 progress = 0.50 efficiency = 60 }
+	add_equipment_production = { equipment = { type = artillery_equipment_1 creator = "SWI" } requested_factories = 1 progress = 0.50 efficiency = 60 }
+}

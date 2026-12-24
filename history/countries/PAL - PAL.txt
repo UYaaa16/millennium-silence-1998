@@ -36,6 +36,11 @@ set_popularities = {
 
 recruit_character = ms98_PAL_yasser_arafat
 
+# 1998 Historical Military Commanders (Task 6)
+recruit_character = ms98_gen_PAL_nasr_yousef
+# END 1998 Historical Military Commanders
+
+
 # === MS98 1998 ASIA OOB & VARIANTS START ===
 oob = "PAL_1998"
 set_technology = {
@@ -74,7 +79,32 @@ set_technology = {
 	ms98_pla_mod_interwar_antiair_or_interwar_antitank = 1
 	ms98_pla_mod_gwtank_chassis = 1
 }
-add_equipment_to_stockpile = { type = infantry_equipment_2 amount = 800 producer = PAL }
+add_equipment_to_stockpile = { type = infantry_equipment_0 amount = 800 producer = PAL }
 add_equipment_to_stockpile = { type = artillery_equipment_2 amount = 48 producer = PAL }
 add_equipment_to_stockpile = { type = support_equipment_1 amount = 80 producer = PAL }
 # === MS98 1998 ASIA OOB & VARIANTS END ===
+
+# 1998 Air Force OOB & Variants (Task 7)
+if = {
+	limit = { has_dlc = "By Blood Alone" }
+	set_air_oob = "PAL_1998_air_bba"
+	set_technology = {
+		iw_small_airframe = 1
+		engines_1 = 1
+		aa_lmg = 1
+		early_bombs = 1
+		survivability_studies = 1
+		ms98_air_p1_var_sweep = 1
+		aircraft_construction = 1
+		bba_early_transport_plane = 1
+	}
+}
+if = {
+	limit = { NOT = { has_dlc = "By Blood Alone" } }
+	set_air_oob = "PAL_1998_air_legacy"
+	set_technology = {
+		early_fighter = 1
+		early_transport_plane = 1
+	}
+}
+# END 1998 Air Force OOB & Variants

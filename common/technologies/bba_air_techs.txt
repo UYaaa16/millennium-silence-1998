@@ -1221,6 +1221,7 @@ technologies = {
 			research_cost_coeff = 1
 		}
 		category_fighter = { air_attack = 0.06 }
+		category_cas = { air_ground_attack = 0.04 }
 		research_cost = 1.5
 		start_year = 2004
 		folder = {
@@ -1246,7 +1247,12 @@ technologies = {
 		enable_equipment_modules = {
 			ms98_autocannon_3
 		}
+		path = {
+			leads_to_tech = ms98_air_prog_ammo_cas
+			research_cost_coeff = 1
+		}
 		category_fighter = { air_attack = 0.08 }
+		category_cas = { air_ground_attack = 0.04 }
 		on_research_complete = {
 			hidden_effect = { ms98_sync_faction_weapon_modules = yes }
 		}
@@ -1266,6 +1272,76 @@ technologies = {
 			cat_air_guns
 			mio_cat_all_light_fighter_and_modules
 			mio_cat_all_cas_and_modules
+			mio_cat_all_medium_aircraft_and_modules
+		}
+		ai_will_do = { factor = 3 }
+	}
+
+	ms98_air_prog_ammo_cas = {
+		enable_equipment_modules = {
+			ms98_guided_rocket_pod
+		}
+		path = {
+			leads_to_tech = ms98_air_hel_weapon
+			research_cost_coeff = 1
+		}
+		category_cas = { air_ground_attack = 0.05 }
+		category_fighter = { air_attack = 0.05 }
+		on_research_complete = {
+			custom_effect_tooltip = ms98_mod_unlock_ms98_air_prog_ammo_cas_tt
+			hidden_effect = { ms98_sync_faction_weapon_modules = yes }
+		}
+		research_cost = 1.5
+		start_year = 2014
+		folder = {
+			name = bba_air_techs_folder
+			position = { x = 0 y = 12 }
+		}
+		folder = {
+			name = prc_bba_air_techs_folder
+			position = { x = 0 y = 12 }
+		}
+		categories = {
+			air_equipment
+			plane_modules_tech
+			cat_air_guns
+			cat_air_bombs
+			mio_cat_all_cas_and_modules
+			mio_cat_all_light_fighter_and_modules
+			mio_cat_all_medium_aircraft_and_modules
+		}
+		ai_will_do = { factor = 3 }
+	}
+
+	ms98_air_hel_weapon = {
+		enable_equipment_modules = {
+			ms98_airborne_laser_gun
+		}
+		category_fighter = {
+			air_attack = 0.08
+			air_defence = 0.06
+		}
+		category_heavy_fighter = { air_defence = 0.06 }
+		on_research_complete = {
+			custom_effect_tooltip = ms98_mod_unlock_ms98_air_hel_weapon_tt
+			hidden_effect = { ms98_sync_faction_weapon_modules = yes }
+		}
+		research_cost = 1.5
+		start_year = 2020
+		folder = {
+			name = bba_air_techs_folder
+			position = { x = 0 y = 16 }
+		}
+		folder = {
+			name = prc_bba_air_techs_folder
+			position = { x = 0 y = 16 }
+		}
+		categories = {
+			air_equipment
+			plane_modules_tech
+			cat_air_guns
+			electronics
+			mio_cat_all_light_fighter_and_modules
 			mio_cat_all_medium_aircraft_and_modules
 		}
 		ai_will_do = { factor = 3 }
@@ -1343,7 +1419,6 @@ technologies = {
 	aa_cannon_2 = {
 		enable_equipment_modules = {
 			large_aircraft_cannon_1x
-			large_aircraft_cannon_2x
 		}
 		path = {
 			leads_to_tech = ms98_air_ultra_bvr
@@ -1376,6 +1451,9 @@ technologies = {
 	}
 
 	ms98_air_ultra_bvr = {
+		enable_equipment_modules = {
+			large_aircraft_cannon_2x
+		}
 		path = {
 			leads_to_tech = ms98_air_pl16_aam
 			research_cost_coeff = 1
@@ -1383,6 +1461,10 @@ technologies = {
 		air_superiority_detect_factor = 0.10
 		category_fighter = { air_attack = 0.10 }
 		category_heavy_fighter = { air_attack = 0.10 }
+		on_research_complete = {
+			custom_effect_tooltip = ms98_mod_unlock_ms98_air_ultra_bvr_tt
+			hidden_effect = { ms98_sync_faction_weapon_modules = yes }
+		}
 		research_cost = 1.5
 		start_year = 2014
 		folder = {
@@ -1408,6 +1490,10 @@ technologies = {
 		}
 		category_fighter = { air_attack = 0.08 }
 		category_heavy_fighter = { air_attack = 0.08 }
+		on_research_complete = {
+			custom_effect_tooltip = ms98_mod_unlock_ms98_air_pl16_aam_tt
+			hidden_effect = { ms98_sync_faction_weapon_modules = yes }
+		}
 		research_cost = 1.5
 		start_year = 2020
 		folder = {
@@ -1432,6 +1518,7 @@ technologies = {
 	early_bombs = {
 		enable_equipment_modules = {
 			bomb_locks
+			rocket_rails
 			small_bomb_bay
 			medium_bomb_bay
 			heavy_bomb_locks
@@ -1472,6 +1559,7 @@ technologies = {
 
 	heavy_bombs = {
 		enable_equipment_modules = {
+			tank_buster_1
 			large_bomb_bay
 			torpedo_mounting_2
 		}
@@ -1512,14 +1600,16 @@ technologies = {
 	armor_piercing_bombs = {
 		enable_equipment_modules = {
 			armor_piercing_bomb_locks
+			tank_buster_2
 			torpedo_mounting_3
 		}
 		path = {
-			leads_to_tech = ms98_air_hypersonic_missile
+			leads_to_tech = ms98_air_sdb_glide
 			research_cost_coeff = 1
 		}
 		category_cas = { air_ground_attack = 0.06 }
 		on_research_complete = {
+			custom_effect_tooltip = ms98_mod_unlock_armor_piercing_bombs_tt
 			hidden_effect = {
 				set_technology = { air_torpedoe_3 = 1 popup = no }
 				ms98_sync_faction_weapon_modules = yes
@@ -1547,12 +1637,21 @@ technologies = {
 		ai_will_do = { factor = 3 }
 	}
 
-	ms98_air_hypersonic_missile = {
-		ground_attack_factor = 0.08
-		category_tac_bomber = { naval_strike_attack = 0.15 }
-		category_strat_bomber = {
-			naval_strike_attack = 0.18
-			air_bombing = 0.10
+	ms98_air_sdb_glide = {
+		enable_equipment_modules = {
+			ms98_sdb_glide_bay
+			ms98_sead_arm_1
+			rocket_propelled_bombs
+		}
+		path = {
+			leads_to_tech = ms98_air_mop_stormbreaker
+			research_cost_coeff = 1
+		}
+		category_cas = { air_ground_attack = 0.06 }
+		category_tac_bomber = { air_ground_attack = 0.06 }
+		on_research_complete = {
+			custom_effect_tooltip = ms98_mod_unlock_ms98_air_sdb_glide_tt
+			hidden_effect = { ms98_sync_faction_weapon_modules = yes }
 		}
 		research_cost = 1.5
 		start_year = 2008
@@ -1567,11 +1666,88 @@ technologies = {
 		categories = {
 			air_equipment
 			plane_modules_tech
+			cat_air_bombs
+			mio_cat_all_cas_and_modules
+			mio_cat_all_medium_aircraft_and_modules
+			mio_cat_all_heavy_aircraft_and_modules
+			mio_cat_all_naval_bomber_and_modules
+		}
+		ai_will_do = { factor = 3 }
+	}
+
+	ms98_air_mop_stormbreaker = {
+		enable_equipment_modules = {
+			earthshaker_bomb_release
+			ms98_smart_glide_2
+		}
+		path = {
+			leads_to_tech = ms98_air_hypersonic_missile
+			research_cost_coeff = 1
+		}
+		ground_attack_factor = 0.06
+		category_strat_bomber = { air_bombing = 0.10 }
+		on_research_complete = {
+			custom_effect_tooltip = ms98_mod_unlock_ms98_air_mop_stormbreaker_tt
+			hidden_effect = { ms98_sync_faction_weapon_modules = yes }
+		}
+		research_cost = 1.5
+		start_year = 2014
+		folder = {
+			name = bba_air_techs_folder
+			position = { x = 4 y = 12 }
+		}
+		folder = {
+			name = prc_bba_air_techs_folder
+			position = { x = 4 y = 12 }
+		}
+		categories = {
+			air_equipment
+			plane_modules_tech
+			cat_air_bombs
+			mio_cat_all_cas_and_modules
+			mio_cat_all_medium_aircraft_and_modules
+			mio_cat_all_heavy_aircraft_and_modules
+		}
+		ai_will_do = { factor = 4 }
+	}
+
+	ms98_air_hypersonic_missile = {
+		enable_equipment_modules = {
+			guided_anti_ship_missile
+			improved_rocket_propelled_bombs
+			ms98_hypersonic_agm
+		}
+		ground_attack_factor = 0.08
+		category_tac_bomber = {
+			naval_strike_attack = 0.15
+			air_ground_attack = 0.08
+		}
+		category_strat_bomber = {
+			naval_strike_attack = 0.18
+			air_bombing = 0.12
+		}
+		on_research_complete = {
+			custom_effect_tooltip = ms98_mod_unlock_ms98_air_hypersonic_missile_tt
+			hidden_effect = { ms98_sync_faction_weapon_modules = yes }
+		}
+		research_cost = 1.5
+		start_year = 2020
+		folder = {
+			name = bba_air_techs_folder
+			position = { x = 4 y = 16 }
+		}
+		folder = {
+			name = prc_bba_air_techs_folder
+			position = { x = 4 y = 16 }
+		}
+		categories = {
+			air_equipment
+			plane_modules_tech
 			naval_air
 			rocketry
 			cat_air_bombs
 		}
-		ai_will_do = { factor = 3 }
+		ai_will_do = { factor = 4 }
 	}
 
 	engines_1 = {

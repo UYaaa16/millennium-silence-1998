@@ -1,4 +1,5 @@
 capital = 307
+oob = "VEN_1998"
 
 
 set_research_slots = 3
@@ -36,6 +37,104 @@ set_popularities = {
 
 recruit_character = ms98_VEN_rafael_caldera
 
+# 1998 Historical Military Commanders (Task 6)
+recruit_character = ms98_gen_VEN_tito_rincon_bravo
+recruit_character = ms98_gen_VEN_wilfredo_guerrero_zerpa
+# END 1998 Historical Military Commanders
+
+
 complete_special_project = {
 	project = sp:sp_air_radar
 }
+
+# 1998 Air Force OOB & Variants (Task 7)
+if = {
+	limit = { has_dlc = "By Blood Alone" }
+	set_air_oob = "VEN_1998_air_bba"
+	set_technology = {
+		iw_small_airframe = 1
+		engines_1 = 1
+		aa_lmg = 1
+		early_bombs = 1
+		survivability_studies = 1
+		ms98_air_p1_var_sweep = 1
+		aircraft_construction = 1
+		bba_early_transport_plane = 1
+	}
+	create_equipment_variant = {
+		name = "F-16A 战隼"
+		type = small_plane_airframe_0
+		allow_without_tech = yes
+		modules = {
+			fixed_main_weapon_slot = aircraft_cannon_1_2x
+			fixed_auxiliary_weapon_slot_1 = heavy_mg_2x
+			engine_type_slot = engine_1_1x
+			special_type_slot_1 = drop_tanks
+			special_type_slot_2 = radio_navigation_1
+			aerodynamics_type_slot = ms98_aero_variable_sweep
+		}
+	}
+	create_equipment_variant = {
+		name = "Mirage 50EV"
+		type = small_plane_airframe_0
+		allow_without_tech = yes
+		modules = {
+			fixed_main_weapon_slot = aircraft_cannon_1_2x
+			fixed_auxiliary_weapon_slot_1 = heavy_mg_2x
+			engine_type_slot = engine_1_1x
+			special_type_slot_1 = drop_tanks
+			special_type_slot_2 = radio_navigation_1
+			aerodynamics_type_slot = ms98_aero_variable_sweep
+		}
+	}
+	create_equipment_variant = {
+		name = "CF-5A Freedom Fighter"
+		type = small_plane_airframe_0
+		allow_without_tech = yes
+		modules = {
+			fixed_main_weapon_slot = aircraft_cannon_1_2x
+			fixed_auxiliary_weapon_slot_1 = heavy_mg_2x
+			engine_type_slot = engine_1_1x
+			special_type_slot_1 = drop_tanks
+			special_type_slot_2 = radio_navigation_1
+			aerodynamics_type_slot = ms98_aero_variable_sweep
+		}
+	}
+	create_equipment_variant = {
+		name = "OV-10E Bronco"
+		type = small_plane_cas_airframe_0
+		allow_without_tech = yes
+		modules = {
+			fixed_main_weapon_slot = bomb_locks
+			fixed_auxiliary_weapon_slot_1 = rocket_rails
+			engine_type_slot = engine_1_1x
+			special_type_slot_1 = armor_plate_small
+			special_type_slot_2 = self_sealing_fuel_tanks_small
+			aerodynamics_type_slot = ms98_aero_variable_sweep
+		}
+	}
+	create_equipment_variant = {
+		name = "EMB-312 Tucano"
+		type = small_plane_cas_airframe_0
+		allow_without_tech = yes
+		modules = {
+			fixed_main_weapon_slot = bomb_locks
+			fixed_auxiliary_weapon_slot_1 = rocket_rails
+			engine_type_slot = engine_1_1x
+			special_type_slot_1 = armor_plate_small
+			special_type_slot_2 = self_sealing_fuel_tanks_small
+			aerodynamics_type_slot = ms98_aero_variable_sweep
+		}
+	}
+}
+if = {
+	limit = { NOT = { has_dlc = "By Blood Alone" } }
+	set_air_oob = "VEN_1998_air_legacy"
+	set_technology = {
+		early_fighter = 1
+		CAS1 = 1
+		fighter1 = 1
+		early_transport_plane = 1
+	}
+}
+# END 1998 Air Force OOB & Variants

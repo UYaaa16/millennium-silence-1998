@@ -1,4 +1,5 @@
 capital = 781
+oob = "NGR_1998"
 
 
 set_research_slots = 3
@@ -37,6 +38,36 @@ set_popularities = {
 
 recruit_character = ms98_NGR_ibrahim_bare_mainassara
 
+# 1998 Historical Military Commanders (Task 6)
+recruit_character = ms98_gen_NGR_moussa_moumouni_djermakoye
+# END 1998 Historical Military Commanders
+
+
 complete_special_project = {
 	project = sp:sp_air_radar
 }
+
+# 1998 Air Force OOB & Variants (Task 7)
+if = {
+	limit = { has_dlc = "By Blood Alone" }
+	set_air_oob = "NGR_1998_air_bba"
+	set_technology = {
+		iw_small_airframe = 1
+		engines_1 = 1
+		aa_lmg = 1
+		early_bombs = 1
+		survivability_studies = 1
+		ms98_air_p1_var_sweep = 1
+		aircraft_construction = 1
+		bba_early_transport_plane = 1
+	}
+}
+if = {
+	limit = { NOT = { has_dlc = "By Blood Alone" } }
+	set_air_oob = "NGR_1998_air_legacy"
+	set_technology = {
+		early_fighter = 1
+		early_transport_plane = 1
+	}
+}
+# END 1998 Air Force OOB & Variants

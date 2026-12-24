@@ -45,12 +45,18 @@ on_actions = {
 		}
 	}
 
-	# 仅针对玩家每日刷新金融建筑全国计数与距上限余量（供建造界面实时显示）
+	# 仅针对玩家每日刷新金融建筑计数、在产军工数与军事科研开支（供经济与建造界面实时显示）
 	on_daily = {
 		effect = {
 			if = {
 				limit = { is_ai = no }
-				ms98_refresh_econ_building_counts = yes
+				if = {
+					limit = { has_country_flag = ms98_econ_initialized }
+					ms98_econ_recalculate = yes
+				}
+				else = {
+					ms98_refresh_econ_building_counts = yes
+				}
 			}
 		}
 	}

@@ -398,7 +398,7 @@ focus_tree = {
 			create_faction = ms98_hispanidad_order
 			add_state_claim = 118
 			if = {
-				limit = {
+				limit = { ms98_may_open_war = yes
 					country_exists = ENG
 					NOT = { is_in_faction_with = ENG }
 					NOT = { is_subject_of = ENG }
@@ -434,11 +434,11 @@ focus_tree = {
 			add_state_claim = 180
 			add_state_claim = 181
 			if = {
-				limit = { POR = { exists = yes NOT = { is_in_faction_with = SPR } } }
+				limit = { ms98_may_open_war = yes POR = { exists = yes NOT = { is_in_faction_with = SPR } } }
 				create_wargoal = { type = annex_everything target = POR }
 			}
 			if = {
-				limit = {
+				limit = { ms98_may_open_war = yes
 					country_exists = MOR
 					NOT = { is_in_faction_with = MOR }
 					NOT = { is_subject_of = MOR }
@@ -584,11 +584,11 @@ focus_tree = {
 		completion_reward = {
 			add_state_claim = 112
 			if = {
-				limit = { POR = { exists = yes NOT = { is_in_faction_with = SPR } } }
+				limit = { ms98_may_open_war = yes POR = { exists = yes NOT = { is_in_faction_with = SPR } } }
 				create_wargoal = { type = annex_everything target = POR }
 			}
 			if = {
-				limit = {
+				limit = { ms98_may_open_war = yes
 					country_exists = MOR
 					NOT = { is_in_faction_with = MOR }
 					NOT = { is_subject_of = MOR }
@@ -597,7 +597,7 @@ focus_tree = {
 				create_wargoal = { type = annex_everything target = MOR }
 			}
 			if = {
-				limit = {
+				limit = { ms98_may_open_war = yes
 					country_exists = ALG
 					NOT = { is_in_faction_with = ALG }
 					NOT = { is_subject_of = ALG }
@@ -687,7 +687,7 @@ focus_tree = {
 			add_war_support = 0.05
 			add_command_power = 35
 			if = {
-				limit = {
+				limit = { ms98_may_open_war = yes
 					country_exists = FRA
 					NOT = { is_in_faction_with = FRA }
 					NOT = { is_subject_of = FRA }
@@ -696,7 +696,7 @@ focus_tree = {
 				create_wargoal = { type = annex_everything target = FRA }
 			}
 			if = {
-				limit = {
+				limit = { ms98_may_open_war = yes
 					country_exists = ITA
 					NOT = { is_in_faction_with = ITA }
 					NOT = { is_subject_of = ITA }
@@ -705,7 +705,7 @@ focus_tree = {
 				create_wargoal = { type = annex_everything target = ITA }
 			}
 			if = {
-				limit = {
+				limit = { ms98_may_open_war = yes
 					country_exists = TUN
 					NOT = { is_in_faction_with = TUN }
 					NOT = { is_subject_of = TUN }
@@ -1052,8 +1052,8 @@ focus_tree = {
 			add_ideas = ms98_spr_exp_army_doctrine_idea
 			add_doctrine_cost_reduction = { name = SPR_ms98_exp_legion_brilat_rapid cost_reduction = 0.5 uses = 2 category = land_doctrine }
 			army_experience = 35
-			if = { limit = { NOT = { has_template = "Iberian Legion Rapid Reaction Brigade" } } division_template = { name = "Iberian Legion Rapid Reaction Brigade" regiments = { motorized = { x = 0 y = 0 } motorized = { x = 0 y = 1 } motorized = { x = 0 y = 2 } motorized = { x = 1 y = 0 } motorized = { x = 1 y = 1 } motorized = { x = 1 y = 2 } artillery_brigade = { x = 2 y = 0 } artillery_brigade = { x = 2 y = 1 } } support = { engineer = { x = 0 y = 0 } recon = { x = 0 y = 1 } signal_company = { x = 0 y = 2 } } } }
-			capital_scope = { create_unit = { division = "name = \"1st Legion Assault Brigade\" division_template = \"Iberian Legion Rapid Reaction Brigade\" start_experience_factor = 0.65 start_equipment_factor = 1.0" owner = SPR } create_unit = { division = "name = \"Castile Amphibious Rapid Reaction Brigade\" division_template = \"Iberian Legion Rapid Reaction Brigade\" start_experience_factor = 0.65 start_equipment_factor = 1.0" owner = SPR } }
+			if = { limit = { NOT = { has_template = "伊比利亚军团快反旅" } } division_template = { name = "伊比利亚军团快反旅" regiments = { motorized = { x = 0 y = 0 } motorized = { x = 0 y = 1 } motorized = { x = 0 y = 2 } motorized = { x = 1 y = 0 } motorized = { x = 1 y = 1 } motorized = { x = 1 y = 2 } } regimental_support = { artillery_brigade = { x = 0 y = 0 } artillery_brigade = { x = 1 y = 0 } } support = { engineer = { x = 0 y = 0 } recon = { x = 0 y = 1 } signal_company = { x = 0 y = 2 } } } }
+			capital_scope = { create_unit = { division = "name = \"外籍军团第一突击旅\" division_template = \"伊比利亚军团快反旅\" start_experience_factor = 0.65 start_equipment_factor = 1.0" owner = SPR } create_unit = { division = "name = \"卡斯蒂利亚两栖快反旅\" division_template = \"伊比利亚军团快反旅\" start_experience_factor = 0.65 start_equipment_factor = 1.0" owner = SPR } }
 			add_ideas = ms98_spr_doc_legion_idea
 		}
 	}

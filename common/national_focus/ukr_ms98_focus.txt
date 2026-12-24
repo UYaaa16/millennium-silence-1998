@@ -340,7 +340,7 @@ focus_tree = {
 			add_ideas = ms98_ukr_euro_atlantic_shield_idea
 			add_stability = 0.08
 			if = {
-				limit = {
+				limit = { ms98_may_open_war = yes
 					country_exists = HUN
 					NOT = { is_in_faction_with = HUN }
 					NOT = { is_subject_of = HUN }
@@ -349,7 +349,7 @@ focus_tree = {
 				create_wargoal = { type = annex_everything target = HUN }
 			}
 			if = {
-				limit = {
+				limit = { ms98_may_open_war = yes
 					country_exists = SLO
 					NOT = { is_in_faction_with = SLO }
 					NOT = { is_subject_of = SLO }
@@ -542,7 +542,7 @@ focus_tree = {
 			create_faction = ms98_kyivan_axis
 			add_state_claim = 78
 			if = {
-				limit = { MOL = { exists = yes NOT = { is_in_faction_with = UKR } } }
+				limit = { ms98_may_open_war = yes MOL = { exists = yes NOT = { is_in_faction_with = UKR } } }
 				create_wargoal = { type = annex_everything target = MOL }
 			}
 			if = {
@@ -584,7 +584,7 @@ focus_tree = {
 			add_state_claim = 207
 			add_state_claim = 241
 			if = {
-				limit = { BLR = { exists = yes NOT = { is_in_faction_with = UKR } } }
+				limit = { ms98_may_open_war = yes BLR = { exists = yes NOT = { is_in_faction_with = UKR } } }
 				create_wargoal = { type = annex_everything target = BLR }
 			}
 		}
@@ -602,7 +602,7 @@ focus_tree = {
 			192 = { add_extra_state_shared_building_slots = 2 add_building_construction = { type = dockyard level = 2 instant_build = yes } }
 			navy_experience = 35
 			if = {
-				limit = {
+				limit = { ms98_may_open_war = yes
 					country_exists = ROM
 					NOT = { is_in_faction_with = ROM }
 					NOT = { is_subject_of = ROM }
@@ -611,7 +611,7 @@ focus_tree = {
 				create_wargoal = { type = annex_everything target = ROM }
 			}
 			if = {
-				limit = {
+				limit = { ms98_may_open_war = yes
 					country_exists = BUL
 					NOT = { is_in_faction_with = BUL }
 					NOT = { is_subject_of = BUL }
@@ -620,7 +620,7 @@ focus_tree = {
 				create_wargoal = { type = annex_everything target = BUL }
 			}
 			if = {
-				limit = {
+				limit = { ms98_may_open_war = yes
 					country_exists = TUR
 					NOT = { is_in_faction_with = TUR }
 					NOT = { is_subject_of = TUR }
@@ -690,7 +690,7 @@ focus_tree = {
 			add_war_support = 0.05
 			add_command_power = 35
 			if = {
-				limit = {
+				limit = { ms98_may_open_war = yes
 					country_exists = SOV
 					NOT = { is_in_faction_with = SOV }
 					NOT = { is_subject_of = SOV }
@@ -699,7 +699,7 @@ focus_tree = {
 				create_wargoal = { type = annex_everything target = SOV }
 			}
 			if = {
-				limit = {
+				limit = { ms98_may_open_war = yes
 					country_exists = BLR
 					NOT = { is_in_faction_with = BLR }
 					NOT = { is_subject_of = BLR }
@@ -708,7 +708,7 @@ focus_tree = {
 				create_wargoal = { type = annex_everything target = BLR }
 			}
 			if = {
-				limit = {
+				limit = { ms98_may_open_war = yes
 					country_exists = POL
 					NOT = { is_in_faction_with = POL }
 					NOT = { is_subject_of = POL }
@@ -1058,8 +1058,8 @@ focus_tree = {
 			add_ideas = ms98_ukr_exp_army_doctrine_idea
 			add_doctrine_cost_reduction = { name = UKR_ms98_exp_airmobile_rapid_corps cost_reduction = 0.5 uses = 2 category = land_doctrine }
 			army_experience = 35
-			if = { limit = { NOT = { has_template = "Dnipro Airmobile Brigade" } } division_template = { name = "Dnipro Airmobile Brigade" regiments = { motorized = { x = 0 y = 0 } motorized = { x = 0 y = 1 } motorized = { x = 0 y = 2 } motorized = { x = 1 y = 0 } motorized = { x = 1 y = 1 } motorized = { x = 1 y = 2 } artillery_brigade = { x = 2 y = 0 } artillery_brigade = { x = 2 y = 1 } } support = { engineer = { x = 0 y = 0 } recon = { x = 0 y = 1 } signal_company = { x = 0 y = 2 } } } }
-			capital_scope = { create_unit = { division = "name = \"1st Zhytomyr Air Assault Brigade\" division_template = \"Dnipro Airmobile Brigade\" start_experience_factor = 0.65 start_equipment_factor = 1.0" owner = UKR } create_unit = { division = "name = \"Lviv Rapid Reaction Brigade\" division_template = \"Dnipro Airmobile Brigade\" start_experience_factor = 0.65 start_equipment_factor = 1.0" owner = UKR } }
+			if = { limit = { NOT = { has_template = "第聂伯空中机动旅" } } division_template = { name = "第聂伯空中机动旅" regiments = { motorized = { x = 0 y = 0 } motorized = { x = 0 y = 1 } motorized = { x = 0 y = 2 } motorized = { x = 1 y = 0 } motorized = { x = 1 y = 1 } motorized = { x = 1 y = 2 } } regimental_support = { artillery_brigade = { x = 0 y = 0 } artillery_brigade = { x = 1 y = 0 } } support = { engineer = { x = 0 y = 0 } recon = { x = 0 y = 1 } signal_company = { x = 0 y = 2 } } } }
+			capital_scope = { create_unit = { division = "name = \"日托米尔空突第一旅\" division_template = \"第聂伯空中机动旅\" start_experience_factor = 0.65 start_equipment_factor = 1.0" owner = UKR } create_unit = { division = "name = \"利沃夫快速反应旅\" division_template = \"第聂伯空中机动旅\" start_experience_factor = 0.65 start_equipment_factor = 1.0" owner = UKR } }
 		}
 	}
 	focus = {

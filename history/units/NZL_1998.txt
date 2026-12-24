@@ -1,0 +1,26 @@
+### 1998.01.01 NZL 陆军常备部队与武器储备（按1998年新西兰陆军现役约4.5k地面兵力实装） ###
+
+division_template = {
+	name = "新西兰步兵营群"
+	division_names_group = MS98_GEN_INF_01
+	regiments = {
+		infantry = { x = 0 y = 0 }
+	}
+	support = {
+		engineer = { x = 0 y = 0 }
+		recon = { x = 0 y = 1 }
+	}
+}
+
+units = {
+	division = { name = "第2地面部队群（林顿/惠灵顿）" location = 1814 division_template = "新西兰步兵营群" start_experience_factor = 0.50 }
+	division = { name = "第3地面部队群（伯纳姆/克赖斯特彻奇）" location = 2197 division_template = "新西兰步兵营群" start_experience_factor = 0.50 }
+	division = { name = "新西兰皇家步兵团第1营（奥克兰）" location = 4543 division_template = "新西兰步兵营群" start_experience_factor = 0.52 }
+}
+
+instant_effect = {
+	add_equipment_to_stockpile = { type = infantry_equipment_0 amount = 150 producer = NZL }
+	add_equipment_to_stockpile = { type = support_equipment_1 amount = 40 producer = NZL }
+	### 1998 开局军工生产线（1座军工厂） ###
+	add_equipment_production = { equipment = { type = infantry_equipment_0 creator = "NZL" } requested_factories = 1 progress = 0.50 efficiency = 60 }
+}

@@ -1,0 +1,211 @@
+particle={
+	name="ms98_shot_a_file"
+	subsystem={
+		name="hit0"
+		max_amount=3
+		slave_particles=0
+		sort="depth"
+		emitter_type="point"
+		invert=no
+		trail=no
+		local_space=yes
+		billboard=yes
+		hide=no
+		texture={
+			file="gfx/particles/ms98_exp_smoke.dds"
+			x=2
+			y=2
+			shader="ParticleAlphaBlend"
+		}
+		color={
+			x=141.000
+			y=126.000
+			z=103.000
+			alpha={ 167.000,smoke2 18.000 }
+		}
+		position={
+			x=-2.400
+			y=0.150
+			z=-3.000
+		}
+		start=0.000
+		duration=0.030
+		emitter_yaw={ 0.000 0.000 }
+		emitter_pitch={ 0.000 0.000 }
+		velocity_pitch={ 76.000 12.000 }
+		velocity_yaw={ 0.000 180.000 }
+		velocity={ 3.780 1.440 }
+		life={ 0.750 0.180 }
+		emission=100.000
+		size={ 0.616,billow 0.114 }
+		rotation={ 0.000 180.000 }
+		rotation_speed={ 0.000 40.000 }
+		force=drag
+	}
+	subsystem={
+		name="hit1"
+		max_amount=3
+		slave_particles=0
+		sort="depth"
+		emitter_type="point"
+		invert=no
+		trail=no
+		local_space=yes
+		billboard=yes
+		hide=no
+		texture={
+			file="gfx/particles/ms98_exp_smoke.dds"
+			x=2
+			y=2
+			shader="ParticleAlphaBlend"
+		}
+		color={
+			x=141.000
+			y=126.000
+			z=103.000
+			alpha={ 167.000,smoke2 18.000 }
+		}
+		position={
+			x=-1.600
+			y=0.150
+			z=-3.250
+		}
+		start=0.100
+		duration=0.030
+		emitter_yaw={ 0.000 0.000 }
+		emitter_pitch={ 0.000 0.000 }
+		velocity_pitch={ 76.000 12.000 }
+		velocity_yaw={ 0.000 180.000 }
+		velocity={ 3.780 1.440 }
+		life={ 0.750 0.180 }
+		emission=100.000
+		size={ 0.616,billow 0.114 }
+		rotation={ 0.000 180.000 }
+		rotation_speed={ 0.000 40.000 }
+		force=drag
+	}
+	subsystem={
+		name="hit2"
+		max_amount=3
+		slave_particles=0
+		sort="depth"
+		emitter_type="point"
+		invert=no
+		trail=no
+		local_space=yes
+		billboard=yes
+		hide=no
+		texture={
+			file="gfx/particles/ms98_exp_smoke.dds"
+			x=2
+			y=2
+			shader="ParticleAlphaBlend"
+		}
+		color={
+			x=141.000
+			y=126.000
+			z=103.000
+			alpha={ 167.000,smoke2 18.000 }
+		}
+		position={
+			x=-0.800
+			y=0.150
+			z=-3.500
+		}
+		start=0.200
+		duration=0.030
+		emitter_yaw={ 0.000 0.000 }
+		emitter_pitch={ 0.000 0.000 }
+		velocity_pitch={ 76.000 12.000 }
+		velocity_yaw={ 0.000 180.000 }
+		velocity={ 3.780 1.440 }
+		life={ 0.750 0.180 }
+		emission=100.000
+		size={ 0.616,billow 0.114 }
+		rotation={ 0.000 180.000 }
+		rotation_speed={ 0.000 40.000 }
+		force=drag
+	}
+	subsystem={
+		name="hit3"
+		max_amount=3
+		slave_particles=0
+		sort="depth"
+		emitter_type="point"
+		invert=no
+		trail=no
+		local_space=yes
+		billboard=yes
+		hide=no
+		texture={
+			file="gfx/particles/ms98_exp_smoke.dds"
+			x=2
+			y=2
+			shader="ParticleAlphaBlend"
+		}
+		color={
+			x=141.000
+			y=126.000
+			z=103.000
+			alpha={ 167.000,smoke2 18.000 }
+		}
+		position={
+			x=0.000
+			y=0.150
+			z=-3.750
+		}
+		start=0.300
+		duration=0.030
+		emitter_yaw={ 0.000 0.000 }
+		emitter_pitch={ 0.000 0.000 }
+		velocity_pitch={ 76.000 12.000 }
+		velocity_yaw={ 0.000 180.000 }
+		velocity={ 3.780 1.440 }
+		life={ 0.750 0.180 }
+		emission=100.000
+		size={ 0.616,billow 0.114 }
+		rotation={ 0.000 180.000 }
+		rotation_speed={ 0.000 40.000 }
+		force=drag
+	}
+	animation={
+		name="billow"
+		start=0.000
+		duration=1.000
+		repeat=no
+		minValue=0.000
+		maxValue=1.000
+		curve={
+			0.000 0.380 0.150 0.660 0.450 0.900 1.000 1.120 
+		}
+		op="MUL"
+		time="life"
+	}
+	animation={
+		name="smoke2"
+		start=0.000
+		duration=1.000
+		repeat=no
+		minValue=0.000
+		maxValue=1.000
+		curve={
+			0.000 0.000 0.050 0.900 0.140 1.000 0.450 0.620 1.000 0.000 
+		}
+		op="MUL"
+		time="life"
+	}
+	force={
+		type="friction"
+		name="drag"
+		position={
+			0.000 0.000 0.000 
+		}
+		direction={
+			0.000 0.000 0.000 
+		}
+		local_force=yes
+		yaw=0.000
+		division=16
+		amount=2.500
+	}
+}
