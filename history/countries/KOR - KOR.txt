@@ -69,25 +69,36 @@ recruit_character = ms98_KOR_socdem_leader
 # 1998 Cabinet, Theorists, Service Chiefs, High Command & Commanders
 recruit_character = ms98_KOR_kim_jong_pil
 recruit_character = ms98_KOR_park_jie_won
-recruit_character = ms98_KOR_lee_kyu_sung
 recruit_character = ms98_KOR_lee_hae_chan
+recruit_character = ms98_KOR_goh_kun
+recruit_character = ms98_KOR_yoon_jeung_hyun
+recruit_character = ms98_KOR_han_seung_soo
+recruit_character = ms98_KOR_ban_ki_moon
+recruit_character = ms98_KOR_chung_dong_young
 recruit_character = ms98_KOR_lee_joon
+recruit_character = ms98_KOR_song_young_moo
+recruit_character = ms98_KOR_kim_hong_rae
 recruit_character = ms98_KOR_cheon_yong_taek
-recruit_character = ms98_KOR_yoo_sam_nam
-recruit_character = ms98_KOR_lee_gwang_hak
-recruit_character = ms98_KOR_kim_jin_ho
-recruit_character = ms98_KOR_kim_dong_shin
+recruit_character = ms98_KOR_cho_song_tae
 recruit_character = ms98_KOR_yoon_kwang_ung
-recruit_character = ms98_KOR_lee_kap_jin
-recruit_character = ms98_KOR_jang_seong_man
-recruit_character = ms98_KOR_jung_young_moo
+recruit_character = ms98_KOR_kim_sung_man
+recruit_character = ms98_KOR_lee_han_ho
+recruit_character = ms98_KOR_lee_gye_hoon
+recruit_character = ms98_KOR_kim_dong_shin
 recruit_character = ms98_KOR_cho_young_kil
-recruit_character = ms98_KOR_kil_hyung_bo
-recruit_character = ms98_KOR_lee_soo_yong
+recruit_character = ms98_KOR_lee_nam_shin
+recruit_character = ms98_KOR_lee_sang_hee
+recruit_character = ms98_KOR_kim_myung_hwan
+recruit_character = ms98_KOR_jung_ok_keun
+recruit_character = ms98_KOR_hong_jae_ki
+recruit_character = ms98_KOR_kim_tae_young
 
 # MS98: 1998 start national spirits & exact laws
 add_ideas = {
 	ms98_afc_severe_idea
+	kor_ms98_chaebol_1_idea
+	kor_ms98_imf_0_idea
+	kor_ms98_inertia_1_idea
 	ms98_no_nuclear_world_idea
 	extensive_conscription
 	free_trade
@@ -161,6 +172,13 @@ set_technology = {
 	ms98_pla_mod_gwtank_chassis = 1
 	mechanised_infantry = 1
 	marines = 1
+	tech_field_hospital = 1
+	tech_maintenance_company = 1
+	tech_military_police = 1
+	paratroopers = 1
+	rocket_artillery = 1
+	ms98_art_spg_gun_1 = 1
+	ms98_art_h1_manpads1 = 1
 }
 if = {
 	limit = { has_dlc = "No Step Back" }
@@ -195,6 +213,24 @@ if = {
 		}
 	}
 	create_equipment_variant = {
+		name = "K55 155mm 自行榴弹炮"
+		type = medium_tank_artillery_chassis_1
+		parent_version = 0
+		allow_without_tech = yes
+		modules = {
+			turret_type_slot = tank_medium_three_man_tank_turret
+			main_armament_slot = tank_close_support_gun
+			suspension_type_slot = tank_torsion_bar_suspension
+			armor_type_slot = tank_welded_armor
+			engine_type_slot = tank_diesel_engine
+			special_type_slot_1 = tank_radio_1
+		}
+		upgrades = {
+			tank_nsb_engine_upgrade = 4
+			tank_nsb_armor_upgrade = 2
+		}
+	}
+	create_equipment_variant = {
 		name = "M48A5K 巴顿坦克"
 		type = medium_tank_chassis_0
 		parent_version = 0
@@ -222,6 +258,7 @@ if = {
 	set_technology = {
 		gwtank = 1
 		basic_medium_tank = 1
+		basic_medium_art = 1
 	}
 }
 if = {
@@ -312,6 +349,7 @@ if = {
 		early_ship_hull_cruiser = 1
 		basic_ship_hull_cruiser = 1
 		basic_ship_hull_carrier = 1
+		ms98_cv_hull_1990 = 1
 		early_ship_hull_submarine = 1
 		basic_ship_hull_submarine = 1
 		improved_ship_hull_submarine = 1
@@ -401,8 +439,9 @@ if = {
 		transport = 1
 	}
 }
-add_equipment_to_stockpile = { type = infantry_equipment_0 amount = 9100 producer = KOR }
-add_equipment_to_stockpile = { type = artillery_equipment_2 amount = 624 producer = KOR }
-add_equipment_to_stockpile = { type = support_equipment_1 amount = 1040 producer = KOR }
-add_equipment_to_stockpile = { type = motorized_equipment_1 amount = 630 producer = KOR }
+add_equipment_to_stockpile = { type = infantry_equipment_0 amount = 1500 producer = KOR }
+add_equipment_to_stockpile = { type = artillery_equipment_2 amount = 120 producer = KOR }
+add_equipment_to_stockpile = { type = support_equipment_1 amount = 200 producer = KOR }
+add_equipment_to_stockpile = { type = motorized_equipment_1 amount = 150 producer = KOR }
+add_equipment_to_stockpile = { type = ms98_manpads_equipment_1 amount = 30 producer = KOR }
 # === MS98 1998 ASIA OOB & VARIANTS END ===

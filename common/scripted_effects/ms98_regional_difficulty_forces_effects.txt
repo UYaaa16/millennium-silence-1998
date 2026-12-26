@@ -7,6 +7,10 @@
 ms98_reg_compute_target_tier = {
 	set_temp_variable = { ms98_reg_target_tier = 1 }
 	if = {
+		limit = { has_global_flag = ms98_diff_wheelchair }
+		set_temp_variable = { ms98_reg_target_tier = 0 }
+	}
+	else_if = {
 		limit = { has_global_flag = ms98_diff_nightmare }
 		set_temp_variable = { ms98_reg_target_tier = 4 }
 	}
@@ -460,9 +464,15 @@ ms98_reg_sync_KOR = {
 						clr_country_flag = ms98_reg_templates_ready
 						set_variable = { ms98_reg_diff_tier = 0 }
 					}
-					ms98_reg_ensure_templates_KOR = yes
 					if = {
-						limit = { check_variable = { ms98_reg_diff_tier < 1 } }
+						limit = { check_variable = { ms98_reg_target_tier > 0 } }
+						ms98_reg_ensure_templates_KOR = yes
+					}
+					if = {
+						limit = {
+							check_variable = { ms98_reg_target_tier > 0 }
+							check_variable = { ms98_reg_diff_tier < 1 }
+						}
 						ms98_reg_spawn_tier_1_KOR = yes
 						set_variable = { ms98_reg_diff_tier = 1 }
 					}
@@ -828,9 +838,15 @@ ms98_reg_sync_MON = {
 						clr_country_flag = ms98_reg_templates_ready
 						set_variable = { ms98_reg_diff_tier = 0 }
 					}
-					ms98_reg_ensure_templates_MON = yes
 					if = {
-						limit = { check_variable = { ms98_reg_diff_tier < 1 } }
+						limit = { check_variable = { ms98_reg_target_tier > 0 } }
+						ms98_reg_ensure_templates_MON = yes
+					}
+					if = {
+						limit = {
+							check_variable = { ms98_reg_target_tier > 0 }
+							check_variable = { ms98_reg_diff_tier < 1 }
+						}
 						ms98_reg_spawn_tier_1_MON = yes
 						set_variable = { ms98_reg_diff_tier = 1 }
 					}
@@ -1327,9 +1343,15 @@ ms98_reg_sync_JAP = {
 						clr_country_flag = ms98_reg_templates_ready
 						set_variable = { ms98_reg_diff_tier = 0 }
 					}
-					ms98_reg_ensure_templates_JAP = yes
 					if = {
-						limit = { check_variable = { ms98_reg_diff_tier < 1 } }
+						limit = { check_variable = { ms98_reg_target_tier > 0 } }
+						ms98_reg_ensure_templates_JAP = yes
+					}
+					if = {
+						limit = {
+							check_variable = { ms98_reg_target_tier > 0 }
+							check_variable = { ms98_reg_diff_tier < 1 }
+						}
 						ms98_reg_spawn_tier_1_JAP = yes
 						set_variable = { ms98_reg_diff_tier = 1 }
 					}
@@ -1718,9 +1740,15 @@ ms98_reg_sync_VIN = {
 						clr_country_flag = ms98_reg_templates_ready
 						set_variable = { ms98_reg_diff_tier = 0 }
 					}
-					ms98_reg_ensure_templates_VIN = yes
 					if = {
-						limit = { check_variable = { ms98_reg_diff_tier < 1 } }
+						limit = { check_variable = { ms98_reg_target_tier > 0 } }
+						ms98_reg_ensure_templates_VIN = yes
+					}
+					if = {
+						limit = {
+							check_variable = { ms98_reg_target_tier > 0 }
+							check_variable = { ms98_reg_diff_tier < 1 }
+						}
 						ms98_reg_spawn_tier_1_VIN = yes
 						set_variable = { ms98_reg_diff_tier = 1 }
 					}
@@ -2148,9 +2176,15 @@ ms98_reg_sync_PAK = {
 						clr_country_flag = ms98_reg_templates_ready
 						set_variable = { ms98_reg_diff_tier = 0 }
 					}
-					ms98_reg_ensure_templates_PAK = yes
 					if = {
-						limit = { check_variable = { ms98_reg_diff_tier < 1 } }
+						limit = { check_variable = { ms98_reg_target_tier > 0 } }
+						ms98_reg_ensure_templates_PAK = yes
+					}
+					if = {
+						limit = {
+							check_variable = { ms98_reg_target_tier > 0 }
+							check_variable = { ms98_reg_diff_tier < 1 }
+						}
 						ms98_reg_spawn_tier_1_PAK = yes
 						set_variable = { ms98_reg_diff_tier = 1 }
 					}
@@ -2724,9 +2758,15 @@ ms98_reg_sync_RAJ = {
 						clr_country_flag = ms98_reg_templates_ready
 						set_variable = { ms98_reg_diff_tier = 0 }
 					}
-					ms98_reg_ensure_templates_RAJ = yes
 					if = {
-						limit = { check_variable = { ms98_reg_diff_tier < 1 } }
+						limit = { check_variable = { ms98_reg_target_tier > 0 } }
+						ms98_reg_ensure_templates_RAJ = yes
+					}
+					if = {
+						limit = {
+							check_variable = { ms98_reg_target_tier > 0 }
+							check_variable = { ms98_reg_diff_tier < 1 }
+						}
 						ms98_reg_spawn_tier_1_RAJ = yes
 						set_variable = { ms98_reg_diff_tier = 1 }
 					}

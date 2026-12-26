@@ -18,6 +18,10 @@ ms98_rus_cw_begin_collapse = {
 				limit = { is_in_faction = yes }
 				leave_faction = yes
 			}
+			every_enemy_country = {
+				limit = { NOT = { original_tag = SOV } }
+				white_peace = PREV
+			}
 			add_stability = -0.25
 			add_war_support = -0.20
 			add_political_power = -120
@@ -122,6 +126,10 @@ ms98_rus_cw_launch_red_moscow = {
 				limit = { is_in_faction = yes }
 				leave_faction = yes
 			}
+			every_enemy_country = {
+				limit = { NOT = { original_tag = SOV } }
+				white_peace = PREV
+			}
 			if = {
 				limit = { has_idea = ms98_sov_collapse_spiral_idea }
 				remove_ideas = ms98_sov_collapse_spiral_idea
@@ -187,6 +195,10 @@ ms98_rus_cw_launch_red_moscow = {
 					traits = { ms98_lt_sov_red_restorer }
 				}
 			}
+			every_enemy_country = {
+				limit = { NOT = { original_tag = SOV } }
+				white_peace = PREV
+			}
 			start_civil_war = {
 				ideology = fascism
 				size = 0.48
@@ -249,6 +261,10 @@ ms98_rus_cw_launch_black_moscow = {
 				limit = { is_in_faction = yes }
 				leave_faction = yes
 			}
+			every_enemy_country = {
+				limit = { NOT = { original_tag = SOV } }
+				white_peace = PREV
+			}
 			if = {
 				limit = { has_idea = ms98_sov_collapse_spiral_idea }
 				remove_ideas = ms98_sov_collapse_spiral_idea
@@ -300,6 +316,10 @@ ms98_rus_cw_launch_black_moscow = {
 					ideology = ms98_ultranationalism
 					traits = { ms98_lt_sov_black_demagogue }
 				}
+			}
+			every_enemy_country = {
+				limit = { NOT = { original_tag = SOV } }
+				white_peace = PREV
 			}
 			start_civil_war = {
 				ideology = communism
@@ -420,6 +440,10 @@ ms98_rus_cw_finalize_winner = {
 			if = {
 				limit = { is_in_faction = yes }
 				leave_faction = yes
+			}
+			every_enemy_country = {
+				limit = { NOT = { original_tag = SOV } }
+				white_peace = PREV
 			}
 
 			if = {
@@ -766,18 +790,11 @@ ms98_rus_cw_settle_red_intervention = {
 
 		every_country = {
 			limit = {
-				OR = {
-					tag = PRC
-					is_subject_of = PRC
-					is_in_faction_with = PRC
-				}
+				original_tag = SOV
+				exists = yes
 			}
-			every_country = {
-				limit = {
-					original_tag = SOV
-					exists = yes
-					has_war_with = PREV
-				}
+			every_enemy_country = {
+				limit = { NOT = { original_tag = SOV } }
 				white_peace = PREV
 			}
 		}
@@ -900,19 +917,21 @@ ms98_rus_cw_settle_siberia_intervention = {
 
 		every_country = {
 			limit = {
+				original_tag = SOV
+				exists = yes
+			}
+			every_enemy_country = {
+				limit = { NOT = { original_tag = SOV } }
+				white_peace = PREV
+			}
+		}
+		every_country = {
+			limit = {
 				OR = {
 					tag = PRC
 					is_subject_of = PRC
 					is_in_faction_with = PRC
 				}
-			}
-			every_country = {
-				limit = {
-					original_tag = SOV
-					exists = yes
-					has_war_with = PREV
-				}
-				white_peace = PREV
 			}
 			if = {
 				limit = {

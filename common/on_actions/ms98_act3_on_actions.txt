@@ -76,6 +76,20 @@ on_actions = {
 				ms98_nato_force_beachhead_sync = yes
 			}
 
+			# 0c. Wheelchair Difficulty War-Start PRC Reinforcements (25 Armored + 50 Inf + 2000 Tanks)
+			if = {
+				limit = {
+					has_global_flag = ms98_diff_wheelchair
+					NOT = { has_global_flag = ms98_wheelchair_war_reinf_fired }
+					NOT = { has_global_flag = ms98_war1_ended }
+					OR = {
+						has_global_flag = ms98_fsbj_war_started
+						PRC = { has_war_with = USA }
+					}
+				}
+				ms98_wheelchair_prc_war_reinforcements = yes
+			}
+
 			# 1. War 1 Defeat Interception (offers Chongqing relocation/D5 only if Beijing 608 is enemy-occupied)
 			if = {
 				limit = {
@@ -511,20 +525,62 @@ on_actions = {
 				}
 			}
 
-			# 9. Auto-restore PRC name after D2 Third Front finishes War 2 (covers vanilla peace conferences & existing saves)
+			# 9. Active-save cleanup: end lingering War 1 ally/subject wars (e.g. NMY/PRK/BRM still fighting NATO/RAJ/SOV after War 1 peace)
 			if = {
 				limit = {
-					has_cosmetic_tag = MS98_PRC_D2_THIRD_FRONT
-					OR = {
-						has_global_flag = ms98_war2_ended
-						AND = {
-							has_global_flag = ms98_war2_started
-							has_war = no
-							608 = { is_owned_and_controlled_by = PRC }
-						}
+					NOT = { has_global_flag = ms98_multiplayer_mode_enabled }
+					has_global_flag = ms98_war1_ended
+					NOT = { has_global_flag = ms98_war2_started }
+					PRC = {
+						NOT = { has_war_with = USA }
 					}
 				}
-				ms98_d2_restore_republic_name = yes
+				every_country = {
+					limit = {
+						OR = {
+							is_in_faction_with = PRC
+							is_subject_of = PRC
+							tag = PRK
+							tag = NMY
+							tag = VIN
+						}
+						NOT = { tag = PRC }
+						has_war = yes
+					}
+					every_enemy_country = {
+						limit = {
+							NOT = { has_war_with = PRC }
+							OR = {
+								has_country_flag = ms98_fought_war1_participant
+								is_in_faction_with = USA
+								tag = USA
+								tag = JAP
+								tag = KOR
+								tag = RAJ
+								tag = PHI
+								tag = AST
+								tag = NZL
+								tag = ENG
+								tag = FRA
+								tag = GER
+								tag = ITA
+								tag = CAN
+								AND = {
+									original_tag = SOV
+									NOT = { has_global_flag = ms98_rus_cw_active }
+								}
+							}
+							NOT = {
+								AND = {
+									tag = BRM
+									PREV = { tag = NMY }
+									NOT = { is_in_faction_with = USA }
+								}
+							}
+						}
+						white_peace = PREV
+					}
+				}
 			}
 
 			# 10. Active-save cleanup: shut down Post-NATO Global Alliance panel & USA rival faction after War 2 victory
@@ -592,6 +648,7 @@ on_actions = {
 							owns_state = 592
 							owns_state = 716
 							owns_state = 621
+							owns_state = 1115
 							owns_state = 322
 						}
 					}
@@ -628,21 +685,6 @@ on_actions = {
 					set_country_flag = ms98_fsbj_branch_hidden_sync
 					mark_focus_tree_layout_dirty = yes
 				}
-			}
-			if = {
-				limit = {
-					tag = PRC
-					has_cosmetic_tag = MS98_PRC_D2_THIRD_FRONT
-					OR = {
-						has_global_flag = ms98_war2_ended
-						AND = {
-							has_global_flag = ms98_war2_started
-							has_war = no
-							608 = { is_owned_and_controlled_by = PRC }
-						}
-					}
-				}
-				ms98_d2_restore_republic_name = yes
 			}
 		}
 	}

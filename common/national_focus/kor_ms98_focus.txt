@@ -13,303 +13,753 @@ focus_tree = {
 	continuous_focus_position = { x = 0 y = 0 }
 
 	focus = {
-		id = KOR_ms98_imf_national_overcoming
-		icon = GFX_ms98_focus_kor_imf_national_overcoming
-		x = 7
+		id = KOR_ms98_j01_inauguration
+		icon = GFX_ms98_focus_kor_millennium_democratic_state
+		x = 11
 		y = 0
-		cost = 5
-		ai_will_do = {
-			factor = 50
+		cost = 0.428
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
+		available = {
 		}
-		available = { }
-		bypass = { }
+		bypass = {
+		}
 		cancel_if_invalid = yes
 		continue_if_invalid = no
 		available_if_capitulated = no
-		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_INDUSTRY }
-		completion_reward = {
-			add_political_power = 90
-			add_stability = 0.04
-		}
-	}
-
-	focus = {
-		id = KOR_ms98_peoples_government_mandate
-		icon = GFX_ms98_focus_kor_peoples_government_mandate
-		x = 3
-		y = 1
-		prerequisite = { focus = KOR_ms98_imf_national_overcoming }
-		cost = 6
 		ai_will_do = {
-			factor = 50
+			factor = 10000
 		}
-		available = { }
-		bypass = { }
-		cancel_if_invalid = yes
-		continue_if_invalid = no
-		available_if_capitulated = no
-		search_filters = { FOCUS_FILTER_POLITICAL }
 		completion_reward = {
-			add_political_power = 75
-		}
-	}
-
-	focus = {
-		id = KOR_ms98_sunshine_engagement
-		icon = GFX_ms98_focus_kor_sunshine_engagement
-		x = 1
-		y = 2
-		prerequisite = { focus = KOR_ms98_peoples_government_mandate }
-		mutually_exclusive = { focus = KOR_ms98_yeonpyeong_vigilance }
-		cost = 6
-		ai_will_do = {
-			factor = 50
-			modifier = {
-				factor = 3
-				is_historical_focus_on = yes
+			add_political_power = 40
+			add_stability = 0.05
+			hidden_effect = {
+				set_global_flag = ms98_wext_2_fired
+				news_event = { id = ms98_kor.1 hours = 6 }
 			}
 		}
-		available = { }
-		bypass = { }
+	}
+
+	focus = {
+		id = KOR_ms98_e01_imf_accord
+		icon = GFX_ms98_focus_kor_imf_national_overcoming
+		relative_position_id = KOR_ms98_j01_inauguration
+		x = 0
+		y = 1
+		prerequisite = { focus = KOR_ms98_j01_inauguration }
+		cost = 5
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_POLITICAL }
+		available = {
+		}
+		bypass = {
+		}
 		cancel_if_invalid = yes
 		continue_if_invalid = no
 		available_if_capitulated = no
-		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = {
+			factor = 20000
+		}
 		completion_reward = {
-			add_ideas = KOR_ms98_sunshine_horizon_idea
-			add_stability = 0.05
+			add_political_power = 30
+			525 = { add_extra_state_shared_building_slots = 1 add_building_construction = { type = industrial_complex level = 1 instant_build = yes } }
 		}
 	}
 
 	focus = {
-		id = KOR_ms98_inter_korean_crisis_hotline
-		icon = GFX_ms98_focus_kor_inter_korean_crisis_hotline
-		x = 1
-		y = 3
-		prerequisite = { focus = KOR_ms98_sunshine_engagement }
-		cost = 6
-		ai_will_do = {
-			factor = 50
+		id = KOR_ms98_e02_fsc
+		icon = GFX_ms98_focus_kor_e02_fsc
+		relative_position_id = KOR_ms98_j01_inauguration
+		x = 0
+		y = 2
+		prerequisite = { focus = KOR_ms98_e01_imf_accord }
+		cost = 5
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_POLITICAL }
+		available = {
 		}
-		available = { }
-		bypass = { }
+		bypass = {
+		}
 		cancel_if_invalid = yes
 		continue_if_invalid = no
 		available_if_capitulated = no
+		ai_will_do = {
+			factor = 20000
+		}
+		completion_reward = {
+			custom_effect_tooltip = KOR_ms98_tt_afc_1
+			hidden_effect = {
+				ms98_kor_afc_to_medium = yes
+				news_event = { id = ms98_kor.5 days = 1 }
+			}
+		}
+	}
+
+	focus = {
+		id = KOR_ms98_e03_bad_banks
+		icon = GFX_ms98_focus_kor_gold_collection_triumph
+		relative_position_id = KOR_ms98_j01_inauguration
+		x = -1
+		y = 3
+		prerequisite = { focus = KOR_ms98_e02_fsc }
+		cost = 8
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		available = {
+		}
+		bypass = {
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		ai_will_do = {
+			factor = 5000
+		}
+		completion_reward = {
+			add_political_power = 30
+			1031 = { add_extra_state_shared_building_slots = 1 add_building_construction = { type = industrial_complex level = 1 instant_build = yes } }
+		}
+	}
+
+	focus = {
+		id = KOR_ms98_e04_chaebol_reform
+		icon = GFX_ms98_focus_kor_chaebol_structural_reform
+		relative_position_id = KOR_ms98_j01_inauguration
+		x = 1
+		y = 3
+		prerequisite = { focus = KOR_ms98_e02_fsc }
+		cost = 8
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_POLITICAL }
+		available = {
+		}
+		bypass = {
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		ai_will_do = {
+			factor = 5000
+		}
+		completion_reward = {
+			custom_effect_tooltip = KOR_ms98_tt_chaebol_2
+			hidden_effect = {
+				ms98_kor_chaebol_to_2 = yes
+			}
+			1030 = { add_extra_state_shared_building_slots = 1 add_building_construction = { type = industrial_complex level = 1 instant_build = yes } }
+		}
+	}
+
+	focus = {
+		id = KOR_ms98_e05_governance
+		icon = GFX_ms98_focus_kor_e05_governance
+		relative_position_id = KOR_ms98_j01_inauguration
+		x = 0
+		y = 4
+		prerequisite = { focus = KOR_ms98_e03_bad_banks }
+		prerequisite = { focus = KOR_ms98_e04_chaebol_reform }
+		cost = 8
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_POLITICAL }
+		available = {
+		}
+		bypass = {
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		ai_will_do = {
+			factor = 5000
+		}
+		completion_reward = {
+			custom_effect_tooltip = KOR_ms98_tt_chaebol_3
+			custom_effect_tooltip = KOR_ms98_tt_afc_2
+			hidden_effect = {
+				ms98_kor_chaebol_to_3 = yes
+				ms98_kor_afc_to_light = yes
+				news_event = { id = ms98_kor.6 days = 2 }
+			}
+		}
+	}
+
+	focus = {
+		id = KOR_ms98_e06_tripartite
+		icon = GFX_ms98_focus_kor_e06_tripartite
+		relative_position_id = KOR_ms98_j01_inauguration
+		x = 0
+		y = 5
+		prerequisite = { focus = KOR_ms98_e05_governance }
+		cost = 5
+		search_filters = { FOCUS_FILTER_STABILITY FOCUS_FILTER_INDUSTRY }
+		available = {
+		}
+		bypass = {
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		ai_will_do = {
+			factor = 2500
+		}
+		completion_reward = {
+			add_stability = 0.05
+			add_political_power = 30
+			1082 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
+		}
+	}
+
+	focus = {
+		id = KOR_ms98_e07_public_sector
+		icon = GFX_ms98_focus_kor_e07_public_sector
+		relative_position_id = KOR_ms98_j01_inauguration
+		x = 0
+		y = 6
+		prerequisite = { focus = KOR_ms98_e06_tripartite }
+		cost = 5
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		available = {
+		}
+		bypass = {
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		ai_will_do = {
+			factor = 2500
+		}
+		completion_reward = {
+			525 = { add_extra_state_shared_building_slots = 1 add_building_construction = { type = industrial_complex level = 1 instant_build = yes } }
+			1031 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
+			1081 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
+		}
+	}
+
+	focus = {
+		id = KOR_ms98_e08_unemployment_relief
+		icon = GFX_ms98_focus_kor_e08_relief
+		relative_position_id = KOR_ms98_j01_inauguration
+		x = 0
+		y = 7
+		prerequisite = { focus = KOR_ms98_e07_public_sector }
+		cost = 3
+		search_filters = { FOCUS_FILTER_STABILITY }
+		available = {
+		}
+		bypass = {
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		ai_will_do = {
+			factor = 60
+		}
+		completion_reward = {
+			add_stability = 0.04
+			1029 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
+		}
+	}
+
+	focus = {
+		id = KOR_ms98_e09_imf_repaid
+		icon = GFX_ms98_focus_kor_e09_repaid
+		relative_position_id = KOR_ms98_j01_inauguration
+		x = 0
+		y = 8
+		prerequisite = { focus = KOR_ms98_e08_unemployment_relief }
+		cost = 10
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_STABILITY }
+		available = {
+		}
+		bypass = {
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		ai_will_do = {
+			factor = 150
+		}
+		completion_reward = {
+			custom_effect_tooltip = KOR_ms98_tt_recovery
+			custom_effect_tooltip = KOR_ms98_tt_afc_3
+			hidden_effect = {
+				ms98_kor_imf_to_recovery = yes
+				ms98_kor_afc_remove = yes
+				news_event = { id = ms98_kor.8 days = 1 }
+			}
+			1081 = { add_extra_state_shared_building_slots = 1 add_building_construction = { type = industrial_complex level = 1 instant_build = yes } }
+			1082 = { add_extra_state_shared_building_slots = 1 add_building_construction = { type = industrial_complex level = 1 instant_build = yes } }
+		}
+	}
+
+	focus = {
+		id = KOR_ms98_w01_sunshine_policy
+		icon = GFX_ms98_focus_kor_sunshine_engagement
+		relative_position_id = KOR_ms98_j01_inauguration
+		x = 6
+		y = 1
+		prerequisite = { focus = KOR_ms98_j01_inauguration }
+		cost = 5
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
+		available = {
+		}
+		bypass = {
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		ai_will_do = {
+			factor = 6000
+			modifier = {
+				factor = 0
+				NOT = { has_completed_focus = KOR_ms98_e01_imf_accord }
+				date < 1998.12.1
+			}
+		}
+		completion_reward = {
+			add_political_power = 40
+			add_ideas = KOR_ms98_sunshine_horizon_idea
+			if = {
+				limit = { country_exists = PRK }
+				add_opinion_modifier = { target = PRK modifier = medium_increase }
+				PRK = { add_opinion_modifier = { target = ROOT modifier = medium_increase } }
+			}
+			custom_effect_tooltip = KOR_ms98_tt_w01
+			hidden_effect = {
+				ms98_rec_refresh = yes
+			}
+		}
+	}
+
+	focus = {
+		id = KOR_ms98_w02_family_reunions
+		icon = GFX_ms98_focus_kor_w02_reunions
+		relative_position_id = KOR_ms98_j01_inauguration
+		x = 6
+		y = 2
+		prerequisite = { focus = KOR_ms98_w01_sunshine_policy }
+		cost = 5
+		search_filters = { FOCUS_FILTER_STABILITY FOCUS_FILTER_POLITICAL }
+		available = {
+		}
+		bypass = {
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		ai_will_do = {
+			factor = 200
+		}
+		completion_reward = {
+			add_stability = 0.03
+			custom_effect_tooltip = ms98_rec_tt_2
+			hidden_effect = {
+				set_temp_variable = { ms98_rec_d = 2 }
+				ms98_rec_change = yes
+			}
+			custom_effect_tooltip = ms98_rec_tt_unlock_reunion
+			hidden_effect = {
+				country_event = { id = ms98_kor_son.1 days = 3 }
+			}
+		}
+	}
+
+	focus = {
+		id = KOR_ms98_w03_summit
+		icon = GFX_ms98_focus_kor_w03_summit
+		relative_position_id = KOR_ms98_j01_inauguration
+		x = 6
+		y = 3
+		prerequisite = { focus = KOR_ms98_w02_family_reunions }
+		cost = 8
 		search_filters = { FOCUS_FILTER_POLITICAL }
+		available = {
+		}
+		bypass = {
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		ai_will_do = {
+			factor = 200
+		}
 		completion_reward = {
 			add_political_power = 60
-			add_stability = 0.05
-		}
-	}
-
-	focus = {
-		id = KOR_ms98_yeonpyeong_vigilance
-		icon = GFX_ms98_focus_kor_yeonpyeong_vigilance
-		x = 5
-		y = 2
-		prerequisite = { focus = KOR_ms98_peoples_government_mandate }
-		mutually_exclusive = { focus = KOR_ms98_sunshine_engagement }
-		cost = 6
-		ai_will_do = {
-			factor = 50
-			modifier = {
-				factor = 0.25
-				is_historical_focus_on = yes
+			custom_effect_tooltip = ms98_rec_tt_5
+			hidden_effect = {
+				set_temp_variable = { ms98_rec_d = 5 }
+				ms98_rec_change = yes
 			}
-		}
-		available = { }
-		bypass = { }
-		cancel_if_invalid = yes
-		continue_if_invalid = no
-		available_if_capitulated = no
-		search_filters = { FOCUS_FILTER_WAR_SUPPORT FOCUS_FILTER_NAVY_XP }
-		completion_reward = {
-			add_ideas = KOR_ms98_iron_armistice_idea
-			add_war_support = 0.08
+			custom_effect_tooltip = ms98_rec_tt_unlock_envoy
+			custom_effect_tooltip = ms98_rec_tt_unlock_declaration
 		}
 	}
 
 	focus = {
-		id = KOR_ms98_rok_us_combined_drill
-		icon = GFX_ms98_focus_kor_rok_us_combined_drill
+		id = KOR_ms98_w04_kumgang_tour
+		icon = GFX_ms98_focus_kor_w04_kumgang
+		relative_position_id = KOR_ms98_j01_inauguration
 		x = 5
-		y = 3
-		prerequisite = { focus = KOR_ms98_yeonpyeong_vigilance }
-		cost = 6
-		ai_will_do = {
-			factor = 50
-		}
-		available = { }
-		bypass = { }
-		cancel_if_invalid = yes
-		continue_if_invalid = no
-		available_if_capitulated = no
-		search_filters = { FOCUS_FILTER_ARMY_XP FOCUS_FILTER_WAR_SUPPORT }
-		completion_reward = {
-			army_experience = 25
-			navy_experience = 20
-			add_command_power = 25
-		}
-	}
-
-	focus = {
-		id = KOR_ms98_millennium_democratic_state
-		icon = GFX_ms98_focus_kor_millennium_democratic_state
-		x = 3
 		y = 4
-		prerequisite = { focus = KOR_ms98_inter_korean_crisis_hotline focus = KOR_ms98_rok_us_combined_drill }
-		cost = 6
-		ai_will_do = {
-			factor = 50
-		}
-		available = { }
-		bypass = { }
-		cancel_if_invalid = yes
-		continue_if_invalid = no
-		available_if_capitulated = no
-		search_filters = { FOCUS_FILTER_POLITICAL }
-		completion_reward = {
-			if = {
-				limit = { has_idea = KOR_ms98_sunshine_horizon_idea }
-				swap_ideas = {
-					remove_idea = KOR_ms98_sunshine_horizon_idea
-					add_idea = KOR_ms98_seoul_resilience_idea
-				}
-			}
-			else_if = {
-				limit = { has_idea = KOR_ms98_iron_armistice_idea }
-				swap_ideas = {
-					remove_idea = KOR_ms98_iron_armistice_idea
-					add_idea = KOR_ms98_seoul_resilience_idea
-				}
-			}
-			else = {
-				add_ideas = KOR_ms98_seoul_resilience_idea
-			}
-			add_political_power = 75
-			if = {
-				limit = { NOT = { has_country_leader_with_trait = ms98_lt_focus_han_river_steward } }
-				add_country_leader_trait = ms98_lt_focus_han_river_steward
-			}
-		}
-	}
-
-	focus = {
-		id = KOR_ms98_gold_collection_triumph
-		icon = GFX_ms98_focus_kor_gold_collection_triumph
-		x = 11
-		y = 1
-		prerequisite = { focus = KOR_ms98_imf_national_overcoming }
+		prerequisite = { focus = KOR_ms98_w03_summit }
 		cost = 5
-		ai_will_do = {
-			factor = 50
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_POLITICAL }
+		available = {
 		}
-		available = { }
-		bypass = { }
+		bypass = {
+		}
 		cancel_if_invalid = yes
 		continue_if_invalid = no
 		available_if_capitulated = no
-		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = {
+			factor = 40
+		}
 		completion_reward = {
-			if = { limit = { has_idea = ms98_afc_severe_idea } swap_ideas = { remove_idea = ms98_afc_severe_idea add_idea = KOR_ms98_imf_recovery_idea } } else = { add_ideas = KOR_ms98_imf_recovery_idea }
+			1029 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
+			custom_effect_tooltip = ms98_rec_tt_3
+			hidden_effect = {
+				set_temp_variable = { ms98_rec_d = 3 }
+				ms98_rec_change = yes
+			}
+			custom_effect_tooltip = ms98_rec_tt_unlock_econ
 		}
 	}
 
 	focus = {
-		id = KOR_ms98_chaebol_structural_reform
-		icon = GFX_ms98_focus_kor_chaebol_structural_reform
+		id = KOR_ms98_w05_japan_declaration
+		icon = GFX_ms98_focus_kor_w05_japan
+		relative_position_id = KOR_ms98_j01_inauguration
 		x = 9
 		y = 2
-		prerequisite = { focus = KOR_ms98_gold_collection_triumph }
-		cost = 6
-		ai_will_do = {
-			factor = 50
+		prerequisite = { focus = KOR_ms98_w01_sunshine_policy }
+		cost = 8
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_RESEARCH }
+		available = {
 		}
-		available = { }
-		bypass = { }
+		bypass = {
+		}
 		cancel_if_invalid = yes
 		continue_if_invalid = no
 		available_if_capitulated = no
-		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = {
+			factor = 40
+		}
 		completion_reward = {
-			525 = { add_extra_state_shared_building_slots = 2 add_building_construction = { type = industrial_complex level = 1 instant_build = yes } }
-			1030 = { add_extra_state_shared_building_slots = 2 add_building_construction = { type = industrial_complex level = 1 instant_build = yes } }
+			add_stability = 0.02
+			if = {
+				limit = { country_exists = JAP }
+				add_opinion_modifier = { target = JAP modifier = large_increase }
+				JAP = { add_opinion_modifier = { target = ROOT modifier = large_increase } }
+			}
+			add_tech_bonus = { name = KOR_ms98_w05_japan_declaration bonus = 0.5 uses = 1 category = electronics }
 		}
 	}
 
 	focus = {
-		id = KOR_ms98_broadband_it_korea
-		icon = GFX_ms98_focus_kor_broadband_it_korea
-		x = 13
-		y = 2
-		prerequisite = { focus = KOR_ms98_gold_collection_triumph }
-		cost = 6
-		ai_will_do = {
-			factor = 50
-		}
-		available = { }
-		bypass = { }
-		cancel_if_invalid = yes
-		continue_if_invalid = no
-		available_if_capitulated = no
-		search_filters = { FOCUS_FILTER_RESEARCH FOCUS_FILTER_INDUSTRY }
-		completion_reward = {
-			add_tech_bonus = { name = KOR_ms98_elec_bonus bonus = 0.75 uses = 2 category = electronics }
-			add_tech_bonus = { name = KOR_ms98_comp_bonus bonus = 0.75 uses = 1 category = computing_tech }
-			525 = { add_building_construction = { type = infrastructure level = 2 instant_build = yes } }
-		}
-	}
-
-	focus = {
-		id = KOR_ms98_busan_ulsan_heavy_export
-		icon = GFX_ms98_focus_kor_busan_ulsan_heavy_export
-		x = 11
-		y = 3
-		prerequisite = { focus = KOR_ms98_chaebol_structural_reform }
-		prerequisite = { focus = KOR_ms98_broadband_it_korea }
-		cost = 6
-		ai_will_do = {
-			factor = 50
-		}
-		available = { }
-		bypass = { }
-		cancel_if_invalid = yes
-		continue_if_invalid = no
-		available_if_capitulated = no
-		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_NAVY_XP }
-		completion_reward = {
-			1030 = { add_extra_state_shared_building_slots = 2 add_building_construction = { type = arms_factory level = 1 instant_build = yes } add_building_construction = { type = dockyard level = 1 instant_build = yes } }
-			1031 = { add_extra_state_shared_building_slots = 2 add_building_construction = { type = arms_factory level = 1 instant_build = yes } add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
-		}
-	}
-
-	focus = {
-		id = KOR_ms98_miracle_on_the_han_reborn
-		icon = GFX_ms98_focus_kor_miracle_on_the_han_reborn
-		x = 11
+		id = KOR_ms98_w06_culture_exchange
+		icon = GFX_ms98_focus_kor_w06_culture
+		relative_position_id = KOR_ms98_j01_inauguration
+		x = 7
 		y = 4
-		prerequisite = { focus = KOR_ms98_busan_ulsan_heavy_export }
-		cost = 6
-		ai_will_do = {
-			factor = 50
+		prerequisite = { focus = KOR_ms98_w03_summit }
+		cost = 4
+		search_filters = { FOCUS_FILTER_STABILITY }
+		available = {
 		}
-		available = { }
-		bypass = { }
+		bypass = {
+		}
 		cancel_if_invalid = yes
 		continue_if_invalid = no
 		available_if_capitulated = no
-		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_RESEARCH }
+		ai_will_do = {
+			factor = 40
+		}
 		completion_reward = {
-			if = { limit = { has_idea = KOR_ms98_imf_recovery_idea } swap_ideas = { remove_idea = KOR_ms98_imf_recovery_idea add_idea = KOR_ms98_han_river_rebirth_idea } } else = { add_ideas = KOR_ms98_han_river_rebirth_idea }
-			add_tech_bonus = { name = KOR_ms98_ind_bonus bonus = 0.75 uses = 2 category = industry }
+			add_stability = 0.02
+			add_political_power = 30
+			custom_effect_tooltip = ms98_rec_tt_2
+			hidden_effect = {
+				set_temp_variable = { ms98_rec_d = 2 }
+				ms98_rec_change = yes
+			}
+			custom_effect_tooltip = ms98_rec_tt_unlock_culture
 		}
 	}
 
+	focus = {
+		id = KOR_ms98_w07_east_asia
+		icon = GFX_ms98_focus_kor_busan_ulsan_heavy_export
+		relative_position_id = KOR_ms98_j01_inauguration
+		x = 8
+		y = 5
+		prerequisite = { focus = KOR_ms98_w06_culture_exchange }
+		prerequisite = { focus = KOR_ms98_w05_japan_declaration }
+		cost = 3
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_POLITICAL }
+		available = {
+		}
+		bypass = {
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		ai_will_do = {
+			factor = 40
+		}
+		completion_reward = {
+			add_political_power = 40
+			1030 = { add_extra_state_shared_building_slots = 1 add_building_construction = { type = industrial_complex level = 1 instant_build = yes } }
+			if = {
+				limit = { country_exists = JAP }
+				add_opinion_modifier = { target = JAP modifier = medium_increase }
+				JAP = { add_opinion_modifier = { target = ROOT modifier = medium_increase } }
+			}
+			if = {
+				limit = { country_exists = PRC }
+				add_opinion_modifier = { target = PRC modifier = medium_increase }
+				PRC = { add_opinion_modifier = { target = ROOT modifier = medium_increase } }
+			}
+		}
+	}
+
+	focus = {
+		id = KOR_ms98_n01_ansp_reform
+		icon = GFX_ms98_focus_kor_n01_ansp
+		relative_position_id = KOR_ms98_j01_inauguration
+		x = -8
+		y = 1
+		prerequisite = { focus = KOR_ms98_j01_inauguration }
+		cost = 5
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
+		available = {
+		}
+		bypass = {
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		ai_will_do = {
+			factor = 120
+		}
+		completion_reward = {
+			custom_effect_tooltip = KOR_ms98_tt_inertia_2
+			hidden_effect = {
+				ms98_kor_inertia_to_2 = yes
+			}
+			add_political_power = 30
+			if = {
+				limit = { has_dlc = "La Resistance" NOT = { has_intelligence_agency = yes } }
+				create_intelligence_agency = yes
+			}
+		}
+	}
+
+	focus = {
+		id = KOR_ms98_n02_nis
+		icon = GFX_ms98_focus_kor_n02_nis
+		relative_position_id = KOR_ms98_j01_inauguration
+		x = -8
+		y = 2
+		prerequisite = { focus = KOR_ms98_n01_ansp_reform }
+		cost = 5
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		available = {
+		}
+		bypass = {
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		ai_will_do = {
+			factor = 120
+		}
+		completion_reward = {
+			add_ideas = kor_ms98_nis_idea
+			if = {
+				limit = { has_dlc = "La Resistance" country_exists = PRK }
+				add_intel = { target = PRK civilian_intel = 20 army_intel = 20 navy_intel = 15 airforce_intel = 15 }
+			}
+			if = {
+				limit = { has_dlc = "La Resistance" has_intelligence_agency = yes }
+				upgrade_intelligence_agency = upgrade_training_centers
+			}
+		}
+	}
+
+	focus = {
+		id = KOR_ms98_n03_prosecution
+		icon = GFX_ms98_focus_kor_n03_prosecution
+		relative_position_id = KOR_ms98_j01_inauguration
+		x = -9
+		y = 3
+		prerequisite = { focus = KOR_ms98_n02_nis }
+		cost = 5
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		available = {
+		}
+		bypass = {
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		ai_will_do = {
+			factor = 100
+		}
+		completion_reward = {
+			custom_effect_tooltip = KOR_ms98_tt_inertia_3
+			hidden_effect = {
+				ms98_kor_inertia_to_3 = yes
+				news_event = { id = ms98_kor.3 days = 1 }
+			}
+			add_political_power = 40
+		}
+	}
+
+	focus = {
+		id = KOR_ms98_n04_anticorruption
+		icon = GFX_ms98_focus_kor_n04_anticorruption
+		relative_position_id = KOR_ms98_j01_inauguration
+		x = -7
+		y = 3
+		prerequisite = { focus = KOR_ms98_n02_nis }
+		cost = 8
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
+		available = {
+		}
+		bypass = {
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		ai_will_do = {
+			factor = 100
+		}
+		completion_reward = {
+			if = {
+				limit = { OR = { has_idea = ms98_corruption_high has_idea = ms98_corruption_systemic has_idea = ms98_corruption_collapsed } }
+				add_ideas = ms98_corruption_moderate
+			}
+			else = { add_political_power = 50 }
+			add_stability = 0.02
+		}
+	}
+
+	focus = {
+		id = KOR_ms98_n05_livelihood
+		icon = GFX_ms98_focus_kor_n05_livelihood
+		relative_position_id = KOR_ms98_j01_inauguration
+		x = -11
+		y = 4
+		prerequisite = { focus = KOR_ms98_n03_prosecution }
+		prerequisite = { focus = KOR_ms98_n04_anticorruption }
+		cost = 8
+		search_filters = { FOCUS_FILTER_STABILITY }
+		available = {
+		}
+		bypass = {
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		ai_will_do = {
+			factor = 30
+		}
+		completion_reward = {
+			if = {
+				limit = { OR = { has_idea = ms98_socsec_none has_idea = ms98_socsec_austerity } }
+				add_ideas = ms98_socsec_balanced
+			}
+			else = { add_political_power = 50 }
+			add_stability = 0.03
+		}
+	}
+
+	focus = {
+		id = KOR_ms98_n06_medicine
+		icon = GFX_ms98_focus_kor_n06_medicine
+		relative_position_id = KOR_ms98_j01_inauguration
+		x = -9
+		y = 4
+		prerequisite = { focus = KOR_ms98_n03_prosecution }
+		prerequisite = { focus = KOR_ms98_n04_anticorruption }
+		cost = 8
+		search_filters = { FOCUS_FILTER_STABILITY }
+		available = {
+		}
+		bypass = {
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		ai_will_do = {
+			factor = 30
+		}
+		completion_reward = {
+			if = {
+				limit = { OR = { has_idea = ms98_health_crisis has_idea = ms98_health_basic has_idea = ms98_health_standard } }
+				add_ideas = ms98_health_high
+			}
+			else = { add_political_power = 50 }
+			add_political_power = 20
+		}
+	}
+
+	focus = {
+		id = KOR_ms98_n07_local_autonomy
+		icon = GFX_ms98_focus_kor_n07_local
+		relative_position_id = KOR_ms98_j01_inauguration
+		x = -7
+		y = 4
+		prerequisite = { focus = KOR_ms98_n03_prosecution }
+		prerequisite = { focus = KOR_ms98_n04_anticorruption }
+		cost = 3
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_INDUSTRY }
+		available = {
+		}
+		bypass = {
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		ai_will_do = {
+			factor = 45
+		}
+		completion_reward = {
+			custom_effect_tooltip = KOR_ms98_tt_inertia_4
+			hidden_effect = {
+				ms98_kor_inertia_remove = yes
+			}
+			1082 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
+			add_timed_idea = { idea = kor_ms98_law_window_idea days = 60 }
+		}
+	}
+
+	focus = {
+		id = KOR_ms98_n08_women_welfare
+		icon = GFX_ms98_focus_kor_n08_women
+		relative_position_id = KOR_ms98_j01_inauguration
+		x = -5
+		y = 4
+		prerequisite = { focus = KOR_ms98_n03_prosecution }
+		prerequisite = { focus = KOR_ms98_n04_anticorruption }
+		cost = 3
+		search_filters = { FOCUS_FILTER_STABILITY }
+		available = {
+		}
+		bypass = {
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		ai_will_do = {
+			factor = 30
+		}
+		completion_reward = {
+			if = {
+				limit = { OR = { has_idea = ms98_pension_none } }
+				add_ideas = ms98_pension_basic
+			}
+			else = { add_political_power = 50 }
+			add_stability = 0.02
+		}
+	}
 	focus = {
 		id = KOR_ms98_21st_century_elite_military
 		icon = GFX_ms98_focus_kor_21st_century_elite_military
-		x = 19
+		x = 27
 		y = 0
 		cost = 6
 		ai_will_do = {
@@ -330,7 +780,7 @@ focus_tree = {
 	focus = {
 		id = KOR_ms98_k1a1_armored_spearhead
 		icon = GFX_ms98_focus_kor_k1a1_armored_spearhead
-		x = 17
+		x = 25
 		y = 1
 		prerequisite = { focus = KOR_ms98_21st_century_elite_military }
 		cost = 6
@@ -353,7 +803,7 @@ focus_tree = {
 	focus = {
 		id = KOR_ms98_kdx_blue_water_destroyers
 		icon = GFX_ms98_focus_kor_kdx_blue_water_destroyers
-		x = 21
+		x = 29
 		y = 1
 		prerequisite = { focus = KOR_ms98_21st_century_elite_military }
 		cost = 6
@@ -376,7 +826,7 @@ focus_tree = {
 	focus = {
 		id = KOR_ms98_kf16_t50_air_force
 		icon = GFX_ms98_focus_kor_kf16_t50_air_force
-		x = 19
+		x = 27
 		y = 2
 		prerequisite = { focus = KOR_ms98_k1a1_armored_spearhead }
 		prerequisite = { focus = KOR_ms98_kdx_blue_water_destroyers }
@@ -400,7 +850,7 @@ focus_tree = {
 	focus = {
 		id = KOR_ms98_seoul_integrated_air_shield
 		icon = GFX_ms98_focus_kor_seoul_integrated_air_shield
-		x = 19
+		x = 27
 		y = 3
 		prerequisite = { focus = KOR_ms98_kf16_t50_air_force }
 		cost = 6
@@ -422,9 +872,9 @@ focus_tree = {
 	focus = {
 		id = KOR_ms98_millennium_peninsula_dawn
 		icon = GFX_ms98_focus_kor_millennium_peninsula_dawn
-		x = 11
-		y = 5
-		prerequisite = { focus = KOR_ms98_millennium_democratic_state focus = KOR_ms98_miracle_on_the_han_reborn focus = KOR_ms98_seoul_integrated_air_shield }
+		x = 27
+		y = 4
+		prerequisite = { focus = KOR_ms98_seoul_integrated_air_shield }
 		cost = 6
 		ai_will_do = {
 			factor = 50
@@ -464,7 +914,7 @@ focus_tree = {
 			}
 		}
 		x = 11
-		y = 7
+		y = 10
 		cost = 4
 		ai_will_do = { factor = 85 }
 		available = { always = yes }
@@ -484,7 +934,7 @@ focus_tree = {
 		icon = GFX_ms98_focus_kor_seoul_integrated_air_shield
 		prerequisite = { focus = KOR_ms98_p2_defcon_one_decree }
 		x = 8
-		y = 8
+		y = 11
 		cost = 5
 		ai_will_do = { factor = 85 }
 		available = { always = yes }
@@ -516,7 +966,7 @@ focus_tree = {
 		icon = GFX_ms98_focus_kor_busan_ulsan_heavy_export
 		prerequisite = { focus = KOR_ms98_p2_defcon_one_decree }
 		x = 14
-		y = 8
+		y = 11
 		cost = 5
 		ai_will_do = { factor = 85 }
 		available = { always = yes }
@@ -538,7 +988,7 @@ focus_tree = {
 		icon = GFX_ms98_focus_kor_k1a1_armored_spearhead
 		prerequisite = { focus = KOR_ms98_p2_seoul_citadel_belt }
 		x = 8
-		y = 9
+		y = 12
 		cost = 5
 		ai_will_do = { factor = 85 }
 		available = { always = yes }
@@ -559,7 +1009,7 @@ focus_tree = {
 		prerequisite = { focus = KOR_ms98_p2_seoul_citadel_belt }
 		prerequisite = { focus = KOR_ms98_p2_chaebol_war_retooling }
 		x = 11
-		y = 9
+		y = 12
 		cost = 5
 		ai_will_do = { factor = 85 }
 		available = { always = yes }
@@ -579,7 +1029,7 @@ focus_tree = {
 		icon = GFX_ms98_focus_kor_kdx_blue_water_destroyers
 		prerequisite = { focus = KOR_ms98_p2_chaebol_war_retooling }
 		x = 14
-		y = 9
+		y = 12
 		cost = 5
 		ai_will_do = { factor = 85 }
 		available = { always = yes }
@@ -600,7 +1050,7 @@ focus_tree = {
 		prerequisite = { focus = KOR_ms98_p2_k1a1_counter_corps }
 		prerequisite = { focus = KOR_ms98_p2_kf16_northern_sorties }
 		x = 9
-		y = 10
+		y = 13
 		cost = 6
 		ai_will_do = { factor = 85 }
 		available = { always = yes }
@@ -621,7 +1071,7 @@ focus_tree = {
 		prerequisite = { focus = KOR_ms98_p2_kf16_northern_sorties }
 		prerequisite = { focus = KOR_ms98_p2_kdx_coastal_patrol }
 		x = 13
-		y = 10
+		y = 13
 		cost = 6
 		ai_will_do = { factor = 85 }
 		available = { always = yes }
@@ -670,7 +1120,7 @@ focus_tree = {
 			}
 		}
 		x = 11
-		y = 12
+		y = 15
 		cost = 5
 		ai_will_do = { factor = 95 }
 		available = { always = yes }
@@ -690,7 +1140,7 @@ focus_tree = {
 		icon = GFX_ms98_focus_kor_iw_seoul
 		prerequisite = { focus = KOR_ms98_interwar_imf_recovery_fund }
 		x = 8
-		y = 13
+		y = 16
 		cost = 6
 		ai_will_do = { factor = 95 }
 		available = { always = yes }
@@ -714,7 +1164,7 @@ focus_tree = {
 		icon = GFX_ms98_focus_kor_iw_chaebol
 		prerequisite = { focus = KOR_ms98_interwar_imf_recovery_fund }
 		x = 14
-		y = 13
+		y = 16
 		cost = 6
 		ai_will_do = { factor = 95 }
 		available = { always = yes }
@@ -738,7 +1188,7 @@ focus_tree = {
 		prerequisite = { focus = KOR_ms98_interwar_seoul_reconstruction }
 		prerequisite = { focus = KOR_ms98_interwar_chaebol_export_rebound }
 		x = 11
-		y = 14
+		y = 17
 		cost = 6
 		ai_will_do = { factor = 95 }
 		available = { always = yes }
@@ -758,7 +1208,7 @@ focus_tree = {
 		icon = GFX_ms98_focus_kor_iw_han_river
 		prerequisite = { focus = KOR_ms98_interwar_roka_refit_corps }
 		x = 11
-		y = 15
+		y = 18
 		cost = 6
 		ai_will_do = { factor = 100 }
 		available = { always = yes }
@@ -782,7 +1232,7 @@ focus_tree = {
 		icon = GFX_ms98_focus_kor_21st_century_elite_military
 		prerequisite = { focus = KOR_ms98_interwar_han_river_resurgence }
 		x = 11
-		y = 16
+		y = 19
 		cost = 5
 		ai_will_do = { factor = 90 }
 		available = { always = yes }
@@ -802,7 +1252,7 @@ focus_tree = {
 		icon = GFX_ms98_focus_kor_k1a1_armored_spearhead
 		prerequisite = { focus = KOR_ms98_postwar_defense_reform_2020 }
 		x = 8
-		y = 17
+		y = 20
 		cost = 6
 		ai_will_do = { factor = 90 }
 		available = { always = yes }
@@ -841,7 +1291,7 @@ focus_tree = {
 		icon = GFX_ms98_focus_kor_kdx_blue_water_destroyers
 		prerequisite = { focus = KOR_ms98_postwar_defense_reform_2020 }
 		x = 14
-		y = 17
+		y = 20
 		cost = 6
 		ai_will_do = { factor = 90 }
 		available = { always = yes }
@@ -870,7 +1320,7 @@ focus_tree = {
 		icon = GFX_ms98_focus_kor_seoul_integrated_air_shield
 		prerequisite = { focus = KOR_ms98_postwar_k2_black_panther_surge }
 		x = 8
-		y = 18
+		y = 21
 		cost = 5
 		ai_will_do = { factor = 90 }
 		available = { always = yes }
@@ -890,7 +1340,7 @@ focus_tree = {
 		icon = GFX_ms98_focus_kor_rok_us_combined_drill
 		prerequisite = { focus = KOR_ms98_postwar_sejong_aegis_fleet }
 		x = 14
-		y = 18
+		y = 21
 		cost = 5
 		ai_will_do = { factor = 90 }
 		available = { always = yes }
@@ -912,7 +1362,7 @@ focus_tree = {
 		prerequisite = { focus = KOR_ms98_postwar_kill_chain_missiles }
 		prerequisite = { focus = KOR_ms98_postwar_rok_nato_interoperability }
 		x = 11
-		y = 19
+		y = 22
 		cost = 6
 		ai_will_do = { factor = 100 }
 		available = { always = yes }

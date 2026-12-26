@@ -179,7 +179,8 @@ ms98_sync_challenge_f22_stockpiles = {
 					limit = { has_global_flag = ms98_diff_hard }
 					set_temp_variable = { ms98_f22_target = 200 }
 				}
-				else = {
+				else_if = {
+					limit = { NOT = { has_global_flag = ms98_diff_wheelchair } }
 					set_temp_variable = { ms98_f22_target = 100 }
 				}
 			}
@@ -456,6 +457,7 @@ ms98_apply_challenge_difficulty_to_nato = {
 	ms98_clear_challenge_difficulty_ideas = yes
 	if = {
 		limit = {
+			NOT = { has_global_flag = ms98_diff_wheelchair }
 			NOT = { has_global_flag = ms98_diff_standard }
 			NOT = { has_global_flag = ms98_diff_hard }
 			NOT = { has_global_flag = ms98_diff_very_hard }
@@ -485,8 +487,27 @@ ms98_apply_challenge_difficulty_to_nato = {
 			limit = { has_global_flag = ms98_diff_hard }
 			add_ideas = ms98_nato_challenge_hard_idea
 		}
-		else = {
+		else_if = {
+			limit = { NOT = { has_global_flag = ms98_diff_wheelchair } }
 			add_ideas = ms98_nato_challenge_standard_idea
+		}
+	}
+	if = {
+		limit = { country_exists = PRC }
+		PRC = {
+			if = {
+				limit = { has_global_flag = ms98_diff_wheelchair }
+				if = {
+					limit = { NOT = { has_idea = ms98_prc_great_era_favored_idea } }
+					add_ideas = ms98_prc_great_era_favored_idea
+				}
+			}
+			else = {
+				if = {
+					limit = { has_idea = ms98_prc_great_era_favored_idea }
+					remove_ideas = ms98_prc_great_era_favored_idea
+				}
+			}
 		}
 	}
 	hidden_effect = {
@@ -495,6 +516,195 @@ ms98_apply_challenge_difficulty_to_nato = {
 		if = {
 			limit = { NOT = { has_global_flag = ms98_multiplayer_mode_enabled } }
 			ms98_sync_regional_difficulty_forces = yes
+		}
+	}
+}
+
+# 轮椅难度开战援军：为东大刷出 25 个装甲师、50 个步兵填线师，并交付 2000 辆主战坦克
+ms98_wheelchair_prc_war_reinforcements = {
+	if = {
+		limit = {
+			has_global_flag = ms98_diff_wheelchair
+			NOT = { has_global_flag = ms98_wheelchair_war_reinf_fired }
+			country_exists = PRC
+		}
+		set_global_flag = ms98_wheelchair_war_reinf_fired
+		PRC = {
+			if = {
+				limit = { NOT = { has_template = "装甲师" } }
+				division_template = {
+					name = "装甲师"
+					division_names_group = PRC_ARM_01
+					regiments = {
+						medium_armor = { x = 0 y = 0 }
+						medium_armor = { x = 0 y = 1 }
+						medium_armor = { x = 0 y = 2 }
+						medium_armor = { x = 1 y = 0 }
+						medium_armor = { x = 1 y = 1 }
+						medium_armor = { x = 1 y = 2 }
+						mechanized = { x = 2 y = 0 }
+						mechanized = { x = 2 y = 1 }
+						mechanized = { x = 2 y = 2 }
+						mechanized = { x = 2 y = 3 }
+					}
+					regimental_support = {
+						artillery_brigade = { x = 0 y = 0 }
+						artillery_brigade = { x = 2 y = 0 }
+					}
+					support = {
+						engineer = { x = 0 y = 0 }
+						recon = { x = 0 y = 1 }
+						maintenance_company = { x = 0 y = 2 }
+						anti_air = { x = 0 y = 3 }
+						signal_company = { x = 0 y = 4 }
+					}
+				}
+			}
+			if = {
+				limit = { NOT = { has_template = "乙种步兵师" } }
+				division_template = {
+					name = "乙种步兵师"
+					division_names_group = PRC_INF_01
+					priority = 0
+					regiments = {
+						infantry = { x = 0 y = 0 }
+						infantry = { x = 0 y = 1 }
+						infantry = { x = 0 y = 2 }
+						infantry = { x = 1 y = 0 }
+						infantry = { x = 1 y = 1 }
+						infantry = { x = 1 y = 2 }
+						infantry = { x = 2 y = 0 }
+						infantry = { x = 2 y = 1 }
+						infantry = { x = 2 y = 2 }
+					}
+					regimental_support = {
+						artillery_brigade = { x = 0 y = 0 }
+						artillery_brigade = { x = 1 y = 0 }
+					}
+				}
+			}
+
+			# 2000 辆主战坦克补给入库
+			if = {
+				limit = { has_dlc = "No Step Back" }
+				add_equipment_to_stockpile = {
+					type = medium_tank_chassis_1
+					amount = 2000
+					producer = PRC
+					variant_name = "ZTZ-88B主战坦克"
+				}
+			}
+			else = {
+				add_equipment_to_stockpile = {
+					type = medium_tank_equipment_2
+					amount = 2000
+					producer = PRC
+				}
+			}
+
+			# 25 个装甲师（按战区核心州均衡部署，失守则回退首都）
+			if = {
+				limit = { 608 = { is_controlled_by = PRC } }
+				608 = { create_unit = { division = "division_template = \"装甲师\" start_experience_factor = 0.50 start_equipment_factor = 1.0 start_manpower_factor = 1.0" owner = PRC count = 5 } }
+			}
+			else = {
+				capital_scope = { create_unit = { division = "division_template = \"装甲师\" start_experience_factor = 0.50 start_equipment_factor = 1.0 start_manpower_factor = 1.0" owner = PRC count = 5 } }
+			}
+			if = {
+				limit = { 716 = { is_controlled_by = PRC } }
+				716 = { create_unit = { division = "division_template = \"装甲师\" start_experience_factor = 0.50 start_equipment_factor = 1.0 start_manpower_factor = 1.0" owner = PRC count = 5 } }
+			}
+			else = {
+				capital_scope = { create_unit = { division = "division_template = \"装甲师\" start_experience_factor = 0.50 start_equipment_factor = 1.0 start_manpower_factor = 1.0" owner = PRC count = 5 } }
+			}
+			if = {
+				limit = { 597 = { is_controlled_by = PRC } }
+				597 = { create_unit = { division = "division_template = \"装甲师\" start_experience_factor = 0.50 start_equipment_factor = 1.0 start_manpower_factor = 1.0" owner = PRC count = 4 } }
+			}
+			else = {
+				capital_scope = { create_unit = { division = "division_template = \"装甲师\" start_experience_factor = 0.50 start_equipment_factor = 1.0 start_manpower_factor = 1.0" owner = PRC count = 4 } }
+			}
+			if = {
+				limit = { 613 = { is_controlled_by = PRC } }
+				613 = { create_unit = { division = "division_template = \"装甲师\" start_experience_factor = 0.50 start_equipment_factor = 1.0 start_manpower_factor = 1.0" owner = PRC count = 4 } }
+			}
+			else = {
+				capital_scope = { create_unit = { division = "division_template = \"装甲师\" start_experience_factor = 0.50 start_equipment_factor = 1.0 start_manpower_factor = 1.0" owner = PRC count = 4 } }
+			}
+			if = {
+				limit = { 592 = { is_controlled_by = PRC } }
+				592 = { create_unit = { division = "division_template = \"装甲师\" start_experience_factor = 0.50 start_equipment_factor = 1.0 start_manpower_factor = 1.0" owner = PRC count = 4 } }
+			}
+			else = {
+				capital_scope = { create_unit = { division = "division_template = \"装甲师\" start_experience_factor = 0.50 start_equipment_factor = 1.0 start_manpower_factor = 1.0" owner = PRC count = 4 } }
+			}
+			if = {
+				limit = { 620 = { is_controlled_by = PRC } }
+				620 = { create_unit = { division = "division_template = \"装甲师\" start_experience_factor = 0.50 start_equipment_factor = 1.0 start_manpower_factor = 1.0" owner = PRC count = 3 } }
+			}
+			else = {
+				capital_scope = { create_unit = { division = "division_template = \"装甲师\" start_experience_factor = 0.50 start_equipment_factor = 1.0 start_manpower_factor = 1.0" owner = PRC count = 3 } }
+			}
+
+			# 50 个步兵填线师（按战区核心州均衡部署，失守则回退首都）
+			if = {
+				limit = { 608 = { is_controlled_by = PRC } }
+				608 = { create_unit = { division = "division_template = \"乙种步兵师\" start_experience_factor = 0.35 start_equipment_factor = 1.0 start_manpower_factor = 1.0" owner = PRC count = 8 } }
+			}
+			else = {
+				capital_scope = { create_unit = { division = "division_template = \"乙种步兵师\" start_experience_factor = 0.35 start_equipment_factor = 1.0 start_manpower_factor = 1.0" owner = PRC count = 8 } }
+			}
+			if = {
+				limit = { 609 = { is_controlled_by = PRC } }
+				609 = { create_unit = { division = "division_template = \"乙种步兵师\" start_experience_factor = 0.35 start_equipment_factor = 1.0 start_manpower_factor = 1.0" owner = PRC count = 6 } }
+			}
+			else = {
+				capital_scope = { create_unit = { division = "division_template = \"乙种步兵师\" start_experience_factor = 0.35 start_equipment_factor = 1.0 start_manpower_factor = 1.0" owner = PRC count = 6 } }
+			}
+			if = {
+				limit = { 716 = { is_controlled_by = PRC } }
+				716 = { create_unit = { division = "division_template = \"乙种步兵师\" start_experience_factor = 0.35 start_equipment_factor = 1.0 start_manpower_factor = 1.0" owner = PRC count = 8 } }
+			}
+			else = {
+				capital_scope = { create_unit = { division = "division_template = \"乙种步兵师\" start_experience_factor = 0.35 start_equipment_factor = 1.0 start_manpower_factor = 1.0" owner = PRC count = 8 } }
+			}
+			if = {
+				limit = { 597 = { is_controlled_by = PRC } }
+				597 = { create_unit = { division = "division_template = \"乙种步兵师\" start_experience_factor = 0.35 start_equipment_factor = 1.0 start_manpower_factor = 1.0" owner = PRC count = 6 } }
+			}
+			else = {
+				capital_scope = { create_unit = { division = "division_template = \"乙种步兵师\" start_experience_factor = 0.35 start_equipment_factor = 1.0 start_manpower_factor = 1.0" owner = PRC count = 6 } }
+			}
+			if = {
+				limit = { 613 = { is_controlled_by = PRC } }
+				613 = { create_unit = { division = "division_template = \"乙种步兵师\" start_experience_factor = 0.35 start_equipment_factor = 1.0 start_manpower_factor = 1.0" owner = PRC count = 6 } }
+			}
+			else = {
+				capital_scope = { create_unit = { division = "division_template = \"乙种步兵师\" start_experience_factor = 0.35 start_equipment_factor = 1.0 start_manpower_factor = 1.0" owner = PRC count = 6 } }
+			}
+			if = {
+				limit = { 595 = { is_controlled_by = PRC } }
+				595 = { create_unit = { division = "division_template = \"乙种步兵师\" start_experience_factor = 0.35 start_equipment_factor = 1.0 start_manpower_factor = 1.0" owner = PRC count = 5 } }
+			}
+			else = {
+				capital_scope = { create_unit = { division = "division_template = \"乙种步兵师\" start_experience_factor = 0.35 start_equipment_factor = 1.0 start_manpower_factor = 1.0" owner = PRC count = 5 } }
+			}
+			if = {
+				limit = { 592 = { is_controlled_by = PRC } }
+				592 = { create_unit = { division = "division_template = \"乙种步兵师\" start_experience_factor = 0.35 start_equipment_factor = 1.0 start_manpower_factor = 1.0" owner = PRC count = 6 } }
+			}
+			else = {
+				capital_scope = { create_unit = { division = "division_template = \"乙种步兵师\" start_experience_factor = 0.35 start_equipment_factor = 1.0 start_manpower_factor = 1.0" owner = PRC count = 6 } }
+			}
+			if = {
+				limit = { 620 = { is_controlled_by = PRC } }
+				620 = { create_unit = { division = "division_template = \"乙种步兵师\" start_experience_factor = 0.35 start_equipment_factor = 1.0 start_manpower_factor = 1.0" owner = PRC count = 5 } }
+			}
+			else = {
+				capital_scope = { create_unit = { division = "division_template = \"乙种步兵师\" start_experience_factor = 0.35 start_equipment_factor = 1.0 start_manpower_factor = 1.0" owner = PRC count = 5 } }
+			}
+
+			country_event = { id = ms98_difficulty.3 }
 		}
 	}
 }
@@ -719,20 +929,29 @@ ms98_grant_nato_amphibious_readiness = {
 		else = {
 			set_technology = { transport = 1 landing_craft = 1 tank_landing_craft = 1 }
 		}
-		add_timed_idea = {
-			idea = ms98_nato_beachhead_supply_idea
-			days = 180
+		if = {
+			limit = { NOT = { has_global_flag = ms98_diff_wheelchair } }
+			add_timed_idea = {
+				idea = ms98_nato_beachhead_supply_idea
+				days = 180
+			}
+			add_fuel = 120000
+			add_manpower = 220000
+			add_equipment_to_stockpile = { type = convoy amount = 350 }
 		}
-		add_fuel = 120000
-		add_manpower = 220000
-		add_equipment_to_stockpile = { type = convoy amount = 350 }
 	}
 	if = {
-		limit = { country_exists = USA }
+		limit = {
+			NOT = { has_global_flag = ms98_diff_wheelchair }
+			country_exists = USA
+		}
 		USA = { add_equipment_to_stockpile = { type = convoy amount = 700 } }
 	}
 	if = {
-		limit = { NOT = { has_global_flag = ms98_nato_forward_ports_upgraded } }
+		limit = {
+			NOT = { has_global_flag = ms98_diff_wheelchair }
+			NOT = { has_global_flag = ms98_nato_forward_ports_upgraded }
+		}
 		set_global_flag = ms98_nato_forward_ports_upgraded
 		if = {
 			limit = { 1031 = { controller = { OR = { tag = USA AND = { is_in_faction_with = USA has_war_with = PRC } } } } }
@@ -903,6 +1122,7 @@ ms98_nato_tianjin_main_landing = {
 		ms98_grant_nato_amphibious_readiness = yes
 		ms98_resolve_nato_staging_ports = yes
 		set_global_flag = ms98_tianjin_landing_fired
+		ms98_spr_spawn_tianjin_volunteers = yes
 		# ---- 北约第一主力登陆军（美军为首）：天津港 + 相邻滩头同时登陆，主攻北京 ----
 		if = {
 			limit = { PRC = { controls_province = 10068 } }
@@ -1072,6 +1292,10 @@ ms98_nato_tianjin_main_landing = {
 
 		PRC = { country_event = { id = ms98_fsbj_ops.1 } }
 		ms98_nightmare_war_start_surge = yes
+		if = {
+			limit = { has_global_flag = ms98_diff_wheelchair }
+			ms98_wheelchair_prc_war_reinforcements = yes
+		}
 		if = {
 			limit = { country_exists = PRC
 			NOT = { has_global_flag = ms98_fsbj_solar_blackout_active }

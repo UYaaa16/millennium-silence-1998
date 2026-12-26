@@ -1,0 +1,494 @@
+# Millennium Silence 1998 - Spain 1998 Decisions & Missions
+
+ms98_spr_eta_crackdown_category = {
+	# 每30天触发一次“埃塔组织暗杀政府要员！”（90%失败 / 10%移除随机政治顾问）
+	ms98_spr_eta_assassination_mission = {
+		icon = generic_political_discourse
+		allowed = { original_tag = SPR }
+		activation = {
+			has_idea = ms98_spr_eta_threat_idea
+		}
+		available = {
+			NOT = { has_idea = ms98_spr_eta_threat_idea }
+		}
+		cancel_trigger = {
+			NOT = { has_idea = ms98_spr_eta_threat_idea }
+		}
+		selectable_mission = no
+		is_good = no
+		days_mission_timeout = 30
+		timeout_effect = {
+			custom_effect_tooltip = ms98_spr_eta_assassination_roll_10_tt
+			hidden_effect = {
+				ms98_spr_eta_assassination_roll_10 = yes
+			}
+		}
+	}
+
+	# 埃塔死灰复燃：巴斯克(792) 30天
+	ms98_spr_eta_resurge_basque_mission = {
+		icon = generic_operation
+		allowed = { original_tag = SPR }
+		activation = {
+			has_country_flag = ms98_spr_eta_sweep_unlocked
+			ms98_spr_eta_any_active = yes
+			792 = {
+				is_owned_by = SPR
+				has_state_flag = ms98_spr_eta_zone
+				NOT = { has_dynamic_modifier = { modifier = ms98_spr_eta_presence_dm } }
+			}
+		}
+		available = {
+			OR = {
+				NOT = { ms98_spr_eta_any_active = yes }
+				792 = { has_dynamic_modifier = { modifier = ms98_spr_eta_presence_dm } }
+			}
+		}
+		cancel_trigger = {
+			OR = {
+				NOT = { ms98_spr_eta_any_active = yes }
+				NOT = { 792 = { is_owned_by = SPR } }
+			}
+		}
+		selectable_mission = no
+		is_good = no
+		days_mission_timeout = 30
+		timeout_effect = {
+			792 = {
+				add_dynamic_modifier = { modifier = ms98_spr_eta_presence_dm }
+			}
+			hidden_effect = { ms98_spr_eta_recount_and_check = yes }
+		}
+	}
+
+	# 埃塔死灰复燃：其他已清理的周边地区 45天（优先巴斯克邻近州）
+	ms98_spr_eta_resurge_region_mission = {
+		icon = generic_operation
+		allowed = { original_tag = SPR }
+		activation = {
+			has_country_flag = ms98_spr_eta_sweep_unlocked
+			ms98_spr_eta_any_active = yes
+			any_owned_state = {
+				NOT = { state = 792 }
+				has_state_flag = ms98_spr_eta_zone
+				NOT = { has_dynamic_modifier = { modifier = ms98_spr_eta_presence_dm } }
+			}
+		}
+		available = {
+			OR = {
+				NOT = { ms98_spr_eta_any_active = yes }
+				NOT = {
+					any_owned_state = {
+						NOT = { state = 792 }
+						has_state_flag = ms98_spr_eta_zone
+						NOT = { has_dynamic_modifier = { modifier = ms98_spr_eta_presence_dm } }
+					}
+				}
+			}
+		}
+		cancel_trigger = {
+			NOT = { ms98_spr_eta_any_active = yes }
+		}
+		selectable_mission = no
+		is_good = no
+		days_mission_timeout = 45
+		timeout_effect = {
+			custom_effect_tooltip = ms98_spr_eta_resurge_region_tt
+			hidden_effect = { ms98_spr_eta_resurge_region = yes }
+		}
+	}
+
+	# 常规打击埃塔组织（10 PP，30天，地图点选）
+	ms98_spr_eta_sweep_normal = {
+		icon = generic_police_action
+		allowed = { original_tag = SPR }
+		state_target = yes
+		target_array = owned_states
+		target_trigger = {
+			FROM = {
+				has_dynamic_modifier = { modifier = ms98_spr_eta_presence_dm }
+			}
+		}
+		visible = {
+			has_country_flag = ms98_spr_eta_sweep_unlocked
+			NOT = { has_idea = ms98_spr_eta_crackdown_idea }
+		}
+		available = {
+			FROM = {
+				is_owned_by = SPR
+				has_dynamic_modifier = { modifier = ms98_spr_eta_presence_dm }
+			}
+		}
+		on_map_mode = map_and_decisions_view
+		cost = 10
+		days_remove = 30
+		fire_only_once = no
+		cancel_trigger = {
+			FROM = {
+				NOT = { has_dynamic_modifier = { modifier = ms98_spr_eta_presence_dm } }
+			}
+		}
+		remove_effect = {
+			FROM = {
+				remove_dynamic_modifier = { modifier = ms98_spr_eta_presence_dm }
+			}
+			hidden_effect = {
+				ms98_spr_eta_recount_and_check = yes
+			}
+		}
+		ai_will_do = {
+			factor = 40
+			modifier = {
+				factor = 2
+				FROM = { state = 792 }
+			}
+		}
+	}
+
+	# V5“重拳应对”期间打击埃塔组织（花费翻倍 20 PP，时间缩短至 20 天，地图点选）
+	ms98_spr_eta_sweep_hardline = {
+		icon = generic_police_action
+		allowed = { original_tag = SPR }
+		state_target = yes
+		target_array = owned_states
+		target_trigger = {
+			FROM = {
+				has_dynamic_modifier = { modifier = ms98_spr_eta_presence_dm }
+			}
+		}
+		visible = {
+			has_country_flag = ms98_spr_eta_sweep_unlocked
+			has_idea = ms98_spr_eta_crackdown_idea
+		}
+		available = {
+			FROM = {
+				is_owned_by = SPR
+				has_dynamic_modifier = { modifier = ms98_spr_eta_presence_dm }
+			}
+		}
+		on_map_mode = map_and_decisions_view
+		cost = 20
+		days_remove = 20
+		fire_only_once = no
+		cancel_trigger = {
+			FROM = {
+				NOT = { has_dynamic_modifier = { modifier = ms98_spr_eta_presence_dm } }
+			}
+		}
+		remove_effect = {
+			FROM = {
+				remove_dynamic_modifier = { modifier = ms98_spr_eta_presence_dm }
+			}
+			hidden_effect = {
+				ms98_spr_eta_recount_and_check = yes
+				# 清理到巴斯克(792)或埃塔控制地区少于3个时，触发一次反扑暗杀（80%失败 / 20%成功）
+				if = {
+					limit = {
+						NOT = { has_country_flag = ms98_spr_v5_backlash_fired }
+						OR = {
+							FROM = { state = 792 }
+							check_variable = { ms98_spr_eta_state_count < 3 }
+						}
+					}
+					set_country_flag = ms98_spr_v5_backlash_fired
+					ms98_spr_eta_assassination_roll_20 = yes
+				}
+			}
+		}
+		ai_will_do = {
+			factor = 60
+			modifier = {
+				factor = 2
+				FROM = { state = 792 }
+			}
+		}
+	}
+}
+
+ms98_spr_kosovo_category = {
+	# V21 解锁：准备介入科索沃（50 PP，占用7天民工1座、军工1座，完成后 V23 缩短至7天）
+	ms98_spr_prepare_kosovo_intervention = {
+		icon = generic_air
+		allowed = { original_tag = SPR }
+		visible = {
+			has_country_flag = ms98_spr_kosovo_prep_unlocked
+			NOT = { has_country_flag = ms98_spr_kosovo_prep_done }
+			NOT = { has_global_flag = ms98_kosovo_war_ended }
+		}
+		cost = 50
+		days_remove = 7
+		fire_only_once = yes
+		complete_effect = {
+			add_offsite_building = { type = industrial_complex level = -1 }
+			add_offsite_building = { type = arms_factory level = -1 }
+		}
+		remove_effect = {
+			add_offsite_building = { type = industrial_complex level = 1 }
+			add_offsite_building = { type = arms_factory level = 1 }
+			set_country_flag = ms98_spr_kosovo_prep_done
+			mark_focus_tree_layout_dirty = yes
+			custom_effect_tooltip = ms98_spr_kosovo_prep_done_tt
+		}
+		ai_will_do = {
+			factor = 100
+		}
+	}
+}
+
+ms98_spr_armaments_category = {
+	# 1. 下水 F-100 型“阿尔瓦罗·德·巴赞”级宙斯盾护卫舰（仅一次，25pp，30天，+1护卫舰）
+	ms98_spr_arm_f100 = {
+		icon = generic_naval
+		allowed = { original_tag = SPR }
+		visible = { has_completed_focus = SPR_ms98_v28_special_armaments }
+		cost = 25
+		days_remove = 30
+		fire_only_once = yes
+		remove_effect = {
+			if = {
+				limit = { has_dlc = "Man the Guns" }
+				if = {
+					limit = { NOT = { has_country_flag = ms98_spr_f100_variant_ready } }
+					set_country_flag = ms98_spr_f100_variant_ready
+					create_equipment_variant = {
+						name = "阿尔瓦罗·德·巴赞级 宙斯盾护卫舰"
+						type = ship_hull_light_2
+						parent_version = 0
+						modules = {
+							fixed_ship_battery_slot = dp_light_battery_2
+							fixed_ship_anti_air_slot = nato_ship_rim7_sparrow
+							fixed_ship_fire_control_system_slot = ship_fire_control_system_1
+							fixed_ship_radar_slot = ship_radar_1
+							fixed_ship_torpedo_slot = nato_ship_mk32_torp
+							fixed_ship_engine_slot = light_ship_engine_2
+							mid_1_custom_slot = ship_depth_charge_2
+							rear_1_custom_slot = ship_airplane_launcher_1
+						}
+					}
+				}
+				create_ship = {
+					name = "阿尔瓦罗·德·巴赞号 (F-101)"
+					type = ship_hull_light_2
+					equipment_variant = "阿尔瓦罗·德·巴赞级 宙斯盾护卫舰"
+					creator = SPR
+				}
+			}
+			else = {
+				create_ship = {
+					name = "阿尔瓦罗·德·巴赞号 (F-101)"
+					type = destroyer_2
+					equipment_variant = "阿尔瓦罗·德·巴赞级 宙斯盾护卫舰"
+					creator = SPR
+				}
+			}
+		}
+		ai_will_do = { factor = 20 }
+	}
+
+	# 2. 启动 S-80 型潜艇前期立项（仅一次，50pp，45天，+25%潜艇研究加成）
+	ms98_spr_arm_s80 = {
+		icon = generic_naval
+		allowed = { original_tag = SPR }
+		visible = { has_completed_focus = SPR_ms98_v28_special_armaments }
+		cost = 50
+		days_remove = 45
+		fire_only_once = yes
+		remove_effect = {
+			add_tech_bonus = {
+				name = ms98_spr_arm_s80
+				bonus = 0.25
+				uses = 1
+				category = ss_tech
+			}
+		}
+		ai_will_do = { factor = 12 }
+	}
+
+	# 3. “加利西亚”级两栖船坞登陆舰服役（仅一次，25pp，45天，+5移动港口，+10运输舰）
+	ms98_spr_arm_galicia_lpd = {
+		icon = generic_naval
+		allowed = { original_tag = SPR }
+		visible = { has_completed_focus = SPR_ms98_v28_special_armaments }
+		cost = 25
+		days_remove = 45
+		fire_only_once = yes
+		remove_effect = {
+			add_equipment_to_stockpile = {
+				type = floating_harbor_equipment_1
+				amount = 5
+				producer = SPR
+			}
+			add_equipment_to_stockpile = {
+				type = convoy
+				amount = 10
+				producer = SPR
+			}
+		}
+		ai_will_do = { factor = 15 }
+	}
+
+	# 4. 采购“台风”战斗机（可重复3次，100pp，180天，+50架“台风”战斗机）
+	ms98_spr_arm_typhoon = {
+		icon = generic_air
+		allowed = { original_tag = SPR }
+		visible = {
+			has_completed_focus = SPR_ms98_v28_special_armaments
+			check_variable = { ms98_spr_typhoon_orders < 3 }
+		}
+		cost = 100
+		days_remove = 180
+		fire_only_once = no
+		complete_effect = {
+			add_to_variable = { ms98_spr_typhoon_orders = 1 }
+		}
+		remove_effect = {
+			if = {
+				limit = { has_dlc = "By Blood Alone" }
+				if = {
+					limit = { NOT = { has_country_flag = ms98_spr_typhoon_variant_ready } }
+					set_country_flag = ms98_spr_typhoon_variant_ready
+					create_equipment_variant = {
+						name = "EF-2000 台风战斗机"
+						type = small_plane_airframe_1
+						modules = {
+							fixed_main_weapon_slot = nato_m61_vulcan_2x
+							fixed_auxiliary_weapon_slot_1 = nato_aim9x_2x
+							engine_type_slot = nato_f100_2x
+							special_type_slot_1 = drop_tanks
+							special_type_slot_2 = nato_gps_ins_nav
+							aerodynamics_type_slot = ms98_aero_variable_sweep
+						}
+					}
+				}
+				add_equipment_to_stockpile = {
+					type = small_plane_airframe_1
+					variant_name = "EF-2000 台风战斗机"
+					amount = 50
+					producer = SPR
+				}
+			}
+			else = {
+				add_equipment_to_stockpile = {
+					type = fighter_equipment_1
+					amount = 50
+					producer = SPR
+				}
+			}
+		}
+		ai_will_do = { factor = 15 }
+	}
+
+	# 5. 启动 A400M 军用运输机项目（仅一次，50pp，45天，+25%运输机研究加成）
+	ms98_spr_arm_a400m = {
+		icon = generic_air
+		allowed = { original_tag = SPR }
+		visible = { has_completed_focus = SPR_ms98_v28_special_armaments }
+		cost = 50
+		days_remove = 45
+		fire_only_once = yes
+		remove_effect = {
+			add_tech_bonus = {
+				name = ms98_spr_arm_a400m
+				bonus = 0.25
+				uses = 1
+				category = transport_planes_cat
+			}
+		}
+		ai_will_do = { factor = 10 }
+	}
+
+	# 6. “豹 2E”主战坦克计划（仅一次，250pp，90天，获德国豹2许可 + 启动4次×90天自动交付，每次50辆德国中型坦克）
+	ms98_spr_arm_leopard2e = {
+		icon = generic_tank
+		allowed = { original_tag = SPR }
+		visible = { has_completed_focus = SPR_ms98_v28_special_armaments }
+		cost = 250
+		days_remove = 90
+		fire_only_once = yes
+		remove_effect = {
+			if = {
+				limit = { country_exists = GER }
+				if = {
+					limit = { has_dlc = "No Step Back" }
+					GER = {
+						create_production_license = {
+							target = SPR
+							equipment = { type = medium_tank_chassis_2 }
+							cost_factor = 0
+						}
+					}
+				}
+				else = {
+					GER = {
+						create_production_license = {
+							target = SPR
+							equipment = { type = medium_tank_equipment_2 }
+							cost_factor = 0
+						}
+					}
+				}
+			}
+			set_variable = { ms98_spr_leopard_batches_left = 4 }
+			activate_mission = ms98_spr_leopard2_delivery_mission
+		}
+		ai_will_do = { factor = 25 }
+	}
+
+	# 自动计时决议：交付豹 2 坦克（重复4次，每次90天，获得50辆德国生产的中型坦克）
+	ms98_spr_leopard2_delivery_mission = {
+		icon = generic_tank
+		allowed = { original_tag = SPR }
+		activation = { always = no }
+		available = { always = no }
+		selectable_mission = no
+		is_good = yes
+		days_mission_timeout = 90
+		timeout_effect = {
+			if = {
+				limit = { has_dlc = "No Step Back" }
+				add_equipment_to_stockpile = {
+					type = medium_tank_chassis_2
+					variant_name = "豹 2A5 主战坦克"
+					amount = 50
+					producer = GER
+				}
+			}
+			else = {
+				add_equipment_to_stockpile = {
+					type = medium_tank_equipment_2
+					amount = 50
+					producer = GER
+				}
+			}
+			subtract_from_variable = { ms98_spr_leopard_batches_left = 1 }
+			if = {
+				limit = { check_variable = { ms98_spr_leopard_batches_left > 0 } }
+				activate_mission = ms98_spr_leopard2_delivery_mission
+			}
+		}
+	}
+
+	# 7. 购买“皮萨罗”(Pizarro) 步兵战车（仅一次，100pp，45天，+200机械化步兵装备，+25%机械化步兵研究加成）
+	ms98_spr_arm_pizarro = {
+		icon = generic_army_support
+		allowed = { original_tag = SPR }
+		visible = { has_completed_focus = SPR_ms98_v28_special_armaments }
+		cost = 100
+		days_remove = 45
+		fire_only_once = yes
+		remove_effect = {
+			add_equipment_to_stockpile = {
+				type = mechanized_equipment_1
+				amount = 200
+				producer = SPR
+			}
+			add_tech_bonus = {
+				name = ms98_spr_arm_pizarro
+				bonus = 0.25
+				uses = 1
+				category = cat_mechanized_equipment
+			}
+		}
+		ai_will_do = { factor = 18 }
+	}
+}

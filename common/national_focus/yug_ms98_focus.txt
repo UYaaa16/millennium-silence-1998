@@ -350,7 +350,14 @@ focus_tree = {
 		cost = 6
 		ai_will_do = { factor = 8 }
 		completion_reward = {
-			108 = { add_extra_state_shared_building_slots = 3 add_building_construction = { type = arms_factory level = 2 instant_build = yes } }
+		
+			army_experience = 20
+			add_tech_bonus = {
+				name = YUG_ms98_s3_a_sava_arsenals
+				bonus = 0.50
+				uses = 1
+				category = infantry_weapons
+			}
 		}
 	}
 
@@ -409,10 +416,6 @@ focus_tree = {
 			add_popularity = { ideology = democratic popularity = 0.14 }
 			add_political_power = 80
 			add_stability = 0.05
-			802 = {
-				add_extra_state_shared_building_slots = 2
-				add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
-			}
 			set_country_flag = ms98_yug_route_b
 			mark_focus_tree_layout_dirty = yes
 			custom_effect_tooltip = ms98_unlock_stage3_focus_tt
@@ -435,9 +438,13 @@ focus_tree = {
 		cost = 6
 		ai_will_do = { factor = 10 }
 		completion_reward = {
-			107 = {
-				add_extra_state_shared_building_slots = 2
-				add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
+		
+			add_political_power = 50
+			add_tech_bonus = {
+				name = YUG_ms98_belgrade_trade_hub
+				bonus = 0.50
+				uses = 1
+				category = industry
 			}
 		}
 	}
@@ -451,7 +458,14 @@ focus_tree = {
 		cost = 6
 		ai_will_do = { factor = 10 }
 		completion_reward = {
-			45 = { add_extra_state_shared_building_slots = 2 add_building_construction = { type = industrial_complex level = 2 instant_build = yes } }
+		
+			add_political_power = 50
+			add_tech_bonus = {
+				name = YUG_ms98_s3_b_danube_ports
+				bonus = 0.50
+				uses = 1
+				category = industry
+			}
 		}
 	}
 
@@ -466,7 +480,6 @@ focus_tree = {
 		completion_reward = {
 			add_tech_bonus = { name = YUG_ms98_s3_b_tech bonus = 1.0 uses = 2 category = industry }
 			# MS98_ORIG_BUFFED
-			107 = { add_extra_state_shared_building_slots = 2 add_building_construction = { type = industrial_complex level = 1 instant_build = yes } }
 		}
 	}
 
@@ -599,7 +612,14 @@ focus_tree = {
 		cost = 6
 		ai_will_do = { factor = 6 }
 		completion_reward = {
-			107 = { add_extra_state_shared_building_slots = 3 add_building_construction = { type = arms_factory level = 2 instant_build = yes } }
+		
+			army_experience = 20
+			add_tech_bonus = {
+				name = YUG_ms98_s3_c_federal_heavy_plants
+				bonus = 0.50
+				uses = 1
+				category = infantry_weapons
+			}
 		}
 	}
 
@@ -691,7 +711,7 @@ focus_tree = {
 		completion_reward = {
 			add_political_power = 60
 			add_tech_bonus = { name = YUG_ms98_exp_zastava_restructure bonus = 0.75 uses = 2 category = industry }
-			107 = { add_extra_state_shared_building_slots = 3 add_building_construction = { type = arms_factory level = 2 instant_build = yes } }
+			107 = { add_extra_state_shared_building_slots = 1 add_building_construction = { type = arms_factory level = 1 instant_build = yes } }
 		}
 	}
 	focus = {
@@ -703,7 +723,7 @@ focus_tree = {
 		prerequisite = { focus = YUG_ms98_exp_pupin_digital_backbone }
 		ai_will_do = { factor = 12 }
 		completion_reward = {
-			45 = { if = { limit = { free_building_slots = { building = infrastructure size > 0 } } add_building_construction = { type = infrastructure level = 2 instant_build = yes } } add_extra_state_shared_building_slots = 2 add_building_construction = { type = industrial_complex level = 2 instant_build = yes } }
+			45 = { if = { limit = { free_building_slots = { building = infrastructure size > 0 } } add_building_construction = { type = infrastructure level = 2 instant_build = yes } }}
 		}
 	}
 	focus = {
@@ -716,7 +736,7 @@ focus_tree = {
 		ai_will_do = { factor = 12 }
 		completion_reward = {
 			add_tech_bonus = { name = YUG_ms98_exp_bor_copper_modernization bonus = 1.0 uses = 2 category = electronics }
-			108 = { add_extra_state_shared_building_slots = 2 add_building_construction = { type = ms98_wafer_fab level = 1 instant_build = yes } add_building_construction = { type = industrial_complex level = 1 instant_build = yes } }
+			108 = {add_building_construction = { type = ms98_wafer_fab level = 1 instant_build = yes } }
 			ms98_step_up_edu_law = yes
 		}
 	}
@@ -729,7 +749,7 @@ focus_tree = {
 		prerequisite = { focus = YUG_ms98_exp_zastava_restructure }
 		ai_will_do = { factor = 12 }
 		completion_reward = {
-			764 = { add_extra_state_shared_building_slots = 2 add_building_construction = { type = industrial_complex level = 2 instant_build = yes } add_resource = { type = steel amount = 14 } add_resource = { type = oil amount = 6 } }
+			764 = {add_resource = { type = steel amount = 14 } add_resource = { type = oil amount = 6 } }
 			add_fuel = 25000
 		}
 	}
@@ -744,7 +764,7 @@ focus_tree = {
 		completion_reward = {
 			add_stability = 0.06
 			add_political_power = 90
-			45 = { add_extra_state_shared_building_slots = 1 if = { limit = { free_building_slots = { building = ms98_tax_bureau size > 0 include_locked = yes } } add_building_construction = { type = ms98_tax_bureau level = 1 instant_build = yes } } add_building_construction = { type = industrial_complex level = 1 instant_build = yes } }
+			45 = {if = { limit = { free_building_slots = { building = ms98_tax_bureau size > 0 include_locked = yes } } add_building_construction = { type = ms98_tax_bureau level = 1 instant_build = yes } }}
 			105 = { if = { limit = { free_building_slots = { building = ms98_free_trade_port size > 0 include_locked = yes } } add_building_construction = { type = ms98_free_trade_port level = 1 instant_build = yes } } }
 			ms98_econ_recalculate = yes
 		}
@@ -758,7 +778,6 @@ focus_tree = {
 		prerequisite = { focus = YUG_ms98_exp_bor_copper_modernization focus = YUG_ms98_exp_pancevo_energy_grid }
 		ai_will_do = { factor = 12 }
 		completion_reward = {
-			105 = { add_extra_state_shared_building_slots = 3 add_building_construction = { type = arms_factory level = 3 instant_build = yes } }
 			add_tech_bonus = { name = YUG_ms98_exp_bar_port_corridor bonus = 0.75 uses = 2 category = industry }
 		}
 	}
@@ -786,7 +805,7 @@ focus_tree = {
 		prerequisite = { focus = YUG_ms98_exp_bar_port_corridor }
 		ai_will_do = { factor = 12 }
 		completion_reward = {
-			108 = { add_extra_state_shared_building_slots = 2 add_building_construction = { type = industrial_complex level = 2 instant_build = yes } add_resource = { type = aluminium amount = 12 } add_resource = { type = steel amount = 12 } }
+			108 = {add_resource = { type = aluminium amount = 12 } add_resource = { type = steel amount = 12 } }
 		}
 	}
 	focus = {
@@ -832,7 +851,7 @@ focus_tree = {
 		completion_reward = {
 			add_political_power = 80
 			add_stability = 0.04
-			45 = { add_extra_state_shared_building_slots = 2 add_building_construction = { type = industrial_complex level = 2 instant_build = yes } if = { limit = { free_building_slots = { building = ms98_state_bank size > 0 include_locked = yes } } add_building_construction = { type = ms98_state_bank level = 1 instant_build = yes } } }
+			45 = {if = { limit = { free_building_slots = { building = ms98_state_bank size > 0 include_locked = yes } } add_building_construction = { type = ms98_state_bank level = 1 instant_build = yes } } }
 			subtract_from_variable = { ms98_debt = 40 }
 			clamp_variable = { var = ms98_debt min = 0 }
 			ms98_econ_recalculate = yes
@@ -914,7 +933,7 @@ focus_tree = {
 		completion_reward = {
 			army_experience = 30
 			add_tech_bonus = { name = YUG_ms98_exp_m84_modernization bonus = 1.0 uses = 2 category = armor }
-			45 = { add_extra_state_shared_building_slots = 2 add_building_construction = { type = arms_factory level = 2 instant_build = yes } }
+			45 = { add_extra_state_shared_building_slots = 1 add_building_construction = { type = arms_factory level = 1 instant_build = yes } }
 			add_ideas = ms98_yug_doc_armor_idea
 		}
 	}
@@ -928,7 +947,6 @@ focus_tree = {
 		ai_will_do = { factor = 12 }
 		completion_reward = {
 			navy_experience = 35
-			105 = { add_extra_state_shared_building_slots = 3 add_building_construction = { type = dockyard level = 3 instant_build = yes } }
 		}
 	}
 	focus = {
@@ -985,7 +1003,6 @@ focus_tree = {
 		completion_reward = {
 			navy_experience = 30
 			add_tech_bonus = { name = YUG_ms98_exp_tivat_fleet_refit bonus = 1.0 uses = 2 category = ss_tech }
-			105 = { add_extra_state_shared_building_slots = 1 add_building_construction = { type = dockyard level = 1 instant_build = yes } }
 		}
 	}
 	focus = {
@@ -1084,7 +1101,6 @@ focus_tree = {
 		prerequisite = { focus = YUG_ms98_exp_crisis_readiness_order }
 		ai_will_do = { factor = 12 }
 		completion_reward = {
-			108 = { add_extra_state_shared_building_slots = 3 add_building_construction = { type = arms_factory level = 3 instant_build = yes } }
 			add_tech_bonus = { name = YUG_ms98_exp_dispersed_war_industry bonus = 0.75 uses = 2 category = industry }
 		}
 	}

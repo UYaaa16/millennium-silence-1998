@@ -1,0 +1,291 @@
+# Millennium Silence 1998 - Spain 1998 Scripted Effects
+
+# 开局初始化自治地区修正（巴斯克792、加利西亚171、加泰罗尼亚165）与埃塔组织修正（巴斯克及周边5州共6州）
+ms98_spr_1998_setup = {
+	if = {
+		limit = { NOT = { has_country_flag = ms98_spr_1998_init_done } }
+		set_country_flag = ms98_spr_1998_init_done
+		# 自治地区修正：巴斯克(792)、加利西亚(171)、加泰罗尼亚(165)
+		792 = {
+			if = {
+				limit = { NOT = { has_dynamic_modifier = { modifier = ms98_spr_autonomous_region_dm } } }
+				add_dynamic_modifier = { modifier = ms98_spr_autonomous_region_dm }
+			}
+		}
+		171 = {
+			if = {
+				limit = { NOT = { has_dynamic_modifier = { modifier = ms98_spr_autonomous_region_dm } } }
+				add_dynamic_modifier = { modifier = ms98_spr_autonomous_region_dm }
+			}
+		}
+		165 = {
+			if = {
+				limit = { NOT = { has_dynamic_modifier = { modifier = ms98_spr_autonomous_region_dm } } }
+				add_dynamic_modifier = { modifier = ms98_spr_autonomous_region_dm }
+			}
+		}
+		# 埃塔组织地区修正：巴斯克(792) + 周边5州（纳瓦拉172、布尔戈斯-拉里奥哈176、阿斯图里亚斯-坎塔布里亚790、西阿拉贡166、加泰罗尼亚165）
+		every_owned_state = {
+			limit = {
+				OR = {
+					state = 792
+					state = 172
+					state = 176
+					state = 790
+					state = 166
+					state = 165
+				}
+			}
+			set_state_flag = ms98_spr_eta_zone
+			if = {
+				limit = { NOT = { has_dynamic_modifier = { modifier = ms98_spr_eta_presence_dm } } }
+				add_dynamic_modifier = { modifier = ms98_spr_eta_presence_dm }
+			}
+		}
+		set_variable = { ms98_spr_eta_state_count = 6 }
+		set_variable = { ms98_spr_typhoon_orders = 0 }
+		# 设定1998年1月15-30日随机暗杀触发日 & 4月随机矿坝事故日
+		random_list = {
+			10 = { set_variable = { ms98_spr_jan_eta_day = 15 } }
+			10 = { set_variable = { ms98_spr_jan_eta_day = 18 } }
+			10 = { set_variable = { ms98_spr_jan_eta_day = 21 } }
+			10 = { set_variable = { ms98_spr_jan_eta_day = 24 } }
+			10 = { set_variable = { ms98_spr_jan_eta_day = 27 } }
+			10 = { set_variable = { ms98_spr_jan_eta_day = 29 } }
+		}
+		random_list = {
+			10 = { set_variable = { ms98_spr_apr_dam_day = 5 } }
+			10 = { set_variable = { ms98_spr_apr_dam_day = 10 } }
+			10 = { set_variable = { ms98_spr_apr_dam_day = 15 } }
+			10 = { set_variable = { ms98_spr_apr_dam_day = 20 } }
+			10 = { set_variable = { ms98_spr_apr_dam_day = 25 } }
+			10 = { set_variable = { ms98_spr_apr_dam_day = 28 } }
+		}
+		# 确保旧版4个开局精神彻底清除
+		if = { limit = { has_idea = ms98_spr_mediterranean_growth_1998 } remove_ideas = ms98_spr_mediterranean_growth_1998 }
+		if = { limit = { has_idea = ms98_spr_tercio_legion_heritage_1998 } remove_ideas = ms98_spr_tercio_legion_heritage_1998 }
+		if = { limit = { has_idea = ms98_spr_eta_separatist_shadow_1998 } remove_ideas = ms98_spr_eta_separatist_shadow_1998 }
+		if = { limit = { has_idea = ms98_spr_structural_unemployment_1998 } remove_ideas = ms98_spr_structural_unemployment_1998 }
+	}
+}
+
+# 刷新埃塔控制州数量，并在清零后结算“蛰伏的埃塔组织”
+ms98_spr_eta_recount_and_check = {
+	set_variable = { ms98_spr_eta_state_count = 0 }
+	every_owned_state = {
+		limit = { has_dynamic_modifier = { modifier = ms98_spr_eta_presence_dm } }
+		SPR = { add_to_variable = { ms98_spr_eta_state_count = 1 } }
+	}
+	if = {
+		limit = { check_variable = { ms98_spr_eta_state_count = 0 } }
+		if = {
+			limit = { has_idea = ms98_spr_eta_threat_idea }
+			remove_ideas = ms98_spr_eta_threat_idea
+		}
+		if = {
+			limit = { has_idea = ms98_spr_eta_crackdown_idea }
+			remove_ideas = ms98_spr_eta_crackdown_idea
+		}
+		if = {
+			limit = { has_idea = ms98_spr_eta_fragile_truce_idea }
+			remove_ideas = ms98_spr_eta_fragile_truce_idea
+		}
+		if = {
+			limit = { NOT = { has_idea = ms98_spr_eta_dormant_idea } }
+			add_ideas = ms98_spr_eta_dormant_idea
+		}
+		clr_country_flag = ms98_spr_eta_sweep_unlocked
+	}
+}
+
+# 随机移除一位西班牙政治顾问（用于埃塔暗杀成功）
+ms98_spr_eta_kill_random_advisor = {
+	if = {
+		limit = {
+			any_character = {
+				is_character_slot = political_advisor
+			}
+		}
+		random_character = {
+			limit = {
+				is_character_slot = political_advisor
+			}
+			retire = yes
+		}
+	}
+	else = {
+		add_political_power = -50
+	}
+}
+
+# 埃塔定期暗杀（90%失败 / 10%成功）
+ms98_spr_eta_assassination_roll_10 = {
+	random_list = {
+		90 = {
+			# 无事发生
+		}
+		10 = {
+			country_event = { id = ms98_spr_1998.3 }
+		}
+	}
+}
+
+# V5 重拳打击反扑暗杀（80%失败 / 20%成功）
+ms98_spr_eta_assassination_roll_20 = {
+	random_list = {
+		80 = {
+			country_event = { id = ms98_spr_1998.12 }
+		}
+		20 = {
+			country_event = { id = ms98_spr_1998.3 }
+		}
+	}
+}
+
+# 埃塔在已清理区域死灰复燃（优先巴斯克邻近州）
+ms98_spr_eta_resurge_region = {
+	if = {
+		limit = {
+			any_owned_state = {
+				OR = { state = 172 state = 176 state = 790 }
+				has_state_flag = ms98_spr_eta_zone
+				NOT = { has_dynamic_modifier = { modifier = ms98_spr_eta_presence_dm } }
+			}
+		}
+		random_owned_state = {
+			limit = {
+				OR = { state = 172 state = 176 state = 790 }
+				has_state_flag = ms98_spr_eta_zone
+				NOT = { has_dynamic_modifier = { modifier = ms98_spr_eta_presence_dm } }
+			}
+			add_dynamic_modifier = { modifier = ms98_spr_eta_presence_dm }
+		}
+	}
+	else_if = {
+		limit = {
+			any_owned_state = {
+				OR = { state = 166 state = 165 }
+				has_state_flag = ms98_spr_eta_zone
+				NOT = { has_dynamic_modifier = { modifier = ms98_spr_eta_presence_dm } }
+			}
+		}
+		random_owned_state = {
+			limit = {
+				OR = { state = 166 state = 165 }
+				has_state_flag = ms98_spr_eta_zone
+				NOT = { has_dynamic_modifier = { modifier = ms98_spr_eta_presence_dm } }
+			}
+			add_dynamic_modifier = { modifier = ms98_spr_eta_presence_dm }
+		}
+	}
+	ms98_spr_eta_recount_and_check = yes
+}
+
+# 埃塔地区破坏（模拟约25%抵抗度非核心地区的基建/工厂破坏概率）
+ms98_spr_eta_monthly_sabotage = {
+	every_owned_state = {
+		limit = { has_dynamic_modifier = { modifier = ms98_spr_eta_presence_dm } }
+		random_list = {
+			82 = {
+				# 无破坏
+			}
+			12 = {
+				damage_building = { type = infrastructure damage = 0.35 }
+			}
+			6 = {
+				if = {
+					limit = { industrial_complex > 0 }
+					damage_building = { type = industrial_complex damage = 0.35 }
+				}
+				else = {
+					damage_building = { type = infrastructure damage = 0.35 }
+				}
+			}
+		}
+	}
+}
+
+# V35 开战后向除西班牙外的每个北约成员国发放“西班牙的支持”（180天消费品-10%）与200支援装备
+ms98_spr_deliver_v35_nato_support = {
+	if = {
+		limit = {
+			SPR = { has_completed_focus = SPR_ms98_v35_nato_material_support }
+			NOT = { has_global_flag = ms98_spr_v35_nato_support_delivered }
+		}
+		set_global_flag = ms98_spr_v35_nato_support_delivered
+		every_country = {
+			limit = {
+				NOT = { tag = SPR }
+				is_in_faction_with = USA
+			}
+			add_timed_idea = {
+				idea = ms98_spr_nato_support_idea
+				days = 180
+			}
+			add_equipment_to_stockpile = {
+				type = support_equipment
+				amount = 200
+				producer = SPR
+			}
+		}
+	}
+}
+
+# V36 开战后北约在天津登陆时，为美国在天津生成2个不可更改/删除的“西班牙志愿军”装甲师
+ms98_spr_spawn_tianjin_volunteers = {
+	if = {
+		limit = {
+			SPR = { has_completed_focus = SPR_ms98_v36_troop_training }
+			NOT = { has_global_flag = ms98_spr_tianjin_volunteers_spawned }
+			country_exists = USA
+			USA = { has_war_with = PRC }
+		}
+		set_global_flag = ms98_spr_tianjin_volunteers_spawned
+		USA = {
+			if = {
+				limit = { NOT = { has_template = "西班牙志愿军" } }
+				division_template = {
+					name = "西班牙志愿军"
+					is_locked = yes
+					division_names_group = SPR_ARM_01
+					regiments = {
+						medium_armor = { x = 0 y = 0 }
+						medium_armor = { x = 0 y = 1 }
+						medium_armor = { x = 0 y = 2 }
+						medium_armor = { x = 1 y = 0 }
+						medium_armor = { x = 1 y = 1 }
+						medium_armor = { x = 1 y = 2 }
+						mechanized = { x = 2 y = 0 }
+						mechanized = { x = 2 y = 1 }
+						mechanized = { x = 2 y = 2 }
+						mechanized = { x = 2 y = 3 }
+					}
+					regimental_support = {
+						artillery_brigade = { x = 0 y = 0 }
+						artillery_brigade = { x = 2 y = 0 }
+					}
+					support = {
+						engineer = { x = 0 y = 0 }
+						recon = { x = 0 y = 1 }
+						signal_company = { x = 0 y = 2 }
+						logistics_company = { x = 0 y = 3 }
+					}
+				}
+			}
+		}
+		609 = {
+			create_unit = {
+				division = "name = \"西班牙志愿军第1装甲师\" division_template = \"西班牙志愿军\" start_experience_factor = 0.60 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+				owner = USA
+				prioritize_location = 10068
+				allow_spawning_on_enemy_provs = yes
+			}
+			create_unit = {
+				division = "name = \"西班牙志愿军第2装甲师\" division_template = \"西班牙志愿军\" start_experience_factor = 0.60 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+				owner = USA
+				prioritize_location = 10068
+				allow_spawning_on_enemy_provs = yes
+			}
+		}
+	}
+}

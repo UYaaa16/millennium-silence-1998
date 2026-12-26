@@ -1,0 +1,135 @@
+# Millennium Silence 1998 - Spain Wartime Stage 2: Appease the Americans Balance of Power
+
+ms98_spr_us_appeasement_bop = {
+	initial_value = -0.40
+	left_side = ms98_spr_bop_domestic_side
+	right_side = ms98_spr_bop_usa_side
+	decision_category = ms98_spr_us_appeasement_bop_category
+
+	# ==========================================================================
+	# 左侧（负值）：国内优先 / 美方不满递增
+	# ==========================================================================
+	side = {
+		id = ms98_spr_bop_domestic_side
+		icon = GFX_bop_DEN_welfare_side
+
+		# -50% ~ 0%：不满的美国人
+		range = {
+			id = ms98_spr_bop_us_unhappy
+			min = -0.50
+			max = 0.00
+			modifier = {
+				political_power_gain = -0.10
+				custom_modifier_tooltip = ms98_spr_bop_us_unhappy_tt
+			}
+			on_activate = {
+				ms98_spr_bop_clear_usa_trade_ideas = yes
+				add_ideas = ms98_spr_bop_usa_trade_unhappy_idea
+			}
+			on_deactivate = {
+				if = {
+					limit = { has_idea = ms98_spr_bop_usa_trade_unhappy_idea }
+					remove_ideas = ms98_spr_bop_usa_trade_unhappy_idea
+				}
+			}
+		}
+
+		# -99% ~ -50%：愤怒的美国人
+		range = {
+			id = ms98_spr_bop_us_furious
+			min = -0.99
+			max = -0.50
+			modifier = {
+				political_power_gain = -0.25
+				custom_modifier_tooltip = ms98_spr_bop_us_furious_tt
+			}
+			on_activate = {
+				ms98_spr_bop_clear_usa_trade_ideas = yes
+				add_ideas = ms98_spr_bop_usa_trade_furious_idea
+			}
+			on_deactivate = {
+				if = {
+					limit = { has_idea = ms98_spr_bop_usa_trade_furious_idea }
+					remove_ideas = ms98_spr_bop_usa_trade_furious_idea
+				}
+			}
+		}
+
+		# -100%：美国人的耐心耗尽了
+		range = {
+			id = ms98_spr_bop_us_exhausted
+			min = -1.00
+			max = -0.99
+			modifier = {
+				custom_modifier_tooltip = ms98_spr_bop_us_exhausted_tt
+			}
+			on_activate = {
+				ms98_spr_us_patience_exhausted_effect = yes
+			}
+		}
+	}
+
+	# ==========================================================================
+	# 右侧（正值）：安抚美国 / 巩固北约同盟
+	# ==========================================================================
+	side = {
+		id = ms98_spr_bop_usa_side
+		icon = GFX_bop_DEN_warfare_side
+
+		# 0% ~ 25%：平静的美国人
+		range = {
+			id = ms98_spr_bop_us_calm
+			min = 0.00
+			max = 0.25
+			modifier = {
+			}
+			on_activate = {
+				ms98_spr_bop_clear_usa_trade_ideas = yes
+			}
+		}
+
+		# 25% ~ 75%：满意的美国人
+		range = {
+			id = ms98_spr_bop_us_pleased
+			min = 0.25
+			max = 0.75
+			modifier = {
+				consumer_goods_factor = -0.10
+				custom_modifier_tooltip = ms98_spr_bop_us_pleased_tt
+			}
+			on_activate = {
+				ms98_spr_bop_clear_usa_trade_ideas = yes
+				add_ideas = ms98_spr_bop_usa_trade_pleased_idea
+			}
+			on_deactivate = {
+				if = {
+					limit = { has_idea = ms98_spr_bop_usa_trade_pleased_idea }
+					remove_ideas = ms98_spr_bop_usa_trade_pleased_idea
+				}
+			}
+		}
+
+		# 75% ~ 100%：牢不可破的同盟
+		range = {
+			id = ms98_spr_bop_us_unbreakable
+			min = 0.75
+			max = 1.00
+			modifier = {
+				consumer_goods_factor = -0.25
+				political_power_gain = 0.10
+				experience_gain_army = 0.05
+				custom_modifier_tooltip = ms98_spr_bop_us_unbreakable_tt
+			}
+			on_activate = {
+				ms98_spr_bop_clear_usa_trade_ideas = yes
+				add_ideas = ms98_spr_bop_usa_trade_unbreakable_idea
+			}
+			on_deactivate = {
+				if = {
+					limit = { has_idea = ms98_spr_bop_usa_trade_unbreakable_idea }
+					remove_ideas = ms98_spr_bop_usa_trade_unbreakable_idea
+				}
+			}
+		}
+	}
+}

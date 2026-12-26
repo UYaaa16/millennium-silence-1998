@@ -9,6 +9,17 @@ ideas = {
 			removal_cost = -1
 			level = 6
 
+			allowed_to_remove = {
+				custom_trigger_tooltip = {
+					tooltip = ms98_spr_not_pledged_no_conscription_tt
+					NOT = { has_country_flag = ms98_spr_no_conscription_pledge }
+				}
+				OR = {
+					NOT = { has_country_flag = ms98_spr_volunteer_locked }
+					has_war = yes
+				}
+			}
+
 			modifier = {
 				conscription = 0.002
 				conscription_factor = -0.70

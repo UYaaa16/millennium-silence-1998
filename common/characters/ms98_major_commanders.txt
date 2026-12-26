@@ -899,7 +899,17 @@ characters = {
 	ms98_KOR_paik_sun_yup = {
 		name = ms98_KOR_paik_sun_yup
 		portraits = {
-			army = { large = GFX_portrait_ms98_KOR_paik_sun_yup small = GFX_portrait_ms98_KOR_paik_sun_yup_small }
+			civilian = { small = GFX_idea_ms98_adv_KOR_paik_sun_yup }
+			army = { large = GFX_portrait_ms98_KOR_paik_sun_yup small = GFX_idea_ms98_adv_KOR_paik_sun_yup }
+		}
+		advisor = {
+			slot = army_chief
+			idea_token = ms98_KOR_paik_sun_yup_chief
+			ledger = army
+			allowed = { original_tag = KOR }
+			traits = { ms98_trait_KOR_army_chief_def }
+			cost = 100
+			ai_will_do = { factor = 2 }
 		}
 		field_marshal = {
 			traits = { old_guard war_hero defensive_doctrine unyielding_defender }
@@ -913,7 +923,17 @@ characters = {
 	ms98_KOR_kim_jang_soo = {
 		name = ms98_KOR_kim_jang_soo
 		portraits = {
-			army = { large = GFX_portrait_ms98_KOR_kim_jang_soo small = GFX_portrait_ms98_KOR_kim_jang_soo_small }
+			civilian = { small = GFX_idea_ms98_adv_KOR_kim_jang_soo }
+			army = { large = GFX_portrait_ms98_KOR_kim_jang_soo small = GFX_idea_ms98_adv_KOR_kim_jang_soo }
+		}
+		advisor = {
+			slot = high_command
+			idea_token = ms98_KOR_kim_jang_soo_hc
+			ledger = army
+			allowed = { original_tag = KOR }
+			traits = { ms98_trait_KOR_hc_entrenchment }
+			cost = 100
+			ai_will_do = { factor = 1.5 }
 		}
 		corps_commander = {
 			traits = { career_officer infantry_leader hill_fighter }
@@ -929,14 +949,15 @@ characters = {
 	ms98_PRK_jo_myong_rok = {
 		name = ms98_PRK_jo_myong_rok
 		portraits = {
-			army = { large = GFX_portrait_ms98_PRK_jo_myong_rok small = GFX_portrait_ms98_PRK_jo_myong_rok_small }
+			civilian = { small = GFX_idea_ms98_adv_PRK_jo_myong_rok }
+			army = { large = GFX_portrait_ms98_PRK_jo_myong_rok small = GFX_idea_ms98_adv_PRK_jo_myong_rok }
 		}
 		advisor = {
 			slot = army_chief
 			idea_token = ms98_PRK_jo_myong_rok_chief
 			ledger = army
 			allowed = { original_tag = PRK }
-			traits = { army_chief_organizational_2 }
+			traits = { ms98_trait_PRK_army_chief_songun }
 			cost = 100
 			ai_will_do = { factor = 2 }
 		}
@@ -952,24 +973,26 @@ characters = {
 	ms98_PRK_kim_il_chol = {
 		name = ms98_PRK_kim_il_chol
 		portraits = {
-			army = { large = GFX_portrait_ms98_PRK_kim_il_chol small = GFX_portrait_ms98_PRK_kim_il_chol_small }
+			civilian = { small = GFX_idea_ms98_adv_PRK_kim_il_chol }
+			army = { small = GFX_idea_ms98_adv_PRK_kim_il_chol }
+			navy = { large = GFX_portrait_ms98_PRK_kim_il_chol small = GFX_idea_ms98_adv_PRK_kim_il_chol }
 		}
 		advisor = {
-			slot = high_command
-			idea_token = ms98_PRK_kim_il_chol_hc
-			ledger = army
+			slot = navy_chief
+			idea_token = ms98_PRK_kim_il_chol_chief
+			ledger = navy
 			allowed = { original_tag = PRK }
-			traits = { ms98_trait_PRK_army_offense_hc }
+			traits = { ms98_trait_PRK_navy_chief_coastal }
 			cost = 100
 			ai_will_do = { factor = 2 }
 		}
-		corps_commander = {
-			traits = { old_guard career_officer infantry_leader trickster }
+		navy_leader = {
+			traits = { old_guard_navy navy_career_officer fleet_protector }
 			skill = 4
-			attack_skill = 4
-			defense_skill = 3
-			planning_skill = 3
-			logistics_skill = 3
+			attack_skill = 3
+			defense_skill = 4
+			maneuvering_skill = 3
+			coordination_skill = 4
 		}
 	}
 

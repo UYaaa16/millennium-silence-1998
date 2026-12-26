@@ -1,0 +1,393 @@
+# Millennium Silence 1998 - Spain Wartime Stage 2 Scripted Effects
+# Kept in a separate file from ms98_spr_1998_effects.txt so coarse-map submod inherits cleanly.
+
+# 触发西班牙战时二阶段国策树解锁（一战爆发时由 on_daily_SPR 调用）
+ms98_spr_war2_unlock = {
+	if = {
+		limit = { NOT = { has_country_flag = ms98_spr_war_stage2_unlocked } }
+		set_country_flag = ms98_spr_war_stage2_unlocked
+		set_variable = { ms98_spr_legion_sent_count = 0 }
+		mark_focus_tree_layout_dirty = yes
+	}
+}
+
+# 清理 BoP 对美贸易成本隐藏修正
+ms98_spr_bop_clear_usa_trade_ideas = {
+	if = { limit = { has_idea = ms98_spr_bop_usa_trade_furious_idea } remove_ideas = ms98_spr_bop_usa_trade_furious_idea }
+	if = { limit = { has_idea = ms98_spr_bop_usa_trade_unhappy_idea } remove_ideas = ms98_spr_bop_usa_trade_unhappy_idea }
+	if = { limit = { has_idea = ms98_spr_bop_usa_trade_pleased_idea } remove_ideas = ms98_spr_bop_usa_trade_pleased_idea }
+	if = { limit = { has_idea = ms98_spr_bop_usa_trade_unbreakable_idea } remove_ideas = ms98_spr_bop_usa_trade_unbreakable_idea }
+}
+
+# V1 激活分离主义叛乱地区修正（巴斯克、加泰罗尼亚、加利西亚及当前活跃埃塔地区）
+ms98_spr_war2_activate_separatists = {
+	every_owned_state = {
+		limit = {
+			OR = {
+				state = 792
+				state = 172
+				state = 165
+				state = 171
+				has_dynamic_modifier = { modifier = ms98_spr_eta_presence_dm }
+			}
+		}
+		if = {
+			limit = { NOT = { has_dynamic_modifier = { modifier = ms98_spr_separatist_rebels_dm } } }
+			add_dynamic_modifier = { modifier = ms98_spr_separatist_rebels_dm }
+		}
+	}
+	ms98_spr_recount_separatists = yes
+}
+
+# 刷新分离主义活跃州数量并更新 V4 动态民族精神数值
+ms98_spr_recount_separatists = {
+	set_variable = { ms98_spr_rebel_state_count = 0 }
+	every_owned_state = {
+		limit = {
+			OR = {
+				has_dynamic_modifier = { modifier = ms98_spr_separatist_rebels_dm }
+				has_dynamic_modifier = { modifier = ms98_spr_eta_presence_dm }
+			}
+		}
+		SPR = { add_to_variable = { ms98_spr_rebel_state_count = 1 } }
+	}
+	set_variable = { ms98_spr_rebel_stab_pen = ms98_spr_rebel_state_count }
+	multiply_variable = { ms98_spr_rebel_stab_pen = -0.025 }
+	set_variable = { ms98_spr_rebel_pp_pen = ms98_spr_rebel_state_count }
+	multiply_variable = { ms98_spr_rebel_pp_pen = -0.025 }
+	set_variable = { ms98_spr_rebel_ws_pen = ms98_spr_rebel_state_count }
+	multiply_variable = { ms98_spr_rebel_ws_pen = -0.02 }
+
+	if = {
+		limit = {
+			check_variable = { ms98_spr_rebel_state_count = 0 }
+			has_dynamic_modifier = { modifier = ms98_spr_separatist_crackdown_dm }
+		}
+		remove_dynamic_modifier = { modifier = ms98_spr_separatist_crackdown_dm }
+	}
+}
+
+# BoP 到达 -100%：“美国人的耐心耗尽了”全面惩罚与分离主义总叛乱
+ms98_spr_us_patience_exhausted_effect = {
+	if = {
+		limit = { NOT = { has_country_flag = ms98_spr_us_patience_exhausted_fired } }
+		set_country_flag = ms98_spr_us_patience_exhausted_fired
+		ms98_spr_bop_clear_usa_trade_ideas = yes
+
+		# 1. 与北约所有国家互加“阵营的叛徒”（-100）关系，再退出北约
+		every_country = {
+			limit = {
+				NOT = { tag = SPR }
+				is_in_faction_with = USA
+			}
+			add_opinion_modifier = {
+				target = SPR
+				modifier = ms98_spr_faction_traitor_op
+			}
+			SPR = {
+				add_opinion_modifier = {
+					target = PREV
+					modifier = ms98_spr_faction_traitor_op
+				}
+			}
+		}
+		if = {
+			limit = { is_in_faction_with = USA }
+			leave_faction = yes
+		}
+
+		# 2. 获得“北约的制裁”
+		if = {
+			limit = { NOT = { has_idea = ms98_spr_nato_sanctions_idea } }
+			add_ideas = ms98_spr_nato_sanctions_idea
+		}
+
+		# 3. 移除“飞速增长的经济”，替换为“崩溃的经济”
+		if = {
+			limit = { has_idea = ms98_spr_booming_economy_idea }
+			swap_ideas = {
+				remove_idea = ms98_spr_booming_economy_idea
+				add_idea = ms98_spr_collapsed_economy_idea
+			}
+		}
+		else_if = {
+			limit = { NOT = { has_idea = ms98_spr_collapsed_economy_idea } }
+			add_ideas = ms98_spr_collapsed_economy_idea
+		}
+
+		# 4. 所有拥有叛乱分子/埃塔修正的地区全部发起独立叛乱并同时向西班牙宣战，获得“至死方休”
+		ms98_spr_war2_trigger_separatist_rebellion = yes
+	}
+}
+
+# 辅助：将所有带有叛乱分子/埃塔修正的西班牙州独立并刷出民兵、附带“至死方休”并宣战
+ms98_spr_war2_trigger_separatist_rebellion = {
+	clr_country_flag = ms98_spr_war2_cat_rose
+	clr_country_flag = ms98_spr_war2_nav_rose
+	clr_country_flag = ms98_spr_war2_glc_rose
+	clr_country_flag = ms98_spr_war2_adu_rose
+
+	# 先把各个有叛乱分子修正的州按地域归属划给对应的独立标签
+	every_owned_state = {
+		limit = {
+			OR = {
+				has_dynamic_modifier = { modifier = ms98_spr_separatist_rebels_dm }
+				has_dynamic_modifier = { modifier = ms98_spr_eta_presence_dm }
+			}
+		}
+		set_demilitarized_zone = no
+		if = { limit = { has_dynamic_modifier = { modifier = ms98_spr_separatist_rebels_dm } } remove_dynamic_modifier = { modifier = ms98_spr_separatist_rebels_dm } }
+		if = { limit = { has_dynamic_modifier = { modifier = ms98_spr_eta_presence_dm } } remove_dynamic_modifier = { modifier = ms98_spr_eta_presence_dm } }
+		if = { limit = { has_dynamic_modifier = { modifier = ms98_spr_autonomous_region_dm } } remove_dynamic_modifier = { modifier = ms98_spr_autonomous_region_dm } }
+		if = { limit = { has_dynamic_modifier = { modifier = ms98_spr_high_autonomy_dm } } remove_dynamic_modifier = { modifier = ms98_spr_high_autonomy_dm } }
+		set_state_flag = ms98_spr_war2_rebelled_state
+
+		if = {
+			limit = {
+				OR = {
+					state = 165
+					state = 166
+					state = 167
+					state = 177
+					state = 794
+				}
+			}
+			add_core_of = CAT
+			transfer_state_to = CAT
+			SPR = { set_country_flag = ms98_spr_war2_cat_rose }
+		}
+		else_if = {
+			limit = { state = 171 }
+			add_core_of = GLC
+			transfer_state_to = GLC
+			SPR = { set_country_flag = ms98_spr_war2_glc_rose }
+		}
+		else_if = {
+			limit = {
+				OR = {
+					state = 169
+					state = 173
+				}
+			}
+			add_core_of = ADU
+			transfer_state_to = ADU
+			SPR = { set_country_flag = ms98_spr_war2_adu_rose }
+		}
+		else = {
+			add_core_of = NAV
+			transfer_state_to = NAV
+			SPR = { set_country_flag = ms98_spr_war2_nav_rose }
+		}
+	}
+
+	# 为所有起义的独立国家初始化编制、刷出民兵、赋予“至死方休”并同时向西班牙宣战
+	if = {
+		limit = { has_country_flag = ms98_spr_war2_cat_rose }
+		CAT = {
+			if = { limit = { owns_state = 165 } set_capital = { state = 165 } }
+			ms98_spr_cw_setup_regional_templates = yes
+			add_ideas = ms98_spr_fight_to_death_idea
+			load_focus_tree = ms98_spr_regional_focus
+			every_owned_state = {
+				limit = { has_state_flag = ms98_spr_war2_rebelled_state }
+				clr_state_flag = ms98_spr_war2_rebelled_state
+				create_unit = { division = "name = \"加泰罗尼亚人民民兵旅\" division_template = \"自治国民警备旅\" start_experience_factor = 0.25 start_equipment_factor = 0.90" owner = CAT }
+				create_unit = { division = "name = \"加泰罗尼亚起义纵队\" division_template = \"自治国民警备旅\" start_experience_factor = 0.22 start_equipment_factor = 0.88" owner = CAT }
+				create_unit = { division = "name = \"加泰罗尼亚机动民兵旅\" division_template = \"自治机动突击旅\" start_experience_factor = 0.24 start_equipment_factor = 0.88" owner = CAT }
+			}
+			if = {
+				limit = { NOT = { has_war_with = SPR } }
+				declare_war_on = { target = SPR type = annex_everything }
+			}
+		}
+	}
+
+	if = {
+		limit = { has_country_flag = ms98_spr_war2_nav_rose }
+		NAV = {
+			if = { limit = { owns_state = 792 } set_capital = { state = 792 } }
+			ms98_spr_cw_setup_regional_templates = yes
+			add_ideas = ms98_spr_fight_to_death_idea
+			load_focus_tree = ms98_spr_regional_focus
+			every_owned_state = {
+				limit = { has_state_flag = ms98_spr_war2_rebelled_state }
+				clr_state_flag = ms98_spr_war2_rebelled_state
+				create_unit = { division = "name = \"巴斯克自由民兵旅\" division_template = \"自治国民警备旅\" start_experience_factor = 0.28 start_equipment_factor = 0.90" owner = NAV }
+				create_unit = { division = "name = \"比利牛斯游击纵队\" division_template = \"自治国民警备旅\" start_experience_factor = 0.25 start_equipment_factor = 0.88" owner = NAV }
+				create_unit = { division = "name = \"巴斯克突击纵队\" division_template = \"自治机动突击旅\" start_experience_factor = 0.25 start_equipment_factor = 0.88" owner = NAV }
+			}
+			if = {
+				limit = { NOT = { has_war_with = SPR } }
+				declare_war_on = { target = SPR type = annex_everything }
+			}
+		}
+	}
+
+	if = {
+		limit = { has_country_flag = ms98_spr_war2_glc_rose }
+		GLC = {
+			if = { limit = { owns_state = 171 } set_capital = { state = 171 } }
+			ms98_spr_cw_setup_regional_templates = yes
+			add_ideas = ms98_spr_fight_to_death_idea
+			load_focus_tree = ms98_spr_regional_focus
+			every_owned_state = {
+				limit = { has_state_flag = ms98_spr_war2_rebelled_state }
+				clr_state_flag = ms98_spr_war2_rebelled_state
+				create_unit = { division = "name = \"加利西亚独立民兵旅\" division_template = \"自治国民警备旅\" start_experience_factor = 0.22 start_equipment_factor = 0.88" owner = GLC }
+				create_unit = { division = "name = \"大西洋工人纵队\" division_template = \"自治国民警备旅\" start_experience_factor = 0.20 start_equipment_factor = 0.88" owner = GLC }
+				create_unit = { division = "name = \"加利西亚机动纵队\" division_template = \"自治机动突击旅\" start_experience_factor = 0.22 start_equipment_factor = 0.85" owner = GLC }
+			}
+			if = {
+				limit = { NOT = { has_war_with = SPR } }
+				declare_war_on = { target = SPR type = annex_everything }
+			}
+		}
+	}
+
+	if = {
+		limit = { has_country_flag = ms98_spr_war2_adu_rose }
+		ADU = {
+			if = { limit = { owns_state = 169 } set_capital = { state = 169 } }
+			ms98_spr_cw_setup_regional_templates = yes
+			add_ideas = ms98_spr_fight_to_death_idea
+			load_focus_tree = ms98_spr_regional_focus
+			every_owned_state = {
+				limit = { has_state_flag = ms98_spr_war2_rebelled_state }
+				clr_state_flag = ms98_spr_war2_rebelled_state
+				create_unit = { division = "name = \"安达卢西亚人民旅\" division_template = \"自治国民警备旅\" start_experience_factor = 0.22 start_equipment_factor = 0.88" owner = ADU }
+				create_unit = { division = "name = \"南方起义纵队\" division_template = \"自治国民警备旅\" start_experience_factor = 0.20 start_equipment_factor = 0.88" owner = ADU }
+			}
+			if = {
+				limit = { NOT = { has_war_with = SPR } }
+				declare_war_on = { target = SPR type = annex_everything }
+			}
+		}
+	}
+
+	ms98_spr_recount_separatists = yes
+}
+
+# V6 决议结束：在东京(282)生成一个由美国指挥的训练等级为 4 的北约精锐步兵师
+ms98_spr_spawn_tokyo_legion_div = {
+	if = {
+		limit = { country_exists = USA }
+		USA = {
+			if = {
+				limit = { NOT = { has_template = "北约精锐步兵师" } }
+				division_template = {
+					name = "北约精锐步兵师"
+					is_locked = yes
+					division_names_group = SPR_INF_01
+					regiments = {
+						infantry = { x = 0 y = 0 }
+						infantry = { x = 0 y = 1 }
+						infantry = { x = 0 y = 2 }
+						infantry = { x = 1 y = 0 }
+						infantry = { x = 1 y = 1 }
+						infantry = { x = 1 y = 2 }
+						infantry = { x = 2 y = 0 }
+						infantry = { x = 2 y = 1 }
+						infantry = { x = 2 y = 2 }
+					}
+					regimental_support = {
+						artillery_brigade = { x = 0 y = 0 }
+						artillery_brigade = { x = 1 y = 0 }
+						artillery_brigade = { x = 2 y = 0 }
+					}
+					support = {
+						engineer = { x = 0 y = 0 }
+						recon = { x = 0 y = 1 }
+						signal_company = { x = 0 y = 2 }
+						logistics_company = { x = 0 y = 3 }
+						field_hospital = { x = 0 y = 4 }
+					}
+				}
+			}
+		}
+		if = {
+			limit = {
+				282 = {
+					controller = {
+						NOT = { has_war_with = USA }
+					}
+				}
+			}
+			282 = {
+				create_unit = {
+					division = "name = \"西班牙远东军团精锐步兵师\" division_template = \"北约精锐步兵师\" start_experience_factor = 0.80 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+					owner = USA
+				}
+			}
+		}
+		else = {
+			USA = {
+				capital_scope = {
+					create_unit = {
+						division = "name = \"西班牙远东军团精锐步兵师\" division_template = \"北约精锐步兵师\" start_experience_factor = 0.80 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+						owner = USA
+					}
+				}
+			}
+		}
+	}
+}
+
+# V8 决议结束：在东京(282)生成一个由美国指挥的训练等级为 2 的北约轻装步兵师
+ms98_spr_spawn_tokyo_volunteer_div = {
+	if = {
+		limit = { country_exists = USA }
+		USA = {
+			if = {
+				limit = { NOT = { has_template = "北约轻装步兵师" } }
+				division_template = {
+					name = "北约轻装步兵师"
+					is_locked = yes
+					division_names_group = SPR_INF_01
+					regiments = {
+						infantry = { x = 0 y = 0 }
+						infantry = { x = 0 y = 1 }
+						infantry = { x = 0 y = 2 }
+						infantry = { x = 1 y = 0 }
+						infantry = { x = 1 y = 1 }
+						infantry = { x = 1 y = 2 }
+						infantry = { x = 2 y = 0 }
+						infantry = { x = 2 y = 1 }
+					}
+					regimental_support = {
+						artillery_brigade = { x = 0 y = 0 }
+						artillery_brigade = { x = 1 y = 0 }
+					}
+					support = {
+						engineer = { x = 0 y = 0 }
+						recon = { x = 0 y = 1 }
+					}
+				}
+			}
+		}
+		if = {
+			limit = {
+				282 = {
+					controller = {
+						NOT = { has_war_with = USA }
+					}
+				}
+			}
+			282 = {
+				create_unit = {
+					division = "name = \"西班牙志愿轻装步兵师\" division_template = \"北约轻装步兵师\" start_experience_factor = 0.20 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+					owner = USA
+				}
+			}
+		}
+		else = {
+			USA = {
+				capital_scope = {
+					create_unit = {
+						division = "name = \"西班牙志愿轻装步兵师\" division_template = \"北约轻装步兵师\" start_experience_factor = 0.20 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+						owner = USA
+					}
+				}
+			}
+		}
+	}
+}

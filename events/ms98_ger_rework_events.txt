@@ -170,10 +170,12 @@ country_event = {
 		}
 		if = {
 			limit = { has_dlc = "La Resistance" }
+			set_variable = { collaboration_formed_by = GER }
 			GER = {
 				set_autonomy = {
 					target = ROOT
-					autonomous_state = autonomy_collaboration_government
+					autonomy_state = autonomy_collaboration_government
+					freedom_level = 0.5
 					end_wars = no
 					end_civil_wars = no
 				}
@@ -181,7 +183,12 @@ country_event = {
 		}
 		else = {
 			GER = {
-				puppet = ROOT
+				set_autonomy = {
+					target = ROOT
+					autonomy_state = autonomy_integrated_puppet
+					end_wars = no
+					end_civil_wars = no
+				}
 			}
 		}
 		if = {
@@ -262,6 +269,10 @@ country_event = {
 				target = ROOT
 				transfer_troops = yes
 			}
+			if = {
+				limit = { check_variable = { ms98_eu_yes_count > 1 } }
+				set_cosmetic_tag = EUR_UNIFIED
+			}
 		}
 	}
 
@@ -284,6 +295,14 @@ country_event = {
 	desc = ms98_ger_eu.5.d
 	picture = GFX_report_event_ms98_reportfit_wext_17
 	is_triggered_only = yes
+	immediate = {
+		hidden_effect = {
+			if = {
+				limit = { check_variable = { ms98_eu_yes_count > 1 } }
+				set_cosmetic_tag = EUR_UNIFIED
+			}
+		}
+	}
 	option = {
 		name = ms98_ger_eu.5.a
 		trigger = {
@@ -379,6 +398,7 @@ country_event = {
 			limit = { has_idea = ms98_ger_europa_dream_idea }
 			remove_ideas = ms98_ger_europa_dream_idea
 		}
+		drop_cosmetic_tag = yes
 		add_ideas = ms98_ger_eu_union_failed_idea
 		add_political_power = -150
 		add_stability = -0.15

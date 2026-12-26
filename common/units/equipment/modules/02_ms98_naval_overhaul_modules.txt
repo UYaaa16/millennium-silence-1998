@@ -1,0 +1,156 @@
+# Millennium Silence 1998 - Naval Overhaul (1990-2022) Ship Modules
+
+equipment_modules = {
+
+	# 2017 DD Integrated Electric Propulsion (IEP)
+	ms98_light_ship_engine_6 = {
+		abbreviation = "m98n1"
+		category = light_ship_engine
+		gfx = ms98_light_ship_engine_5
+		parent = ms98_light_ship_engine_5
+		sfx = sfx_ui_sd_module_engine
+
+		add_stats = {
+			build_cost_ic = 360
+			fuel_consumption = 12
+		}
+		multiply_stats = {
+			naval_speed = 0.36
+			naval_range = 0.25
+		}
+		can_convert_from = {
+			module_category = light_ship_engine
+			convert_cost_ic = 220
+		}
+	}
+
+	# 2022 Future DD High-Density IPS
+	ms98_light_ship_engine_7 = {
+		abbreviation = "m98n2"
+		category = light_ship_engine
+		gfx = ms98_light_ship_engine_5
+		parent = ms98_light_ship_engine_6
+		sfx = sfx_ui_sd_module_engine
+
+		add_stats = {
+			build_cost_ic = 430
+			fuel_consumption = 10
+		}
+		multiply_stats = {
+			naval_speed = 0.44
+			naval_range = 0.35
+		}
+		can_convert_from = {
+			module_category = light_ship_engine
+			convert_cost_ic = 260
+		}
+	}
+
+	# 2015 EMALS + AAG High-Sortie Carrier Flight Deck
+	ms98_ship_deck_emals_aag = {
+		abbreviation = "m98n3"
+		category = ship_deck_space
+		gfx = ms98_ship_deck_emals
+		parent = ms98_ship_deck_emals
+
+		add_equipment_type = capital_ship
+		add_stats = {
+			carrier_size = 4
+			build_cost_ic = 3450
+			carrier_surface_detection = 22
+			carrier_sub_detection = 13
+		}
+		manpower = 520
+		multiply_stats = {
+			naval_speed = -0.01
+		}
+		can_convert_from = {
+			module_category = ship_deck_space
+			convert_cost_ic = 1900
+		}
+	}
+
+	# 2017 A1B-Class High-Output Carrier Nuclear Plant
+	ms98_carrier_nuclear_engine_3 = {
+		abbreviation = "m98n4"
+		category = carrier_ship_nuclear_engine
+		gfx = ms98_carrier_nuclear_engine_2
+		parent = ms98_carrier_nuclear_engine_2
+		sfx = sfx_ui_sd_module_engine
+
+		add_stats = {
+			build_cost_ic = 4200
+		}
+		multiply_stats = {
+			naval_speed = 0.36
+			fuel_consumption = -1.0
+			naval_range = 1.60
+		}
+		can_convert_from = {
+			module_category = carrier_ship_nuclear_engine
+			convert_cost_ic = 2200
+		}
+	}
+
+	# 2015 GaN AESA Integrated Fire Control System
+	ms98_ship_fcs_4 = {
+		abbreviation = "m98n5"
+		category = ship_fire_control_system
+		gfx = ms98_ship_radar_dualband
+		parent = ship_fire_control_system_3
+		sfx = sfx_ui_sd_module_sonar
+
+		add_stats = {
+			build_cost_ic = 410
+			naval_light_gun_hit_chance_factor = 0.14
+			naval_heavy_gun_hit_chance_factor = 0.14
+		}
+		multiply_stats = {
+			anti_air_attack = 0.26
+		}
+		can_convert_from = {
+			module_category = ship_fire_control_system
+			convert_cost_ic = 160
+		}
+	}
+
+	# 2015 VPM Large-Diameter Conventional Strike VLS for Nuclear Submarines
+	ms98_sub_vls_hypersonic = {
+		abbreviation = "m98n6"
+		category = ship_rocket
+		gfx = ms98_sub_vls_yj18
+		parent = ms98_sub_vls_yj18
+		sfx = sfx_ui_sd_module_turret
+
+		add_stats = {
+			build_cost_ic = 480
+			torpedo_attack = 28
+			hg_attack = 18
+		}
+		multiply_stats = {
+			sub_visibility = 0.04
+		}
+		can_convert_from = {
+			module_category = ship_rocket
+			convert_cost_ic = 200
+		}
+	}
+
+	# 2022 Shaftless Pump-Jet Natural-Circulation Submarine Nuclear Plant
+	ms98_sub_nuclear_engine_3 = {
+		abbreviation = "m98n7"
+		category = sub_ship_nuclear_engine
+		gfx = ms98_sub_nuclear_engine_2
+		parent = ms98_sub_nuclear_engine_2
+		sfx = sfx_ui_sd_module_engine
+
+		multiply_stats = {
+			sub_visibility = -0.36
+			naval_speed = 0.42
+			build_cost_ic = 0.34
+			fuel_consumption = -1.0
+			naval_range = 2.0
+		}
+		critical_parts = { coolant_loss }
+	}
+}

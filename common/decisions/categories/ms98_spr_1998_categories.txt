@@ -1,0 +1,39 @@
+# Millennium Silence 1998 - Spain 1998 Decision Categories
+
+ms98_spr_eta_crackdown_category = {
+	priority = 96
+	icon = generic_political_actions
+	allowed = { original_tag = SPR }
+	visible = {
+		OR = {
+			has_idea = ms98_spr_eta_threat_idea
+			has_country_flag = ms98_spr_eta_sweep_unlocked
+			ms98_spr_eta_any_active = yes
+		}
+	}
+	on_map_area = {
+		state = 792
+		name = ms98_spr_eta_map_area_name
+		zoom = 250
+	}
+	visible_when_empty = no
+}
+
+ms98_spr_kosovo_category = {
+	priority = 95
+	icon = generic_operation
+	allowed = { original_tag = SPR }
+	visible = {
+		has_country_flag = ms98_spr_kosovo_prep_unlocked
+		NOT = { has_global_flag = ms98_kosovo_war_ended }
+	}
+}
+
+ms98_spr_armaments_category = {
+	priority = 94
+	icon = generic_army_support
+	allowed = { original_tag = SPR }
+	visible = {
+		has_completed_focus = SPR_ms98_v28_special_armaments
+	}
+}

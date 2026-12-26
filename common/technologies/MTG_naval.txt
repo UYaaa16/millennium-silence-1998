@@ -1,83 +1,76 @@
+# Millennium Silence 1998 - Naval Tech Tree Overhaul (1990-2022, 70 Nodes)
+# Root 1 -> DD (2-17) | CV & LHD (A1-A23) | CG & Arsenal (B1-B14) | SS & SSN (C1-C16)
+
 technologies = {
 
-#   ###  ##  #  # ###      ## #  # ### ###   ##
-#    #  #    #  #  #      #   #  #  #  #  # #
-#    #  # ## ####  #       #  ####  #  ###   #
-#    #  #  # #  #  #        # #  #  #  #      #
-### ###  ##  #  #  #      ##  #  # ### #    ##
-
-
+	# === [1] 基础型船体 (1990) ===
 	early_ship_hull_light = {
-
 		enable_equipments = {
 			ship_hull_light_1
+			ship_hull_cruiser_1
+			ship_hull_heavy_1
+			ship_hull_carrier_conversion_bb
+			ship_hull_carrier_conversion_ca
+			ship_hull_submarine_1
 		}
 		enable_equipment_modules = {
 			light_ship_engine_1
+			cruiser_ship_engine_1
+			heavy_ship_engine_1
+			carrier_ship_engine_1
+			sub_ship_engine_1
 			ship_seaplane_tender_1
+			ship_airplane_launcher_1
 			ship_radar_1
+			ship_sonar_1
+			ship_depth_charge_1
+			ship_armor_bb_1
+			ship_armor_bc_1
+			ship_armor_cruiser_1
+			ship_armor_carrier_deck
+			ship_deck_space
+			ship_escort_deck_space
+			ship_fire_control_system_0
+			ship_fire_control_system_1
+			ship_sub_snorkel_1
 		}
-		path = {
-			leads_to_tech = basic_ship_hull_light
-			research_cost_coeff = 1
-		}
-
-		path = {
-			leads_to_tech = smoke_generator
-			research_cost_coeff = 1
-		}
-
-		path = {
-			leads_to_tech = basic_depth_charges
-			research_cost_coeff = 1
-		}
-
-		path = {
-			leads_to_tech = sonar
-			research_cost_coeff = 1
-		}
-		#path = {
-		#	leads_to_tech = improved_seaplane_tender
-		#	research_cost_coeff = 1
-		#}
-
 		allow_branch = {
 			has_dlc = "Man the Guns"
 		}
-
+		path = { leads_to_tech = basic_ship_hull_light research_cost_coeff = 1 }
+		path = { leads_to_tech = ms98_nav2_cv_steam_cat_1995 research_cost_coeff = 1 }
+		path = { leads_to_tech = basic_ship_hull_carrier research_cost_coeff = 1 }
+		path = { leads_to_tech = ms98_nav2_cv_modern_bow_1995 research_cost_coeff = 1 }
+		path = { leads_to_tech = basic_cruiser_armor_scheme research_cost_coeff = 1 }
+		path = { leads_to_tech = basic_submarine_snorkel research_cost_coeff = 1 }
 		research_cost = 1.5
-
-		start_year = 1991
-
+		start_year = 1990
 		folder = {
 			name = mtgnavalfolder
-			position = { x = 0 y = 2 }
+			position = { x = 14 y = 0 }
 		}
 		folder = {
 			name = prc_mtgnavalfolder
-			position = { x = 0 y = 2 }
+			position = { x = 14 y = 0 }
 		}
-
 		ai_will_do = {
-			factor = 1
-
-			modifier = {
-				factor = 4
-				tag = ENG
-			}
+			factor = 3
 		}
-
 		categories = {
 			naval_equipment
 			dd_tech
 			mio_cat_tech_all_screen_ship_and_modules
 			mio_cat_tech_all_destroyer_and_modules
+			ca_tech
+			bb_tech
+			cv_tech
+			ss_tech
 		}
 		special_project_specialization = { specialization_naval }
 	}
 
+	# === [2] 燃燃联合舰用动力 (1995) ===
 	basic_ship_hull_light = {
-
 		enable_equipments = {
 			ship_hull_light_2
 		}
@@ -85,99 +78,61 @@ technologies = {
 			light_ship_engine_2
 			ship_seaplane_tender_2
 		}
-		path = {
-			leads_to_tech = improved_ship_hull_light
-			research_cost_coeff = 1
+		force_use_small_tech_layout = yes
+		destroyer = {
+			naval_speed = 0.04
+			naval_range = 0.08
 		}
-
-		research_cost = 1.5
-
-		start_year = 1994
-
+		path = { leads_to_tech = improved_ship_hull_light research_cost_coeff = 1 }
+		research_cost = 1.0
+		start_year = 1995
 		folder = {
 			name = mtgnavalfolder
-			position = { x = 0 y = 8 }
+			position = { x = 2 y = 2 }
 		}
 		folder = {
 			name = prc_mtgnavalfolder
-			position = { x = 0 y = 8 }
+			position = { x = 2 y = 2 }
 		}
-
 		ai_will_do = {
-			factor = 1
-
-			modifier = {
-				factor = 5
-				OR = {
-					tag = ENG
-					tag = JAP
-				}
-			}
-			modifier = {
-				has_war = yes
-				factor = 2
-			}
+			factor = 1.5
 		}
-
 		categories = {
 			naval_equipment
 			dd_tech
 			mio_cat_tech_all_screen_ship_and_modules
 			mio_cat_tech_all_destroyer_and_modules
+			ship_modules_tech
 		}
 		special_project_specialization = { specialization_naval }
 	}
 
+	# === [3] 2000年驱逐舰 (2000) ===
 	improved_ship_hull_light = {
-
 		enable_equipments = {
 			ship_hull_light_3
 		}
 		enable_equipment_modules = {
 			light_ship_engine_3
 		}
-
-		path = {
-			leads_to_tech = advanced_ship_hull_light
-			research_cost_coeff = 1
+		destroyer = {
+			max_organisation = 5
 		}
-
+		path = { leads_to_tech = improved_sonar research_cost_coeff = 1 }
+		path = { leads_to_tech = improved_depth_charges research_cost_coeff = 1 }
 		research_cost = 1.5
-
-		start_year = 1998
-
+		start_year = 2000
 		folder = {
 			name = mtgnavalfolder
-			position = { x = 0 y = 14 }
+			position = { x = 2 y = 6 }
 		}
 		folder = {
 			name = prc_mtgnavalfolder
-			position = { x = 0 y = 14 }
+			position = { x = 2 y = 6 }
 		}
-
 		ai_will_do = {
-			factor = 1
-
-			modifier = {
-				factor = 5
-				OR = {
-					tag = ENG
-					tag = JAP
-					tag = USA
-				}
-			}
-			
-			modifier = {
-				factor = 1.5
-				date > 1998.1.1
-			}
-
-			modifier = {
-				factor = 1.5
-				date > 1999.1.1
-			}
+			factor = 3
 		}
-
 		categories = {
 			naval_equipment
 			dd_tech
@@ -187,46 +142,102 @@ technologies = {
 		special_project_specialization = { specialization_naval }
 	}
 
-	advanced_ship_hull_light = {
+	# === [4] 主被动拖曳线列阵声呐 (2003) ===
+	improved_sonar = {
+		enable_equipment_modules = {
+			ship_sonar_2
+			ship_sonar_3
+		}
+		force_use_small_tech_layout = yes
+		destroyer = {
+			sub_detection = 0.10
+		}
+		path = { leads_to_tech = advanced_ship_hull_light research_cost_coeff = 1 }
+		research_cost = 1.0
+		start_year = 2003
+		folder = {
+			name = mtgnavalfolder
+			position = { x = 1 y = 8 }
+		}
+		folder = {
+			name = prc_mtgnavalfolder
+			position = { x = 1 y = 8 }
+		}
+		ai_will_do = {
+			factor = 1.5
+		}
+		categories = {
+			naval_equipment
+			dd_tech
+			mio_cat_tech_all_screen_ship_and_modules
+			mio_cat_tech_all_destroyer_and_modules
+			ship_modules_tech
+		}
+		special_project_specialization = { specialization_naval }
+	}
 
+	# === [5] 垂直发射火箭助飞反潜鱼雷 (2003) ===
+	improved_depth_charges = {
+		enable_equipment_modules = {
+			ship_depth_charge_2
+			ship_depth_charge_3
+		}
+		force_use_small_tech_layout = yes
+		destroyer = {
+			sub_attack = 0.12
+		}
+		path = { leads_to_tech = advanced_ship_hull_light research_cost_coeff = 1 }
+		research_cost = 1.0
+		start_year = 2003
+		folder = {
+			name = mtgnavalfolder
+			position = { x = 3 y = 8 }
+		}
+		folder = {
+			name = prc_mtgnavalfolder
+			position = { x = 3 y = 8 }
+		}
+		ai_will_do = {
+			factor = 1.5
+		}
+		categories = {
+			naval_equipment
+			dd_tech
+			mio_cat_tech_all_screen_ship_and_modules
+			mio_cat_tech_all_destroyer_and_modules
+			ship_modules_tech
+		}
+		special_project_specialization = { specialization_naval }
+	}
+
+	# === [6] 现代化驱逐舰 (2005) ===
+	advanced_ship_hull_light = {
 		enable_equipments = {
 			ship_hull_light_4
 		}
 		enable_equipment_modules = {
 			light_ship_engine_4
 		}
-
-		research_cost = 2
-
-		start_year = 2002
-
-		path = {
-			leads_to_tech = ms98_nav_052d_aegis
-			research_cost_coeff = 1
+		destroyer = {
+			lg_attack = 0.08
+			anti_air_attack = 0.10
 		}
-
+		path = { leads_to_tech = advanced_sonar research_cost_coeff = 1 }
+		path = { leads_to_tech = ms98_nav2_dd_fcs_2007 research_cost_coeff = 1 }
+		path = { leads_to_tech = advanced_depth_charges research_cost_coeff = 1 }
+		research_cost = 1.8
+		start_year = 2005
 		folder = {
 			name = mtgnavalfolder
-			position = { x = 0 y = 20 }
+			position = { x = 2 y = 10 }
 		}
 		folder = {
 			name = prc_mtgnavalfolder
-			position = { x = 0 y = 20 }
+			position = { x = 2 y = 10 }
 		}
-
 		ai_will_do = {
-			factor = 1
-
-			modifier = {
-				factor = 4
-				OR = {
-					tag = ENG
-					tag = JAP
-					tag = USA
-				}
-			}
+			factor = 3
 		}
-
 		categories = {
 			naval_equipment
 			dd_tech
@@ -236,6 +247,2197 @@ technologies = {
 		special_project_specialization = { specialization_naval }
 	}
 
+	# === [7] 数字化多频段综合声呐 (2007) ===
+	advanced_sonar = {
+		enable_equipment_modules = {
+			ship_sonar_4
+		}
+		force_use_small_tech_layout = yes
+		destroyer = {
+			sub_detection = 0.15
+			surface_detection = 0.06
+		}
+		path = { leads_to_tech = ms98_nav_052d_aegis research_cost_coeff = 1 }
+		research_cost = 1.0
+		start_year = 2007
+		folder = {
+			name = mtgnavalfolder
+			position = { x = 0 y = 12 }
+		}
+		folder = {
+			name = prc_mtgnavalfolder
+			position = { x = 0 y = 12 }
+		}
+		ai_will_do = {
+			factor = 1.5
+		}
+		categories = {
+			naval_equipment
+			dd_tech
+			mio_cat_tech_all_screen_ship_and_modules
+			mio_cat_tech_all_destroyer_and_modules
+			ship_modules_tech
+		}
+		special_project_specialization = { specialization_naval }
+	}
+
+	# === [8] 优秀有源火控与协同交战 (2007) ===
+	ms98_nav2_dd_fcs_2007 = {
+		enable_equipment_modules = {
+			ship_fire_control_system_2
+			ship_radar_3
+		}
+		force_use_small_tech_layout = yes
+		navy_anti_air_attack_factor = 0.06
+		destroyer = {
+			lg_attack = 0.06
+			anti_air_attack = 0.08
+		}
+		path = { leads_to_tech = ms98_nav_052d_aegis research_cost_coeff = 1 }
+		research_cost = 1.0
+		start_year = 2007
+		folder = {
+			name = mtgnavalfolder
+			position = { x = 2 y = 12 }
+		}
+		folder = {
+			name = prc_mtgnavalfolder
+			position = { x = 2 y = 12 }
+		}
+		ai_will_do = {
+			factor = 1.5
+		}
+		categories = {
+			naval_equipment
+			dd_tech
+			mio_cat_tech_all_screen_ship_and_modules
+			mio_cat_tech_all_destroyer_and_modules
+			ship_modules_tech
+		}
+		special_project_specialization = { specialization_naval }
+	}
+
+	# === [9] 先进反潜导弹与智能诱饵 (2007) ===
+	advanced_depth_charges = {
+		enable_equipment_modules = {
+			ship_depth_charge_4
+		}
+		force_use_small_tech_layout = yes
+		destroyer = {
+			sub_attack = 0.15
+		}
+		naval_retreat_speed = 0.06
+		path = { leads_to_tech = ms98_nav_052d_aegis research_cost_coeff = 1 }
+		research_cost = 1.0
+		start_year = 2007
+		folder = {
+			name = mtgnavalfolder
+			position = { x = 4 y = 12 }
+		}
+		folder = {
+			name = prc_mtgnavalfolder
+			position = { x = 4 y = 12 }
+		}
+		ai_will_do = {
+			factor = 1.5
+		}
+		categories = {
+			naval_equipment
+			dd_tech
+			mio_cat_tech_all_screen_ship_and_modules
+			mio_cat_tech_all_destroyer_and_modules
+			ship_modules_tech
+		}
+		special_project_specialization = { specialization_naval }
+	}
+
+	# === [10] 先进级驱逐舰 (2010) ===
+	ms98_nav_052d_aegis = {
+		enable_equipments = {
+			ship_hull_light_5
+		}
+		enable_equipment_modules = {
+			ms98_light_ship_engine_5
+		}
+		navy_anti_air_attack_factor = 0.10
+		destroyer = {
+			lg_attack = 0.12
+			max_organisation = 8
+		}
+		on_research_complete = {
+			custom_effect_tooltip = ms98_mod_unlock_ms98_nav_052d_aegis_tt
+			hidden_effect = { ms98_sync_faction_weapon_modules = yes }
+		}
+		path = { leads_to_tech = ms98_nav2_dd_iep_2013 research_cost_coeff = 1 }
+		research_cost = 2.0
+		start_year = 2010
+		folder = {
+			name = mtgnavalfolder
+			position = { x = 2 y = 14 }
+		}
+		folder = {
+			name = prc_mtgnavalfolder
+			position = { x = 2 y = 14 }
+		}
+		ai_will_do = {
+			factor = 3
+		}
+		categories = {
+			naval_equipment
+			dd_tech
+			mio_cat_tech_all_screen_ship_and_modules
+			mio_cat_tech_all_destroyer_and_modules
+		}
+		special_project_specialization = { specialization_naval }
+	}
+
+	# === [11] 中压综合全电推进系统（IEP） (2013) ===
+	ms98_nav2_dd_iep_2013 = {
+		enable_equipment_modules = {
+			ship_radar_4
+		}
+		force_use_small_tech_layout = yes
+		destroyer = {
+			naval_speed = 0.06
+			naval_range = 0.12
+			surface_visibility = -0.05
+		}
+		path = { leads_to_tech = ms98_nav2_dd_stealth_2015 research_cost_coeff = 1 }
+		path = { leads_to_tech = ms98_nav2_dd_gan_aesa_2015 research_cost_coeff = 1 }
+		path = { leads_to_tech = ms98_nav2_dd_vls_2015 research_cost_coeff = 1 }
+		research_cost = 1.0
+		start_year = 2013
+		folder = {
+			name = mtgnavalfolder
+			position = { x = 2 y = 16 }
+		}
+		folder = {
+			name = prc_mtgnavalfolder
+			position = { x = 2 y = 16 }
+		}
+		ai_will_do = {
+			factor = 1.5
+		}
+		categories = {
+			naval_equipment
+			dd_tech
+			mio_cat_tech_all_screen_ship_and_modules
+			mio_cat_tech_all_destroyer_and_modules
+			ship_modules_tech
+		}
+		special_project_specialization = { specialization_naval }
+	}
+
+	# === [12] 综合射频桅杆与隐身舰体 (2015) ===
+	ms98_nav2_dd_stealth_2015 = {
+		force_use_small_tech_layout = yes
+		destroyer = {
+			surface_visibility = -0.14
+			reliability = 0.04
+		}
+		path = { leads_to_tech = ms98_nav2_dd_integrated_2017 research_cost_coeff = 1 }
+		research_cost = 1.0
+		start_year = 2015
+		folder = {
+			name = mtgnavalfolder
+			position = { x = 0 y = 18 }
+		}
+		folder = {
+			name = prc_mtgnavalfolder
+			position = { x = 0 y = 18 }
+		}
+		ai_will_do = {
+			factor = 1.5
+		}
+		categories = {
+			naval_equipment
+			dd_tech
+			mio_cat_tech_all_screen_ship_and_modules
+			mio_cat_tech_all_destroyer_and_modules
+			ship_modules_tech
+		}
+		special_project_specialization = { specialization_naval }
+	}
+
+	# === [13] 氮化镓双波段雷达与高级火控 (2015) ===
+	ms98_nav2_dd_gan_aesa_2015 = {
+		enable_equipment_modules = {
+			ms98_ship_radar_dualband
+			ship_fire_control_system_3
+			ms98_ship_fcs_4
+		}
+		force_use_small_tech_layout = yes
+		navy_anti_air_attack_factor = 0.08
+		destroyer = {
+			surface_detection = 0.12
+			lg_attack = 0.08
+		}
+		path = { leads_to_tech = ms98_nav2_dd_integrated_2017 research_cost_coeff = 1 }
+		research_cost = 1.0
+		start_year = 2015
+		folder = {
+			name = mtgnavalfolder
+			position = { x = 2 y = 18 }
+		}
+		folder = {
+			name = prc_mtgnavalfolder
+			position = { x = 2 y = 18 }
+		}
+		ai_will_do = {
+			factor = 1.5
+		}
+		categories = {
+			naval_equipment
+			dd_tech
+			mio_cat_tech_all_screen_ship_and_modules
+			mio_cat_tech_all_destroyer_and_modules
+			ship_modules_tech
+		}
+		special_project_specialization = { specialization_naval }
+	}
+
+	# === [14] 周边模块化通用大口径垂发 (2015) ===
+	ms98_nav2_dd_vls_2015 = {
+		enable_equipment_modules = {
+			ms98_ship_vls_light_1
+			ms98_ship_torpedo_surface_5
+		}
+		force_use_small_tech_layout = yes
+		destroyer = {
+			lg_attack = 0.10
+			torpedo_attack = 0.10
+		}
+		path = { leads_to_tech = ms98_nav2_dd_integrated_2017 research_cost_coeff = 1 }
+		research_cost = 1.0
+		start_year = 2015
+		folder = {
+			name = mtgnavalfolder
+			position = { x = 4 y = 18 }
+		}
+		folder = {
+			name = prc_mtgnavalfolder
+			position = { x = 4 y = 18 }
+		}
+		ai_will_do = {
+			factor = 1.5
+		}
+		categories = {
+			naval_equipment
+			dd_tech
+			mio_cat_tech_all_screen_ship_and_modules
+			mio_cat_tech_all_destroyer_and_modules
+			ship_modules_tech
+		}
+		special_project_specialization = { specialization_naval }
+	}
+
+	# === [15] 综合导弹驱逐舰 (2017) ===
+	ms98_nav2_dd_integrated_2017 = {
+		enable_equipments = {
+			ship_hull_light_6
+		}
+		enable_equipment_modules = {
+			ms98_light_ship_engine_6
+		}
+		destroyer = {
+			lg_attack = 0.12
+			anti_air_attack = 0.12
+			max_organisation = 10
+		}
+		path = { leads_to_tech = ms98_nav2_dd_directed_energy_2020 research_cost_coeff = 1 }
+		research_cost = 2.2
+		start_year = 2017
+		folder = {
+			name = mtgnavalfolder
+			position = { x = 2 y = 20 }
+		}
+		folder = {
+			name = prc_mtgnavalfolder
+			position = { x = 2 y = 20 }
+		}
+		ai_will_do = {
+			factor = 3
+		}
+		categories = {
+			naval_equipment
+			dd_tech
+			mio_cat_tech_all_screen_ship_and_modules
+			mio_cat_tech_all_destroyer_and_modules
+		}
+		special_project_specialization = { specialization_naval }
+	}
+
+	# === [16] 高能激光近防与分布式杀伤链 (2020) ===
+	ms98_nav2_dd_directed_energy_2020 = {
+		enable_equipment_modules = {
+			ms98_ship_laser_ciws_1
+		}
+		force_use_small_tech_layout = yes
+		navy_anti_air_attack_factor = 0.12
+		destroyer = {
+			anti_air_attack = 0.15
+			lg_attack = 0.08
+		}
+		path = { leads_to_tech = ms98_nav2_dd_future_2022 research_cost_coeff = 1 }
+		research_cost = 1.2
+		start_year = 2020
+		folder = {
+			name = mtgnavalfolder
+			position = { x = 2 y = 22 }
+		}
+		folder = {
+			name = prc_mtgnavalfolder
+			position = { x = 2 y = 22 }
+		}
+		ai_will_do = {
+			factor = 1.5
+		}
+		categories = {
+			naval_equipment
+			dd_tech
+			mio_cat_tech_all_screen_ship_and_modules
+			mio_cat_tech_all_destroyer_and_modules
+			ship_modules_tech
+		}
+		special_project_specialization = { specialization_naval }
+	}
+
+	# === [17] 未来超时代驱逐舰 (2022) ===
+	ms98_nav2_dd_future_2022 = {
+		enable_equipments = {
+			ship_hull_light_7
+		}
+		enable_equipment_modules = {
+			ms98_light_ship_engine_7
+		}
+		destroyer = {
+			lg_attack = 0.15
+			anti_air_attack = 0.15
+			naval_speed = 0.06
+			max_organisation = 12
+		}
+		research_cost = 2.5
+		start_year = 2022
+		folder = {
+			name = mtgnavalfolder
+			position = { x = 2 y = 24 }
+		}
+		folder = {
+			name = prc_mtgnavalfolder
+			position = { x = 2 y = 24 }
+		}
+		ai_will_do = {
+			factor = 3
+		}
+		categories = {
+			naval_equipment
+			dd_tech
+			mio_cat_tech_all_screen_ship_and_modules
+			mio_cat_tech_all_destroyer_and_modules
+		}
+		special_project_specialization = { specialization_naval }
+	}
+
+	# === [A1] 优秀蒸汽弹射 (1995) ===
+	ms98_nav2_cv_steam_cat_1995 = {
+		enable_equipment_modules = {
+			ms98_ship_deck_steam_cat
+		}
+		force_use_small_tech_layout = yes
+		sortie_efficiency = 0.06
+		carrier = {
+			max_organisation = 4
+		}
+		path = { leads_to_tech = improved_ship_hull_carrier research_cost_coeff = 1 }
+		research_cost = 1.0
+		start_year = 1995
+		folder = {
+			name = mtgnavalfolder
+			position = { x = 7 y = 2 }
+		}
+		folder = {
+			name = prc_mtgnavalfolder
+			position = { x = 7 y = 2 }
+		}
+		ai_will_do = {
+			factor = 1.5
+		}
+		categories = {
+			naval_equipment
+			cv_tech
+			mio_cat_tech_all_carrier_and_modules
+			ship_modules_tech
+		}
+		special_project_specialization = { specialization_naval }
+	}
+
+	# === [A2] 强化海军甲板 (1995) ===
+	basic_ship_hull_carrier = {
+		enable_equipment_modules = {
+			carrier_ship_engine_2
+			ship_armor_carrier_deck
+		}
+		force_use_small_tech_layout = yes
+		carrier = {
+			max_strength = 0.08
+			reliability = 0.04
+		}
+		path = { leads_to_tech = improved_ship_hull_carrier research_cost_coeff = 1 }
+		research_cost = 1.0
+		start_year = 1995
+		folder = {
+			name = mtgnavalfolder
+			position = { x = 10 y = 2 }
+		}
+		folder = {
+			name = prc_mtgnavalfolder
+			position = { x = 10 y = 2 }
+		}
+		ai_will_do = {
+			factor = 1.5
+		}
+		categories = {
+			naval_equipment
+			cv_tech
+			mio_cat_tech_all_carrier_and_modules
+			ship_modules_tech
+		}
+		special_project_specialization = { specialization_naval }
+	}
+
+	# === [A3] 现代化海军舰首 (1995) ===
+	ms98_nav2_cv_modern_bow_1995 = {
+		force_use_small_tech_layout = yes
+		carrier = {
+			naval_speed = 0.05
+			naval_weather_penalty_factor = -0.10
+		}
+		path = { leads_to_tech = improved_ship_hull_carrier research_cost_coeff = 1 }
+		research_cost = 1.0
+		start_year = 1995
+		folder = {
+			name = mtgnavalfolder
+			position = { x = 13 y = 2 }
+		}
+		folder = {
+			name = prc_mtgnavalfolder
+			position = { x = 13 y = 2 }
+		}
+		ai_will_do = {
+			factor = 1.5
+		}
+		categories = {
+			naval_equipment
+			cv_tech
+			mio_cat_tech_all_carrier_and_modules
+			ship_modules_tech
+		}
+		special_project_specialization = { specialization_naval }
+	}
+
+	# === [A4] 滑跃型航空母舰 (2000) ===
+	improved_ship_hull_carrier = {
+		enable_equipments = {
+			ship_hull_carrier_2
+		}
+		enable_equipment_modules = {
+			carrier_ship_engine_3
+		}
+		sortie_efficiency = 0.06
+		path = { leads_to_tech = ms98_nav2_lhd_2003 research_cost_coeff = 1 }
+		path = { leads_to_tech = ms98_nav2_cv_arresting_2003 research_cost_coeff = 1 }
+		path = { leads_to_tech = advanced_ship_hull_carrier research_cost_coeff = 1 }
+		research_cost = 1.8
+		start_year = 2000
+		folder = {
+			name = mtgnavalfolder
+			position = { x = 10 y = 6 }
+		}
+		folder = {
+			name = prc_mtgnavalfolder
+			position = { x = 10 y = 6 }
+		}
+		ai_will_do = {
+			factor = 3
+		}
+		categories = {
+			naval_equipment
+			cv_tech
+			mio_cat_tech_all_carrier_and_modules
+		}
+		special_project_specialization = { specialization_naval }
+	}
+
+	# === [A5] 2003年两栖攻击舰 (2003) ===
+	ms98_nav2_lhd_2003 = {
+		enable_equipments = {
+			ship_hull_lhd_1
+		}
+		enable_equipment_modules = {
+			ms98_ship_lhd_helo_deck
+		}
+		amphibious_invasion = 0.06
+		carrier = {
+			sub_detection = 0.08
+		}
+		path = { leads_to_tech = ms98_nav2_lhd_welldeck_2005 research_cost_coeff = 1 }
+		research_cost = 1.5
+		start_year = 2003
+		folder = {
+			name = mtgnavalfolder
+			position = { x = 7 y = 8 }
+		}
+		folder = {
+			name = prc_mtgnavalfolder
+			position = { x = 7 y = 8 }
+		}
+		ai_will_do = {
+			factor = 3
+		}
+		categories = {
+			naval_equipment
+			cv_tech
+			mio_cat_tech_all_carrier_and_modules
+		}
+		special_project_specialization = { specialization_naval }
+	}
+
+	# === [A6] 重型液压阻拦与斜角甲板优化 (2003) ===
+	ms98_nav2_cv_arresting_2003 = {
+		force_use_small_tech_layout = yes
+		sortie_efficiency = 0.08
+		carrier = {
+			max_organisation = 6
+		}
+		path = { leads_to_tech = ms98_nav2_cv_island_radar_2005 research_cost_coeff = 1 }
+		research_cost = 1.0
+		start_year = 2003
+		folder = {
+			name = mtgnavalfolder
+			position = { x = 10 y = 8 }
+		}
+		folder = {
+			name = prc_mtgnavalfolder
+			position = { x = 10 y = 8 }
+		}
+		ai_will_do = {
+			factor = 1.5
+		}
+		categories = {
+			naval_equipment
+			cv_tech
+			mio_cat_tech_all_carrier_and_modules
+			ship_modules_tech
+		}
+		special_project_specialization = { specialization_naval }
+	}
+
+	# === [A7] 现代化航空母舰 (2003) ===
+	advanced_ship_hull_carrier = {
+		enable_equipments = {
+			ship_hull_carrier_3
+		}
+		enable_equipment_modules = {
+			carrier_ship_engine_4
+		}
+		sortie_efficiency = 0.08
+		carrier = {
+			max_organisation = 8
+		}
+		path = { leads_to_tech = ms98_nav2_cv_nuclear_plant_2005 research_cost_coeff = 1 }
+		research_cost = 2.0
+		start_year = 2003
+		folder = {
+			name = mtgnavalfolder
+			position = { x = 13 y = 8 }
+		}
+		folder = {
+			name = prc_mtgnavalfolder
+			position = { x = 13 y = 8 }
+		}
+		ai_will_do = {
+			factor = 3
+		}
+		categories = {
+			naval_equipment
+			cv_tech
+			mio_cat_tech_all_carrier_and_modules
+		}
+		special_project_specialization = { specialization_naval }
+	}
+
+	# === [A8] 气垫登陆艇与泛水坞舱协同 (2005) ===
+	ms98_nav2_lhd_welldeck_2005 = {
+		force_use_small_tech_layout = yes
+		amphibious_invasion = 0.10
+		invasion_preparation = -0.10
+		path = { leads_to_tech = ms98_nav2_lhd_2007 research_cost_coeff = 1 }
+		research_cost = 1.0
+		start_year = 2005
+		folder = {
+			name = mtgnavalfolder
+			position = { x = 7 y = 10 }
+		}
+		folder = {
+			name = prc_mtgnavalfolder
+			position = { x = 7 y = 10 }
+		}
+		ai_will_do = {
+			factor = 1.5
+		}
+		categories = {
+			naval_equipment
+			cv_tech
+			mio_cat_tech_all_carrier_and_modules
+			ship_modules_tech
+		}
+		special_project_specialization = { specialization_naval }
+	}
+
+	# === [A9] 紧凑化舰岛与三坐标空管雷达 (2005) ===
+	ms98_nav2_cv_island_radar_2005 = {
+		enable_equipment_modules = {
+			ship_radar_2
+		}
+		force_use_small_tech_layout = yes
+		carrier = {
+			surface_detection = 0.12
+			anti_air_attack = 0.10
+		}
+		path = { leads_to_tech = ms98_nav2_cv_ips_capacitor_2007 research_cost_coeff = 1 }
+		research_cost = 1.0
+		start_year = 2005
+		folder = {
+			name = mtgnavalfolder
+			position = { x = 10 y = 10 }
+		}
+		folder = {
+			name = prc_mtgnavalfolder
+			position = { x = 10 y = 10 }
+		}
+		ai_will_do = {
+			factor = 1.5
+		}
+		categories = {
+			naval_equipment
+			cv_tech
+			mio_cat_tech_all_carrier_and_modules
+			ship_modules_tech
+		}
+		special_project_specialization = { specialization_naval }
+	}
+
+	# === [A10] 大型舰用压水核动力推进 (2005) ===
+	ms98_nav2_cv_nuclear_plant_2005 = {
+		enable_equipment_modules = {
+			carrier_ship_nuclear_engine_1
+		}
+		force_use_small_tech_layout = yes
+		carrier = {
+			naval_range = 0.25
+			naval_speed = 0.05
+		}
+		path = { leads_to_tech = ms98_nav_cvn_2010 research_cost_coeff = 1 }
+		research_cost = 1.2
+		start_year = 2005
+		folder = {
+			name = mtgnavalfolder
+			position = { x = 13 y = 10 }
+		}
+		folder = {
+			name = prc_mtgnavalfolder
+			position = { x = 13 y = 10 }
+		}
+		ai_will_do = {
+			factor = 1.5
+		}
+		categories = {
+			naval_equipment
+			cv_tech
+			mio_cat_tech_all_carrier_and_modules
+			ship_modules_tech
+		}
+		special_project_specialization = { specialization_naval }
+	}
+
+	# === [A11] 现代化两栖攻击舰 (2007) ===
+	ms98_nav2_lhd_2007 = {
+		enable_equipments = {
+			ship_hull_lhd_2
+		}
+		amphibious_invasion = 0.08
+		carrier = {
+			sub_detection = 0.10
+		}
+		research_cost = 1.8
+		start_year = 2007
+		folder = {
+			name = mtgnavalfolder
+			position = { x = 7 y = 12 }
+		}
+		folder = {
+			name = prc_mtgnavalfolder
+			position = { x = 7 y = 12 }
+		}
+		ai_will_do = {
+			factor = 3
+		}
+		categories = {
+			naval_equipment
+			cv_tech
+			mio_cat_tech_all_carrier_and_modules
+		}
+		special_project_specialization = { specialization_naval }
+	}
+
+	# === [A12] 中压直流综合电力与脉冲储能 (2007) ===
+	ms98_nav2_cv_ips_capacitor_2007 = {
+		enable_equipment_modules = {
+			ms98_carrier_ship_engine_5
+		}
+		force_use_small_tech_layout = yes
+		carrier = {
+			naval_speed = 0.05
+			max_organisation = 6
+		}
+		path = { leads_to_tech = ms98_nav_emals_carrier research_cost_coeff = 1 }
+		research_cost = 1.2
+		start_year = 2007
+		folder = {
+			name = mtgnavalfolder
+			position = { x = 10 y = 12 }
+		}
+		folder = {
+			name = prc_mtgnavalfolder
+			position = { x = 10 y = 12 }
+		}
+		ai_will_do = {
+			factor = 1.5
+		}
+		categories = {
+			naval_equipment
+			cv_tech
+			mio_cat_tech_all_carrier_and_modules
+			ship_modules_tech
+		}
+		special_project_specialization = { specialization_naval }
+	}
+
+	# === [A13] 先进大型核动力航空母舰 (2007) ===
+	ms98_nav_cvn_2010 = {
+		enable_equipments = {
+			ship_hull_carrier_4
+		}
+		enable_equipment_modules = {
+			ms98_carrier_nuclear_engine_2
+		}
+		sortie_efficiency = 0.10
+		carrier = {
+			max_organisation = 10
+			naval_speed = 0.08
+		}
+		on_research_complete = {
+			custom_effect_tooltip = ms98_mod_unlock_ms98_nav_cvn_2010_tt
+			hidden_effect = { ms98_sync_faction_weapon_modules = yes }
+		}
+		research_cost = 2.2
+		start_year = 2007
+		folder = {
+			name = mtgnavalfolder
+			position = { x = 13 y = 12 }
+		}
+		folder = {
+			name = prc_mtgnavalfolder
+			position = { x = 13 y = 12 }
+		}
+		ai_will_do = {
+			factor = 3
+		}
+		categories = {
+			naval_equipment
+			cv_tech
+			mio_cat_tech_all_carrier_and_modules
+		}
+		special_project_specialization = { specialization_naval }
+	}
+
+	# === [A14] 电磁弹射航空母舰 (2010) ===
+	ms98_nav_emals_carrier = {
+		enable_equipments = {
+			ship_hull_carrier_5
+		}
+		enable_equipment_modules = {
+			ms98_ship_deck_emals
+		}
+		sortie_efficiency = 0.16
+		navy_anti_air_attack_factor = 0.10
+		carrier = {
+			max_organisation = 15
+			naval_speed = 0.06
+			surface_detection = 0.10
+		}
+		on_research_complete = {
+			custom_effect_tooltip = ms98_mod_unlock_ms98_nav_emals_carrier_tt
+			hidden_effect = { ms98_sync_faction_weapon_modules = yes }
+		}
+		path = { leads_to_tech = ms98_nav2_lhd_2013 research_cost_coeff = 1 }
+		path = { leads_to_tech = ms98_nav2_cv_emals_cvn_2013 research_cost_coeff = 1 }
+		path = { leads_to_tech = ms98_nav2_cv_aag_2015 research_cost_coeff = 1 }
+		research_cost = 2.5
+		start_year = 2010
+		folder = {
+			name = mtgnavalfolder
+			position = { x = 10 y = 14 }
+		}
+		folder = {
+			name = prc_mtgnavalfolder
+			position = { x = 10 y = 14 }
+		}
+		ai_will_do = {
+			factor = 3
+		}
+		categories = {
+			naval_equipment
+			cv_tech
+			mio_cat_tech_all_carrier_and_modules
+		}
+		special_project_specialization = { specialization_naval }
+	}
+
+	# === [A15] 先进电磁两栖攻击舰 (2013) ===
+	ms98_nav2_lhd_2013 = {
+		enable_equipments = {
+			ship_hull_lhd_3
+		}
+		amphibious_invasion = 0.10
+		sortie_efficiency = 0.08
+		research_cost = 2.0
+		start_year = 2013
+		folder = {
+			name = mtgnavalfolder
+			position = { x = 7 y = 16 }
+		}
+		folder = {
+			name = prc_mtgnavalfolder
+			position = { x = 7 y = 16 }
+		}
+		ai_will_do = {
+			factor = 3
+		}
+		categories = {
+			naval_equipment
+			cv_tech
+			mio_cat_tech_all_carrier_and_modules
+		}
+		special_project_specialization = { specialization_naval }
+	}
+
+	# === [A16] 先进电磁核动力航空母舰 (2013) ===
+	ms98_nav2_cv_emals_cvn_2013 = {
+		enable_equipments = {
+			ship_hull_carrier_6
+		}
+		sortie_efficiency = 0.12
+		carrier = {
+			max_organisation = 12
+			max_strength = 0.08
+		}
+		research_cost = 2.5
+		start_year = 2013
+		folder = {
+			name = mtgnavalfolder
+			position = { x = 13 y = 16 }
+		}
+		folder = {
+			name = prc_mtgnavalfolder
+			position = { x = 13 y = 16 }
+		}
+		ai_will_do = {
+			factor = 3
+		}
+		categories = {
+			naval_equipment
+			cv_tech
+			mio_cat_tech_all_carrier_and_modules
+		}
+		special_project_specialization = { specialization_naval }
+	}
+
+	# === [A17] 先进电磁阻拦（AAG）与高频调度 (2015) ===
+	ms98_nav2_cv_aag_2015 = {
+		enable_equipment_modules = {
+			ms98_ship_deck_emals_aag
+		}
+		force_use_small_tech_layout = yes
+		sortie_efficiency = 0.12
+		carrier = {
+			max_organisation = 8
+			reliability = 0.05
+		}
+		path = { leads_to_tech = ms98_nav2_cv_ucav_deck_2017 research_cost_coeff = 1 }
+		path = { leads_to_tech = ms98_nav2_cv_a1b_reactor_2017 research_cost_coeff = 1 }
+		path = { leads_to_tech = ms98_nav2_cv_dbr_defense_2017 research_cost_coeff = 1 }
+		research_cost = 1.2
+		start_year = 2015
+		folder = {
+			name = mtgnavalfolder
+			position = { x = 10 y = 18 }
+		}
+		folder = {
+			name = prc_mtgnavalfolder
+			position = { x = 10 y = 18 }
+		}
+		ai_will_do = {
+			factor = 1.5
+		}
+		categories = {
+			naval_equipment
+			cv_tech
+			mio_cat_tech_all_carrier_and_modules
+			ship_modules_tech
+		}
+		special_project_specialization = { specialization_naval }
+	}
+
+	# === [A18] 无人舰载机编队与无人加油甲板 (2017) ===
+	ms98_nav2_cv_ucav_deck_2017 = {
+		force_use_small_tech_layout = yes
+		sortie_efficiency = 0.10
+		naval_strike_attack_factor = 0.10
+		path = { leads_to_tech = ms98_nav2_cv_multidomain_2020 research_cost_coeff = 1 }
+		research_cost = 1.2
+		start_year = 2017
+		folder = {
+			name = mtgnavalfolder
+			position = { x = 8 y = 20 }
+		}
+		folder = {
+			name = prc_mtgnavalfolder
+			position = { x = 8 y = 20 }
+		}
+		ai_will_do = {
+			factor = 1.5
+		}
+		categories = {
+			naval_equipment
+			cv_tech
+			mio_cat_tech_all_carrier_and_modules
+			ship_modules_tech
+		}
+		special_project_specialization = { specialization_naval }
+	}
+
+	# === [A19] 新一代高功率航母核堆（A1B） (2017) ===
+	ms98_nav2_cv_a1b_reactor_2017 = {
+		enable_equipment_modules = {
+			ms98_carrier_nuclear_engine_3
+		}
+		force_use_small_tech_layout = yes
+		carrier = {
+			naval_speed = 0.08
+			naval_range = 0.25
+			reliability = 0.06
+		}
+		path = { leads_to_tech = ms98_nav2_cv_multidomain_2020 research_cost_coeff = 1 }
+		research_cost = 1.2
+		start_year = 2017
+		folder = {
+			name = mtgnavalfolder
+			position = { x = 10 y = 20 }
+		}
+		folder = {
+			name = prc_mtgnavalfolder
+			position = { x = 10 y = 20 }
+		}
+		ai_will_do = {
+			factor = 1.5
+		}
+		categories = {
+			naval_equipment
+			cv_tech
+			mio_cat_tech_all_carrier_and_modules
+			ship_modules_tech
+		}
+		special_project_specialization = { specialization_naval }
+	}
+
+	# === [A20] 双波段有源阵与激光反导近防 (2017) ===
+	ms98_nav2_cv_dbr_defense_2017 = {
+		force_use_small_tech_layout = yes
+		carrier = {
+			anti_air_attack = 0.22
+			surface_detection = 0.15
+			surface_visibility = -0.08
+		}
+		path = { leads_to_tech = ms98_nav2_cv_multidomain_2020 research_cost_coeff = 1 }
+		research_cost = 1.2
+		start_year = 2017
+		folder = {
+			name = mtgnavalfolder
+			position = { x = 12 y = 20 }
+		}
+		folder = {
+			name = prc_mtgnavalfolder
+			position = { x = 12 y = 20 }
+		}
+		ai_will_do = {
+			factor = 1.5
+		}
+		categories = {
+			naval_equipment
+			cv_tech
+			mio_cat_tech_all_carrier_and_modules
+			ship_modules_tech
+		}
+		special_project_specialization = { specialization_naval }
+	}
+
+	# === [A21] 多域分布式航母打击群数据链 (2020) ===
+	ms98_nav2_cv_multidomain_2020 = {
+		force_use_small_tech_layout = yes
+		sortie_efficiency = 0.10
+		carrier = {
+			max_organisation = 15
+		}
+		positioning = 0.08
+		path = { leads_to_tech = ms98_nav2_lhd_future_2022 research_cost_coeff = 1 }
+		path = { leads_to_tech = ms98_nav2_cv_future_2022 research_cost_coeff = 1 }
+		research_cost = 1.5
+		start_year = 2020
+		folder = {
+			name = mtgnavalfolder
+			position = { x = 10 y = 22 }
+		}
+		folder = {
+			name = prc_mtgnavalfolder
+			position = { x = 10 y = 22 }
+		}
+		ai_will_do = {
+			factor = 1.5
+		}
+		categories = {
+			naval_equipment
+			cv_tech
+			mio_cat_tech_all_carrier_and_modules
+			ship_modules_tech
+		}
+		special_project_specialization = { specialization_naval }
+	}
+
+	# === [A22] 未来超时代两栖突击母舰 (2022) ===
+	ms98_nav2_lhd_future_2022 = {
+		enable_equipments = {
+			ship_hull_lhd_4
+		}
+		amphibious_invasion = 0.14
+		sortie_efficiency = 0.10
+		carrier = {
+			sub_detection = 0.15
+		}
+		research_cost = 2.5
+		start_year = 2022
+		folder = {
+			name = mtgnavalfolder
+			position = { x = 7 y = 24 }
+		}
+		folder = {
+			name = prc_mtgnavalfolder
+			position = { x = 7 y = 24 }
+		}
+		ai_will_do = {
+			factor = 3
+		}
+		categories = {
+			naval_equipment
+			cv_tech
+			mio_cat_tech_all_carrier_and_modules
+		}
+		special_project_specialization = { specialization_naval }
+	}
+
+	# === [A23] 未来超时代航空母舰 (2022) ===
+	ms98_nav2_cv_future_2022 = {
+		enable_equipments = {
+			ship_hull_carrier_7
+		}
+		sortie_efficiency = 0.15
+		carrier = {
+			max_organisation = 18
+			max_strength = 0.12
+			naval_speed = 0.08
+		}
+		research_cost = 2.8
+		start_year = 2022
+		folder = {
+			name = mtgnavalfolder
+			position = { x = 13 y = 24 }
+		}
+		folder = {
+			name = prc_mtgnavalfolder
+			position = { x = 13 y = 24 }
+		}
+		ai_will_do = {
+			factor = 3
+		}
+		categories = {
+			naval_equipment
+			cv_tech
+			mio_cat_tech_all_carrier_and_modules
+		}
+		special_project_specialization = { specialization_naval }
+	}
+
+	# === [B1] 大型巡洋舰海军战术 (1995) ===
+	basic_cruiser_armor_scheme = {
+		enable_equipment_modules = {
+			ship_armor_cruiser_2
+			ship_armor_bb_2
+			ship_armor_bc_2
+		}
+		force_use_small_tech_layout = yes
+		positioning = 0.05
+		light_cruiser = { max_organisation = 5 }
+		heavy_cruiser = { max_organisation = 5 }
+		battleship = { max_organisation = 5 }
+		battle_cruiser = { max_organisation = 5 }
+		path = { leads_to_tech = improved_ship_hull_cruiser research_cost_coeff = 1 }
+		path = { leads_to_tech = improved_ship_hull_heavy research_cost_coeff = 1 }
+		research_cost = 1.0
+		start_year = 1995
+		folder = {
+			name = mtgnavalfolder
+			position = { x = 19 y = 2 }
+		}
+		folder = {
+			name = prc_mtgnavalfolder
+			position = { x = 19 y = 2 }
+		}
+		ai_will_do = {
+			factor = 1.5
+		}
+		categories = {
+			naval_equipment
+			ca_tech
+			cl_tech
+			mio_cat_tech_all_cruiser_and_modules
+			ship_modules_tech
+			bb_tech
+			bc_tech
+		}
+		special_project_specialization = { specialization_naval }
+	}
+
+	# === [B2] 导弹巡洋舰 (2000) ===
+	improved_ship_hull_cruiser = {
+		enable_equipments = {
+			ship_hull_cruiser_2
+			ship_hull_cruiser_3
+		}
+		enable_equipment_modules = {
+			cruiser_ship_engine_2
+			cruiser_ship_engine_3
+			ship_airplane_launcher_2
+		}
+		light_cruiser = { anti_air_attack = 0.08 }
+		heavy_cruiser = { anti_air_attack = 0.08 }
+		path = { leads_to_tech = ms98_nav2_cg_aegis_combat_2003 research_cost_coeff = 1 }
+		research_cost = 1.6
+		start_year = 2000
+		folder = {
+			name = mtgnavalfolder
+			position = { x = 17 y = 6 }
+		}
+		folder = {
+			name = prc_mtgnavalfolder
+			position = { x = 17 y = 6 }
+		}
+		ai_will_do = {
+			factor = 3
+		}
+		categories = {
+			naval_equipment
+			ca_tech
+			cl_tech
+			mio_cat_tech_all_cruiser_and_modules
+		}
+		special_project_specialization = { specialization_naval }
+	}
+
+	# === [B3] 大型导弹武库舰 (2000) ===
+	improved_ship_hull_heavy = {
+		enable_equipments = {
+			ship_hull_heavy_3
+		}
+		enable_equipment_modules = {
+			heavy_ship_engine_3
+			heavy_ship_nuclear_engine_1
+			ms98_ship_lhd_helo_deck
+		}
+		battleship = { hg_attack = 0.12 max_strength = 0.08 }
+		battle_cruiser = { hg_attack = 0.12 max_strength = 0.08 }
+		path = { leads_to_tech = ms98_nav2_cg_aegis_combat_2003 research_cost_coeff = 1 }
+		research_cost = 2.0
+		start_year = 2000
+		folder = {
+			name = mtgnavalfolder
+			position = { x = 21 y = 6 }
+		}
+		folder = {
+			name = prc_mtgnavalfolder
+			position = { x = 21 y = 6 }
+		}
+		ai_will_do = {
+			factor = 3
+		}
+		categories = {
+			naval_equipment
+			bb_tech
+			bc_tech
+			ca_tech
+			mio_cat_tech_all_capital_ship_and_modules
+		}
+		special_project_specialization = { specialization_naval }
+	}
+
+	# === [B4] 区域防空宙斯盾作战系统 (2003) ===
+	ms98_nav2_cg_aegis_combat_2003 = {
+		enable_equipment_modules = {
+			ship_fire_control_system_2
+		}
+		force_use_small_tech_layout = yes
+		navy_anti_air_attack_factor = 0.10
+		positioning = 0.04
+		path = { leads_to_tech = ms98_nav2_cg_armor_2005 research_cost_coeff = 1 }
+		path = { leads_to_tech = ms98_nav2_cg_vls_matrix_2005 research_cost_coeff = 1 }
+		path = { leads_to_tech = ms98_nav2_cg_cec_link_2005 research_cost_coeff = 1 }
+		research_cost = 1.0
+		start_year = 2003
+		folder = {
+			name = mtgnavalfolder
+			position = { x = 19 y = 8 }
+		}
+		folder = {
+			name = prc_mtgnavalfolder
+			position = { x = 19 y = 8 }
+		}
+		ai_will_do = {
+			factor = 1.5
+		}
+		categories = {
+			naval_equipment
+			ca_tech
+			cl_tech
+			mio_cat_tech_all_cruiser_and_modules
+			ship_modules_tech
+			bb_tech
+		}
+		special_project_specialization = { specialization_naval }
+	}
+
+	# === [B5] 凯夫拉复合装甲与抗损隔舱 (2005) ===
+	ms98_nav2_cg_armor_2005 = {
+		enable_equipment_modules = {
+			ship_armor_cruiser_3
+			ship_armor_cruiser_4
+			ship_armor_bb_3
+			ship_armor_bc_3
+		}
+		force_use_small_tech_layout = yes
+		light_cruiser = { max_strength = 0.08 }
+		heavy_cruiser = { max_strength = 0.10 }
+		battleship = { max_strength = 0.10 }
+		battle_cruiser = { max_strength = 0.10 }
+		path = { leads_to_tech = advanced_ship_hull_cruiser research_cost_coeff = 1 }
+		research_cost = 1.0
+		start_year = 2005
+		folder = {
+			name = mtgnavalfolder
+			position = { x = 17 y = 10 }
+		}
+		folder = {
+			name = prc_mtgnavalfolder
+			position = { x = 17 y = 10 }
+		}
+		ai_will_do = {
+			factor = 1.5
+		}
+		categories = {
+			naval_equipment
+			ca_tech
+			cl_tech
+			mio_cat_tech_all_cruiser_and_modules
+			ship_modules_tech
+			bb_tech
+		}
+		special_project_specialization = { specialization_naval }
+	}
+
+	# === [B6] 高密度垂直发射导弹矩阵 (2005) ===
+	ms98_nav2_cg_vls_matrix_2005 = {
+		enable_equipment_modules = {
+			ms98_ship_vls_cruiser_1
+		}
+		force_use_small_tech_layout = yes
+		light_cruiser = { hg_attack = 0.10 lg_attack = 0.08 }
+		heavy_cruiser = { hg_attack = 0.12 lg_attack = 0.08 }
+		battleship = { hg_attack = 0.12 }
+		battle_cruiser = { hg_attack = 0.12 }
+		path = { leads_to_tech = advanced_ship_hull_cruiser research_cost_coeff = 1 }
+		research_cost = 1.0
+		start_year = 2005
+		folder = {
+			name = mtgnavalfolder
+			position = { x = 19 y = 10 }
+		}
+		folder = {
+			name = prc_mtgnavalfolder
+			position = { x = 19 y = 10 }
+		}
+		ai_will_do = {
+			factor = 1.5
+		}
+		categories = {
+			naval_equipment
+			ca_tech
+			cl_tech
+			mio_cat_tech_all_cruiser_and_modules
+			ship_modules_tech
+			bb_tech
+		}
+		special_project_specialization = { specialization_naval }
+	}
+
+	# === [B7] 编队协同交战与超视距制导（CEC） (2005) ===
+	ms98_nav2_cg_cec_link_2005 = {
+		force_use_small_tech_layout = yes
+		light_cruiser = { surface_detection = 0.12 }
+		heavy_cruiser = { surface_detection = 0.12 }
+		battleship = { surface_detection = 0.12 }
+		naval_coordination = 0.08
+		path = { leads_to_tech = advanced_ship_hull_cruiser research_cost_coeff = 1 }
+		research_cost = 1.0
+		start_year = 2005
+		folder = {
+			name = mtgnavalfolder
+			position = { x = 21 y = 10 }
+		}
+		folder = {
+			name = prc_mtgnavalfolder
+			position = { x = 21 y = 10 }
+		}
+		ai_will_do = {
+			factor = 1.5
+		}
+		categories = {
+			naval_equipment
+			ca_tech
+			cl_tech
+			mio_cat_tech_all_cruiser_and_modules
+			ship_modules_tech
+			bb_tech
+		}
+		special_project_specialization = { specialization_naval }
+	}
+
+	# === [B8] 现代化导弹巡洋舰 (2007) ===
+	advanced_ship_hull_cruiser = {
+		enable_equipments = {
+			ship_hull_cruiser_4
+		}
+		enable_equipment_modules = {
+			cruiser_ship_engine_4
+		}
+		light_cruiser = { hg_attack = 0.08 lg_attack = 0.08 }
+		heavy_cruiser = { hg_attack = 0.10 lg_attack = 0.08 }
+		path = { leads_to_tech = ms98_nav_055_cruiser research_cost_coeff = 1 }
+		research_cost = 1.8
+		start_year = 2007
+		folder = {
+			name = mtgnavalfolder
+			position = { x = 19 y = 12 }
+		}
+		folder = {
+			name = prc_mtgnavalfolder
+			position = { x = 19 y = 12 }
+		}
+		ai_will_do = {
+			factor = 3
+		}
+		categories = {
+			naval_equipment
+			ca_tech
+			cl_tech
+			mio_cat_tech_all_cruiser_and_modules
+		}
+		special_project_specialization = { specialization_naval }
+	}
+
+	# === [B9] 先进导弹巡洋舰 (2013) ===
+	ms98_nav_055_cruiser = {
+		enable_equipments = {
+			ship_hull_cruiser_5
+		}
+		enable_equipment_modules = {
+			ms98_cruiser_ship_engine_5
+		}
+		navy_anti_air_attack_factor = 0.12
+		light_cruiser = { hg_attack = 0.12 lg_attack = 0.12 }
+		heavy_cruiser = { hg_attack = 0.14 lg_attack = 0.10 }
+		on_research_complete = {
+			custom_effect_tooltip = ms98_mod_unlock_ms98_nav_055_cruiser_tt
+			hidden_effect = { ms98_sync_faction_weapon_modules = yes }
+		}
+		path = { leads_to_tech = ms98_nav2_cg_standard_2015 research_cost_coeff = 1 }
+		path = { leads_to_tech = ms98_nav_arsenal_ship research_cost_coeff = 1 }
+		research_cost = 2.2
+		start_year = 2013
+		folder = {
+			name = mtgnavalfolder
+			position = { x = 19 y = 16 }
+		}
+		folder = {
+			name = prc_mtgnavalfolder
+			position = { x = 19 y = 16 }
+		}
+		ai_will_do = {
+			factor = 3
+		}
+		categories = {
+			naval_equipment
+			ca_tech
+			cl_tech
+			mio_cat_tech_all_cruiser_and_modules
+		}
+		special_project_specialization = { specialization_naval }
+	}
+
+	# === [B10] 通用型导弹巡洋舰 (2015) ===
+	ms98_nav2_cg_standard_2015 = {
+		enable_equipments = {
+			ship_hull_cruiser_std_2015
+		}
+		light_cruiser = { naval_speed = 0.06 surface_visibility = -0.08 }
+		heavy_cruiser = { naval_speed = 0.06 surface_visibility = -0.08 }
+		path = { leads_to_tech = ms98_nav2_cg_railgun_ips_2017 research_cost_coeff = 1 }
+		research_cost = 2.0
+		start_year = 2015
+		folder = {
+			name = mtgnavalfolder
+			position = { x = 17 y = 18 }
+		}
+		folder = {
+			name = prc_mtgnavalfolder
+			position = { x = 17 y = 18 }
+		}
+		ai_will_do = {
+			factor = 3
+		}
+		categories = {
+			naval_equipment
+			ca_tech
+			cl_tech
+			mio_cat_tech_all_cruiser_and_modules
+		}
+		special_project_specialization = { specialization_naval }
+	}
+
+	# === [B11] 超大型导弹武库舰 (2015) ===
+	ms98_nav_arsenal_ship = {
+		enable_equipments = {
+			ship_hull_heavy_5
+		}
+		enable_equipment_modules = {
+			ms98_heavy_ship_engine_5
+		}
+		battleship = { hg_attack = 0.20 lg_attack = 0.14 max_strength = 0.12 }
+		battle_cruiser = { hg_attack = 0.20 lg_attack = 0.14 max_strength = 0.12 }
+		path = { leads_to_tech = ms98_nav2_cg_railgun_ips_2017 research_cost_coeff = 1 }
+		research_cost = 2.5
+		start_year = 2015
+		folder = {
+			name = mtgnavalfolder
+			position = { x = 21 y = 18 }
+		}
+		folder = {
+			name = prc_mtgnavalfolder
+			position = { x = 21 y = 18 }
+		}
+		ai_will_do = {
+			factor = 3
+		}
+		categories = {
+			naval_equipment
+			bb_tech
+			bc_tech
+			ca_tech
+			mio_cat_tech_all_capital_ship_and_modules
+		}
+		special_project_specialization = { specialization_naval }
+	}
+
+	# === [B12] 舰载电磁轨道炮与高超音速垂发 (2017) ===
+	ms98_nav2_cg_railgun_ips_2017 = {
+		enable_equipment_modules = {
+			ms98_ship_railgun_1
+			ms98_ship_vls_yj21
+		}
+		force_use_small_tech_layout = yes
+		light_cruiser = { hg_attack = 0.10 }
+		heavy_cruiser = { hg_attack = 0.12 }
+		battleship = { hg_attack = 0.12 }
+		battle_cruiser = { hg_attack = 0.12 }
+		path = { leads_to_tech = ms98_nav_055b_2010 research_cost_coeff = 1 }
+		research_cost = 1.4
+		start_year = 2017
+		folder = {
+			name = mtgnavalfolder
+			position = { x = 19 y = 20 }
+		}
+		folder = {
+			name = prc_mtgnavalfolder
+			position = { x = 19 y = 20 }
+		}
+		ai_will_do = {
+			factor = 1.5
+		}
+		categories = {
+			naval_equipment
+			ca_tech
+			cl_tech
+			mio_cat_tech_all_cruiser_and_modules
+			ship_modules_tech
+			bb_tech
+		}
+		special_project_specialization = { specialization_naval }
+	}
+
+	# === [B13] 综合及未来化导弹巡洋舰 (2020) ===
+	ms98_nav_055b_2010 = {
+		enable_equipments = {
+			ship_hull_cruiser_6
+		}
+		enable_equipment_modules = {
+			ms98_cruiser_ship_engine_6
+		}
+		navy_anti_air_attack_factor = 0.14
+		light_cruiser = { hg_attack = 0.16 lg_attack = 0.14 naval_speed = 0.06 }
+		heavy_cruiser = { hg_attack = 0.18 lg_attack = 0.14 naval_speed = 0.06 }
+		on_research_complete = {
+			custom_effect_tooltip = ms98_mod_unlock_ms98_nav_055b_2010_tt
+			hidden_effect = { ms98_sync_faction_weapon_modules = yes }
+		}
+		path = { leads_to_tech = ms98_nav2_cg_hypersonic_net_2022 research_cost_coeff = 1 }
+		research_cost = 2.6
+		start_year = 2020
+		folder = {
+			name = mtgnavalfolder
+			position = { x = 19 y = 22 }
+		}
+		folder = {
+			name = prc_mtgnavalfolder
+			position = { x = 19 y = 22 }
+		}
+		ai_will_do = {
+			factor = 3
+		}
+		categories = {
+			naval_equipment
+			ca_tech
+			cl_tech
+			mio_cat_tech_all_cruiser_and_modules
+			bb_tech
+		}
+		special_project_specialization = { specialization_naval }
+	}
+
+	# === [B14] 高超音速饱和打击与全域反导网 (2022) ===
+	ms98_nav2_cg_hypersonic_net_2022 = {
+		force_use_small_tech_layout = yes
+		navy_anti_air_attack_factor = 0.15
+		positioning = 0.08
+		light_cruiser = { hg_attack = 0.14 lg_attack = 0.14 }
+		heavy_cruiser = { hg_attack = 0.16 lg_attack = 0.14 }
+		battleship = { hg_attack = 0.16 }
+		battle_cruiser = { hg_attack = 0.16 }
+		research_cost = 1.6
+		start_year = 2022
+		folder = {
+			name = mtgnavalfolder
+			position = { x = 19 y = 24 }
+		}
+		folder = {
+			name = prc_mtgnavalfolder
+			position = { x = 19 y = 24 }
+		}
+		ai_will_do = {
+			factor = 1.5
+		}
+		categories = {
+			naval_equipment
+			ca_tech
+			cl_tech
+			mio_cat_tech_all_cruiser_and_modules
+			ship_modules_tech
+			bb_tech
+		}
+		special_project_specialization = { specialization_naval }
+	}
+
+	# === [C1] 低噪声通气管与静音柴油推进 (1995) ===
+	basic_submarine_snorkel = {
+		enable_equipments = {
+			ship_hull_submarine_2
+		}
+		enable_equipment_modules = {
+			sub_ship_engine_2
+		}
+		force_use_small_tech_layout = yes
+		submarine = {
+			sub_visibility = -0.05
+			naval_range = 0.08
+		}
+		path = { leads_to_tech = improved_submarine_snorkel research_cost_coeff = 1 }
+		research_cost = 1.0
+		start_year = 1995
+		folder = {
+			name = mtgnavalfolder
+			position = { x = 26 y = 2 }
+		}
+		folder = {
+			name = prc_mtgnavalfolder
+			position = { x = 26 y = 2 }
+		}
+		ai_will_do = {
+			factor = 1.5
+		}
+		categories = {
+			naval_equipment
+			ss_tech
+			mio_cat_tech_all_submarine_and_modules
+			ship_modules_tech
+		}
+		special_project_specialization = { specialization_naval }
+	}
+
+	# === [C2] 双层减震浮筏与拉长水滴艇型 (1998) ===
+	improved_submarine_snorkel = {
+		enable_equipment_modules = {
+			ship_sub_snorkel_2
+		}
+		force_use_small_tech_layout = yes
+		submarine = {
+			sub_visibility = -0.06
+			reliability = 0.05
+		}
+		path = { leads_to_tech = improved_ship_hull_submarine research_cost_coeff = 1 }
+		path = { leads_to_tech = ms98_nav2_sub_aip_2000 research_cost_coeff = 1 }
+		research_cost = 1.0
+		start_year = 1998
+		folder = {
+			name = mtgnavalfolder
+			position = { x = 26 y = 4 }
+		}
+		folder = {
+			name = prc_mtgnavalfolder
+			position = { x = 26 y = 4 }
+		}
+		ai_will_do = {
+			factor = 1.5
+		}
+		categories = {
+			naval_equipment
+			ss_tech
+			mio_cat_tech_all_submarine_and_modules
+			ship_modules_tech
+		}
+		special_project_specialization = { specialization_naval }
+	}
+
+	# === [C3] 2000年常规潜艇 (2000) ===
+	improved_ship_hull_submarine = {
+		enable_equipments = {
+			ship_hull_submarine_3
+		}
+		enable_equipment_modules = {
+			sub_ship_engine_3
+		}
+		submarine = {
+			sub_visibility = -0.06
+			max_organisation = 6
+		}
+		path = { leads_to_tech = ms98_nav2_sub_anechoic_2003 research_cost_coeff = 1 }
+		research_cost = 1.5
+		start_year = 2000
+		folder = {
+			name = mtgnavalfolder
+			position = { x = 25 y = 6 }
+		}
+		folder = {
+			name = prc_mtgnavalfolder
+			position = { x = 25 y = 6 }
+		}
+		ai_will_do = {
+			factor = 3
+		}
+		categories = {
+			naval_equipment
+			ss_tech
+			mio_cat_tech_all_submarine_and_modules
+		}
+		special_project_specialization = { specialization_naval }
+	}
+
+	# === [C4] 不依赖空气推进系统（AIP） (2000) ===
+	ms98_nav2_sub_aip_2000 = {
+		enable_equipment_modules = {
+			ship_engine_sub_aip_1
+			ship_engine_sub_aip_2
+		}
+		force_use_small_tech_layout = yes
+		submarine = {
+			naval_range = 0.15
+			sub_visibility = -0.06
+		}
+		path = { leads_to_tech = ms98_nav2_sub_xstern_2003 research_cost_coeff = 1 }
+		path = { leads_to_tech = ms98_nav2_sub_conformal_sonar_2003 research_cost_coeff = 1 }
+		research_cost = 1.2
+		start_year = 2000
+		folder = {
+			name = mtgnavalfolder
+			position = { x = 28 y = 6 }
+		}
+		folder = {
+			name = prc_mtgnavalfolder
+			position = { x = 28 y = 6 }
+		}
+		ai_will_do = {
+			factor = 1.5
+		}
+		categories = {
+			naval_equipment
+			ss_tech
+			mio_cat_tech_all_submarine_and_modules
+			ship_modules_tech
+		}
+		special_project_specialization = { specialization_naval }
+	}
+
+	# === [C5] 多层复合消声瓦敷设技术 (2003) ===
+	ms98_nav2_sub_anechoic_2003 = {
+		enable_equipment_modules = {
+			ship_anechoic_tile
+		}
+		force_use_small_tech_layout = yes
+		submarine = {
+			sub_visibility = -0.10
+		}
+		path = { leads_to_tech = ms98_nav2_sub_wire_torp_2005 research_cost_coeff = 1 }
+		research_cost = 1.0
+		start_year = 2003
+		folder = {
+			name = mtgnavalfolder
+			position = { x = 25 y = 8 }
+		}
+		folder = {
+			name = prc_mtgnavalfolder
+			position = { x = 25 y = 8 }
+		}
+		ai_will_do = {
+			factor = 1.5
+		}
+		categories = {
+			naval_equipment
+			ss_tech
+			mio_cat_tech_all_submarine_and_modules
+			ship_modules_tech
+		}
+		special_project_specialization = { specialization_naval }
+	}
+
+	# === [C6] 数字化 X 型尾舵与近海机动控制 (2003) ===
+	ms98_nav2_sub_xstern_2003 = {
+		force_use_small_tech_layout = yes
+		submarine = {
+			naval_speed = 0.07
+		}
+		naval_retreat_speed = 0.10
+		path = { leads_to_tech = ms98_nav2_sub_wire_torp_2005 research_cost_coeff = 1 }
+		research_cost = 1.0
+		start_year = 2003
+		folder = {
+			name = mtgnavalfolder
+			position = { x = 27 y = 8 }
+		}
+		folder = {
+			name = prc_mtgnavalfolder
+			position = { x = 27 y = 8 }
+		}
+		ai_will_do = {
+			factor = 1.5
+		}
+		categories = {
+			naval_equipment
+			ss_tech
+			mio_cat_tech_all_submarine_and_modules
+			ship_modules_tech
+		}
+		special_project_specialization = { specialization_naval }
+	}
+
+	# === [C7] 舷侧共形阵与大孔径艇首声呐 (2003) ===
+	ms98_nav2_sub_conformal_sonar_2003 = {
+		force_use_small_tech_layout = yes
+		submarine = {
+			surface_detection = 0.15
+			sub_detection = 0.18
+		}
+		path = { leads_to_tech = ms98_nav2_sub_wire_torp_2005 research_cost_coeff = 1 }
+		research_cost = 1.0
+		start_year = 2003
+		folder = {
+			name = mtgnavalfolder
+			position = { x = 29 y = 8 }
+		}
+		folder = {
+			name = prc_mtgnavalfolder
+			position = { x = 29 y = 8 }
+		}
+		ai_will_do = {
+			factor = 1.5
+		}
+		categories = {
+			naval_equipment
+			ss_tech
+			mio_cat_tech_all_submarine_and_modules
+			ship_modules_tech
+		}
+		special_project_specialization = { specialization_naval }
+	}
+
+	# === [C8] 光纤线导重型鱼雷与潜射导弹 (2005) ===
+	ms98_nav2_sub_wire_torp_2005 = {
+		enable_equipment_modules = {
+			ship_torpedo_sub_3
+			ship_torpedo_sub_4
+			sub_missile_launcher
+		}
+		force_use_small_tech_layout = yes
+		submarine = {
+			torpedo_attack = 0.12
+		}
+		naval_torpedo_reveal_chance_factor = -0.08
+		path = { leads_to_tech = advanced_ship_hull_submarine research_cost_coeff = 1 }
+		research_cost = 1.0
+		start_year = 2005
+		folder = {
+			name = mtgnavalfolder
+			position = { x = 26 y = 10 }
+		}
+		folder = {
+			name = prc_mtgnavalfolder
+			position = { x = 26 y = 10 }
+		}
+		ai_will_do = {
+			factor = 1.5
+		}
+		categories = {
+			naval_equipment
+			ss_tech
+			mio_cat_tech_all_submarine_and_modules
+			ship_modules_tech
+		}
+		special_project_specialization = { specialization_naval }
+	}
+
+	# === [C9] 现代化常规潜艇 (2007) ===
+	advanced_ship_hull_submarine = {
+		enable_equipments = {
+			ship_hull_submarine_4
+		}
+		enable_equipment_modules = {
+			sub_ship_engine_4
+			ship_engine_sub_aip_3
+		}
+		submarine = {
+			sub_visibility = -0.08
+			torpedo_attack = 0.08
+		}
+		path = { leads_to_tech = ms98_nav2_sub_nuclear_base_2010 research_cost_coeff = 1 }
+		research_cost = 1.8
+		start_year = 2007
+		folder = {
+			name = mtgnavalfolder
+			position = { x = 26 y = 12 }
+		}
+		folder = {
+			name = prc_mtgnavalfolder
+			position = { x = 26 y = 12 }
+		}
+		ai_will_do = {
+			factor = 3
+		}
+		categories = {
+			naval_equipment
+			ss_tech
+			mio_cat_tech_all_submarine_and_modules
+		}
+		special_project_specialization = { specialization_naval }
+	}
+
+	# === [C10] 核潜艇基础技术 (2010) ===
+	ms98_nav2_sub_nuclear_base_2010 = {
+		enable_equipment_modules = {
+			sub_ship_nuclear_engine_1
+		}
+		force_use_small_tech_layout = yes
+		submarine = {
+			naval_range = 0.20
+			reliability = 0.05
+		}
+		on_research_complete = {
+			custom_effect_tooltip = ms98_nav2_sub_nuclear_base_unlock_sp_tt
+		}
+		path = { leads_to_tech = ms98_nav_095_quiet_sub research_cost_coeff = 1 }
+		research_cost = 1.5
+		start_year = 2010
+		folder = {
+			name = mtgnavalfolder
+			position = { x = 26 y = 14 }
+		}
+		folder = {
+			name = prc_mtgnavalfolder
+			position = { x = 26 y = 14 }
+		}
+		ai_will_do = {
+			factor = 1.5
+		}
+		categories = {
+			naval_equipment
+			ss_tech
+			mio_cat_tech_all_submarine_and_modules
+			ship_modules_tech
+		}
+		special_project_specialization = { specialization_naval }
+	}
+
+	# === [C11] 新一代战术核潜艇 (2013) ===
+	ms98_nav_095_quiet_sub = {
+		enable_equipments = {
+			ship_hull_submarine_5
+		}
+		enable_equipment_modules = {
+			ms98_sub_nuclear_engine_2
+			ms98_ship_torpedo_supercav
+			ms98_sub_vls_yj18
+		}
+		allow = {
+			ROOT = {
+				is_special_project_completed = sp:sp_naval_ms98_strategic_ssn_opt
+			}
+		}
+		is_special_project_tech = yes
+		naval_torpedo_reveal_chance_factor = -0.10
+		submarine = {
+			torpedo_attack = 0.14
+			sub_detection = 0.12
+			sub_visibility = -0.08
+		}
+		on_research_complete = {
+			custom_effect_tooltip = ms98_mod_unlock_ms98_nav_095_quiet_sub_tt
+			hidden_effect = { ms98_sync_faction_weapon_modules = yes }
+		}
+		path = { leads_to_tech = ms98_nav2_sub_pumpjet_2015 research_cost_coeff = 1 }
+		path = { leads_to_tech = ms98_nav2_sub_vpm_2015 research_cost_coeff = 1 }
+		research_cost = 2.2
+		start_year = 2013
+		folder = {
+			name = mtgnavalfolder
+			position = { x = 26 y = 16 }
+		}
+		folder = {
+			name = prc_mtgnavalfolder
+			position = { x = 26 y = 16 }
+		}
+		ai_will_do = {
+			factor = 3
+		}
+		categories = {
+			naval_equipment
+			ss_tech
+			mio_cat_tech_all_submarine_and_modules
+		}
+		special_project_specialization = { specialization_naval }
+	}
+
+	# === [C12] 无轴泵喷推进器与极低频降噪 (2015) ===
+	ms98_nav2_sub_pumpjet_2015 = {
+		force_use_small_tech_layout = yes
+		submarine = {
+			sub_visibility = -0.12
+			naval_speed = 0.08
+		}
+		path = { leads_to_tech = ms98_nav_uuv_sub_2010 research_cost_coeff = 1 }
+		research_cost = 1.2
+		start_year = 2015
+		folder = {
+			name = mtgnavalfolder
+			position = { x = 25 y = 18 }
+		}
+		folder = {
+			name = prc_mtgnavalfolder
+			position = { x = 25 y = 18 }
+		}
+		ai_will_do = {
+			factor = 1.5
+		}
+		categories = {
+			naval_equipment
+			ss_tech
+			mio_cat_tech_all_submarine_and_modules
+			ship_modules_tech
+		}
+		special_project_specialization = { specialization_naval }
+	}
+
+	# === [C13] 大直径通用垂直发射模块（VPM） (2015) ===
+	ms98_nav2_sub_vpm_2015 = {
+		enable_equipment_modules = {
+			ms98_sub_vls_hypersonic
+		}
+		force_use_small_tech_layout = yes
+		submarine = {
+			torpedo_attack = 0.14
+			hg_attack = 0.15
+		}
+		path = { leads_to_tech = ms98_nav_uuv_sub_2010 research_cost_coeff = 1 }
+		research_cost = 1.2
+		start_year = 2015
+		folder = {
+			name = mtgnavalfolder
+			position = { x = 27 y = 18 }
+		}
+		folder = {
+			name = prc_mtgnavalfolder
+			position = { x = 27 y = 18 }
+		}
+		ai_will_do = {
+			factor = 1.5
+		}
+		categories = {
+			naval_equipment
+			ss_tech
+			mio_cat_tech_all_submarine_and_modules
+			ship_modules_tech
+		}
+		special_project_specialization = { specialization_naval }
+	}
+
+	# === [C14] 先进静音核潜艇 (2017) ===
+	ms98_nav_uuv_sub_2010 = {
+		enable_equipments = {
+			ship_hull_submarine_6
+		}
+		enable_equipment_modules = {
+			ms98_sub_uuv_bay
+		}
+		submarine = {
+			sub_visibility = -0.14
+			torpedo_attack = 0.12
+			sub_detection = 0.12
+		}
+		path = { leads_to_tech = ms98_nav2_sub_ai_uuv_2020 research_cost_coeff = 1 }
+		research_cost = 2.4
+		start_year = 2017
+		folder = {
+			name = mtgnavalfolder
+			position = { x = 26 y = 20 }
+		}
+		folder = {
+			name = prc_mtgnavalfolder
+			position = { x = 26 y = 20 }
+		}
+		ai_will_do = {
+			factor = 3
+		}
+		categories = {
+			naval_equipment
+			ss_tech
+			mio_cat_tech_all_submarine_and_modules
+		}
+		special_project_specialization = { specialization_naval }
+	}
+
+	# === [C15] 深海无人潜航器蜂群与海底战系统 (2020) ===
+	ms98_nav2_sub_ai_uuv_2020 = {
+		force_use_small_tech_layout = yes
+		submarine = {
+			sub_visibility = -0.10
+			sub_detection = 0.20
+			surface_detection = 0.15
+		}
+		convoy_raiding_efficiency_factor = 0.15
+		path = { leads_to_tech = ms98_nav2_sub_future_2022 research_cost_coeff = 1 }
+		research_cost = 1.4
+		start_year = 2020
+		folder = {
+			name = mtgnavalfolder
+			position = { x = 26 y = 22 }
+		}
+		folder = {
+			name = prc_mtgnavalfolder
+			position = { x = 26 y = 22 }
+		}
+		ai_will_do = {
+			factor = 1.5
+		}
+		categories = {
+			naval_equipment
+			ss_tech
+			mio_cat_tech_all_submarine_and_modules
+			ship_modules_tech
+		}
+		special_project_specialization = { specialization_naval }
+	}
+
+	# === [C16] 未来超时代核潜艇 (2022) ===
+	ms98_nav2_sub_future_2022 = {
+		enable_equipments = {
+			ship_hull_submarine_7
+		}
+		enable_equipment_modules = {
+			ms98_sub_nuclear_engine_3
+		}
+		submarine = {
+			sub_visibility = -0.16
+			torpedo_attack = 0.18
+			naval_speed = 0.10
+			max_organisation = 15
+		}
+		research_cost = 2.8
+		start_year = 2022
+		folder = {
+			name = mtgnavalfolder
+			position = { x = 26 y = 24 }
+		}
+		folder = {
+			name = prc_mtgnavalfolder
+			position = { x = 26 y = 24 }
+		}
+		ai_will_do = {
+			factor = 3
+		}
+		categories = {
+			naval_equipment
+			ss_tech
+			mio_cat_tech_all_submarine_and_modules
+		}
+		special_project_specialization = { specialization_naval }
+	}
+
+	# ==========================================================================
+	# HIDDEN LEGACY & SPECIAL-PROJECT COMPATIBILITY TECHS (NO GUI FOLDER)
+	# Preserved so 1998 OOBs, history/countries, naval_projects & probes stay 100% valid.
+	# ==========================================================================
 	smoke_generator = {
 
 		naval_retreat_speed = 0.2
@@ -243,15 +2445,6 @@ technologies = {
 		research_cost = 0.75
 
 		start_year = 1991
-
-		folder = {
-			name = mtgnavalfolder
-			position = { x = 1 y = 2 }
-		}
-		folder = {
-			name = prc_mtgnavalfolder
-			position = { x = 1 y = 2 }
-		}
 
 		ai_will_do = {
 			base = 2
@@ -285,50 +2478,8 @@ technologies = {
 			mio_cat_tech_all_destroyer_and_modules
 		}
 		special_project_specialization = { specialization_naval }
+		allow = { always = no }
 	}
-
-	#improved_seaplane_tender = {
-	#	enable_equipment_modules = {
-	#		ship_seaplane_tender_2
-	#	}
-	#	on_research_complete = {
-	#		custom_effect_tooltip = seaplane_tender_advice_tt
-	#	}
-
-	#	research_cost = 0.75
-
-	#	start_year = 1994
-
-	#	folder = {
-	#		name = mtgnavalfolder
-	#		position = { x = 1 y = 0 }
-	#	}
-
-	#	ai_will_do = {
-	#		base = 2
-
-	#		modifier = {
-	#			has_navy_size = { size < 10 }
-	#			factor = 0.1
-	#		}
-	#	}
-
-	#	categories = {
-	#		naval_equipment
-	#		dd_tech
-	#		ship_modules_tech
-	#		mio_cat_tech_all_screen_ship_and_modules
-	#		mio_cat_tech_all_destroyer_and_modules
-	#	}
-	#	special_project_specialization = { specialization_naval }	
-	#}
-
- ##  #  # ### ###      ## #  # ###  #   #  ##  ###  ### #  # ###
-#  # ## #  #   #      #   #  # #  # ## ## #  # #  #  #  ## # #
-#### # ##  #   #       #  #  # ###  # # # #### ###   #  # ## ##
-#  # #  #  #   #        # #  # #  # #   # #  # #  #  #  #  # #
-#  # #  #  #  ###     ##   ##  ###  #   # #  # #  # ### #  # ###
-
 
 	basic_depth_charges = {
 
@@ -340,11 +2491,6 @@ technologies = {
 			custom_effect_tooltip = depth_charges_advice_tt
 		}
 
-		path = {
-			leads_to_tech = improved_depth_charges
-			research_cost_coeff = 1
-		}
-
 		xp_research_type = navy
 		xp_boost_cost = 50
 		xp_research_bonus = 1.50
@@ -352,15 +2498,6 @@ technologies = {
 
 		start_year = 1991
 
-		folder = {
-			name = mtgnavalfolder
-			position = { x = 1 y = 4 }
-		}
-		folder = {
-			name = prc_mtgnavalfolder
-			position = { x = 1 y = 4 }
-		}
-
 		ai_will_do = {
 			factor = 4
 
@@ -383,114 +2520,9 @@ technologies = {
 			mio_cat_tech_all_destroyer_and_modules
 		}
 		special_project_specialization = { specialization_naval }
+		allow = { always = no }
 	}
-	improved_depth_charges = {
 
-		enable_equipment_modules = {
-			ship_depth_charge_2
-		}
-		on_research_complete = {
-			custom_effect_tooltip = depth_charges_advice_tt
-		}
-		path = {
-			leads_to_tech = advanced_depth_charges
-			research_cost_coeff = 1
-		}
-
-		xp_research_type = navy
-		xp_boost_cost = 50
-		xp_research_bonus = 1.50
-		research_cost = 1.5
-
-		start_year = 1994
-
-		folder = {
-			name = mtgnavalfolder
-			position = { x = 1 y = 8 }
-		}
-		folder = {
-			name = prc_mtgnavalfolder
-			position = { x = 1 y = 8 }
-		}
-
-		ai_will_do = {
-			factor = 4
-
-			modifier = {
-				factor = 2
-				has_war_with = GER
-			}
-			modifier = {
-				factor = 2
-				anti_submarine_strategy_required_trigger = yes
-			}
-		}
-
-		categories = {
-			naval_equipment
-			dd_tech
-			asw_tech
-			ship_modules_tech
-			mio_cat_tech_all_screen_ship_and_modules
-			mio_cat_tech_all_destroyer_and_modules
-		}
-		special_project_specialization = { specialization_naval }
-	}
-	advanced_depth_charges = {
-
-		enable_equipment_modules = {
-			ship_depth_charge_3
-		}
-		on_research_complete = {
-			custom_effect_tooltip = depth_charges_advice_tt
-		}
-		path = {
-			leads_to_tech = modern_depth_charges
-			research_cost_coeff = 1
-		}
-		xp_research_type = navy
-		xp_boost_cost = 50
-		xp_research_bonus = 1.50
-		research_cost = 1.5
-
-		start_year = 1998
-
-		folder = {
-			name = mtgnavalfolder
-			position = { x = 1 y = 14 }
-		}
-		folder = {
-			name = prc_mtgnavalfolder
-			position = { x = 1 y = 14 }
-		}
-
-		ai_will_do = {
-			factor = 2
-
-			modifier = {
-				factor = 4
-				has_war_with = GER
-			}
-			modifier = {
-				factor = 2
-				anti_submarine_strategy_required_trigger = yes
-			}
-			modifier = {
-				factor = 0.1
-				original_tag = GER				
-			}
-		}
-
-		categories = {
-			naval_equipment
-			dd_tech
-			asw_tech
-			ship_modules_tech
-			mio_cat_tech_all_screen_ship_and_modules
-			mio_cat_tech_all_destroyer_and_modules
-		}
-		special_project_specialization = { specialization_naval }
-	}
 	modern_depth_charges = {
 
 		enable_equipment_modules = {
@@ -507,15 +2539,6 @@ technologies = {
 
 		start_year = 2002
 
-		folder = {
-			name = mtgnavalfolder
-			position = { x = 1 y = 20 }
-		}
-		folder = {
-			name = prc_mtgnavalfolder
-			position = { x = 1 y = 20 }
-		}
-
 		ai_will_do = {
 			factor = 2
 
@@ -538,7 +2561,9 @@ technologies = {
 			mio_cat_tech_all_destroyer_and_modules
 		}
 		special_project_specialization = { specialization_naval }
+		allow = { always = no }
 	}
+
 	sonar = {
 		enable_equipment_modules = {
 			ship_sonar_1
@@ -546,23 +2571,10 @@ technologies = {
 		on_research_complete = {
 			custom_effect_tooltip = sonar_advice_tt
 		}
-		path = {
-			leads_to_tech = improved_sonar
-			research_cost_coeff = 1
-		}
 		research_cost = 1.5
 
 		start_year = 1991
 
-		folder = {
-			name = mtgnavalfolder
-			position = { x = 2 y = 1 }
-		}
-		folder = {
-			name = prc_mtgnavalfolder
-			position = { x = 2 y = 1 }
-		}
-
 		ai_will_do = {
 			factor = 2
 
@@ -585,113 +2597,9 @@ technologies = {
 			mio_cat_tech_all_destroyer_and_modules
 		}
 		special_project_specialization = { specialization_naval }
+		allow = { always = no }
 	}
 
-	improved_sonar = {
-		enable_equipment_modules = {
-			ship_sonar_2
-		}
-		on_research_complete = {
-			custom_effect_tooltip = sonar_advice_tt
-		}
-		path = {
-			leads_to_tech = advanced_sonar
-			research_cost_coeff = 1
-		}
-		research_cost = 1
-
-		start_year = 1994
-
-		folder = {
-			name = mtgnavalfolder
-			position = { x = 2 y = 7 }
-		}
-		folder = {
-			name = prc_mtgnavalfolder
-			position = { x = 2 y = 7 }
-		}
-
-		ai_will_do = {
-			factor = 2
-
-			modifier = {
-				factor = 4
-				has_war_with = GER
-			}
-			modifier = {
-				factor = 5
-				anti_submarine_strategy_required_trigger = yes
-			}
-			modifier = {
-				factor = 2
-				date > 1997.6.1
-			}
-
-			modifier = {
-				factor = 2
-				date > 1998.6.1
-			}
-		}
-
-		categories = {
-			naval_equipment
-			dd_tech
-			asw_tech
-			ship_modules_tech
-			mio_cat_tech_all_screen_ship_and_modules
-			mio_cat_tech_all_destroyer_and_modules
-		}
-		special_project_specialization = { specialization_naval }
-	}
-
-	advanced_sonar = {
-		enable_equipment_modules = {
-			ship_sonar_3
-		}
-		on_research_complete = {
-			custom_effect_tooltip = sonar_advice_tt
-		}
-		path = {
-			leads_to_tech = modern_sonar
-			research_cost_coeff = 1
-		}		
-		research_cost = 1
-
-		start_year = 1998
-
-		folder = {
-			name = mtgnavalfolder
-			position = { x = 2 y = 13 }
-		}
-		folder = {
-			name = prc_mtgnavalfolder
-			position = { x = 2 y = 13 }
-		}
-
-		ai_will_do = {
-			factor = 2
-
-			modifier = {
-				factor = 4
-				has_war_with = GER
-			}
-			modifier = {
-				factor = 2
-				anti_submarine_strategy_required_trigger = yes
-			}
-		}
-
-		categories = {
-			naval_equipment
-			dd_tech
-			asw_tech
-			ship_modules_tech
-			mio_cat_tech_all_screen_ship_and_modules
-			mio_cat_tech_all_destroyer_and_modules
-		}
-		special_project_specialization = { specialization_naval }
-	}	
-	
 	modern_sonar = {
 		enable_equipment_modules = {
 			ship_sonar_4
@@ -703,15 +2611,6 @@ technologies = {
 
 		start_year = 2002
 
-		folder = {
-			name = mtgnavalfolder
-			position = { x = 2 y = 19 }
-		}
-		folder = {
-			name = prc_mtgnavalfolder
-			position = { x = 2 y = 19 }
-		}
-
 		ai_will_do = {
 			factor = 2
 
@@ -734,13 +2633,8 @@ technologies = {
 			mio_cat_tech_all_destroyer_and_modules
 		}
 		special_project_specialization = { specialization_naval }
+		allow = { always = no }
 	}
- ##  ###  #  # ###  ## ### ###   ##
-#  # #  # #  #  #  #   #   #  # #
-#    ###  #  #  #   #  ##  ###   #
-#  # #  # #  #  #    # #   #  #   #
- ##  #  #  ##  ### ##  ### #  # ##
-	
 
 	early_ship_hull_cruiser = {
 
@@ -752,19 +2646,8 @@ technologies = {
 			cruiser_ship_engine_1
 			ship_armor_cruiser_1
 		}
-		path = {
-			leads_to_tech = basic_ship_hull_cruiser
-			research_cost_coeff = 1
-		}
 
-		#path = {
-		#	leads_to_tech = improved_airplane_launcher
-		#	research_cost_coeff = 1
-		#}
-
-		allow_branch = {
-			has_dlc = "Man the Guns"
-		}
+		#
 
 		on_research_complete = {
 			custom_effect_tooltip = {
@@ -777,15 +2660,6 @@ technologies = {
 
 		start_year = 1991
 
-		folder = {
-			name = mtgnavalfolder
-			position = {  x = -1 y = 2 }
-		}
-		folder = {
-			name = prc_mtgnavalfolder
-			position = {  x = -1 y = 2 }
-		}
-
 		ai_will_do = {
 			factor = 1
 
@@ -807,6 +2681,7 @@ technologies = {
 			mio_cat_tech_all_cruiser_and_modules
 		}
 		special_project_specialization = { specialization_naval }
+		allow = { always = no }
 	}
 
 	basic_ship_hull_cruiser = {
@@ -819,25 +2694,11 @@ technologies = {
 			ship_airplane_launcher_2
 		}
 
-		path = {
-			leads_to_tech = improved_ship_hull_cruiser
-			research_cost_coeff = 1
-		}
-
 
 		research_cost = 1.5
 
 		start_year = 1994
 
-		folder = {
-			name = mtgnavalfolder
-			position = {  x = -1 y = 8 }
-		}
-		folder = {
-			name = prc_mtgnavalfolder
-			position = {  x = -1 y = 8 }
-		}
-
 		ai_will_do = {
 			factor = 1
 
@@ -859,227 +2720,8 @@ technologies = {
 			mio_cat_tech_all_cruiser_and_modules
 		}
 		special_project_specialization = { specialization_naval }
+		allow = { always = no }
 	}
-
-	improved_ship_hull_cruiser = {
-
-		enable_equipments = {
-			ship_hull_cruiser_3
-		}
-		enable_equipment_modules = {
-			cruiser_ship_engine_3
-		}
-		path = {
-			leads_to_tech = advanced_ship_hull_cruiser
-			research_cost_coeff = 1
-		}
-
-		research_cost = 1.5
-
-		start_year = 1998
-
-		folder = {
-			name = mtgnavalfolder
-			position = {  x = -1 y = 14 }
-		}
-		folder = {
-			name = prc_mtgnavalfolder
-			position = {  x = -1 y = 14 }
-		}
-
-		ai_will_do = {
-			factor = 1
-
-			modifier = {
-				OR = {
-					tag = ENG
-					tag = JAP
-					tag = USA
-				}
-				factor = 4
-			}
-			modifier = {
-				factor = 1.5
-				date > 1998.1.1
-			}
-
-			modifier = {
-				factor = 1.5
-				date > 1999.1.1
-			}
-		}
-
-		categories = {
-			naval_equipment
-			ca_tech
-			mio_cat_tech_all_capital_ship_and_modules
-			mio_cat_tech_all_screen_ship_and_modules
-			mio_cat_tech_all_cruiser_and_modules
-		}
-		special_project_specialization = { specialization_naval }
-	}
-
-	advanced_ship_hull_cruiser = {
-
-		enable_equipments = {
-			ship_hull_cruiser_4
-		}
-		enable_equipment_modules = {
-			cruiser_ship_engine_4
-		}
-		research_cost = 1.5
-
-		start_year = 2002
-
-		path = {
-			leads_to_tech = ms98_nav_055_cruiser
-			research_cost_coeff = 1
-		}
-
-		folder = {
-			name = mtgnavalfolder
-			position = {  x = -1 y = 20 }
-		}
-		folder = {
-			name = prc_mtgnavalfolder
-			position = {  x = -1 y = 20 }
-		}
-
-		ai_will_do = {
-			factor = 1
-
-			modifier = {
-				factor = 2
-				OR = {
-					tag = ENG
-					tag = USA
-				}
-			}
-		}
-
-		categories = {
-			naval_equipment
-			ca_tech
-			mio_cat_tech_all_capital_ship_and_modules
-			mio_cat_tech_all_screen_ship_and_modules
-			mio_cat_tech_all_cruiser_and_modules
-		}
-		special_project_specialization = { specialization_naval }
-	}
-
-	#improved_airplane_launcher = {
-
-
-	#	enable_equipment_modules = {
-	#		ship_airplane_launcher_2
-	#	}
-	#	on_research_complete = {
-	#		custom_effect_tooltip = airplane_launcher_advice_tt
-	#	}
-
-
-	#	research_cost = 0.75
-
-	#	start_year = 1994
-
-	#	folder = {
-	#		name = mtgnavalfolder
-	#		position = {  x = 0 y = 2 }
-	#	}
-
-	#	ai_will_do = {
-	#		factor = 2
-
-	#		modifier = {
-	#			has_navy_size = { size < 20 }
-	#			factor = 0.1
-	#		}
-	#		modifier = {
-	#			factor = 3.5
-	#			OR = {
-	#				tag = GER
-	#				tag = JAP
-	#				tag = USA
-	#			}
-	#		}
-	#	}
-
-	#	categories = {
-	#		naval_equipment
-	#		ca_tech
-	#		ship_modules_tech
-	#		mio_cat_tech_all_capital_ship_and_modules
-	#		mio_cat_tech_all_screen_ship_and_modules
-	#		mio_cat_tech_all_cruiser_and_modules
-	#	}
-	#	special_project_specialization = { specialization_naval }
-	#}
-	basic_cruiser_armor_scheme = {
-
-		enable_equipment_modules = {
-			ship_armor_cruiser_2
-		}
-		on_research_complete = {
-			custom_effect_tooltip = cruiser_armor_advice_tt
-		}
-
-		path = {
-			leads_to_tech = basic_heavy_armor_scheme
-			research_cost_coeff = 1
-		}
-
-		XOR = {
-            
-        }
-
-		xp_research_type = navy
-		xp_boost_cost = 50
-		xp_research_bonus = 1.50
-		research_cost = 0.5
-
-		start_year = 1991
-
-		folder = {
-			name = mtgnavalfolder
-			position = {  x = 0 y = 2 }
-		}
-		folder = {
-			name = prc_mtgnavalfolder
-			position = {  x = 0 y = 2 }
-		}
-
-		ai_will_do = {
-			factor = 1
-
-			modifier = {
-				factor = 3
-				OR = {
-					tag = ENG
-					tag = JAP
-					tag = USA
-				}
-			}
-		}
-
-		categories = {
-			naval_armor
-			naval_equipment
-			ca_tech
-			ship_modules_tech
-			mio_cat_tech_all_capital_ship_and_modules
-			mio_cat_tech_all_cruiser_and_modules
-			mio_cat_tech_all_carrier_and_modules
-		}
-		special_project_specialization = { specialization_naval }
-	}
-
-
-#  # ###  ##  #   # #   #      ## #  # ### ###   ##
-#  # #   #  # #   #  # #      #   #  #  #  #  # #
-#### ##  ####  # #    #        #  ####  #  ###   #
-#  # #   #  #  # #    #         # #  #  #  #      #
-#  # ### #  #   #     #       ##  #  # ### #    ##
-
 
 	early_ship_hull_heavy = {
 
@@ -1093,11 +2735,6 @@ technologies = {
 			ship_armor_bc_1
 		}
 
-		path = {
-			leads_to_tech = basic_ship_hull_heavy
-			research_cost_coeff = 1
-		}
-
 		on_research_complete = {
 			custom_effect_tooltip = {
 				localization_key = SP_UNLOCK_PROJECT
@@ -1107,15 +2744,6 @@ technologies = {
 		research_cost = 1.75
 
 		start_year = 1991
-
-		folder = {
-			name = mtgnavalfolder
-			position = {  x = 0 y = 2 }
-		}
-		folder = {
-			name = prc_mtgnavalfolder
-			position = {  x = 0 y = 2 }
-		}
 
 		ai_will_do = {
 			factor = 1
@@ -1145,6 +2773,7 @@ technologies = {
 			mio_cat_tech_all_capital_ship_and_modules
 		}
 		special_project_specialization = { specialization_naval }
+		allow = { always = no }
 	}
 
 	basic_ship_hull_heavy = {
@@ -1155,29 +2784,10 @@ technologies = {
 		enable_equipment_modules = {
 			heavy_ship_engine_2
 		}
-		path = {
-			leads_to_tech = improved_ship_hull_heavy
-			research_cost_coeff = 1
-		}
-
-		path = {
-			leads_to_tech = basic_heavy_armor_scheme
-			research_cost_coeff = 1
-			ignore_for_layout = yes
-		}
 		
 		research_cost = 1.5
 
 		start_year = 1994
-
-		folder = {
-			name = mtgnavalfolder
-			position = {  x = 0 y = 8 }
-		}
-		folder = {
-			name = prc_mtgnavalfolder
-			position = {  x = 0 y = 8 }
-		}
 		#sub_technologies = {
 			#ship_hull_super_heavy
 		#}
@@ -1210,7 +2820,9 @@ technologies = {
 			mio_cat_tech_all_capital_ship_and_modules
 		}
 		special_project_specialization = { specialization_naval }
+		allow = { always = no }
 	}
+
 	ship_hull_super_heavy = {
 
 		enable_equipments = {
@@ -1246,64 +2858,6 @@ technologies = {
 		special_project_specialization = { specialization_naval }
 	}
 
-	improved_ship_hull_heavy = {
-
-		enable_equipments = {
-			ship_hull_heavy_3
-		}
-		enable_equipment_modules = {
-			heavy_ship_engine_3
-			ms98_ship_lhd_helo_deck
-		}
-		path = {
-			leads_to_tech = advanced_ship_hull_heavy
-			research_cost_coeff = 1
-		}
-
-		research_cost = 1.5
-
-		start_year = 1998
-
-		folder = {
-			name = mtgnavalfolder
-			position = {  x = 0 y = 14 }
-		}
-		folder = {
-			name = prc_mtgnavalfolder
-			position = {  x = 0 y = 14 }
-		}
-
-		ai_will_do = {
-			factor = 1
-
-			modifier = {
-				factor = 5
-				tag = USA
-			}
-			modifier = {
-				is_major = no
-				factor = 0
-			}
-			modifier = {
-				factor = 1.5
-				date > 1998.1.1
-			}
-
-			modifier = {
-				factor = 1.5
-				date > 1999.1.1
-			}
-		}
-
-		categories = {
-			naval_equipment
-			bb_tech
-			bc_tech
-			mio_cat_tech_all_capital_ship_and_modules
-		}
-		special_project_specialization = { specialization_naval }
-	}
-
 	advanced_ship_hull_heavy = {
 
 		enable_equipments = {
@@ -1325,20 +2879,6 @@ technologies = {
 
 		start_year = 2002
 
-		path = {
-			leads_to_tech = ms98_nav_arsenal_ship
-			research_cost_coeff = 1
-		}
-
-		folder = {
-			name = mtgnavalfolder
-			position = {  x = 0 y = 20 }
-		}
-		folder = {
-			name = prc_mtgnavalfolder
-			position = {  x = 0 y = 20 }
-		}
-
 		ai_will_do = {
 			factor = 1
 
@@ -1360,6 +2900,7 @@ technologies = {
 			mio_cat_tech_all_capital_ship_and_modules
 		}
 		special_project_specialization = { specialization_naval }
+		allow = { always = no }
 	}
 
 	basic_heavy_armor_scheme = {
@@ -1374,10 +2915,6 @@ technologies = {
 		on_research_complete = {
 			custom_effect_tooltip = heavy_armor_advice_tt
 		}
-		path = {
-			leads_to_tech = improved_heavy_armor_scheme
-			research_cost_coeff = 1
-		}
 
 
 		xp_research_type = navy
@@ -1386,15 +2923,6 @@ technologies = {
 		research_cost = 1.25
 
 		start_year = 1994
-
-		folder = {
-			name = mtgnavalfolder
-			position = {  x = 0 y = 5 }
-		}
-		folder = {
-			name = prc_mtgnavalfolder
-			position = {  x = 0 y = 5 }
-		}
 
 		ai_will_do = {
 			factor = 1
@@ -1419,6 +2947,7 @@ technologies = {
 			mio_cat_tech_all_capital_ship_and_modules
 		}
 		special_project_specialization = { specialization_naval }
+		allow = { always = no }
 	}
 
 	improved_heavy_armor_scheme = {
@@ -1438,15 +2967,6 @@ technologies = {
 		xp_boost_cost = 50
 		xp_research_bonus = 1.25
 		research_cost = 1.25
-
-		folder = {
-			name = mtgnavalfolder
-			position = {  x = 0 y = 8 }
-		}
-		folder = {
-			name = prc_mtgnavalfolder
-			position = {  x = 0 y = 8 }
-		}
 
 		ai_will_do = {
 			factor = 1
@@ -1478,15 +2998,26 @@ technologies = {
 			mio_cat_tech_all_capital_ship_and_modules
 		}
 		special_project_specialization = { specialization_naval }
+		allow = { always = no }
 	}
 
- ##   ##  ###  ###  ### ### ###   ##
-#  # #  # #  # #  #  #  #   #  # #
-#    #### ###  ###   #  ##  ###   #
-#  # #  # #  # #  #  #  #   #  #   #
- ##  #  # #  # #  # ### ### #  # ##
+	# carriers of the cold war (Invincible, Kuznetsov ...): given at the start of the game, not to China; not in the tree
+	ms98_cv_hull_1990 = {
+		enable_equipments = {
+			ship_hull_carrier_1
+		}
+		research_cost = 1
+		start_year = 1990
+		categories = {
+			naval_equipment
+			cv_tech
+			mio_cat_tech_all_carrier_and_modules
+		}
+		special_project_specialization = { specialization_naval }
+		allow = { always = no }
+	}
 
-early_ship_hull_carrier = {
+	early_ship_hull_carrier = {
 
 		enable_equipments = {
 			ship_hull_carrier_conversion_bb
@@ -1499,24 +3030,10 @@ early_ship_hull_carrier = {
 			ship_deck_space
 		}
 
-		path = {
-			leads_to_tech = basic_ship_hull_carrier
-			research_cost_coeff = 1
-		}
-
 		research_cost = 1.75
 
 		start_year = 1991
 
-		folder = {
-			name = mtgnavalfolder
-			position = {  x = -1 y = 2 }
-		}
-		folder = {
-			name = prc_mtgnavalfolder
-			position = {  x = -1 y = 2 }
-		}
-
 		ai_will_do = {
 			factor = 1
 
@@ -1536,216 +3053,8 @@ early_ship_hull_carrier = {
 			mio_cat_tech_all_carrier_and_modules
 		}
 		special_project_specialization = { specialization_naval }
+		allow = { always = no }
 	}
-
-	basic_ship_hull_carrier = {
-
-		allow = {
-			OR = {
-				NOT = { tag = PRC }
-				custom_trigger_tooltip = {
-					tooltip = ms98_varyag_purchased_tech_tt
-					has_country_flag = ms98_varyag_purchased
-				}
-			}
-		}
-
-		enable_equipments = {
-			ship_hull_carrier_1
-		}
-		enable_equipment_modules = {
-			carrier_ship_engine_2
-		}
-		path = {
-			leads_to_tech = improved_ship_hull_carrier
-			research_cost_coeff = 1
-		}
-		on_research_complete = {
-			if = {
-				limit = {has_dlc = "No Compromise, No Surrender"}
-				custom_effect_tooltip = {
-					localization_key = SP_UNLOCK_PROJECT
-					PROJECT = sp_naval_escort_carrier	
-				}
-			}
-		}		
-
-		research_cost = 1.5
-
-		start_year = 1994
-
-		folder = {
-			name = mtgnavalfolder
-			position = {  x = -1 y = 8 }
-		}
-		folder = {
-			name = prc_mtgnavalfolder
-			position = {  x = -1 y = 8 }
-		}
-
-		ai_will_do = {
-			factor = 1
-
-			modifier = {
-				factor = 8
-				OR = {
-					tag = ENG
-					tag = JAP
-					tag = USA
-				}
-			}
-		}
-
-		categories = {
-			naval_equipment
-			cv_tech
-			mio_cat_tech_all_carrier_and_modules
-		}
-		special_project_specialization = { specialization_naval }
-	}
-
-	improved_ship_hull_carrier = {
-
-		enable_equipments = {
-			ship_hull_carrier_2
-		}
-		enable_equipment_modules = {
-			carrier_ship_engine_3
-			ms98_ship_deck_steam_cat
-		}
-		on_research_complete = {
-			if = {
-				limit = {has_dlc = "Gotterdammerung"}
-				custom_effect_tooltip = {
-					localization_key = SP_UNLOCK_PROJECT
-					PROJECT = sp_naval_ice_carrier	
-				}
-			}
-			if = {
-				limit = {
-					is_ai = no
-					has_dlc = "No Compromise, No Surrender"
-					has_dlc = "Gotterdammerung"
-					original_tag = PHI
-				}
-				set_country_flag = PHI_did_carrier_tech
-				mark_focus_tree_layout_dirty = yes
-			}
-		}		
-		path = {
-			leads_to_tech = advanced_ship_hull_carrier
-			research_cost_coeff = 1
-		}
-
-		path = {
-			leads_to_tech = sp_refined_pykrete
-			research_cost_coeff = 1
-		}
-
-		research_cost = 1.5
-
-		start_year = 1998
-
-		folder = {
-			name = mtgnavalfolder
-			position = {  x = -1 y = 14 }
-		}
-		folder = {
-			name = prc_mtgnavalfolder
-			position = {  x = -1 y = 14 }
-		}
-
-		ai_will_do = {
-			factor = 1
-
-			modifier = {
-				factor = 8
-				OR = {
-					tag = ENG
-					tag = JAP
-					tag = USA
-				}
-			}
-			modifier = {
-				factor = 1.5
-				date > 1998.1.1
-			}
-
-			modifier = {
-				factor = 1.5
-				date > 1999.1.1
-			}
-		}
-
-		categories = {
-			naval_equipment
-			cv_tech
-			mio_cat_tech_all_carrier_and_modules
-		}
-		special_project_specialization = { specialization_naval }
-	}
-
-	advanced_ship_hull_carrier = {
-
-		enable_equipments = {
-			ship_hull_carrier_3
-		}
-		enable_equipment_modules = {
-			carrier_ship_engine_4
-		}
-		on_research_complete = {
-			if = {
-				limit = { has_dlc = "Gotterdammerung"}
-				custom_effect_tooltip = {
-					localization_key = SP_UNLOCK_PROJECT
-					PROJECT = sp_naval_modern_carrier	
-				}
-			}
-		}
-		research_cost = 1.5
-
-		start_year = 2002
-
-		path = {
-			leads_to_tech = ms98_nav_emals_carrier
-			research_cost_coeff = 1
-		}
-
-		folder = {
-			name = mtgnavalfolder
-			position = {  x = -1 y = 20 }
-		}
-		folder = {
-			name = prc_mtgnavalfolder
-			position = {  x = -1 y = 20 }
-		}
-
-		ai_will_do = {
-			factor = 1
-
-			modifier = {
-				factor = 8
-				OR = {
-					tag = ENG
-					tag = JAP
-					tag = USA
-				}
-			}
-		}
-
-		categories = {
-			naval_equipment
-			cv_tech
-			mio_cat_tech_all_carrier_and_modules
-		}
-		special_project_specialization = { specialization_naval }
-	}
-
-#             ## #  # ###  #   #  ##  ###  ### #  # ###  ##
-#{~._.~}     #   #  # #  # ## ## #  # #  #  #  ## # #   #
-# ( Y )       #  #  # ###  # # # #### ###   #  # ## ##   #
-#()~*~()       # #  # #  # #   # #  # #  #  #  #  # #     #
-#(_)-(_)     ##   ##  ###  #   # #  # #  # ### #  # ### ##
 
 	early_ship_hull_submarine = {
 
@@ -1755,11 +3064,6 @@ early_ship_hull_carrier = {
 
 		enable_equipment_modules = {
 			sub_ship_engine_1
-		}
-
-		path = {
-			leads_to_tech = basic_ship_hull_submarine
-			research_cost_coeff = 1
 		}
 
 		on_research_complete = {
@@ -1776,15 +3080,6 @@ early_ship_hull_carrier = {
 		research_cost = 1.5
 
 		start_year = 1991
-
-		folder = {
-			name = mtgnavalfolder
-			position = {  x = -2 y = 2 }
-		}
-		folder = {
-			name = prc_mtgnavalfolder
-			position = {  x = -2 y = 2 }
-		}
 
 		ai_will_do = {
 			factor = 1
@@ -1804,6 +3099,7 @@ early_ship_hull_carrier = {
 			mio_cat_tech_all_submarine_and_modules
 		}
 		special_project_specialization = { specialization_naval }
+		allow = { always = no }
 	}
 
 	basic_ship_hull_submarine = {
@@ -1827,30 +3123,11 @@ early_ship_hull_carrier = {
 				}				
 			}
 		}
-	
-		path = {
-			leads_to_tech = improved_ship_hull_submarine
-			research_cost_coeff = 1
-		}
-
-		path = {
-			leads_to_tech = sp_aip_engine_improved_tech
-			research_cost_coeff = 1
-		}
 
 		research_cost = 1.5
 
 		start_year = 1994
 
-		folder = {
-			name = mtgnavalfolder
-			position = {  x = -2 y = 8 }
-		}
-		folder = {
-			name = prc_mtgnavalfolder
-			position = {  x = -2 y = 8 }
-		}
-
 		ai_will_do = {
 			factor = 1
 
@@ -1869,219 +3146,9 @@ early_ship_hull_carrier = {
 			mio_cat_tech_all_submarine_and_modules
 		}
 		special_project_specialization = { specialization_naval }
+		allow = { always = no }
 	}
 
-	improved_ship_hull_submarine = {
-
-		enable_equipments = {
-			ship_hull_submarine_3
-		}
-		enable_equipment_modules = {
-			sub_ship_engine_3
-			sub_ship_nuclear_engine_1
-		}
-
-
-		path = {
-			leads_to_tech = advanced_ship_hull_submarine
-			research_cost_coeff = 1
-		}
-
-		path = {
-			leads_to_tech = basic_submarine_snorkel
-			research_cost_coeff = 1
-		}
-
-		research_cost = 2.0
-
-		start_year = 1998
-
-		folder = {
-			name = mtgnavalfolder
-			position = {  x = -2 y = 14 }
-		}
-		folder = {
-			name = prc_mtgnavalfolder
-			position = {  x = -2 y = 14 }
-		}
-
-		ai_will_do = {
-			factor = 1
-
-			modifier = {
-				factor = 7
-				OR = {
-					tag = GER
-					tag = USA
-				}
-			}
-			modifier = {
-				factor = 1.5
-				date > 1998.1.1
-			}
-
-			modifier = {
-				factor = 1.5
-				date > 1999.1.1
-			}
-		}
-
-		categories = {
-			naval_equipment
-			ss_tech
-			mio_cat_tech_all_submarine_and_modules
-		}
-		special_project_specialization = { specialization_naval }
-	}
-
-	advanced_ship_hull_submarine = {
-
-		enable_equipments = {
-			ship_hull_submarine_4
-		}
-		enable_equipment_modules = {
-			sub_ship_engine_4
-			slbm_launcher
-		}
-
-		research_cost = 2.0
-
-		start_year = 2002
-
-		path = {
-			leads_to_tech = ms98_nav_095_quiet_sub
-			research_cost_coeff = 1
-		}
-
-		folder = {
-			name = mtgnavalfolder
-			position = {  x = -2 y = 20 }
-		}
-		folder = {
-			name = prc_mtgnavalfolder
-			position = {  x = -2 y = 20 }
-		}
-
-		ai_will_do = {
-			factor = 1
-
-			modifier = {
-				factor = 7
-				OR = {
-					tag = GER
-					tag = USA
-				}
-			}
-		}
-
-		categories = {
-			naval_equipment
-			ss_tech
-			mio_cat_tech_all_submarine_and_modules
-		}
-
-		special_project_specialization = { specialization_naval }
-	}
-
-	basic_submarine_snorkel = {
-
-		enable_equipment_modules = {
-			ship_sub_snorkel_1
-		}
-		path = {
-			leads_to_tech = improved_submarine_snorkel
-			research_cost_coeff = 1
-		}
-		on_research_complete = {
-			custom_effect_tooltip = snorkel_advice_tt
-		}
-		research_cost = 1
-
-		start_year = 1998
-
-		folder = {
-			name = mtgnavalfolder
-			position = {  x = -1 y = 13 }
-		}
-		folder = {
-			name = prc_mtgnavalfolder
-			position = {  x = -1 y = 13 }
-		}
-
-		ai_will_do = {
-			factor = 1
-
-			modifier = {
-				factor = 7
-				OR = {
-					tag = GER
-					tag = HOL
-				}
-			}
-			modifier = {
-				not = {
-					has_war_with = ENG
-					has_War_with = USA
-				}
-				factor = 0.5
-			}
-		}
-
-		categories = {
-			naval_equipment
-			ss_tech
-			ship_modules_tech
-			mio_cat_tech_all_submarine_and_modules
-		}
-		special_project_specialization = { specialization_naval }
-	}
-
-	improved_submarine_snorkel = {
-
-		enable_equipment_modules = {
-			ship_sub_snorkel_2
-		}
-
-		on_research_complete = {
-			custom_effect_tooltip = snorkel_advice_tt
-		}
-		xp_research_type = navy
-		xp_boost_cost = 50
-		xp_research_bonus = 1.50
-		research_cost = 2
-
-		start_year = 2002
-
-		folder = {
-			name = mtgnavalfolder
-			position = {  x = -1 y = 19 }
-		}
-		folder = {
-			name = prc_mtgnavalfolder
-			position = {  x = -1 y = 19 }
-		}
-
-		ai_will_do = {
-			factor = 1
-
-			modifier = {
-				factor = 7
-				OR = {
-					tag = GER
-					tag = HOL
-				}
-			}
-		}
-
-		categories = {
-			naval_equipment
-			ss_tech
-			ship_modules_tech
-			mio_cat_tech_all_submarine_and_modules
-		}
-		special_project_specialization = { specialization_naval }
-	}
-	###Special snowflake hulls for special snowflake nations
 	panzerschiffe = {
 
 		enable_equipments = {
@@ -2096,6 +3163,7 @@ early_ship_hull_carrier = {
 			always = no
 		}
 	}
+
 	torpedo_cruiser_mtg = {
 
 		enable_equipments = {
@@ -2110,6 +3178,7 @@ early_ship_hull_carrier = {
 			always = no
 		}
 	}
+
 	pre_dreadnoughts = {
 
 		enable_equipments = {
@@ -2124,6 +3193,7 @@ early_ship_hull_carrier = {
 			always = no
 		}
 	}
+
 	coastal_defense_ships = {
 
 		enable_equipments = {
@@ -2138,6 +3208,7 @@ early_ship_hull_carrier = {
 			always = no
 		}
 	}
+
 	cruiser_submarines = {
 
 		enable_equipments = {
@@ -2154,6 +3225,7 @@ early_ship_hull_carrier = {
 			always = no
 		}
 	}
+
 	midget_submarines = {
 
 		enable_equipments = {
@@ -2168,23 +3240,12 @@ early_ship_hull_carrier = {
 		}
 	}
 
-### SPECIAL PROJECTS TECHS ###
-
-	sp_aip_engine_improved_tech = {
-
-		allow_branch = {
-			 	has_dlc = "Gotterdammerung"
-		}	
+	sp_aip_engine_improved_tech = {	
 
 		allow = {
 	 		ROOT = {
 				is_special_project_completed = sp:sp_naval_aip_engine
 			}
-		}
-
-		path = {
-			leads_to_tech = sp_aip_engine_advanced_tech
-			research_cost_coeff = 1
 		}
 
 		enable_equipment_modules = {
@@ -2195,14 +3256,6 @@ early_ship_hull_carrier = {
 		is_special_project_tech = yes
 		research_cost = 2
 		start_year = 1998
-		folder = {
-			name = mtgnavalfolder
-			position = {  x = 1 y = 13 }
-		}
-		folder = {
-			name = prc_mtgnavalfolder
-			position = {  x = 1 y = 13 }
-		}
 		categories = {
 			naval_equipment
 			ss_tech
@@ -2228,14 +3281,6 @@ early_ship_hull_carrier = {
 		is_special_project_tech = yes
 		research_cost = 2
 		start_year = 2002
-		folder = {
-			name = mtgnavalfolder
-			position = {  x = 1 y = 19 }
-		}
-		folder = {
-			name = prc_mtgnavalfolder
-			position = {  x = 1 y = 19 }
-		}
 		categories = {
 			naval_equipment
 			ss_tech
@@ -2245,11 +3290,7 @@ early_ship_hull_carrier = {
 		special_project_specialization = { specialization_naval }
 	}
 
-	sp_refined_pykrete = {
-
-		allow_branch = {
-			has_dlc = "Gotterdammerung"
-		}		
+	sp_refined_pykrete = {		
 
 		enable_equipment_modules = {
 			ship_armor_ice_carrier_deck_2
@@ -2260,23 +3301,11 @@ early_ship_hull_carrier = {
 				is_special_project_completed = sp:sp_naval_ice_carrier
 			}
 		}
-		path = {
-			leads_to_tech = sp_ice_composite_runawayas
-			research_cost_coeff = 1
-		}
 
 		force_use_small_tech_layout = yes
 		is_special_project_tech = yes
 		research_cost = 1
 		start_year = 2001
-		folder = {
-			name = mtgnavalfolder
-			position = { x = 0 y = 17 }
-		}
-		folder = {
-			name = prc_mtgnavalfolder
-			position = { x = 0 y = 17 }
-		}
 
 		categories = {
 			naval_equipment
@@ -2303,14 +3332,6 @@ early_ship_hull_carrier = {
 		is_special_project_tech = yes			
 		research_cost = 1
 		start_year = 2004
-		folder = {
-			name = mtgnavalfolder
-			position = { x = 0 y = 23 }
-		}
-		folder = {
-			name = prc_mtgnavalfolder
-			position = { x = 0 y = 23 }
-		}
 
 		categories = {
 			naval_equipment
@@ -2343,6 +3364,7 @@ early_ship_hull_carrier = {
 			always = no
 		}
 	}
+
 	sp_naval_underway_replenishment_pick_b = {
 		#HIDDEN EFFECT FOR REWARD CHOICE
 		underway_replenishment_range = -0.1
@@ -2365,6 +3387,7 @@ early_ship_hull_carrier = {
 			always = no
 		}
 	}
+
 	sp_naval_support_ships_pick_b = {
 		#HIDDEN EFFECT FOR REWARD CHOICE
 		research_cost = 1
@@ -2374,6 +3397,7 @@ early_ship_hull_carrier = {
 			always = no
 		}		
 	}
+
 	sp_naval_support_ships_pick_c = {
 		#HIDDEN EFFECT FOR REWARD CHOICE
 		research_cost = 1
@@ -2384,6 +3408,7 @@ early_ship_hull_carrier = {
 			always = no
 		}
 	}
+
 	sp_naval_repair_ships_pick_a = {
 		#HIDDEN EFFECT FOR REWARD CHOICE
 		research_cost = 1
@@ -2394,6 +3419,7 @@ early_ship_hull_carrier = {
 			always = no
 		}
 	}
+
 	sp_naval_repair_ships_pick_b = {
 		#HIDDEN EFFECT FOR REWARD CHOICE
 		research_cost = 1
@@ -2403,6 +3429,7 @@ early_ship_hull_carrier = {
 			always = no
 		}
 	}
+
 	sp_naval_repair_ships_pick_c = {
 		#HIDDEN EFFECT FOR REWARD CHOICE
 		research_cost = 1
@@ -2414,320 +3441,4 @@ early_ship_hull_carrier = {
 		}
 	}
 
-	# === MS98 EXPANDED TECHS START ===
-	ms98_nav_052d_aegis = {
-		enable_equipments = {
-			ship_hull_light_5
-		}
-		enable_equipment_modules = {
-			ms98_light_ship_engine_5
-		}
-		research_cost = 2
-		start_year = 2005
-
-		navy_anti_air_attack_factor = 0.10
-		destroyer = {
-			lg_attack = 0.15
-			max_organisation = 10
-		}
-
-		folder = {
-			name = mtgnavalfolder
-			position = { x = 0 y = 26 }
-		}
-		folder = {
-			name = prc_mtgnavalfolder
-			position = { x = 0 y = 26 }
-		}
-		categories = {
-			naval_equipment
-			dd_tech
-			mio_cat_tech_all_screen_ship_and_modules
-			mio_cat_tech_all_destroyer_and_modules
-		}
-		ai_will_do = { factor = 3 }
-		on_research_complete = {
-			custom_effect_tooltip = ms98_mod_unlock_ms98_nav_052d_aegis_tt
-			hidden_effect = { ms98_sync_faction_weapon_modules = yes }
-		}
-	}
-
-	ms98_nav_055_cruiser = {
-		enable_equipments = {
-			ship_hull_cruiser_5
-		}
-		enable_equipment_modules = {
-			ms98_cruiser_ship_engine_5
-		}
-		research_cost = 2.5
-		start_year = 2007
-
-		navy_anti_air_attack_factor = 0.12
-		light_cruiser = {
-			hg_attack = 0.15
-			lg_attack = 0.15
-		}
-		heavy_cruiser = {
-			hg_attack = 0.15
-			lg_attack = 0.12
-		}
-
-		path = {
-			leads_to_tech = ms98_nav_055b_2010
-			research_cost_coeff = 1
-		}
-		folder = {
-			name = mtgnavalfolder
-			position = { x = -1 y = 26 }
-		}
-		folder = {
-			name = prc_mtgnavalfolder
-			position = { x = -1 y = 26 }
-		}
-		categories = {
-			naval_equipment
-			ca_tech
-			mio_cat_tech_all_cruiser_and_modules
-		}
-		ai_will_do = { factor = 3 }
-		on_research_complete = {
-			custom_effect_tooltip = ms98_mod_unlock_ms98_nav_055_cruiser_tt
-			hidden_effect = { ms98_sync_faction_weapon_modules = yes }
-		}
-	}
-
-	ms98_nav_emals_carrier = {
-		enable_equipments = {
-			ship_hull_carrier_4
-		}
-		enable_equipment_modules = {
-			ms98_ship_deck_emals
-		}
-		research_cost = 2.5
-		start_year = 2007
-
-		navy_anti_air_attack_factor = 0.10
-		carrier = {
-			max_organisation = 15
-			lg_attack = 0.10
-		}
-
-		path = {
-			leads_to_tech = ms98_nav_cvn_2010
-			research_cost_coeff = 1
-		}
-		folder = {
-			name = mtgnavalfolder
-			position = { x = -1 y = 26 }
-		}
-		folder = {
-			name = prc_mtgnavalfolder
-			position = { x = -1 y = 26 }
-		}
-		categories = {
-			naval_equipment
-			cv_tech
-			mio_cat_tech_all_carrier_and_modules
-		}
-		ai_will_do = { factor = 3 }
-		on_research_complete = {
-			custom_effect_tooltip = ms98_mod_unlock_ms98_nav_emals_carrier_tt
-			hidden_effect = { ms98_sync_faction_weapon_modules = yes }
-		}
-	}
-
-	ms98_nav_095_quiet_sub = {
-		enable_equipments = {
-			ship_hull_submarine_5
-		}
-		enable_equipment_modules = {
-			ms98_sub_nuclear_engine_2
-			ms98_ship_torpedo_supercav
-		}
-		research_cost = 2
-		start_year = 2006
-
-		naval_torpedo_reveal_chance_factor = -0.10
-		submarine = {
-			torpedo_attack = 0.15
-			sub_detection = 0.10
-		}
-
-		path = {
-			leads_to_tech = ms98_nav_uuv_sub_2010
-			research_cost_coeff = 1
-		}
-		folder = {
-			name = mtgnavalfolder
-			position = { x = -2 y = 26 }
-		}
-		folder = {
-			name = prc_mtgnavalfolder
-			position = { x = -2 y = 26 }
-		}
-		categories = {
-			naval_equipment
-			ss_tech
-			mio_cat_tech_all_submarine_and_modules
-		}
-		ai_will_do = { factor = 3 }
-		on_research_complete = {
-			custom_effect_tooltip = ms98_mod_unlock_ms98_nav_095_quiet_sub_tt
-			hidden_effect = { ms98_sync_faction_weapon_modules = yes }
-		}
-	}
-
-	ms98_nav_arsenal_ship = {
-		enable_equipments = {
-			ship_hull_heavy_5
-		}
-		enable_equipment_modules = {
-			ms98_heavy_ship_engine_5
-		}
-		research_cost = 2.5
-		start_year = 2008
-
-		naval_retreat_speed = 0.10
-		battleship = {
-			hg_attack = 0.18
-			lg_attack = 0.12
-		}
-		battle_cruiser = {
-			hg_attack = 0.18
-			lg_attack = 0.12
-		}
-
-		folder = {
-			name = mtgnavalfolder
-			position = { x = 0 y = 26 }
-		}
-		folder = {
-			name = prc_mtgnavalfolder
-			position = { x = 0 y = 26 }
-		}
-		categories = {
-			naval_equipment
-			bb_tech
-			bc_tech
-			mio_cat_tech_all_capital_ship_and_modules
-		}
-		ai_will_do = { factor = 3 }
-	}
-	# === MS98 EXPANDED TECHS END ===
-
-
-
-
-	ms98_nav_055b_2010 = {
-		enable_equipments = {
-			ship_hull_cruiser_6
-		}
-		enable_equipment_modules = {
-			ms98_cruiser_ship_engine_6
-			ms98_ship_railgun_1
-		}
-		research_cost = 2.5
-		start_year = 2010
-
-		navy_anti_air_attack_factor = 0.12
-		light_cruiser = {
-			hg_attack = 0.15
-			lg_attack = 0.15
-		}
-		heavy_cruiser = {
-			hg_attack = 0.15
-		}
-
-		folder = {
-			name = mtgnavalfolder
-			position = { x = -1 y = 32 }
-		}
-		folder = {
-			name = prc_mtgnavalfolder
-			position = { x = -1 y = 32 }
-		}
-		categories = {
-			naval_equipment
-			ca_tech
-			mio_cat_tech_all_cruiser_and_modules
-		}
-		ai_will_do = {
-			base = 2
-		}
-		on_research_complete = {
-			custom_effect_tooltip = ms98_mod_unlock_ms98_nav_055b_2010_tt
-			hidden_effect = { ms98_sync_faction_weapon_modules = yes }
-		}
-	}
-
-	ms98_nav_cvn_2010 = {
-		enable_equipments = {
-			ship_hull_carrier_5
-		}
-		enable_equipment_modules = {
-			ms98_carrier_nuclear_engine_2
-		}
-		research_cost = 2.5
-		start_year = 2010
-
-		carrier = {
-			max_organisation = 10
-			naval_speed = 0.10
-		}
-		sortie_efficiency = 0.12
-
-		folder = {
-			name = mtgnavalfolder
-			position = { x = -1 y = 32 }
-		}
-		folder = {
-			name = prc_mtgnavalfolder
-			position = { x = -1 y = 32 }
-		}
-		categories = {
-			naval_equipment
-			cv_tech
-			mio_cat_tech_all_carrier_and_modules
-		}
-		ai_will_do = {
-			base = 2
-		}
-		on_research_complete = {
-			custom_effect_tooltip = ms98_mod_unlock_ms98_nav_cvn_2010_tt
-			hidden_effect = { ms98_sync_faction_weapon_modules = yes }
-		}
-	}
-
-	ms98_nav_uuv_sub_2010 = {
-		enable_equipments = {
-			ship_hull_submarine_6
-		}
-		enable_equipment_modules = {
-			ms98_sub_uuv_bay
-		}
-		research_cost = 2.5
-		start_year = 2010
-
-		submarine = {
-			sub_visibility = -0.15
-			torpedo_attack = 0.12
-		}
-
-		folder = {
-			name = mtgnavalfolder
-			position = { x = -2 y = 32 }
-		}
-		folder = {
-			name = prc_mtgnavalfolder
-			position = { x = -2 y = 32 }
-		}
-		categories = {
-			naval_equipment
-			ss_tech
-			mio_cat_tech_all_submarine_and_modules
-		}
-		ai_will_do = {
-			base = 2
-		}
-	}
 }

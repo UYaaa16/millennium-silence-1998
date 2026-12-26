@@ -1,4 +1,4 @@
-### 1998.01.01 朝鲜人民军主力防御部署 (30师) ###
+### 1998.01.01 朝鲜人民军陆军现役部署（81个不满编师/旅，装备齐装率50%—60%） ###
 
 division_template = {
 	name = "人民军步兵师"
@@ -13,21 +13,91 @@ division_template = {
 		infantry = { x = 2 y = 0 }
 		infantry = { x = 2 y = 1 }
 		infantry = { x = 2 y = 2 }
-		anti_tank_brigade = { x = 3 y = 0 }
 	}
 	regimental_support = {
 		artillery_brigade = { x = 0 y = 0 }
 		artillery_brigade = { x = 1 y = 0 }
-		artillery = { x = 2 y = 0 }
+		artillery_brigade = { x = 2 y = 0 }
+		artillery = { x = 0 y = 1 }
 	}
 	support = {
-		engineer = { x = 0 y = 0 }
-		anti_air = { x = 0 y = 1 }
-		anti_tank = { x = 0 y = 2 }
-		recon = { x = 0 y = 3 }
+		field_hospital = { x = 0 y = 0 }
+		engineer = { x = 0 y = 1 }
+		recon = { x = 0 y = 2 }
+		anti_tank = { x = 0 y = 3 }
 	}
 }
 
+division_template = {
+	name = "人民军摩托化步兵旅"
+	division_names_group = PRK_INF_01
+	regiments = {
+		motorized = { x = 0 y = 0 }
+		motorized = { x = 0 y = 1 }
+		motorized = { x = 1 y = 0 }
+		motorized = { x = 1 y = 1 }
+		motorized = { x = 2 y = 0 }
+	}
+	regimental_support = {
+		mot_artillery_brigade = { x = 0 y = 0 }
+		mot_artillery_brigade = { x = 1 y = 0 }
+		motorized_rocket_brigade = { x = 2 y = 0 }
+	}
+	support = {
+		engineer = { x = 0 y = 0 }
+		field_hospital = { x = 0 y = 1 }
+		maintenance_company = { x = 0 y = 2 }
+		anti_tank = { x = 0 y = 3 }
+		recon = { x = 0 y = 4 }
+	}
+}
+
+division_template = {
+	name = "人民军坦克旅"
+	division_names_group = PRK_ARM_01
+	regiments = {
+		medium_armor = { x = 0 y = 0 }
+		medium_armor = { x = 0 y = 1 }
+		medium_armor = { x = 0 y = 2 }
+		mechanized = { x = 1 y = 0 }
+		mechanized = { x = 1 y = 1 }
+		motorized = { x = 2 y = 0 }
+		motorized = { x = 2 y = 1 }
+		motorized = { x = 2 y = 2 }
+		motorized = { x = 2 y = 3 }
+	}
+	regimental_support = {
+		medium_sp_artillery_brigade = { x = 0 y = 0 }
+		motorized_rocket_brigade = { x = 1 y = 0 }
+	}
+	support = {
+		logistics_company = { x = 0 y = 0 }
+		engineer = { x = 0 y = 1 }
+		mot_recon = { x = 0 y = 2 }
+		maintenance_company = { x = 0 y = 3 }
+		ms98_manpads_company = { x = 0 y = 4 }
+	}
+}
+
+division_template = {
+	name = "人民军特种作战旅"
+	division_names_group = MS98_GEN_MNT_01
+	regiments = {
+		mountaineers = { x = 0 y = 0 }
+		mountaineers = { x = 0 y = 1 }
+		mountaineers = { x = 0 y = 2 }
+		mountaineers = { x = 1 y = 0 }
+		mountaineers = { x = 1 y = 1 }
+	}
+	support = {
+		recon = { x = 0 y = 0 }
+		engineer = { x = 0 y = 1 }
+		anti_tank = { x = 0 y = 2 }
+		signal_company = { x = 0 y = 3 }
+	}
+}
+
+# 保留兼容模板名（供难度增援脚本调用）
 division_template = {
 	name = "人民军山地要塞旅"
 	division_names_group = MS98_GEN_MNT_01
@@ -37,113 +107,136 @@ division_template = {
 		mountaineers = { x = 0 y = 2 }
 		mountaineers = { x = 1 y = 0 }
 		mountaineers = { x = 1 y = 1 }
-		mountaineers = { x = 2 y = 0 }
-		mountaineers = { x = 3 y = 0 }
-		mountaineers = { x = 3 y = 1 }
-	}
-	regimental_support = {
-		artillery_brigade = { x = 0 y = 0 }
-		artillery_brigade = { x = 1 y = 0 }
-		rocket_artillery_brigade = { x = 2 y = 0 }
-		artillery = { x = 3 y = 0 }
 	}
 	support = {
-		engineer = { x = 0 y = 0 }
-		anti_air = { x = 0 y = 1 }
-		logistics_company = { x = 0 y = 2 }
+		recon = { x = 0 y = 0 }
+		engineer = { x = 0 y = 1 }
+		anti_tank = { x = 0 y = 2 }
+		signal_company = { x = 0 y = 3 }
 	}
 }
 
+# 独立炮兵旅：保留全部3自火+3火箭炮后排火力，前排按后排火炮规则配7个步兵护卫营
 division_template = {
-	name = "人民军重炮机械化旅"
+	name = "人民军独立炮兵旅"
 	division_names_group = PRK_INF_01
 	regiments = {
-		motorized = { x = 0 y = 0 }
-		motorized = { x = 0 y = 1 }
-		motorized = { x = 1 y = 0 }
-		motorized = { x = 2 y = 0 }
-		motorized = { x = 2 y = 1 }
-		motorized = { x = 3 y = 0 }
+		infantry = { x = 0 y = 0 }
+		infantry = { x = 0 y = 1 }
+		infantry = { x = 0 y = 2 }
+		infantry = { x = 1 y = 0 }
+		infantry = { x = 2 y = 0 }
+		infantry = { x = 3 y = 0 }
+		infantry = { x = 4 y = 0 }
 	}
 	regimental_support = {
-		artillery_brigade = { x = 0 y = 0 }
-		artillery_brigade = { x = 1 y = 0 }
-		rocket_artillery_brigade = { x = 2 y = 0 }
+		medium_sp_artillery_brigade = { x = 0 y = 0 }
+		medium_sp_artillery_brigade = { x = 1 y = 0 }
+		medium_sp_artillery_brigade = { x = 2 y = 0 }
 		rocket_artillery_brigade = { x = 3 y = 0 }
+		rocket_artillery_brigade = { x = 4 y = 0 }
+		rocket_artillery_brigade = { x = 0 y = 1 }
 	}
 	support = {
-		engineer = { x = 0 y = 0 }
+		signal_company = { x = 0 y = 0 }
 		recon = { x = 0 y = 1 }
-		anti_air = { x = 0 y = 2 }
-		anti_tank = { x = 0 y = 3 }
-		logistics_company = { x = 0 y = 4 }
-	}
-}
-
-division_template = {
-	name = "人民军近卫装甲师"
-	division_names_group = PRK_INF_01
-	regiments = {
-		medium_armor = { x = 0 y = 0 }
-		medium_armor = { x = 0 y = 1 }
-		medium_armor = { x = 0 y = 2 }
-		medium_armor = { x = 0 y = 3 }
-		motorized = { x = 1 y = 0 }
-		motorized = { x = 1 y = 1 }
-		motorized = { x = 1 y = 2 }
-		motorized = { x = 2 y = 0 }
-		motorized = { x = 2 y = 1 }
-	}
-	regimental_support = {
-		artillery_brigade = { x = 0 y = 0 }
-	}
-	support = {
-		engineer = { x = 0 y = 0 }
-		recon = { x = 0 y = 1 }
-		anti_air = { x = 0 y = 2 }
-		maintenance_company = { x = 0 y = 3 }
-		logistics_company = { x = 0 y = 4 }
+		maintenance_company = { x = 0 y = 2 }
+		engineer = { x = 0 y = 3 }
+		ms98_manpads_company = { x = 0 y = 4 }
 	}
 }
 
 units = {
-	# 主力步兵师 (14师)
-	division = { name = "平壤首都卫戍第1师" location = 14571 division_template = "人民军步兵师" start_experience_factor = 0.55 }
-	division = { name = "平壤首都卫戍第2师" location = 14571 division_template = "人民军步兵师" start_experience_factor = 0.50 }
-	division = { name = "新义州—鸭绿江走廊守备师" location = 11835 division_template = "人民军步兵师" start_experience_factor = 0.50 }
-	division = { name = "海州—三八线前线第4师" location = 1003 division_template = "人民军步兵师" start_experience_factor = 0.50 }
-	division = { name = "海州—沙里院第7师" location = 1003 division_template = "人民军步兵师" start_experience_factor = 0.45 }
-	division = { name = "南浦—开城第8师" location = 4052 division_template = "人民军步兵师" start_experience_factor = 0.45 }
-	division = { name = "沙里院防线第9师" location = 7155 division_template = "人民军步兵师" start_experience_factor = 0.45 }
-	division = { name = "黄海南道海岸守备第10师" location = 13839 division_template = "人民军步兵师" start_experience_factor = 0.45 }
-	division = { name = "黄海南道机动守备第11师" location = 13839 division_template = "人民军步兵师" start_experience_factor = 0.45 }
-	division = { name = "平安北道后备第12师" location = 11835 division_template = "人民军步兵师" start_experience_factor = 0.45 }
-	division = { name = "清川江防线第13师" location = 14571 division_template = "人民军步兵师" start_experience_factor = 0.45 }
-	division = { name = "咸兴第14师" location = 898 division_template = "人民军步兵师" start_experience_factor = 0.45 }
-	division = { name = "咸镜南道港口守备第6师" location = 898 division_template = "人民军步兵师" start_experience_factor = 0.45 }
-	division = { name = "清津守备第15师" location = 6928 division_template = "人民军步兵师" start_experience_factor = 0.45 }
+	# === 步兵师（26个，装备50%—60%） ===
+	division = { name = "平壤首都卫戍第1步兵师" location = 14571 division_template = "人民军步兵师" start_experience_factor = 0.50 start_equipment_factor = 0.60 }
+	division = { name = "平壤首都卫戍第2步兵师" location = 14570 division_template = "人民军步兵师" start_experience_factor = 0.48 start_equipment_factor = 0.60 }
+	division = { name = "近卫第3步兵师" location = 1003 division_template = "人民军步兵师" start_experience_factor = 0.48 start_equipment_factor = 0.58 }
+	division = { name = "近卫第4步兵师" location = 16797 division_template = "人民军步兵师" start_experience_factor = 0.48 start_equipment_factor = 0.58 }
+	division = { name = "第5步兵师" location = 15994 division_template = "人民军步兵师" start_experience_factor = 0.45 start_equipment_factor = 0.56 }
+	division = { name = "近卫第6步兵师" location = 14562 division_template = "人民军步兵师" start_experience_factor = 0.48 start_equipment_factor = 0.58 }
+	division = { name = "第7步兵师" location = 14561 division_template = "人民军步兵师" start_experience_factor = 0.45 start_equipment_factor = 0.56 }
+	division = { name = "第8步兵师" location = 11958 division_template = "人民军步兵师" start_experience_factor = 0.45 start_equipment_factor = 0.56 }
+	division = { name = "第9步兵师" location = 14611 division_template = "人民军步兵师" start_experience_factor = 0.45 start_equipment_factor = 0.55 }
+	division = { name = "第10步兵师" location = 13838 division_template = "人民军步兵师" start_experience_factor = 0.45 start_equipment_factor = 0.55 }
+	division = { name = "第12步兵师" location = 13839 division_template = "人民军步兵师" start_experience_factor = 0.44 start_equipment_factor = 0.55 }
+	division = { name = "第13步兵师" location = 16798 division_template = "人民军步兵师" start_experience_factor = 0.44 start_equipment_factor = 0.55 }
+	division = { name = "第15步兵师" location = 16796 division_template = "人民军步兵师" start_experience_factor = 0.44 start_equipment_factor = 0.55 }
+	division = { name = "第19步兵师" location = 11915 division_template = "人民军步兵师" start_experience_factor = 0.42 start_equipment_factor = 0.54 }
+	division = { name = "第24步兵师" location = 9981 division_template = "人民军步兵师" start_experience_factor = 0.42 start_equipment_factor = 0.54 }
+	division = { name = "第25步兵师" location = 7155 division_template = "人民军步兵师" start_experience_factor = 0.42 start_equipment_factor = 0.54 }
+	division = { name = "第26步兵师" location = 14609 division_template = "人民军步兵师" start_experience_factor = 0.42 start_equipment_factor = 0.54 }
+	division = { name = "第27步兵师" location = 4052 division_template = "人民军步兵师" start_experience_factor = 0.42 start_equipment_factor = 0.54 }
+	division = { name = "第28步兵师" location = 15292 division_template = "人民军步兵师" start_experience_factor = 0.40 start_equipment_factor = 0.52 }
+	division = { name = "第31步兵师" location = 15993 division_template = "人民军步兵师" start_experience_factor = 0.40 start_equipment_factor = 0.52 }
+	division = { name = "第37步兵师" location = 13766 division_template = "人民军步兵师" start_experience_factor = 0.40 start_equipment_factor = 0.52 }
+	division = { name = "第40步兵师" location = 6928 division_template = "人民军步兵师" start_experience_factor = 0.40 start_equipment_factor = 0.52 }
+	division = { name = "第41步兵师" location = 898 division_template = "人民军步兵师" start_experience_factor = 0.40 start_equipment_factor = 0.50 }
+	division = { name = "第45步兵师" location = 6822 division_template = "人民军步兵师" start_experience_factor = 0.38 start_equipment_factor = 0.50 }
+	division = { name = "第46步兵师" location = 11835 division_template = "人民军步兵师" start_experience_factor = 0.38 start_equipment_factor = 0.50 }
+	division = { name = "第47步兵师" location = 11828 division_template = "人民军步兵师" start_experience_factor = 0.38 start_equipment_factor = 0.50 }
 
-	# 山地要塞旅 (8师)
-	division = { name = "铁原—金化第1山地要塞旅" location = 1003 division_template = "人民军山地要塞旅" start_experience_factor = 0.50 }
-	division = { name = "太白山脉第2山地要塞旅" location = 13766 division_template = "人民军山地要塞旅" start_experience_factor = 0.50 }
-	division = { name = "元山东岸第3山地要塞旅" location = 13766 division_template = "人民军山地要塞旅" start_experience_factor = 0.50 }
-	division = { name = "咸镜北道山地第5旅" location = 6928 division_template = "人民军山地要塞旅" start_experience_factor = 0.45 }
-	division = { name = "狼林山脉第4山地要塞旅" location = 898 division_template = "人民军山地要塞旅" start_experience_factor = 0.45 }
-	division = { name = "开城坑道要塞第5旅" location = 7155 division_template = "人民军山地要塞旅" start_experience_factor = 0.50 }
-	division = { name = "延安半岛海岸要塞第6旅" location = 13839 division_template = "人民军山地要塞旅" start_experience_factor = 0.45 }
-	division = { name = "盖马高原第7山地要塞旅" location = 6928 division_template = "人民军山地要塞旅" start_experience_factor = 0.45 }
+	# === 摩托化步兵旅（10个，装备55%—60%） ===
+	division = { name = "第108摩托化步兵旅" location = 14571 division_template = "人民军摩托化步兵旅" start_experience_factor = 0.48 start_equipment_factor = 0.60 }
+	division = { name = "第425摩托化步兵旅" location = 15896 division_template = "人民军摩托化步兵旅" start_experience_factor = 0.46 start_equipment_factor = 0.58 }
+	division = { name = "第806摩托化步兵旅" location = 13766 division_template = "人民军摩托化步兵旅" start_experience_factor = 0.46 start_equipment_factor = 0.58 }
+	division = { name = "第815摩托化步兵旅" location = 7155 division_template = "人民军摩托化步兵旅" start_experience_factor = 0.46 start_equipment_factor = 0.58 }
+	division = { name = "西部第1摩托化步兵旅" location = 16738 division_template = "人民军摩托化步兵旅" start_experience_factor = 0.45 start_equipment_factor = 0.56 }
+	division = { name = "西部第2摩托化步兵旅" location = 16740 division_template = "人民军摩托化步兵旅" start_experience_factor = 0.45 start_equipment_factor = 0.56 }
+	division = { name = "中部第3摩托化步兵旅" location = 15263 division_template = "人民军摩托化步兵旅" start_experience_factor = 0.45 start_equipment_factor = 0.55 }
+	division = { name = "中部第4摩托化步兵旅" location = 15262 division_template = "人民军摩托化步兵旅" start_experience_factor = 0.44 start_equipment_factor = 0.55 }
+	division = { name = "东线第5摩托化步兵旅" location = 4004 division_template = "人民军摩托化步兵旅" start_experience_factor = 0.44 start_equipment_factor = 0.55 }
+	division = { name = "平壤预备第6摩托化步兵旅" location = 16032 division_template = "人民军摩托化步兵旅" start_experience_factor = 0.44 start_equipment_factor = 0.55 }
 
-	# 重炮机械化旅 (4师)
-	division = { name = "三八线第1远程重炮火箭旅" location = 1003 division_template = "人民军重炮机械化旅" start_experience_factor = 0.50 }
-	division = { name = "西部走廊第2重炮机械化旅" location = 7155 division_template = "人民军重炮机械化旅" start_experience_factor = 0.50 }
-	division = { name = "东线元山第3重炮机械化旅" location = 13766 division_template = "人民军重炮机械化旅" start_experience_factor = 0.45 }
-	division = { name = "平壤战略预备重炮旅" location = 14571 division_template = "人民军重炮机械化旅" start_experience_factor = 0.50 }
+	# === 坦克旅（15个，装备55%—60%） ===
+	division = { name = "汉城近卫第105坦克第1旅" location = 14571 division_template = "人民军坦克旅" start_experience_factor = 0.55 start_equipment_factor = 0.60 }
+	division = { name = "汉城近卫第105坦克第2旅" location = 16031 division_template = "人民军坦克旅" start_experience_factor = 0.52 start_equipment_factor = 0.60 }
+	division = { name = "近卫第820装甲突击第1旅" location = 7155 division_template = "人民军坦克旅" start_experience_factor = 0.50 start_equipment_factor = 0.58 }
+	division = { name = "近卫第820装甲突击第2旅" location = 16796 division_template = "人民军坦克旅" start_experience_factor = 0.50 start_equipment_factor = 0.58 }
+	division = { name = "第107独立坦克旅" location = 1003 division_template = "人民军坦克旅" start_experience_factor = 0.48 start_equipment_factor = 0.58 }
+	division = { name = "第109独立坦克旅" location = 16797 division_template = "人民军坦克旅" start_experience_factor = 0.48 start_equipment_factor = 0.58 }
+	division = { name = "第110独立坦克旅" location = 15994 division_template = "人民军坦克旅" start_experience_factor = 0.48 start_equipment_factor = 0.56 }
+	division = { name = "第208独立坦克旅" location = 14562 division_template = "人民军坦克旅" start_experience_factor = 0.46 start_equipment_factor = 0.56 }
+	division = { name = "第215独立坦克旅" location = 11915 division_template = "人民军坦克旅" start_experience_factor = 0.46 start_equipment_factor = 0.56 }
+	division = { name = "第301独立坦克旅" location = 13839 division_template = "人民军坦克旅" start_experience_factor = 0.46 start_equipment_factor = 0.55 }
+	division = { name = "第305独立坦克旅" location = 9981 division_template = "人民军坦克旅" start_experience_factor = 0.45 start_equipment_factor = 0.55 }
+	division = { name = "第401独立坦克旅" location = 15993 division_template = "人民军坦克旅" start_experience_factor = 0.45 start_equipment_factor = 0.55 }
+	division = { name = "第408独立坦克旅" location = 13766 division_template = "人民军坦克旅" start_experience_factor = 0.45 start_equipment_factor = 0.55 }
+	division = { name = "第512独立坦克旅" location = 4052 division_template = "人民军坦克旅" start_experience_factor = 0.45 start_equipment_factor = 0.54 }
+	division = { name = "第518独立坦克旅" location = 6928 division_template = "人民军坦克旅" start_experience_factor = 0.45 start_equipment_factor = 0.54 }
 
-	# 近卫装甲师 (4师)
-	division = { name = "汉城近卫第105坦克师" location = 14571 division_template = "人民军近卫装甲师" start_experience_factor = 0.55 }
-	division = { name = "近卫第815机械化装甲师" location = 7155 division_template = "人民军近卫装甲师" start_experience_factor = 0.50 }
-	division = { name = "近卫第820装甲突击师" location = 1003 division_template = "人民军近卫装甲师" start_experience_factor = 0.50 }
-	division = { name = "东海近卫第425装甲师" location = 898 division_template = "人民军近卫装甲师" start_experience_factor = 0.50 }
+	# === 特种作战旅（22个，山地步兵编组，装备55%—60%） ===
+	division = { name = "第11军（暴风军团）第1特战旅" location = 1003 division_template = "人民军特种作战旅" start_experience_factor = 0.55 start_equipment_factor = 0.60 }
+	division = { name = "第11军（暴风军团）第2特战旅" location = 16797 division_template = "人民军特种作战旅" start_experience_factor = 0.55 start_equipment_factor = 0.60 }
+	division = { name = "第11军（暴风军团）第3特战旅" location = 15994 division_template = "人民军特种作战旅" start_experience_factor = 0.55 start_equipment_factor = 0.60 }
+	division = { name = "第11军（暴风军团）第4特战旅" location = 14562 division_template = "人民军特种作战旅" start_experience_factor = 0.55 start_equipment_factor = 0.60 }
+	division = { name = "第11军（暴风军团）第5特战旅" location = 14561 division_template = "人民军特种作战旅" start_experience_factor = 0.52 start_equipment_factor = 0.58 }
+	division = { name = "第11军（暴风军团）第6特战旅" location = 11958 division_template = "人民军特种作战旅" start_experience_factor = 0.52 start_equipment_factor = 0.58 }
+	division = { name = "轻步兵教导第7特战旅" location = 14611 division_template = "人民军特种作战旅" start_experience_factor = 0.50 start_equipment_factor = 0.58 }
+	division = { name = "轻步兵教导第8特战旅" location = 13838 division_template = "人民军特种作战旅" start_experience_factor = 0.50 start_equipment_factor = 0.58 }
+	division = { name = "轻步兵教导第9特战旅" location = 13839 division_template = "人民军特种作战旅" start_experience_factor = 0.50 start_equipment_factor = 0.56 }
+	division = { name = "轻步兵教导第10特战旅" location = 16798 division_template = "人民军特种作战旅" start_experience_factor = 0.50 start_equipment_factor = 0.56 }
+	division = { name = "侦察局第11渗透特战旅" location = 14571 division_template = "人民军特种作战旅" start_experience_factor = 0.52 start_equipment_factor = 0.58 }
+	division = { name = "侦察局第12渗透特战旅" location = 4052 division_template = "人民军特种作战旅" start_experience_factor = 0.52 start_equipment_factor = 0.58 }
+	division = { name = "狙击第13特战旅" location = 13766 division_template = "人民军特种作战旅" start_experience_factor = 0.50 start_equipment_factor = 0.56 }
+	division = { name = "狙击第14特战旅" location = 4004 division_template = "人民军特种作战旅" start_experience_factor = 0.50 start_equipment_factor = 0.56 }
+	division = { name = "狙击第15特战旅" location = 7070 division_template = "人民军特种作战旅" start_experience_factor = 0.50 start_equipment_factor = 0.55 }
+	division = { name = "太白山脉第16山地特战旅" location = 13767 division_template = "人民军特种作战旅" start_experience_factor = 0.48 start_equipment_factor = 0.55 }
+	division = { name = "金刚山第17山地特战旅" location = 13768 division_template = "人民军特种作战旅" start_experience_factor = 0.48 start_equipment_factor = 0.55 }
+	division = { name = "西海两栖第18特战旅" location = 15293 division_template = "人民军特种作战旅" start_experience_factor = 0.48 start_equipment_factor = 0.55 }
+	division = { name = "东海两栖第19特战旅" location = 848 division_template = "人民军特种作战旅" start_experience_factor = 0.48 start_equipment_factor = 0.55 }
+	division = { name = "狼林山脉第20特战旅" location = 6928 division_template = "人民军特种作战旅" start_experience_factor = 0.46 start_equipment_factor = 0.54 }
+	division = { name = "盖马高原第21特战旅" location = 898 division_template = "人民军特种作战旅" start_experience_factor = 0.46 start_equipment_factor = 0.54 }
+	division = { name = "慈江道要塞第22特战旅" location = 11828 division_template = "人民军特种作战旅" start_experience_factor = 0.46 start_equipment_factor = 0.54 }
+
+	# === 独立炮兵旅（8个，装备55%—60%） ===
+	division = { name = "第620炮兵军第1独立重炮旅" location = 1003 division_template = "人民军独立炮兵旅" start_experience_factor = 0.52 start_equipment_factor = 0.60 }
+	division = { name = "第620炮兵军第2独立重炮旅" location = 16797 division_template = "人民军独立炮兵旅" start_experience_factor = 0.52 start_equipment_factor = 0.60 }
+	division = { name = "三八线西段第3独立炮兵旅" location = 14611 division_template = "人民军独立炮兵旅" start_experience_factor = 0.50 start_equipment_factor = 0.58 }
+	division = { name = "开城坑道第4独立炮兵旅" location = 13838 division_template = "人民军独立炮兵旅" start_experience_factor = 0.50 start_equipment_factor = 0.58 }
+	division = { name = "铁原走廊第5独立炮兵旅" location = 15994 division_template = "人民军独立炮兵旅" start_experience_factor = 0.50 start_equipment_factor = 0.58 }
+	division = { name = "金化谷地第6独立炮兵旅" location = 14562 division_template = "人民军独立炮兵旅" start_experience_factor = 0.48 start_equipment_factor = 0.56 }
+	division = { name = "东线元山第7独立炮兵旅" location = 14561 division_template = "人民军独立炮兵旅" start_experience_factor = 0.48 start_equipment_factor = 0.56 }
+	division = { name = "平壤战略预备第8独立炮兵旅" location = 14571 division_template = "人民军独立炮兵旅" start_experience_factor = 0.48 start_equipment_factor = 0.55 }
 }
 
 instant_effect = {
@@ -151,19 +244,21 @@ instant_effect = {
 	add_equipment_production = { equipment = { type = infantry_equipment_0 creator = "PRK" } requested_factories = 2 progress = 0.60 efficiency = 70 industrial_manufacturer = mio:ms98_PRK_1st_machine_bureau_org }
 	add_equipment_production = { equipment = { type = support_equipment_1 creator = "PRK" } requested_factories = 1 progress = 0.55 efficiency = 65 }
 	add_equipment_production = { equipment = { type = artillery_equipment_1 creator = "PRK" } requested_factories = 2 progress = 0.50 efficiency = 62 industrial_manufacturer = mio:ms98_PRK_3rd_machine_bureau_org }
+	add_equipment_production = { equipment = { type = rocket_artillery_equipment_1 creator = "PRK" } requested_factories = 1 progress = 0.50 efficiency = 58 industrial_manufacturer = mio:ms98_PRK_3rd_machine_bureau_org }
 	add_equipment_production = { equipment = { type = motorized_equipment_1 creator = "PRK" } requested_factories = 1 progress = 0.50 efficiency = 58 }
 	if = {
 		limit = { has_dlc = "No Step Back" }
-		add_equipment_production = { equipment = { type = medium_tank_chassis_1 creator = "PRK" version_name = "天马虎 主战坦克" } requested_factories = 2 progress = 0.50 efficiency = 58 industrial_manufacturer = mio:ms98_PRK_2nd_machine_bureau_org }
+		add_equipment_production = { equipment = { type = medium_tank_chassis_1 creator = "PRK" version_name = "天马虎 主战坦克" } requested_factories = 1 progress = 0.50 efficiency = 58 industrial_manufacturer = mio:ms98_PRK_2nd_machine_bureau_org }
+		add_equipment_production = { equipment = { type = medium_tank_artillery_chassis_1 creator = "PRK" version_name = "M-1978 谷山 170mm 自行火炮" } requested_factories = 1 progress = 0.50 efficiency = 56 industrial_manufacturer = mio:ms98_PRK_3rd_machine_bureau_org }
 	}
 	else = {
 		add_equipment_production = { equipment = { type = medium_tank_equipment_1 creator = "PRK" } requested_factories = 2 progress = 0.50 efficiency = 58 industrial_manufacturer = mio:ms98_PRK_2nd_machine_bureau_org }
 	}
 	if = {
 		limit = { has_dlc = "By Blood Alone" }
-		add_equipment_production = { equipment = { type = small_plane_airframe_0 creator = "PRK" version_name = "MiG-29 支点战斗机" } requested_factories = 2 progress = 0.50 efficiency = 60 }
+		add_equipment_production = { equipment = { type = small_plane_airframe_0 creator = "PRK" version_name = "MiG-29 支点战斗机" } requested_factories = 1 progress = 0.50 efficiency = 60 }
 	}
 	else = {
-		add_equipment_production = { equipment = { type = fighter_equipment_1 creator = "PRK" } requested_factories = 2 progress = 0.50 efficiency = 60 }
+		add_equipment_production = { equipment = { type = fighter_equipment_1 creator = "PRK" } requested_factories = 1 progress = 0.50 efficiency = 60 }
 	}
 }

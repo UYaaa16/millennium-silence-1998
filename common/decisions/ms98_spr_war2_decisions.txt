@@ -1,0 +1,993 @@
+# Millennium Silence 1998 - Spain Wartime Stage 2 BoP & Separatist Decisions
+
+ms98_spr_us_appeasement_bop_category = {
+	# ==========================================================================
+	# V5 力量平衡计时任务：美国人的耐心正在逐渐减少（每90天左移10%；愤怒区间翻倍为20%）
+	# ==========================================================================
+	ms98_spr_bop_us_patience_mission = {
+		icon = GFX_decision_generic_political_discourse
+		allowed = { original_tag = SPR }
+		activation = {
+			has_power_balance = { id = ms98_spr_us_appeasement_bop }
+			NOT = { has_country_flag = ms98_spr_us_patience_exhausted_fired }
+			is_in_faction_with = USA
+			has_war_with = PRC
+		}
+		available = {
+			OR = {
+				has_country_flag = ms98_spr_us_patience_exhausted_fired
+				NOT = { is_in_faction_with = USA }
+				NOT = { has_war_with = PRC }
+			}
+		}
+		cancel_trigger = {
+			OR = {
+				has_country_flag = ms98_spr_us_patience_exhausted_fired
+				NOT = { is_in_faction_with = USA }
+				NOT = { has_war_with = PRC }
+			}
+		}
+		selectable_mission = no
+		is_good = no
+		days_mission_timeout = 90
+		timeout_effect = {
+			if = {
+				limit = {
+					is_power_balance_in_range = {
+						id = ms98_spr_us_appeasement_bop
+						range = ms98_spr_bop_us_furious
+					}
+				}
+				add_power_balance_value = {
+					id = ms98_spr_us_appeasement_bop
+					value = -0.20
+				}
+			}
+			else = {
+				add_power_balance_value = {
+					id = ms98_spr_us_appeasement_bop
+					value = -0.10
+				}
+			}
+		}
+	}
+
+	# ==========================================================================
+	# V5 决议：外交斡旋（7天，50pp，结束右移5%，冷却90天；愤怒区间不可用）
+	# ==========================================================================
+	ms98_spr_bop_diplomatic_mediation = {
+		icon = GFX_decision_generic_political_discourse
+		allowed = { original_tag = SPR }
+		visible = {
+			has_power_balance = { id = ms98_spr_us_appeasement_bop }
+			has_completed_focus = SPR_ms98_w05_appease_americans
+			NOT = { has_country_flag = ms98_spr_us_patience_exhausted_fired }
+		}
+		available = {
+			is_in_faction_with = USA
+			custom_trigger_tooltip = {
+				tooltip = ms98_spr_bop_not_furious_tt
+				NOT = {
+					is_power_balance_in_range = {
+						id = ms98_spr_us_appeasement_bop
+						range = ms98_spr_bop_us_furious
+					}
+				}
+				NOT = {
+					is_power_balance_in_range = {
+						id = ms98_spr_us_appeasement_bop
+						range = ms98_spr_bop_us_exhausted
+					}
+				}
+			}
+		}
+		cost = 50
+		days_remove = 7
+		days_re_enable = 90
+		remove_effect = {
+			add_power_balance_value = {
+				id = ms98_spr_us_appeasement_bop
+				value = 0.05
+			}
+		}
+		ai_will_do = {
+			base = 120
+			modifier = {
+				factor = 3
+				power_balance_value = { id = ms98_spr_us_appeasement_bop value < 0.25 }
+			}
+			modifier = {
+				factor = 0
+				power_balance_value = { id = ms98_spr_us_appeasement_bop value > 0.90 }
+			}
+		}
+	}
+
+	# ==========================================================================
+	# V6 决议：派遣西班牙军团（50cp 25pp 12500人力，怒火双倍cp/pp，点下右移15%，90天，
+	# 东京刷美控4级精锐步兵师 + 西班牙陆军经验+10，最多3次）
+	# ==========================================================================
+	ms98_spr_bop_send_spanish_legion = {
+		icon = GFX_decision_generic_army_support
+		allowed = { original_tag = SPR }
+		visible = {
+			has_power_balance = { id = ms98_spr_us_appeasement_bop }
+			has_completed_focus = SPR_ms98_w06_send_spanish_legion
+			NOT = { has_country_flag = ms98_spr_us_patience_exhausted_fired }
+			check_variable = { ms98_spr_legion_sent_count < 3 }
+		}
+		available = {
+			is_in_faction_with = USA
+			has_manpower > 12499
+		}
+		custom_cost_trigger = {
+			if = {
+				limit = {
+					is_power_balance_in_range = {
+						id = ms98_spr_us_appeasement_bop
+						range = ms98_spr_bop_us_furious
+					}
+				}
+				command_power > 99
+				has_political_power > 49
+			}
+			else = {
+				command_power > 49
+				has_political_power > 24
+			}
+		}
+		custom_cost_text = ms98_spr_bop_cost_legion_ct
+		days_remove = 90
+		complete_effect = {
+			hidden_effect = {
+				if = {
+					limit = {
+						is_power_balance_in_range = {
+							id = ms98_spr_us_appeasement_bop
+							range = ms98_spr_bop_us_furious
+						}
+					}
+					add_command_power = -100
+					add_political_power = -50
+				}
+				else = {
+					add_command_power = -50
+					add_political_power = -25
+				}
+			}
+			add_manpower = -12500
+			add_to_variable = { ms98_spr_legion_sent_count = 1 }
+			add_power_balance_value = {
+				id = ms98_spr_us_appeasement_bop
+				value = 0.15
+			}
+		}
+		remove_effect = {
+			army_experience = 10
+			custom_effect_tooltip = ms98_spr_spawn_tokyo_legion_tt
+			hidden_effect = {
+				ms98_spr_spawn_tokyo_legion_div = yes
+			}
+		}
+		ai_will_do = {
+			base = 160
+			modifier = {
+				factor = 3
+				power_balance_value = { id = ms98_spr_us_appeasement_bop value < 0.25 }
+			}
+			modifier = {
+				factor = 0
+				power_balance_value = { id = ms98_spr_us_appeasement_bop value > 0.85 }
+			}
+		}
+	}
+
+	# ==========================================================================
+	# V7 决议：为北约生产日用品（50pp，怒火双倍，90天：消费品+20%，北约各国获“来自西班牙的日用品”，结束右移10%）
+	# ==========================================================================
+	ms98_spr_bop_nato_daily_goods = {
+		icon = GFX_decision_generic_industry
+		allowed = { original_tag = SPR }
+		visible = {
+			has_power_balance = { id = ms98_spr_us_appeasement_bop }
+			has_completed_focus = SPR_ms98_w07_nato_daily_goods
+			NOT = { has_country_flag = ms98_spr_us_patience_exhausted_fired }
+		}
+		available = {
+			is_in_faction_with = USA
+		}
+		custom_cost_trigger = {
+			if = {
+				limit = {
+					is_power_balance_in_range = {
+						id = ms98_spr_us_appeasement_bop
+						range = ms98_spr_bop_us_furious
+					}
+				}
+				has_political_power > 99
+			}
+			else = {
+				has_political_power > 49
+			}
+		}
+		custom_cost_text = ms98_spr_bop_cost_50pp_ct
+		days_remove = 90
+		modifier = {
+			consumer_goods_factor = 0.20
+		}
+		complete_effect = {
+			hidden_effect = {
+				if = {
+					limit = {
+						is_power_balance_in_range = {
+							id = ms98_spr_us_appeasement_bop
+							range = ms98_spr_bop_us_furious
+						}
+					}
+					add_political_power = -100
+				}
+				else = {
+					add_political_power = -50
+				}
+			}
+			custom_effect_tooltip = ms98_spr_nato_daily_goods_allies_tt
+			hidden_effect = {
+				every_country = {
+					limit = {
+						NOT = { tag = SPR }
+						is_in_faction_with = USA
+					}
+					add_timed_idea = {
+						idea = ms98_spr_nato_daily_goods_ally_idea
+						days = 90
+					}
+				}
+			}
+		}
+		remove_effect = {
+			add_power_balance_value = {
+				id = ms98_spr_us_appeasement_bop
+				value = 0.10
+			}
+		}
+		ai_will_do = {
+			base = 140
+			modifier = {
+				factor = 3
+				power_balance_value = { id = ms98_spr_us_appeasement_bop value < 0.25 }
+			}
+			modifier = {
+				factor = 0
+				power_balance_value = { id = ms98_spr_us_appeasement_bop value > 0.85 }
+			}
+		}
+	}
+
+	# ==========================================================================
+	# V8 决议 1：征募志愿者（25cp 25pp 5战争支持度 9500人力，怒火双倍cp/pp，点下右移10%，45天，
+	# 东京刷美控2级北约轻装步兵师）
+	# ==========================================================================
+	ms98_spr_bop_recruit_volunteers = {
+		icon = GFX_decision_generic_operation
+		allowed = { original_tag = SPR }
+		visible = {
+			has_power_balance = { id = ms98_spr_us_appeasement_bop }
+			has_completed_focus = SPR_ms98_w08_send_volunteers
+			NOT = { has_country_flag = ms98_spr_us_patience_exhausted_fired }
+		}
+		available = {
+			is_in_faction_with = USA
+			has_manpower > 9499
+			has_war_support > 0.05
+		}
+		custom_cost_trigger = {
+			if = {
+				limit = {
+					is_power_balance_in_range = {
+						id = ms98_spr_us_appeasement_bop
+						range = ms98_spr_bop_us_furious
+					}
+				}
+				command_power > 49
+				has_political_power > 49
+			}
+			else = {
+				command_power > 24
+				has_political_power > 24
+			}
+		}
+		custom_cost_text = ms98_spr_bop_cost_volunteers_ct
+		days_remove = 45
+		complete_effect = {
+			hidden_effect = {
+				if = {
+					limit = {
+						is_power_balance_in_range = {
+							id = ms98_spr_us_appeasement_bop
+							range = ms98_spr_bop_us_furious
+						}
+					}
+					add_command_power = -50
+					add_political_power = -50
+				}
+				else = {
+					add_command_power = -25
+					add_political_power = -25
+				}
+			}
+			add_war_support = -0.05
+			add_manpower = -9500
+			add_power_balance_value = {
+				id = ms98_spr_us_appeasement_bop
+				value = 0.10
+			}
+		}
+		remove_effect = {
+			custom_effect_tooltip = ms98_spr_spawn_tokyo_volunteer_tt
+			hidden_effect = {
+				ms98_spr_spawn_tokyo_volunteer_div = yes
+			}
+		}
+		ai_will_do = {
+			base = 110
+			modifier = {
+				factor = 3
+				power_balance_value = { id = ms98_spr_us_appeasement_bop value < 0.00 }
+			}
+			modifier = {
+				factor = 0
+				power_balance_value = { id = ms98_spr_us_appeasement_bop value > 0.75 }
+			}
+		}
+	}
+
+	# ==========================================================================
+	# V8 决议 2：破坏对恢复强制征兵的承诺（仅在公开承诺后可见；250pp怒火500pp，解锁征兵，-15% WS/Stab，右移15%，仅一次）
+	# ==========================================================================
+	ms98_spr_bop_break_conscription_pledge = {
+		icon = GFX_decision_generic_nationalism
+		allowed = { original_tag = SPR }
+		visible = {
+			has_power_balance = { id = ms98_spr_us_appeasement_bop }
+			has_completed_focus = SPR_ms98_w08_send_volunteers
+			has_country_flag = ms98_spr_no_conscription_pledge
+			NOT = { has_country_flag = ms98_spr_us_patience_exhausted_fired }
+		}
+		available = {
+			has_country_flag = ms98_spr_no_conscription_pledge
+		}
+		custom_cost_trigger = {
+			if = {
+				limit = {
+					is_power_balance_in_range = {
+						id = ms98_spr_us_appeasement_bop
+						range = ms98_spr_bop_us_furious
+					}
+				}
+				has_political_power > 499
+			}
+			else = {
+				has_political_power > 249
+			}
+		}
+		custom_cost_text = ms98_spr_bop_cost_250pp_ct
+		fire_only_once = yes
+		complete_effect = {
+			hidden_effect = {
+				if = {
+					limit = {
+						is_power_balance_in_range = {
+							id = ms98_spr_us_appeasement_bop
+							range = ms98_spr_bop_us_furious
+						}
+					}
+					add_political_power = -500
+				}
+				else = {
+					add_political_power = -250
+				}
+			}
+			clr_country_flag = ms98_spr_no_conscription_pledge
+			custom_effect_tooltip = ms98_spr_conscription_unlocked_tt
+			add_war_support = -0.15
+			add_stability = -0.15
+			add_power_balance_value = {
+				id = ms98_spr_us_appeasement_bop
+				value = 0.15
+			}
+		}
+		ai_will_do = {
+			base = 0
+			modifier = {
+				add = 200
+				power_balance_value = { id = ms98_spr_us_appeasement_bop value < -0.50 }
+			}
+		}
+	}
+
+	# ==========================================================================
+	# V9 决议 1-4：援助步枪 / 支援装备 / 卡车装备 / 优先生产北约订制的武器
+	# ==========================================================================
+	ms98_spr_bop_aid_rifles = {
+		icon = GFX_decision_generic_prepare_civil_war
+		allowed = { original_tag = SPR }
+		visible = {
+			has_power_balance = { id = ms98_spr_us_appeasement_bop }
+			has_completed_focus = SPR_ms98_w09_aid_military_equipment
+			NOT = { has_country_flag = ms98_spr_us_patience_exhausted_fired }
+		}
+		available = {
+			is_in_faction_with = USA
+			has_equipment = { infantry_equipment > 999 }
+		}
+		days_remove = 30
+		complete_effect = {
+			send_equipment = {
+				equipment = infantry_equipment
+				amount = 1000
+				target = USA
+			}
+			add_power_balance_value = {
+				id = ms98_spr_us_appeasement_bop
+				value = 0.05
+			}
+		}
+		ai_will_do = {
+			base = 100
+			modifier = {
+				factor = 0
+				has_equipment = { infantry_equipment < 2000 }
+			}
+			modifier = {
+				factor = 0
+				power_balance_value = { id = ms98_spr_us_appeasement_bop value > 0.85 }
+			}
+		}
+	}
+
+	ms98_spr_bop_aid_support_eq = {
+		icon = GFX_decision_generic_army_support
+		allowed = { original_tag = SPR }
+		visible = {
+			has_power_balance = { id = ms98_spr_us_appeasement_bop }
+			has_completed_focus = SPR_ms98_w09_aid_military_equipment
+			NOT = { has_country_flag = ms98_spr_us_patience_exhausted_fired }
+		}
+		available = {
+			is_in_faction_with = USA
+			has_equipment = { support_equipment > 199 }
+		}
+		days_remove = 30
+		complete_effect = {
+			send_equipment = {
+				equipment = support_equipment
+				amount = 200
+				target = USA
+			}
+			add_power_balance_value = {
+				id = ms98_spr_us_appeasement_bop
+				value = 0.05
+			}
+		}
+		ai_will_do = {
+			base = 100
+			modifier = {
+				factor = 0
+				has_equipment = { support_equipment < 450 }
+			}
+			modifier = {
+				factor = 0
+				power_balance_value = { id = ms98_spr_us_appeasement_bop value > 0.85 }
+			}
+		}
+	}
+
+	ms98_spr_bop_aid_trucks = {
+		icon = GFX_decision_generic_motorized
+		allowed = { original_tag = SPR }
+		visible = {
+			has_power_balance = { id = ms98_spr_us_appeasement_bop }
+			has_completed_focus = SPR_ms98_w09_aid_military_equipment
+			NOT = { has_country_flag = ms98_spr_us_patience_exhausted_fired }
+		}
+		available = {
+			is_in_faction_with = USA
+			has_equipment = { motorized_equipment > 99 }
+		}
+		days_remove = 30
+		complete_effect = {
+			send_equipment = {
+				equipment = motorized_equipment
+				amount = 100
+				target = USA
+			}
+			add_power_balance_value = {
+				id = ms98_spr_us_appeasement_bop
+				value = 0.05
+			}
+		}
+		ai_will_do = {
+			base = 100
+			modifier = {
+				factor = 0
+				has_equipment = { motorized_equipment < 250 }
+			}
+			modifier = {
+				factor = 0
+				power_balance_value = { id = ms98_spr_us_appeasement_bop value > 0.85 }
+			}
+		}
+	}
+
+	ms98_spr_bop_prioritize_nato_weapons = {
+		icon = GFX_decision_generic_industry
+		allowed = { original_tag = SPR }
+		visible = {
+			has_power_balance = { id = ms98_spr_us_appeasement_bop }
+			has_completed_focus = SPR_ms98_w09_aid_military_equipment
+			NOT = { has_country_flag = ms98_spr_us_patience_exhausted_fired }
+		}
+		available = {
+			is_in_faction_with = USA
+		}
+		cost = 0
+		days_remove = 90
+		days_re_enable = 30
+		modifier = {
+			industrial_capacity_factory = -0.25
+		}
+		complete_effect = {
+			add_political_power = 50
+		}
+		remove_effect = {
+			add_power_balance_value = {
+				id = ms98_spr_us_appeasement_bop
+				value = 0.10
+			}
+		}
+		ai_will_do = {
+			base = 135
+			modifier = {
+				factor = 3
+				power_balance_value = { id = ms98_spr_us_appeasement_bop value < 0.25 }
+			}
+			modifier = {
+				factor = 0
+				power_balance_value = { id = ms98_spr_us_appeasement_bop value > 0.85 }
+			}
+		}
+	}
+
+	# ==========================================================================
+	# V10 决议 1-2：援助运输船 / 加急生产北约船只订单
+	# ==========================================================================
+	ms98_spr_bop_aid_convoys = {
+		icon = GFX_decision_generic_naval
+		allowed = { original_tag = SPR }
+		visible = {
+			has_power_balance = { id = ms98_spr_us_appeasement_bop }
+			has_completed_focus = SPR_ms98_w10_aid_nato_convoys
+			NOT = { has_country_flag = ms98_spr_us_patience_exhausted_fired }
+		}
+		available = {
+			is_in_faction_with = USA
+			has_equipment = { convoy > 9 }
+		}
+		days_remove = 30
+		complete_effect = {
+			add_equipment_to_stockpile = {
+				type = convoy
+				amount = -10
+			}
+			USA = {
+				add_equipment_to_stockpile = {
+					type = convoy
+					amount = 10
+					producer = SPR
+				}
+			}
+			add_power_balance_value = {
+				id = ms98_spr_us_appeasement_bop
+				value = 0.05
+			}
+		}
+		ai_will_do = {
+			base = 100
+			modifier = {
+				factor = 0
+				has_equipment = { convoy < 35 }
+			}
+			modifier = {
+				factor = 0
+				power_balance_value = { id = ms98_spr_us_appeasement_bop value > 0.85 }
+			}
+		}
+	}
+
+	ms98_spr_bop_rush_nato_ships = {
+		icon = GFX_decision_generic_naval
+		allowed = { original_tag = SPR }
+		visible = {
+			has_power_balance = { id = ms98_spr_us_appeasement_bop }
+			has_completed_focus = SPR_ms98_w10_aid_nato_convoys
+			NOT = { has_country_flag = ms98_spr_us_patience_exhausted_fired }
+		}
+		available = {
+			is_in_faction_with = USA
+		}
+		cost = 0
+		days_remove = 90
+		days_re_enable = 30
+		modifier = {
+			industrial_capacity_dockyard = -0.35
+		}
+		complete_effect = {
+			add_political_power = 50
+		}
+		remove_effect = {
+			add_power_balance_value = {
+				id = ms98_spr_us_appeasement_bop
+				value = 0.10
+			}
+		}
+		ai_will_do = {
+			base = 135
+			modifier = {
+				factor = 3
+				power_balance_value = { id = ms98_spr_us_appeasement_bop value < 0.25 }
+			}
+			modifier = {
+				factor = 0
+				power_balance_value = { id = ms98_spr_us_appeasement_bop value > 0.85 }
+			}
+		}
+	}
+
+	# ==========================================================================
+	# V11 决议 1-2：公开承诺不会恢复强制征兵 / 为本国生产日用品
+	# ==========================================================================
+	ms98_spr_bop_pledge_no_conscription = {
+		icon = GFX_decision_generic_political_rally
+		allowed = { original_tag = SPR }
+		visible = {
+			has_power_balance = { id = ms98_spr_us_appeasement_bop }
+			has_completed_focus = SPR_ms98_w11_mediate_domestic_conflict
+			NOT = { has_country_flag = ms98_spr_us_patience_exhausted_fired }
+		}
+		fire_only_once = yes
+		complete_effect = {
+			set_country_flag = ms98_spr_no_conscription_pledge
+			add_ideas = volunteer_only
+			custom_effect_tooltip = ms98_spr_conscription_locked_tt
+			add_war_support = 0.10
+			add_stability = 0.10
+			add_power_balance_value = {
+				id = ms98_spr_us_appeasement_bop
+				value = -0.15
+			}
+		}
+		ai_will_do = {
+			base = 0
+		}
+	}
+
+	ms98_spr_bop_domestic_daily_goods = {
+		icon = GFX_decision_generic_industry
+		allowed = { original_tag = SPR }
+		visible = {
+			has_power_balance = { id = ms98_spr_us_appeasement_bop }
+			has_completed_focus = SPR_ms98_w11_mediate_domestic_conflict
+			NOT = { has_country_flag = ms98_spr_us_patience_exhausted_fired }
+		}
+		custom_cost_trigger = {
+			if = {
+				limit = {
+					is_power_balance_in_range = {
+						id = ms98_spr_us_appeasement_bop
+						range = ms98_spr_bop_us_furious
+					}
+				}
+				has_political_power > 99
+			}
+			else = {
+				has_political_power > 49
+			}
+		}
+		custom_cost_text = ms98_spr_bop_cost_50pp_ct
+		days_remove = 90
+		modifier = {
+			consumer_goods_factor = 0.10
+		}
+		complete_effect = {
+			hidden_effect = {
+				if = {
+					limit = {
+						is_power_balance_in_range = {
+							id = ms98_spr_us_appeasement_bop
+							range = ms98_spr_bop_us_furious
+						}
+					}
+					add_political_power = -100
+				}
+				else = {
+					add_political_power = -50
+				}
+			}
+		}
+		remove_effect = {
+			add_stability = 0.05
+			add_power_balance_value = {
+				id = ms98_spr_us_appeasement_bop
+				value = -0.05
+			}
+		}
+		ai_will_do = {
+			base = 0
+			modifier = {
+				add = 20
+				has_stability < 0.25
+				power_balance_value = { id = ms98_spr_us_appeasement_bop value > 0.35 }
+			}
+		}
+	}
+
+	# ==========================================================================
+	# V12 决议：扩招国民警卫队（15cp 15pp 7500人力，怒火双倍cp/pp，点下左移10%，45天，
+	# 结束后稳定度+10% 并联动镇压分离主义系统）
+	# ==========================================================================
+	ms98_spr_bop_expand_guardia_civil = {
+		icon = GFX_decision_generic_police_action
+		allowed = { original_tag = SPR }
+		visible = {
+			has_power_balance = { id = ms98_spr_us_appeasement_bop }
+			has_completed_focus = SPR_ms98_w12_maintain_public_order
+			NOT = { has_country_flag = ms98_spr_us_patience_exhausted_fired }
+		}
+		available = {
+			has_manpower > 7499
+		}
+		custom_cost_trigger = {
+			if = {
+				limit = {
+					is_power_balance_in_range = {
+						id = ms98_spr_us_appeasement_bop
+						range = ms98_spr_bop_us_furious
+					}
+				}
+				command_power > 29
+				has_political_power > 29
+			}
+			else = {
+				command_power > 14
+				has_political_power > 14
+			}
+		}
+		custom_cost_text = ms98_spr_bop_cost_guardia_ct
+		days_remove = 45
+		complete_effect = {
+			hidden_effect = {
+				if = {
+					limit = {
+						is_power_balance_in_range = {
+							id = ms98_spr_us_appeasement_bop
+							range = ms98_spr_bop_us_furious
+						}
+					}
+					add_command_power = -30
+					add_political_power = -30
+				}
+				else = {
+					add_command_power = -15
+					add_political_power = -15
+				}
+			}
+			add_manpower = -7500
+			add_power_balance_value = {
+				id = ms98_spr_us_appeasement_bop
+				value = -0.10
+			}
+		}
+		remove_effect = {
+			add_stability = 0.10
+			set_country_flag = ms98_spr_guardia_civil_boosted
+			add_to_variable = { var = ms98_spr_autonomy_tension value = -10 }
+			ms98_spr_cw_clamp_tension = yes
+			custom_effect_tooltip = ms98_spr_expand_guardia_civil_link_tt
+		}
+		ai_will_do = {
+			base = 0
+			modifier = {
+				add = 25
+				has_stability < 0.35
+				power_balance_value = { id = ms98_spr_us_appeasement_bop value > 0.40 }
+			}
+		}
+	}
+
+	# ==========================================================================
+	# V13 决议：加强空军出动（50cp怒火100cp，点下右移5%，30天：对地攻击效率+25%，夺取制空效率+10%）
+	# ==========================================================================
+	ms98_spr_bop_boost_air_sorties = {
+		icon = GFX_decision_generic_air
+		allowed = { original_tag = SPR }
+		visible = {
+			has_power_balance = { id = ms98_spr_us_appeasement_bop }
+			has_completed_focus = SPR_ms98_w13_send_air_force
+			NOT = { has_country_flag = ms98_spr_us_patience_exhausted_fired }
+		}
+		available = {
+			is_in_faction_with = USA
+		}
+		custom_cost_trigger = {
+			if = {
+				limit = {
+					is_power_balance_in_range = {
+						id = ms98_spr_us_appeasement_bop
+						range = ms98_spr_bop_us_furious
+					}
+				}
+				command_power > 99
+			}
+			else = {
+				command_power > 49
+			}
+		}
+		custom_cost_text = ms98_spr_bop_cost_50cp_ct
+		days_remove = 30
+		modifier = {
+			air_cas_efficiency = 0.25
+			air_superiority_efficiency = 0.10
+		}
+		complete_effect = {
+			hidden_effect = {
+				if = {
+					limit = {
+						is_power_balance_in_range = {
+							id = ms98_spr_us_appeasement_bop
+							range = ms98_spr_bop_us_furious
+						}
+					}
+					add_command_power = -100
+				}
+				else = {
+					add_command_power = -50
+				}
+			}
+			add_power_balance_value = {
+				id = ms98_spr_us_appeasement_bop
+				value = 0.05
+			}
+		}
+		ai_will_do = {
+			base = 125
+			modifier = {
+				factor = 3
+				power_balance_value = { id = ms98_spr_us_appeasement_bop value < 0.25 }
+			}
+			modifier = {
+				factor = 0
+				power_balance_value = { id = ms98_spr_us_appeasement_bop value > 0.85 }
+			}
+		}
+	}
+}
+
+ms98_spr_war2_separatist_category = {
+	# V1 周期惩罚：持有“准备不充分的战争”期间，每180天移除一座民用工厂
+	ms98_spr_unprepared_war_civ_loss_mission = {
+		icon = GFX_decision_generic_industry
+		allowed = { original_tag = SPR }
+		activation = {
+			has_idea = ms98_spr_unprepared_war_idea
+		}
+		available = {
+			NOT = { has_idea = ms98_spr_unprepared_war_idea }
+		}
+		cancel_trigger = {
+			NOT = { has_idea = ms98_spr_unprepared_war_idea }
+		}
+		selectable_mission = no
+		is_good = no
+		days_mission_timeout = 180
+		timeout_effect = {
+			if = {
+				limit = {
+					any_owned_state = {
+						industrial_complex > 0
+					}
+				}
+				random_owned_state = {
+					limit = { industrial_complex > 0 }
+					remove_building = {
+						type = industrial_complex
+						level = 1
+					}
+				}
+			}
+		}
+	}
+
+	# V4 地图打击决议：清剿分离主义叛乱网络（标准版 30天）
+	ms98_spr_war2_suppress_separatists = {
+		icon = GFX_decision_generic_police_action
+		allowed = { original_tag = SPR }
+		state_target = yes
+		target_array = owned_states
+		target_trigger = {
+			FROM = {
+				has_dynamic_modifier = { modifier = ms98_spr_separatist_rebels_dm }
+			}
+		}
+		visible = {
+			has_country_flag = ms98_spr_separatist_crackdown_unlocked
+			NOT = { has_country_flag = ms98_spr_guardia_civil_boosted }
+		}
+		available = {
+			FROM = {
+				is_owned_by = SPR
+				has_dynamic_modifier = { modifier = ms98_spr_separatist_rebels_dm }
+			}
+		}
+		on_map_mode = map_and_decisions_view
+		cost = 25
+		days_remove = 30
+		cancel_trigger = {
+			FROM = {
+				NOT = { has_dynamic_modifier = { modifier = ms98_spr_separatist_rebels_dm } }
+			}
+		}
+		remove_effect = {
+			FROM = {
+				remove_dynamic_modifier = { modifier = ms98_spr_separatist_rebels_dm }
+			}
+			hidden_effect = {
+				ms98_spr_recount_separatists = yes
+			}
+		}
+		ai_will_do = {
+			factor = 45
+		}
+	}
+
+	# V4+V12 联动强化版：扩招国民警卫队后打击时间减半（15天）
+	ms98_spr_war2_suppress_separatists_fast = {
+		icon = GFX_decision_generic_police_action
+		allowed = { original_tag = SPR }
+		state_target = yes
+		target_array = owned_states
+		target_trigger = {
+			FROM = {
+				has_dynamic_modifier = { modifier = ms98_spr_separatist_rebels_dm }
+			}
+		}
+		visible = {
+			has_country_flag = ms98_spr_separatist_crackdown_unlocked
+			has_country_flag = ms98_spr_guardia_civil_boosted
+		}
+		available = {
+			FROM = {
+				is_owned_by = SPR
+				has_dynamic_modifier = { modifier = ms98_spr_separatist_rebels_dm }
+			}
+		}
+		on_map_mode = map_and_decisions_view
+		cost = 25
+		days_remove = 15
+		cancel_trigger = {
+			FROM = {
+				NOT = { has_dynamic_modifier = { modifier = ms98_spr_separatist_rebels_dm } }
+			}
+		}
+		remove_effect = {
+			FROM = {
+				remove_dynamic_modifier = { modifier = ms98_spr_separatist_rebels_dm }
+			}
+			hidden_effect = {
+				ms98_spr_recount_separatists = yes
+			}
+		}
+		ai_will_do = {
+			factor = 60
+		}
+	}
+}

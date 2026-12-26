@@ -236,42 +236,65 @@ PixelShader =
 			float vAllSame;
 			float4 IndexU;
 			float4 IndexV;
-			calculate_map_tex_index( tex2D( TerrainIDMap, Input.uv + vOffsets.xy ), IndexU, IndexV, vAllSame );
+			float2 ms98Tile = Input.uv2 * TERRAIN_TILE_FREQ;
+			ms98Tile.x *= MAP_SIZE_X/MAP_SIZE_Y;
+			float2 ms98IdUV = Input.uv;
+		#ifndef LOW_END_GFX
+			float2 ms98P = ms98Tile * 16.0f;
+			ms98IdUV += 0.50f * float2( 0.6f * sin( ms98P.x * 2.9f + 1.7f * sin( ms98P.y * 1.7f ) ) + 0.4f * sin( ms98P.y * 5.3f + ms98P.x * 1.3f ),
+				-0.6f * sin( ms98P.y * 3.1f + 1.9f * sin( ms98P.x * 1.9f ) ) - 0.4f * sin( ms98P.x * 4.7f - ms98P.y * 1.1f ) ) / float2( MAP_SIZE_X, MAP_SIZE_Y );
+		#endif
+			calculate_map_tex_index( tex2D( TerrainIDMap, ms98IdUV + vOffsets.xy ), IndexU, IndexV, vAllSame );
 						
 			float2 vTileRepeat = Input.uv2 * TERRAIN_TILE_FREQ;
 			vTileRepeat.x *= MAP_SIZE_X/MAP_SIZE_Y;
 			
 			float lod = clamp( mipmapLevel( vTileRepeat ) - 0.5f, 0.0f, 6.0f );
 			float vMipTexels = pow( 2.0f, ATLAS_TEXEL_POW2_EXPONENT - lod );
+			float2 ms98Off = float2( 0.0f, 0.0f );
+		#ifndef NO_SHADER_TEXTURE_LOD
+		#ifndef LOW_END_GFX
+			float ms98K = 4.0f + 2.0f * sin( ms98Tile.x * 0.63f + 1.3f * sin( ms98Tile.y * 0.41f ) ) + 2.0f * sin( ms98Tile.y * 0.71f + 1.7f * sin( ms98Tile.x * 0.33f + 2.0f ) );
+			float ms98L = floor( ms98K );
+			float ms98F = ms98K - ms98L;
+			float ms98Pick = step( 0.5f, ms98F );
+			float ms98A = ms98L + ms98Pick;
+			float ms98B = ms98L + 1.0f - ms98Pick;
+			ms98Off = float2( sin( 3.0f * ms98A + 1.0f ), sin( 7.0f * ms98A + 2.0f ) );
+			float2 ms98Off2 = float2( sin( 3.0f * ms98B + 1.0f ), sin( 7.0f * ms98B + 2.0f ) );
+			float ms98W = saturate( ( 0.5f - abs( ms98F - 0.5f ) - 0.35f ) / 0.30f );
+			ms98W = ms98W * ms98W * ( 3.0f - 2.0f * ms98W );
+		#endif
+		#endif //NO_SHADER_TEXTURE_LOD
 					
 		#ifdef LOW_END_GFX
 			float3 normal = float3( 0, 1, 0 );
 		#else
 			float3 normal = normalize( tex2D( HeightNormal, Input.uv2 ).rbg - 0.5f );
 		#endif
-			float4 diffuse = tex2Dlod( TerrainDiffuse, sample_terrain( IndexU.w, IndexV.w, vTileRepeat, vMipTexels, lod ) ).rgba;
+			float4 diffuse = tex2Dlod( TerrainDiffuse, sample_terrain( IndexU.w, IndexV.w, vTileRepeat + ms98Off, vMipTexels, lod ) ).rgba;
 			float vGlossiness = diffuse.a;
 									
 		#ifdef NO_SHADER_TEXTURE_LOD
 			float3 terrain_normal = float3( 0,1,0 );
 		#else	
 			float3 terrain_normal;
-			float4 terrain_normalRaw = tex2Dlod( TerrainNormal, sample_terrain( IndexU.w, IndexV.w, vTileRepeat, vMipTexels, lod ) );
+			float4 terrain_normalRaw = tex2Dlod( TerrainNormal, sample_terrain( IndexU.w, IndexV.w, vTileRepeat + ms98Off, vMipTexels, lod ) );
 		#endif //NO_SHADER_TEXTURE_LOD
 			
 			if ( vAllSame < 1.0f )
 			{
-				float4 ColorRD = tex2Dlod( TerrainDiffuse, sample_terrain( IndexU.x, IndexV.x, vTileRepeat, vMipTexels, lod ) ).rgba;
-				float4 ColorLU = tex2Dlod( TerrainDiffuse, sample_terrain( IndexU.y, IndexV.y, vTileRepeat, vMipTexels, lod ) ).rgba;
-				float4 ColorRU = tex2Dlod( TerrainDiffuse, sample_terrain( IndexU.z, IndexV.z, vTileRepeat, vMipTexels, lod ) ).rgba;
+				float4 ColorRD = tex2Dlod( TerrainDiffuse, sample_terrain( IndexU.x, IndexV.x, vTileRepeat + ms98Off, vMipTexels, lod ) ).rgba;
+				float4 ColorLU = tex2Dlod( TerrainDiffuse, sample_terrain( IndexU.y, IndexV.y, vTileRepeat + ms98Off, vMipTexels, lod ) ).rgba;
+				float4 ColorRU = tex2Dlod( TerrainDiffuse, sample_terrain( IndexU.z, IndexV.z, vTileRepeat + ms98Off, vMipTexels, lod ) ).rgba;
 		
 		#ifndef NO_SHADER_TEXTURE_LOD	
-				float4 terrain_normalRD = tex2Dlod( TerrainNormal, sample_terrain( IndexU.x, IndexV.x, vTileRepeat, vMipTexels, lod ) );
-				float4 terrain_normalLU = tex2Dlod( TerrainNormal, sample_terrain( IndexU.y, IndexV.y, vTileRepeat, vMipTexels, lod ) );
-				float4 terrain_normalRU = tex2Dlod( TerrainNormal, sample_terrain( IndexU.z, IndexV.z, vTileRepeat, vMipTexels, lod ) );
+				float4 terrain_normalRD = tex2Dlod( TerrainNormal, sample_terrain( IndexU.x, IndexV.x, vTileRepeat + ms98Off, vMipTexels, lod ) );
+				float4 terrain_normalLU = tex2Dlod( TerrainNormal, sample_terrain( IndexU.y, IndexV.y, vTileRepeat + ms98Off, vMipTexels, lod ) );
+				float4 terrain_normalRU = tex2Dlod( TerrainNormal, sample_terrain( IndexU.z, IndexV.z, vTileRepeat + ms98Off, vMipTexels, lod ) );
 		#endif //NO_SHADER_TEXTURE_LOD
 		
-				float2 vFrac = frac( float2( Input.uv.x * MAP_SIZE_X - 0.5f, Input.uv.y * MAP_SIZE_Y - 0.5f ) );
+				float2 vFrac = frac( float2( ms98IdUV.x * MAP_SIZE_X - 0.5f, ms98IdUV.y * MAP_SIZE_Y - 0.5f ) );
 		
 				diffuse = lerp( 
 					lerp( ColorRU, ColorLU, vFrac.x ),
@@ -285,7 +308,28 @@ PixelShader =
 						vFrac.y );
 		#endif //NO_SHADER_TEXTURE_LOD
 			}
-			
+
+		#ifndef NO_SHADER_TEXTURE_LOD
+		#ifndef LOW_END_GFX
+			if ( ms98W > 0.0f )
+			{
+				float4 ms98D = tex2Dlod( TerrainDiffuse, sample_terrain( IndexU.w, IndexV.w, vTileRepeat + ms98Off2, vMipTexels, lod ) );
+				float4 ms98N = tex2Dlod( TerrainNormal, sample_terrain( IndexU.w, IndexV.w, vTileRepeat + ms98Off2, vMipTexels, lod ) );
+				if ( vAllSame < 1.0f )
+				{
+					float2 ms98Fr = frac( float2( ms98IdUV.x * MAP_SIZE_X - 0.5f, ms98IdUV.y * MAP_SIZE_Y - 0.5f ) );
+					ms98D = lerp( lerp( tex2Dlod( TerrainDiffuse, sample_terrain( IndexU.z, IndexV.z, vTileRepeat + ms98Off2, vMipTexels, lod ) ), tex2Dlod( TerrainDiffuse, sample_terrain( IndexU.y, IndexV.y, vTileRepeat + ms98Off2, vMipTexels, lod ) ), ms98Fr.x ),
+						lerp( tex2Dlod( TerrainDiffuse, sample_terrain( IndexU.x, IndexV.x, vTileRepeat + ms98Off2, vMipTexels, lod ) ), ms98D, ms98Fr.x ), ms98Fr.y );
+					ms98N = lerp( lerp( tex2Dlod( TerrainNormal, sample_terrain( IndexU.z, IndexV.z, vTileRepeat + ms98Off2, vMipTexels, lod ) ), tex2Dlod( TerrainNormal, sample_terrain( IndexU.y, IndexV.y, vTileRepeat + ms98Off2, vMipTexels, lod ) ), ms98Fr.x ),
+						lerp( tex2Dlod( TerrainNormal, sample_terrain( IndexU.x, IndexV.x, vTileRepeat + ms98Off2, vMipTexels, lod ) ), ms98N, ms98Fr.x ), ms98Fr.y );
+				}
+				diffuse = lerp( diffuse, ms98D, ms98W );
+				terrain_normalRaw = lerp( terrain_normalRaw, ms98N, ms98W );
+				vGlossiness = diffuse.a;
+			}
+		#endif
+		#endif //NO_SHADER_TEXTURE_LOD
+
 		#ifndef NO_SHADER_TEXTURE_LOD
 			terrain_normal =  terrain_normalRaw.rbg - 0.5f; //UnpackRRxGNormal(terrain_normalRaw).rgb;
 			//return float4(terrain_normal.rgb, 1.0f);
@@ -322,7 +366,7 @@ PixelShader =
 							
 			// MS98 map look: grey-brown ground with a relief lit from the upper left
 			float ms98Luma = dot( diffuse.rgb, LUMINANCE_VECTOR );
-			diffuse.rgb = lerp( diffuse.rgb, float3( ms98Luma, ms98Luma, ms98Luma ), 0.550f ) * float3( 1.0500f, 1.0000f, 0.9500f );
+			diffuse.rgb = lerp( diffuse.rgb, float3( ms98Luma, ms98Luma, ms98Luma ), 0.450f ) * float3( 1.0500f, 1.0000f, 0.9500f );
 			float ms98Slope = dot( normal.xz, float2( -0.75f, 0.65f ) );
 			ms98Slope = max( ms98Slope, 0.0f ) + 0.500f * min( ms98Slope, 0.0f );
 			diffuse.rgb *= clamp( 1.0f + 1.900f * ms98Slope, 0.66f, 1.70f );

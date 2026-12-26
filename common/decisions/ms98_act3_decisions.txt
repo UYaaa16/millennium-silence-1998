@@ -54,43 +54,6 @@ political_actions = {
 		}
 	}
 
-	ms98_act3_interwar_secret_cache = {
-		icon = GFX_decision_generic_army_support
-
-		visible = {
-			tag = PRC
-			has_global_flag = ms98_interwar_active
-			OR = {
-				has_country_flag = ms98_route_d1
-				has_country_flag = ms98_route_d2
-			}
-		}
-
-		available = {
-			command_power > 24
-		}
-
-		cost = 0
-		days_re_enable = 60
-
-		complete_effect = {
-			add_command_power = -25
-			add_equipment_to_stockpile = { type = infantry_equipment amount = 3000 }
-			add_equipment_to_stockpile = { type = artillery_equipment amount = 250 }
-			if = {
-				limit = { has_dlc = "No Step Back" }
-				add_equipment_to_stockpile = { type = medium_tank_chassis_1 variant_name = "ZTZ-88B主战坦克" amount = 120 producer = PRC }
-			}
-			else = {
-				add_equipment_to_stockpile = { type = medium_tank_equipment_1 amount = 120 producer = PRC }
-			}
-		}
-
-		ai_will_do = {
-			factor = 60
-		}
-	}
-
 	ms98_act3_interwar_woo_russia = {
 		icon = GFX_decision_generic_nationalism
 

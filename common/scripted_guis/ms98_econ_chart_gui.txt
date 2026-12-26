@@ -9,8 +9,9 @@ scripted_gui = {
 
 		visible = {
 			has_country_flag = ms98_ec_ready
+			has_country_flag = ms98_ec_charts_open
 			NOT = { has_country_flag = ms98_econ_panel_hidden }
-			NOT = { has_country_flag = ms98_ec_charts_hidden }
+			NOT = { has_country_flag = ms98_ec_charts_right }
 		}
 
 		effects = {
@@ -24,6 +25,454 @@ scripted_gui = {
 			}
 			ms98_ec_mode3_btn_click = {
 				set_variable = { ms98_ec_mode = 3 }
+				ms98_ec_touch = yes
+			}
+			ms98_ec_dock_btn_click = {
+				set_country_flag = ms98_ec_charts_right
+				ms98_ec_touch = yes
+			}
+			ms98_ec_close_btn_click = {
+				clr_country_flag = ms98_ec_charts_open
+				ms98_ec_touch = yes
+			}
+		}
+
+		triggers = {
+			ms98_ec_A_edge_visible = { check_variable = { var = ms98_ec_bx value = 0 compare = greater_than_or_equals } }
+			ms98_ec_B_edge_visible = { check_variable = { var = ms98_ec_bx value = 0 compare = greater_than_or_equals } }
+			ms98_ec_C_edge_visible = { check_variable = { var = ms98_ec_cx value = 0 compare = greater_than_or_equals } }
+			ms98_ec_D_edge_visible = { check_variable = { var = ms98_ec_cx value = 0 compare = greater_than_or_equals } }
+			ms98_ec_me_visible = { check_variable = { var = ms98_ec_place value = 8 compare = less_than } }
+		}
+
+		properties = {
+			ms98_ec_mode1_btn = { frame = ms98_ec_m1 }
+			ms98_ec_mode2_btn = { frame = ms98_ec_m2 }
+			ms98_ec_mode3_btn = { frame = ms98_ec_m3 }
+			ms98_ec_Ah_0 = { frame = ms98_ec_A_h^0 }
+			ms98_ec_Ah_1 = { frame = ms98_ec_A_h^1 }
+			ms98_ec_Ah_2 = { frame = ms98_ec_A_h^2 }
+			ms98_ec_Ah_3 = { frame = ms98_ec_A_h^3 }
+			ms98_ec_Ah_4 = { frame = ms98_ec_A_h^4 }
+			ms98_ec_Ah_5 = { frame = ms98_ec_A_h^5 }
+			ms98_ec_Ah_6 = { frame = ms98_ec_A_h^6 }
+			ms98_ec_Ah_7 = { frame = ms98_ec_A_h^7 }
+			ms98_ec_Ah_8 = { frame = ms98_ec_A_h^8 }
+			ms98_ec_Ah_9 = { frame = ms98_ec_A_h^9 }
+			ms98_ec_Ah_10 = { frame = ms98_ec_A_h^10 }
+			ms98_ec_Ah_11 = { frame = ms98_ec_A_h^11 }
+			ms98_ec_Ah_12 = { frame = ms98_ec_A_h^12 }
+			ms98_ec_Ah_13 = { frame = ms98_ec_A_h^13 }
+			ms98_ec_Ah_14 = { frame = ms98_ec_A_h^14 }
+			ms98_ec_Ah_15 = { frame = ms98_ec_A_h^15 }
+			ms98_ec_Ah_16 = { frame = ms98_ec_A_h^16 }
+			ms98_ec_Ah_17 = { frame = ms98_ec_A_h^17 }
+			ms98_ec_Ah_18 = { frame = ms98_ec_A_h^18 }
+			ms98_ec_Ah_19 = { frame = ms98_ec_A_h^19 }
+			ms98_ec_Ah_20 = { frame = ms98_ec_A_h^20 }
+			ms98_ec_Ah_21 = { frame = ms98_ec_A_h^21 }
+			ms98_ec_Ah_22 = { frame = ms98_ec_A_h^22 }
+			ms98_ec_Ah_23 = { frame = ms98_ec_A_h^23 }
+			ms98_ec_Ah_24 = { frame = ms98_ec_A_h^24 }
+			ms98_ec_Ah_25 = { frame = ms98_ec_A_h^25 }
+			ms98_ec_Ah_26 = { frame = ms98_ec_A_h^26 }
+			ms98_ec_Ah_27 = { frame = ms98_ec_A_h^27 }
+			ms98_ec_Ah_28 = { frame = ms98_ec_A_h^28 }
+			ms98_ec_Ah_29 = { frame = ms98_ec_A_h^29 }
+			ms98_ec_Ah_30 = { frame = ms98_ec_A_h^30 }
+			ms98_ec_Ah_31 = { frame = ms98_ec_A_h^31 }
+			ms98_ec_Ah_32 = { frame = ms98_ec_A_h^32 }
+			ms98_ec_Ah_33 = { frame = ms98_ec_A_h^33 }
+			ms98_ec_Ah_34 = { frame = ms98_ec_A_h^34 }
+			ms98_ec_Ah_35 = { frame = ms98_ec_A_h^35 }
+			ms98_ec_A_0 = { y = ms98_ec_A_y^0 frame = ms98_ec_A_f^0 }
+			ms98_ec_A_1 = { y = ms98_ec_A_y^1 frame = ms98_ec_A_f^1 }
+			ms98_ec_A_2 = { y = ms98_ec_A_y^2 frame = ms98_ec_A_f^2 }
+			ms98_ec_A_3 = { y = ms98_ec_A_y^3 frame = ms98_ec_A_f^3 }
+			ms98_ec_A_4 = { y = ms98_ec_A_y^4 frame = ms98_ec_A_f^4 }
+			ms98_ec_A_5 = { y = ms98_ec_A_y^5 frame = ms98_ec_A_f^5 }
+			ms98_ec_A_6 = { y = ms98_ec_A_y^6 frame = ms98_ec_A_f^6 }
+			ms98_ec_A_7 = { y = ms98_ec_A_y^7 frame = ms98_ec_A_f^7 }
+			ms98_ec_A_8 = { y = ms98_ec_A_y^8 frame = ms98_ec_A_f^8 }
+			ms98_ec_A_9 = { y = ms98_ec_A_y^9 frame = ms98_ec_A_f^9 }
+			ms98_ec_A_10 = { y = ms98_ec_A_y^10 frame = ms98_ec_A_f^10 }
+			ms98_ec_A_11 = { y = ms98_ec_A_y^11 frame = ms98_ec_A_f^11 }
+			ms98_ec_A_12 = { y = ms98_ec_A_y^12 frame = ms98_ec_A_f^12 }
+			ms98_ec_A_13 = { y = ms98_ec_A_y^13 frame = ms98_ec_A_f^13 }
+			ms98_ec_A_14 = { y = ms98_ec_A_y^14 frame = ms98_ec_A_f^14 }
+			ms98_ec_A_15 = { y = ms98_ec_A_y^15 frame = ms98_ec_A_f^15 }
+			ms98_ec_A_16 = { y = ms98_ec_A_y^16 frame = ms98_ec_A_f^16 }
+			ms98_ec_A_17 = { y = ms98_ec_A_y^17 frame = ms98_ec_A_f^17 }
+			ms98_ec_A_18 = { y = ms98_ec_A_y^18 frame = ms98_ec_A_f^18 }
+			ms98_ec_A_19 = { y = ms98_ec_A_y^19 frame = ms98_ec_A_f^19 }
+			ms98_ec_A_20 = { y = ms98_ec_A_y^20 frame = ms98_ec_A_f^20 }
+			ms98_ec_A_21 = { y = ms98_ec_A_y^21 frame = ms98_ec_A_f^21 }
+			ms98_ec_A_22 = { y = ms98_ec_A_y^22 frame = ms98_ec_A_f^22 }
+			ms98_ec_A_23 = { y = ms98_ec_A_y^23 frame = ms98_ec_A_f^23 }
+			ms98_ec_A_24 = { y = ms98_ec_A_y^24 frame = ms98_ec_A_f^24 }
+			ms98_ec_A_25 = { y = ms98_ec_A_y^25 frame = ms98_ec_A_f^25 }
+			ms98_ec_A_26 = { y = ms98_ec_A_y^26 frame = ms98_ec_A_f^26 }
+			ms98_ec_A_27 = { y = ms98_ec_A_y^27 frame = ms98_ec_A_f^27 }
+			ms98_ec_A_28 = { y = ms98_ec_A_y^28 frame = ms98_ec_A_f^28 }
+			ms98_ec_A_29 = { y = ms98_ec_A_y^29 frame = ms98_ec_A_f^29 }
+			ms98_ec_A_30 = { y = ms98_ec_A_y^30 frame = ms98_ec_A_f^30 }
+			ms98_ec_A_31 = { y = ms98_ec_A_y^31 frame = ms98_ec_A_f^31 }
+			ms98_ec_A_32 = { y = ms98_ec_A_y^32 frame = ms98_ec_A_f^32 }
+			ms98_ec_A_33 = { y = ms98_ec_A_y^33 frame = ms98_ec_A_f^33 }
+			ms98_ec_A_34 = { y = ms98_ec_A_y^34 frame = ms98_ec_A_f^34 }
+			ms98_ec_A_35 = { y = ms98_ec_A_y^35 frame = ms98_ec_A_f^35 }
+			ms98_ec_A_dot = { y = ms98_ec_A_d }
+			ms98_ec_A_edge = { x = ms98_ec_bx }
+			ms98_ec_Bn_0 = { frame = ms98_ec_B_n^0 }
+			ms98_ec_Bn_1 = { frame = ms98_ec_B_n^1 }
+			ms98_ec_Bn_2 = { frame = ms98_ec_B_n^2 }
+			ms98_ec_Bn_3 = { frame = ms98_ec_B_n^3 }
+			ms98_ec_Bn_4 = { frame = ms98_ec_B_n^4 }
+			ms98_ec_Bn_5 = { frame = ms98_ec_B_n^5 }
+			ms98_ec_Bn_6 = { frame = ms98_ec_B_n^6 }
+			ms98_ec_Bn_7 = { frame = ms98_ec_B_n^7 }
+			ms98_ec_Bn_8 = { frame = ms98_ec_B_n^8 }
+			ms98_ec_Bn_9 = { frame = ms98_ec_B_n^9 }
+			ms98_ec_Bn_10 = { frame = ms98_ec_B_n^10 }
+			ms98_ec_Bn_11 = { frame = ms98_ec_B_n^11 }
+			ms98_ec_Bn_12 = { frame = ms98_ec_B_n^12 }
+			ms98_ec_Bn_13 = { frame = ms98_ec_B_n^13 }
+			ms98_ec_Bn_14 = { frame = ms98_ec_B_n^14 }
+			ms98_ec_Bn_15 = { frame = ms98_ec_B_n^15 }
+			ms98_ec_Bn_16 = { frame = ms98_ec_B_n^16 }
+			ms98_ec_Bn_17 = { frame = ms98_ec_B_n^17 }
+			ms98_ec_Bn_18 = { frame = ms98_ec_B_n^18 }
+			ms98_ec_Bn_19 = { frame = ms98_ec_B_n^19 }
+			ms98_ec_Bn_20 = { frame = ms98_ec_B_n^20 }
+			ms98_ec_Bn_21 = { frame = ms98_ec_B_n^21 }
+			ms98_ec_Bn_22 = { frame = ms98_ec_B_n^22 }
+			ms98_ec_Bn_23 = { frame = ms98_ec_B_n^23 }
+			ms98_ec_Bn_24 = { frame = ms98_ec_B_n^24 }
+			ms98_ec_Bn_25 = { frame = ms98_ec_B_n^25 }
+			ms98_ec_Bn_26 = { frame = ms98_ec_B_n^26 }
+			ms98_ec_Bn_27 = { frame = ms98_ec_B_n^27 }
+			ms98_ec_Bn_28 = { frame = ms98_ec_B_n^28 }
+			ms98_ec_Bn_29 = { frame = ms98_ec_B_n^29 }
+			ms98_ec_Bn_30 = { frame = ms98_ec_B_n^30 }
+			ms98_ec_Bn_31 = { frame = ms98_ec_B_n^31 }
+			ms98_ec_Bn_32 = { frame = ms98_ec_B_n^32 }
+			ms98_ec_Bn_33 = { frame = ms98_ec_B_n^33 }
+			ms98_ec_Bn_34 = { frame = ms98_ec_B_n^34 }
+			ms98_ec_Bn_35 = { frame = ms98_ec_B_n^35 }
+			ms98_ec_Bi_0 = { y = ms98_ec_Bi_y^0 frame = ms98_ec_Bi_f^0 }
+			ms98_ec_Bi_1 = { y = ms98_ec_Bi_y^1 frame = ms98_ec_Bi_f^1 }
+			ms98_ec_Bi_2 = { y = ms98_ec_Bi_y^2 frame = ms98_ec_Bi_f^2 }
+			ms98_ec_Bi_3 = { y = ms98_ec_Bi_y^3 frame = ms98_ec_Bi_f^3 }
+			ms98_ec_Bi_4 = { y = ms98_ec_Bi_y^4 frame = ms98_ec_Bi_f^4 }
+			ms98_ec_Bi_5 = { y = ms98_ec_Bi_y^5 frame = ms98_ec_Bi_f^5 }
+			ms98_ec_Bi_6 = { y = ms98_ec_Bi_y^6 frame = ms98_ec_Bi_f^6 }
+			ms98_ec_Bi_7 = { y = ms98_ec_Bi_y^7 frame = ms98_ec_Bi_f^7 }
+			ms98_ec_Bi_8 = { y = ms98_ec_Bi_y^8 frame = ms98_ec_Bi_f^8 }
+			ms98_ec_Bi_9 = { y = ms98_ec_Bi_y^9 frame = ms98_ec_Bi_f^9 }
+			ms98_ec_Bi_10 = { y = ms98_ec_Bi_y^10 frame = ms98_ec_Bi_f^10 }
+			ms98_ec_Bi_11 = { y = ms98_ec_Bi_y^11 frame = ms98_ec_Bi_f^11 }
+			ms98_ec_Bi_12 = { y = ms98_ec_Bi_y^12 frame = ms98_ec_Bi_f^12 }
+			ms98_ec_Bi_13 = { y = ms98_ec_Bi_y^13 frame = ms98_ec_Bi_f^13 }
+			ms98_ec_Bi_14 = { y = ms98_ec_Bi_y^14 frame = ms98_ec_Bi_f^14 }
+			ms98_ec_Bi_15 = { y = ms98_ec_Bi_y^15 frame = ms98_ec_Bi_f^15 }
+			ms98_ec_Bi_16 = { y = ms98_ec_Bi_y^16 frame = ms98_ec_Bi_f^16 }
+			ms98_ec_Bi_17 = { y = ms98_ec_Bi_y^17 frame = ms98_ec_Bi_f^17 }
+			ms98_ec_Bi_18 = { y = ms98_ec_Bi_y^18 frame = ms98_ec_Bi_f^18 }
+			ms98_ec_Bi_19 = { y = ms98_ec_Bi_y^19 frame = ms98_ec_Bi_f^19 }
+			ms98_ec_Bi_20 = { y = ms98_ec_Bi_y^20 frame = ms98_ec_Bi_f^20 }
+			ms98_ec_Bi_21 = { y = ms98_ec_Bi_y^21 frame = ms98_ec_Bi_f^21 }
+			ms98_ec_Bi_22 = { y = ms98_ec_Bi_y^22 frame = ms98_ec_Bi_f^22 }
+			ms98_ec_Bi_23 = { y = ms98_ec_Bi_y^23 frame = ms98_ec_Bi_f^23 }
+			ms98_ec_Bi_24 = { y = ms98_ec_Bi_y^24 frame = ms98_ec_Bi_f^24 }
+			ms98_ec_Bi_25 = { y = ms98_ec_Bi_y^25 frame = ms98_ec_Bi_f^25 }
+			ms98_ec_Bi_26 = { y = ms98_ec_Bi_y^26 frame = ms98_ec_Bi_f^26 }
+			ms98_ec_Bi_27 = { y = ms98_ec_Bi_y^27 frame = ms98_ec_Bi_f^27 }
+			ms98_ec_Bi_28 = { y = ms98_ec_Bi_y^28 frame = ms98_ec_Bi_f^28 }
+			ms98_ec_Bi_29 = { y = ms98_ec_Bi_y^29 frame = ms98_ec_Bi_f^29 }
+			ms98_ec_Bi_30 = { y = ms98_ec_Bi_y^30 frame = ms98_ec_Bi_f^30 }
+			ms98_ec_Bi_31 = { y = ms98_ec_Bi_y^31 frame = ms98_ec_Bi_f^31 }
+			ms98_ec_Bi_32 = { y = ms98_ec_Bi_y^32 frame = ms98_ec_Bi_f^32 }
+			ms98_ec_Bi_33 = { y = ms98_ec_Bi_y^33 frame = ms98_ec_Bi_f^33 }
+			ms98_ec_Bi_34 = { y = ms98_ec_Bi_y^34 frame = ms98_ec_Bi_f^34 }
+			ms98_ec_Bi_35 = { y = ms98_ec_Bi_y^35 frame = ms98_ec_Bi_f^35 }
+			ms98_ec_Bi_dot = { y = ms98_ec_Bi_d }
+			ms98_ec_Be_0 = { y = ms98_ec_Be_y^0 frame = ms98_ec_Be_f^0 }
+			ms98_ec_Be_1 = { y = ms98_ec_Be_y^1 frame = ms98_ec_Be_f^1 }
+			ms98_ec_Be_2 = { y = ms98_ec_Be_y^2 frame = ms98_ec_Be_f^2 }
+			ms98_ec_Be_3 = { y = ms98_ec_Be_y^3 frame = ms98_ec_Be_f^3 }
+			ms98_ec_Be_4 = { y = ms98_ec_Be_y^4 frame = ms98_ec_Be_f^4 }
+			ms98_ec_Be_5 = { y = ms98_ec_Be_y^5 frame = ms98_ec_Be_f^5 }
+			ms98_ec_Be_6 = { y = ms98_ec_Be_y^6 frame = ms98_ec_Be_f^6 }
+			ms98_ec_Be_7 = { y = ms98_ec_Be_y^7 frame = ms98_ec_Be_f^7 }
+			ms98_ec_Be_8 = { y = ms98_ec_Be_y^8 frame = ms98_ec_Be_f^8 }
+			ms98_ec_Be_9 = { y = ms98_ec_Be_y^9 frame = ms98_ec_Be_f^9 }
+			ms98_ec_Be_10 = { y = ms98_ec_Be_y^10 frame = ms98_ec_Be_f^10 }
+			ms98_ec_Be_11 = { y = ms98_ec_Be_y^11 frame = ms98_ec_Be_f^11 }
+			ms98_ec_Be_12 = { y = ms98_ec_Be_y^12 frame = ms98_ec_Be_f^12 }
+			ms98_ec_Be_13 = { y = ms98_ec_Be_y^13 frame = ms98_ec_Be_f^13 }
+			ms98_ec_Be_14 = { y = ms98_ec_Be_y^14 frame = ms98_ec_Be_f^14 }
+			ms98_ec_Be_15 = { y = ms98_ec_Be_y^15 frame = ms98_ec_Be_f^15 }
+			ms98_ec_Be_16 = { y = ms98_ec_Be_y^16 frame = ms98_ec_Be_f^16 }
+			ms98_ec_Be_17 = { y = ms98_ec_Be_y^17 frame = ms98_ec_Be_f^17 }
+			ms98_ec_Be_18 = { y = ms98_ec_Be_y^18 frame = ms98_ec_Be_f^18 }
+			ms98_ec_Be_19 = { y = ms98_ec_Be_y^19 frame = ms98_ec_Be_f^19 }
+			ms98_ec_Be_20 = { y = ms98_ec_Be_y^20 frame = ms98_ec_Be_f^20 }
+			ms98_ec_Be_21 = { y = ms98_ec_Be_y^21 frame = ms98_ec_Be_f^21 }
+			ms98_ec_Be_22 = { y = ms98_ec_Be_y^22 frame = ms98_ec_Be_f^22 }
+			ms98_ec_Be_23 = { y = ms98_ec_Be_y^23 frame = ms98_ec_Be_f^23 }
+			ms98_ec_Be_24 = { y = ms98_ec_Be_y^24 frame = ms98_ec_Be_f^24 }
+			ms98_ec_Be_25 = { y = ms98_ec_Be_y^25 frame = ms98_ec_Be_f^25 }
+			ms98_ec_Be_26 = { y = ms98_ec_Be_y^26 frame = ms98_ec_Be_f^26 }
+			ms98_ec_Be_27 = { y = ms98_ec_Be_y^27 frame = ms98_ec_Be_f^27 }
+			ms98_ec_Be_28 = { y = ms98_ec_Be_y^28 frame = ms98_ec_Be_f^28 }
+			ms98_ec_Be_29 = { y = ms98_ec_Be_y^29 frame = ms98_ec_Be_f^29 }
+			ms98_ec_Be_30 = { y = ms98_ec_Be_y^30 frame = ms98_ec_Be_f^30 }
+			ms98_ec_Be_31 = { y = ms98_ec_Be_y^31 frame = ms98_ec_Be_f^31 }
+			ms98_ec_Be_32 = { y = ms98_ec_Be_y^32 frame = ms98_ec_Be_f^32 }
+			ms98_ec_Be_33 = { y = ms98_ec_Be_y^33 frame = ms98_ec_Be_f^33 }
+			ms98_ec_Be_34 = { y = ms98_ec_Be_y^34 frame = ms98_ec_Be_f^34 }
+			ms98_ec_Be_35 = { y = ms98_ec_Be_y^35 frame = ms98_ec_Be_f^35 }
+			ms98_ec_Be_dot = { y = ms98_ec_Be_d }
+			ms98_ec_B_edge = { x = ms98_ec_bx }
+			ms98_ec_Cdh_0 = { frame = ms98_ec_Cd_h^0 }
+			ms98_ec_Cdh_1 = { frame = ms98_ec_Cd_h^1 }
+			ms98_ec_Cdh_2 = { frame = ms98_ec_Cd_h^2 }
+			ms98_ec_Cdh_3 = { frame = ms98_ec_Cd_h^3 }
+			ms98_ec_Cdh_4 = { frame = ms98_ec_Cd_h^4 }
+			ms98_ec_Cdh_5 = { frame = ms98_ec_Cd_h^5 }
+			ms98_ec_Cdh_6 = { frame = ms98_ec_Cd_h^6 }
+			ms98_ec_Cdh_7 = { frame = ms98_ec_Cd_h^7 }
+			ms98_ec_Cdh_8 = { frame = ms98_ec_Cd_h^8 }
+			ms98_ec_Cdh_9 = { frame = ms98_ec_Cd_h^9 }
+			ms98_ec_Cdh_10 = { frame = ms98_ec_Cd_h^10 }
+			ms98_ec_Cdh_11 = { frame = ms98_ec_Cd_h^11 }
+			ms98_ec_Cdh_12 = { frame = ms98_ec_Cd_h^12 }
+			ms98_ec_Cdh_13 = { frame = ms98_ec_Cd_h^13 }
+			ms98_ec_Cdh_14 = { frame = ms98_ec_Cd_h^14 }
+			ms98_ec_Cdh_15 = { frame = ms98_ec_Cd_h^15 }
+			ms98_ec_Cdh_16 = { frame = ms98_ec_Cd_h^16 }
+			ms98_ec_Cdh_17 = { frame = ms98_ec_Cd_h^17 }
+			ms98_ec_Cdh_18 = { frame = ms98_ec_Cd_h^18 }
+			ms98_ec_Cdh_19 = { frame = ms98_ec_Cd_h^19 }
+			ms98_ec_Cdh_20 = { frame = ms98_ec_Cd_h^20 }
+			ms98_ec_Cdh_21 = { frame = ms98_ec_Cd_h^21 }
+			ms98_ec_Cdh_22 = { frame = ms98_ec_Cd_h^22 }
+			ms98_ec_Cdh_23 = { frame = ms98_ec_Cd_h^23 }
+			ms98_ec_Cdh_24 = { frame = ms98_ec_Cd_h^24 }
+			ms98_ec_Cdh_25 = { frame = ms98_ec_Cd_h^25 }
+			ms98_ec_Cdh_26 = { frame = ms98_ec_Cd_h^26 }
+			ms98_ec_Cdh_27 = { frame = ms98_ec_Cd_h^27 }
+			ms98_ec_Cdh_28 = { frame = ms98_ec_Cd_h^28 }
+			ms98_ec_Cdh_29 = { frame = ms98_ec_Cd_h^29 }
+			ms98_ec_Cdh_30 = { frame = ms98_ec_Cd_h^30 }
+			ms98_ec_Cdh_31 = { frame = ms98_ec_Cd_h^31 }
+			ms98_ec_Cdh_32 = { frame = ms98_ec_Cd_h^32 }
+			ms98_ec_Cdh_33 = { frame = ms98_ec_Cd_h^33 }
+			ms98_ec_Cdh_34 = { frame = ms98_ec_Cd_h^34 }
+			ms98_ec_Cdh_35 = { frame = ms98_ec_Cd_h^35 }
+			ms98_ec_Cd_0 = { y = ms98_ec_Cd_y^0 frame = ms98_ec_Cd_f^0 }
+			ms98_ec_Cd_1 = { y = ms98_ec_Cd_y^1 frame = ms98_ec_Cd_f^1 }
+			ms98_ec_Cd_2 = { y = ms98_ec_Cd_y^2 frame = ms98_ec_Cd_f^2 }
+			ms98_ec_Cd_3 = { y = ms98_ec_Cd_y^3 frame = ms98_ec_Cd_f^3 }
+			ms98_ec_Cd_4 = { y = ms98_ec_Cd_y^4 frame = ms98_ec_Cd_f^4 }
+			ms98_ec_Cd_5 = { y = ms98_ec_Cd_y^5 frame = ms98_ec_Cd_f^5 }
+			ms98_ec_Cd_6 = { y = ms98_ec_Cd_y^6 frame = ms98_ec_Cd_f^6 }
+			ms98_ec_Cd_7 = { y = ms98_ec_Cd_y^7 frame = ms98_ec_Cd_f^7 }
+			ms98_ec_Cd_8 = { y = ms98_ec_Cd_y^8 frame = ms98_ec_Cd_f^8 }
+			ms98_ec_Cd_9 = { y = ms98_ec_Cd_y^9 frame = ms98_ec_Cd_f^9 }
+			ms98_ec_Cd_10 = { y = ms98_ec_Cd_y^10 frame = ms98_ec_Cd_f^10 }
+			ms98_ec_Cd_11 = { y = ms98_ec_Cd_y^11 frame = ms98_ec_Cd_f^11 }
+			ms98_ec_Cd_12 = { y = ms98_ec_Cd_y^12 frame = ms98_ec_Cd_f^12 }
+			ms98_ec_Cd_13 = { y = ms98_ec_Cd_y^13 frame = ms98_ec_Cd_f^13 }
+			ms98_ec_Cd_14 = { y = ms98_ec_Cd_y^14 frame = ms98_ec_Cd_f^14 }
+			ms98_ec_Cd_15 = { y = ms98_ec_Cd_y^15 frame = ms98_ec_Cd_f^15 }
+			ms98_ec_Cd_16 = { y = ms98_ec_Cd_y^16 frame = ms98_ec_Cd_f^16 }
+			ms98_ec_Cd_17 = { y = ms98_ec_Cd_y^17 frame = ms98_ec_Cd_f^17 }
+			ms98_ec_Cd_18 = { y = ms98_ec_Cd_y^18 frame = ms98_ec_Cd_f^18 }
+			ms98_ec_Cd_19 = { y = ms98_ec_Cd_y^19 frame = ms98_ec_Cd_f^19 }
+			ms98_ec_Cd_20 = { y = ms98_ec_Cd_y^20 frame = ms98_ec_Cd_f^20 }
+			ms98_ec_Cd_21 = { y = ms98_ec_Cd_y^21 frame = ms98_ec_Cd_f^21 }
+			ms98_ec_Cd_22 = { y = ms98_ec_Cd_y^22 frame = ms98_ec_Cd_f^22 }
+			ms98_ec_Cd_23 = { y = ms98_ec_Cd_y^23 frame = ms98_ec_Cd_f^23 }
+			ms98_ec_Cd_24 = { y = ms98_ec_Cd_y^24 frame = ms98_ec_Cd_f^24 }
+			ms98_ec_Cd_25 = { y = ms98_ec_Cd_y^25 frame = ms98_ec_Cd_f^25 }
+			ms98_ec_Cd_26 = { y = ms98_ec_Cd_y^26 frame = ms98_ec_Cd_f^26 }
+			ms98_ec_Cd_27 = { y = ms98_ec_Cd_y^27 frame = ms98_ec_Cd_f^27 }
+			ms98_ec_Cd_28 = { y = ms98_ec_Cd_y^28 frame = ms98_ec_Cd_f^28 }
+			ms98_ec_Cd_29 = { y = ms98_ec_Cd_y^29 frame = ms98_ec_Cd_f^29 }
+			ms98_ec_Cd_30 = { y = ms98_ec_Cd_y^30 frame = ms98_ec_Cd_f^30 }
+			ms98_ec_Cd_31 = { y = ms98_ec_Cd_y^31 frame = ms98_ec_Cd_f^31 }
+			ms98_ec_Cd_32 = { y = ms98_ec_Cd_y^32 frame = ms98_ec_Cd_f^32 }
+			ms98_ec_Cd_33 = { y = ms98_ec_Cd_y^33 frame = ms98_ec_Cd_f^33 }
+			ms98_ec_Cd_34 = { y = ms98_ec_Cd_y^34 frame = ms98_ec_Cd_f^34 }
+			ms98_ec_Cd_35 = { y = ms98_ec_Cd_y^35 frame = ms98_ec_Cd_f^35 }
+			ms98_ec_Cd_dot = { y = ms98_ec_Cd_d }
+			ms98_ec_Ct_0 = { y = ms98_ec_Ct_y^0 frame = ms98_ec_Ct_f^0 }
+			ms98_ec_Ct_1 = { y = ms98_ec_Ct_y^1 frame = ms98_ec_Ct_f^1 }
+			ms98_ec_Ct_2 = { y = ms98_ec_Ct_y^2 frame = ms98_ec_Ct_f^2 }
+			ms98_ec_Ct_3 = { y = ms98_ec_Ct_y^3 frame = ms98_ec_Ct_f^3 }
+			ms98_ec_Ct_4 = { y = ms98_ec_Ct_y^4 frame = ms98_ec_Ct_f^4 }
+			ms98_ec_Ct_5 = { y = ms98_ec_Ct_y^5 frame = ms98_ec_Ct_f^5 }
+			ms98_ec_Ct_6 = { y = ms98_ec_Ct_y^6 frame = ms98_ec_Ct_f^6 }
+			ms98_ec_Ct_7 = { y = ms98_ec_Ct_y^7 frame = ms98_ec_Ct_f^7 }
+			ms98_ec_Ct_8 = { y = ms98_ec_Ct_y^8 frame = ms98_ec_Ct_f^8 }
+			ms98_ec_Ct_9 = { y = ms98_ec_Ct_y^9 frame = ms98_ec_Ct_f^9 }
+			ms98_ec_Ct_10 = { y = ms98_ec_Ct_y^10 frame = ms98_ec_Ct_f^10 }
+			ms98_ec_Ct_11 = { y = ms98_ec_Ct_y^11 frame = ms98_ec_Ct_f^11 }
+			ms98_ec_Ct_12 = { y = ms98_ec_Ct_y^12 frame = ms98_ec_Ct_f^12 }
+			ms98_ec_Ct_13 = { y = ms98_ec_Ct_y^13 frame = ms98_ec_Ct_f^13 }
+			ms98_ec_Ct_14 = { y = ms98_ec_Ct_y^14 frame = ms98_ec_Ct_f^14 }
+			ms98_ec_Ct_15 = { y = ms98_ec_Ct_y^15 frame = ms98_ec_Ct_f^15 }
+			ms98_ec_Ct_16 = { y = ms98_ec_Ct_y^16 frame = ms98_ec_Ct_f^16 }
+			ms98_ec_Ct_17 = { y = ms98_ec_Ct_y^17 frame = ms98_ec_Ct_f^17 }
+			ms98_ec_Ct_18 = { y = ms98_ec_Ct_y^18 frame = ms98_ec_Ct_f^18 }
+			ms98_ec_Ct_19 = { y = ms98_ec_Ct_y^19 frame = ms98_ec_Ct_f^19 }
+			ms98_ec_Ct_20 = { y = ms98_ec_Ct_y^20 frame = ms98_ec_Ct_f^20 }
+			ms98_ec_Ct_21 = { y = ms98_ec_Ct_y^21 frame = ms98_ec_Ct_f^21 }
+			ms98_ec_Ct_22 = { y = ms98_ec_Ct_y^22 frame = ms98_ec_Ct_f^22 }
+			ms98_ec_Ct_23 = { y = ms98_ec_Ct_y^23 frame = ms98_ec_Ct_f^23 }
+			ms98_ec_Ct_24 = { y = ms98_ec_Ct_y^24 frame = ms98_ec_Ct_f^24 }
+			ms98_ec_Ct_25 = { y = ms98_ec_Ct_y^25 frame = ms98_ec_Ct_f^25 }
+			ms98_ec_Ct_26 = { y = ms98_ec_Ct_y^26 frame = ms98_ec_Ct_f^26 }
+			ms98_ec_Ct_27 = { y = ms98_ec_Ct_y^27 frame = ms98_ec_Ct_f^27 }
+			ms98_ec_Ct_28 = { y = ms98_ec_Ct_y^28 frame = ms98_ec_Ct_f^28 }
+			ms98_ec_Ct_29 = { y = ms98_ec_Ct_y^29 frame = ms98_ec_Ct_f^29 }
+			ms98_ec_Ct_30 = { y = ms98_ec_Ct_y^30 frame = ms98_ec_Ct_f^30 }
+			ms98_ec_Ct_31 = { y = ms98_ec_Ct_y^31 frame = ms98_ec_Ct_f^31 }
+			ms98_ec_Ct_32 = { y = ms98_ec_Ct_y^32 frame = ms98_ec_Ct_f^32 }
+			ms98_ec_Ct_33 = { y = ms98_ec_Ct_y^33 frame = ms98_ec_Ct_f^33 }
+			ms98_ec_Ct_34 = { y = ms98_ec_Ct_y^34 frame = ms98_ec_Ct_f^34 }
+			ms98_ec_Ct_35 = { y = ms98_ec_Ct_y^35 frame = ms98_ec_Ct_f^35 }
+			ms98_ec_Ct_dot = { y = ms98_ec_Ct_d }
+			ms98_ec_C_edge = { x = ms98_ec_cx }
+			ms98_ec_z60 = { y = ms98_ec_z60y frame = ms98_ec_z60f }
+			ms98_ec_z100 = { y = ms98_ec_z100y frame = ms98_ec_z100f }
+			ms98_ec_z150 = { y = ms98_ec_z150y frame = ms98_ec_z150f }
+			ms98_ec_z300 = { y = ms98_ec_z300y frame = ms98_ec_z300f }
+			ms98_ec_Dh_0 = { frame = ms98_ec_D_h^0 }
+			ms98_ec_Dh_1 = { frame = ms98_ec_D_h^1 }
+			ms98_ec_Dh_2 = { frame = ms98_ec_D_h^2 }
+			ms98_ec_Dh_3 = { frame = ms98_ec_D_h^3 }
+			ms98_ec_Dh_4 = { frame = ms98_ec_D_h^4 }
+			ms98_ec_Dh_5 = { frame = ms98_ec_D_h^5 }
+			ms98_ec_Dh_6 = { frame = ms98_ec_D_h^6 }
+			ms98_ec_Dh_7 = { frame = ms98_ec_D_h^7 }
+			ms98_ec_Dh_8 = { frame = ms98_ec_D_h^8 }
+			ms98_ec_Dh_9 = { frame = ms98_ec_D_h^9 }
+			ms98_ec_Dh_10 = { frame = ms98_ec_D_h^10 }
+			ms98_ec_Dh_11 = { frame = ms98_ec_D_h^11 }
+			ms98_ec_Dh_12 = { frame = ms98_ec_D_h^12 }
+			ms98_ec_Dh_13 = { frame = ms98_ec_D_h^13 }
+			ms98_ec_Dh_14 = { frame = ms98_ec_D_h^14 }
+			ms98_ec_Dh_15 = { frame = ms98_ec_D_h^15 }
+			ms98_ec_Dh_16 = { frame = ms98_ec_D_h^16 }
+			ms98_ec_Dh_17 = { frame = ms98_ec_D_h^17 }
+			ms98_ec_Dh_18 = { frame = ms98_ec_D_h^18 }
+			ms98_ec_Dh_19 = { frame = ms98_ec_D_h^19 }
+			ms98_ec_Dh_20 = { frame = ms98_ec_D_h^20 }
+			ms98_ec_Dh_21 = { frame = ms98_ec_D_h^21 }
+			ms98_ec_Dh_22 = { frame = ms98_ec_D_h^22 }
+			ms98_ec_Dh_23 = { frame = ms98_ec_D_h^23 }
+			ms98_ec_Dh_24 = { frame = ms98_ec_D_h^24 }
+			ms98_ec_Dh_25 = { frame = ms98_ec_D_h^25 }
+			ms98_ec_Dh_26 = { frame = ms98_ec_D_h^26 }
+			ms98_ec_Dh_27 = { frame = ms98_ec_D_h^27 }
+			ms98_ec_Dh_28 = { frame = ms98_ec_D_h^28 }
+			ms98_ec_Dh_29 = { frame = ms98_ec_D_h^29 }
+			ms98_ec_Dh_30 = { frame = ms98_ec_D_h^30 }
+			ms98_ec_Dh_31 = { frame = ms98_ec_D_h^31 }
+			ms98_ec_Dh_32 = { frame = ms98_ec_D_h^32 }
+			ms98_ec_Dh_33 = { frame = ms98_ec_D_h^33 }
+			ms98_ec_Dh_34 = { frame = ms98_ec_D_h^34 }
+			ms98_ec_Dh_35 = { frame = ms98_ec_D_h^35 }
+			ms98_ec_D_0 = { y = ms98_ec_D_y^0 frame = ms98_ec_D_f^0 }
+			ms98_ec_D_1 = { y = ms98_ec_D_y^1 frame = ms98_ec_D_f^1 }
+			ms98_ec_D_2 = { y = ms98_ec_D_y^2 frame = ms98_ec_D_f^2 }
+			ms98_ec_D_3 = { y = ms98_ec_D_y^3 frame = ms98_ec_D_f^3 }
+			ms98_ec_D_4 = { y = ms98_ec_D_y^4 frame = ms98_ec_D_f^4 }
+			ms98_ec_D_5 = { y = ms98_ec_D_y^5 frame = ms98_ec_D_f^5 }
+			ms98_ec_D_6 = { y = ms98_ec_D_y^6 frame = ms98_ec_D_f^6 }
+			ms98_ec_D_7 = { y = ms98_ec_D_y^7 frame = ms98_ec_D_f^7 }
+			ms98_ec_D_8 = { y = ms98_ec_D_y^8 frame = ms98_ec_D_f^8 }
+			ms98_ec_D_9 = { y = ms98_ec_D_y^9 frame = ms98_ec_D_f^9 }
+			ms98_ec_D_10 = { y = ms98_ec_D_y^10 frame = ms98_ec_D_f^10 }
+			ms98_ec_D_11 = { y = ms98_ec_D_y^11 frame = ms98_ec_D_f^11 }
+			ms98_ec_D_12 = { y = ms98_ec_D_y^12 frame = ms98_ec_D_f^12 }
+			ms98_ec_D_13 = { y = ms98_ec_D_y^13 frame = ms98_ec_D_f^13 }
+			ms98_ec_D_14 = { y = ms98_ec_D_y^14 frame = ms98_ec_D_f^14 }
+			ms98_ec_D_15 = { y = ms98_ec_D_y^15 frame = ms98_ec_D_f^15 }
+			ms98_ec_D_16 = { y = ms98_ec_D_y^16 frame = ms98_ec_D_f^16 }
+			ms98_ec_D_17 = { y = ms98_ec_D_y^17 frame = ms98_ec_D_f^17 }
+			ms98_ec_D_18 = { y = ms98_ec_D_y^18 frame = ms98_ec_D_f^18 }
+			ms98_ec_D_19 = { y = ms98_ec_D_y^19 frame = ms98_ec_D_f^19 }
+			ms98_ec_D_20 = { y = ms98_ec_D_y^20 frame = ms98_ec_D_f^20 }
+			ms98_ec_D_21 = { y = ms98_ec_D_y^21 frame = ms98_ec_D_f^21 }
+			ms98_ec_D_22 = { y = ms98_ec_D_y^22 frame = ms98_ec_D_f^22 }
+			ms98_ec_D_23 = { y = ms98_ec_D_y^23 frame = ms98_ec_D_f^23 }
+			ms98_ec_D_24 = { y = ms98_ec_D_y^24 frame = ms98_ec_D_f^24 }
+			ms98_ec_D_25 = { y = ms98_ec_D_y^25 frame = ms98_ec_D_f^25 }
+			ms98_ec_D_26 = { y = ms98_ec_D_y^26 frame = ms98_ec_D_f^26 }
+			ms98_ec_D_27 = { y = ms98_ec_D_y^27 frame = ms98_ec_D_f^27 }
+			ms98_ec_D_28 = { y = ms98_ec_D_y^28 frame = ms98_ec_D_f^28 }
+			ms98_ec_D_29 = { y = ms98_ec_D_y^29 frame = ms98_ec_D_f^29 }
+			ms98_ec_D_30 = { y = ms98_ec_D_y^30 frame = ms98_ec_D_f^30 }
+			ms98_ec_D_31 = { y = ms98_ec_D_y^31 frame = ms98_ec_D_f^31 }
+			ms98_ec_D_32 = { y = ms98_ec_D_y^32 frame = ms98_ec_D_f^32 }
+			ms98_ec_D_33 = { y = ms98_ec_D_y^33 frame = ms98_ec_D_f^33 }
+			ms98_ec_D_34 = { y = ms98_ec_D_y^34 frame = ms98_ec_D_f^34 }
+			ms98_ec_D_35 = { y = ms98_ec_D_y^35 frame = ms98_ec_D_f^35 }
+			ms98_ec_D_dot = { y = ms98_ec_D_d }
+			ms98_ec_D_edge = { x = ms98_ec_cx }
+			ms98_ec_pb_0 = { frame = ms98_ec_f0 }
+			ms98_ec_pb_1 = { frame = ms98_ec_f1 }
+			ms98_ec_pb_2 = { frame = ms98_ec_f2 }
+			ms98_ec_pb_3 = { frame = ms98_ec_f3 }
+			ms98_ec_pb_4 = { frame = ms98_ec_f4 }
+			ms98_ec_pb_5 = { frame = ms98_ec_f5 }
+			ms98_ec_me = { y = ms98_ec_mey }
+			ms98_ec_rb_0 = { frame = global.ms98_ec_rf^0 }
+			ms98_ec_rb_1 = { frame = global.ms98_ec_rf^1 }
+			ms98_ec_rb_2 = { frame = global.ms98_ec_rf^2 }
+			ms98_ec_rb_3 = { frame = global.ms98_ec_rf^3 }
+			ms98_ec_rb_4 = { frame = global.ms98_ec_rf^4 }
+			ms98_ec_rb_5 = { frame = global.ms98_ec_rf^5 }
+			ms98_ec_rb_6 = { frame = global.ms98_ec_rf^6 }
+		}
+	}
+
+	ms98_ec_chart_right_gui = {
+		context_type = player_context
+		parent_window_token = trade_tab
+		window_name = "ms98_ec_chart_right_window"
+		dirty = ms98_ec_dirty
+		ai_enabled = { always = no }
+
+		visible = {
+			has_country_flag = ms98_ec_ready
+			has_country_flag = ms98_ec_charts_open
+			NOT = { has_country_flag = ms98_econ_panel_hidden }
+			has_country_flag = ms98_ec_charts_right
+		}
+
+		effects = {
+			ms98_ec_mode1_btn_click = {
+				set_variable = { ms98_ec_mode = 1 }
+				ms98_ec_touch = yes
+			}
+			ms98_ec_mode2_btn_click = {
+				set_variable = { ms98_ec_mode = 2 }
+				ms98_ec_touch = yes
+			}
+			ms98_ec_mode3_btn_click = {
+				set_variable = { ms98_ec_mode = 3 }
+				ms98_ec_touch = yes
+			}
+			ms98_ec_dock_btn_click = {
+				clr_country_flag = ms98_ec_charts_right
+				ms98_ec_touch = yes
+			}
+			ms98_ec_close_btn_click = {
+				clr_country_flag = ms98_ec_charts_open
 				ms98_ec_touch = yes
 			}
 		}

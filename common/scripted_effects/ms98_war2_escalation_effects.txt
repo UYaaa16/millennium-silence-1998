@@ -786,7 +786,8 @@ ms98_war2_apply_escalated_difficulty_reinforcements = {
 				limit = { has_global_flag = ms98_diff_hard }
 				add_ideas = ms98_nato_challenge_very_hard_idea
 			}
-			else = {
+			else_if = {
+				limit = { NOT = { has_global_flag = ms98_diff_wheelchair } }
 				add_ideas = ms98_nato_challenge_hard_idea
 			}
 		}
@@ -807,10 +808,14 @@ ms98_war2_apply_escalated_difficulty_reinforcements = {
 			set_global_flag = ms98_war2_tier_very_hard
 			ms98_war2_grant_usa_very_hard_package = yes
 		}
-		else = {
+		else_if = {
+			limit = { NOT = { has_global_flag = ms98_diff_wheelchair } }
 			set_global_flag = ms98_war2_tier_hard
 			ms98_war2_grant_usa_hard_package = yes
 		}
-		USA = { ms98_war2_grant_usa_armor_depot = yes }
+		if = {
+			limit = { NOT = { has_global_flag = ms98_diff_wheelchair } }
+			USA = { ms98_war2_grant_usa_armor_depot = yes }
+		}
 	}
 }

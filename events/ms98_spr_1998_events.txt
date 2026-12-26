@@ -1,0 +1,271 @@
+# Millennium Silence 1998 - Spain 1998 Events
+
+add_namespace = ms98_spr_1998
+
+# 1. 1998.01.15-30 埃塔组织暗杀了政府议员！（解锁隐藏国策 V4-V6，暂停“四海承平”，稳定度-5%）
+country_event = {
+	id = ms98_spr_1998.1
+	title = ms98_spr_1998.1.t
+	desc = ms98_spr_1998.1.d
+	picture = GFX_report_event_ms98_gov_welfare_protest
+	is_triggered_only = yes
+
+	option = {
+		name = ms98_spr_1998.1.a
+		ai_chance = { factor = 100 }
+		add_stability = -0.05
+		set_country_flag = ms98_spr_eta_crisis_unlocked
+		set_country_flag = ms98_spr_eta_crisis_active
+		mark_focus_tree_layout_dirty = yes
+		custom_effect_tooltip = ms98_spr_eta_crisis_unlocked_tt
+	}
+}
+
+# 2. 1998.04 阿兹纳尔科利亚尔矿坝溃坝事故（获得90天“处理安达卢西亚环境灾难”）
+country_event = {
+	id = ms98_spr_1998.2
+	title = ms98_spr_1998.2.t
+	desc = ms98_spr_1998.2.d
+	picture = GFX_report_event_ms98_gov_spending
+	is_triggered_only = yes
+
+	option = {
+		name = ms98_spr_1998.2.a
+		ai_chance = { factor = 100 }
+		add_timed_idea = {
+			idea = ms98_spr_aznalcollar_disaster_idea
+			days = 90
+		}
+	}
+}
+
+# 3. 埃塔组织暗杀政府要员成功（随机移除一位政治顾问）
+country_event = {
+	id = ms98_spr_1998.3
+	title = ms98_spr_1998.3.t
+	desc = ms98_spr_1998.3.d
+	picture = GFX_report_event_ms98_gov_welfare_protest
+	is_triggered_only = yes
+
+	option = {
+		name = ms98_spr_1998.3.a
+		ai_chance = { factor = 100 }
+		ms98_spr_eta_kill_random_advisor = yes
+	}
+}
+
+# 4. V6 第一轮谈判（开始10天后）：埃塔要求释放政治犯以确保诚意
+country_event = {
+	id = ms98_spr_1998.4
+	title = ms98_spr_1998.4.t
+	desc = ms98_spr_1998.4.d
+	picture = GFX_report_event_ms98_reportfit_news_rus_nato
+	is_triggered_only = yes
+
+	# 同意：政治点-100，稳定度-5%，10天后进入第二轮谈判（AI默认继续到第二轮）
+	option = {
+		name = ms98_spr_1998.4.a
+		ai_chance = { factor = 100 }
+		add_political_power = -100
+		add_stability = -0.05
+		country_event = { id = ms98_spr_1998.5 days = 10 }
+	}
+
+	# 愤然离席：谈判破裂，取消 V6（未进入第二轮，无情报减时）
+	option = {
+		name = ms98_spr_1998.4.b
+		ai_chance = { factor = 0 }
+		set_country_flag = ms98_spr_eta_talks_failed
+		if = {
+			limit = { has_idea = ms98_spr_eta_fragile_truce_idea }
+			swap_ideas = {
+				remove_idea = ms98_spr_eta_fragile_truce_idea
+				add_idea = ms98_spr_eta_threat_idea
+			}
+		}
+		custom_effect_tooltip = ms98_spr_eta_talks_failed_tt
+	}
+}
+
+# 5. V6 第二轮谈判（再过10天）：埃塔要求巴斯克独立（此时已摸清埃塔组织人员脉络！）
+country_event = {
+	id = ms98_spr_1998.5
+	title = ms98_spr_1998.5.t
+	desc = ms98_spr_1998.5.d
+	picture = GFX_report_event_ms98_reportfit_news_rus_nato
+	is_triggered_only = yes
+
+	# 讨价还价：政治点-50，10天后进入第三轮谈判
+	option = {
+		name = ms98_spr_1998.5.a
+		ai_chance = { factor = 0 }
+		add_political_power = -50
+		set_country_flag = ms98_spr_eta_mapped_intel
+		country_event = { id = ms98_spr_1998.6 days = 10 }
+	}
+
+	# 愤然离席：谈判破裂，取消 V6，获得“摸清埃塔组织人员脉络”（V5 缩减至 35 天，AI 默认走此项）
+	option = {
+		name = ms98_spr_1998.5.b
+		ai_chance = { factor = 100 }
+		set_country_flag = ms98_spr_eta_talks_failed
+		set_country_flag = ms98_spr_eta_mapped_intel
+		if = {
+			limit = { has_idea = ms98_spr_eta_fragile_truce_idea }
+			swap_ideas = {
+				remove_idea = ms98_spr_eta_fragile_truce_idea
+				add_idea = ms98_spr_eta_threat_idea
+			}
+		}
+		mark_focus_tree_layout_dirty = yes
+		custom_effect_tooltip = ms98_spr_eta_talks_failed_intel_tt
+	}
+
+	# 同意：巴斯克独立（NAV 独立控制 792，清除埃塔危机）
+	option = {
+		name = ms98_spr_1998.5.c
+		ai_chance = { factor = 0 }
+		792 = {
+			add_core_of = NAV
+			if = { limit = { has_dynamic_modifier = { modifier = ms98_spr_autonomous_region_dm } } remove_dynamic_modifier = { modifier = ms98_spr_autonomous_region_dm } }
+			if = { limit = { has_dynamic_modifier = { modifier = ms98_spr_eta_presence_dm } } remove_dynamic_modifier = { modifier = ms98_spr_eta_presence_dm } }
+			transfer_state_to = NAV
+		}
+		every_owned_state = {
+			limit = { has_dynamic_modifier = { modifier = ms98_spr_eta_presence_dm } }
+			remove_dynamic_modifier = { modifier = ms98_spr_eta_presence_dm }
+		}
+		if = { limit = { has_idea = ms98_spr_eta_fragile_truce_idea } remove_ideas = ms98_spr_eta_fragile_truce_idea }
+		if = { limit = { has_idea = ms98_spr_eta_threat_idea } remove_ideas = ms98_spr_eta_threat_idea }
+		clr_country_flag = ms98_spr_eta_sweep_unlocked
+		set_country_flag = ms98_spr_eta_talks_settled
+		hidden_effect = { ms98_spr_eta_recount_and_check = yes }
+	}
+}
+
+# 6. V6 第三轮谈判（再过10天）：埃塔要求巴斯克高度自治
+country_event = {
+	id = ms98_spr_1998.6
+	title = ms98_spr_1998.6.t
+	desc = ms98_spr_1998.6.d
+	picture = GFX_report_event_ms98_reportfit_news_rus_nato
+	is_triggered_only = yes
+
+	# 同意：巴斯克“自治地区”变为“高度自治”（可用人力-100%），获90天“对中央财政的冲击”，移除“脆弱的停火协议”换为“蛰伏的埃塔组织”
+	option = {
+		name = ms98_spr_1998.6.a
+		ai_chance = { factor = 30 }
+		792 = {
+			if = {
+				limit = { has_dynamic_modifier = { modifier = ms98_spr_autonomous_region_dm } }
+				remove_dynamic_modifier = { modifier = ms98_spr_autonomous_region_dm }
+			}
+			add_dynamic_modifier = { modifier = ms98_spr_high_autonomy_dm }
+		}
+		every_owned_state = {
+			limit = { has_dynamic_modifier = { modifier = ms98_spr_eta_presence_dm } }
+			remove_dynamic_modifier = { modifier = ms98_spr_eta_presence_dm }
+		}
+		add_timed_idea = {
+			idea = ms98_spr_fiscal_shock_autonomy_idea
+			days = 90
+		}
+		if = {
+			limit = { has_idea = ms98_spr_eta_fragile_truce_idea }
+			swap_ideas = {
+				remove_idea = ms98_spr_eta_fragile_truce_idea
+				add_idea = ms98_spr_eta_dormant_idea
+			}
+		}
+		else_if = {
+			limit = { NOT = { has_idea = ms98_spr_eta_dormant_idea } }
+			add_ideas = ms98_spr_eta_dormant_idea
+		}
+		clr_country_flag = ms98_spr_eta_sweep_unlocked
+		set_country_flag = ms98_spr_eta_talks_settled
+		hidden_effect = { ms98_spr_eta_recount_and_check = yes }
+	}
+
+	# 愤然离席：谈判破裂，取消 V6，保留“摸清埃塔组织人员脉络”（V5 缩减至 35 天）
+	option = {
+		name = ms98_spr_1998.6.b
+		ai_chance = { factor = 70 }
+		set_country_flag = ms98_spr_eta_talks_failed
+		set_country_flag = ms98_spr_eta_mapped_intel
+		if = {
+			limit = { has_idea = ms98_spr_eta_fragile_truce_idea }
+			swap_ideas = {
+				remove_idea = ms98_spr_eta_fragile_truce_idea
+				add_idea = ms98_spr_eta_threat_idea
+			}
+		}
+		mark_focus_tree_layout_dirty = yes
+		custom_effect_tooltip = ms98_spr_eta_talks_failed_intel_tt
+	}
+}
+
+# 7. 科索沃危机爆发，北约将介入（朗布依埃倒计时最后35天触发，解锁隐藏国策 V21-V25，暂停“四海承平”）
+country_event = {
+	id = ms98_spr_1998.7
+	title = ms98_spr_1998.7.t
+	desc = ms98_spr_1998.7.d
+	picture = GFX_report_event_ms98_reportfit_world_kosovo_air
+	is_triggered_only = yes
+
+	option = {
+		name = ms98_spr_1998.7.a
+		ai_chance = { factor = 100 }
+		set_country_flag = ms98_spr_kosovo_crisis_unlocked
+		set_country_flag = ms98_spr_kosovo_crisis_active
+		mark_focus_tree_layout_dirty = yes
+		custom_effect_tooltip = ms98_spr_kosovo_crisis_unlocked_tt
+	}
+}
+
+# 8. 2000年6月：北约秘书长的一封私信（解锁 V30-V37，永久失去“四海承平”，锁定此前所有未完成国策）
+country_event = {
+	id = ms98_spr_1998.8
+	title = ms98_spr_1998.8.t
+	desc = ms98_spr_1998.8.d
+	picture = GFX_report_event_ms98_reportfit_world_nato_east
+	is_triggered_only = yes
+
+	option = {
+		name = ms98_spr_1998.8.a
+		ai_chance = { factor = 100 }
+		set_country_flag = ms98_spr_nato_war_prep_unlocked
+		set_country_flag = ms98_spr_nato_war_prep_locked
+		mark_focus_tree_layout_dirty = yes
+		custom_effect_tooltip = ms98_spr_nato_war_prep_unlocked_tt
+	}
+}
+
+# 9. 北约的秘密通知（由 V30 奇怪的信件 触发，满足 V31 要求）
+country_event = {
+	id = ms98_spr_1998.9
+	title = ms98_spr_1998.9.t
+	desc = ms98_spr_1998.9.d
+	picture = GFX_report_event_ms98_reportfit_news_rus_nato
+	is_triggered_only = yes
+
+	option = {
+		name = ms98_spr_1998.9.a
+		ai_chance = { factor = 100 }
+		set_country_flag = ms98_spr_nato_secret_notified
+		custom_effect_tooltip = ms98_spr_nato_secret_notified_tt
+	}
+}
+
+# 12. 埃塔反扑暗杀未遂（80%失败回执）
+country_event = {
+	id = ms98_spr_1998.12
+	title = ms98_spr_1998.12.t
+	desc = ms98_spr_1998.12.d
+	picture = GFX_report_event_ms98_gov_welfare_protest
+	is_triggered_only = yes
+
+	option = {
+		name = ms98_spr_1998.12.a
+		ai_chance = { factor = 100 }
+	}
+}

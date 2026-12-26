@@ -238,35 +238,33 @@ equipments = {
 		}
 	}
 
-	ship_hull_cruiser_6 = {
-		abbreviation = "hbf"
-		year = 2010
-		sprite = ms98_ship_cl_6
+	# 2015 Economical Missile Cruiser (B10: moved here ahead of ship_hull_cruiser_6 so parent resolves in load order)
+	ship_hull_cruiser_std_2015 = {
+		abbreviation = "hbe2"
+		year = 2015
+		sprite = ms98_ship_cl_5
 		visual_level = 1
 
 		archetype = ship_hull_cruiser
 		priority = 1900
 		parent = ship_hull_cruiser_5
 
-		naval_speed = 30
+		naval_speed = 31.5
 		reliability = 0.97
-		manpower = 320
-		build_cost_ic = 5200
-		naval_range = 6000
-		max_strength = 240
-		sub_detection = 6.5
-		surface_detection = 40
-		surface_visibility = 7.2
-		naval_dominance_factor = 200
+		manpower = 310
+		build_cost_ic = 4500
+		naval_range = 6200
+		max_strength = 230
+		sub_detection = 7.0
+		surface_detection = 42
+		surface_visibility = 6.8
+		naval_dominance_factor = 195
 		resources = {
 			steel = 4
-			chromium = 2
+			chromium = 1
 		}
 		module_slots = {
-			fixed_ship_battery_slot = {
-				required = yes
-				allowed_module_categories = { ship_light_battery dp_light_battery ship_light_medium_battery ship_medium_battery ship_heavy_battery }
-			}
+			fixed_ship_battery_slot = inherit
 			fixed_ship_anti_air_slot = inherit
 			fixed_ship_fire_control_system_slot = inherit
 			fixed_ship_radar_slot = inherit
@@ -281,7 +279,6 @@ equipments = {
 					dp_light_battery
 					ship_light_medium_battery
 					ship_medium_battery
-					ship_heavy_battery
 				}
 			}
 			mid_1_custom_slot = {
@@ -315,24 +312,121 @@ equipments = {
 			rear_2_custom_slot = rear_1_custom_slot
 		}
 		default_modules = {
-			fixed_ship_battery_slot = ms98_ship_vls_yj21
+			fixed_ship_battery_slot = ms98_ship_vls_cruiser_1
 			fixed_ship_anti_air_slot = ship_anti_air_4
-			fixed_ship_fire_control_system_slot = ship_fire_control_system_3
+			fixed_ship_fire_control_system_slot = ms98_ship_fcs_4
+			fixed_ship_radar_slot = ms98_ship_radar_dualband
+			fixed_ship_engine_slot = ms98_cruiser_ship_engine_5
+			fixed_ship_secondaries_slot = dp_ship_secondaries_4
+			fixed_ship_armor_slot = ship_armor_cruiser_4
+			front_1_custom_slot = ms98_ship_vls_light_1
+			mid_1_custom_slot = ms98_ship_vls_cruiser_1
+			mid_2_custom_slot = ship_anti_air_4
+			rear_1_custom_slot = ship_airplane_launcher_2
+			rear_2_custom_slot = ship_anti_air_4
+		}
+	}
+
+	ship_hull_cruiser_6 = {
+		abbreviation = "hbf"
+		year = 2020
+		sprite = ms98_ship_cl_6
+		visual_level = 1
+
+		archetype = ship_hull_cruiser
+		priority = 1900
+		parent = ship_hull_cruiser_std_2015
+
+		naval_speed = 32.0
+		reliability = 0.98
+		manpower = 340
+		build_cost_ic = 5800
+		naval_range = 7000
+		max_strength = 310
+		sub_detection = 8.0
+		surface_detection = 46
+		surface_visibility = 6.4
+		naval_dominance_factor = 250
+		resources = {
+			steel = 5
+			chromium = 2
+			tungsten = 1
+		}
+		module_slots = {
+			fixed_ship_battery_slot = {
+				required = yes
+				allowed_module_categories = { ship_light_battery dp_light_battery ship_light_medium_battery ship_medium_battery ship_heavy_battery }
+			}
+			fixed_ship_anti_air_slot = inherit
+			fixed_ship_fire_control_system_slot = inherit
+			fixed_ship_radar_slot = inherit
+			fixed_ship_engine_slot = inherit
+			fixed_ship_secondaries_slot = inherit
+			fixed_ship_armor_slot = inherit
+			front_1_custom_slot = {
+				required = no
+				allowed_module_categories = {
+					ship_anti_air
+					ship_light_battery
+					dp_light_battery
+					ship_light_medium_battery
+					ship_medium_battery
+					ship_heavy_battery
+				}
+			}
+			mid_1_custom_slot = {
+				required = no
+				allowed_module_categories = {
+					ship_torpedo
+					ship_anti_air
+					ship_light_battery
+					dp_light_battery
+					ship_light_medium_battery
+					ship_medium_battery
+					ship_heavy_battery
+					ship_secondaries
+					ship_dp_secondaries
+					ship_airplane_launcher
+				}
+			}
+			mid_2_custom_slot = mid_1_custom_slot
+			mid_3_custom_slot = mid_1_custom_slot
+			rear_1_custom_slot = {
+				required = no
+				allowed_module_categories = {
+					ship_mine_layer
+					ship_anti_air
+					ship_airplane_launcher
+					ship_depth_charge
+					ship_light_battery
+					dp_light_battery
+					ship_light_medium_battery
+					ship_medium_battery
+					ship_heavy_battery
+				}
+			}
+			rear_2_custom_slot = rear_1_custom_slot
+		}
+		default_modules = {
+			fixed_ship_battery_slot = ms98_ship_vls_yj21
+			fixed_ship_anti_air_slot = ms98_ship_laser_ciws_1
+			fixed_ship_fire_control_system_slot = ms98_ship_fcs_4
 			fixed_ship_radar_slot = ms98_ship_radar_dualband
 			fixed_ship_engine_slot = ms98_cruiser_ship_engine_6
 			fixed_ship_secondaries_slot = dp_ship_secondaries_4
 			fixed_ship_armor_slot = ship_armor_cruiser_4
 			front_1_custom_slot = ms98_ship_railgun_1
 			mid_1_custom_slot = ms98_ship_vls_cruiser_1
-			mid_2_custom_slot = ms98_ship_torpedo_surface_5
+			mid_2_custom_slot = ms98_ship_vls_yj21
+			mid_3_custom_slot = ms98_ship_torpedo_surface_5
 			rear_1_custom_slot = ship_airplane_launcher_2
-			rear_2_custom_slot = ship_anti_air_4
+			rear_2_custom_slot = ms98_ship_laser_ciws_1
 		}
 	}
 
 	ship_hull_heavy_5 = {
 		abbreviation = "hcg"
-		year = 2008
+		year = 2015
 		sprite = ms98_ship_bb_5
 		visual_level = 1
 
@@ -340,16 +434,17 @@ equipments = {
 		priority = 1500
 		parent = ship_hull_heavy_4
 
-		naval_speed = 28.5
+		naval_speed = 29.0
 		reliability = 0.96
-		manpower = 600
-		build_cost_ic = 7800
-		naval_range = 6400
-		max_strength = 520
-		naval_dominance_factor = 420
+		manpower = 680
+		build_cost_ic = 8800
+		naval_range = 7200
+		max_strength = 580
+		naval_dominance_factor = 480
 		resources = {
-			steel = 5
-			chromium = 2
+			steel = 6
+			chromium = 3
+			tungsten = 1
 		}
 		module_slots = {
 			fixed_ship_battery_slot = inherit
@@ -370,9 +465,11 @@ equipments = {
 				allowed_module_categories = {
 					ship_anti_air
 					ship_heavy_battery
+					ship_medium_battery
 					dp_light_battery
 				}
 			}
+			front_2_custom_slot = front_1_custom_slot
 			mid_1_custom_slot = {
 				required = no
 				allowed_module_categories = {
@@ -392,28 +489,32 @@ equipments = {
 				allowed_module_categories = {
 					ship_anti_air
 					ship_heavy_battery
+					ship_medium_battery
 					ship_secondaries
 					ship_dp_secondaries
 					ship_airplane_launcher
 				}
 			}
+			rear_2_custom_slot = rear_1_custom_slot
 		}
 		default_modules = {
-			fixed_ship_battery_slot = ship_heavy_battery_4
+			fixed_ship_battery_slot = ms98_ship_vls_yj21
 			fixed_ship_anti_air_slot = ship_anti_air_4
-			fixed_ship_fire_control_system_slot = ship_fire_control_system_3
+			fixed_ship_fire_control_system_slot = ms98_ship_fcs_4
 			fixed_ship_radar_slot = ms98_ship_radar_dualband
 			fixed_ship_engine_slot = ms98_heavy_ship_engine_5
 			fixed_ship_secondaries_slot = dp_ship_secondaries_4
 			fixed_ship_armor_slot = ship_armor_bb_3
-			front_1_custom_slot = ship_heavy_battery_4
+			front_1_custom_slot = ms98_ship_vls_yj21
+			front_2_custom_slot = ms98_ship_vls_cruiser_1
 			mid_1_custom_slot = ms98_ship_vls_cruiser_1
 			mid_2_custom_slot = dp_ship_secondaries_4
 			mid_3_custom_slot = ship_anti_air_4
-			rear_1_custom_slot = ship_airplane_launcher_2
+			rear_1_custom_slot = ms98_ship_vls_cruiser_1
+			rear_2_custom_slot = ship_airplane_launcher_2
 		}
-		fuel_consumption = 32
-		surface_visibility = 12
+		fuel_consumption = 34
+		surface_visibility = 13
 	}
 
 	ship_hull_carrier_4 = {
@@ -472,14 +573,14 @@ equipments = {
 			rear_1_custom_slot = mid_1_custom_slot
 		}
 		default_modules = {
-			fixed_ship_deck_slot_1 = ms98_ship_deck_emals
-			fixed_ship_deck_slot_2 = ms98_ship_deck_emals
+			fixed_ship_deck_slot_1 = ms98_ship_deck_steam_cat
+			fixed_ship_deck_slot_2 = ms98_ship_deck_steam_cat
 			fixed_ship_anti_air_slot = ship_anti_air_4
 			fixed_ship_radar_slot = ms98_ship_radar_dualband
-			fixed_ship_engine_slot = ms98_carrier_ship_engine_5
+			fixed_ship_engine_slot = ms98_carrier_nuclear_engine_2
 			fixed_ship_secondaries_slot = dp_ship_secondaries_4
 			fixed_ship_armor_slot = ship_armor_cruiser_4
-			front_1_custom_slot = ms98_ship_deck_emals
+			front_1_custom_slot = ms98_ship_deck_steam_cat
 			mid_1_custom_slot = ship_armor_carrier_deck
 			mid_2_custom_slot = dp_ship_secondaries_4
 			rear_1_custom_slot = ship_armor_carrier_deck
@@ -548,7 +649,7 @@ equipments = {
 			fixed_ship_deck_slot_2 = ms98_ship_deck_emals
 			fixed_ship_anti_air_slot = ms98_ship_laser_ciws_1
 			fixed_ship_radar_slot = ms98_ship_radar_dualband
-			fixed_ship_engine_slot = ms98_carrier_nuclear_engine_2
+			fixed_ship_engine_slot = ms98_carrier_ship_engine_5
 			fixed_ship_secondaries_slot = dp_ship_secondaries_4
 			fixed_ship_armor_slot = ship_armor_cruiser_4
 			front_1_custom_slot = ms98_ship_deck_emals

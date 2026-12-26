@@ -52,8 +52,8 @@ static const float CITY_LIGHTS_BLOOM_FACTOR 	= 0.40;
 
 static const float TERRAIN_TILE_FREQ 			= 128.0f;
 static const float MAP_NUM_TILES 				= 4.0f;
-static const float TEXELS_PER_TILE 				= 512.0f;
-static const float ATLAS_TEXEL_POW2_EXPONENT	= 11.0f;
+static const float TEXELS_PER_TILE 				= 768.0f;
+static const float ATLAS_TEXEL_POW2_EXPONENT	= 11.5849625f;
 static const float TERRAIN_WATER_CLIP_HEIGHT    = 3.0f;
 static const float TERRAIN_WATER_CLIP_CAM_HI	= 700.0f;
 static const float TERRAIN_WATER_CLIP_CAM_LO	= 50.0f;

@@ -151,6 +151,7 @@ on_actions = {
 						set_technology = {
 							popup = no
 							basic_ship_hull_carrier = 1
+							ms98_cv_hull_1990 = 1
 						}
 					}
 				}
@@ -376,16 +377,8 @@ on_actions = {
 				set_variable = { var = ms98_sig_3 value = 103 }
 			}
 
-			# 4. 开局挑战北约难度初始化与选择弹窗
+			# 4. 开局挑战北约难度初始化（选择在开局手册 ms98_open 里进行，决议里也能改）
 			PRC = { ms98_apply_challenge_difficulty_to_nato = yes }
-			if = {
-				limit = {
-					country_exists = PRC
-					NOT = { has_global_flag = ms98_difficulty_event_fired }
-				}
-				set_global_flag = ms98_difficulty_event_fired
-				PRC = { country_event = { id = ms98_difficulty.1 hours = 2 } }
-			}
 		}
 	}
 

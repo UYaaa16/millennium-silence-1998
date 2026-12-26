@@ -99,7 +99,7 @@ country_event = {
 }
 
 # ==============================================================================
-# 2. Act III Route Direct Switcher (Page 2/2: Defeat Routes D1-D4)
+# 2. Act III Route Direct Switcher (Page 2/2: Defeat Route D4)
 # ==============================================================================
 country_event = {
 	id = ms98_debug.2
@@ -108,70 +108,6 @@ country_event = {
 	picture = GFX_report_event_ms98_fsbj_radar_ruins
 
 	is_triggered_only = yes
-
-	option = {
-		name = ms98_debug.2.a
-		ai_chance = { factor = 0 }
-		ms98_debug_clear_act3_routes = yes
-		ms98_debug_reunify_china_d4 = yes
-		set_global_flag = ms98_war1_ended
-		set_global_flag = ms98_war1_prc_defeat
-		set_global_flag = ms98_interwar_active
-		clr_global_flag = ms98_war1_prc_victory
-		PRC = {
-			if = { limit = { NOT = { has_idea = ms98_act3_bohai_treaty_shackles } } add_ideas = ms98_act3_bohai_treaty_shackles }
-			if = { limit = { has_character = ms98_PRC_general_zhuang } promote_character = ms98_PRC_general_zhuang }
-			set_country_flag = ms98_route_d1
-			set_country_flag = ms98_act3_route_chosen
-		}
-		ms98_act3_enter_d1_black_shield = yes
-		every_country = {
-			limit = { OR = { tag = PRC tag = USA tag = SOV } }
-			mark_focus_tree_layout_dirty = yes
-		}
-	}
-
-	option = {
-		name = ms98_debug.2.b
-		ai_chance = { factor = 0 }
-		ms98_debug_clear_act3_routes = yes
-		ms98_debug_reunify_china_d4 = yes
-		set_global_flag = ms98_war1_ended
-		set_global_flag = ms98_war1_prc_defeat
-		set_global_flag = ms98_interwar_active
-		clr_global_flag = ms98_war1_prc_victory
-		PRC = {
-			if = { limit = { NOT = { has_idea = ms98_act3_bohai_treaty_shackles } } add_ideas = ms98_act3_bohai_treaty_shackles }
-			set_country_flag = ms98_route_d2
-			set_country_flag = ms98_act3_route_chosen
-		}
-		ms98_act3_enter_d2_third_front = yes
-		every_country = {
-			limit = { OR = { tag = PRC tag = USA tag = SOV } }
-			mark_focus_tree_layout_dirty = yes
-		}
-	}
-
-	option = {
-		name = ms98_debug.2.c
-		ai_chance = { factor = 0 }
-		ms98_debug_clear_act3_routes = yes
-		ms98_debug_reunify_china_d4 = yes
-		set_global_flag = ms98_war1_ended
-		set_global_flag = ms98_war1_prc_defeat
-		set_global_flag = ms98_interwar_active
-		clr_global_flag = ms98_war1_prc_victory
-		PRC = {
-			if = { limit = { NOT = { has_idea = ms98_act3_bohai_treaty_shackles } } add_ideas = ms98_act3_bohai_treaty_shackles }
-			set_country_flag = ms98_route_d3
-			set_country_flag = ms98_act3_route_chosen
-		}
-		ms98_act3_enter_d3_capitalist_shanghai = yes
-		every_country = {
-			limit = { OR = { tag = PRC tag = USA tag = SOV } }
-			mark_focus_tree_layout_dirty = yes
-		}
-	}
 
 	option = {
 		name = ms98_debug.2.d_opt

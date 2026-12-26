@@ -80,23 +80,9 @@ focus_tree = {
 			}
 		}
 		completion_reward = {
+			add_political_power = 25
 			add_stability = -0.04
 			add_ideas = ms98_gen_imf_loan_package
-			random_owned_controlled_state = {
-				limit = {
-					free_building_slots = {
-						building = industrial_complex
-						size > 0
-						include_locked = yes
-					}
-				}
-				add_extra_state_shared_building_slots = 1
-				add_building_construction = {
-					type = industrial_complex
-					level = 1
-					instant_build = yes
-				}
-			}
 		}
 	}
 
@@ -217,24 +203,10 @@ focus_tree = {
 			factor = 12
 		}
 		completion_reward = {
+			add_political_power = 30
 			swap_ideas = {
 				remove_idea = ms98_gen_imf_loan_package
 				add_idea = ms98_gen_imf_austerity_stage
-			}
-			random_owned_controlled_state = {
-				limit = {
-					free_building_slots = {
-						building = industrial_complex
-						size > 0
-						include_locked = yes
-					}
-				}
-				add_extra_state_shared_building_slots = 1
-				add_building_construction = {
-					type = industrial_complex
-					level = 1
-					instant_build = yes
-				}
 			}
 		}
 	}
@@ -355,20 +327,9 @@ focus_tree = {
 				uses = 1
 				category = construction_tech
 			}
-			random_owned_controlled_state = {
-				limit = {
-					free_building_slots = {
-						building = industrial_complex
-						size > 0
-						include_locked = yes
-					}
-				}
-				add_extra_state_shared_building_slots = 1
-				add_building_construction = {
-					type = industrial_complex
-					level = 1
-					instant_build = yes
-				}
+			if = {
+				limit = { NOT = { has_idea = ms98_gen_industrial_modernization_idea } }
+				add_ideas = ms98_gen_industrial_modernization_idea
 			}
 		}
 	}
@@ -397,20 +358,9 @@ focus_tree = {
 				remove_idea = ms98_gen_export_corridor
 				add_idea = ms98_gen_export_value_added
 			}
-			random_owned_controlled_state = {
-				limit = {
-					free_building_slots = {
-						building = industrial_complex
-						size > 0
-						include_locked = yes
-					}
-				}
-				add_extra_state_shared_building_slots = 1
-				add_building_construction = {
-					type = industrial_complex
-					level = 1
-					instant_build = yes
-				}
+			if = {
+				limit = { NOT = { has_idea = ms98_gen_industrial_modernization_idea } }
+				add_ideas = ms98_gen_industrial_modernization_idea
 			}
 		}
 	}
@@ -439,20 +389,9 @@ focus_tree = {
 				idea = ms98_gen_dev_bank_credit
 				days = 365
 			}
-			random_owned_controlled_state = {
-				limit = {
-					free_building_slots = {
-						building = industrial_complex
-						size > 0
-						include_locked = yes
-					}
-				}
-				add_extra_state_shared_building_slots = 1
-				add_building_construction = {
-					type = industrial_complex
-					level = 1
-					instant_build = yes
-				}
+			if = {
+				limit = { NOT = { has_idea = ms98_gen_industrial_modernization_idea } }
+				add_ideas = ms98_gen_industrial_modernization_idea
 			}
 		}
 	}
@@ -534,24 +473,10 @@ focus_tree = {
 			factor = 12
 		}
 		completion_reward = {
+			add_political_power = 35
 			swap_ideas = {
 				remove_idea = ms98_gen_self_reliant_industrial
 				add_idea = ms98_gen_self_reliant_mature
-			}
-			random_owned_controlled_state = {
-				limit = {
-					free_building_slots = {
-						building = arms_factory
-						size > 0
-						include_locked = yes
-					}
-				}
-				add_extra_state_shared_building_slots = 1
-				add_building_construction = {
-					type = arms_factory
-					level = 1
-					instant_build = yes
-				}
 			}
 		}
 	}
@@ -614,6 +539,7 @@ focus_tree = {
 			factor = 10
 		}
 		completion_reward = {
+			add_political_power = 40
 			add_stability = 0.04
 			add_tech_bonus = {
 				name = ms98_gen_decade_two_upgrading
@@ -630,14 +556,12 @@ focus_tree = {
 			random_owned_controlled_state = {
 				limit = {
 					free_building_slots = {
-						building = industrial_complex
+						building = infrastructure
 						size > 0
-						include_locked = yes
 					}
 				}
-				add_extra_state_shared_building_slots = 1
 				add_building_construction = {
-					type = industrial_complex
+					type = infrastructure
 					level = 1
 					instant_build = yes
 				}
@@ -1261,20 +1185,9 @@ focus_tree = {
 				amount = 150
 				producer = ROOT
 			}
-			random_owned_controlled_state = {
-				limit = {
-					free_building_slots = {
-						building = arms_factory
-						size > 0
-						include_locked = yes
-					}
-				}
-				add_extra_state_shared_building_slots = 1
-				add_building_construction = {
-					type = arms_factory
-					level = 1
-					instant_build = yes
-				}
+			if = {
+				limit = { NOT = { has_idea = ms98_gen_defense_industry_hub_idea } }
+				add_ideas = ms98_gen_defense_industry_hub_idea
 			}
 		}
 	}

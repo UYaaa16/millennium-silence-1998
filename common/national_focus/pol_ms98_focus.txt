@@ -67,7 +67,7 @@ focus_tree = {
 			}
 			add_to_variable = { ms98_domestic_reform_score = 15 }
 			custom_effect_tooltip = ms98_reform_score_plus_15_tt
-			10 = { add_extra_state_shared_building_slots = 2 add_building_construction = { type = arms_factory level = 2 instant_build = yes } }
+			10 = { add_extra_state_shared_building_slots = 1 add_building_construction = { type = arms_factory level = 1 instant_build = yes } }
 		}
 	}
 
@@ -81,7 +81,7 @@ focus_tree = {
 		ai_will_do = { factor = 55 }
 		search_filters = { FOCUS_FILTER_INDUSTRY }
 		completion_reward = {
-			66 = { add_extra_state_shared_building_slots = 3 add_building_construction = { type = industrial_complex level = 2 instant_build = yes } }
+			66 = { add_extra_state_shared_building_slots = 1 add_building_construction = { type = industrial_complex level = 1 instant_build = yes } }
 			add_tech_bonus = { name = POL_ms98_vistula_industrial_belt bonus = 0.50 uses = 1 category = industry }
 			add_to_variable = { ms98_domestic_reform_score = 15 }
 			custom_effect_tooltip = ms98_reform_score_plus_15_tt
@@ -114,7 +114,7 @@ focus_tree = {
 		ai_will_do = { factor = 55 }
 		search_filters = { FOCUS_FILTER_INDUSTRY }
 		completion_reward = {
-			67 = { add_extra_state_shared_building_slots = 3 add_building_construction = { type = arms_factory level = 2 instant_build = yes } }
+			67 = { add_extra_state_shared_building_slots = 1 add_building_construction = { type = arms_factory level = 1 instant_build = yes } }
 		}
 	}
 
@@ -340,7 +340,14 @@ focus_tree = {
 		ai_will_do = { factor = 55 }
 		search_filters = { FOCUS_FILTER_INDUSTRY }
 		completion_reward = {
-			66 = { add_extra_state_shared_building_slots = 2 add_building_construction = { type = arms_factory level = 2 instant_build = yes } }
+		
+			army_experience = 20
+			add_tech_bonus = {
+				name = POL_ms98_s3_a_visegrad_armor_pool
+				bonus = 0.50
+				uses = 1
+				category = infantry_weapons
+			}
 		}
 	}
 
@@ -425,7 +432,6 @@ focus_tree = {
 		completion_reward = {
 			add_popularity = { ideology = neutrality popularity = 0.18 }
 			set_politics = { ruling_party = neutrality elections_allowed = no }
-			10 = { add_extra_state_shared_building_slots = 3 add_building_construction = { type = arms_factory level = 3 instant_build = yes } }
 			add_manpower = 150000
 			set_country_flag = ms98_pol_route_b
 			mark_focus_tree_layout_dirty = yes
@@ -533,7 +539,14 @@ focus_tree = {
 		ai_will_do = { factor = 60 }
 		search_filters = { FOCUS_FILTER_INDUSTRY }
 		completion_reward = {
-			67 = { add_extra_state_shared_building_slots = 3 add_building_construction = { type = arms_factory level = 2 instant_build = yes } }
+		
+			army_experience = 20
+			add_tech_bonus = {
+				name = POL_ms98_s3_b_intermarium_rail_net
+				bonus = 0.50
+				uses = 1
+				category = infantry_weapons
+			}
 		}
 	}
 
@@ -601,7 +614,6 @@ focus_tree = {
 		completion_reward = {
 			add_popularity = { ideology = communism popularity = 0.18 }
 			set_politics = { ruling_party = communism elections_allowed = no }
-			67 = { add_extra_state_shared_building_slots = 3 add_building_construction = { type = arms_factory level = 3 instant_build = yes } }
 			add_manpower = 120000
 			set_country_flag = ms98_pol_route_c
 			mark_focus_tree_layout_dirty = yes
@@ -658,7 +670,6 @@ focus_tree = {
 		ai_will_do = { factor = 55 }
 		search_filters = { FOCUS_FILTER_INDUSTRY }
 		completion_reward = {
-			63 = { add_extra_state_shared_building_slots = 3 add_building_construction = { type = dockyard level = 2 instant_build = yes } }
 			# MS98_ORIG_BUFFED
 			navy_experience = 25
 			add_equipment_to_stockpile = { type = convoy amount = 80 producer = POL }
@@ -692,7 +703,7 @@ focus_tree = {
 		completion_reward = {
 			add_political_power = 80
 			add_stability = 0.04
-			10 = { add_extra_state_shared_building_slots = 2 add_building_construction = { type = industrial_complex level = 2 instant_build = yes } if = { limit = { free_building_slots = { building = ms98_economic_zone size > 0 include_locked = yes } } add_building_construction = { type = ms98_economic_zone level = 1 instant_build = yes } } }
+			10 = { add_extra_state_shared_building_slots = 1 add_building_construction = { type = industrial_complex level = 1 instant_build = yes } if = { limit = { free_building_slots = { building = ms98_economic_zone size > 0 include_locked = yes } } add_building_construction = { type = ms98_economic_zone level = 1 instant_build = yes } } }
 			add_to_variable = { ms98_treasury = 40 }
 			ms98_econ_recalculate = yes
 		}
@@ -725,7 +736,7 @@ focus_tree = {
 		completion_reward = {
 			add_political_power = 60
 			add_tech_bonus = { name = POL_ms98_exp_a1_a2_a4_corridors bonus = 0.75 uses = 2 category = industry }
-			66 = { add_extra_state_shared_building_slots = 3 add_building_construction = { type = arms_factory level = 2 instant_build = yes } }
+			66 = { add_extra_state_shared_building_slots = 1 add_building_construction = { type = arms_factory level = 1 instant_build = yes } }
 		}
 	}
 	focus = {
@@ -737,7 +748,7 @@ focus_tree = {
 		prerequisite = { focus = POL_ms98_exp_nbp_gpw_stability }
 		ai_will_do = { factor = 12 }
 		completion_reward = {
-			66 = { if = { limit = { free_building_slots = { building = infrastructure size > 0 } } add_building_construction = { type = infrastructure level = 2 instant_build = yes } } add_extra_state_shared_building_slots = 2 add_building_construction = { type = industrial_complex level = 2 instant_build = yes } }
+			66 = { if = { limit = { free_building_slots = { building = infrastructure size > 0 } } add_building_construction = { type = infrastructure level = 2 instant_build = yes } }}
 		}
 	}
 	focus = {
@@ -750,7 +761,7 @@ focus_tree = {
 		ai_will_do = { factor = 12 }
 		completion_reward = {
 			add_tech_bonus = { name = POL_ms98_exp_orlen_naftoport_energy bonus = 1.0 uses = 2 category = electronics }
-			63 = { add_extra_state_shared_building_slots = 2 add_building_construction = { type = ms98_wafer_fab level = 1 instant_build = yes } add_building_construction = { type = industrial_complex level = 1 instant_build = yes } }
+			63 = {add_building_construction = { type = ms98_wafer_fab level = 1 instant_build = yes } }
 			ms98_step_up_edu_law = yes
 		}
 	}
@@ -763,7 +774,7 @@ focus_tree = {
 		prerequisite = { focus = POL_ms98_exp_a1_a2_a4_corridors }
 		ai_will_do = { factor = 12 }
 		completion_reward = {
-			762 = { add_extra_state_shared_building_slots = 2 add_building_construction = { type = industrial_complex level = 2 instant_build = yes } add_resource = { type = steel amount = 14 } add_resource = { type = oil amount = 6 } }
+			762 = {add_resource = { type = steel amount = 14 } add_resource = { type = oil amount = 6 } }
 			add_fuel = 25000
 		}
 	}
@@ -778,7 +789,7 @@ focus_tree = {
 		completion_reward = {
 			add_stability = 0.06
 			add_political_power = 90
-			85 = { add_extra_state_shared_building_slots = 1 if = { limit = { free_building_slots = { building = ms98_tax_bureau size > 0 include_locked = yes } } add_building_construction = { type = ms98_tax_bureau level = 1 instant_build = yes } } add_building_construction = { type = industrial_complex level = 1 instant_build = yes } }
+			85 = {if = { limit = { free_building_slots = { building = ms98_tax_bureau size > 0 include_locked = yes } } add_building_construction = { type = ms98_tax_bureau level = 1 instant_build = yes } }}
 			85 = { if = { limit = { free_building_slots = { building = ms98_free_trade_port size > 0 include_locked = yes } } add_building_construction = { type = ms98_free_trade_port level = 1 instant_build = yes } } }
 			ms98_econ_recalculate = yes
 		}
@@ -792,7 +803,6 @@ focus_tree = {
 		prerequisite = { focus = POL_ms98_exp_orlen_naftoport_energy focus = POL_ms98_exp_katowice_mielec_sez }
 		ai_will_do = { factor = 12 }
 		completion_reward = {
-			86 = { add_extra_state_shared_building_slots = 3 add_building_construction = { type = arms_factory level = 3 instant_build = yes } }
 			add_tech_bonus = { name = POL_ms98_exp_eu_phare_structural bonus = 0.75 uses = 2 category = industry }
 		}
 	}
@@ -820,7 +830,7 @@ focus_tree = {
 		prerequisite = { focus = POL_ms98_exp_eu_phare_structural }
 		ai_will_do = { factor = 12 }
 		completion_reward = {
-			66 = { add_extra_state_shared_building_slots = 2 add_building_construction = { type = industrial_complex level = 2 instant_build = yes } add_resource = { type = aluminium amount = 12 } add_resource = { type = steel amount = 12 } }
+			66 = {add_resource = { type = aluminium amount = 12 } add_resource = { type = steel amount = 12 } }
 		}
 	}
 	focus = {
@@ -866,7 +876,7 @@ focus_tree = {
 		completion_reward = {
 			add_political_power = 80
 			add_stability = 0.04
-			66 = { add_extra_state_shared_building_slots = 2 add_building_construction = { type = industrial_complex level = 2 instant_build = yes } if = { limit = { free_building_slots = { building = ms98_state_bank size > 0 include_locked = yes } } add_building_construction = { type = ms98_state_bank level = 1 instant_build = yes } } }
+			66 = {if = { limit = { free_building_slots = { building = ms98_state_bank size > 0 include_locked = yes } } add_building_construction = { type = ms98_state_bank level = 1 instant_build = yes } } }
 			subtract_from_variable = { ms98_debt = 40 }
 			clamp_variable = { var = ms98_debt min = 0 }
 			ms98_econ_recalculate = yes
@@ -932,7 +942,7 @@ focus_tree = {
 		completion_reward = {
 			army_experience = 30
 			add_tech_bonus = { name = POL_ms98_exp_leopard2a4_transfer bonus = 1.0 uses = 2 category = armor }
-			66 = { add_extra_state_shared_building_slots = 2 add_building_construction = { type = arms_factory level = 2 instant_build = yes } }
+			66 = { add_extra_state_shared_building_slots = 1 add_building_construction = { type = arms_factory level = 1 instant_build = yes } }
 			add_ideas = ms98_pol_doc_hussar_idea
 		}
 	}
@@ -1005,7 +1015,6 @@ focus_tree = {
 		ai_will_do = { factor = 12 }
 		completion_reward = {
 			navy_experience = 35
-			807 = { add_extra_state_shared_building_slots = 3 add_building_construction = { type = dockyard level = 3 instant_build = yes } }
 		}
 	}
 	focus = {
@@ -1049,7 +1058,6 @@ focus_tree = {
 		completion_reward = {
 			navy_experience = 30
 			add_tech_bonus = { name = POL_ms98_exp_orkan_rbs15_strike bonus = 1.0 uses = 2 category = ss_tech }
-			63 = { add_extra_state_shared_building_slots = 1 add_building_construction = { type = dockyard level = 1 instant_build = yes } }
 		}
 	}
 	focus = {
@@ -1118,7 +1126,6 @@ focus_tree = {
 		prerequisite = { focus = POL_ms98_exp_post2001_eastern_alert }
 		ai_will_do = { factor = 12 }
 		completion_reward = {
-			762 = { add_extra_state_shared_building_slots = 3 add_building_construction = { type = arms_factory level = 3 instant_build = yes } }
 			add_tech_bonus = { name = POL_ms98_exp_mesko_lucznik_surge bonus = 0.75 uses = 2 category = industry }
 		}
 	}

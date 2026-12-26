@@ -5,7 +5,14 @@ scripted_gui = {
 		window_name = "ms98_trade_econ_toggle_window"
 
 		visible = {
-			always = yes
+			NOT = {
+				AND = {
+					has_country_flag = ms98_ec_ready
+					has_country_flag = ms98_ec_charts_open
+					NOT = { has_country_flag = ms98_econ_panel_hidden }
+					NOT = { has_country_flag = ms98_ec_charts_right }
+				}
+			}
 		}
 
 		effects = {
@@ -45,14 +52,15 @@ scripted_gui = {
 		effects = {
 			ms98_ec_toggle_btn_click = {
 				if = {
-					limit = { has_country_flag = ms98_ec_charts_hidden }
-					clr_country_flag = ms98_ec_charts_hidden
+					limit = { has_country_flag = ms98_ec_charts_open }
+					clr_country_flag = ms98_ec_charts_open
 				}
 				else = {
-					set_country_flag = ms98_ec_charts_hidden
+					set_country_flag = ms98_ec_charts_open
 				}
 				ms98_ec_touch = yes
 			}
+			ms98_open_q_econ_btn_click = { ms98_open_help_econ = yes }
 			ms98_econ_close_btn_click = {
 				set_country_flag = ms98_econ_panel_hidden
 			}

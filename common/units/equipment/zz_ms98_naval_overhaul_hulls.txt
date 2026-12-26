@@ -1,0 +1,738 @@
+# Millennium Silence 1998 - Naval Overhaul (1990-2022) Ship Hulls
+# Adds Tier 6/7 Destroyers, LHD 1-4 Amphibious Assault Ships, Tier 6/7 Carriers,
+# 2015 Economical Missile Cruiser, and Tier 7 Future Nuclear Submarine.
+
+equipments = {
+
+	# ==========================================================================
+	# 1. DESTROYERS (15: 2017 综合导弹驱逐舰 / 17: 2022 未来超时代驱逐舰)
+	# ==========================================================================
+	ship_hull_light_6 = {
+		abbreviation = "hdg"
+		year = 2017
+		sprite = ms98_ship_dd_5
+
+		archetype = ship_hull_light
+		priority = 2000
+		parent = ship_hull_light_5
+
+		naval_speed = 30.0
+		reliability = 0.97
+		manpower = 260
+		build_cost_ic = 2150
+		naval_range = 5600
+		max_strength = 96
+		sub_detection = 9.0
+		surface_detection = 40
+		surface_visibility = 5.5
+		naval_dominance_factor = 115
+		resources = {
+			steel = 3
+			chromium = 1
+			tungsten = 1
+		}
+		module_slots = {
+			fixed_ship_battery_slot = inherit
+			fixed_ship_anti_air_slot = inherit
+			fixed_ship_fire_control_system_slot = inherit
+			fixed_ship_radar_slot = inherit
+			fixed_ship_torpedo_slot = inherit
+			fixed_ship_engine_slot = inherit
+			front_1_custom_slot = {
+				required = no
+				allowed_module_categories = {
+					ship_depth_charge
+					ship_anti_air
+					ship_light_battery
+					dp_light_battery
+					ship_light_medium_battery
+				}
+			}
+			mid_1_custom_slot = {
+				required = no
+				allowed_module_categories = {
+					ship_torpedo
+					ship_mine_warfare
+					ship_mine_layer
+					ship_depth_charge
+					ship_anti_air
+					ship_light_battery
+					dp_light_battery
+					ship_light_medium_battery
+					ship_seaplane_tender
+				}
+			}
+			mid_2_custom_slot = mid_1_custom_slot
+			mid_3_custom_slot = {
+				required = no
+				allowed_module_categories = {
+					ship_torpedo
+					ship_depth_charge
+					ship_anti_air
+					ship_light_battery
+					dp_light_battery
+				}
+			}
+			rear_1_custom_slot = {
+				required = no
+				allowed_module_categories = {
+					ship_torpedo
+					ship_mine_warfare
+					ship_mine_layer
+					ship_depth_charge
+					ship_anti_air
+					ship_light_battery
+					dp_light_battery
+					ship_seaplane_tender
+					ship_airplane_launcher
+				}
+			}
+		}
+		default_modules = {
+			fixed_ship_battery_slot = ms98_ship_vls_light_1
+			fixed_ship_anti_air_slot = ship_anti_air_4
+			fixed_ship_fire_control_system_slot = ms98_ship_fcs_4
+			fixed_ship_radar_slot = ms98_ship_radar_dualband
+			fixed_ship_torpedo_slot = ms98_ship_torpedo_surface_5
+			fixed_ship_engine_slot = ms98_light_ship_engine_6
+			front_1_custom_slot = ms98_ship_vls_light_1
+			mid_1_custom_slot = ms98_ship_torpedo_surface_5
+			mid_2_custom_slot = ship_anti_air_4
+			mid_3_custom_slot = ship_depth_charge_4
+			rear_1_custom_slot = ship_airplane_launcher_2
+		}
+	}
+
+	ship_hull_light_7 = {
+		abbreviation = "hdh"
+		year = 2022
+		sprite = ms98_ship_dd_5
+
+		archetype = ship_hull_light
+		priority = 2000
+		parent = ship_hull_light_6
+
+		naval_speed = 32.0
+		reliability = 0.98
+		manpower = 240
+		build_cost_ic = 2550
+		naval_range = 6500
+		max_strength = 118
+		sub_detection = 11.0
+		surface_detection = 46
+		surface_visibility = 4.8
+		naval_dominance_factor = 140
+		resources = {
+			steel = 4
+			chromium = 2
+			tungsten = 1
+		}
+		module_slots = {
+			fixed_ship_battery_slot = {
+				required = yes
+				allowed_module_categories = { ship_light_battery dp_light_battery ship_light_medium_battery ship_medium_battery }
+			}
+			fixed_ship_anti_air_slot = inherit
+			fixed_ship_fire_control_system_slot = inherit
+			fixed_ship_radar_slot = inherit
+			fixed_ship_torpedo_slot = inherit
+			fixed_ship_engine_slot = inherit
+			front_1_custom_slot = {
+				required = no
+				allowed_module_categories = {
+					ship_depth_charge
+					ship_anti_air
+					ship_light_battery
+					dp_light_battery
+					ship_light_medium_battery
+					ship_medium_battery
+				}
+			}
+			front_2_custom_slot = front_1_custom_slot
+			mid_1_custom_slot = {
+				required = no
+				allowed_module_categories = {
+					ship_torpedo
+					ship_mine_warfare
+					ship_mine_layer
+					ship_depth_charge
+					ship_anti_air
+					ship_light_battery
+					dp_light_battery
+					ship_light_medium_battery
+					ship_medium_battery
+					ship_seaplane_tender
+				}
+			}
+			mid_2_custom_slot = mid_1_custom_slot
+			mid_3_custom_slot = mid_1_custom_slot
+			rear_1_custom_slot = {
+				required = no
+				allowed_module_categories = {
+					ship_torpedo
+					ship_mine_warfare
+					ship_mine_layer
+					ship_depth_charge
+					ship_anti_air
+					ship_light_battery
+					dp_light_battery
+					ship_seaplane_tender
+					ship_airplane_launcher
+				}
+			}
+		}
+		default_modules = {
+			fixed_ship_battery_slot = ms98_ship_vls_light_1
+			fixed_ship_anti_air_slot = ms98_ship_laser_ciws_1
+			fixed_ship_fire_control_system_slot = ms98_ship_fcs_4
+			fixed_ship_radar_slot = ms98_ship_radar_dualband
+			fixed_ship_torpedo_slot = ms98_ship_torpedo_surface_5
+			fixed_ship_engine_slot = ms98_light_ship_engine_7
+			front_1_custom_slot = ms98_ship_vls_light_1
+			front_2_custom_slot = ms98_ship_laser_ciws_1
+			mid_1_custom_slot = ms98_ship_torpedo_surface_5
+			mid_2_custom_slot = ms98_ship_vls_cruiser_1
+			mid_3_custom_slot = ship_depth_charge_4
+			rear_1_custom_slot = ship_airplane_launcher_2
+		}
+	}
+
+	# ==========================================================================
+	# 2. AMPHIBIOUS ASSAULT SHIPS / LHDs (A5, A11, A15, A22)
+	# ==========================================================================
+	ship_hull_lhd_1 = {
+		abbreviation = "hlhd1"
+		year = 2003
+		visual_level = 1
+		sprite = carrier
+		archetype = ship_hull_carrier
+		priority = 950
+		parent = ship_hull_escort_carrier
+
+		module_slots = {
+			fixed_ship_deck_slot_1 = {
+				required = yes
+				allowed_module_categories = { ship_escort_deck_space }
+				gfx = ship_deck_space_slot
+			}
+			fixed_ship_deck_slot_2 = {
+				required = no
+				allowed_module_categories = { ship_escort_deck_space ship_carrier_armor }
+				gfx = ship_deck_space_slot
+			}
+			fixed_ship_anti_air_slot = inherit
+			fixed_ship_radar_slot = inherit
+			fixed_ship_engine_slot = inherit
+			fixed_ship_secondaries_slot = inherit
+			fixed_ship_armor_slot = inherit
+			front_1_custom_slot = {
+				required = no
+				allowed_module_categories = {
+					ship_anti_air
+					ship_escort_deck_space
+					ship_carrier_armor
+				}
+			}
+			mid_1_custom_slot = {
+				required = no
+				allowed_module_categories = {
+					ship_secondaries
+					ship_dp_secondaries
+					ship_escort_deck_space
+					ship_carrier_armor
+				}
+			}
+		}
+		default_modules = {
+			fixed_ship_deck_slot_1 = ms98_ship_lhd_helo_deck
+			fixed_ship_deck_slot_2 = ms98_ship_lhd_helo_deck
+			fixed_ship_anti_air_slot = ship_anti_air_3
+			fixed_ship_radar_slot = ship_radar_2
+			fixed_ship_engine_slot = carrier_ship_engine_3
+			fixed_ship_secondaries_slot = dp_ship_secondaries_3
+			fixed_ship_armor_slot = ship_armor_cruiser_2
+			front_1_custom_slot = ship_anti_air_3
+			mid_1_custom_slot = ship_armor_carrier_deck
+		}
+		surface_detection = 24
+		sub_detection = 6
+		surface_visibility = 24
+		naval_speed = 24.0
+		reliability = 0.88
+		naval_range = 5200
+		max_strength = 220
+		fuel_consumption = 32
+		offensive_weapons = no
+		build_cost_ic = 12500
+		resources = {
+			steel = 3
+			chromium = 1
+		}
+		manpower = 1200
+		naval_dominance_factor = 190
+	}
+
+	ship_hull_lhd_2 = {
+		abbreviation = "hlhd2"
+		year = 2007
+		visual_level = 1
+		sprite = carrier
+		archetype = ship_hull_carrier
+		priority = 950
+		parent = ship_hull_lhd_1
+
+		module_slots = {
+			fixed_ship_deck_slot_1 = {
+				required = yes
+				allowed_module_categories = { ship_escort_deck_space ship_deck_space }
+				gfx = ship_deck_space_slot
+			}
+			fixed_ship_deck_slot_2 = {
+				required = no
+				allowed_module_categories = { ship_escort_deck_space ship_deck_space ship_carrier_armor }
+				gfx = ship_deck_space_slot
+			}
+			fixed_ship_anti_air_slot = inherit
+			fixed_ship_radar_slot = inherit
+			fixed_ship_engine_slot = inherit
+			fixed_ship_secondaries_slot = inherit
+			fixed_ship_armor_slot = inherit
+			front_1_custom_slot = {
+				required = no
+				allowed_module_categories = {
+					ship_anti_air
+					ship_escort_deck_space
+					ship_carrier_armor
+				}
+			}
+			mid_1_custom_slot = {
+				required = no
+				allowed_module_categories = {
+					ship_secondaries
+					ship_dp_secondaries
+					ship_escort_deck_space
+					ship_carrier_armor
+				}
+			}
+			mid_2_custom_slot = mid_1_custom_slot
+		}
+		default_modules = {
+			fixed_ship_deck_slot_1 = ms98_ship_lhd_helo_deck
+			fixed_ship_deck_slot_2 = ms98_ship_lhd_helo_deck
+			fixed_ship_anti_air_slot = ship_anti_air_4
+			fixed_ship_radar_slot = ship_radar_3
+			fixed_ship_engine_slot = carrier_ship_engine_4
+			fixed_ship_secondaries_slot = dp_ship_secondaries_4
+			fixed_ship_armor_slot = ship_armor_cruiser_3
+			front_1_custom_slot = ms98_ship_lhd_helo_deck
+			mid_1_custom_slot = ship_anti_air_4
+			mid_2_custom_slot = ship_armor_carrier_deck
+		}
+		surface_detection = 28
+		sub_detection = 8
+		surface_visibility = 22
+		naval_speed = 25.0
+		reliability = 0.90
+		naval_range = 6200
+		max_strength = 265
+		fuel_consumption = 32
+		offensive_weapons = no
+		build_cost_ic = 14500
+		resources = {
+			steel = 4
+			chromium = 1
+		}
+		manpower = 1350
+		naval_dominance_factor = 230
+	}
+
+	ship_hull_lhd_3 = {
+		abbreviation = "hlhd3"
+		year = 2013
+		visual_level = 1
+		sprite = ms98_ship_cv_4
+		archetype = ship_hull_carrier
+		priority = 950
+		parent = ship_hull_lhd_2
+
+		module_slots = {
+			fixed_ship_deck_slot_1 = {
+				required = yes
+				allowed_module_categories = { ship_escort_deck_space ship_deck_space }
+				gfx = ship_deck_space_slot
+			}
+			fixed_ship_deck_slot_2 = {
+				required = no
+				allowed_module_categories = { ship_escort_deck_space ship_deck_space ship_carrier_armor }
+				gfx = ship_deck_space_slot
+			}
+			fixed_ship_anti_air_slot = inherit
+			fixed_ship_radar_slot = inherit
+			fixed_ship_engine_slot = inherit
+			fixed_ship_secondaries_slot = inherit
+			fixed_ship_armor_slot = inherit
+			front_1_custom_slot = {
+				required = no
+				allowed_module_categories = {
+					ship_anti_air
+					ship_escort_deck_space
+					ship_deck_space
+					ship_carrier_armor
+				}
+			}
+			mid_1_custom_slot = {
+				required = no
+				allowed_module_categories = {
+					ship_secondaries
+					ship_dp_secondaries
+					ship_escort_deck_space
+					ship_deck_space
+					ship_carrier_armor
+				}
+			}
+			mid_2_custom_slot = mid_1_custom_slot
+			rear_1_custom_slot = mid_1_custom_slot
+		}
+		default_modules = {
+			fixed_ship_deck_slot_1 = ms98_ship_deck_emals
+			fixed_ship_deck_slot_2 = ms98_ship_lhd_helo_deck
+			fixed_ship_anti_air_slot = ship_anti_air_4
+			fixed_ship_radar_slot = ms98_ship_radar_dualband
+			fixed_ship_engine_slot = ms98_carrier_ship_engine_5
+			fixed_ship_secondaries_slot = dp_ship_secondaries_4
+			fixed_ship_armor_slot = ship_armor_cruiser_4
+			front_1_custom_slot = ms98_ship_lhd_helo_deck
+			mid_1_custom_slot = ship_anti_air_4
+			mid_2_custom_slot = dp_ship_secondaries_4
+			rear_1_custom_slot = ship_armor_carrier_deck
+		}
+		surface_detection = 34
+		sub_detection = 10
+		surface_visibility = 20
+		naval_speed = 26.5
+		reliability = 0.92
+		naval_range = 7500
+		max_strength = 315
+		fuel_consumption = 32
+		offensive_weapons = no
+		build_cost_ic = 17000
+		resources = {
+			steel = 4
+			chromium = 2
+		}
+		manpower = 1500
+		naval_dominance_factor = 285
+	}
+
+	ship_hull_lhd_4 = {
+		abbreviation = "hlhd4"
+		year = 2022
+		visual_level = 1
+		sprite = ms98_ship_cv_5
+		archetype = ship_hull_carrier
+		priority = 950
+		parent = ship_hull_lhd_3
+
+		module_slots = {
+			fixed_ship_deck_slot_1 = {
+				required = yes
+				allowed_module_categories = { ship_escort_deck_space ship_deck_space }
+				gfx = ship_deck_space_slot
+			}
+			fixed_ship_deck_slot_2 = {
+				required = no
+				allowed_module_categories = { ship_escort_deck_space ship_deck_space ship_carrier_armor }
+				gfx = ship_deck_space_slot
+			}
+			fixed_ship_anti_air_slot = inherit
+			fixed_ship_radar_slot = inherit
+			fixed_ship_engine_slot = {
+				required = yes
+				allowed_module_categories = {
+					carrier_ship_engine
+					carrier_ship_nuclear_engine
+				}
+			}
+			fixed_ship_secondaries_slot = inherit
+			fixed_ship_armor_slot = inherit
+			front_1_custom_slot = {
+				required = no
+				allowed_module_categories = {
+					ship_anti_air
+					ship_escort_deck_space
+					ship_deck_space
+					ship_carrier_armor
+				}
+			}
+			mid_1_custom_slot = {
+				required = no
+				allowed_module_categories = {
+					ship_secondaries
+					ship_dp_secondaries
+					ship_escort_deck_space
+					ship_deck_space
+					ship_carrier_armor
+				}
+			}
+			mid_2_custom_slot = mid_1_custom_slot
+			rear_1_custom_slot = mid_1_custom_slot
+		}
+		default_modules = {
+			fixed_ship_deck_slot_1 = ms98_ship_deck_emals_aag
+			fixed_ship_deck_slot_2 = ms98_ship_lhd_helo_deck
+			fixed_ship_anti_air_slot = ms98_ship_laser_ciws_1
+			fixed_ship_radar_slot = ms98_ship_radar_dualband
+			fixed_ship_engine_slot = ms98_carrier_ship_engine_5
+			fixed_ship_secondaries_slot = dp_ship_secondaries_4
+			fixed_ship_armor_slot = ship_armor_cruiser_4
+			front_1_custom_slot = ms98_ship_deck_emals
+			mid_1_custom_slot = ms98_ship_laser_ciws_1
+			mid_2_custom_slot = dp_ship_secondaries_4
+			rear_1_custom_slot = ship_armor_carrier_deck
+		}
+		surface_detection = 40
+		sub_detection = 12
+		surface_visibility = 18
+		naval_speed = 28.0
+		reliability = 0.94
+		naval_range = 9200
+		max_strength = 370
+		fuel_consumption = 30
+		offensive_weapons = no
+		build_cost_ic = 19500
+		resources = {
+			steel = 5
+			chromium = 2
+		}
+		manpower = 1650
+		naval_dominance_factor = 340
+	}
+
+	# ==========================================================================
+	# 3. NEXT-GEN FLEET CARRIERS (A16: 2013 先进电磁核航母 / A23: 2022 未来超时代航母)
+	# ==========================================================================
+	ship_hull_carrier_6 = {
+		abbreviation = "haf"
+		year = 2013
+		sprite = ms98_ship_cv_5
+		visual_level = 1
+
+		archetype = ship_hull_carrier
+		priority = 1000
+		parent = ship_hull_carrier_5
+
+		naval_range = 12000
+		naval_speed = 31.0
+		reliability = 0.95
+		max_strength = 560
+		naval_dominance_factor = 560
+		build_cost_ic = 39500
+		resources = {
+			steel = 7
+			chromium = 3
+			tungsten = 1
+		}
+		manpower = 3600
+		module_slots = {
+			fixed_ship_deck_slot_1 = inherit
+			fixed_ship_deck_slot_2 = inherit
+			fixed_ship_anti_air_slot = inherit
+			fixed_ship_radar_slot = inherit
+			fixed_ship_engine_slot = {
+				required = yes
+				allowed_module_categories = {
+					carrier_ship_nuclear_engine
+					carrier_ship_engine
+				}
+			}
+			fixed_ship_secondaries_slot = inherit
+			fixed_ship_armor_slot = inherit
+			front_1_custom_slot = {
+				required = no
+				allowed_module_categories = {
+					ship_anti_air
+					ship_deck_space
+					ship_carrier_armor
+				}
+			}
+			mid_1_custom_slot = {
+				required = no
+				allowed_module_categories = {
+					ship_secondaries
+					ship_dp_secondaries
+					ship_deck_space
+					ship_carrier_armor
+				}
+			}
+			mid_2_custom_slot = mid_1_custom_slot
+			mid_3_custom_slot = mid_1_custom_slot
+			rear_1_custom_slot = mid_1_custom_slot
+		}
+		default_modules = {
+			fixed_ship_deck_slot_1 = ms98_ship_deck_emals
+			fixed_ship_deck_slot_2 = ms98_ship_deck_emals
+			fixed_ship_anti_air_slot = ms98_ship_laser_ciws_1
+			fixed_ship_radar_slot = ms98_ship_radar_dualband
+			fixed_ship_engine_slot = ms98_carrier_nuclear_engine_2
+			fixed_ship_secondaries_slot = dp_ship_secondaries_4
+			fixed_ship_armor_slot = ship_armor_cruiser_4
+			front_1_custom_slot = ms98_ship_deck_emals
+			mid_1_custom_slot = ms98_ship_deck_emals
+			mid_2_custom_slot = ship_armor_carrier_deck
+			mid_3_custom_slot = dp_ship_secondaries_4
+			rear_1_custom_slot = ship_anti_air_4
+		}
+		fuel_consumption = 42
+		surface_visibility = 23
+	}
+
+	ship_hull_carrier_7 = {
+		abbreviation = "hag"
+		year = 2022
+		sprite = ms98_ship_cv_5
+		visual_level = 1
+
+		archetype = ship_hull_carrier
+		priority = 1000
+		parent = ship_hull_carrier_6
+
+		naval_range = 15000
+		naval_speed = 32.0
+		reliability = 0.96
+		max_strength = 640
+		naval_dominance_factor = 640
+		build_cost_ic = 43000
+		resources = {
+			steel = 8
+			chromium = 4
+			tungsten = 2
+		}
+		manpower = 3400
+		module_slots = {
+			fixed_ship_deck_slot_1 = inherit
+			fixed_ship_deck_slot_2 = inherit
+			fixed_ship_anti_air_slot = inherit
+			fixed_ship_radar_slot = inherit
+			fixed_ship_engine_slot = {
+				required = yes
+				allowed_module_categories = {
+					carrier_ship_nuclear_engine
+					carrier_ship_engine
+				}
+			}
+			fixed_ship_secondaries_slot = inherit
+			fixed_ship_armor_slot = inherit
+			front_1_custom_slot = {
+				required = no
+				allowed_module_categories = {
+					ship_anti_air
+					ship_deck_space
+					ship_carrier_armor
+				}
+			}
+			front_2_custom_slot = front_1_custom_slot
+			mid_1_custom_slot = {
+				required = no
+				allowed_module_categories = {
+					ship_secondaries
+					ship_dp_secondaries
+					ship_deck_space
+					ship_carrier_armor
+				}
+			}
+			mid_2_custom_slot = mid_1_custom_slot
+			mid_3_custom_slot = mid_1_custom_slot
+			rear_1_custom_slot = mid_1_custom_slot
+		}
+		default_modules = {
+			fixed_ship_deck_slot_1 = ms98_ship_deck_emals_aag
+			fixed_ship_deck_slot_2 = ms98_ship_deck_emals_aag
+			fixed_ship_anti_air_slot = ms98_ship_laser_ciws_1
+			fixed_ship_radar_slot = ms98_ship_radar_dualband
+			fixed_ship_engine_slot = ms98_carrier_nuclear_engine_3
+			fixed_ship_secondaries_slot = dp_ship_secondaries_4
+			fixed_ship_armor_slot = ship_armor_cruiser_4
+			front_1_custom_slot = ms98_ship_deck_emals_aag
+			front_2_custom_slot = ms98_ship_laser_ciws_1
+			mid_1_custom_slot = ms98_ship_deck_emals_aag
+			mid_2_custom_slot = ship_armor_carrier_deck
+			mid_3_custom_slot = dp_ship_secondaries_4
+			rear_1_custom_slot = ms98_ship_laser_ciws_1
+		}
+		fuel_consumption = 38
+		surface_visibility = 21
+	}
+
+	# 4. 2015 ECONOMICAL MISSILE CRUISER (ship_hull_cruiser_std_2015 moved to zz_ms98_expanded_equipments.txt before ship_hull_cruiser_6)
+
+	# ==========================================================================
+	# 5. NEXT-GEN NUCLEAR SUBMARINE (C16: 2022 未来超时代核潜艇)
+	# ==========================================================================
+	ship_hull_submarine_7 = {
+		abbreviation = "heh"
+		year = 2022
+		sprite = ms98_ship_ss_6
+
+		archetype = ship_hull_submarine
+		priority = 2500
+		parent = ship_hull_submarine_6
+
+		naval_speed = 29.0
+		reliability = 0.97
+		sub_visibility = 6.2
+		naval_range = 15000
+		max_strength = 68
+		build_cost_ic = 2250
+		manpower = 110
+		naval_dominance_factor = 9
+		resources = {
+			steel = 4
+			chromium = 2
+			tungsten = 1
+		}
+		module_slots = {
+			fixed_ship_torpedo_slot = inherit
+			fixed_ship_engine_slot = {
+				required = yes
+				allowed_module_categories = {
+					sub_ship_nuclear_engine
+					sub_ship_engine
+				}
+			}
+			front_1_custom_slot = {
+				required = no
+				allowed_module_categories = {
+					ship_torpedo_sub
+					ship_mine_layer_sub
+				}
+			}
+			mid_1_custom_slot = {
+				required = no
+				allowed_module_categories = {
+					ship_radar
+					ship_sub_snorkel
+					ship_sub_coating
+				}
+			}
+			rear_1_custom_slot = {
+				required = no
+				allowed_module_categories = {
+					ship_torpedo_sub
+					ship_mine_layer_sub
+					ship_rocket
+					ship_nuclear_rocket
+					ship_submarine_deck_space
+				}
+			}
+			rear_2_custom_slot = rear_1_custom_slot
+		}
+		default_modules = {
+			fixed_ship_torpedo_slot = ms98_ship_torpedo_supercav
+			fixed_ship_engine_slot = ms98_sub_nuclear_engine_3
+			front_1_custom_slot = ms98_ship_torpedo_supercav
+			mid_1_custom_slot = ship_anechoic_tile
+			rear_1_custom_slot = ms98_sub_vls_hypersonic
+			rear_2_custom_slot = ms98_sub_uuv_bay
+		}
+	}
+}

@@ -56,25 +56,57 @@ on_actions = {
 					}
 					ms98_india_proxy_cleanup_volunteer_ideas = yes
 				}
-				else_if = {
-					limit = {
-						OR = {
-							NOT = { country_exists = RAJ }
-							RAJ = { has_capitulated = yes }
+				else = {
+					# Keep India proxy war strictly 1v1 (rescues active saves where allies/SOV had stale wars with KAS or RAJ)
+					if = {
+						limit = { country_exists = KAS }
+						KAS = {
+							every_enemy_country = {
+								limit = { NOT = { tag = RAJ } }
+								white_peace = PREV
+							}
 						}
-						country_exists = KAS
 					}
-					ms98_india_proxy_resolve_kas_victory = yes
-				}
-				else_if = {
-					limit = {
-						OR = {
-							NOT = { country_exists = KAS }
-							KAS = { has_capitulated = yes }
+					if = {
+						limit = { country_exists = RAJ }
+						RAJ = {
+							every_enemy_country = {
+								limit = {
+									NOT = { tag = KAS }
+									OR = {
+										tag = PRC
+										is_in_faction_with = PRC
+										is_subject_of = PRC
+										tag = PRK
+										tag = NMY
+										tag = VIN
+										original_tag = SOV
+									}
+								}
+								white_peace = PREV
+							}
 						}
-						country_exists = RAJ
 					}
-					ms98_india_proxy_resolve_raj_victory = yes
+					if = {
+						limit = {
+							OR = {
+								NOT = { country_exists = RAJ }
+								RAJ = { has_capitulated = yes }
+							}
+							country_exists = KAS
+						}
+						ms98_india_proxy_resolve_kas_victory = yes
+					}
+					else_if = {
+						limit = {
+							OR = {
+								NOT = { country_exists = KAS }
+								KAS = { has_capitulated = yes }
+							}
+							country_exists = RAJ
+						}
+						ms98_india_proxy_resolve_raj_victory = yes
+					}
 				}
 			}
 		}

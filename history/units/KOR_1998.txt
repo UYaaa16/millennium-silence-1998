@@ -1,4 +1,4 @@
-### 1998.01.01 KOR 现役陆军部署（26师） ###
+### 1998.01.01 大韩民国陆军现役部署（72个不满编师/旅，装备齐装率50%—60%） ###
 
 division_template = {
 	name = "韩军步兵师"
@@ -12,15 +12,20 @@ division_template = {
 		infantry = { x = 1 y = 2 }
 		infantry = { x = 2 y = 0 }
 		infantry = { x = 2 y = 1 }
+		infantry = { x = 2 y = 2 }
 	}
 	regimental_support = {
 		artillery_brigade = { x = 0 y = 0 }
-		artillery = { x = 1 y = 0 }
+		artillery_brigade = { x = 1 y = 0 }
+		artillery_brigade = { x = 2 y = 0 }
+		artillery_brigade = { x = 0 y = 1 }
 	}
 	support = {
 		engineer = { x = 0 y = 0 }
 		recon = { x = 0 y = 1 }
-		anti_air = { x = 0 y = 2 }
+		signal_company = { x = 0 y = 2 }
+		field_hospital = { x = 0 y = 3 }
+		military_police = { x = 0 y = 4 }
 	}
 }
 
@@ -37,13 +42,16 @@ division_template = {
 		medium_armor = { x = 2 y = 0 }
 	}
 	regimental_support = {
-		artillery_brigade = { x = 0 y = 0 }
+		medium_sp_artillery_brigade = { x = 0 y = 0 }
+		medium_sp_artillery_brigade = { x = 1 y = 0 }
+		rocket_artillery_brigade = { x = 2 y = 0 }
 	}
 	support = {
 		engineer = { x = 0 y = 0 }
 		recon = { x = 0 y = 1 }
-		anti_air = { x = 0 y = 2 }
-		logistics_company = { x = 0 y = 3 }
+		signal_company = { x = 0 y = 2 }
+		field_hospital = { x = 0 y = 3 }
+		maintenance_company = { x = 0 y = 4 }
 	}
 }
 
@@ -54,19 +62,67 @@ division_template = {
 		medium_armor = { x = 0 y = 0 }
 		medium_armor = { x = 0 y = 1 }
 		medium_armor = { x = 0 y = 2 }
-		medium_armor = { x = 1 y = 0 }
+		mechanized = { x = 1 y = 0 }
+		mechanized = { x = 1 y = 1 }
+		mechanized = { x = 1 y = 2 }
 		mechanized = { x = 2 y = 0 }
 		mechanized = { x = 2 y = 1 }
-		mechanized = { x = 2 y = 2 }
 	}
 	regimental_support = {
-		artillery_brigade = { x = 0 y = 0 }
+		medium_sp_artillery_brigade = { x = 0 y = 0 }
+		medium_sp_artillery_brigade = { x = 1 y = 0 }
+		rocket_artillery_brigade = { x = 2 y = 0 }
 	}
 	support = {
 		engineer = { x = 0 y = 0 }
 		recon = { x = 0 y = 1 }
-		anti_air = { x = 0 y = 2 }
-		logistics_company = { x = 0 y = 3 }
+		signal_company = { x = 0 y = 2 }
+		maintenance_company = { x = 0 y = 3 }
+		logistics_company = { x = 0 y = 4 }
+	}
+}
+
+division_template = {
+	name = "韩军空降旅"
+	division_names_group = KOR_INF_01
+	regiments = {
+		paratrooper = { x = 0 y = 0 }
+		paratrooper = { x = 0 y = 1 }
+		paratrooper = { x = 0 y = 2 }
+		paratrooper = { x = 1 y = 0 }
+		paratrooper = { x = 1 y = 1 }
+	}
+	support = {
+		ms98_manpads_company = { x = 0 y = 0 }
+		anti_tank = { x = 0 y = 1 }
+		recon = { x = 0 y = 2 }
+		field_hospital = { x = 0 y = 3 }
+		engineer = { x = 0 y = 4 }
+	}
+}
+
+# 直属炮兵旅：保留全部3自火+1火箭炮后排火力，前排按后排火炮规则配4个步兵护卫营
+division_template = {
+	name = "韩军直属炮兵旅"
+	division_names_group = KOR_INF_01
+	regiments = {
+		infantry = { x = 0 y = 0 }
+		infantry = { x = 1 y = 0 }
+		infantry = { x = 2 y = 0 }
+		infantry = { x = 3 y = 0 }
+	}
+	regimental_support = {
+		medium_sp_artillery_brigade = { x = 0 y = 0 }
+		medium_sp_artillery_brigade = { x = 1 y = 0 }
+		medium_sp_artillery_brigade = { x = 2 y = 0 }
+		rocket_artillery_brigade = { x = 3 y = 0 }
+	}
+	support = {
+		logistics_company = { x = 0 y = 0 }
+		maintenance_company = { x = 0 y = 1 }
+		signal_company = { x = 0 y = 2 }
+		recon = { x = 0 y = 3 }
+		engineer = { x = 0 y = 4 }
 	}
 }
 
@@ -88,32 +144,87 @@ division_template = {
 }
 
 units = {
-	division = { name = "首都机械化步兵师（猛虎师）" location = 15285 division_template = "韩军机械化步兵师" start_experience_factor = 0.48 }
-	division = { name = "第20机械化步兵师（决战师）" location = 4056 division_template = "韩军机械化步兵师" start_experience_factor = 0.48 }
-	division = { name = "第26机械化步兵师（火群师）" location = 12089 division_template = "韩军机械化步兵师" start_experience_factor = 0.48 }
-	division = { name = "第30机械化步兵师（必胜师）" location = 10115 division_template = "韩军机械化步兵师" start_experience_factor = 0.48 }
-	division = { name = "第1装甲旅（电击）" location = 4126 division_template = "韩军装甲师" start_experience_factor = 0.48 }
-	division = { name = "第2装甲旅（忠诚）" location = 7125 division_template = "韩军装甲师" start_experience_factor = 0.48 }
-	division = { name = "第3装甲旅（闪电）" location = 7221 division_template = "韩军装甲师" start_experience_factor = 0.48 }
-	division = { name = "大韩民国海军陆战队第1师" location = 14591 division_template = "韩军海军陆战旅" start_experience_factor = 0.48 }
-	division = { name = "大韩民国海军陆战队第2师" location = 14574 division_template = "韩军海军陆战旅" start_experience_factor = 0.48 }
-	division = { name = "第1步兵师（前进）" location = 15282 division_template = "韩军步兵师" start_experience_factor = 0.48 }
-	division = { name = "第3步兵师（白骨）" location = 1177 division_template = "韩军步兵师" start_experience_factor = 0.48 }
-	division = { name = "第5步兵师（钥匙）" location = 1148 division_template = "韩军步兵师" start_experience_factor = 0.48 }
-	division = { name = "第6步兵师（青星）" location = 11977 division_template = "韩军步兵师" start_experience_factor = 0.48 }
-	division = { name = "第7步兵师（七星）" location = 10110 division_template = "韩军步兵师" start_experience_factor = 0.48 }
-	division = { name = "第8步兵师（不倒翁）" location = 7175 division_template = "韩军步兵师" start_experience_factor = 0.48 }
-	division = { name = "第9步兵师（白马）" location = 13884 division_template = "韩军步兵师" start_experience_factor = 0.48 }
-	division = { name = "第11步兵师（花郎）" location = 13885 division_template = "韩军步兵师" start_experience_factor = 0.48 }
-	division = { name = "第12步兵师（乙支）" location = 13886 division_template = "韩军步兵师" start_experience_factor = 0.48 }
-	division = { name = "第15步兵师（胜利）" location = 14560 division_template = "韩军步兵师" start_experience_factor = 0.48 }
-	division = { name = "第21步兵师（白头山）" location = 14560 division_template = "韩军步兵师" start_experience_factor = 0.48 }
-	division = { name = "第22步兵师（栗谷）" location = 1148 division_template = "韩军步兵师" start_experience_factor = 0.48 }
-	division = { name = "第25步兵师（飞龙）" location = 4103 division_template = "韩军步兵师" start_experience_factor = 0.48 }
-	division = { name = "第28步兵师（无敌台风）" location = 14599 division_template = "韩军步兵师" start_experience_factor = 0.48 }
-	division = { name = "第31乡土步兵师（光州）" location = 14600 division_template = "韩军步兵师" start_experience_factor = 0.48 }
-	division = { name = "第50乡土步兵师（大邱）" location = 14601 division_template = "韩军步兵师" start_experience_factor = 0.48 }
-	division = { name = "第53乡土步兵师（釜山）" location = 7021 division_template = "韩军步兵师" start_experience_factor = 0.48 }
+	# === 机械化步兵师（10个，装备55%—60%） ===
+	division = { name = "首都机械化步兵师（猛虎师）" location = 15285 division_template = "韩军机械化步兵师" start_experience_factor = 0.52 start_equipment_factor = 0.60 }
+	division = { name = "第8机械化步兵师（不倒翁）" location = 15284 division_template = "韩军机械化步兵师" start_experience_factor = 0.50 start_equipment_factor = 0.60 }
+	division = { name = "第11机械化步兵师（花郎）" location = 13884 division_template = "韩军机械化步兵师" start_experience_factor = 0.50 start_equipment_factor = 0.58 }
+	division = { name = "第20机械化步兵师（决战师）" location = 16026 division_template = "韩军机械化步兵师" start_experience_factor = 0.50 start_equipment_factor = 0.58 }
+	division = { name = "第26机械化步兵师（火群师）" location = 15286 division_template = "韩军机械化步兵师" start_experience_factor = 0.50 start_equipment_factor = 0.58 }
+	division = { name = "第30机械化步兵师（必胜师）" location = 7125 division_template = "韩军机械化步兵师" start_experience_factor = 0.50 start_equipment_factor = 0.58 }
+	division = { name = "第1军团直属机械化步兵师" location = 10036 division_template = "韩军机械化步兵师" start_experience_factor = 0.48 start_equipment_factor = 0.56 }
+	division = { name = "第5军团直属机械化步兵师" location = 16027 division_template = "韩军机械化步兵师" start_experience_factor = 0.48 start_equipment_factor = 0.56 }
+	division = { name = "第6军团直属机械化步兵师" location = 16028 division_template = "韩军机械化步兵师" start_experience_factor = 0.48 start_equipment_factor = 0.55 }
+	division = { name = "第7机动军团机械化步兵师" location = 1100 division_template = "韩军机械化步兵师" start_experience_factor = 0.48 start_equipment_factor = 0.55 }
+
+	# === 装甲师（8个，装备55%—60%） ===
+	division = { name = "第1装甲旅（电击）" location = 15286 division_template = "韩军装甲师" start_experience_factor = 0.52 start_equipment_factor = 0.60 }
+	division = { name = "第2装甲旅（忠诚）" location = 15284 division_template = "韩军装甲师" start_experience_factor = 0.52 start_equipment_factor = 0.60 }
+	division = { name = "第3装甲旅（闪电）" location = 13884 division_template = "韩军装甲师" start_experience_factor = 0.50 start_equipment_factor = 0.58 }
+	division = { name = "第5装甲旅（铁风）" location = 10036 division_template = "韩军装甲师" start_experience_factor = 0.50 start_equipment_factor = 0.58 }
+	division = { name = "第11装甲旅（决胜）" location = 15285 division_template = "韩军装甲师" start_experience_factor = 0.48 start_equipment_factor = 0.56 }
+	division = { name = "第20装甲旅（飞虎）" location = 16026 division_template = "韩军装甲师" start_experience_factor = 0.48 start_equipment_factor = 0.56 }
+	division = { name = "第30装甲旅（白虎）" location = 7221 division_template = "韩军装甲师" start_experience_factor = 0.48 start_equipment_factor = 0.55 }
+	division = { name = "第7机动装甲旅（先锋）" location = 13869 division_template = "韩军装甲师" start_experience_factor = 0.48 start_equipment_factor = 0.55 }
+
+	# === 空降旅（5个，装备55%—60%） ===
+	division = { name = "第1空降特战旅（秃鹫）" location = 15285 division_template = "韩军空降旅" start_experience_factor = 0.55 start_equipment_factor = 0.60 }
+	division = { name = "第3空降特战旅（飞虎）" location = 16026 division_template = "韩军空降旅" start_experience_factor = 0.55 start_equipment_factor = 0.60 }
+	division = { name = "第7空降特战旅（天马）" location = 16771 division_template = "韩军空降旅" start_experience_factor = 0.52 start_equipment_factor = 0.58 }
+	division = { name = "第9空降特战旅（鬼星）" location = 7125 division_template = "韩军空降旅" start_experience_factor = 0.52 start_equipment_factor = 0.58 }
+	division = { name = "第11空降特战旅（黄金蝙蝠）" location = 4126 division_template = "韩军空降旅" start_experience_factor = 0.52 start_equipment_factor = 0.56 }
+
+	# === 直属炮兵旅（11个，装备55%—60%） ===
+	division = { name = "第1军团第1炮兵旅" location = 15286 division_template = "韩军直属炮兵旅" start_experience_factor = 0.50 start_equipment_factor = 0.60 }
+	division = { name = "第1军团第2炮兵旅" location = 7125 division_template = "韩军直属炮兵旅" start_experience_factor = 0.50 start_equipment_factor = 0.58 }
+	division = { name = "第2军团第3炮兵旅" location = 14560 division_template = "韩军直属炮兵旅" start_experience_factor = 0.50 start_equipment_factor = 0.58 }
+	division = { name = "第3军团第4炮兵旅" location = 13885 division_template = "韩军直属炮兵旅" start_experience_factor = 0.48 start_equipment_factor = 0.58 }
+	division = { name = "第5军团第5炮兵旅" location = 15284 division_template = "韩军直属炮兵旅" start_experience_factor = 0.50 start_equipment_factor = 0.60 }
+	division = { name = "第6军团第6炮兵旅" location = 10036 division_template = "韩军直属炮兵旅" start_experience_factor = 0.48 start_equipment_factor = 0.58 }
+	division = { name = "第7军团第7炮兵旅" location = 16027 division_template = "韩军直属炮兵旅" start_experience_factor = 0.48 start_equipment_factor = 0.56 }
+	division = { name = "第8军团第8炮兵旅" location = 1148 division_template = "韩军直属炮兵旅" start_experience_factor = 0.48 start_equipment_factor = 0.56 }
+	division = { name = "首都军团炮兵旅" location = 15285 division_template = "韩军直属炮兵旅" start_experience_factor = 0.50 start_equipment_factor = 0.60 }
+	division = { name = "第1野战军直属第10炮兵旅" location = 13886 division_template = "韩军直属炮兵旅" start_experience_factor = 0.48 start_equipment_factor = 0.55 }
+	division = { name = "第3野战军直属第11炮兵旅" location = 16028 division_template = "韩军直属炮兵旅" start_experience_factor = 0.48 start_equipment_factor = 0.55 }
+
+	# === 步兵师（38个，装备50%—60%） ===
+	division = { name = "第1步兵师（前进）" location = 15286 division_template = "韩军步兵师" start_experience_factor = 0.50 start_equipment_factor = 0.60 }
+	division = { name = "第2步兵师（怒涛）" location = 14560 division_template = "韩军步兵师" start_experience_factor = 0.48 start_equipment_factor = 0.58 }
+	division = { name = "第3步兵师（白骨）" location = 15284 division_template = "韩军步兵师" start_experience_factor = 0.50 start_equipment_factor = 0.60 }
+	division = { name = "第5步兵师（钥匙）" location = 10036 division_template = "韩军步兵师" start_experience_factor = 0.48 start_equipment_factor = 0.58 }
+	division = { name = "第6步兵师（青星）" location = 14560 division_template = "韩军步兵师" start_experience_factor = 0.48 start_equipment_factor = 0.58 }
+	division = { name = "第7步兵师（七星）" location = 13885 division_template = "韩军步兵师" start_experience_factor = 0.48 start_equipment_factor = 0.58 }
+	division = { name = "第9步兵师（白马）" location = 7125 division_template = "韩军步兵师" start_experience_factor = 0.48 start_equipment_factor = 0.58 }
+	division = { name = "第12步兵师（乙支）" location = 13886 division_template = "韩军步兵师" start_experience_factor = 0.48 start_equipment_factor = 0.58 }
+	division = { name = "第15步兵师（胜利）" location = 13884 division_template = "韩军步兵师" start_experience_factor = 0.48 start_equipment_factor = 0.58 }
+	division = { name = "第17步兵师（闪电）" location = 7125 division_template = "韩军步兵师" start_experience_factor = 0.46 start_equipment_factor = 0.56 }
+	division = { name = "第21步兵师（白头山）" location = 1148 division_template = "韩军步兵师" start_experience_factor = 0.48 start_equipment_factor = 0.58 }
+	division = { name = "第22步兵师（栗谷）" location = 1148 division_template = "韩军步兵师" start_experience_factor = 0.48 start_equipment_factor = 0.58 }
+	division = { name = "第23步兵师（铁壁）" location = 7021 division_template = "韩军步兵师" start_experience_factor = 0.46 start_equipment_factor = 0.56 }
+	division = { name = "第25步兵师（飞龙）" location = 15286 division_template = "韩军步兵师" start_experience_factor = 0.48 start_equipment_factor = 0.58 }
+	division = { name = "第27步兵师（必胜）" location = 14560 division_template = "韩军步兵师" start_experience_factor = 0.46 start_equipment_factor = 0.56 }
+	division = { name = "第28步兵师（无敌台风）" location = 15284 division_template = "韩军步兵师" start_experience_factor = 0.48 start_equipment_factor = 0.58 }
+	division = { name = "第31乡土步兵师（光州）" location = 4126 division_template = "韩军步兵师" start_experience_factor = 0.42 start_equipment_factor = 0.52 }
+	division = { name = "第32乡土步兵师（白龙）" location = 16771 division_template = "韩军步兵师" start_experience_factor = 0.42 start_equipment_factor = 0.52 }
+	division = { name = "第35乡土步兵师（忠敬）" location = 11977 division_template = "韩军步兵师" start_experience_factor = 0.42 start_equipment_factor = 0.52 }
+	division = { name = "第36乡土步兵师（白虎）" location = 9936 division_template = "韩军步兵师" start_experience_factor = 0.44 start_equipment_factor = 0.54 }
+	division = { name = "第37乡土步兵师（忠勇）" location = 10115 division_template = "韩军步兵师" start_experience_factor = 0.42 start_equipment_factor = 0.52 }
+	division = { name = "第39乡土步兵师（忠武）" location = 14591 division_template = "韩军步兵师" start_experience_factor = 0.42 start_equipment_factor = 0.52 }
+	division = { name = "第50乡土步兵师（大邱）" location = 14592 division_template = "韩军步兵师" start_experience_factor = 0.42 start_equipment_factor = 0.52 }
+	division = { name = "第51乡土步兵师（全胜）" location = 7221 division_template = "韩军步兵师" start_experience_factor = 0.44 start_equipment_factor = 0.54 }
+	division = { name = "第52乡土步兵师（箭矢）" location = 15285 division_template = "韩军步兵师" start_experience_factor = 0.44 start_equipment_factor = 0.54 }
+	division = { name = "第53乡土步兵师（釜山）" location = 4056 division_template = "韩军步兵师" start_experience_factor = 0.42 start_equipment_factor = 0.52 }
+	division = { name = "第55乡土步兵师（烽火）" location = 1100 division_template = "韩军步兵师" start_experience_factor = 0.42 start_equipment_factor = 0.52 }
+	division = { name = "第56乡土步兵师（北汉山）" location = 15285 division_template = "韩军步兵师" start_experience_factor = 0.44 start_equipment_factor = 0.54 }
+	division = { name = "第57动员步兵师" location = 16028 division_template = "韩军步兵师" start_experience_factor = 0.40 start_equipment_factor = 0.50 }
+	division = { name = "第60动员步兵师（权律）" location = 13868 division_template = "韩军步兵师" start_experience_factor = 0.40 start_equipment_factor = 0.50 }
+	division = { name = "第61动员步兵师（上升）" location = 13869 division_template = "韩军步兵师" start_experience_factor = 0.40 start_equipment_factor = 0.50 }
+	division = { name = "第62动员步兵师" location = 15975 division_template = "韩军步兵师" start_experience_factor = 0.40 start_equipment_factor = 0.50 }
+	division = { name = "第65动员步兵师（密物）" location = 12011 division_template = "韩军步兵师" start_experience_factor = 0.40 start_equipment_factor = 0.50 }
+	division = { name = "第66动员步兵师（火炬）" location = 4103 division_template = "韩军步兵师" start_experience_factor = 0.40 start_equipment_factor = 0.50 }
+	division = { name = "第71动员步兵师（先胜）" location = 14600 division_template = "韩军步兵师" start_experience_factor = 0.38 start_equipment_factor = 0.50 }
+	division = { name = "第72动员步兵师（奥林匹克）" location = 16054 division_template = "韩军步兵师" start_experience_factor = 0.38 start_equipment_factor = 0.50 }
+	division = { name = "第73动员步兵师（忠日）" location = 12089 division_template = "韩军步兵师" start_experience_factor = 0.38 start_equipment_factor = 0.50 }
+	division = { name = "第75动员步兵师（铁马）" location = 14574 division_template = "韩军步兵师" start_experience_factor = 0.38 start_equipment_factor = 0.50 }
 }
 
 instant_effect = {

@@ -31,6 +31,11 @@ set_technology = {
 	interwar_artillery = 1
 	artillery1 = 1
 	rocket_artillery = 1
+	tech_field_hospital = 1
+	mechanised_infantry = 1
+	motorized_rocket_unit = 1
+	ms98_art_spg_gun_1 = 1
+	ms98_art_h1_manpads1 = 1
 	interwar_antiair = 1
 	antiair1 = 1
 	interwar_antitank = 1
@@ -54,6 +59,24 @@ if = {
 		basic_medium_tank_chassis = 1
 		armor_tech_1 = 1
 		engine_tech_1 = 1
+	}
+	create_equipment_variant = {
+		name = "M-1978 谷山 170mm 自行火炮"
+		type = medium_tank_artillery_chassis_1
+		allow_without_tech = yes
+		parent_version = 0
+		modules = {
+			turret_type_slot = tank_medium_fixed_superstructure_turret
+			main_armament_slot = tank_close_support_gun
+			suspension_type_slot = tank_torsion_bar_suspension
+			armor_type_slot = tank_welded_armor
+			engine_type_slot = tank_diesel_engine
+			special_type_slot_1 = tank_radio_1
+		}
+		upgrades = {
+			tank_nsb_engine_upgrade = 3
+			tank_nsb_armor_upgrade = 2
+		}
 	}
 	create_equipment_variant = {
 		name = "天马虎 主战坦克"
@@ -81,16 +104,18 @@ if = {
 	set_technology = {
 		gwtank = 1
 		basic_medium_tank = 1
+		basic_medium_art = 1
 	}
 }
 
-add_equipment_to_stockpile = { type = infantry_equipment_0 amount = 25000 producer = PRK }
-add_equipment_to_stockpile = { type = artillery_equipment_2 amount = 2500 producer = PRK }
-add_equipment_to_stockpile = { type = rocket_artillery_equipment_1 amount = 1200 producer = PRK }
-add_equipment_to_stockpile = { type = anti_air_equipment_2 amount = 1200 producer = PRK }
-add_equipment_to_stockpile = { type = anti_tank_equipment_2 amount = 1200 producer = PRK }
-add_equipment_to_stockpile = { type = support_equipment_1 amount = 2000 producer = PRK }
-add_equipment_to_stockpile = { type = motorized_equipment_1 amount = 1500 producer = PRK }
+add_equipment_to_stockpile = { type = infantry_equipment_0 amount = 2000 producer = PRK }
+add_equipment_to_stockpile = { type = artillery_equipment_2 amount = 180 producer = PRK }
+add_equipment_to_stockpile = { type = rocket_artillery_equipment_1 amount = 120 producer = PRK }
+add_equipment_to_stockpile = { type = anti_air_equipment_2 amount = 80 producer = PRK }
+add_equipment_to_stockpile = { type = anti_tank_equipment_2 amount = 80 producer = PRK }
+add_equipment_to_stockpile = { type = support_equipment_1 amount = 250 producer = PRK }
+add_equipment_to_stockpile = { type = motorized_equipment_1 amount = 180 producer = PRK }
+add_equipment_to_stockpile = { type = ms98_manpads_equipment_1 amount = 40 producer = PRK }
 
 set_politics = {
 	ruling_party = communism
@@ -119,19 +144,27 @@ recruit_character = ms98_PRK_fascism_leader
 recruit_character = ms98_PRK_neu_leader
 recruit_character = ms98_PRK_socdem_leader
 # 1998 Cabinet, Theorists, Chief, High Command & Commanders
-recruit_character = ms98_PRK_ju_kyu_chang
 recruit_character = ms98_PRK_kim_yong_nam
-recruit_character = ms98_PRK_kim_yong_ju
-recruit_character = ms98_PRK_hong_song_nam
-recruit_character = ms98_PRK_kim_kuk_tae
-recruit_character = ms98_PRK_paek_nam_sun
+recruit_character = ms98_PRK_pak_song_chol
+recruit_character = ms98_PRK_pak_pong_ju
+recruit_character = ms98_PRK_kang_sok_ju
+recruit_character = ms98_PRK_pak_ui_chun
+recruit_character = ms98_PRK_ri_su_yong
+recruit_character = ms98_PRK_kim_yang_gon
+recruit_character = ms98_PRK_choe_ryong_hae
+recruit_character = ms98_PRK_kim_yong_chol
 recruit_character = ms98_PRK_kwon_tong_ha
-recruit_character = ms98_PRK_ri_yong_mu
+recruit_character = ms98_PRK_jong_myong_do
+recruit_character = ms98_PRK_ri_ul_sol
+recruit_character = ms98_PRK_kim_yun_sim
+recruit_character = ms98_PRK_o_kum_chol
+recruit_character = ms98_PRK_ri_pyong_chol
+recruit_character = ms98_PRK_no_kwang_chol
 recruit_character = ms98_PRK_kim_yong_chun
 recruit_character = ms98_PRK_kim_kyok_sik
-recruit_character = ms98_PRK_ri_yong_ho
 recruit_character = ms98_PRK_hyon_chol_hae
 recruit_character = ms98_PRK_ri_myong_su
+recruit_character = ms98_PRK_pak_jae_gyong
 
 # MS98: 1998 start national spirits & exact laws
 add_ideas = {
@@ -325,6 +358,7 @@ if = {
 		early_ship_hull_cruiser = 1
 		basic_ship_hull_cruiser = 1
 		basic_ship_hull_carrier = 1
+		ms98_cv_hull_1990 = 1
 		early_ship_hull_submarine = 1
 		basic_ship_hull_submarine = 1
 		improved_ship_hull_submarine = 1

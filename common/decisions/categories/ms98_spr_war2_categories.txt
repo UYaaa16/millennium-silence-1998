@@ -1,0 +1,28 @@
+# Millennium Silence 1998 - Spain Wartime Stage 2 Decision Categories
+
+ms98_spr_us_appeasement_bop_category = {
+	priority = 98
+	icon = GFX_decision_category_power_struggle
+	allowed = { original_tag = SPR }
+	visible = {
+		has_power_balance = { id = ms98_spr_us_appeasement_bop }
+	}
+}
+
+ms98_spr_war2_separatist_category = {
+	priority = 97
+	icon = generic_political_actions
+	allowed = { original_tag = SPR }
+	visible = {
+		OR = {
+			has_idea = ms98_spr_unprepared_war_idea
+			has_country_flag = ms98_spr_separatist_gui_unlocked
+		}
+	}
+	on_map_area = {
+		state = 165
+		name = ms98_spr_war2_separatist_map_area_name
+		zoom = 260
+	}
+	visible_when_empty = no
+}

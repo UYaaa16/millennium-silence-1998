@@ -1,0 +1,115 @@
+# Millennium Silence 1998 - Spain 1998 On Actions
+
+on_actions = {
+	on_startup = {
+		effect = {
+			if = {
+				limit = { country_exists = SPR }
+				SPR = {
+					ms98_spr_1998_setup = yes
+				}
+			}
+		}
+	}
+
+	on_daily_SPR = {
+		effect = {
+			# 1. 1998年1月15-30日随机一天触发：埃塔组织暗杀了政府议员！
+			if = {
+				limit = {
+					NOT = { has_country_flag = ms98_spr_jan_eta_fired }
+					date > 1998.1.14
+					OR = {
+						AND = { check_variable = { ms98_spr_jan_eta_day = 15 } date > 1998.1.14 }
+						AND = { check_variable = { ms98_spr_jan_eta_day = 18 } date > 1998.1.17 }
+						AND = { check_variable = { ms98_spr_jan_eta_day = 21 } date > 1998.1.20 }
+						AND = { check_variable = { ms98_spr_jan_eta_day = 24 } date > 1998.1.23 }
+						AND = { check_variable = { ms98_spr_jan_eta_day = 27 } date > 1998.1.26 }
+						AND = { check_variable = { ms98_spr_jan_eta_day = 29 } date > 1998.1.28 }
+						date > 1998.1.29
+					}
+				}
+				set_country_flag = ms98_spr_jan_eta_fired
+				country_event = { id = ms98_spr_1998.1 }
+			}
+
+			# 2. 1998年4月随机一天触发：阿兹纳尔科利亚尔矿坝溃坝事故
+			if = {
+				limit = {
+					NOT = { has_country_flag = ms98_spr_apr_dam_fired }
+					date > 1998.4.4
+					OR = {
+						AND = { check_variable = { ms98_spr_apr_dam_day = 5 } date > 1998.4.4 }
+						AND = { check_variable = { ms98_spr_apr_dam_day = 10 } date > 1998.4.9 }
+						AND = { check_variable = { ms98_spr_apr_dam_day = 15 } date > 1998.4.14 }
+						AND = { check_variable = { ms98_spr_apr_dam_day = 20 } date > 1998.4.19 }
+						AND = { check_variable = { ms98_spr_apr_dam_day = 25 } date > 1998.4.24 }
+						AND = { check_variable = { ms98_spr_apr_dam_day = 28 } date > 1998.4.27 }
+						date > 1998.4.28
+					}
+				}
+				set_country_flag = ms98_spr_apr_dam_fired
+				country_event = { id = ms98_spr_1998.2 }
+			}
+
+			# 3. 朗布依埃和谈倒计时（60天）进入最后35天（即触发25天后，约1999.2.15）
+			if = {
+				limit = {
+					has_global_flag = ms98_kosovo_rambouillet_failed
+					NOT = { has_global_flag = ms98_kosovo_war_ended }
+					NOT = { has_country_flag = ms98_spr_kosovo_rambouillet_scheduled }
+				}
+				set_country_flag = ms98_spr_kosovo_rambouillet_scheduled
+				country_event = { id = ms98_spr_1998.7 days = 25 }
+			}
+
+			# 4. 科索沃战争结束后自动恢复“四海承平”（移除科索沃危机阻塞标记）
+			if = {
+				limit = {
+					has_global_flag = ms98_kosovo_war_ended
+					has_country_flag = ms98_spr_kosovo_crisis_active
+				}
+				clr_country_flag = ms98_spr_kosovo_crisis_active
+			}
+
+			# 5. 2000年6月左右触发：北约秘书长的一封私信（进入一战秘密备战线，永久锁定和平期未完成国策）
+			if = {
+				limit = {
+					date > 2000.6.1
+					NOT = { has_country_flag = ms98_spr_solana_letter_fired }
+					NOT = { has_global_flag = ms98_war1_ended }
+				}
+				set_country_flag = ms98_spr_solana_letter_fired
+				country_event = { id = ms98_spr_1998.8 days = 5 }
+			}
+
+			# 6. 一战爆发后交付 V35 北约物资支持、解锁战时二阶段国策树 & 兜底 V36 天津西班牙志愿军
+			if = {
+				limit = {
+					OR = {
+						has_global_flag = ms98_fsbj_war_started
+						USA = { has_war_with = PRC }
+						has_war_with = PRC
+					}
+					NOT = { has_global_flag = ms98_war1_ended }
+				}
+				ms98_spr_war2_unlock = yes
+				ms98_spr_deliver_v35_nato_support = yes
+				if = {
+					limit = { has_global_flag = ms98_tianjin_landing_fired }
+					ms98_spr_spawn_tianjin_volunteers = yes
+				}
+			}
+		}
+	}
+
+	on_monthly_SPR = {
+		effect = {
+			# 埃塔活跃州月度破坏检定
+			if = {
+				limit = { ms98_spr_eta_any_active = yes }
+				ms98_spr_eta_monthly_sabotage = yes
+			}
+		}
+	}
+}

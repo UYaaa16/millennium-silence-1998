@@ -1,0 +1,152 @@
+# Millennium Silence 1998 - Spain Wartime Stage 2 National Spirits & BoP Modifiers
+
+ideas = {
+	country = {
+		# V1: 准备不充分的战争
+		ms98_spr_unprepared_war_idea = {
+			picture = generic_war_preparation
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				war_support_factor = -0.10
+				stability_factor = -0.10
+				custom_modifier_tooltip = ms98_spr_unprepared_war_civ_loss_tt
+			}
+		}
+
+		# V2: 有限度的干涉
+		ms98_spr_limited_intervention_idea = {
+			picture = ms98_spr_tercio_legion_heritage_1998
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				ai_focus_aggressive_factor = -1.0
+				ai_focus_defense_factor = 1.0
+				army_attack_factor = -1.0
+				army_defence_factor = -1.0
+				army_core_attack_factor = 1.0
+				army_core_defence_factor = 1.0
+			}
+		}
+
+		# BoP -100%: 北约的制裁
+		ms98_spr_nato_sanctions_idea = {
+			picture = generic_goods_red_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				production_speed_buildings_factor = -0.30
+				consumer_goods_factor = 0.30
+				production_factory_efficiency_gain_factor = -0.20
+			}
+			targeted_modifier = { tag = USA trade_cost_for_target_factor = 1.0 }
+			targeted_modifier = { tag = CAN trade_cost_for_target_factor = 1.0 }
+			targeted_modifier = { tag = ENG trade_cost_for_target_factor = 1.0 }
+			targeted_modifier = { tag = FRA trade_cost_for_target_factor = 1.0 }
+			targeted_modifier = { tag = GER trade_cost_for_target_factor = 1.0 }
+			targeted_modifier = { tag = ITA trade_cost_for_target_factor = 1.0 }
+			targeted_modifier = { tag = BEL trade_cost_for_target_factor = 1.0 }
+			targeted_modifier = { tag = HOL trade_cost_for_target_factor = 1.0 }
+			targeted_modifier = { tag = LUX trade_cost_for_target_factor = 1.0 }
+			targeted_modifier = { tag = DEN trade_cost_for_target_factor = 1.0 }
+			targeted_modifier = { tag = NOR trade_cost_for_target_factor = 1.0 }
+			targeted_modifier = { tag = ICE trade_cost_for_target_factor = 1.0 }
+			targeted_modifier = { tag = POR trade_cost_for_target_factor = 1.0 }
+			targeted_modifier = { tag = GRE trade_cost_for_target_factor = 1.0 }
+			targeted_modifier = { tag = TUR trade_cost_for_target_factor = 1.0 }
+			targeted_modifier = { tag = POL trade_cost_for_target_factor = 1.0 }
+			targeted_modifier = { tag = CZE trade_cost_for_target_factor = 1.0 }
+			targeted_modifier = { tag = HUN trade_cost_for_target_factor = 1.0 }
+		}
+
+		# BoP -100%: 崩溃的经济（替换“飞速增长的经济”）
+		ms98_spr_collapsed_economy_idea = {
+			picture = ms98_spr_structural_unemployment_1998
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				political_power_factor = -0.35
+				political_power_gain = -0.25
+				consumer_goods_factor = 0.75
+				consumer_goods_expected_value = 0.10
+				stability_factor = -0.50
+				stability_weekly = -0.005
+				production_speed_buildings_factor = -0.50
+				production_factory_max_efficiency_factor = -0.20
+				industrial_capacity_factory = -0.50
+				production_factory_efficiency_gain_factor = -0.30
+			}
+		}
+
+		# BoP -100% 叛军独立国修正：至死方休
+		ms98_spr_fight_to_death_idea = {
+			picture = generic_morale_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				surrender_limit = 1.0
+				max_surrender_limit_offset = 1.0
+			}
+		}
+
+		# V7 决议：北约盟国获得的“来自西班牙的日用品”（90天）
+		ms98_spr_nato_daily_goods_ally_idea = {
+			picture = generic_production_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				consumer_goods_factor = -0.05
+				industrial_capacity_factory = 0.05
+			}
+		}
+	}
+
+	# BoP 各区间配套对美贸易成本修正（由 BoP on_activate/on_deactivate 自动维护）
+	hidden_ideas = {
+		ms98_spr_bop_usa_trade_furious_idea = {
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			targeted_modifier = {
+				tag = USA
+				trade_cost_for_target_factor = 0.50
+			}
+		}
+
+		ms98_spr_bop_usa_trade_unhappy_idea = {
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			targeted_modifier = {
+				tag = USA
+				trade_cost_for_target_factor = 0.25
+			}
+		}
+
+		ms98_spr_bop_usa_trade_pleased_idea = {
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			targeted_modifier = {
+				tag = USA
+				trade_cost_for_target_factor = -0.25
+			}
+		}
+
+		ms98_spr_bop_usa_trade_unbreakable_idea = {
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			targeted_modifier = {
+				tag = USA
+				trade_cost_for_target_factor = -0.50
+			}
+		}
+	}
+}
